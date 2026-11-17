@@ -1,0 +1,123 @@
+{
+  "status": "ready_for_parent_review",
+  "features": {
+    "cash_to_assets": {
+      "definition": "Cash and cash equivalents; restricted cash is not added",
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "scope": "instant",
+      "admission": "exploratory_dated_feature",
+      "rows": 53034,
+      "CIKs": 428
+    },
+    "liabilities_to_assets": {
+      "definition": "Total liabilities / period-end assets",
+      "tag": "Liabilities",
+      "scope": "instant",
+      "admission": "exploratory_dated_feature",
+      "rows": 37314,
+      "CIKs": 308
+    },
+    "total_equity_including_nci_to_assets": {
+      "definition": "Total equity including noncontrolling interests; not substituted for parent equity",
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "scope": "instant",
+      "admission": "exploratory_dated_feature",
+      "rows": 36010,
+      "CIKs": 336
+    },
+    "consolidated_profit_to_assets_end": {
+      "definition": "Consolidated profit/loss; not substituted for parent NetIncomeLoss",
+      "tag": "ProfitLoss",
+      "scope": "annual_flow",
+      "admission": "exploratory_dated_feature",
+      "rows": 33341,
+      "CIKs": 331
+    },
+    "asset_growth_same_filing": {
+      "definition": "Assets_end / comparable prior Assets in same filing - 1",
+      "tag": "Assets",
+      "scope": "growth",
+      "admission": "exploratory_dated_feature",
+      "rows": 57241,
+      "CIKs": 446
+    }
+  },
+  "scope": "Data-only exploratory dated issuer ratios; historical identity/PIT/backtest G2 not admitted",
+  "constraints": {
+    "id": "fundamental-data-iteration-20261117-01",
+    "purpose": "Annual expansion,46missingcases, quarterly availability and descriptive diagnostics; no fitted models",
+    "filed_max_exclusive": "2022-01-01",
+    "period_end_min": "2005-01-01",
+    "period_end_max_exclusive": "2022-01-01",
+    "signals": "Month-end dates from frozen prepared price panel, 2007-2021 only",
+    "maximum_age_days": 550,
+    "annual_duration": [
+      330,
+      400
+    ],
+    "direct_quarter_duration": [
+      75,
+      105
+    ],
+    "annual_forms": [
+      "10-K",
+      "10-K/A"
+    ],
+    "quarter_forms": [
+      "10-Q",
+      "10-Q/A"
+    ],
+    "availability": "filed strictly earlier than signal; filed+1 calendar day <= signal; no exact intraday publication claim",
+    "coherence": "Same CIK/accession/end/USD; unique numeric value for each selected concept/start. Conflicting same-day versions rejected.",
+    "definitions": {
+      "cash_to_assets": [
+        "CashAndCashEquivalentsAtCarryingValue",
+        "instant",
+        "Cash and cash equivalents; restricted cash is not added"
+      ],
+      "liabilities_to_assets": [
+        "Liabilities",
+        "instant",
+        "Total liabilities / period-end assets"
+      ],
+      "total_equity_including_nci_to_assets": [
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+        "instant",
+        "Total equity including noncontrolling interests; not substituted for parent equity"
+      ],
+      "consolidated_profit_to_assets_end": [
+        "ProfitLoss",
+        "annual_flow",
+        "Consolidated profit/loss; not substituted for parent NetIncomeLoss"
+      ],
+      "asset_growth_same_filing": [
+        "Assets",
+        "growth",
+        "Assets_end / comparable prior Assets in same filing - 1"
+      ]
+    },
+    "ambiguity_policy": "Exclude a cell containing multiple distinct values, never pick by ordering",
+    "not_admitted": [
+      "E/P",
+      "B/P",
+      "historical SIC/sector",
+      "CFOcontinuing as replacement for total CFO",
+      "ProfitLoss as replacement for parent NI",
+      "total equity inclNCI as replacement for parent equity"
+    ],
+    "models_fitted": 0,
+    "source": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+  },
+  "future_restatement_rule": "Only source versions filed<2022 and strictly before each signal; source snapshot itself retrieved2026, not first vintage",
+  "quarterly_policy": "Only availability measured; direct75-105day flow distinguished from YTD. No YTD subtraction or annualization used.",
+  "sector_policy": "All current SIC fields quarantined from historical features. No dated classification source established.",
+  "excluded_concepts": [
+    "E/P",
+    "B/P",
+    "historical SIC/sector",
+    "CFOcontinuing as replacement for total CFO",
+    "ProfitLoss as replacement for parent NI",
+    "total equity inclNCI as replacement for parent equity"
+  ],
+  "data_sha256": "05c89a09c4f0b596fea80974782601fd0e6a89e80718d7efb669552b18fb4906"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "I1-accounting-risk-bridge-20261117",
+  "status": "passed_I1_acceptance",
+  "started_at": "2026-11-17T15:41:46.221397+00:00",
+  "ended_at": "2026-11-17T15:41:46.606272+00:00",
+  "python": "3.10.11",
+  "tests": [
+    {
+      "suite": "package_b_regressions",
+      "exit_code": 0,
+      "tests": 52,
+      "log": "package_b_regressions.txt"
+    },
+    {
+      "suite": "bridge_tests",
+      "exit_code": 0,
+      "tests": 18,
+      "log": "bridge_tests.txt"
+    }
+  ],
+  "total_tests": 70,
+  "acceptance": {
+    "open100_buy2_close110_nav": "220",
+    "before_payment_active": "45.0",
+    "before_payment_reserve": "45.0",
+    "before_payment_receivable": "10",
+    "after_payment_active": "50.0",
+    "after_payment_reserve": "50.0",
+    "shared_historical_scenario_core": true,
+    "source_package_B_unchanged": true
+  },
+  "code_sha256": {
+    "integration/ledger_adapter.py": "036347840557e0681c8f7ce1240069e870382c79b08e026441be8f981d85f8ad",
+    "integration/corporate_events_i1.py": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+    "integration/run_accounting_bridge_checks.py": "3259c5f14a850d2cbdb1ba40e78b04eefbae9a5adc33c76a31dc1269213a5895",
+    "tests/test_accounting_risk_bridge.py": "50a673bed6423ad65fa03fe08f793f3025890be70ef5b2fa0ba0b7c923928553",
+    "integration/calendar_contract.json": "a557646095b74a753792467d50915544bcc61f83b26f9ac104daa310b71660c1"
+  },
+  "source_B_sha256": "79efa44f5b15eede622673b440d877c6384971e010b842abcbb3a840da36abed",
+  "prior_fixture_attempts": [
+    {
+      "status": "failed",
+      "cause": "Dated initial fixture mark omitted as_of",
+      "fix": "Initial as_of supplied"
+    },
+    {
+      "status": "failed",
+      "cause": "Dividend ex-right fixture lacked a fresh ex-right mark",
+      "fix": "Explicit ex-right OPEN mark supplied; unknown NAV guard preserved"
+    }
+  ],
+  "limits": [
+    "Synthetic acceptance, not a historical portfolio performance test.",
+    "A6 VaR fitting/simulation orchestration is not replaced here; the shared scenario entry point and explicit float bridge are ready for that subsequent integration.",
+    "Technical float-return scenario assumes next OPEN equals prior CLOSE and price returns contain no distributions.",
+    "Fractional mode permits fractional trades; corporate distribution/cash-in-lieu conventions remain those of B."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "I1-20261117-1",
+  "order": ["BEFORE_OPEN:10", "OPEN:20", "TRADE:30", "CLOSE:35", "PAYMENT:40"],
+  "legacy": "B MARK is an alias of OPEN. Existing B actions and guards remain compatible.",
+  "within_phase": "Explicit increasing sequence; one OPEN/CLOSE mark per asset with separate sequence. No backward actions.",
+  "decision_information": "Callback receives a copied OPEN snapshot. CLOSE quotes are observed at CLOSE and rejected for the earlier execution. No security sandbox for arbitrary Python closures.",
+  "prices": "Explicit nominal prices and evidence. Adjusted/unknown bases cannot execute. Historical mode retains B verified evidence, available_at and observed_at requirements.",
+  "cash": "Backend cash is total settled cash. reserve is a locked partition, active_cash=settled_cash-reserve. Receivables are distinct capital, not spendable. NAV is B valuation once, without adding reserve again.",
+  "allocation": "Initial settled cash split by f and1-f. Every settled claim payment split by the same f. Existing positions/claims are not rescaled. No monthly reset of original C or T is introduced.",
+  "settlement": "Research T+0 regular-way execution. Payments happen after CLOSE. Reserve has no implicit interest in this bridge.",
+  "quantity": "whole nominal shares by default; explicit fractional research mode. Existing corporate distribution/cash-in-lieu rules of B remain explicit.",
+  "numeric": "Decimal arithmetic with precision50 at accounting/bridge boundaries. A floats enter explicitly through finite str(float) conversion. Decimal-to-float conversion checks max(1e-12,8ULP) absolute roundtrip tolerance; no implicit cent rounding.",
+  "failure": "Unknown NAV raises and aborts the scenario, never drops a path. A failed daily transaction rolls back the entire day. No silent reserve funding.",
+  "entry_points": ["replay_historical", "simulate_scenario", "simulate_gross_return_scenario"],
+  "A_float_scenario": "Finite positive gross PRICE returns; technical next OPEN equals previous CLOSE; explicit trading dates, no automatic cash dividends or hidden event adjustment. Same adapter.run_day as historical replay."
+}

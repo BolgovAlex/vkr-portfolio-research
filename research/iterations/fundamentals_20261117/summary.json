@@ -1,0 +1,75 @@
+{
+  "status": "completed_data_research_iteration",
+  "scope": "Expanded data view, missing46 diagnoses, quarterly availability, current-sector quarantine and diagnostics; no prediction experiment or portfolio admission",
+  "issuers_processed": 450,
+  "original_missing_issuers": 46,
+  "missing_cases_audited": 46,
+  "annual_feature_versions": 37106,
+  "monthly_long_rows": 216940,
+  "monthly_instrument_rows_in_union": 57387,
+  "monthly_issuers": 446,
+  "monthly_tickers": 450,
+  "coverage_by_feature": {
+    "cash_to_assets": {
+      "definition": "Cash and cash equivalents; restricted cash is not added",
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "scope": "instant",
+      "admission": "exploratory_dated_feature",
+      "rows": 53034,
+      "CIKs": 428
+    },
+    "liabilities_to_assets": {
+      "definition": "Total liabilities / period-end assets",
+      "tag": "Liabilities",
+      "scope": "instant",
+      "admission": "exploratory_dated_feature",
+      "rows": 37314,
+      "CIKs": 308
+    },
+    "total_equity_including_nci_to_assets": {
+      "definition": "Total equity including noncontrolling interests; not substituted for parent equity",
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "scope": "instant",
+      "admission": "exploratory_dated_feature",
+      "rows": 36010,
+      "CIKs": 336
+    },
+    "consolidated_profit_to_assets_end": {
+      "definition": "Consolidated profit/loss; not substituted for parent NetIncomeLoss",
+      "tag": "ProfitLoss",
+      "scope": "annual_flow",
+      "admission": "exploratory_dated_feature",
+      "rows": 33341,
+      "CIKs": 331
+    },
+    "asset_growth_same_filing": {
+      "definition": "Assets_end / comparable prior Assets in same filing - 1",
+      "tag": "Assets",
+      "scope": "growth",
+      "admission": "exploratory_dated_feature",
+      "rows": 57241,
+      "CIKs": 446
+    }
+  },
+  "missing46_with_any_new_cohort": 42,
+  "quarterly_issuers_with_direct_NI": 438,
+  "quarterly_issuers_with_direct_CFO": 441,
+  "current_SIC_rows_quarantined": 450,
+  "checks": {
+    "unique_instrument_month_feature": true,
+    "source_before_signal": true,
+    "age_cap550": true,
+    "all_values_finite": true,
+    "period_after_2021_read_for_features": false
+  },
+  "models_fitted": 0,
+  "elapsed_seconds": 24.124097399995662,
+  "diagnostics": {},
+  "known_limits": [
+    "Current ticker-CIK links not historically established",
+    "Same-accession fact grouping lacks original contextRef in CompanyFacts",
+    "Alternative tags have distinct scopes and are not silent replacements",
+    "No marketcap/sharebase for E/P/B/P",
+    "No dated sector history"
+  ]
+}

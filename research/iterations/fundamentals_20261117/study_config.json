@@ -1,0 +1,65 @@
+{
+  "id": "fundamental-data-iteration-20261117-01",
+  "purpose": "Annual expansion,46missingcases, quarterly availability and descriptive diagnostics; no fitted models",
+  "filed_max_exclusive": "2022-01-01",
+  "period_end_min": "2005-01-01",
+  "period_end_max_exclusive": "2022-01-01",
+  "signals": "Month-end dates from frozen prepared price panel, 2007-2021 only",
+  "maximum_age_days": 550,
+  "annual_duration": [
+    330,
+    400
+  ],
+  "direct_quarter_duration": [
+    75,
+    105
+  ],
+  "annual_forms": [
+    "10-K",
+    "10-K/A"
+  ],
+  "quarter_forms": [
+    "10-Q",
+    "10-Q/A"
+  ],
+  "availability": "filed strictly earlier than signal; filed+1 calendar day <= signal; no exact intraday publication claim",
+  "coherence": "Same CIK/accession/end/USD; unique numeric value for each selected concept/start. Conflicting same-day versions rejected.",
+  "definitions": {
+    "cash_to_assets": [
+      "CashAndCashEquivalentsAtCarryingValue",
+      "instant",
+      "Cash and cash equivalents; restricted cash is not added"
+    ],
+    "liabilities_to_assets": [
+      "Liabilities",
+      "instant",
+      "Total liabilities / period-end assets"
+    ],
+    "total_equity_including_nci_to_assets": [
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "instant",
+      "Total equity including noncontrolling interests; not substituted for parent equity"
+    ],
+    "consolidated_profit_to_assets_end": [
+      "ProfitLoss",
+      "annual_flow",
+      "Consolidated profit/loss; not substituted for parent NetIncomeLoss"
+    ],
+    "asset_growth_same_filing": [
+      "Assets",
+      "growth",
+      "Assets_end / comparable prior Assets in same filing - 1"
+    ]
+  },
+  "ambiguity_policy": "Exclude a cell containing multiple distinct values, never pick by ordering",
+  "not_admitted": [
+    "E/P",
+    "B/P",
+    "historical SIC/sector",
+    "CFOcontinuing as replacement for total CFO",
+    "ProfitLoss as replacement for parent NI",
+    "total equity inclNCI as replacement for parent equity"
+  ],
+  "models_fitted": 0,
+  "source": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+}

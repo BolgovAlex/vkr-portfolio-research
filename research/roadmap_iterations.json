@@ -1,6 +1,6 @@
 {
   "id": "roadmap-2026-11-17-r3",
-  "status": "Последующий маршрут I1-I9; текущий приоритет - исследовательская программа R1-R7 по уточнению студента.",
+  "status": "Исследования данных продолжаются; по прямому поручению реализована I1 и выполнена часть I2 параллельно исследованиям.",
   "source_of_requirements": "Project Hub 3.1 и уточнения студента; исходный Hub не изменен",
   "current_status": [
     {
@@ -23,9 +23,9 @@
     },
     {
       "component": "Соединение A+B",
-      "state": "не работает как полный дневной контур",
-      "evidence": "Контрпример Open 100 → покупка → Close 110: правильный NAV 220; B отклоняет вечернюю оценку и оставляет NAV 200. Дефект повторен локально.",
-      "link": ".research_work/round2_replay/evidence/phase_gap_reproduced.json"
+      "state": "общий учет I1 реализован; полная интеграция годовой политики остается I4",
+      "evidence": "В новом адаптере Open100→покупка2→Close110 даетNAV220; резерв и требования разделены, 70 тестов прошли. Старый контрпример сохранен.",
+      "link": "runs/accounting_risk_bridge/report.json"
     },
     {
       "component": "Резерв, перенесенные права и годовая политика",
@@ -142,14 +142,16 @@
       "failure_action": "Исправить адаптер на синтетике; реальные данные и подбор стратегий еще не нужны.",
       "start_depends": [],
       "completion_depends": [],
-      "stage_status": "реализация после исследовательского выбора; не выполнено"
+      "stage_status": "выполнено: общий адаптер учета, 52 регрессии B и 18 интеграционных тестов прошли",
+      "completion_evidence": "runs/accounting_risk_bridge/report.json",
+      "completed_acceptance_checks": 4
     },
     {
       "id": "I2",
       "title": "Допустить реальные данные и зафиксировать конвенции",
       "days": 3,
       "depends": [],
-      "can_start_now": false,
+      "can_start_now": true,
       "tasks": [
         "Проверить базы OHLC/дивидендов/сплитов на AAPL; PFE1054 заменить каноническим распределением с отдельной VTRS.",
         "Разделить доступность информации для решения и ретроспективную сверку реализованных событий; позднее точное ratio не давать раннему прогнозу.",
@@ -173,7 +175,8 @@
       "failure_action": "Составить точный короткий список недостающих полей. Продолжать I1/I3 на синтетике. Аналитическое приближение можно сохранить отдельным пилотом, но оно не дает допуска номинального событийного бэктеста.",
       "start_depends": [],
       "completion_depends": [],
-      "stage_status": "реализация после исследовательского выбора; не выполнено"
+      "stage_status": "частично выполнено: канонические события и конвенции готовы; номинальная база OHLC и дробная выплата/доставка не допущены",
+      "completion_evidence": "research/data_admission.json"
     },
     {
       "id": "I3",
@@ -539,5 +542,6 @@
     "G2_closed": false,
     "final_thesis_method_selected": false,
     "limits": "Retrospective2021cohort; provisional identities; adjustedprice analytical target; not historical portfolio backtest;2022-2025not used in fitting/selection, full snapshot was previously accessible."
-  }
+  },
+  "latest_iteration_report": "research/iterations/README.md"
 }
