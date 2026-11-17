@@ -1,0 +1,327 @@
+{
+  "checked_at": "2026-11-13",
+  "scope": "Исторический состав S&P 500 и ранжирование 100 компаний по историческим весам для ВКР",
+  "main_conclusion": "Свободно доступные составы с 1996 года найдены; готовая доказанно полная открытая панель официальных весов top-100 с 1990 по 2026 не найдена. Практический лучший кандидат — архив holdings IVV с 2006-10-31 плюс независимая проверка состава и отдельная работа с ценами выбывших компаний. Это веса фонда-прокси, а не официальная история весов S&P DJI.",
+  "datasets": [
+    {
+      "id": "C01",
+      "name": "fja05680/sp500 — исторический состав",
+      "url": "https://github.com/fja05680/sp500",
+      "data_url": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Historical%20Components%20%26%20Changes%20%28Updated%29.csv",
+      "refs": [
+        "turn1view0",
+        "turn2view3"
+      ],
+      "coverage_claimed": "1996 — дата последнего обновления",
+      "coverage_observed": "1996-01-02 — 2026-08-18; 2720 строк; 1209 различных строк-тикеров",
+      "fields": "date, tickers; снимки полного набора на даты изменений, без весов и цен",
+      "access": "Без регистрации; CSV реально скачан",
+      "license": "MIT отмечена на GitHub и подтверждена API; права первоначального источника требуют сохранения атрибуции, MIT репозитория не исправляет качество данных",
+      "role": "Кандидат на длинный membership spine, сверка с holdings и пресс-релизами",
+      "critical_caveat": "README признаёт вероятные пропуски первых примерно пяти лет: первая строка 487 тикеров, что реально подтверждено. Нельзя считать точным историческим рынком без сверки. Тикер не стабильный security_id. Последний снимок не означает проверенную актуальность до ноября 2026.",
+      "evidence": "Реальная загрузка и вычисления; README автора",
+      "sha256": "36326709d46d6cd25834de5df457b16f5f96fad3a06b9beac28f7b88aa0b0d54"
+    },
+    {
+      "id": "C02",
+      "name": "riazarbi/sp500-scraper — архив iShares IVV holdings",
+      "url": "https://github.com/riazarbi/sp500-scraper",
+      "origin_url": "https://www.blackrock.com/us/individual/products/239726/ishares-core-s-p-500-etf-ivv",
+      "method_url": "https://riazarbi.github.io/quant/backtesting-sp500-constituent-history/",
+      "refs": [
+        "turn28view0",
+        "turn24view1",
+        "turn9view2"
+      ],
+      "coverage_observed": "Файлы 2006-10-31 — 2026-10-23; 1211 CSV; представлены 235 из 241 календарных месяцев. В tree нет файлов за 2017-01…2017-06. До 2022 преимущественно месячные, позднее частые/будничные снимки.",
+      "fields": "symbol, name, sector, asset_class, market_value, weight_pct, notional_value, shares, CUSIP, ISIN, SEDOL, price, location, exchange, market_currency, fx_rate, accrual_date, date",
+      "access": "Без регистрации; четыре CSV реально скачаны и разобраны",
+      "license": "GitHub API license=null; явная лицензия репозитория не подтверждена. Официальная страница BlackRock разрешает личное некоммерческое скачивание с сохранением notices, но не unrestricted redistribution. Не публиковать полный архив как собственный открытый датасет без уточнения прав.",
+      "role": "Сильнейший найденный кандидат для ежемесячного top-100 по наблюдаемым весам фонда с 2006/2007 года",
+      "critical_caveat": "Это holdings IVV, не лицензированная история индекса. Денежные строки и фьючерсы отделять. Дату снимка не приравнивать к дате доступности. В старых строках нестандартные/поздние тикеры и отсутствующие ID; нужна историческая таблица связей. Пропуски 2017 не заполнять будущими весами.",
+      "evidence": "Реальная загрузка дерева GitHub и CSV; четыре файловых проверки; первичная продуктовая страница",
+      "tree_sha": "ab4c97790e058a716c77fdc02dc4a2c821becb6a"
+    },
+    {
+      "id": "C03",
+      "name": "riazarbi/sp500-scraper — исторические ревизии Wikipedia",
+      "url": "https://github.com/riazarbi/sp500-scraper/tree/main/wikipedia/sp500",
+      "refs": [
+        "turn28view0",
+        "turn24view1"
+      ],
+      "coverage_claimed": "С 2007-03-07; CIK появился в исходной таблице с 2014-05-12",
+      "fields": "Исторические Symbol, Security, GICS, CIK там, где присутствует; дата ревизии",
+      "access": "Публичные CSV/Parquet; весь массив не скачивался",
+      "license": "Условия Wikimedia и отсутствие отдельной лицензии архива надо учитывать; это производная выгрузка",
+      "role": "Вспомогательные идентификаторы и сверка списка; самостоятельный слой того же репозитория, не независимое подтверждение всей iShares истории",
+      "critical_caveat": "Дата правки Wikipedia не обязательно дата вступления изменения индекса в силу; алгоритм автора отбрасывал быстро отменённые и крупные правки. Снимки не гарантируют отсутствие ошибок и утечки.",
+      "evidence": "README/описание автора, не полный аудит данных"
+    },
+    {
+      "id": "C04",
+      "name": "S&P DJI — официальные объявления о замене участников и методология",
+      "url": "https://www.spglobal.com/spdji/en/methodology/article/sp-us-indices-methodology/",
+      "example_url": "https://press.spglobal.com/2015-08-10-S-P-U-S-Indices-Methodology-Update-and-Constituent-Additions",
+      "refs": [
+        "turn5search0",
+        "turn5search2",
+        "turn21search9"
+      ],
+      "coverage": "Архив по объявлениям; полнота за 1990-е не установлена; современная методология доступна публично",
+      "fields": "Announcement date, effective date, добавления/исключения, объяснения корпоративного события",
+      "access": "Открытые HTML/PDF; требуется парсер и журнал источников",
+      "license": "Публичное чтение, не open-data license; официальные полные index data packages предоставляются подписчикам",
+      "role": "Первичное доказательство effective/announcement дат; контроль membership и правил share classes",
+      "critical_caveat": "Пресс-релизы не дают полную daily price/weight panel. Методология менялась: нельзя механически применить сегодняшние правила ко всему периоду.",
+      "evidence": "Первичные официальные страницы"
+    },
+    {
+      "id": "C05",
+      "name": "SEC N-PORT bulk datasets",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+      "documentation_url": "https://www.sec.gov/files/nport_readme.pdf",
+      "refs": [
+        "turn4view0",
+        "turn9view0"
+      ],
+      "coverage": "October 2019 — September 2026 по текущей странице; bulk выпускается поквартально",
+      "fields": "ACCESSION_NUMBER, fund/series identifiers, report date, fund net assets, holdings, CUSIP/ISIN, quantities/values, weights, derivatives; corrections/as-filed",
+      "access": "Бесплатные ZIP с плоскими таблицами, первичный регулятор",
+      "role": "Holdings и веса фондов; проверяемые первичные anchors и дата подачи",
+      "critical_caveat": "Только публично распространённые filings; monthly reporting не равен полной публичной monthly history. Отделять дату портфеля от filing/availability. Для post-2025 правил использовать обновлённое официальное решение о переносе сроков (root проверяет). Нельзя им закрыть 1990–2018.",
+      "evidence": "Первичная страница SEC и readme; ZIP здесь не запускались"
+    },
+    {
+      "id": "C06",
+      "name": "SEC EDGAR старые N-Q, N-CSR/N-CSRS, N-30D отчёты индексных фондов",
+      "url": "https://www.sec.gov/files/rules/final/33-8393.pdf",
+      "refs": [
+        "turn5search5",
+        "turn5search6"
+      ],
+      "coverage": "N-Q с режима 2004 года; старые полугодовые/годовые формы расширяют историю; конкретная полнота SPY/IVV/VFINX должна проверяться по EDGAR",
+      "fields": "Даты отчёта/подачи, названия бумаг, количество, рыночная стоимость; иногда отсутствуют удобные ID/тикеры",
+      "access": "Бесплатные исходные отчёты HTML/TXT/PDF, но не готовая общая панель",
+      "role": "Проверка и восстановление старых holdings/весов по первичным документам",
+      "critical_caveat": "Частота главным образом квартальная или полугодовая, не каждый месяц. Нельзя использовать состав на report date до публичной подачи. N-Q требовал полный портфель за I/III fiscal quarter в пределах 60 дней.",
+      "evidence": "Официальное правило SEC; трудоёмкость реконструкции — наша оценка"
+    },
+    {
+      "id": "C07",
+      "name": "shardul0701/SP500-Survivorship-bias-data-2004-2026",
+      "url": "https://github.com/shardul0701/SP500-Survivorship-bias-data-2004-2026",
+      "refs": [
+        "turn1view2",
+        "turn2view2"
+      ],
+      "coverage_claimed": "2004 — июнь 2026; README указывает verified through 2026-06-02, June 22 pending",
+      "fields": "Годовые YAML, dated additions/removals, status и файлы evidence/audit",
+      "access": "Публичный репозиторий; данные полностью не исполнялись",
+      "license": "API license=null; репозиторий ссылается на MIT исходника fja, есть папка licenses",
+      "role": "Кандидат для сверки событий и аудита происхождения",
+      "critical_caveat": "Изначальная историческая база зависима от fja/community; не считать независимым вторым подтверждением. Заявление автора survivorship-bias-free не проверено нами. Весов/цен нет.",
+      "evidence": "README + API metadata"
+    },
+    {
+      "id": "C08",
+      "name": "chinobing/historical_sp500_constituents и родственные forks",
+      "url": "https://github.com/chinobing/historical_sp500_constituents",
+      "refs": [
+        "turn9view3",
+        "turn48search0"
+      ],
+      "coverage_claimed": "1996-01-02 — 2026-11; автопродление по изменениям Wikipedia",
+      "fields": "Снимки состава и добавления/исключения",
+      "access": "Публичный CSV, лицензия файла требует чтения",
+      "role": "Обновление последних месяцев после отстающей версии fja; контроль рассогласований",
+      "critical_caveat": "Fork/общий исходник не является независимой базой. Не добавлять в реестр как несколько десятков отдельных датасетов. Автообновление само по себе не подтверждает историческую точность.",
+      "evidence": "Авторская страница, последние события по README; CSV не проверен"
+    },
+    {
+      "id": "C09",
+      "name": "Johnbrick123/sp500-data",
+      "url": "https://github.com/Johnbrick123/sp500-data",
+      "refs": [
+        "turn1view1",
+        "turn2view1",
+        "turn2view4"
+      ],
+      "coverage_claimed": "1970 — современность, S&P500 membership + prices + ETF; public parquet release",
+      "fields": "date,ticker,OHLCV,adj_close,dividends,stock_splits,source; membership intervals; no_trade_days; exit_gaps",
+      "access": "Публичные файлы и код; весь parquet не скачивался",
+      "license": "GitHub API license=null; README прямо говорит о включении CRSP, Tiingo, WIKI, Yahoo. Право перераспространения исходных лицензируемых данных не установлено.",
+      "role": "Исследовательский кандидат на аудит, не допущенный основной бесплатный источник",
+      "critical_caveat": "Авторские заявления о полноте/проверках не являются нашими проверками. Pre-1996 не содержит OHLCV. Нельзя просто назвать весь архив open data или гарантированно пригодным.",
+      "evidence": "README + API metadata; результат чужого аудита не воспроизводился"
+    },
+    {
+      "id": "C10",
+      "name": "Kaggle: S&P 500 Holdings and Weights (09/30/2000-2024)",
+      "url": "https://www.kaggle.com/datasets/devaangbarthwal/s-and-p-500-holdings-and-weights-spy-2000-2024",
+      "refs": [
+        "turn50view0"
+      ],
+      "coverage_claimed": "2000-09-30 — 2024, годовые holdings SPY из annual reports (вторичная карточка)",
+      "fields": "Company, Weight, Ticker; Weight в процентах. Нет CUSIP/ISIN, filing timestamp или точной as_of даты.",
+      "access": "Реально бесплатно получены Kaggle API metadata и ZIP без регистрации. ZIP 185600 байт, 26 CSV.",
+      "license": "Авторская метка Kaggle CC0: Public Domain; не доказывает права на все исходные фондовые данные.",
+      "role": "Годовые holdings/weights anchors с 2000 года; пригодны для сверки названий/весов после восстановления исходного отчёта и ID. Не готовые inputs для price join.",
+      "critical_caveat": "Обнаружена серьёзная подмена исторических тикеров преемниками: в 2000 EMC -> DELL, Sun Microsystems -> ORCL, WorldCom -> VZ; в 2025 и Alphabet Class A, и Class C помечены GOOG. Прямой join по Ticker делает некорректный бэктест. Только годовые снимки, даты публикации отсутствуют; авторские заявления о survivorship-free точности не приняты.",
+      "evidence": "Реально скачаны metadata/ZIP, программно прочитаны все 26 CSV, проверены состав полей, числа строк/суммы и повторные тикеры. Веса по первичным annual reports не сверялись.",
+      "coverage_observed": "В скачанном ZIP 26 CSV: 2000.csv–2025.csv (название/описание отстаёт от файлов); только год в имени, точная дата каждого снимка внутри CSV отсутствует.",
+      "sha256": "5e352524d173054a193ce60b19c1fea479f3ca55f03bab052ef1c39d88d66c73"
+    }
+  ],
+  "companion_code": {
+    "name": "talsan/ishares",
+    "url": "https://github.com/talsan/ishares",
+    "refs": [
+      "turn24view0"
+    ],
+    "status": "Это scraper/ETL, не независимый датасет. Заявляет historical holdings с 2006; прочитан easy_downloader.py. Старый официальный endpoint в проверке вернул HTTP 200 с HTML вместо JSON. Нельзя считать автоматическую догрузку работающей без адаптации. Конкретная latest-holdings.csv ссылка с официальной страницы работает, но добавление исторического asOfDate=20170131 возвращает текущий Nov 12 2026. Пропуск 2017 этим не закрыт.",
+    "license": "GitHub API license=null; не исполнять весь сторонний код автоматически"
+  },
+  "definitions": [
+    "Top-100 компаний S&P500 на момент t не совпадает с сегодняшним top-100 и не совпадает с S&P100: в S&P100 есть критерий listed options и sector balance.",
+    "Ранг компаний требует агрегировать классы акций по историческому issuer_id; ранг торгуемых lines — другая постановка. После выбора 100 компаний ещё требуется правило выбора/взвешивания классов.",
+    "После перехода на float adjustment веса не восстанавливаются одним price*total_shares: нужен index share count/IWF. Первичная методология даёт IWF=available_float_shares/total_shares. Переход в 2005 и изменения multiple classes в 2015 учитывать по историческим правилам.",
+    "as_of_date, effective_at, announced_at, filed_at, available_at и downloaded_at — разные даты. Поздно поданный фондовый отчёт нельзя применять на дату его портфеля.",
+    "Пересечение участников с наличием современных Yahoo цен снова создаёт смещение выживших; membership сам по себе его не устраняет.",
+    "Пропуски весов или исчезнувшие бумаги нельзя устранять будущими значениями, переименованием по нынешнему тикеру без ID либо продажей по последней наблюдённой цене без проверки торгуемости.",
+    "Годовой адаптивный VaR дополнительно требует согласованной политики отбора future universe; нельзя подавать модели внутри синтетического сценария будущие фактические веса 2027 года. Данные дают историю для моделирования, а не готовые будущие траектории состава."
+  ],
+  "papers": [
+    {
+      "name": "Boni, Leslie (2017). Using Free Internet Data to Estimate S&P 500 Constituents and Weights",
+      "url": "https://jfedweb.org/issues/AFE/open/AFE2017.pdf",
+      "refs": [
+        "turn1view3",
+        "turn4view1"
+      ],
+      "location": "Печатные страницы 120–136; PDF страницы с индексом 123–139",
+      "reuse": "Методика и SAS-код, но не пригодная полная PIT панель",
+      "reason": "Авторы восстанавливают прошлое из текущего состава/весов, используют Yahoo и отраслевые ETF для отсутствующих наблюдений. Для учебного attribution допустима явно названная оценка, для основного исполнения индивидуальных акций/исторического top100 нашей ВКР недопустимая замена. Совпадение агрегированного индекса не доказывает корректность каждой акции."
+    },
+    {
+      "name": "Lee & Kang (2020), Effectively training neural networks for stock index prediction",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0230635",
+      "code_url": "https://github.com/lee-jinho/IndexPrediction/",
+      "refs": [
+        "turn18view0",
+        "turn43view2",
+        "turn43view0"
+      ],
+      "coverage": "1996–2018; тест 2006–2018",
+      "reuse": "В GitHub реально есть Data/Test/.../Weights.txt, inputX.txt/inputY.txt; tree проверен API. Это преобразованные входы, не проверенная полная market/event panel; лицензия и mapping требуют проверки.",
+      "reason": "Статья называет Yahoo/Norgate, а раздел Data — Siblis для исторических весов; прямо ограничивает выбор компаниями с доступными данными в январе 2018. Открытость статьи не делает лицензируемые данные бесплатно переиспользуемыми и не исправляет selection bias."
+    }
+  ],
+  "not_free": [
+    {
+      "name": "Norgate Platinum/Diamond",
+      "url": "https://norgatedata.com/data-content-tables.php",
+      "refs": [
+        "turn21search3",
+        "turn21search5",
+        "turn21search7"
+      ],
+      "reason": "Индексная membership history только по платной подписке; по FAQ сырые экспортированные данные удаляются после окончания подписки; не рекомендовать бесплатный trial как долговечный архив."
+    },
+    {
+      "name": "CRSP / WRDS",
+      "url": "https://www.crsp.org/research/",
+      "refs": [
+        "turn21search0",
+        "turn21search1"
+      ],
+      "reason": "Подписка и data license; институт может дать доступ без личной оплаты, но это не открытая общедоступная база. Наличие чужого CRSP export на GitHub не подтверждает права reuse."
+    },
+    {
+      "name": "Persistfolio historical cohort",
+      "url": "https://www.persistfolio.com/datasets/historical-cohort",
+      "refs": [
+        "turn12search2"
+      ],
+      "reason": "Автор в публичном сообщении подтверждает продажу полной базы; свободен только sample. Не включать в нулевой бюджет как полный источник."
+    },
+    {
+      "name": "pierrebrunelle/sp500-historical-constituents",
+      "url": "https://github.com/pierrebrunelle/sp500-historical-constituents",
+      "refs": [
+        "turn0search14",
+        "turn48search6"
+      ],
+      "reason": "Публичные monthly membership 2016–2026, но поле weights = 100/N (equal weight), это НЕ исторические cap weights; не подходит для ранжирования top100."
+    }
+  ],
+  "local_checks": {
+    "directory": "/workspace/scratch/bc5c30f14ab4/constituents_checks",
+    "files": [
+      "20061031.csv",
+      "20081231.csv",
+      "20201231.csv",
+      "20261023.csv",
+      "riazarbi_tree.json"
+    ],
+    "scope": "Проверены лишь четыре содержательных снимка и полнота календарных месяцев по именам файлов, не вся база и не правильность данных по первичным документам",
+    "ivv_snapshots": [
+      {
+        "date": "2006-10-31",
+        "all_rows": 501,
+        "equity_rows": 500,
+        "weight_sum_all_pct": 99.92135,
+        "top100_security_weight_pct": 64.864878,
+        "rank100": "BNI",
+        "rank101": "VIAB",
+        "missing_isin_equities": 4,
+        "sha256": "e02f957091f320827b42654b3ecdd144094479facaf8c80de91c49622f685bf8"
+      },
+      {
+        "date": "2008-12-31",
+        "all_rows": 501,
+        "equity_rows": 500,
+        "weight_sum_all_pct": 99.723604,
+        "top100_security_weight_pct": 68.549283,
+        "rank100": "GENZ",
+        "rank101": "DELL",
+        "sha256": "9b9a537a52d8a30d80e9aacc636718ff773ee889ff96041fd176193f04811ab4"
+      },
+      {
+        "date": "2020-12-31",
+        "all_rows": 510,
+        "equity_rows": 506,
+        "weight_sum_all_pct": 99.99999,
+        "top100_security_weight_pct": 69.42245,
+        "rank100": "ATVI",
+        "rank101": "CB",
+        "sha256": "d37822e234b3be818010b212e5c81d70a95fbc3c82c16a92ff284a5c0eb36da1"
+      },
+      {
+        "date": "2026-10-23",
+        "all_rows": 508,
+        "equity_rows": 504,
+        "weight_sum_all_pct": 99.99988,
+        "top100_security_weight_pct": 75.1909,
+        "rank100": "BKNG",
+        "rank101": "MDT",
+        "sha256": "4aacfc4b379071bdfce4ace6b946cde28d206e884d8e3dcf4f906db811d9f698"
+      }
+    ],
+    "kaggle_annual_audit_file": "/workspace/scratch/bc5c30f14ab4/constituents_checks/kaggle_spy_audit.json",
+    "official_endpoint_checks": [
+      {
+        "url": "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf/1467271812596.ajax?fileType=json&tab=all&asOfDate=20061031",
+        "result": "HTTP200, header application/json, body HTML; JSON parse failed"
+      },
+      {
+        "url": "https://www.blackrock.com/us/individual/products/239726/ishares-core-s-p-500-etf/latest-holdings.csv",
+        "result": "HTTP200 CSV, 95899 bytes, internal date Nov 11 2026; observed current schema includes Type/Market Weight/Notional Weight"
+      },
+      {
+        "url": "https://www.blackrock.com/us/individual/products/239726/ishares-core-s-p-500-etf/latest-holdings.csv?asOfDate=20170131",
+        "result": "HTTP200 CSV, 95890 bytes, internal date Nov 12 2026; requested historical date ignored, not a valid 2017 snapshot"
+      }
+    ]
+  }
+}

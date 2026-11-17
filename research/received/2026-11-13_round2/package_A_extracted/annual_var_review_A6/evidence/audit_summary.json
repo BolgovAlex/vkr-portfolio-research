@@ -1,0 +1,66 @@
+{
+  "review_kind": "internal_reproducible_audit_not_independent_external_review",
+  "code_version": "0.1.1",
+  "tests": {
+    "tests_run": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "successful": true,
+    "seconds": 0.06022712999947544,
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "scope": "synthetic accounting, causal access, completed labels, joint generation, Monte Carlo inference"
+  },
+  "checks": [
+    {
+      "area": "fixed_C_and_T",
+      "status": "passed_after_cash_split_fix",
+      "evidence": "tests/test_audit_accounting.py; tests/test_audit_causality.py"
+    },
+    {
+      "area": "causal_information",
+      "status": "passed_for_supplied_fresh_factories",
+      "evidence": "tests/test_audit_causality.py"
+    },
+    {
+      "area": "actual_training_trading_policy",
+      "status": "matches_toy_refit_or_frozen_specification_not_research_pipeline",
+      "evidence": "results/example_trace.json"
+    },
+    {
+      "area": "units_and_return_types",
+      "status": "consistent_for_synthetic_price_gross_returns",
+      "evidence": "README_RU.txt"
+    },
+    {
+      "area": "loss_sign_and_quantile",
+      "status": "passed_after_ecdf_rank_boundary_fix",
+      "evidence": "tests/test_audit_statistics.py"
+    },
+    {
+      "area": "dependence",
+      "status": "joint_rows_preserved_temporal_covariance_attenuated",
+      "evidence": "tests/test_audit_statistics.py"
+    },
+    {
+      "area": "fees_and_self_financing",
+      "status": "passed_after_weight_and_total_scale_fixes",
+      "evidence": "tests/test_audit_accounting.py"
+    },
+    {
+      "area": "annual_var_recursion",
+      "status": "absent_in_supplied_policies_and_driver",
+      "evidence": "annual_risk/policies.py; run_demo.py"
+    },
+    {
+      "area": "reproducibility",
+      "status": "original_and_corrected_full_runs_verified",
+      "evidence": "evidence/a5_reproduction_comparison.json; evidence/a6_final_vs_a5_comparison.json"
+    }
+  ],
+  "full_strategy_runtime": "not measured",
+  "real_market_observations_used": 0
+}

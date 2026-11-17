@@ -1,0 +1,329 @@
+АУДИТ ПЕРЕНОСИМЫХ ПАКЕТОВ ВКР
+Дата: 2026-11-13. База относительных путей: /workspace/scratch/bc5c30f14ab4
+
+Назначение: сохранить результаты исследования, код, очередь сбора, измерения и проверки для продолжения работы. Этот аудит не утверждает, что собран полноценный рынок, восстановлена вся история S&P 500 или выполнен бэктест. Исходники не изменялись. Новых сетевых запросов и загрузок в рамках данного аудита не было.
+
+Проверено непосредственно: состав двух starter ZIP, размеры, SHA-256 внешних файлов, CRC всех их членов, контрольные суммы внутренних манифестов, таблицы и количества строк двух вложенных SQLite, структуры первых JSON-каталогов и различия выбранных версий. Для больших раздельных CVM ZIP прочитан центральный каталог; полное повторное чтение всех 600+ MB не выполнялось. Их количественные итоги ниже взяты из уже существующих подробных проверенных манифестов сбора.
+
+1. КАНОНИЧЕСКИЕ НЕБОЛЬШИЕ ДОСТАВЛЕННЫЕ ФАЙЛЫ
+
+В core следует включить восемь сохраненных файлов из handoff_work/canonical/ без изменения их байтов: три пары DOCX/PDF и два starter ZIP. Это канонический источник для упаковки handoff; локальные PDF-рендеры в deliverables/ не использовать вместо сохраненных PDF. Их точные имена, размеры и SHA-256 заново рассчитаны по handoff_work/canonical/ и приведены в приложении A. Суммарно 12 142 186 байт до нового внешнего сжатия. Не нужно превращать внутренние извлечения текста, рендеры страниц или старые промежуточные ZIP в дополнительные канонические отчеты.
+
+Канонический большой CVM-корпус хранится отдельно в двух доставках:
+- deliverables/VKR_CVM_DFP_2010_2026.zip: 176 676 548 байт, 17 исходных годовых ZIP, годы 2010–2026.
+- deliverables/VKR_CVM_ITR_2011_2026.zip: 429 233 788 байт, 16 исходных годовых ZIP, годы 2011–2026.
+Каждая доставка содержит ежегодные ZIP и только три вспомогательных файла: manifest.json, README_RU.txt, LICENSES_AND_ATTRIBUTION.txt. Исполняемого сборщика внутри нет.
+
+ИСКЛЮЧИТЬ из канонических материалов и core:
+- deliverables/VKR_CVM_Brazil_Fundamentals_2010_2026.zip;
+- CVM_Brazil_Fundamentals_2010_2026.zip.
+Это старый единый архив объемом 605 962 461 байт, замененный раздельными DFP/ITR. Также global_cvm_bulk/delivery_audit.json относится к старой монолитной доставке; использовать его только как явно помеченный исторический аудит, не как текущий указатель доставки.
+
+2. VKR_Data_Collection_Starter_2026.zip: ЧТО ДЕЙСТВИТЕЛЬНО ВНУТРИ
+
+17 файлов, сумма несжатых членов 1 795 503 байта. CRC всех членов пройден. checksums.sha256 перечисляет 16 остальных файлов: все SHA-256 совпали.
+
+Главные материалы:
+- collection_universe.jsonl — 1 209 строк и 1 209 уникальных строк-тикеров из исторических снимков состава. Это очередь для разрешения идентичностей, а не готовый список однозначных бумаг/эмитентов.
+- expanded_catalog.json — 41 карточка следующего этапа: U01–U02, H01–H14, E01–E10, F01–F15. Перекрывается с первым и глобальным этапом.
+- previous_catalog_45.json — точная побайтная копия локального report_catalog.json; название файла отражает 45 resources, но внутри дополнительно есть 5 exclusions и 3 frameworks.
+- data_dictionary.json — шесть разделов словаря полей будущего набора.
+- schema.sql — проект целевой рыночной схемы. Это НЕ схема фактически заполненного starter_registry.sqlite.
+- provenance.json и восемь файлов audits/ — происхождение и результаты выполненных проверок. Упоминание local_path означает путь исходной исследовательской среды, а не обещание наличия файла внутри ZIP.
+- starter_registry.sqlite — заполненный исследовательский реестр: collection_targets=1209, source_registry=41, dataset_audits=8, field_dictionary=6, package_metadata=4. PRAGMA integrity_check=ok. Пять таблиц, включая служебную metadata; в README фраза «четыре таблицы реестра» не считает metadata.
+
+Во всех 1 209 строках очереди identity_verified=false, target_price_panel_verified=false, fundamental_panel_verified=false. Нельзя превращать 982 точных совпадения с текущим справочником Tiingo, 227 несовпадений и 214 поздних начал метаданных в доказательство наличия исторических баров. Первое/последнее наблюдение в снимках состава не являются автоматически датами входа/выхода. Последний снимок источника 2026-08-18 не равен составу индекса на дату исследования 2026-11-13.
+
+В ZIP НЕТ: Python-сборщика всей очереди, панели дневных цен, полного реестра корпоративных событий, PIT fundamental panel, обучения моделей или результатов бэктеста. Нет универсальной лицензии на данные всех описанных источников. Условия каждого источника остаются самостоятельными.
+
+3. VKR_Global_Data_Starter_2026.zip: ЧТО ДЕЙСТВИТЕЛЬНО ВНУТРИ
+
+30 файлов, сумма несжатых членов 12 873 805 байт. CRC всех членов пройден. package_manifest.json содержит 29 других файлов; размеры и SHA-256 всех 29 совпали. Сам манифест закономерно не хеширует себя.
+
+Каталог и исследование:
+- catalog/source_catalog.json — 48 карточек: R01–R15 (РФ), G01–G18 (глобальные fundamentals), GP01–GP15 (цены, идентичности, классификации и хранение). В research_catalog.sqlite сохранено 143 URL.
+- research/russia.json, research/world_fundamentals.json, research/prices_identifiers_storage.json — материалы соответствующих веток, очищенные от части непереносимых служебных полей.
+- research_catalog.sqlite — sources=48, source_urls=143, fund_snapshots=6, pilot_facts=15, capacity_scenarios=4; PRAGMA integrity_check=ok. Это исследовательский каталог и небольшие пилоты, не заполненная целевая финансовая база.
+
+Схема и ML:
+- feature_dictionary.json — 67 спецификаций признаков, а не 67 готовых заполненных временных рядов. Группы: 14 рыночных признаков акций, 22 финансовых, 10 оценочных, 4 контекстных, 8 общих фондовых, 3 для фондов акций, 3 для облигационных и 3 для денежных фондов. Есть формулы, входы, единицы, ограничения и PIT-оговорки.
+- target_schema.sql — пример пустой совместимой с SQLite схемы из 21 таблицы, не полный ETL. Raw financials/цены/веса/FX/labels сохраняют decimal/string через TEXT. REAL используется для числовых признаков; SQLite REAL — binary64, а float32 для модельной матрицы реализуется отдельно. Побайтно совпадает с текущим global_work/target_schema.sql; словарь также совпадает со своим текущим локальным оригиналом.
+- Таблицы: data_sources, issuers, securities, listings, identifier_aliases, security_relationships, filings, fundamental_facts, prices, corporate_actions, corporate_action_legs, industry_taxonomies, industry_assignments, instrument_observations, fx_rates, fund_holding_snapshots, fund_holdings, feature_definitions, features, target_definitions, targets.
+
+Два исполняемых офлайн-инструмента внутри:
+- capacity/storage_estimator.py — standard library Python, воспроизводит проектную арифметику четырех capacity-сценариев. Вход capacity/default_config.json; результаты capacity/storage_estimates.json и sensitivity_1000_metrics_6_versions.json. Это оценка объема при заданных предположениях, не аудит найденного покрытия. Сценарии мира уже включают США и РФ; строки не складываются.
+- inspect_open_samples.py — standard library Python, читает два включенных открытых образца и выводит диагностические сведения. Не является глобальным сборщиком.
+
+Примеры офлайн-запуска после распаковки из каталога пакета:
+python inspect_open_samples.py
+python capacity/storage_estimator.py --config capacity/default_config.json --output capacity/recalculated.json
+Они приведены как интерфейс сохраненного кода; новый запуск в этом инвентаризационном аудите не выполнялся.
+
+Фактические малые данные:
+- pilots/normalized_long_facts.jsonl — 15 вручную проверенных фактов MOEX IFRS FY2020. Decimal сохраняется строкой. published_date есть, точного published_time нет; available_at остается null, задана политика следующей торговой сессии. Это пилот, не готовая PIT-панель.
+- pilots/russian_financial_extracts.json и pilots/russian_funds_snapshot.json — небольшие фактические извлечения и шесть фондовых снимков. Снимок состава, опубликованный позднее даты holdings, должен становиться доступным по публикации; комиссии не следует дважды вычитать из NAV.
+- third_party/cvm_dfp_2010.zip — неизмененный официальный годовой ZIP CVM, 8 900 829 байт.
+- third_party/twse_eps_current.json — неизмененный текущий JSON TWSE, 286 388 байт, 766 строк за 2026 Q3. Не историческая панель.
+- audits/ содержит 9 измерительных случаев storage_measurements.json, результаты CVM/TWSE/арифметических проверок, полный CVM bulk manifest и сводки раздельных доставок. Файл аудита может описывать данные, не вложенные в этот небольшой ZIP.
+
+Лицензии:
+- LICENSES_AND_ATTRIBUTION.txt и third_party/provenance_and_licenses.json сохраняют отдельные сведения о двух включенных исходных наборах.
+- CVM: Open Database License 1.0, https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp ; https://opendatacommons.org/licenses/odbl/1-0/ .
+- TWSE: Taiwan Open Government Data License 1.0, https://data.gov.tw/dataset/20756 ; https://data.gov.tw/license .
+- Права на другие исходные массивы не возникают из наличия карточек, ссылок, открытого кода или небольших исследовательских извлечений. Полные файлы Yahoo/defeatbeta/iShares/российских отчетов в starter не вложены.
+
+4. ПЕРВЫЙ ЭТАП: ДОПОЛНИТЕЛЬНЫЕ МАШИННЫЕ МАТЕРИАЛЫ
+
+Да, стоит включить отдельный supplement первого этапа, поскольку отдельного первого starter не было. Однако report_catalog.json уже сохранен внутри второго по хронологии отчета / первого starter как previous_catalog_45.json. Дополнительная внешняя копия удобна для общего индекса, но является дублем, а не новым исследованием.
+
+Точные структуры:
+A) report_catalog.json — объект с ключами as_of, resources, exclusions, frameworks.
+   resources: 45 объектов; exclusions: 5; frameworks: 3.
+   Поля карточки: id, name, coverage, fields, access, license, limitations, role, verification, next, urls.
+   IDs: U01–U08, M01–M12, R01–R16, L01–L09; отдельно X01–X05, F01–F03.
+   Канонический текст карточек первого этапа брать именно отсюда.
+
+B) report_literature_cards.json — объект с ключами research_date, language, source_file, verification_note, datasets, frameworks, papers, three_caveats, editorial_note.
+   datasets: 9 объектов L01–L09; frameworks: 3 F01–F03; papers: 15 P01–P15; three_caveats: 3 строки.
+   Поля papers: id, paper, dataset_ids, data, suitability, bias, urls.
+   Девять dataset-карточек и три framework-карточки в основном дублируют report_catalog; 15 литературных карточек полезны как отдельный supplement. Число papers не следует прибавлять к числу датасетов.
+
+C) research_papers.json — объект с ключами research_date, scope, verification_status, datasets, supervisor_papers_and_negative_results, recommended_priorities, internal_review_block.
+   datasets: 12 записей P-D01–P-D12; supervisor_papers_and_negative_results: 4; recommended_priorities: 5 строк; internal_review_block: объект из 4 ключей operation, outcome, exact_reason, note.
+   Поля первой datasets-карточки: id, name, kind, paper, urls, source_refs, coverage, fields, access, license, fit, fatal_limitations, verification_note, next_step.
+   Это исходное исследование и отрицательные результаты, не 12 дополнительно скачанных массивов. P-D01 прямо описывает одну коллекцию из шести benchmark-панелей, а не шесть независимых поставщиков. Служебные source_refs относятся к поисковой сессии; переносимые указатели — точные URL и сохраненные идентификаторы статей.
+
+ВАЖНЫЕ РАЗЛИЧИЯ ВЕРСИЙ; исходники этим аудитом не менялись:
+1) report_literature_cards.json / L03 содержит более грубую фразу «отфильтрована по торговле в течение всего периода». В report_catalog.json уже исправлено на «по наличию торгов более чем в 98% дней всего периода». Использовать уточненный канон.
+2) L06 в report_catalog дополнен: yyyymm — сигнал на конец месяца для доходности следующего периода; авторские задержки не заменяют реестр первоначальных публикаций. В старом литературном тексте дополнения нет. Не перезаписывать карточку каталога более старым текстом при объединении.
+3) Упакованный research/prices_identifiers_storage.json намеренно отличается от локального global_prices_storage_research.json: из локального исходника удален старый массив из трех сценариев, вместо него добавлены capacity_model_reference='../capacity/default_config.json' и примечание о четырех текущих сценариях. Для переносимого core главным считать исправленный файл из starter. Не возвращать старый список трех сценариев из исходника.
+4) В упакованный research/world_fundamentals.json добавлен bulk_collection_reference='../audits/cvm_bulk_manifest.json'. Остальные отличия от локального оригинала — удаленные служебные поля. Версия russia.json совпадает с локальным исходником после такой очистки.
+
+Общий индекс источников должен сохранять разные пространства ID, например stage1:U01, expansion:U01, global:R01. Рядом: original_id, stage, record_type, source_file, source_urls, verification_level, canonical_alias и note. Сумма 45+41+48 — число карточек трех каталогов, не число уникальных датасетов. Совпадение URL/поставщика не доказывает идентичность версии данных, а разные ID не доказывают независимость данных. X-кандидаты и frameworks отделять от реально доступных данных. Карточки литературы связывать с исходными ID; не порождать новые наборы только из-за нескольких публикаций.
+
+5. ПОЛЕЗНЫЕ ЛОКАЛЬНЫЕ МАТЕРИАЛЫ, НЕ ВОШЕДШИЕ В STARTER
+
+5.1. Сохранить в core как приоритетные исходники / evidence, с точными относительными путями:
+- global_cvm_bulk/collect_cvm_bulk.py — действительный код скачивания и проверки 33 исходных CVM ZIP; стандартная библиотека, SHA-256, предел бюджета, полный разбор CSV, CRC при чтении членов до конца, счетчики, min/max дат и версий.
+- global_cvm_bulk/preflight.json — очередь 17 DFP + 16 ITR с проверенными именами/URL/годами/оценками размеров; необходимый вход сборщика.
+- global_cvm_bulk/bulk_summary.json — выполненные агрегированные метрики, включая union CNPJ. Подробный global_cvm_bulk/manifest.json уже целиком присутствует в global starter как audits/cvm_bulk_manifest.json; внешнюю копию можно хранить как удобный alias с тем же хешем.
+- global_cvm_bulk/LICENSES_AND_ATTRIBUTION.txt — атрибуция и условия большого CVM-корпуса; есть и в раздельных доставках, но полезна рядом с кодом.
+- global_price_checks/measure_storage.py — собственно код выполненного бенчмарка; в starter есть результаты, но нет этого кода.
+- prices_samples/verification.json, prices_samples/kaggle_verification.json, prices_samples/kaggle_verification2.json — проверка первичных образцов/доступов первого этапа; не заменять отрицательные или ограниченные результаты обещанием полного покрытия.
+- constituents_checks/kaggle_spy_audit.json и constituents_checks/kaggle_spy_metadata.json — дополнительные свидетельства о выбранных holdings/составе; карточки и описание не эквивалентны скачанному полному набору.
+- report_literature_cards.json и research_papers.json — литературный supplement с оговорками версии из раздела 4.
+
+5.2. Уже упакованы или в основном упакованы; не выдавать за новые данные при дублировании:
+- expansion_work/collection_universe.jsonl, expansion_work/expanded_catalog.json, expansion_work/universe_audit.json и expansion_work/sec_sample_audit.json — первые два представлены непосредственно, аудиты под именами audits/membership_metadata.json и audits/sec_apple.json в первом starter.
+- expansion_fundamental_samples/verification.json -> первый starter/audits/sec_bulk_2009.json.
+- expansion_history_checks/nyse_audit.json -> audits/yale_nyse.json; individual_files_audit.json -> audits/historical_files.json; french_be_parsed_audit.json -> audits/french_book_equity.json.
+- expansion_price_checks/defeatbeta_audit.json -> audits/defeatbeta_splits.json; download_checks.json -> audits/price_metadata_downloads.json.
+- global_price_checks/storage_measurements.json побайтно уже внутри global starter/audits/storage_measurements.json.
+- global_work/storage_estimator.py, storage_estimates.json, feature_dictionary.json, target_schema.sql, inspect_open_samples.py представлены внутри global starter. Если вынести в core для удобного запуска, указать источник и сверить хеш.
+- global_work/cvm_split_deliveries.json, global_cvm_bulk/manifest.json и сводки CVM уже упакованы; абсолютные local paths следует понимать как provenance, не как действующие переносимые ссылки.
+
+5.3. Дополнительный исследовательский supplement при сохранении полного контекста:
+- research_constituents.json, research_prices.json, research_prices_ru.json, report_universe_cards.json;
+- expansion_prices_scale.json, expansion_fundamentals.json, expansion_history.json, expansion_history_provenance.json;
+- expansion_price_checks/tiingo_membership_metadata_overlap.json, defeatbeta_spec.json, kaggle_jakewright_metadata.json, kaggle_jakewright_filelist.json;
+- global_work/root_evidence.json; global_price_checks/new_downloads.json, additional_downloads.json, financedatabase_small_samples.json, financedatabase_files.json, financedatabase_equities_tree.json;
+- global_ru_checks/download_manifest.json и последующие download_manifest*.json, sample_summary.json, additional_audit.json, cbr_bank_audit.json, cbr_fund_xlsx_audit.json;
+- global_fundamentals_samples/audit.json, cvm_version_audit.json, twse_eps_audit.json.
+Ряд этих результатов уже отражен в вложенных research JSON/аудитах. Хранить как исходные свидетельства с происхождением, а не прибавлять к числу наборов. Точные существующие файлы и размеры отобранных кандидатов перечислены в приложении C.
+
+5.4. Код сборки отчетов и пакетов можно сохранить как source archive, но это не готовая команда полного воспроизведения в чистом окружении:
+- build_report.py, report_root_content.py, report_sections.py;
+- build_expansion.py, expansion_body.py, build_expansion_bundle.py, expansion_history_build.py;
+- build_global_report.py, global_work/report_body.py, build_global_bundle.py, build_global_fundamentals_research.py;
+- global_price_checks/build_feature_dictionary.py, global_price_checks/build_research.py;
+- tmp/build_expansion_prices.py, tmp/clean_expansion_prices.py.
+Их зависимости, входные JSON и локальные пути надо сохранить/документировать. Старый builder может перезаписать итоговую правку при повторном запуске; наличие кода не доказывает идентичную воспроизводимую сборку всех последних доставленных байтов.
+
+6. ПЕРЕНОСИМОСТЬ КОДА: КОНКРЕТНЫЕ ОГРАНИЧЕНИЯ
+
+CVM collector:
+- ROOT определяется относительно __file__, нужен preflight.json в том же каталоге.
+- DFP 2010 копируется из ROOT.parent/global_fundamentals_samples/cvm_dfp_2010.zip, предварительно проверяется заданный SHA-256. В переносимом core такого пути по умолчанию нет; исходный ZIP доступен внутри global starter и DFP-доставки. Не обещать запуск без подготовки этого пути или отдельной адаптации копии кода.
+- main() формирует новую state/manifest; код не является resumable downloader и не пропускает автоматически уже скачанные остальные архивы. Повторный запуск выполняет новые сетевые загрузки. Наличие сохраненной очереди не означает наличие resume-логики.
+- Заданы 4 download-потока, 2 audit-процесса, 60 секунд timeout, ноль автоматических retry, общий бюджет 1.5 GB и предел файла 150 MB. Эти настройки относятся к выполненному проходу 2026-11-13, не к универсальной гарантии будущего доступа.
+- global_cvm_bulk/package_cvm_bulk.py создает ROOT.parent/CVM_Brazil_Fundamentals_2010_2026.zip и изменяет сопутствующие сводки. Сохранить только под явной меткой legacy source; не объявлять каноническим упаковщиком. Самостоятельного сохраненного split-packager Python при просмотре имен локальных файлов не найдено. Для дальнейшей воспроизводимости раздельной DFP/ITR доставки полезно отдельно сохранить код финального разделения либо четкий manifest-driven алгоритм; это новая задача, не выполненная данным аудитом.
+
+Storage benchmark:
+- global_price_checks/measure_storage.py содержит абсолютный ROOT и sys.path на tmp/expansion_pydeps. Требует duckdb, pandas, numpy; не является переносимым standard-library-only скриптом.
+- Выполненные результаты: DuckDB 2.0.0, CSV UTF-8 с заголовком, Parquet ZSTD level 3, row_group_size 122880, одиночные файлы с накладными расходами заголовков/схемы. Девять измерительных случаев отдельно помечают actual и synthetic.
+- Реальные входы: prices_samples/eodhd_aapl.response и expansion_work/apple_companyfacts.json; они НЕ включены в два starter ZIP. URL и provenance сохранены в измерениях/проверках. Не включать полные сторонние raw-файлы автоматически без оценки условий повторного распространения.
+- Синтетический benchmark воспроизводим по сохраненному коду и seed; его нельзя маркировать реальным мировым покрытием. Малый одноэмитентный факт-файл сильно сжимается и не обосновывает такой же коэффициент для всей мировой базы.
+- В benchmark числовые financial values могут быть преобразованы в DOUBLE для сравнения размера. Это не должно изменять целевое правило хранения исходных financial values как точных decimal/string.
+- Не переносить tmp/expansion_pydeps, vendored библиотеки, кеши, временные parquet/csv и рендеры как обязательный core. Сохранить исходник, версии и ограничения; переустановку зависимостей решать в новой среде.
+
+7. CVM: ЧТО ПОДТВЕРЖДАЮТ СОХРАНЕННЫЕ АУДИТЫ
+
+Выполненный сбор: 33 годовых ZIP, 603 412 743 байта исходных ZIP, 15 574 447 771 байт несжатых членов, 608 CSV; 67 014 765 финансовых числовых строк; 1 225 уникальных CNPJ по объединению двух семейств. DFP: 17 039 234 финансовых строк, 1 219 CNPJ; ITR: 49 975 531 строка, 1 217 CNPJ. Counts CNPJ между семействами пересекаются; их нельзя складывать.
+
+Это объем записей официальных форм и счетов, включая разные статьи, отчетности, консолидации, сравнительные периоды и версии. Не количество независимых кварталов, торгуемых бумаг или компаний с ценовыми рядами. Архивы отражают состояние сервера на момент загрузки; наличие отчетного периода не доказывает первоначальную историческую доступность чисел. 2026 год неполный.
+
+DFP 2010 дублируется внутри global starter и DFP-доставки. Общее логическое хранилище должно учитывать его по одному content hash, иначе возникнет двойной счет данных и размера.
+
+8. РЕКОМЕНДУЕМАЯ СТРУКТУРА CORE И МИНИМАЛЬНЫЕ ПРИЕМОЧНЫЕ ПРОВЕРКИ
+
+- delivered/: восемь канонических небольших файлов из handoff_work/canonical/, перечисленных в приложении A; копировать именно эти байты.
+- supplement/stage1/: report_catalog.json (явный alias вложенного previous_catalog_45), report_literature_cards.json, research_papers.json, выбранные первичные аудиты первого этапа.
+- code/ и evidence/: CVM collector/preflight, код benchmark, необходимые малые аудиты и метрики; источник каждого файла и его статус переносимости описаны выше. Уже упакованные файлы можно адресовать архивным путем, а не бесконтрольно дублировать.
+- source_index.json: stage-qualified ID, URL, record_type, уровень проверки, alias/overlap, каноническая версия; не единый недоказанный счетчик «уникальных датасетов».
+- external_deliveries.json: только две канонические CVM доставки, размеры, SHA-256 и соответствующие манифесты; большой raw не вкладывать в core.
+- README/handoff: что реально получено, какие ключи/API не настроены, какие очереди еще предстоит выполнять, как запустить два офлайн-инструмента, какие скрипты являются legacy/source-only, последовательность продолжения ВКР.
+- LICENSES_AND_ATTRIBUTION: отдельно собственный код/текст, исходные данные с установленными условиями и описания нераспространяемых внешних данных. Не назначать единую лицензию чужим массивам по факту упаковки каталога.
+- manifest/checksums: relative_path, bytes, sha256, kind, origin, canonical_or_alias, tested_level. Сверить хеши восьми доставленных файлов и обеих больших внешних доставок перед публикацией core.
+
+Финальная смысловая приемка: очередь по историческим тикерам не становится investable universe; metadata совпадения не становятся ценовым покрытием; пустая схема не становится заполненной базой; спецификации признаков не становятся ML-матрицей; скрипт оценки объема не становится измерением реально собранного мира; CVM current amended archive не становится автоматически PIT; наличие статей/репозитория не дает права на чужие raw-данные; отсутствие терминальной выплаты или события не заполняется нулем. Для бэктеста отдельно нужны dated identity mapping, жизненный цикл инструмента, prices/volume/events, доступность версий fundamentals, dated sectors/holdings и проверенная номинальная учетная книга.
+
+ПРИЛОЖЕНИЕ A. ВОСЕМЬ КАНОНИЧЕСКИХ НЕБОЛЬШИХ ФАЙЛОВ
+
+Источник: handoff_work/canonical/. Размеры и SHA-256 рассчитаны непосредственно по этим сохраненным файлам 2026-11-13. Три PDF отличаются байтовой упаковкой от локальных render-файлов в deliverables/; все три DOCX и оба starter ZIP побайтно совпадают с прежними проверенными экземплярами. Поэтому результаты проверки содержимого starter остаются применимы. Повторный визуальный аудит PDF в рамках этой замены хешей не выполнялся.
+
+handoff_work/canonical/VKR_Free_Datasets_1990_2026.docx
+bytes=107169; sha256=c92322b01ce1e45642d3f8eefd7a234feec44902b253f99bd90438a1892116d9
+handoff_work/canonical/VKR_Free_Datasets_1990_2026.pdf
+bytes=773112; sha256=5c4e3a15bcf392b533fa80cc5219aa3d89b6c9d18e6fbb4b0b005b398ba6edd8
+handoff_work/canonical/VKR_Expanded_Data_Research_2026.docx
+bytes=95139; sha256=1dafb9a98834a8cad0a05665c55711480ebb225ec2a3852d7487384a5a28d99e
+handoff_work/canonical/VKR_Expanded_Data_Research_2026.pdf
+bytes=630705; sha256=66b946fcc562dab2f146bbcb7f006ab1485a479cc232933028c4bf14caeb9a88
+handoff_work/canonical/VKR_Data_Collection_Starter_2026.zip
+bytes=212374; sha256=39c30212f90824d72c1f97580c248b0a9ecae10d35b3df5afe9dce9331dbe5ca
+handoff_work/canonical/VKR_Russia_World_ML_Data_2026.docx
+bytes=109657; sha256=affc81d875c7578f9cfc7953a42d72acb8547a6482576a182a2ef34e4caa6fbb
+handoff_work/canonical/VKR_Russia_World_ML_Data_2026.pdf
+bytes=804030; sha256=1e2e4dc71df3b282140653780b8f3eef0353e2fd1d4d2b024c49a2aa52ca747f
+handoff_work/canonical/VKR_Global_Data_Starter_2026.zip
+bytes=9410000; sha256=9b9e64ffc7df2b1978556f640f8b6c1dea3dc24f698ea1150e001b8b995d0887
+
+Сумма восьми файлов: 12142186 bytes (12 142 186 байт), до внешнего сжатия core.
+
+ПРИЛОЖЕНИЕ B. ПОЛНЫЙ СПИСОК ЧЛЕНОВ ДВУХ STARTER ZIP
+
+VKR_Data_Collection_Starter_2026.zip
+VKR_Data_Collection_Starter_2026/README.txt | 5238 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/defeatbeta_splits.json | 1812 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/french_book_equity.json | 390 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/historical_files.json | 5409 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/membership_metadata.json | 591 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/price_metadata_downloads.json | 1523 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/sec_apple.json | 2172 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/sec_bulk_2009.json | 10785 bytes uncompressed
+VKR_Data_Collection_Starter_2026/audits/yale_nyse.json | 633 bytes uncompressed
+VKR_Data_Collection_Starter_2026/checksums.sha256 | 1441 bytes uncompressed
+VKR_Data_Collection_Starter_2026/collection_universe.jsonl | 822989 bytes uncompressed
+VKR_Data_Collection_Starter_2026/data_dictionary.json | 9533 bytes uncompressed
+VKR_Data_Collection_Starter_2026/expanded_catalog.json | 146175 bytes uncompressed
+VKR_Data_Collection_Starter_2026/previous_catalog_45.json | 105535 bytes uncompressed
+VKR_Data_Collection_Starter_2026/provenance.json | 18293 bytes uncompressed
+VKR_Data_Collection_Starter_2026/schema.sql | 3528 bytes uncompressed
+VKR_Data_Collection_Starter_2026/starter_registry.sqlite | 659456 bytes uncompressed
+
+VKR_Global_Data_Starter_2026.zip
+VKR_Global_Data_Starter_2026/LICENSES_AND_ATTRIBUTION.txt | 2600 bytes uncompressed
+VKR_Global_Data_Starter_2026/README.txt | 9883 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/audit.json | 28811 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/catalog_checks.json | 774 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/cvm_bulk_manifest.json | 2476963 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/cvm_collection_summary.json | 1985 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/cvm_split_deliveries.json | 853 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/cvm_version_audit.json | 1456 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/russian_arithmetic.json | 313 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/storage_measurements.json | 113832 bytes uncompressed
+VKR_Global_Data_Starter_2026/audits/twse_eps_audit.json | 1614 bytes uncompressed
+VKR_Global_Data_Starter_2026/capacity/default_config.json | 3898 bytes uncompressed
+VKR_Global_Data_Starter_2026/capacity/sensitivity_1000_metrics_6_versions.json | 10625 bytes uncompressed
+VKR_Global_Data_Starter_2026/capacity/storage_estimates.json | 10602 bytes uncompressed
+VKR_Global_Data_Starter_2026/capacity/storage_estimator.py | 7311 bytes uncompressed
+VKR_Global_Data_Starter_2026/catalog/source_catalog.json | 120616 bytes uncompressed
+VKR_Global_Data_Starter_2026/feature_dictionary.json | 91838 bytes uncompressed
+VKR_Global_Data_Starter_2026/inspect_open_samples.py | 2184 bytes uncompressed
+VKR_Global_Data_Starter_2026/package_manifest.json | 4936 bytes uncompressed
+VKR_Global_Data_Starter_2026/pilots/normalized_long_facts.jsonl | 10848 bytes uncompressed
+VKR_Global_Data_Starter_2026/pilots/russian_financial_extracts.json | 4313 bytes uncompressed
+VKR_Global_Data_Starter_2026/pilots/russian_funds_snapshot.json | 19371 bytes uncompressed
+VKR_Global_Data_Starter_2026/research/prices_identifiers_storage.json | 188487 bytes uncompressed
+VKR_Global_Data_Starter_2026/research/russia.json | 118352 bytes uncompressed
+VKR_Global_Data_Starter_2026/research/world_fundamentals.json | 106642 bytes uncompressed
+VKR_Global_Data_Starter_2026/research_catalog.sqlite | 331776 bytes uncompressed
+VKR_Global_Data_Starter_2026/target_schema.sql | 14356 bytes uncompressed
+VKR_Global_Data_Starter_2026/third_party/cvm_dfp_2010.zip | 8900829 bytes uncompressed
+VKR_Global_Data_Starter_2026/third_party/provenance_and_licenses.json | 1349 bytes uncompressed
+VKR_Global_Data_Starter_2026/third_party/twse_eps_current.json | 286388 bytes uncompressed
+
+ПРИЛОЖЕНИЕ C. ВЫБРАННЫЕ ЛОКАЛЬНЫЕ КАНДИДАТЫ ДЛЯ CORE/SUPPLEMENT
+Статус включения следует читать по разделам 4–6. Список не утверждает, что все перечисленное отсутствует внутри starter.
+
+report_catalog.json | 105535 bytes
+report_literature_cards.json | 45046 bytes
+research_papers.json | 36945 bytes
+research_constituents.json | 28186 bytes
+research_prices.json | 26681 bytes
+research_prices_ru.json | 33396 bytes
+report_universe_cards.json | 22465 bytes
+prices_samples/verification.json | 5658 bytes
+prices_samples/kaggle_verification.json | 4648 bytes
+prices_samples/kaggle_verification2.json | 6530 bytes
+constituents_checks/kaggle_spy_audit.json | 23654 bytes
+constituents_checks/kaggle_spy_metadata.json | 14325 bytes
+expansion_prices_scale.json | 61275 bytes
+expansion_fundamentals.json | 94751 bytes
+expansion_history.json | 52957 bytes
+expansion_history_provenance.json | 18074 bytes
+expansion_work/universe_audit.json | 591 bytes
+expansion_work/sec_sample_audit.json | 2172 bytes
+expansion_price_checks/tiingo_membership_metadata_overlap.json | 3091 bytes
+expansion_price_checks/defeatbeta_spec.json | 6115 bytes
+expansion_price_checks/kaggle_jakewright_metadata.json | 9371 bytes
+expansion_price_checks/kaggle_jakewright_filelist.json | 789 bytes
+global_cvm_bulk/collect_cvm_bulk.py | 17151 bytes
+global_cvm_bulk/preflight.json | 13442 bytes
+global_cvm_bulk/manifest.json | 2476963 bytes
+global_cvm_bulk/bulk_summary.json | 2266 bytes
+global_cvm_bulk/LICENSES_AND_ATTRIBUTION.txt | 3372 bytes
+global_cvm_bulk/package_cvm_bulk.py | 13121 bytes
+global_price_checks/measure_storage.py | 7524 bytes
+global_price_checks/storage_measurements.json | 113832 bytes
+global_price_checks/build_feature_dictionary.py | 37982 bytes
+global_price_checks/build_research.py | 29634 bytes
+global_price_checks/new_downloads.json | 2353 bytes
+global_price_checks/additional_downloads.json | 18804 bytes
+global_price_checks/financedatabase_small_samples.json | 4785 bytes
+global_price_checks/financedatabase_files.json | 5635 bytes
+global_price_checks/financedatabase_equities_tree.json | 76897 bytes
+global_work/root_evidence.json | 1992 bytes
+global_work/cvm_split_deliveries.json | 1025 bytes
+global_work/cvm_split/DFP/manifest.json | 1254963 bytes
+global_work/cvm_split/ITR/manifest.json | 1224463 bytes
+global_fundamentals_samples/audit.json | 28811 bytes
+global_fundamentals_samples/cvm_version_audit.json | 1456 bytes
+global_fundamentals_samples/twse_eps_audit.json | 1614 bytes
+global_ru_checks/sample_summary.json | 1139 bytes
+global_ru_checks/additional_audit.json | 1076 bytes
+global_ru_checks/cbr_bank_audit.json | 4767 bytes
+global_ru_checks/cbr_fund_xlsx_audit.json | 116725 bytes
+build_report.py | 24664 bytes
+report_root_content.py | 73256 bytes
+report_sections.py | 31502 bytes
+build_expansion.py | 23178 bytes
+expansion_body.py | 60089 bytes
+build_expansion_bundle.py | 16856 bytes
+expansion_history_build.py | 39551 bytes
+build_global_report.py | 36854 bytes
+global_work/report_body.py | 58773 bytes
+build_global_bundle.py | 10268 bytes
+build_global_fundamentals_research.py | 73300 bytes
+tmp/build_expansion_prices.py | 48340 bytes
+tmp/clean_expansion_prices.py | 16064 bytes
+global_ru_checks/download_manifest.json | 8749 bytes
+global_ru_checks/download_manifest_2.json | 9746 bytes
+global_ru_checks/download_manifest_3.json | 1840 bytes
+global_ru_checks/download_manifest_4.json | 1975 bytes
+global_ru_checks/download_manifest_5.json | 410 bytes
+
+SHA-256 ключевых JSON первого этапа:
+report_catalog.json: 0dc0718e030b44750e842d2cd9698f4ed0c5cefca251c764abab6db310f46d69
+report_literature_cards.json: fa7ae8f4ce9eb2ae02fdf83c96e614bd2faf5e6a98bb8e15f6f152a2aa0d03b4
+research_papers.json: 4e18b2b527a30d93e1dacd70c98ac417d1a7f993a70e07f418ee8600b56fd237

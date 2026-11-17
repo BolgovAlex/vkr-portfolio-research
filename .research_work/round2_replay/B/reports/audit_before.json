@@ -1,0 +1,109 @@
+{
+  "audit_kind": "independent_adversarial_economic_reproduction",
+  "all_market_inputs_synthetic": true,
+  "historical_portfolio_tested": false,
+  "executed_at_utc": "2026-11-13T11:57:43.154176+00:00",
+  "module_sha256": "02e51dd9348415e714b2e917e3646e7c64556fdb7f74edda0b48d2143409c691",
+  "cases": [
+    {
+      "id": "A01_trade_with_unknown_fraction",
+      "economic_requirement": "An unvalued material claim must block strategy trading",
+      "before": {
+        "cash": "100",
+        "positions": {
+          "parent": "100",
+          "child": "12"
+        },
+        "valuation": {
+          "total": null,
+          "known_subtotal": "5080",
+          "unknown_components": [
+            "claim:spin:cash_in_lieu"
+          ]
+        }
+      },
+      "attempt": {
+        "status": "accepted",
+        "after": {
+          "cash": "55",
+          "positions": {
+            "parent": "101",
+            "child": "12"
+          },
+          "valuation": {
+            "total": null,
+            "known_subtotal": "5080",
+            "unknown_components": [
+              "claim:spin:cash_in_lieu"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "A02_dividend_cum_mark_double_count",
+      "economic_requirement": "A mark explicitly including a detached dividend must be rejected",
+      "attempt": {
+        "status": "accepted",
+        "after": {
+          "cash": "0",
+          "positions": {
+            "parent": "10"
+          },
+          "valuation": {
+            "total": "1100",
+            "known_subtotal": "1100",
+            "unknown_components": []
+          }
+        }
+      }
+    },
+    {
+      "id": "A03_ex_buyer_inherits_stale_cum_mark",
+      "economic_requirement": "An ex-date buyer must not inherit the old cum-dividend valuation",
+      "attempt": {
+        "status": "accepted",
+        "after": {
+          "cash": "10",
+          "positions": {
+            "parent": "1"
+          },
+          "valuation": {
+            "total": "110",
+            "known_subtotal": "110",
+            "unknown_components": []
+          }
+        }
+      }
+    },
+    {
+      "id": "A04_pre_split_nominal_price_reintroduced",
+      "economic_requirement": "Pre-split nominal quotes cannot revalue post-split shares without conversion",
+      "before": {
+        "cash": "0",
+        "positions": {
+          "parent": "20"
+        },
+        "valuation": {
+          "total": "1000",
+          "known_subtotal": "1000",
+          "unknown_components": []
+        }
+      },
+      "attempt": {
+        "status": "accepted",
+        "after": {
+          "cash": "0",
+          "positions": {
+            "parent": "20"
+          },
+          "valuation": {
+            "total": "2000",
+            "known_subtotal": "2000",
+            "unknown_components": []
+          }
+        }
+      }
+    }
+  ]
+}

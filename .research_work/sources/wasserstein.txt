@@ -1,0 +1,638 @@
+
+===== PAGE 1 =====
+Wasserstein-Kelly Portfolios: A Robust Data-Driven Solution to
+Optimize Portfolio Growth
+Jonathan Yu-Meng Li
+Telfer School of Management
+University of Ottawa
+Ottawa, Ontario, Canada K1N 6N5
+February 28, 2023
+We introduce a robust variant of the Kelly portfolio optimization model, called the Wasserstein-
+Kelly portfolio optimization. Our model, taking a Wasserstein distributionally robust optimization
+(DRO) formulation, addresses the fundamental issue of estimation error in Kelly portfolio opti-
+mization by deﬁning a “ball” of distributions close to the empirical return distribution using the
+Wasserstein metric and seeking a robust log-optimal portfolio against the worst-case distribution
+from the Wasserstein ball. Enhancing the Kelly portfolio using Wasserstein DRO is a natural
+step to take, given many successful applications of the latter in areas such as machine learning for
+generating robust data-driven solutions. However, naive application of Wasserstein DRO to the
+growth-optimal portfolio problem can lead to several issues, which we resolve through careful mod-
+elling. Our proposed model is both practically motivated and eﬃciently solvable as a convex pro-
+gram. Using empirical ﬁnancial data, our numerical study demonstrates that the Wasserstein-Kelly
+portfolio can outperform the Kelly portfolio in out-of-sample testing across multiple performance
+metrics and exhibits greater stability.
+1 Introduction
+The Kelly strategy, developed by John Kelly in 1956 (Kelly (1956)), has been inﬂuential in
+portfolio management. Originally designed to maximize cumulative wealth in repeated betting
+games, it has later been extended to determine the optimal allocation of an investor’s capital to
+each investment at every time point, with the goal of maximizing the portfolio’s expected growth
+0The author would like to thank Bob Barmish for bringing to the author’s attention the question of how Wasserstein
+DRO may be applied to the Kelly portfolio problem, which inspired the research presented in this paper.
+1
+arXiv:2302.13979v1  [q-fin.PM]  27 Feb 2023
+===== PAGE 2 =====
+rate in the long run (Latan´ e (1959)). Various studies (Kelly (1956), Breiman (1961), Algoet and
+Cover (1988)) have demonstrated that a portfolio invested according to the Kelly strategy can
+outperform any other portfolio in the long run with certainty. Remarkably, this strategy requires
+only solving a single-period portfolio optimization problem to determine the optimal allocation of
+capital for the entire investment horizon, making it a myopic strategy. The portfolio optimization
+problem maximizes the expected logarithmic growth of the portfolio over a single time period,
+and it can be solved numerically through convex optimization techniques (Boyd and Vandenberghe
+(2004)).
+The Kelly strategy assumes that investors have complete knowledge of the joint asset return
+distribution. However, in reality, the return distribution is not observable. One way to implement
+the Kelly strategy is to assume the functional form of the asset return distribution and calibrate
+it using historical data. However, this approach suﬀers from misspeciﬁcation bias. Several studies
+(Michaud (1989), Best and Grauer (1991), and Chopra and Ziemba (1993)) have shown that port-
+folios optimized based on a misspeciﬁed return distribution can perform poorly in out-of-sample
+testing. An alternative approach, which is fully data-driven, is to apply directly the empirical return
+distribution constructed from historical returns. This approach avoids the bias; however it raises
+the issue of over-ﬁtting to historical samples, which can still lead to poor out-of-sample performance.
+Recent studies (Rujeerapaiboon et al. (2016), Sun and Boyd (2018), Hsieh (2022)) have focused on
+studying the Kelly strategy from a distributionally robust optimization (DRO) perspective, which
+oﬀers a more robust solution to handle the uncertainty of asset return distribution.
+The central idea behind DRO is to account for uncertainty in the data-generating distribution
+by constructing an ambiguity set of distributions that can include the data-generating distribu-
+tion with high conﬁdence. A robust solution is obtained by optimizing against the worst-case
+distribution in the ambiguity set. Rujeerapaiboon et al. (2016) studied the problem of robust
+growth-optimal portfolio by applying an ambiguity set constructed from the ﬁrst two moments of
+asset returns. Their solution is robust against any distribution with the same ﬁrst two moments as
+those estimated from historical returns but may be overly conservative as it does not incorporate
+any other distributional information beyond the ﬁrst two moments. Recent studies by Sun and
+Boyd (2018) and Hsieh (2022) have taken a data-driven approach to DRO by deﬁning an ambigu-
+ity set that shares the same support as the empirical return distribution but with uncertain mass
+probabilities. Sun and Boyd (2018) used two probability metrics, f-divergence and Wasserstein
+distance, to measure the distance between two discrete distributions with the same support. They
+deﬁned the distributions in an ambiguity set as any distribution that is within a certain distance
+from the empirical distribution according to the probability metrics. This approach is data-driven
+in that one can reduce the distance parameter as more samples become available and the empirical
+distribution becomes increasingly accurate, causing the ambiguity set to converge asymptotically
+to the data-generating distribution.
+The approach taken by Sun and Boyd (2018) has a signiﬁcant limitation that it only applies
+2
+===== PAGE 3 =====
+to distributions with ﬁnite support. As asset return distributions are continuous by nature, the
+ambiguity sets used in their approach would not be able to contain the true asset return distribu-
+tion. This could be a concern for investors who are worried about extreme events that may cause
+assets to deviate signiﬁcantly from their historical performances. However, recent developments in
+DRO have addressed this limitation by using the Wasserstein metric to deﬁne an ambiguity set,
+known as the Wasserstein ball, applicable to both discrete and continuous distributions. Speciﬁ-
+cally, Esfahani and Kuhn (2018) showed that distributionally robust optimization problems with
+Wasserstein balls, now known as Wasserstein DRO, can be solved eﬃciently as convex programs for
+many optimization problems and enjoy ﬁnite-sample performance guarantees. Further research has
+explored other advantages of Wasserstein DRO, such as generalization bounds and regularization
+eﬀects, as demonstrated in recent studies by Gao (2022) and Wu et al. (2022).
+Our paper demonstrates how Wasserstein DRO can be applied to solve the Kelly portfolio
+optimization problem, resulting in a Kelly portfolio that is driven by return data but protected
+against overﬁtting. We note that a naive application of Wasserstein DRO to the Kelly portfolio
+problem, by deﬁning an ambiguity set for the distribution of simple returns, as done in earlier works
+(Rujeerapaiboon et al. (2016), Sun and Boyd (2018), Hsieh (2022)), would lead to an inadequate
+model that provides no meaningful solutions. The key to successfully applying Wasserstein DRO
+to the Kelly portfolio problem, as shown in this paper, is to deﬁne a Wasserstein ball for the
+primary source of uncertainty - the distribution of log-returns. This choice is well-justiﬁed from
+the perspective of ﬁnancial modelling but has been less explored in the application of DRO to
+portfolio optimization. Our approach leads to a novel Wasserstein DRO model, the Wasserstein-
+Kelly portfolio optimization model, which not only better captures the asymmetrical nature of
+asset return distribution but also admits reformulation as a ﬁnite-dimensional convex program.
+This reformulation can be eﬃciently solved using oﬀ-the-shelf solvers. We demonstrate in Section
+3 how Wasserstein-Kelly portfolios diversify the Kelly portfolios and present the results of an
+extensive set of experiments using data from the S&P500. Our results show that the Wasserstein-
+Kelly portfolio can outperform the Kelly portfolio across multiple performance metrics and exhibit
+greater stability.
+2 Wasserstein-Kelly Portfolio
+2.1 Kelly Strategy
+In this section, we start by introducing the basic setup of multi-period investing and the
+growth-optimal portfolio problem, which is a key concept in the Kelly strategy. Given a ﬁnancial
+market with n assets, we denote the prices of these assets at some future time t∈{ 1,...T} by a
+3
+===== PAGE 4 =====
+random vector ⃗St := (St,1,...,S t,n) and their respective simple returns by ⃗Rt := (Rt,1,...,R t,n), i.e.
+Rt,i = St,i−St−1,iSt−1,i , t= 1,...,T, i = 1,...,n.
+At each time point t, investors can adjust the distribution of their wealth among n diﬀerent as-
+sets through portfolio rebalancing. This involves determining the percentage of their portfolio to
+allocate to each asset. We denote this decision by a wealth allocation vector wt = (wt,1,...,w t,n),
+which is non-negative and summed up to 1. For convenience, we write wt ∈W , where W :={
+w∈ Rn|⃗1⊤w = 1, w> 0} .
+A portfolio strategy refers to all the decisions {wt}Tt=1 that should be made over time, which
+can depend on the market information available at the time of each decision. Assuming that the
+initial capital of investors is one, we can calculate the ﬁnal portfolio value at time T for a strategy
+by
+VT =
+T∏
+t=1
+(
+1 +⃗R⊤t wt
+)
+.
+The growth rate of the portfolio is deﬁned as the natural logarithm of the geometric mean of the
+absolute returns, i.e.
+γT = log
+T
+vuu√ T∏
+t=1
+(
+1 +⃗R⊤t wt
+)
+= 1T T∑t=1 log(1 +⃗R⊤t wt).
+The objective of the growth-optimal portfolio problem is to identify a strategy that maxi-
+mizes the portfolio’s growth rate. One natural class of strategies that can be considered is the
+constant proportions strategies, where investors determine the optimal composition of the portfolio
+to maintain throughout the entire investment horizon. These strategies can be reduced to setting
+the portfolio composition to a ﬁxed value w∈W that remains constant over the entire investment
+horizon, i.e. wt =w,∀t. Following the strong law of large numbers, the growth rate of the portfolio
+for any constant proportions strategy in the long run would satisfy
+lim
+T→∞
+γT = E
+[
+log
+(
+1 +⃗R⊤t w)], (2.1)
+under the assumption that the simple returns ⃗Rt are white noise, i.e. mutually independent and
+identically distributed.
+By exploiting this fact, Kelly identiﬁed that the optimal constant proportion strategy that
+maximizes the asymptotic growth rate of the portfolio, under the white noise assumption, can be
+obtained simply by maximizing the right-hand-side of (2.1), i.e.
+max
+w∈W
+E
+[
+log
+(
+1 +⃗R⊤w)]. (2.2)
+Here, ⃗R is a random vector sharing the same distribution as any⃗Rt. The Kelly strategy is essentially
+solving the above single-period Kelly portfolio optimization model, which is a convex optimization
+problem (Boyd and Vandenberghe (2004)).
+4
+===== PAGE 5 =====
+2.2 Wasserstein-Kelly Portfolio Optimization
+The Kelly strategy assumes that investors know the probability distribution of asset returns,
+denoted by ⃗R∼FR, which is required to solve the problem (2.2). However, in practice, investors
+typically only have access to a ﬁnite set of sample returns denoted by ˆR1,..., ˆRN. To apply the
+Kelly strategy, a simple approach is to use the empirical distribution
+ˆFR := 1N N∑j=1δ ˆRj,
+where δ is the delta function, to replace FR and instead solve an empirical version of (2.2), given
+by
+max
+w∈W
+1
+N
+N∑
+j=1
+log
+(
+1 + ˆR⊤j w). (2.3)
+While this approach, also known as sample average approximation (SAA), is fully data-driven and
+does not require assumptions about the distributional form ofFR, its major limitation is well known
+– it is sensitive to sampling errors and suﬀers from the issue of overﬁtting.
+We demonstrate in this section how the method of Wasserstein distributionally robust opti-
+mization (DRO) can be applied to overcome this limitation. As preliminaries, we recall ﬁrst the
+deﬁnition of the type-p Wasserstein metric and Wasserstein ball.
+Deﬁnition 2.1. Given any two distributions F1 and F2, the type-p Wasserstein metric is deﬁned
+by
+dp(F1,F 2) := infΠ
+{
+(E [||ξ1−ξ2||p])1/p
+⏐⏐⏐⏐⏐ Π is a joint distribution of ξ1and ξ2with marginals F1 and F2, respectively.},
+for any p∈ [1,∞).
+The type-p Wasserstein metric can be applied to build a set of distributions, i.e. the Wasser-
+stein ball, that include any distribution similar to the empirical distribution. Suppose that ˆξ1,..., ˆξN
+represent N random samples drawn from a general ﬁnite-dimensional random vector ξ∼ Fξ and
+let ˆF := 1N∑Nj=1δˆξj denote the empirical distribution. The type- p Wasserstein ball is deﬁned by
+Bp(ε) :=
+{
+F
+⏐⏐⏐dp(F, ˆF ) ⩽ε},
+where ε > 0 is the radius of the ball, i.e. the maximum distance between any distribution in
+the ball and the empirical distribution. The application of the type- p Wasserstein ball to capture
+the uncertainty of the data-generating distribution Fξ is supported by the following statistical
+guarantees.
+Theorem 2.1. (Fournier and Guillin (2015)) Let ˆξ1,..., ˆξN be N samples drawn independently
+from a distribution Fξ and PN denote the distribution that governs the distribution of the inde-
+pendent samples. Assuming that the distribution ξ ∼ Fξ is a light-tailed distribution such that
+5
+===== PAGE 6 =====
+E[exp(||ξ||α)]<∞ for some α>p , p > 1, then for any ε > 0,
+PN
+[
+dp(Fξ, ˆF )>ε
+]
+⩽hp(ε)
+for some hp : R+→ R+ that decreases to zero at an exponential rate in ε.
+Wasserstein DRO refers to an optimization formulation that seeks to generate a robust solution
+by optimizing against the worst-case distribution from the type- p Wasserstein ball. One natural,
+yet naive, attempt to applying Wasserstein DRO to the Kelly portfolio optimization problem is to
+build the type-p Wasserstein ball for the distribution of simple returns FR, i.e.
+Bp(ε) :=
+{
+F
+⏐⏐⏐dp(F, ˆFR) ⩽ε}.
+This leads to the following Wasserstein DRO formulation of the Kelly portfolio optimization prob-
+lem:
+max
+w∈W
+inf
+FR∈Bp(ε)
+EFR
+[
+log(1 +⃗R⊤w)]. (2.4)
+Upon closer examination of the above Wasserstein DRO problem, several issues with the model
+become apparent. Firstly, the support of a distribution FR from the Wasserstein ball, i.e. FR∈B p,
+may be unbounded. This means that the absolute return 1 + ⃗R⊤w may be negative, rendering it
+incompatible with the domain of the logarithmic function. Secondly, even if a constraint is imposed
+to limit the support of distributions FR to be non-negative, the inner minimization problem, which
+is the worst-case expectation problem, is generally unbounded, even when the radius ε is small.
+Thirdly, and perhaps most importantly, it is questionable whether the uncertainty of simple returns
+is the true primary source of uncertainty for the random behaviour of asset prices.
+Wasserstein-Kelly portfolio optimization model
+It turns out that all the aforementioned issues can be resolved by focusing instead on the
+distribution of the log-returns, i.e.
+rt = ln StSt−1.
+This is actually aligned with how the random behavior of stock prices is commonly modeled in the ﬁ-
+nance literature. We denote the log-returns ofn assets by⃗ rt := (rt,1,...,r t,n) =
+(
+ln St,1St−1,1,..., ln St,nSt−1,n
+)
+.
+Note that the absolute return of the portfolio can be written as
+1 +⃗R⊤t w = exp (⃗ rt)⊤w,
+where exp (⃗ rt) := (exp (rt,1),..., exp (rt,n)).
+Now, let ˆr1,..., ˆrN represent N samples of log-returns and ˆFr := 1N∑Nj=1δˆrj denote the em-
+pirical distribution of log-returns. We can build the type- p Wasserstein ball for the distribution of
+log-returns, i.e.
+Bp(ε) :=
+{
+F
+⏐⏐⏐dp(F, ˆFr) ⩽ε},
+6
+===== PAGE 7 =====
+and consider the following Wasserstein DRO formulation of the Kelly portfolio optimization prob-
+lem:
+max
+w∈W
+inf
+Fr∈Bp(ε)
+EFr
+[
+log
+(
+exp (⃗ r)⊤w)]. (2.5)
+The above model, referred to as Wasserstein-Kelly portfolio optimization model, is a novel
+Wasserstein DRO formulation that has not appeared in the literature of Wasserstein DRO. Our
+choice of modelling the uncertainty of the log-return distribution, leading to the introduction of
+the exponential terms to the objective function in (2.5), turns to be critical also from a computa-
+tion perspective. It allows for converting the problem to a more tractable optimization problem.
+Speciﬁcally, it “convexiﬁes” the objective function with respect to the variable ⃗ r, enabling a fur-
+ther reformulation of the model into a ﬁnite-dimensional convex program, which can be solved via
+oﬀ-the-shelf solvers. We defer the proof of the following reformulation result to the appendix.
+Proposition 2.2. The Wasserstein-Kelly portfolio optimization model (2.5) can be solved via the
+following convex optimization program:
+max
+w∈W,v(j)>0,λ>0
+1
+N
+N∑
+j=1
+(
+ˆr⊤j v(j)− (p− 1)p−( pp−1 )λ||v(j)λ || pp−1∗ + n∑i=1v(j)i log( wiv(j)i ))−λεp, (2.6)
+wherew∈ Rn,ν (j)∈ Rn,λ∈ R , and||·||∗ denotes the dual norm of the norm ||·|| . For p = 1, the
+program is equivalent to
+max
+w∈W,v(j)>0,λ>||v(j)||∗
+1
+N
+N∑
+j=1
+(
+ˆr⊤j v(j) +
+n∑
+i=1
+v(j)i log
+(
+wi
+v(j)i
+))
+−λε.
+3 Numerical Studies
+In this section, we evaluate the eﬀectiveness of the Wasserstein-Kelly portfolio optimization
+model by comparing it to the Kelly portfolio using historical ﬁnancial data from the stocks listed
+in the S&P500 index between 2019/01/01 and 2023/02/20. We ﬁrst demonstrate the impact of the
+radius-size parameter on portfolio diversiﬁcation using a ﬁxed set of stocks, and then assess the
+out-of-sample performance of the two portfolios across a large number of randomly selected stocks
+from the indices. Throughout our numerical studies, we use the Wasserstein-Kelly model based on
+the type-2 Wasserstein metric (i.e., p=2), which is a natural choice if one assumes the distribution
+of log-return has ﬁnite ﬁrst and second moments. Both models are implemented using the python
+package CVXPY.
+3.1 Diversiﬁcation Eﬀects
+We investigate the impact of varying the radius parameter, ε, on the composition of the
+Wasserstein-Kelly portfolio. We set ε as a multiple of the average log-return, denoted by ¯R, across
+7
+===== PAGE 8 =====
+all assets, speciﬁcally ε = δ· ¯R, where δ is a proportion parameter that determines the size of ε
+relative to ¯R. For example, choosing δ = 0.1 corresponds to allowing for a 10% perturbation to
+the historical returns. We present the prices of ten stocks used in this section in Figure 1, while
+Figure 2 shows the changes in portfolio composition for a range of δ values. Increasing δ results
+in greater portfolio diversiﬁcation, as illustrated in Figure 2, and the portfolio converges to the
+1/N portfolio in the limit. This showcases how the Wasserstein-Kelly portfolio achieves robustness
+through diversiﬁcation and how it relates to the Kelly portfolio and 1/N portfolio, which represent
+the two extremes. Note that the Wasserstein-Kelly portfolios presented in Figure 2 are optimized
+using the ﬁrst 252 days data in Figure 1.
+Figure 1: The stock prices of the ten stocks
+Figure 2: The impact of varying the proportion parameter δ on the composition of the Wasserstein-
+Kelly portfolio
+8
+===== PAGE 9 =====
+3.2 Out-of-Sample Performances
+In this section, we conduct experiments to compare the out-of-sample performances of the
+Kelly portfolio and the Wasserstein-Kelly portfolio. We randomly select 10 stocks from the S&P500
+and compute the Kelly portfolio and the Wasserstein-Kelly portfolio using historical data from the
+year of 2019 (252 trading days). We then evaluate their out-of-sample performance using data from
+2020/01/01 to 2023/02/20. This process is repeated 1000 times with diﬀerent randomly selected
+assets for portfolio optimization. We report results for the Kelly portfolio and four Wasserstein-
+Kelly portfolios with δ set to 0.1, 0.2, 0.3, 0.4.
+We present visual representations of portfolio values over the out-of-sample period 2020/01/01-
+2023/02/20 for both Kelly and Wasserstein-Kelly portfolios in Figures 3-6. Each ﬁgure compares
+the Kelly portfolio against the Wasserstein-Kelly portfolio with a diﬀerent δ value. The bold lines
+represent the average of portfolio values over 1000 trajectories (each corresponding to a randomly
+selected set of 10 stocks used to build the portfolio), while the shaded regions depict the standard
+deviation of the portfolio values over these trajectories. Boxplots in Figure 7 provide detailed
+statistics, including annualized return, volatility, Sharpe ratio, maximum drawdown, and log of
+ﬁnal portfolio value.
+Our results indicate that the Wasserstein-Kelly portfolios exhibit a more stable evolution
+of portfolio values than the Kelly portfolio. The standard deviation (indicated by the shaded
+region) of the former is always less than that of the latter, with larger δ values leading to more
+stable performance. Additionally, the Wasserstein-Kelly portfolio outperforms the Kelly portfolio
+across all important performance metrics, including annualized returns, volatility, Sharpe ratio,
+maximum drawdown, and log of ﬁnal portfolio value. Notably, the boxplots of the Wasserstein-
+Kelly portfolio “shrink” as the value of δ increases, demonstrating how increasing robustness can
+reduce performance uncertainty.
+9
+===== PAGE 10 =====
+Figure 3: The evolution of portfolio values for the Kelly portfolio and the Wasserstein-Kelly port-
+folio with δ = 0.1 over the period 2020/01/01-2023/02/20 (bold: average, shaded: standard devia-
+tion).
+Figure 4: The evolution of portfolio values for the Kelly portfolio and the Wasserstein-Kelly port-
+folio with δ = 0.2 over the period 2020/01/01-2023/02/20 (bold: average, shaded: standard devia-
+tion).
+10
+===== PAGE 11 =====
+Figure 5: The evolution of portfolio values for the Kelly portfolio and the Wasserstein-Kelly port-
+folio with δ = 0.3 over the period 2020/01/01-2023/02/20 (bold: average, shaded: standard devia-
+tion).
+Figure 6: The evolution of portfolio values for the Kelly portfolio and the Wasserstein-Kelly port-
+folio with δ = 0.4 over the period 2020/01/01-2023/02/20 (bold: average, shaded: standard devia-
+tion).
+11
+===== PAGE 12 =====
+Figure 7: Boxplots of Kelly and Wasserstein-Kelly portfolios for various performance metrics: each
+subplot summarizes the performance of a portfolio based on 1000 randomly selected stocks. Perfor-
+mance metrics include annualized returns, annualized volatility, Sharpe ratio, maximum drawdown,
+log of portfolio value (at the end of investment horizon), and δ = 0 corresponds to the Kelly port-
+folio, while δ = 0.1, 0.2, 0.3, 0.4 correspond to the Wasserstein-Kelly portfolios. The green triangle
+indicates the average performance.
+4 Conclusion
+In this paper, we introduce the Wasserstein-Kelly portfolio optimization model, which lever-
+ages a novel Wasserstein DRO formulation to enhance the Kelly portfolio. Our study underscores
+the importance of careful modelling in applying the Wasserstein DRO to the Kelly portfolio opti-
+mization problem. By utilizing the Wasserstein ball to model the uncertainty of log-return distribu-
+tion, we arrive at a model that is both practically well-motivated and computationally eﬃcient. Our
+numerical study demonstrates that the Wasserstein-Kelly portfolio is a promising alternative to the
+Kelly portfolio, particularly for investors concerned about the volatility of the Kelly portfolio and
+the noise in historical data. Overall, our ﬁndings highlight the potential of the Wasserstein-Kelly
+portfolio as a valuable tool in portfolio optimization.
+12
+===== PAGE 13 =====
+5 Appendix
+Proof of Proposition 2.2
+Proof. The optimization problem (2.5) can be written as
+max
+w∈W
+inf
+Π,Fr
+∫
+log
+( n∑
+i=1
+eriwi
+)
+dFr
+s.t.
+∫
+||r−r′||pdΠ ⩽εp
+Π is a joint distribution of r and r′
+with marginals Fr and ˆFr, respectively.
+By the strong duality result of Wasserstein DRO (see e.g., Gao and Kleywegt (2016))), the inner
+minimization problem can be equivalently formulated as the following maximization problem
+sup
+λ>0
+∫ [
+inf
+r∈Rn
+{
+log
+( n∑
+i=1
+eriwi
+)
++λ||r−r′||p
+}]
+dFr′−λεp
+= sup
+λ>0
+1
+N
+N∑
+j=1
+[
+inf
+r∈Rn
+{
+log
+( n∑
+i=1
+eriwi
+)
++λ||r− ˆrj||p
+}]
+−λεp. (5.1)
+We focus ﬁrst on the reformulation of the inner minimization problem, i.e.
+inf
+r∈Rn
+{
+log
+( n∑
+i=1
+eriwi
+)
++λ||r− ˆrj||p
+}
+. (5.2)
+Note that given any w∈W and λ > 0, both the term
+f(r) := log
+( n∑
+i=1
+eriwi
+)
+(5.3)
+and the term
+g(r) :=λ||r− ˆrj||p (5.4)
+are convex functions. We can thus apply the Fenchel duality theorem to the problem (5.2), giving
+us
+inf
+r∈Rn
+f(r) +g(r)
+= max
+v
+−f∗(v)−g∗(−v) (5.5)
+where f∗ and g∗ denote the convex conjugates of f and g respectively.
+The convex conjugate functionsf∗ andg∗ can be obtained by applying the deﬁnition and rules
+of convex conjugate. For brevity, we omit the details of the derivation.
+13
+===== PAGE 14 =====
+f∗(v) =−
+n∑
+i=1
+vi· log
+(wi
+vi
+)
+, v >0,
+g∗(v) =λh∗(vλ), λ> 0,
+where h∗ is the convex conjugate of ||r− ˆrj||p, which is
+h∗(z) = ˆr⊤j z + 1q·pq−1·||z||q∗ (5.6)
+and q is the conjugate exponent to p, i.e., q = pp−1.
+Substituting these convex conjugate into (5.5), we arrive at
+max
+v
+−f∗(v)−g∗(−v)
+= max
+v
+n∑
+i=1
+vi log
+(wi
+vi
+)
+−λh∗(−vλ )
+= max
+v
+n∑
+i=1
+vi log
+(wi
+vi
+)
+−λ
+(
+ˆr⊤j
+(−v
+λ
+)
++ 1q·pq−1||−vλ||q∗
+)
+= max
+v
+n∑
+i=1
+vi log
+(wi
+vi
+)
++ ˆr⊤j v− 1q·pq−1λ||vλ||q∗.
+Finally, replacing the inner minimization in (5.1) by the above maximization problem and substi-
+tuting q with pp−1, we obtain the ﬁnal formulation. Note that
+lim
+p→1
+(p− 1)p−
+(
+p
+p−1
+)
+λ||v(j)
+λ ||
+p
+p−1
+∗ =
+
+
+
+0 if ||v(j)||∗ ⩽λ,
+∞ if||v(j)||∗>λ.
+Thus, for p = 1, the ﬁnal formulation reduces to
+max
+w∈W,v(j)>0,λ>||v(j)||∗
+1
+N
+N∑
+j=1
+(
+ˆr⊤j v(j) +
+n∑
+i=1
+v(j)i log
+(
+wi
+v(j)i
+))
+−λε.
+References
+Algoet, P., T. Cover. (1988). Asymptotic optimality and asymptotic equipartition properties of
+log-optimum investment. Annals of Probability , 16(2), 879–898.
+Best, M., R. Grauer. (1991) On the sensitivity of mean-variance-eﬃcient portfolios to changes
+in asset means: Some analytical and computational results. Review of Financial Studies 4(2),
+315–342.
+14
+===== PAGE 15 =====
+Blum, A., A. Kalai. (1999) Universal portfolios with and without transaction costs. Machine Learn-
+ing, 35(3), 193–205.
+Boyd, S., L. Vandenberghe (2004). Convex Optimization. Cambridge University Press.
+Breiman, L. (1961) Optimal gambling systems for favourable games. Fourth Berkeley Symposium
+on Mathematical Statistics and Probability. University of California Press. 65-78.
+Chopra, V., W. Ziemba. (1993). The eﬀect of errors in means, variances, and covariances on optimal
+portfolio choice. Journal of Portfolio Management , 19(2), 6-11.
+Delage, E., Y. Ye. (2010). Distributionally robust optimization under moment uncertainty with
+application to data-driven problems. Operations Research 5(3), 595–612.
+Esfahani, P. M. and Kuhn, D. (2018). Data-driven distributionally robust optimization using the
+Wasserstein metric: Performance guarantees and tractable reformulations. Mathematical Pro-
+gramming, 171(1), 115–166.
+Fournier, N. and Guillin, A. (2015). On the rate of convergence in Wasserstein distance of the
+empirical measure. Probability Theory and Related Fields , 162(3), 707–738.
+Gao, R. (2022). Finite-Sample Guarantees for Wasserstein Distributionally Robust Optimization:
+Breaking the Curse of Dimensionality. Operations Research, forthcoming.
+Gao, R., Chen, X. and Kleywegt, A. J. (2017). Distributional robustness and regularization in
+statistical learning. arXiv preprint arXiv :1712.06050.
+Gao, R., Chen, X. and Kleywegt, A. J. (2022). Wasserstein Distributionally Robust Optimization
+and Variation Regularization. Operations Research, forthcoming.
+Gao, R. and Kleywegt, A. J. (2016). Distributionally robust stochastic optimization with Wasser-
+stein distance. arXiv preprint arXiv :1604.02199.
+Gy´’orﬁ, L., G. Ottucs´ ak, A. Urb´ an. (2012) Empirical log-optimal portfolio selections: A survey.
+L. Gy´’orﬁ, G. Ottucs´ ak, H. Walk, eds., Machine Learning for Financial Engineering Imperial
+College Press, London, 81–118.
+Hsieh, C.-H. (2022) On Solving Robust Log-Optimal Portfolio: A Supporting Hyperplane Approx-
+imation Approach. arXiv:2202.03858
+Kelly, J. (1956) A new interpretation of information rate. Bell System Technical Journal 35(4):
+917–926.
+15
+===== PAGE 16 =====
+Kuhn, D., Esfahani, P. M., Nguyen, V. A., Shaﬁeezadeh-Abadeh, S. (2019) Wasserstein distribu-
+tionally robust optimization: theory and applications in machine learning. INFORMS TutORials
+in Operations Research, 130–166.
+Latan´ e, H. (1959) Criteria for choice among risky ventures. Journal of Political Economy 67(2),
+144–155.
+MacLean, L., E. Thorp, W. Ziemba. (2010) Good and bad properties of the Kelly criterion. The
+Kelly Capital Growth Investment Criterion: Theory and Practice , World Scientiﬁc, 563?574.
+Merton, R., P. Samuelson. (1974) Fallacy of the log-normal approximation to optimal portfolio
+decision making over many periods. Journal of Financial Economics 1(1), 67?94.
+Michaud, R. (1989) The Markowitz optimization enigma: Is ?optimized? optimal?. Financial
+Analysts Journal. 45(1), 67?94.
+N. Rujeerapaiboon, D. Kuhn, and W. Wiesemann (2016) Robust Growth-Optimal Portfolios. Man-
+agement Science 62(7), 1843–2147
+N. Rujeerapaiboon, B. R. Barmish, and D. Kuhn (2018) On risk reduction in kelly betting using
+the conservative expected value. in Proceedings of the IEEE conference on decision and control
+(CDC), 5801?5806.
+Q. Sun and S. Boyd. (2018) Distributional Robust Kelly Gambling.arXiv preprint arXiv:1812.10371
+Thorp, E. (1971). Portfolio choice and the Kelly criterion. Business and Economics Statistics Sec-
+tion of Proceedings of the American Statistical Association , 8, 215-224.
+Villani, C. (2009). Optimal Transport: Old and New (Vol. 338, p. 23). Berlin: springer.
+Wu, Q., J. Y.-M. Li, T. Mao (2022). On Generalization and Regularization via Wasserstein Distri-
+butionally Robust Optimization. arXiv:2212.05716v1
+16

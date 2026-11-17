@@ -1,0 +1,1553 @@
+{
+  "title_ru": "Проектный словарь ML-признаков: глобальные акции и российские фонды",
+  "schema_version": "2026-11-13",
+  "status": "EMPTY_SPECIFICATION_NOT_A_POPULATED_DATASET",
+  "feature_count": 67,
+  "scope": "Месячные признаки для исследовательского сравнения ВКР. Наличие спецификации не доказывает доступность всех входов, временную пригодность, лицензию или улучшение стратегии.",
+  "notation": {
+    "t": "decision_at, фактический момент принятия решения; m0 — последний допустимый завершенный месяц по протоколу.",
+    "TR": "Индекс полной доходности с зафиксированной конвенцией дивидендов/распределений и корректировок. Не суммировать cash dividends повторно с уже dividend-adjusted ценой. Это вход для признаков, не замена номинальному portfolio event ledger.",
+    "r_d": "TR(d)/TR(previous eligible session)-1 в выбранной валюте, на известной к решению истории.",
+    "TTM": "Последние 12 месяцев из доступных совместимых неперекрывающихся кварталов/полугодий либо годового отчета; YTD предварительно преобразуется с доказанными предыдущими периодами.",
+    "CommonEarnings": "Прибыль, относящаяся к обычным акционерам соответствующего perimeter: preferred distributions и noncontrolling interests обрабатываются согласованно с отчетом.",
+    "FullCommonMarketCap": "Стоимость всех соответствующих обычных классов эмитента по исторически доступным ценам и outstanding units; без двойного учета ADR/вторичных листингов и без замены на free-float cap. Не weighted-average EPS shares.",
+    "EV": "FullCommonMarketCap + сопоставимый процентный долг + preferred equity + NCI - допустимый cash; согласованные даты/валюта/консолидация и fixed leases policy.",
+    "w_i": "Вес позиции по известному snapshot; если нормируется покрытая часть, знаменатель и coverage публикуются явно.",
+    "K": "Фиксированное число торговых сессий для годовой нормировки; 252 — конвенция, а не точный календарь каждой биржи."
+  },
+  "raw_precision_policy": "Исходные prices, financials, quantities, weights, FX и label values сохраняются десятичными строками с unit/scale/currency и разбираются Decimal. Float32 допустим только после вычисления и проверки model features; categorical features остаются категориями до train-fitted encoding. SQLite REAL физически binary64; логический float32 материализуется отдельно.",
+  "universal_pit_rules": [
+    "Историческая доступность и дата периода различаются; ingested_at не заменяет available_at.",
+    "Сохраняются исходные версии и provenance. Не использовать final restated panel как подтвержденный PIT; лаг в несколько месяцев не исправляет поздний restatement.",
+    "Нельзя переносить текущие отрасли, состав фонда, issuer universe, shares outstanding или current multiples в прошлое.",
+    "Неполное покрытие, неизвестные corporate actions и неверные единицы дают missing/quality flags, не ноль, inf или тихое исключение выбывшей компании.",
+    "Scale/imputation/winsorization/feature selection/category encoding обучаются внутри training window. Cross-sectional ranks вычисляются только по допустимой совокупности на дату.",
+    "ADR и классы одного эмитента учитываются при группировке train/test и оценки независимости наблюдений.",
+    "Future targets хранятся отдельно и допускаются в обучение только после завершения горизонта и доступности результата; неизвестные terminal outcomes не заменяются произвольной выплатой."
+  ],
+  "required_quality_companions": [
+    "missing_reason и source/filing IDs для каждой рассчитанной величины",
+    "last_input_available_at, период и возраст использованной отчетности",
+    "snapshot_age, publishing lag, coverage_weight и unknown_weight для look-through",
+    "negative_earnings_weight, negative_equity_weight, unrated_weight, cash/derivative weights по применимости",
+    "unit/currency/consolidation/rights-mapping flags и taxonomy_version"
+  ],
+  "quality_companion_storage": "Это обязательные metadata/quality outputs, не дополнительные обещанные заполненные ML-колонки. Их включение в модель требует регистрации отдельной feature definition и проверки утечек.",
+  "formula_status": "Проектные определения исследователей; не заявлены как точные vendor formulas или готовая репликация конкретной статьи.",
+  "features": [
+    {
+      "feature_id": "eq_return_1m",
+      "feature_version": "2026-11-13",
+      "name_ru": "Полная доходность за 1 мес.",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "TR(m0) / TR(m0-1 calendar months) - 1",
+      "inputs": [
+        "total_return_index",
+        "local_session_calendar"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "1 months",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Обе конечные даты должны соответствовать проверенным доступным месяцам; пропущенные или терминальные события не заменять нулем. Базовую валюту задавать отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_return_3m",
+      "feature_version": "2026-11-13",
+      "name_ru": "Полная доходность за 3 мес.",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "TR(m0) / TR(m0-3 calendar months) - 1",
+      "inputs": [
+        "total_return_index",
+        "local_session_calendar"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "3 months",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Обе конечные даты должны соответствовать проверенным доступным месяцам; пропущенные или терминальные события не заменять нулем. Базовую валюту задавать отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_return_6m",
+      "feature_version": "2026-11-13",
+      "name_ru": "Полная доходность за 6 мес.",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "TR(m0) / TR(m0-6 calendar months) - 1",
+      "inputs": [
+        "total_return_index",
+        "local_session_calendar"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "6 months",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Обе конечные даты должны соответствовать проверенным доступным месяцам; пропущенные или терминальные события не заменять нулем. Базовую валюту задавать отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_return_12m",
+      "feature_version": "2026-11-13",
+      "name_ru": "Полная доходность за 12 мес.",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "TR(m0) / TR(m0-12 calendar months) - 1",
+      "inputs": [
+        "total_return_index",
+        "local_session_calendar"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "12 months",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Обе конечные даты должны соответствовать проверенным доступным месяцам; пропущенные или терминальные события не заменять нулем. Базовую валюту задавать отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_momentum_12_1",
+      "feature_version": "2026-11-13",
+      "name_ru": "Моментум 12–1",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "TR(m0-1 month) / TR(m0-12 months) - 1",
+      "inputs": [
+        "total_return_index",
+        "local_session_calendar"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "12 months, last month excluded",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Исключен последний месяц. Требуется полная история до обеих границ; новый IPO не получает синтетические ранние цены.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_volatility_20d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Волатильность за 20 сессий",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "std_sample(r_d over last 20 valid sessions) * sqrt(K)",
+      "inputs": [
+        "daily_total_returns",
+        "annualization_sessions_K"
+      ],
+      "unit": "annualized fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "20 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "K фиксируется в протоколе, например 252. Недостаток наблюдений дает missing; выборочное удаление плохих дней запрещено.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_volatility_60d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Волатильность за 60 сессий",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "std_sample(r_d over last 60 valid sessions) * sqrt(K)",
+      "inputs": [
+        "daily_total_returns",
+        "annualization_sessions_K"
+      ],
+      "unit": "annualized fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "60 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "K фиксируется в протоколе, например 252. Недостаток наблюдений дает missing; выборочное удаление плохих дней запрещено.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_volatility_252d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Волатильность за 252 сессий",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "std_sample(r_d over last 252 valid sessions) * sqrt(K)",
+      "inputs": [
+        "daily_total_returns",
+        "annualization_sessions_K"
+      ],
+      "unit": "annualized fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "252 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "K фиксируется в протоколе, например 252. Недостаток наблюдений дает missing; выборочное удаление плохих дней запрещено.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_downside_deviation_60d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Полуволатильность относительно нуля",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "sqrt(mean(min(r_d,0)^2) over 60 sessions) * sqrt(K)",
+      "inputs": [
+        "daily_total_returns",
+        "annualization_sessions_K"
+      ],
+      "unit": "annualized fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "60 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "В знаменателе все 60 сессий, включая неотрицательные доходности; это не стандартное отклонение только отрицательных дней.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_max_drawdown_252d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Максимальная просадка за год",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "max_u [1 - TR(u)/max_{v<=u}(TR(v))] within last 252 sessions",
+      "inputs": [
+        "total_return_index"
+      ],
+      "unit": "fraction, nonnegative",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "252 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Пик ищется внутри указанного окна. Неполная история и неизвестные terminal payouts отмечаются; абсолютный уровень adjusted price не использовать как номинальную цену.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_beta_252d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Рыночная бета",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "cov(r_security-r_cash, r_benchmark-r_cash) / var(r_benchmark-r_cash)",
+      "inputs": [
+        "security_returns",
+        "benchmark_returns",
+        "cash_returns",
+        "aligned_information_calendar"
+      ],
+      "unit": "dimensionless",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "252 aligned observations",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Сопоставимые валюта и интервалы; нулевая дисперсия benchmark дает missing. При асинхронных биржах не подставлять будущий benchmark close.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_amihud_60d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Неликвидность Amihud",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "mean(abs(r_d) / traded_value_base_d) over eligible positive-turnover sessions",
+      "inputs": [
+        "daily_total_returns",
+        "reported_traded_value_or_audited_price_volume",
+        "available_fx"
+      ],
+      "unit": "inverse base currency",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "60 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Предпочтителен официальный оборот; close*volume — явно обозначенный proxy. Нулевой оборот не делится; отдельно сохранить число исключенных сессий. Одинаковая база валюты обязательна.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_turnover_60d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Оборот относительно соответствующего выпуска",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "mean(traded_units_d / outstanding_units_of_same_security_d)",
+      "inputs": [
+        "raw_traded_units",
+        "dated_shares_outstanding",
+        "unit_and_ADR_mapping"
+      ],
+      "unit": "fraction per session",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "60 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Объем и акции должны иметь одну unit/split basis. Для ADR использовать число обращающихся ADR, а не без конверсии все акции эмитента; free float — отдельная метрика.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_zero_volume_share_60d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Доля подтвержденных нулевых объемов",
+      "group": "equity_market",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "count(reported volume=0 on scheduled sessions) / count(eligible scheduled sessions)",
+      "inputs": [
+        "exchange_calendar",
+        "volume",
+        "missing_and_halt_flags"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "60 sessions",
+      "point_in_time_rule": "Использовать только завершенные локальные сессии и данные, доступные к decision_at; сохранить vintage корректировок. Не исполнять сделку по еще не известному закрытию.",
+      "limitations_and_missing_policy": "Отсутствующая строка не равна нулевому объему. Остановки торгов сохраняются с отдельным флагом; если coverage недостаточен, результат missing.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_revenue_growth_yoy",
+      "feature_version": "2026-11-13",
+      "name_ru": "Рост выручки год к году",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "Revenue_TTM / Revenue_TTM_prev_year - 1",
+      "inputs": [
+        "revenue_periods"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Знаменатель должен быть положительным; одинаковая консолидация и валюта. При смене состава группы отметить несопоставимость.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_earnings_change_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Изменение общей прибыли к активам",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(NetIncome_TTM - NetIncome_TTM_prev_year) / Assets_prev_year",
+      "inputs": [
+        "net_income_periods",
+        "assets_instants"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Такое масштабирование сохраняет убытки и не делит на отрицательную прежнюю прибыль; активы строго положительны.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_asset_growth_yoy",
+      "feature_version": "2026-11-13",
+      "name_ru": "Рост активов",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "Assets_latest / Assets_same_period_prev_year - 1",
+      "inputs": [
+        "assets_instants"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Сопоставимые instant dates и консолидация; предыдущие активы положительны.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_common_equity_change_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Изменение обычного капитала к активам",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(CommonEquity_latest - CommonEquity_prev_year) / Assets_prev_year",
+      "inputs": [
+        "common_equity_instants",
+        "assets_instants"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Не превращать отрицательный капитал в ноль; одинаковый охват обычных акционеров.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_capex_sales",
+      "feature_version": "2026-11-13",
+      "name_ru": "Капитальные вложения к выручке",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CashCapex_TTM / Revenue_TTM",
+      "inputs": [
+        "cash_capex_periods",
+        "revenue_periods"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Capex стандартизировать как положительный расход; не смешивать purchases of PP&E с acquisitions. Выручка положительна.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_asset_turnover",
+      "feature_version": "2026-11-13",
+      "name_ru": "Оборачиваемость активов",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "Revenue_TTM / AverageAssets_TTM",
+      "inputs": [
+        "revenue_periods",
+        "assets_instants"
+      ],
+      "unit": "times per year",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "AverageAssets=(начальные+конечные активы)/2 по сопоставимым датам. Для финансовых компаний применимость оценивается отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_roa",
+      "feature_version": "2026-11-13",
+      "name_ru": "Рентабельность активов",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "NetIncome_TTM / AverageAssets_TTM",
+      "inputs": [
+        "net_income_periods",
+        "assets_instants"
+      ],
+      "unit": "fraction per year",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Общая прибыль и общие активы имеют один perimeter; активы положительны. Не подменять ROA прибылью обычных акционеров без новой спецификации.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_roe_common",
+      "feature_version": "2026-11-13",
+      "name_ru": "Рентабельность обычного капитала",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CommonEarnings_TTM / AverageCommonEquity_TTM",
+      "inputs": [
+        "common_earnings_periods",
+        "common_equity_instants"
+      ],
+      "unit": "fraction per year",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "AverageCommonEquity положителен; иначе missing с флагом отрицательного капитала. Preferred/NCI исключаются согласованно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_operating_profit_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Операционная прибыль к активам",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "OperatingProfit_TTM / AverageAssets_TTM",
+      "inputs": [
+        "operating_profit_periods",
+        "assets_instants"
+      ],
+      "unit": "fraction per year",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Это не ROIC. Для банков/страховщиков требуется отдельная карта отчетности; показатель не вычисляется по механически похожему тегу.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_gross_margin",
+      "feature_version": "2026-11-13",
+      "name_ru": "Валовая маржа",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "GrossProfit_TTM / Revenue_TTM",
+      "inputs": [
+        "gross_profit_periods",
+        "revenue_periods"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Gross profit отсутствует у ряда отраслей; отсутствие не равно нулю. Revenue>0.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_operating_margin",
+      "feature_version": "2026-11-13",
+      "name_ru": "Операционная маржа",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "OperatingProfit_TTM / Revenue_TTM",
+      "inputs": [
+        "operating_profit_periods",
+        "revenue_periods"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Отраслево сопоставимая operating profit; Revenue>0. Убыток сохраняется.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_net_margin",
+      "feature_version": "2026-11-13",
+      "name_ru": "Чистая маржа",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "NetIncome_TTM / Revenue_TTM",
+      "inputs": [
+        "net_income_periods",
+        "revenue_periods"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Прибыль и выручка одной консолидированной группы, одна валюта и период; Revenue>0.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_cfo_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Операционный cash flow к активам",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CFO_TTM / AverageAssets_TTM",
+      "inputs": [
+        "operating_cash_flow_periods",
+        "assets_instants"
+      ],
+      "unit": "fraction per year",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Не использовать YTD как дискретный квартал. Для финансовых компаний требуется отдельная интерпретация.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_fcf_sales",
+      "feature_version": "2026-11-13",
+      "name_ru": "Свободный cash flow к выручке",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(CFO_TTM - CashCapex_TTM) / Revenue_TTM",
+      "inputs": [
+        "operating_cash_flow_periods",
+        "cash_capex_periods",
+        "revenue_periods"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Здесь FCF=CFO-capex, а не универсальная vendor definition; Revenue>0. Финансовые компании исключить из этой общей формулы.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_accruals_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Начисления относительно активов",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(NetIncome_TTM - CFO_TTM) / AverageAssets_TTM",
+      "inputs": [
+        "net_income_periods",
+        "operating_cash_flow_periods",
+        "assets_instants"
+      ],
+      "unit": "fraction per year",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Прибыль и CFO одного perimeter/периода; определение accruals фиксируется. Финансовые компании анализировать отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_net_debt_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Чистый долг к активам",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(InterestBearingDebt - CashAndCashEquivalents) / Assets",
+      "inputs": [
+        "interest_bearing_debt",
+        "cash_equivalents",
+        "assets_instants"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Состав долга, leases и restricted cash фиксируется; клиентские средства банков не считать свободным cash. Общая формула для нефинансовых компаний.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_debt_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Процентный долг к активам",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "InterestBearingDebt / Assets",
+      "inputs": [
+        "interest_bearing_debt",
+        "assets_instants"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Не все liabilities являются долгом. Assets>0; debt mapping и leases одинаковы во времени.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_interest_coverage",
+      "feature_version": "2026-11-13",
+      "name_ru": "Покрытие процентов",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "EBIT_TTM / GrossInterestExpense_TTM",
+      "inputs": [
+        "EBIT_periods",
+        "gross_interest_expense_periods"
+      ],
+      "unit": "times",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Используется положительный gross interest expense, не net interest income; нулевой/неизвестный знаменатель дает missing. Банки исключены.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_current_ratio",
+      "feature_version": "2026-11-13",
+      "name_ru": "Текущая ликвидность",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "inputs": [
+        "current_assets",
+        "current_liabilities"
+      ],
+      "unit": "times",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "CurrentLiabilities>0; noncurrent классификация и финансовый сектор требуют проверки.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_quick_ratio",
+      "feature_version": "2026-11-13",
+      "name_ru": "Быстрая ликвидность",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(Cash + ShortTermFinancialInvestments + NetTradeReceivables) / CurrentLiabilities",
+      "inputs": [
+        "cash",
+        "short_term_financial_investments",
+        "net_trade_receivables",
+        "current_liabilities"
+      ],
+      "unit": "times",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Не включать одни и те же cash-equivalent investments дважды. Дебиторская задолженность должна быть net; финансовые компании отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_cash_assets",
+      "feature_version": "2026-11-13",
+      "name_ru": "Cash к активам",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CashAndCashEquivalents / Assets",
+      "inputs": [
+        "cash_equivalents",
+        "assets_instants"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Ограниченные средства, клиентский cash и включенные краткосрочные инвестиции отделяются; Assets>0.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_diluted_share_growth_yoy",
+      "feature_version": "2026-11-13",
+      "name_ru": "Рост средневзвешенного diluted числа акций",
+      "group": "equity_financial",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "WADilutedShares_TTM / WADilutedShares_TTM_prev_year - 1",
+      "inputs": [
+        "weighted_average_diluted_shares",
+        "split_and_class_unit_mapping"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "latest known TTM / instant and comparable prior periods",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад.",
+      "limitations_and_missing_policy": "Это weighted-average EPS units, не акции в обращении на дату. Сопоставить периоды, split basis и классы; при несопоставимых единицах missing.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_earnings_yield_common",
+      "feature_version": "2026-11-13",
+      "name_ru": "Доходность обычного капитала по прибыли",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CommonEarnings_TTM / FullCommonMarketCap",
+      "inputs": [
+        "common_earnings_periods",
+        "full_common_market_cap"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Убытки сохраняются как отрицательный E/P. Числитель принадлежит обычным акционерам; знаменатель охватывает соответствующие обычные классы без повторного ADR/листинга. Не применять free-float cap.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_book_to_price_common",
+      "feature_version": "2026-11-13",
+      "name_ru": "Балансовый обычный капитал к стоимости",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CommonEquity / FullCommonMarketCap",
+      "inputs": [
+        "common_equity_instants",
+        "full_common_market_cap"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Исключить preferred equity и NCI согласованно. Отрицательный book equity сохраняется с флагом; market cap положителен.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_sales_to_price",
+      "feature_version": "2026-11-13",
+      "name_ru": "Выручка к стоимости обычного капитала",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "Revenue_TTM / FullCommonMarketCap",
+      "inputs": [
+        "revenue_periods",
+        "full_common_market_cap"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Сопоставимые валюта/perimeter. Это equity-scaled sales ratio, не enterprise sales yield; влияние долга учитывать отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_cfo_to_price",
+      "feature_version": "2026-11-13",
+      "name_ru": "Операционный cash flow к стоимости",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "CFO_TTM / FullCommonMarketCap",
+      "inputs": [
+        "operating_cash_flow_periods",
+        "full_common_market_cap"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "CFO не является прибылью, доступной только common holders. Финансовые компании и interest-classification differences требуют отдельного режима.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_fcf_to_price",
+      "feature_version": "2026-11-13",
+      "name_ru": "FCF к стоимости обычного капитала",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(CFO_TTM-CashCapex_TTM) / FullCommonMarketCap",
+      "inputs": [
+        "operating_cash_flow_periods",
+        "cash_capex_periods",
+        "full_common_market_cap"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "FCF определен как CFO-capex; долговая структура влияет на сопоставимость. Не использовать общую формулу для банков/страховщиков.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_cash_dividend_yield_12m",
+      "feature_version": "2026-11-13",
+      "name_ru": "Выплаченные дивиденды за 12 месяцев к цене",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "Sum(cash dividends per comparable unit paid in last 12 months) / nominal_price_t",
+      "inputs": [
+        "cash_dividends",
+        "payment_dates",
+        "unit_mapping",
+        "nominal_price"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Используются pay dates и сопоставимая текущая unit basis; неизвестный cash/payment не равен нулю. Специальные распределения и налоги помечаются отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_net_payout_yield",
+      "feature_version": "2026-11-13",
+      "name_ru": "Чистые выплаты обычным акционерам",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "(CommonCashDividends_TTM + CommonShareRepurchases_TTM - CommonEquityIssuanceCash_TTM) / FullCommonMarketCap",
+      "inputs": [
+        "common_dividends",
+        "common_repurchases",
+        "common_equity_issuance_cash",
+        "full_common_market_cap"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Потоки одной группы и валюты; stock compensation и неденежная эмиссия не становятся cash issuance. Не смешивать preferred financing.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_ebit_to_ev",
+      "feature_version": "2026-11-13",
+      "name_ru": "EBIT к enterprise value",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "EBIT_TTM / EV",
+      "inputs": [
+        "EBIT_periods",
+        "enterprise_value_components"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "EV должен быть положительным и сопоставимым; EBIT не равен EBITDA. Для финансовых компаний общая EV-модель не применяется.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_ebitda_to_ev",
+      "feature_version": "2026-11-13",
+      "name_ru": "EBITDA к enterprise value",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "EBITDA_TTM / EV",
+      "inputs": [
+        "EBITDA_components_or_reconciled_measure",
+        "enterprise_value_components"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Определение EBITDA фиксировано; adjusted EBITDA поставщика не принимается без reconciliation. EV>0; не для банков.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_sales_to_ev",
+      "feature_version": "2026-11-13",
+      "name_ru": "Выручка к enterprise value",
+      "group": "equity_valuation",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "Revenue_TTM / EV",
+      "inputs": [
+        "revenue_periods",
+        "enterprise_value_components"
+      ],
+      "unit": "fraction or ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "TTM / 12 months, with decision-date valuation",
+      "point_in_time_rule": "Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "EV включает согласованные common cap, debt, preferred, NCI и cash; не смешивать разные consolidation perimeter. EV>0.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_sector_asof",
+      "feature_version": "2026-11-13",
+      "name_ru": "Историческая широкая отрасль",
+      "group": "equity_context",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "documented_map(taxonomy_version, code valid at t)",
+      "inputs": [
+        "industry_assignments",
+        "taxonomy_versions"
+      ],
+      "unit": "category",
+      "logical_dtype": "category",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "valid_from <= t < valid_to и available_at <= t; изменения таксономии сохраняются.",
+      "limitations_and_missing_policy": "Использовать разрешенную собственную/публичную классификацию. Не подставлять современный GICS/ICB или сегодняшний sector в старые даты. Unknown остается отдельной категорией.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_issuer_domicile_asof",
+      "feature_version": "2026-11-13",
+      "name_ru": "Юрисдикция эмитента на дату",
+      "group": "equity_context",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "dated issuer domicile code",
+      "inputs": [
+        "dated_issuer_domicile",
+        "redomiciliation_events"
+      ],
+      "unit": "country code",
+      "logical_dtype": "category",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать историческое раскрытие, доступное к решению; не переносить текущий domicile назад.",
+      "limitations_and_missing_policy": "Юрисдикция не тождественна стране выручки, валюте или бирже; редомициляции учитывать по датам.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_quote_currency_asof",
+      "feature_version": "2026-11-13",
+      "name_ru": "Валюта торговой цены",
+      "group": "equity_context",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "dated quote currency and quote unit for selected listing",
+      "inputs": [
+        "listing_currency_history",
+        "quote_unit_history"
+      ],
+      "unit": "currency/unit code",
+      "logical_dtype": "category",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Валюта и единица должны быть действующими и известными в дату сделки.",
+      "limitations_and_missing_policy": "GBP и GBp/GBX различаются; валюта отчетности хранится отдельно. Листинг выбирается до наблюдения будущей доходности.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "eq_fundamentals_age_days",
+      "feature_version": "2026-11-13",
+      "name_ru": "Возраст использованной отчетности",
+      "group": "equity_context",
+      "applies_to": [
+        "common_equity",
+        "ADR_after_rights_mapping"
+      ],
+      "formula": "calendar_days(decision_at - latest_used_core_filing.available_at)",
+      "inputs": [
+        "selected_core_filing",
+        "historical_publication_time"
+      ],
+      "unit": "days",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Дата публикации должна быть доказана или помечена как конвенция; при неизвестной дате missing.",
+      "limitations_and_missing_policy": "Измеряется давность публикации использованного core statement, не возраст скачивания; неодинаковые fiscal dates сохраняются отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_log_aum",
+      "feature_version": "2026-11-13",
+      "name_ru": "Логарифм СЧА фонда",
+      "group": "fund_general",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund",
+        "bond_fund",
+        "money_market_fund"
+      ],
+      "formula": "ln(1 + AUM_base / one_base_currency_unit)",
+      "inputs": [
+        "fund_AUM",
+        "available_fx"
+      ],
+      "unit": "log base-currency amount",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "СЧА не равно капитализации биржевого float фонда. Фиксировать базовую валюту; отрицательная СЧА/неизвестные единицы дают quality failure.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_net_unit_flow_proxy_1m",
+      "feature_version": "2026-11-13",
+      "name_ru": "Оценка чистого изменения паев",
+      "group": "fund_general",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund",
+        "bond_fund",
+        "money_market_fund"
+      ],
+      "formula": "(Units_t-Units_prev) * NAV_per_unit_t / AUM_prev",
+      "inputs": [
+        "fund_units",
+        "NAV_per_unit",
+        "AUM",
+        "unit_split_history"
+      ],
+      "unit": "fraction of previous AUM",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "1 month",
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Proxy оценивает изменение паев по конечной NAV, а не точный cash flow подписок/погашений. Привести units к одной базе; distributions не считать автоматически подписками. Actual reported flows предпочтительны.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_expense_ratio_asof",
+      "feature_version": "2026-11-13",
+      "name_ru": "Действующая ставка расходов",
+      "group": "fund_general",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund",
+        "bond_fund",
+        "money_market_fund"
+      ],
+      "formula": "disclosed comparable annual ongoing expense ratio valid at t",
+      "inputs": [
+        "dated_fee_schedule",
+        "fee_definition"
+      ],
+      "unit": "annual fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Не смешивать management fee, TER и максимальный лимит расходов. NAV returns обычно уже net of fees; повторно вычитать ставку нельзя.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_nav_discount",
+      "feature_version": "2026-11-13",
+      "name_ru": "Премия или дисконт к NAV",
+      "group": "fund_general",
+      "applies_to": [
+        "exchange_traded_fund",
+        "listed_closed_end_fund"
+      ],
+      "formula": "market_price_per_unit / comparable_NAV_per_unit - 1",
+      "inputs": [
+        "market_price",
+        "fund_NAV",
+        "timestamps",
+        "currency_and_unit_mapping"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Цена и NAV должны быть сопоставимы по времени. При публикации NAV позже решения старую NAV не выдавать за текущую. Не применять к фонду без биржевого рынка.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_nav_volatility_60d",
+      "feature_version": "2026-11-13",
+      "name_ru": "Волатильность полной доходности NAV",
+      "group": "fund_general",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund",
+        "bond_fund",
+        "money_market_fund"
+      ],
+      "formula": "std_sample(daily_NAV_total_returns over 60 observations) * sqrt(K)",
+      "inputs": [
+        "NAV_total_return_index",
+        "distribution_events",
+        "valuation_calendar"
+      ],
+      "unit": "annualized fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "60 actual daily valuations",
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Оценка по NAV отличается от рыночной волатильности пая. Нерегулярные/сглаженные оценки снижают информативность; не создавать ежедневную NAV интерполяцией.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_cash_weight",
+      "feature_version": "2026-11-13",
+      "name_ru": "Раскрытая доля cash",
+      "group": "fund_general",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund",
+        "bond_fund",
+        "money_market_fund"
+      ],
+      "formula": "sum(eligible cash market values) / reported portfolio NAV",
+      "inputs": [
+        "fund_holdings",
+        "NAV",
+        "asset_class_mapping"
+      ],
+      "unit": "fraction of NAV",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Cash, cash equivalents, money-market funds, collateral и repo различать. Не считать залог одновременно cash и bond exposure; shorts/derivatives помечаются.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_holdings_age_days",
+      "feature_version": "2026-11-13",
+      "name_ru": "Возраст известного портфеля",
+      "group": "fund_general",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund",
+        "bond_fund",
+        "money_market_fund"
+      ],
+      "formula": "calendar_days(decision_at - latest_known_snapshot.portfolio_as_of)",
+      "inputs": [
+        "snapshot_portfolio_date",
+        "snapshot_available_at"
+      ],
+      "unit": "days",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Snapshot должен быть уже опубликован. Возраст портфеля отличается от publishing lag; оба сохраняются в provenance.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "fund_top10_issuer_weight",
+      "feature_version": "2026-11-13",
+      "name_ru": "Концентрация десяти крупнейших эмитентов",
+      "group": "fund_general",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund",
+        "bond_fund",
+        "money_market_fund"
+      ],
+      "formula": "sum(top 10 issuer weights after grouping economically related positions)",
+      "inputs": [
+        "fund_holdings",
+        "issuer_security_mapping",
+        "position_weights"
+      ],
+      "unit": "fraction of NAV",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Cash и производные инструменты имеют отдельную конвенцию. Не группировать разных эмитентов по похожему названию; unknown issuer weight показывать отдельно. При leverage не трактовать как долю в [0,1].",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "equity_fund_covered_earnings_yield",
+      "feature_version": "2026-11-13",
+      "name_ru": "E/P покрытой акционной части фонда",
+      "group": "equity_fund",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund"
+      ],
+      "formula": "sum_{covered equities}(w_i * CommonEarnings_i/FullCommonMarketCap_i) / sum_{covered equities}(w_i)",
+      "inputs": [
+        "known_fund_holdings",
+        "issuer_common_earnings",
+        "full_common_market_caps",
+        "dated_security_rights"
+      ],
+      "unit": "fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия. Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Вес относится к выбранной портфельной дате. Публиковать coverage_weight и unknown/negative-earnings/cash weights. Убытки не исключать. Повторное владение ADR/классами влияет на вес, но не удваивает числитель прибыли. При разных правах нужен согласованный allocation.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "equity_fund_covered_book_to_price",
+      "feature_version": "2026-11-13",
+      "name_ru": "B/P покрытой акционной части фонда",
+      "group": "equity_fund",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund"
+      ],
+      "formula": "sum_{covered equities}(w_i * CommonEquity_i/FullCommonMarketCap_i) / sum_{covered equities}(w_i)",
+      "inputs": [
+        "known_fund_holdings",
+        "common_equity",
+        "full_common_market_caps"
+      ],
+      "unit": "ratio",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия. Выбрать версию каждого факта по available_at <= decision_at. TTM собрать из сопоставимых неперекрывающихся периодов; поздние restatements не переносятся назад. Цена, число акций и FX также должны быть доступны на дату решения; текущий market cap поставщика не заменяет историческую оценку.",
+      "limitations_and_missing_policy": "Не average индивидуальных P/B. Отрицательный common equity сохраняется с флагом. Агрегат покрытой части не равен показателю всего фонда; coverage обязателен.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "equity_fund_sector_hhi",
+      "feature_version": "2026-11-13",
+      "name_ru": "Отраслевая концентрация акционной части",
+      "group": "equity_fund",
+      "applies_to": [
+        "equity_fund",
+        "mixed_fund"
+      ],
+      "formula": "sum_s [sector_weight_s / covered_equity_weight]^2",
+      "inputs": [
+        "known_fund_holdings",
+        "dated_industry_assignments",
+        "taxonomy_map"
+      ],
+      "unit": "dimensionless",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия. Классификация должна быть действующей и публично известной к дате оценки.",
+      "limitations_and_missing_policy": "Однородная версия классификатора; неизвестную отрасль и cash показать отдельно. Значение зависит от нормировки и не является концентрацией issuer holdings.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "bond_fund_covered_modified_duration",
+      "feature_version": "2026-11-13",
+      "name_ru": "Модифицированная дюрация покрытой облигационной части",
+      "group": "bond_fund",
+      "applies_to": [
+        "bond_fund",
+        "mixed_fund"
+      ],
+      "formula": "sum_{covered bonds}(w_i * modified_duration_i) / sum_{covered bonds}(w_i)",
+      "inputs": [
+        "bond_holdings",
+        "dated_modified_durations",
+        "yield_and_daycount_conventions"
+      ],
+      "unit": "years",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Для обычных cash bonds; опционы требуют effective duration. Фьючерсы, swaps и leverage включаются через отдельный DV01-подход, а не эту среднюю. Публиковать coverage и cash weight.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "bond_fund_covered_ytm",
+      "feature_version": "2026-11-13",
+      "name_ru": "Средневзвешенная YTM покрытых облигаций",
+      "group": "bond_fund",
+      "applies_to": [
+        "bond_fund",
+        "mixed_fund"
+      ],
+      "formula": "sum_{covered comparable bonds}(w_i * YTM_i) / sum_{covered comparable bonds}(w_i)",
+      "inputs": [
+        "bond_holdings",
+        "available_YTM",
+        "coupon_maturity_daycount_conventions"
+      ],
+      "unit": "annual yield fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "YTM не является гарантированным будущим return фонда. Валюта, compounding, day count и yield-to-call/to-worst различаются; несопоставимые yields не смешивать.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "bond_fund_below_grade_weight",
+      "feature_version": "2026-11-13",
+      "name_ru": "Доля ниже заданного кредитного порога",
+      "group": "bond_fund",
+      "applies_to": [
+        "bond_fund",
+        "mixed_fund"
+      ],
+      "formula": "sum(weights of rated bonds below documented grade threshold) / sum(weights of comparable rated bonds)",
+      "inputs": [
+        "bond_holdings",
+        "dated_ratings",
+        "rating_scale_and_threshold"
+      ],
+      "unit": "fraction of rated covered bonds",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия. Рейтинг и его изменение должны быть опубликованы до решения.",
+      "limitations_and_missing_policy": "Использовать одну согласованную шкалу и разрешенный источник. Национальные российские и международные рейтинги не эквивалентны. Unrated weight раскрывается отдельно; не считать его автоматически investment grade.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "money_fund_wam",
+      "feature_version": "2026-11-13",
+      "name_ru": "Средневзвешенный срок денежного портфеля",
+      "group": "money_market_fund",
+      "applies_to": [
+        "money_market_fund"
+      ],
+      "formula": "sum_{eligible positions}(w_i * maturity_or_reset_days_i) / sum_{eligible positions}(w_i)",
+      "inputs": [
+        "money_market_holdings",
+        "maturity_reset_dates",
+        "documented_WAM_convention"
+      ],
+      "unit": "days",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Финальная maturity и ближайший reset отличаются. Следовать одной раскрытой конвенции WAM; cash/overnight repo/floaters учитывать по ней. Не заменять WAM дюрацией.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "money_fund_repo_weight",
+      "feature_version": "2026-11-13",
+      "name_ru": "Доля репо в денежном фонде",
+      "group": "money_market_fund",
+      "applies_to": [
+        "money_market_fund"
+      ],
+      "formula": "sum(repo exposure market values under chosen convention) / portfolio_NAV",
+      "inputs": [
+        "repo_positions",
+        "collateral_identification",
+        "fund_NAV"
+      ],
+      "unit": "fraction of NAV",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": null,
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Не считать repo exposure и его обеспечение двумя инвестициями. Тип repo/reverse repo, срок, контрагент и rehypothecation сохраняются отдельно.",
+      "status": "specification_only_not_populated"
+    },
+    {
+      "feature_id": "money_fund_net_return_7d_annualized",
+      "feature_version": "2026-11-13",
+      "name_ru": "Годовая экстраполяция последних 7 дней NAV",
+      "group": "money_market_fund",
+      "applies_to": [
+        "money_market_fund"
+      ],
+      "formula": "(NAV_TR(t) / NAV_TR(t-7 calendar days))^(365/7) - 1",
+      "inputs": [
+        "NAV_total_return_index",
+        "actual_valuation_dates",
+        "distributions"
+      ],
+      "unit": "annualized trailing return fraction",
+      "logical_dtype": "float32",
+      "decision_frequency": "monthly",
+      "lookback": "7 calendar days",
+      "point_in_time_rule": "Использовать snapshot, опубликованный к decision_at; portfolio_as_of и available_at различаются. Сохранять возраст snapshot и долю покрытия.",
+      "limitations_and_missing_policy": "Нужны реальные сопоставимые конечные оценки ровно за 7 календарных дней; иначе missing либо отдельная метрика с фактическим k. Это прошлый net return, не обещанная ставка и не risk-free rate. Не вычитать fees повторно.",
+      "status": "specification_only_not_populated"
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "config": {
+    "as_of": "2026-11-13",
+    "scope": "Daily prices; versioned quarterly numeric facts; monthly 200-feature float32 panels; monthly fund holdings; selected source reports. Global scenarios already include US and Russia.",
+    "assumptions": {
+      "trading_days_per_year": 252,
+      "periods_per_year": 4,
+      "raw_metrics": 300,
+      "fact_versions": 3,
+      "feature_count": 200,
+      "feature_dtype_bytes": 4,
+      "months_per_year": 12,
+      "price_bytes_per_row": [
+        25,
+        60
+      ],
+      "long_fact_bytes_per_row": [
+        15,
+        60
+      ],
+      "monthly_feature_bytes_per_row": [
+        600,
+        1000
+      ],
+      "holding_bytes_per_row": [
+        30,
+        70
+      ],
+      "numeric_auxiliary_fraction": 0.15,
+      "working_space_multiplier": [
+        2,
+        3
+      ],
+      "source_documents_per_issuer_year": 6,
+      "compressed_bytes_per_selected_document": [
+        250000,
+        2000000
+      ],
+      "backup_copies": 1,
+      "notes": [
+        "Byte-per-row ranges are design margins informed by samples, not a measured universal compression ratio.",
+        "Average observed years allow IPOs, delistings and missing early history; they do not claim uniform coverage since 1990.",
+        "Three numerical versions budget storage; they do not establish that three original vintages are downloadable.",
+        "300 normalized raw metric values per quarter is a capacity assumption; real panels are sparse and regional coverage differs.",
+        "Numeric auxiliary fraction covers additional reference, event, FX and quality tables only approximately.",
+        "Working space multiplier includes the canonical numeric base plus transient copies and experimental extracts; full source documents are added separately.",
+        "Selected document size is a planning assumption after storage compression; scanned/image-heavy reports may substantially exceed 2 MB.",
+        "monthly_feature_bytes_per_row is calibrated as a design range for 200 float32 features. When changing feature_count or feature_dtype_bytes, revise that disk range separately; matrix RAM changes automatically.",
+        "Permanent OCR/text copies, embeddings/vector indexes and model checkpoints are not separately sized.",
+        "One backup covers canonical numeric data and raw documents, not reproducible temporary working files.",
+        "A complete archive of every form, exhibit, image, news story or intraday trade is outside this finite model."
+      ]
+    },
+    "scenarios": [
+      {
+        "id": "US_RU",
+        "label": "US historical S&P universe plus Russia",
+        "securities": 1750,
+        "issuers": 1600,
+        "average_price_years": 25,
+        "average_fundamental_years": 15,
+        "average_feature_years": 15,
+        "funds": 40,
+        "average_positions_per_fund": 150,
+        "average_holdings_years": 10
+      },
+      {
+        "id": "US_BROAD_RU",
+        "label": "Broad US stock history plus Russia; capacity assumption, not complete measured coverage",
+        "securities": 15000,
+        "issuers": 12000,
+        "average_price_years": 25,
+        "average_fundamental_years": 15,
+        "average_feature_years": 15,
+        "funds": 100,
+        "average_positions_per_fund": 500,
+        "average_holdings_years": 15
+      },
+      {
+        "id": "WORLD_CORE",
+        "label": "Core global panel, includes US and Russia",
+        "securities": 20000,
+        "issuers": 16000,
+        "average_price_years": 20,
+        "average_fundamental_years": 12,
+        "average_feature_years": 12,
+        "funds": 250,
+        "average_positions_per_fund": 500,
+        "average_holdings_years": 10
+      },
+      {
+        "id": "WORLD_WIDE",
+        "label": "Broad global historical panel, includes US and Russia",
+        "securities": 75000,
+        "issuers": 50000,
+        "average_price_years": 25,
+        "average_fundamental_years": 20,
+        "average_feature_years": 20,
+        "funds": 500,
+        "average_positions_per_fund": 600,
+        "average_holdings_years": 15
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "US_RU",
+      "label": "US historical S&P universe plus Russia",
+      "securities": 1750,
+      "issuers": 1600,
+      "average_price_years": 25,
+      "average_fundamental_years": 15,
+      "average_feature_years": 15,
+      "funds": 40,
+      "average_positions_per_fund": 150,
+      "average_holdings_years": 10,
+      "counts": {
+        "price_rows": 11025000,
+        "long_fact_rows": 86400000,
+        "monthly_feature_rows": 315000,
+        "holding_rows": 720000,
+        "selected_source_documents": 144000
+      },
+      "layer_bytes": {
+        "prices": [
+          275625000,
+          661500000
+        ],
+        "fundamental_versions": [
+          1296000000,
+          5184000000
+        ],
+        "monthly_features": [
+          189000000,
+          315000000
+        ],
+        "fund_holdings": [
+          21600000,
+          50400000
+        ]
+      },
+      "canonical_numeric_bytes": [
+        2049558750,
+        7142535000
+      ],
+      "working_numeric_bytes": [
+        4099117500,
+        21427605000
+      ],
+      "raw_document_bytes": [
+        36000000000,
+        288000000000
+      ],
+      "online_total_bytes": [
+        40099117500,
+        309427605000
+      ],
+      "backup_bytes": [
+        38049558750,
+        295142535000
+      ],
+      "total_including_backup_bytes": [
+        78148676250,
+        604570140000
+      ],
+      "dense_monthly_feature_matrix_bytes": 252000000,
+      "dense_daily_features_bytes_if_materialized": 5292000000
+    },
+    {
+      "id": "US_BROAD_RU",
+      "label": "Broad US stock history plus Russia; capacity assumption, not complete measured coverage",
+      "securities": 15000,
+      "issuers": 12000,
+      "average_price_years": 25,
+      "average_fundamental_years": 15,
+      "average_feature_years": 15,
+      "funds": 100,
+      "average_positions_per_fund": 500,
+      "average_holdings_years": 15,
+      "counts": {
+        "price_rows": 94500000,
+        "long_fact_rows": 648000000,
+        "monthly_feature_rows": 2700000,
+        "holding_rows": 9000000,
+        "selected_source_documents": 1080000
+      },
+      "layer_bytes": {
+        "prices": [
+          2362500000,
+          5670000000
+        ],
+        "fundamental_versions": [
+          9720000000,
+          38880000000
+        ],
+        "monthly_features": [
+          1620000000,
+          2700000000
+        ],
+        "fund_holdings": [
+          270000000,
+          630000000
+        ]
+      },
+      "canonical_numeric_bytes": [
+        16068375000,
+        55062000000
+      ],
+      "working_numeric_bytes": [
+        32136750000,
+        165186000000
+      ],
+      "raw_document_bytes": [
+        270000000000,
+        2160000000000
+      ],
+      "online_total_bytes": [
+        302136750000,
+        2325186000000
+      ],
+      "backup_bytes": [
+        286068375000,
+        2215062000000
+      ],
+      "total_including_backup_bytes": [
+        588205125000,
+        4540248000000
+      ],
+      "dense_monthly_feature_matrix_bytes": 2160000000,
+      "dense_daily_features_bytes_if_materialized": 45360000000
+    },
+    {
+      "id": "WORLD_CORE",
+      "label": "Core global panel, includes US and Russia",
+      "securities": 20000,
+      "issuers": 16000,
+      "average_price_years": 20,
+      "average_fundamental_years": 12,
+      "average_feature_years": 12,
+      "funds": 250,
+      "average_positions_per_fund": 500,
+      "average_holdings_years": 10,
+      "counts": {
+        "price_rows": 100800000,
+        "long_fact_rows": 691200000,
+        "monthly_feature_rows": 2880000,
+        "holding_rows": 15000000,
+        "selected_source_documents": 1152000
+      },
+      "layer_bytes": {
+        "prices": [
+          2520000000,
+          6048000000
+        ],
+        "fundamental_versions": [
+          10368000000,
+          41472000000
+        ],
+        "monthly_features": [
+          1728000000,
+          2880000000
+        ],
+        "fund_holdings": [
+          450000000,
+          1050000000
+        ]
+      },
+      "canonical_numeric_bytes": [
+        17325900000,
+        59167500000
+      ],
+      "working_numeric_bytes": [
+        34651800000,
+        177502500000
+      ],
+      "raw_document_bytes": [
+        288000000000,
+        2304000000000
+      ],
+      "online_total_bytes": [
+        322651800000,
+        2481502500000
+      ],
+      "backup_bytes": [
+        305325900000,
+        2363167500000
+      ],
+      "total_including_backup_bytes": [
+        627977700000,
+        4844670000000
+      ],
+      "dense_monthly_feature_matrix_bytes": 2304000000,
+      "dense_daily_features_bytes_if_materialized": 48384000000
+    },
+    {
+      "id": "WORLD_WIDE",
+      "label": "Broad global historical panel, includes US and Russia",
+      "securities": 75000,
+      "issuers": 50000,
+      "average_price_years": 25,
+      "average_fundamental_years": 20,
+      "average_feature_years": 20,
+      "funds": 500,
+      "average_positions_per_fund": 600,
+      "average_holdings_years": 15,
+      "counts": {
+        "price_rows": 472500000,
+        "long_fact_rows": 3600000000,
+        "monthly_feature_rows": 18000000,
+        "holding_rows": 54000000,
+        "selected_source_documents": 6000000
+      },
+      "layer_bytes": {
+        "prices": [
+          11812500000,
+          28350000000
+        ],
+        "fundamental_versions": [
+          54000000000,
+          216000000000
+        ],
+        "monthly_features": [
+          10800000000,
+          18000000000
+        ],
+        "fund_holdings": [
+          1620000000,
+          3780000000
+        ]
+      },
+      "canonical_numeric_bytes": [
+        89967375000,
+        306049500000
+      ],
+      "working_numeric_bytes": [
+        179934750000,
+        918148500000
+      ],
+      "raw_document_bytes": [
+        1500000000000,
+        12000000000000
+      ],
+      "online_total_bytes": [
+        1679934750000,
+        12918148500000
+      ],
+      "backup_bytes": [
+        1589967375000,
+        12306049500000
+      ],
+      "total_including_backup_bytes": [
+        3269902125000,
+        25224198000000
+      ],
+      "dense_monthly_feature_matrix_bytes": 14400000000,
+      "dense_daily_features_bytes_if_materialized": 302400000000
+    }
+  ],
+  "units": {
+    "GB": 1000000000,
+    "TB": 1000000000000,
+    "GiB": 1073741824
+  },
+  "warning": "Computed capacity scenarios, not actual globally acquired datasets and not measured wall time or peak RAM."
+}

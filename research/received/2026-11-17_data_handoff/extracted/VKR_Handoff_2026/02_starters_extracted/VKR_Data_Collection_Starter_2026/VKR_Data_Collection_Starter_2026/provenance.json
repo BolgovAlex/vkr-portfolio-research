@@ -1,0 +1,431 @@
+{
+  "checked_at": "2026-11-13",
+  "purpose": "Внутренняя проверка исходных публичных файлов; для пользовательского стартового архива использовать реестр и наши аудиты, а не raw-файлы.",
+  "raw_redistribution_decision": "Не включать raw при неустановленных правах передачи; давать первичные URL.",
+  "files": [
+    {
+      "file": "nyse_prices_2021.csv",
+      "url": "https://som.yale.edu/sites/default/files/2022-02/nyse-monthly-price-1815-1925-updated-2021-09-04-with-labels.csv",
+      "http": 200,
+      "content_type": "text/csv",
+      "bytes": 2848762,
+      "sha256": "6abd5ff91733fb607c6fde687e127cb19b1991675c72759b2fe25a64b2294aeb",
+      "local_path": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/nyse_prices_2021.csv",
+      "original_bytes_unmodified": true,
+      "observed_schema": "CSV; первый столбец содержит метки пяти строк metadata, затем даты; 671 ID-столбец с ценами. Даты смешанного формата Jan-1815 / Jan-00, без явного YYYY-MM-DD во всех строках.",
+      "audit": {
+        "shape_including_5_metadata_rows": [
+          1337,
+          672
+        ],
+        "months": 1332,
+        "security_ids": 671,
+        "numeric_price_observations": 68850,
+        "months_no_prices": 29,
+        "minimum_positive_monthly_count": 6,
+        "max_monthly_count": 117,
+        "months_at_least100": 20,
+        "first_month_with100": "Jan-1883",
+        "classes": {
+          "NaN": 421,
+          "Equity": 249,
+          "Debt": 1
+        },
+        "types": {
+          "NaN": 421,
+          "common": 224,
+          "scrip": 11,
+          "prefer": 11,
+          "old": 2,
+          "new": 2
+        },
+        "quotes_selected_months": {
+          "Jan-1815": 7,
+          "Jan-1830": 23,
+          "Jan-1865": 54,
+          "Jan-00": 61,
+          "Jan-15": 70,
+          "Dec-25": 78
+        }
+      },
+      "rights": {
+        "status": "academic_download_with_attribution; redistribution_not_established",
+        "allowed_observed": "Yale прямо предлагает скачать данные и требует цитировать International Center for Finance.",
+        "limits": "На странице NYSE нет явной лицензии на перераспространение полного файла; общая страница Terms of use не добавляет разрешения. Не применять лицензию соседнего London IMM автоматически к NYSE.",
+        "urls": [
+          "https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/new-york-exchange",
+          "https://som.yale.edu/terms-of-use"
+        ],
+        "refs": [
+          "turn79view0",
+          "turn104view0"
+        ],
+        "include_raw_in_deliverable": false
+      }
+    },
+    {
+      "file": "nyse_dividends.xls",
+      "url": "https://som.yale.edu/sites/default/files/2021-12/nyse-annual-dividend-1825-1870.xls",
+      "http": 200,
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 176640,
+      "sha256": "463275ca7beabd2752635980ae7975b4069660cdba768d9b5e9592408d426d01",
+      "local_path": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/nyse_dividends.xls",
+      "original_bytes_unmodified": true,
+      "observed_schema": "XLS/andivdata; ID и 46 столбцов 1825…1870; годовые дивиденды; точные ex/pay dates отсутствуют.",
+      "audit": {
+        "rows": 515,
+        "columns": 47,
+        "year_min": 1825,
+        "year_max": 1870,
+        "unique_ID": 515,
+        "nonzero_numeric_cells": 3224,
+        "zeros": 20466,
+        "missing": 0,
+        "note": "Zeros not independently classified as no dividend versus no observation; annual amounts lack exact ex/pay dates in table."
+      },
+      "rights": {
+        "status": "academic_download_with_attribution; redistribution_not_established",
+        "allowed_observed": "Yale прямо предлагает скачать данные и требует цитировать International Center for Finance.",
+        "limits": "На странице NYSE нет явной лицензии на перераспространение полного файла; общая страница Terms of use не добавляет разрешения. Не применять лицензию соседнего London IMM автоматически к NYSE.",
+        "urls": [
+          "https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/new-york-exchange",
+          "https://som.yale.edu/terms-of-use"
+        ],
+        "refs": [
+          "turn79view0",
+          "turn104view0"
+        ],
+        "include_raw_in_deliverable": false
+      }
+    },
+    {
+      "file": "nyse_names.xls",
+      "url": "https://som.yale.edu/sites/default/files/2021-12/nyse-firms-1815-1925-updated-2021-09-04.xls",
+      "http": 200,
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 38355,
+      "sha256": "573acdaa9191fcd8b005bbfd93cecc744e0317b5a4a49761ad459f1328ea312e",
+      "local_path": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/nyse_names.xls",
+      "original_bytes_unmodified": true,
+      "observed_schema": "Расширение .xls, содержимое CSV. 671 ID-столбец × 5 metadata-строк: Company, Unique.number, Industry, Class, Type.",
+      "audit": {
+        "shape": [
+          5,
+          671
+        ],
+        "actual_format": "CSV with .xls extension",
+        "fields_by_row": [
+          "Company",
+          "Unique.number",
+          "Industry",
+          "Class",
+          "Type"
+        ],
+        "example_first4": [
+          [
+            "???",
+            "Adams Express",
+            "Aetna Insurance",
+            "Albany & Schen. R.R."
+          ],
+          [
+            "607",
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "Insurance",
+            "other",
+            "Insurance",
+            "Transport"
+          ],
+          [
+            "Equity",
+            "Equity",
+            "Equity",
+            "Equity"
+          ],
+          [
+            "common",
+            "common",
+            "common",
+            "common"
+          ]
+        ]
+      },
+      "rights": {
+        "status": "academic_download_with_attribution; redistribution_not_established",
+        "allowed_observed": "Yale прямо предлагает скачать данные и требует цитировать International Center for Finance.",
+        "limits": "На странице NYSE нет явной лицензии на перераспространение полного файла; общая страница Terms of use не добавляет разрешения. Не применять лицензию соседнего London IMM автоматически к NYSE.",
+        "urls": [
+          "https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/new-york-exchange",
+          "https://som.yale.edu/terms-of-use"
+        ],
+        "refs": [
+          "turn79view0",
+          "turn104view0"
+        ],
+        "include_raw_in_deliverable": false
+      }
+    },
+    {
+      "file": "sww_new_york.xls",
+      "url": "https://eh.net/wp-content/uploads/2013/11/New-York.xls",
+      "http": 200,
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 5665280,
+      "sha256": "596cddc8173f766431174478b91d9290d87f0548e0830c233ee9db29a320d2c5",
+      "local_path": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/sww_new_york.xls",
+      "original_bytes_unmodified": true,
+      "observed_schema": "XLS, 12 листов; Security/Date и пары code/code+a; 3493 строки дат на лист, 1790.0331…1853.1228. Это неоднородные котировки, не OHLCV.",
+      "audit": {
+        "sheets": [
+          {
+            "sheet": "Bank(A-N)",
+            "rows": 3493,
+            "quote_columns": 206,
+            "security_code_pairs": 103,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 52715
+          },
+          {
+            "sheet": "Bank(O-Z)",
+            "rows": 3493,
+            "quote_columns": 38,
+            "security_code_pairs": 19,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 12240
+          },
+          {
+            "sheet": "Trust",
+            "rows": 3493,
+            "quote_columns": 26,
+            "security_code_pairs": 13,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 4011
+          },
+          {
+            "sheet": "Insurance(A-N)",
+            "rows": 3493,
+            "quote_columns": 186,
+            "security_code_pairs": 93,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 42035
+          },
+          {
+            "sheet": "Insurance(O-Z)",
+            "rows": 3493,
+            "quote_columns": 70,
+            "security_code_pairs": 35,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 13949
+          },
+          {
+            "sheet": "Transportation",
+            "rows": 3493,
+            "quote_columns": 192,
+            "security_code_pairs": 96,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 24989
+          },
+          {
+            "sheet": "Mfg., miscell. & util.",
+            "rows": 3493,
+            "quote_columns": 114,
+            "security_code_pairs": 57,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 8633
+          },
+          {
+            "sheet": "Corporate Debt",
+            "rows": 3493,
+            "quote_columns": 146,
+            "security_code_pairs": 73,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 1779
+          },
+          {
+            "sheet": "U.S. Debt",
+            "rows": 3493,
+            "quote_columns": 116,
+            "security_code_pairs": 58,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 14602
+          },
+          {
+            "sheet": "NY State Debt",
+            "rows": 3493,
+            "quote_columns": 168,
+            "security_code_pairs": 84,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 5425
+          },
+          {
+            "sheet": "Other State Debt",
+            "rows": 3493,
+            "quote_columns": 220,
+            "security_code_pairs": 110,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 9760
+          },
+          {
+            "sheet": "City Debt",
+            "rows": 3493,
+            "quote_columns": 138,
+            "security_code_pairs": 69,
+            "date_numeric_min": 1790.0331,
+            "date_numeric_max": 1853.1228,
+            "numeric_quote_cells": 2977
+          }
+        ],
+        "quote_cells_total": 193115,
+        "rows_note": "12 sheets share irregular date rows, not daily complete bars; codes and a-suffix quotes require codebook."
+      },
+      "rights": {
+        "status": "personal_noncommercial_download; republication_restricted",
+        "allowed_observed": "Terms of Use разрешают личное некоммерческое скачивание с сохранением уведомлений.",
+        "limits": "Копирование/передача и систематическая сборка базы ограничены; отдельного открытого лицензирования SWW в просмотренных материалах нет. ICPSR 4053 — другой канал распространения; доступ для всех без affiliation не подтвержден.",
+        "urls": [
+          "https://eh.net/terms-of-use/",
+          "https://eh.net/database/early-u-s-securities-prices/",
+          "https://www.icpsr.umich.edu/web/ICPSR/studies/4053"
+        ],
+        "refs": [
+          "turn127search5",
+          "turn78view1",
+          "turn98view2"
+        ],
+        "include_raw_in_deliverable": false
+      }
+    },
+    {
+      "file": "sww_securities.xls",
+      "url": "https://eh.net/wp-content/uploads/2013/11/securities-index.xls",
+      "http": 200,
+      "content_type": "application/vnd.ms-excel",
+      "bytes": 543744,
+      "sha256": "d549073238ac8c947059b0571b5a0b232c489a33bc566c2644f69d0c5189de62",
+      "local_path": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/sww_securities.xls",
+      "original_bytes_unmodified": true,
+      "observed_schema": "XLS; лист final: Code, Name, Type, Interest rate, Maturity; 2151 уникальный код по всем рынкам, не только NYC.",
+      "audit": {
+        "rows": 2151,
+        "unique_codes": 2151,
+        "fields": [
+          "Code",
+          "Name",
+          "Type",
+          "Interest rate",
+          "Maturity"
+        ],
+        "types": {
+          "State Bond": 364,
+          "Manufacturing, Utility, Miscellaneous Stock": 355,
+          "Corporate Bond": 317,
+          "Transportation Stock": 300,
+          "Bank Stock": 299,
+          "Insurance Company Stock": 216,
+          "Municipal Bond": 176,
+          "National Bond": 124
+        }
+      },
+      "rights": {
+        "status": "personal_noncommercial_download; republication_restricted",
+        "allowed_observed": "Terms of Use разрешают личное некоммерческое скачивание с сохранением уведомлений.",
+        "limits": "Копирование/передача и систематическая сборка базы ограничены; отдельного открытого лицензирования SWW в просмотренных материалах нет. ICPSR 4053 — другой канал распространения; доступ для всех без affiliation не подтвержден.",
+        "urls": [
+          "https://eh.net/terms-of-use/",
+          "https://eh.net/database/early-u-s-securities-prices/",
+          "https://www.icpsr.umich.edu/web/ICPSR/studies/4053"
+        ],
+        "refs": [
+          "turn127search5",
+          "turn78view1",
+          "turn98view2"
+        ],
+        "include_raw_in_deliverable": false
+      }
+    },
+    {
+      "file": "french_historical_be.zip",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Historical_BE_Data.zip",
+      "local_path": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/french_historical_be.zip",
+      "http": 200,
+      "content_type": "application/x-zip-compressed",
+      "bytes": 143481,
+      "sha256": "dafe165eef5d388001b1e35077818f8c1385c38832c102887c4f6eda3c9fcd33",
+      "original_bytes_unmodified": true,
+      "observed_schema": [
+        "CRSP_Permno",
+        "First_Moody_Year",
+        "Last_Moody_Year",
+        "BE1926...BE2001"
+      ],
+      "audit": {
+        "zip_file": "french_historical_be.zip",
+        "member": "DFF_BE_With_Nonindust.txt",
+        "member_sha256": "d1c4b26cf565877490c3d6022b8983123575ead17980cf95f79cb93c066d28a5",
+        "rows": 1794,
+        "columns": 79,
+        "unique_permno": 1794,
+        "advertised_year_columns": [
+          1926,
+          2001
+        ],
+        "actual_nonmissing_year_min": 1926,
+        "actual_nonmissing_year_max": 1998,
+        "nonmissing_cells": 29812,
+        "1926_observations": 467,
+        "1956_observations": 700,
+        "schema": [
+          "CRSP_Permno",
+          "First_Moody_Year",
+          "Last_Moody_Year",
+          "BE1926...BE2001"
+        ],
+        "units": "millions USD",
+        "missing_code": -99.99
+      },
+      "rights": {
+        "status": "public_author_download; redistribution_not_established",
+        "allowed_observed": "Авторская Data Library публикует ZIP без оплаты/ключа, описание ссылается на Davis–Fama–French (2000).",
+        "limits": "На странице указано Copyright Kenneth R. French. Явной открытой лицензии на передачу полного ZIP не найдено; публичный download не объявляем CC0.",
+        "urls": [
+          "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+          "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_historical_be_data.html"
+        ],
+        "refs": [
+          "turn79view2",
+          "turn78view2",
+          "turn127search6"
+        ],
+        "include_raw_in_deliverable": false
+      }
+    }
+  ],
+  "not_checked": [
+    "Полнота против исторического реестра всех эмитентов",
+    "Корректность всех исторических цен и корпоративных событий",
+    "Полный PIT/top100 market cap",
+    "Результат торгового бэктеста"
+  ],
+  "audit_files": [
+    "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/individual_files_audit.json",
+    "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/nyse_audit.json",
+    "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/french_be_parsed_audit.json"
+  ],
+  "packaging_note": "Исходные файлы по local_path не включены в пакет. Сохранены URL, исходные хеши и собственные результаты проверки."
+}

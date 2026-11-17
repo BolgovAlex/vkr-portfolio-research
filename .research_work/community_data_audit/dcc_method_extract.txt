@@ -1,0 +1,246 @@
+NBER WORKING PAPER SERIES
+THEORETICAL AND EMPIRICAL PROPERTIES OF DYNAMIC CONDITIONAL
+CORRELATION MULTIVARIATE GARCH
+Robert F. Engle
+Kevin Sheppard
+Working Paper 8554
+http://www.nber.org/papers/w8554
+NATIONAL BUREAU OF ECONOMIC RESEARCH
+1050 Massachusetts Avenue
+Cambridge, MA 02138
+October 2001
+The authors would like to thank participants in the Summer Financial Reading Group at UCSD and Andrew
+Patton for insightful comments. All efforts have been made to ensure the paper is mistake free and any
+remaining errors are the sole responsibility of the authors. Software used in the estimation in the paper is
+available at http://weber.ucsd.edu/~ksheppar/research/frames.htm. The views expressed herein are those of
+the authors and not necessarily those of the National Bureau of Economic Research.
+© 2001 by Robert F. Engle and Kevin Sheppard.  All rights reserved.  Short sections of text, not to exceed
+two paragraphs, may be quoted without explicit permission provided that full credit, including © notice, is
+given to the source.
+Theoretical and Empirical properties of Dynamic Conditional
+Correlation Multivariate GARCH
+Robert F. Engle and Kevin Sheppard
+NBER Working Paper No. 8554
+October 2001
+JEL No. C32, G0, G1
+ABSTRACT
+In this paper, we develop the theoretical and empirical properties of a new class of multi-variate
+GARCH models capable of estimating large time-varying covariance matrices, Dynamic Conditional
+Correlation Multivariate GARCH. We show that the problem of multivariate conditional variance
+estimation can be simplified by estimating univariate GARCH models for each asset, and then, using
+transformed residuals resulting from the first stage, estimating a conditional correlation estimator. The
+standard errors for the first stage parameters remain consistent, and only the standard errors for the
+correlation parameters need be modified. We use the model to estimate the conditional covariance of up
+to 100 assets using S&P 500 Sector Indices and Dow Jones Industrial Average stocks, and conduct
+specification tests of the estimator using an industry standard benchmark for volatility models. This new
+estimator demonstrates very strong performance especially considering ease of implementation of the
+estimator.
+Robert F. Engle Kevin Sheppard
+Department of Economics Department of Economics
+9500 Gilman Drive 0505 9500 Gilman Drive 0505
+University of California, San Diego University of California, San Diego
+La Jolla, CA 92037, La Jolla, CA 92037
+NYU Stern School of Business kksheppard@ucsd.edu
+and NBER
+rengle@weber.ucsd.edu
+1 Introduction
+While univariate GARCH models have met with widespread empirical success, the problems as-
+sociated with the estimation of multivariate GARCH models with time-varying correlations have
+constrained researchers to estimating models with either limited scope or considerable restrictions.
+Large time-varying covariance matrices are needed in portfolio management and optimization,
+models of the term structure of treasuries or commodities, and large vector autoregressions. In
+this paper we describe a model which can be used to estimate extremely large time-varying co-
+variance matrices and describe the theoretical properties of the Dynamic Conditional Correlation
+(DCC) Multivariate GARCH model, ﬁrst introduced in Engle (2001). This class of MV-GARCH
+models diﬀers from other speciﬁcations in that univariate GARCH models are estimated for each
+asset series, and then, using the standardized residuals resulting from the ﬁrst step, a time varying
+correlation matrix is estimated using a simple speciﬁcation. This parameterization preserves the
+simple interpretation of univariate GARCH models with an easy to compute correlation estimator.
+This multi-stage estimation requires modifying the standard errors of the parameters, however the
+Bollerslev-Wooldridge standard errors for each univariate GARCH model remain consistent, and
+only the asymptotic covariance of the parameters of the correlation estimator need be modiﬁed.
+Bollerslev, Engle and Wooldridge (1988) originally proposed the multivariate GARCH model in
+the familiar half-vec ( vech) form which provided a very general framework for multivariate volatility
+models. The full unrestricted model requires O(k4) parameters to be estimated by maximum
+likelihood, where k is the number of time series being modelled. A simpler model, the diagonal
+vech was also proposed which allows for non-zero coeﬃcients only on own lagged eﬀects and cross
+products, reducing the numbers of parameters needing to be estimated to O(k2). The diagonal
+speciﬁcation allows for a relatively straightforward interpretation, as each series has a GARCH-like
+speciﬁcation. However, deriving the restrictions necessary on the parameters to ensure the positive
+deﬁniteness of the conditional covariance becomes extremely diﬃcult as k grows to even a moderate
+size.
+Bollerslev (1990) introduced the constant conditional correlation multivariate GARCH spec-
+iﬁcation,where univariate GARCH models are estimated for each asset and then the correlation
+matrix is estimated using the standard closed form MLE correlation estimator using transformed
+residuals. The assumption of constant correlation makes estimating a large model feasible and en-
+sures that the estimator is positive deﬁnite, simply requiring each univariate conditional variance
+to be non-zero and the correlation matrix to be of full rank. However, the constant correlation
+estimator, as proposed, does not provide a method to construct consistent standard errors using
+2
+the multi-stage estimation process. Bollerslev ﬁnds the notion of constant correlation plausible,
+yet recent papers by Tsui and Yu (1999) have found that constant correlation can be rejected for
+ceratin assets. Bera (1996) and Tse (2000) both have developed tests for constant correlation, the
+former being a bivariate test while the latter is a more general multivariate LM test.
+The BEKK formulation, proposed in Engle and Kroner (1995), developed a general quadratic
+form for the conditional covariance equation which eliminated the problem of assuring the positive
+deﬁniteness of the conditional covariance estimate of the original vech model. In order for the
+BEKK model to be fully general, the number of parameters needing to be estimated is O(k4), but
+a standard BEKK estimation will involve O(k2) parameters. Other more tractable formulations of
+the BEKK model include diagonal and scalar which place restrictions on certain parameters to be
+equal to zero, although these restrictions are typically rejectable. In addition to the large number of
+parameters needing to be estimated for the general form, the exact interpretation of the individual
+coeﬃcients is diﬃcult to discern.
+Recently, Alexander (2000) has demonstrated the use of factor GARCH models, as ﬁrst outlined
+Engle, Ng, and Rothschild (1990), for estimation of large covariance matrices. Factor or Orthog-
+onal MV-GARCH models provide a method for estimating any dynamic covariance matrix using
+only univariate GARCH models. Alexander shows how a limited number of factors can explain a
+signiﬁcant amount of the volatility in certain cases. However, this approach, while reducing the
+numbers of parameters estimated to o(k), is limited by both the diﬃculty in interpreting the co-
+eﬃcients on the univariate GARCH models and the poor performance for less correlated systems
+such as equities.
+Engle (2001) proposed a new class of estimator that both preserves the ease of estimation of
+Bollerslev’s constant correlation model yet allows for correlations to change over time. Dynamic
+Conditional Correlation MV-GARCH preserves the parsimony of univariate GARCH models of in-
+dividual assets’ volatility with a simple GARCH-like time varying correlation. Further, the number
+of parameters estimated using maximum likelihood is O(k), a considerable improvement over both
+the vech and the BEKK models. More importantly, the number of parameters requiring simulta-
+neous estimation is O(1). The focus of the current paper is to explore both the theoretical and
+empirical properties of the DCC MV-GARCH model when estimating large conditional covariance
+matrices.
+Tse and Tsui (1998) have also proposed a dynamic correlation multivariate GARCH model,
+however no attempt has been made to allow for separate estimation of the univariate GARCH
+processes and the dynamic correlation estimator. In addition, by not allowing for reversion to the
+unconditional correlation in the correlation estimator, the number of parameters needing to be
+3
+simultaneously estimated is O(k2), and is only slightly less than the typical BEKK formulation.
+While this estimator does possess a straight forward interpretation of the coeﬃcients, it still will
+require simultaneous estimation of 32 parameters in a 5 asset model, and 167 parameters in a 15
+asset model.
+The paper is organized as follows. The second section outlines the model in detail and discusses
+the estimation procedure used. Section three establishes the asymptotic consistency and normality
+of the parameters, discusses the modiﬁed mispeciﬁcation robust standard errors, provides a modiﬁed
+likelihood-ratio test that is valid under either two stage estimation or model mispeciﬁcation, and
+discusses using a one-step Newton-Raphson iteration to achieve full eﬃciency. Section four describes
+an easy to implement test for constant correlation requiring only the estimation of a restricted V AR.
+Section ﬁve describes the data used and provides empirical results where systems with up to 100
+assets are estimated. In section six speciﬁcation checks and benchmark comparisons are conducted,
+section seven describes multi-step forecasting with the DCC model, and section eight concludes and
+outlines area of future research.
+2 Model
+The multivariate GARCH model proposed assumes that returns from k assets are conditionally
+multivariate normal with zero expected value and covariance matrix Ht.1 The returns can be
+either mean zero or the residuals from a ﬁltered time series. 2
+rt|Ft−1 ∼ N (0, Ht)
+and
+Ht ≡ DtRtDt
+where Dt is the k × k diagonal matrix of time varying standard deviations from univariate GARCH
+models with √hit on the ith diagonal, and Rt is the time varying correlation matrix. The log-
+likelihood of this estimator can be written:
+1The assumptions of multivariate normality is not required for consistency and asymptotic normality of the
+estimated parameters. When the returns have non-Gaussian innovations, the DCC estimator can be interpreted as a
+quasi-maximum likelihood estimator.
+2The standard errors of the model will not depend on the choice of ﬁltration (ARMA, demeaning), as the cross
+partial derivative of the log-likelihood with respect to the mean and the variance parameters has expectation zero
+when using the normal likelihood.
+4
+L = − 12 T∑t=1(k log(2π) + log(|Ht|) + r′tH −1t rt)
+= − 12 T∑t=1(k log(2π) + log(|DtRtDt|) + r′tD−1t R−1t D−1t rt)
+= − 12 T∑t=1(k log(2π) + 2 log |Dt| + log(|Rt|) + ϵ′tR−1t ϵt)
+where ϵt ∼ N (0, Rt) are the residuals standardized by their conditional standard deviation. We
+propose to write the elements of Dt as univariate GARCH models, so that
+hit = ωi +
+Pi∑
+p=1
+αipr2it−p +
+Qi∑
+q=1
+βiqhit−p (1)
+for i = 1 , 2, . . . , k with the usual GARCH restrictions for non-negativity and stationarity being
+imposed, such as non-negativity of variances and ∑Pip=1 αip + ∑Qiq=1 βiq < 1. The subscripts are
+present on the individual P and Q for each series to indicate that the lag lengths chosen need not
+be the same. The speciﬁcation of the univariate GARCH models is not limited to the standard
+GARCH (p,q), but can include any GARCH process with normally distributed errors that sat-
+isﬁes appropriate stationarity conditions and non-negativity constraints. The proposed dynamic
+correlation structure is:
+Qt = (1 −
+M∑
+m=1
+αm −
+N∑
+n=1
+βn) ¯Q +
+M∑
+m=1
+αm(ϵt−mϵ′t−m) +
+N∑
+n=1
+βnQt−n (2)
+Rt = Q∗t −1QtQ∗t −1
+where ¯Q is the unconditional covariance of the standardized residuals resulting from the ﬁrst stage
+estimation, and
+Q∗t =
+
+
+√q11 0 0 . . . 0
+0 √q22 0 . . . 0
+... ... ... ... ...
+0 0 0 . . . √qkk
+
+
+so that Q∗t is a diagonal matrix composed of the square root of the diagonal elements of Qt.
+The typical element of Rt will be of the form ρijt = qijt√qiiqjj . The following useful result from
+5
+linear algebra simpliﬁes ﬁnding the necessary conditions for Rt to be positive deﬁnite and hence a
+correlation matrix. 3
+Proposition 1 (Positive Deﬁniteness) A square matrix, A, is positive deﬁnite if and only if
+B = A∗−1AA∗−1,as deﬁned above, is positive deﬁnite.
+Proof: See Appendix
+Proposition 1 establishes that for positive deﬁniteness of Rt, we only need to ensure Qt is
+positive deﬁnite. Applying this proposition, we can describe a set of suﬃcient conditions for Ht to
+be uniformly positive deﬁnite.
+Proposition 2 (Positive Deﬁniteness of DCC) If the following univariate GARCH parameter
+restrictions (Equation 1) are satisﬁed for all asset series i ∈ [1, . . . , k]:
+a. ωi > 0
+b. αip ∀p ∈ [1, . . . , Pi] and βiq ∀q ∈ [1, . . . , Qi] are such that hit will be positive with probability
+one.4
+c. hi0 > 0
+d. The roots of 1 − ∑Pip=1 αipZp + ∑Qiq=1 βiqZq lie outside the unit circle.
+and the DCC parameters satisfy (Equation 2):
+e. αm ≥ 0 ∀m ∈ [1, . . . , Mi]
+f. βn ≥ 0 ∀n ∈ [1, . . . , Ni]
+g. ∑Mm=1 αm + ∑Nn=1 βn < 1
+h. The minimum eigenvalue of ¯R > δ > 0
+Then Ht will be positive deﬁnite for all t.
+Proof: Each hit will be strictly positive as each is a sum of (weakly)positive parts, with ωi strictly
+positive. Qt will be positive deﬁnite for all t as it is a weighted average of a positive deﬁnite matrix
+( ¯Q), a positive semi-deﬁnite matrices ( ϵϵ′t) and a positive deﬁnite matrices Qt−1, and Q0 is positive
+deﬁnite by Assumption h.
+Essentially, the requirements for positive deﬁniteness of the conditional covariance are the same
+for the DCC model as for a univariate GARCH process. The restrictions on parameters in Propo-
+sition 2 are not necessary, only suﬃcient to guarantee positive deﬁniteness for Ht.
+3A correlation matrix is deﬁned as a real, symmetric positive semi-deﬁnite matrix, with ones on the diagonal
+4Exact conditions are complicated and can be found in Nelson and Cao (1992)
+6
+3 Estimation and Standard Errors
+The DCC model was designed to allow for two stage estimation, where in the ﬁrst stage uni-
+variate GARCH models are estimated for each residual series, and in the second stage, residuals,
+transformed by their standard deviation estimated during the ﬁrst stage, are used to estimate the
+parameters of the dynamic correlation. The likelihood used in the ﬁrst stage involves replacing
+Rt with Ik, an identity matrix of size k. Let the parameters of the model, θ, be written in two
+groups ( φ1, φ2, . . . , φk, ψ) = ( φ, ψ), where the elements of φi correspond to the parameters of the
+univariate GARCH model for the i th asset series, φi = (ω, α1i, . . . , αPii, β1i, . . . , βQii). The resulting
+ﬁrst stage quasi-likelihood function is:
+QL1(φ|rt) = − 12 T∑t=1 (k log(2π) + log(|Ik|) + 2 log(|Dt|) + r′tD−1t IkD−1t rt) (3)
+= − 12 T∑t=1 (k log(2π) + 2 log(|Dt|) + r′tDt−2rt) (4)
+= − 12 T∑t=1 (k log(2π) + k∑n=1 (log(hit) + r2ithit )) (5)
+= − 12 k∑n=1 (T log(2π) + T∑t=1 (log(hit) + r2ithit )) (6)
+which is simply the sum of the log-likelihoods of the individual GARCH equations for the assets.
+Once the ﬁrst stage has been estimated, the second stage is estimated using the correctly speciﬁed
+likelihood, conditioning on the parameters estimated in the ﬁrst stage likelihood:
+QL2(ψ| ˆφ, rt) = − 12 T∑t=1(k log(2π) + 2 log |Dt| + log(|Rt|) + r′tD−1t R−1t D−1t rt) (7)
+= − 12 T∑t=1(k log(2π) + 2 log |Dt| + log(|Rt|) + ϵ′tR−1t ϵt) (8)
+Since we are conditioning on ˆφ, the only portion of the log-likelihood that will inﬂuence the
+parameter selection is log( |Rt|) + ϵ′tR−1t ϵt, and in estimation of the DCC parameters, it is often
+easier to exclude the constant terms and simply maximize:
+QL∗2(ψ| ˆφ, rt) = − 12 T∑t=1(log(|Rt|) + ϵ′tR−1t ϵt)
+7

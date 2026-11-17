@@ -1,0 +1,59 @@
+{
+  "status": "observed event cases, not total-return series or completed event-aware backtest",
+  "summary": [
+    {
+      "series": "YUKO",
+      "archive_start": "2003-08-14",
+      "archive_end": "2007-11-22",
+      "rows": 1065,
+      "observed_trade_price_rows": 759,
+      "first_observed_trade_date": "2003-08-14",
+      "last_observed_trade_date": "2006-09-19",
+      "empty_after_last_trade_rows": 294,
+      "note": "close and volume >0 only proves an observed daily print, not the ability to execute any desired size at that price"
+    },
+    {
+      "series": "URKA",
+      "archive_start": "2007-11-07",
+      "archive_end": "2022-12-13",
+      "rows": 3791,
+      "observed_trade_price_rows": 2961,
+      "first_observed_trade_date": "2007-11-20",
+      "last_observed_trade_date": "2019-09-17",
+      "empty_after_last_trade_rows": 817,
+      "note": "close and volume >0 only proves an observed daily print, not the ability to execute any desired size at that price"
+    },
+    {
+      "series": "TNBP_RNHS",
+      "archive_start": "2010-12-06",
+      "archive_end": "2014-08-15",
+      "rows": 926,
+      "observed_trade_price_rows": 841,
+      "first_observed_trade_date": "2010-12-06",
+      "last_observed_trade_date": "2014-04-16",
+      "empty_after_last_trade_rows": 83,
+      "note": "close and volume >0 only proves an observed daily print, not the ability to execute any desired size at that price"
+    }
+  ],
+  "board_rule": "Explicit fixed chronological board rules; raw all-board histories retained for audit. No forward filling or assumed terminal cash flow.",
+  "ticker_mapping": {
+    "old": "TNBP",
+    "new": "RNHS",
+    "effective_date": "2013-10-28",
+    "isin": "RU000A0HGPM9",
+    "registration": "1-01-55034-E",
+    "source": "https://www.moex.com/n4132?nt=104"
+  },
+  "rnhs_cash_event": {
+    "ordinary_share_buyout_rub": 67,
+    "completion_date_reported": "2014-05-16",
+    "source": "https://www.rosneft.ru/Investors/shareholdersinfo/information_acquisition_rnh/",
+    "status": "issuer facts captured; account-specific receipt date and full dividend history not reconstructed; do not silently apply payout on last trade date"
+  },
+  "urka_events": {
+    "suspension_effective": "2019-09-20",
+    "official_delisting": "2022-12-14",
+    "source": "https://www.moex.com/ru/issuehistory.aspx?code=URKA"
+  },
+  "yuko_terminal_payoff": "not reconstructed; do not assume last quote remains realizable or automatically set zero on last archive row"
+}

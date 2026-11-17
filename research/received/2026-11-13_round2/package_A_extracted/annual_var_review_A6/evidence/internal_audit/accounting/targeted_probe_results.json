@@ -1,0 +1,180 @@
+{
+  "kind": "internal targeted accounting audit",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "equal_weights_rejection": {
+    "input": {
+      "capital": 1000,
+      "fraction": 1,
+      "fee": 0.002,
+      "path_shape": [
+        1,
+        20
+      ],
+      "all_gross": 1,
+      "weights": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    "python_sum": 1.0,
+    "numpy_sum": 1.0000000000000002,
+    "observed": {
+      "status": "raised",
+      "type": "ValueError",
+      "message": "long-only targets must have nonnegative weights summing <= 1"
+    },
+    "expected_terminal_wealth": "996.00798403193612774451097804391217564870259481038",
+    "scope": "Valid diversified target; not triggered by two-asset frozen demo"
+  },
+  "scale_false_rejection": {
+    "input": {
+      "capital": 1000000123.45,
+      "fraction": 1e-07,
+      "fee": 0.002,
+      "gross": [
+        [
+          1.0
+        ]
+      ]
+    },
+    "observed": {
+      "status": "raised",
+      "type": "ArithmeticError",
+      "message": "wealth balance failed after rebalance"
+    },
+    "active_before": 100.000012345,
+    "reserve": 1000000023.4499878,
+    "before_wealth": 1000000123.4500002,
+    "after_wealth": 1000000123.2503992,
+    "trade_fee": 0.19960082304391216,
+    "total_balance_residual": 1.1920928955078125e-07,
+    "active_balance_residual": 0.0,
+    "applied_tolerance": 1.00000012345e-08,
+    "total_wealth_ulp": 1.1920928955078125e-07,
+    "expected_terminal_wealth": "1000000123.0507983539121756487025948103792415169661",
+    "expected_total_fees": "0.39920164608782435129740518962075848303393213572854",
+    "scope": "Valid small active fraction; frozen grid .25 increments unaffected"
+  },
+  "cash_split_false_loss": [
+    {
+      "capital": 1000.0,
+      "fraction": 0.07,
+      "first_wealth": 999.9999999999999,
+      "terminal_wealth": 999.9999999999999,
+      "loss": 1.1368683772161603e-13,
+      "total_fees": 0.0,
+      "strict_zero_limit_exceedances_out_of_100": 100,
+      "expected_loss": 0,
+      "expected_exceedances_out_of_100": 0
+    },
+    {
+      "capital": 1000.0,
+      "fraction": 0.33,
+      "first_wealth": 999.9999999999999,
+      "terminal_wealth": 999.9999999999999,
+      "loss": 1.1368683772161603e-13,
+      "total_fees": 0.0,
+      "strict_zero_limit_exceedances_out_of_100": 100,
+      "expected_loss": 0,
+      "expected_exceedances_out_of_100": 0
+    },
+    {
+      "capital": 1000000.0,
+      "fraction": 0.07,
+      "first_wealth": 999999.9999999999,
+      "terminal_wealth": 999999.9999999999,
+      "loss": 1.1641532182693481e-10,
+      "total_fees": 0.0,
+      "strict_zero_limit_exceedances_out_of_100": 100,
+      "expected_loss": 0,
+      "expected_exceedances_out_of_100": 0
+    }
+  ],
+  "valid_accounting_controls": [
+    {
+      "fees": [
+        0.007,
+        0.013
+      ],
+      "terminal_wealth": 949.9337266813056,
+      "decimal_reference": "949.93372668130565146594972167616929792082852237661",
+      "max_money_error": 1.1368683772161603e-13,
+      "total_fees": 22.35219262945412,
+      "status": "pass"
+    },
+    {
+      "fees": [
+        0.4,
+        0.6
+      ],
+      "terminal_wealth": 455.54450796259863,
+      "decimal_reference": "455.54450796259869041524076419390477216997655681604",
+      "max_money_error": 1.1368683772161603e-13,
+      "total_fees": 531.0435562232223,
+      "status": "pass"
+    },
+    {
+      "flat_path_fee": 0.0,
+      "terminal_wealth": 1000.0,
+      "expected_terminal_wealth": 1000.0,
+      "status": "pass"
+    },
+    {
+      "flat_path_fee": 0.002,
+      "terminal_wealth": 998.0830670926517,
+      "expected_terminal_wealth": 998.0830670926517,
+      "status": "pass"
+    },
+    {
+      "flat_path_fee": 0.25,
+      "terminal_wealth": 800.0,
+      "expected_terminal_wealth": 800.0,
+      "status": "pass"
+    },
+    {
+      "flat_path_fee": 0.99,
+      "terminal_wealth": 469.6428571428572,
+      "expected_terminal_wealth": 469.6428571428571,
+      "status": "pass"
+    }
+  ],
+  "direct_fee_boundary": {
+    "observed_fee": -10.0,
+    "before_wealth": 100.0,
+    "after_wealth": 110.0,
+    "scope": "Direct low-level ledger call only. simulate_path validates fees first.",
+    "recommended_boundary": "Validate fees in public ledger calls or mark/document them as prevalidated internals."
+  },
+  "manual_event_controls": [
+    {
+      "manual_event": "Split",
+      "terminal_wealth": 1000,
+      "status": "pass",
+      "scope": "Hook-order control only, not real-event validation"
+    },
+    {
+      "manual_event": "Dividend",
+      "terminal_wealth": 1000,
+      "status": "pass",
+      "scope": "Hook-order control only, not real-event validation"
+    }
+  ]
+}

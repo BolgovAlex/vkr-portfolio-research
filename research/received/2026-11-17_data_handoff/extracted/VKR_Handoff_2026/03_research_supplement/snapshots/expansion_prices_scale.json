@@ -1,0 +1,707 @@
+{
+  "as_of": "2026-11-13",
+  "scope": "Расширение к базе всех исторических S&P500 securities и полных lifetimes до/после членства; источники цен/volume/events и масштаб ВКР. Не подтверждает восстановление всего состава 1957–2026.",
+  "conclusion": "Максимальный доступный архив собирать широко, но историческую полноту и допуск к бэктесту проверять поsecurity/date/layer. Найденные no-key bulk archives ускоряют сбор; ни один не доказан как полный standalone nominal ledger всех бывших S&P500. Ограничение 500Tiingo — квота запросныхsymbols/месяц, не число компаний, которые вообще можно хранить.",
+  "sources": [
+    {
+      "id": "E01",
+      "name": "Tiingo Starter: EOD и отдельные Corporate Actions endpoints",
+      "status": "Условный основной поставщик после получения своего бесплатного токена и проверки покрытия",
+      "coverage": "Pricing подтверждает 30+ лет; продукт описывает 50+ лет для достаточно старых бумаг. В реально сохраненном supported_tickers среди совпавших строк есть startDate=1962-01-02. Это индивидуальная глубина, не обещание всех акций с 1962.",
+      "fields": "EOD: raw/adjusted OHLCV, divCash, splitFactor. divCash датирован exDate. splitFactor включает distributions, поэтому не всякий коэффициент — обычный split. Отдельный distribution API содержит permaTicker, exDate, paymentDate, declarationDate, recordDate.",
+      "access": "Starter: $0, 500 уникальных symbols/месяц, 50 запросов/час, 1000/день, 1 GB/месяц. API требует token; здесь его нет и цены не загружались. Public supported_tickers доступен без token и содержит также reservations.",
+      "license": "Internal Use Only; публичный репозиторий сырых цен не разрешен этим тарифом.",
+      "limitations": "Наличие тикера в ZIP не подтверждает endpoint, bars или правильный исторический security. CA documentation требует beta-enabled/enterprise entitlement, хотя другая часть и pricing описывают EOD/free доступ: проверить конкретный аккаунт. Подробные даты dividends продукт обещает с 2023, более ранние даты могут быть null. Полные delisting/spin-off cash/rights этой документацией не доказаны.",
+      "role": "Полные истории по идентифицированным бумагам до/после membership, raw учет и adjusted контроль; приобретение по квотным партиям, а не единовременный universal bulk.",
+      "verification": "Читались текущие primary docs. Из 1209 membership ticker strings 982 совпадают буквально с сохраненным ZIP, 227 не совпадают; 214 совпавших startDate позже первого snapshot. Это аудит метаданных, не процент price coverage.",
+      "urls": [
+        "https://www.tiingo.com/about/pricing",
+        "https://www.tiingo.com/documentation/",
+        "https://www.tiingo.com/documentation/end-of-day",
+        "https://www.tiingo.com/products/end-of-day-stock-price-data",
+        "https://www.tiingo.com/documentation/corporate-actions/dividends",
+        "https://www.tiingo.com/products/corporate-actions/stock-etf-mutual-fund-dividend-api",
+        "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"
+      ],
+      "refs": [
+        "turn83view0",
+        "turn83search2",
+        "turn85view1",
+        "turn96view0",
+        "turn96view4",
+        "turn123view0",
+        "turn123view1"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "defeatbeta/yahoo-finance-data: публичный обновляемый Parquet bulk",
+      "status": "Новый сильный кандидат без API-ключа, но не доказанная полная историческая панель",
+      "coverage": "Автор регулярно обновляет Yahoo/Nasdaq/Treasury-derived datasets. spec.json на 13.11.2026 указывает US stock_prices.parquet — 475199832 байта. Общая начальная дата и все уникальные price symbols здесь не вычислены: файл цен не скачивался.",
+      "fields": "Цены по dataset card: symbol, report_date, open, close, high, low, volume. Отдельные dividend_events и split_events. Карточка не устанавливает номинальность OHLC или полную adjustment methodology; cash payout dates/merger consideration отсутствуют в маленьком split-файле.",
+      "access": "Публичные HF resolve URLs без token. Реально скачаны spec.json, US/company_tickers.json и полный маленький US/stock_split_events.parquet. Текущая структура data/US/; старые flat paths устарели.",
+      "license": "Авторская метка ODC-BY; карточка говорит research/education и Yahoo/Nasdaq/Treasury provenance. Метка автора не отменяет права исходных поставщиков; свободное перераспространение всего сырого набора не подтверждено независимо.",
+      "limitations": "Текущий каталог 10415 записей не содержит TWTR/ATVI/WBA. Это не доказывает их отсутствия в полном файле цен, но запрещает принимать каталог за historical union. PFE 2020-11-17 записан как 1054:1000, VTRS имеет события 1995/2003: нужна классификация и lineage, не автоматическое увеличение количества акций по каждому split_factor.",
+      "role": "Удобная no-key массовая загрузка для независимой проверки и ускорения архива. Допуск к nominal ledger только после аудита единиц цен/dividends/volume, идентификаторов и terminal events.",
+      "verification": "Split Parquet реально прочитан DuckDB: 10221 строка, 4542 symbols, 1992-09-22–2026-11-12. SHA совпал со spec. AAPL 2020-08-31 = 4:1. Цены и dividends пока только документированы.",
+      "urls": [
+        "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data",
+        "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/spec.json",
+        "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/company_tickers.json",
+        "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/stock_prices.parquet",
+        "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/stock_split_events.parquet"
+      ],
+      "refs": [
+        "turn93view1",
+        "turn95view1",
+        "turn96view2",
+        "turn96view3"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Kaggle Jake Wright: 9000+ Tickers of Stock Market Data (Full History)",
+      "status": "Новый крупный однофайловый кандидат; лицензия и семантика пока недостаточны для основного учета",
+      "coverage": "Автор заявляет 9000+ тикеров, 1962–2024. Проверенная metadata lastUpdated=2024-11-13; это frozen snapshot, не текущий рынок 2026. Не проверены фактические min/max bars, число уникальных security и бывшие участники S&P 500.",
+      "fields": "Автор перечисляет Date, Ticker, OHLC, Volume, Dividends, Stock Splits. Нет объяснения, Close nominal или adjusted; наличие событий само по себе этого не решает.",
+      "access": "Публичные Kaggle metadata и полный file list успешно прочитаны без token. Список содержит all_stock_data.csv — 3512208588 байт и all_stock_data.parquet — 962269317 байт; оба — форматы одного набора, не независимые datasets. Полный архив не скачивался.",
+      "license": "API licenseName=Other (specified in description); в прочитанном описании конкретные разрешения не сформулированы. Нельзя объявить CC0/open-license.",
+      "limitations": "Неизвестная историческая политика отбора, delisted completeness, переименования и event basis. Заголовок Full History означает максимум автора, а не полную историю каждого когда-либо существовавшего эмитента.",
+      "role": "Одной массовой загрузкой потенциально получить широкий price archive для quarantine/сверки; допуск после паспорта покрытия и уточнения прав.",
+      "verification": "Реально получены JSON metadata: 9371 байт и file list: 789 байт, оба HTTP 200. Ценовые строки не проверялись.",
+      "urls": [
+        "https://www.kaggle.com/datasets/jakewright/9000-tickers-of-stock-market-data-full-history",
+        "https://www.kaggle.com/api/v1/datasets/view/jakewright/9000-tickers-of-stock-market-data-full-history",
+        "https://www.kaggle.com/api/v1/datasets/list/jakewright/9000-tickers-of-stock-market-data-full-history"
+      ],
+      "refs": [
+        "turn93view2"
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Два больших фиксированных архива Kaggle: Boris Marjanovic и Jackson Crow",
+      "status": "Резерв для исторических цен/доходностей; ограничения основного отчета сохраняются",
+      "coverage": "Huge Stock Market Dataset закрыт 10.11.2017; JacksonCrow закрыт 01.04.2020. В последнем автор явно отбирал CURRENTLY trading Nasdaq tickers на дату сбора. Global earliest 1962 в сторонних описаниях не означает каждую бумагу с 1962.",
+      "fields": "Huge: OHLCV/OpenInt, цены adjusted for dividends and splits. Jackson: OHLCV, Close split-adjusted, Adj Close dividend+split-adjusted, metadata. Ни один набор сам не дает полный nominal corporate-action ledger.",
+      "access": "Публичные metadata/file-list прочитаны ранее; полные архивы не скачаны. Не повторялись неудачные per-file endpoints. Использовать штатный versioned bulk download, если доступен без/с разрешенной авторизацией.",
+      "license": "Оба uploader CC0; происхождение исходных данных и Yahoo terms отдельно. CC0 автора не равно проверенным полномочиям на весь raw market feed.",
+      "limitations": "Нет доказанного полного набора делистингов, исторических ID, membership и payouts. Современные архивы могут терять старые names; разные источники не склеивать по ticker или nominal/adjusted без overlap checks.",
+      "role": "Исторические дополнительные панели и независимые сравнения returns. Нельзя заменить ими событийный денежный учет одним Close.",
+      "verification": "Ранее проверенные catalog sizes: 809023326 и 2748193825 байт; сами price bars не проверялись.",
+      "urls": [
+        "https://www.kaggle.com/datasets/borismarjanovic/price-volume-data-for-all-us-stocks-etfs",
+        "https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset"
+      ],
+      "refs": [
+        "turn35search6",
+        "turn22view2"
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "FNSPID: авторский Stock_price/full_history.zip",
+      "status": "Широкая исследовательская выгрузка без доказанной исторической полноты S&P 500",
+      "coverage": "Автор заявляет 29.7 млн price records, 4775 companies, 1999–2023. Формулировку 4775 S&P 500 companies не принимаем за доказательство корректного historical membership. Обслуживание репозитория остановлено 24.07.2025.",
+      "fields": "Большой архив stock prices и отдельно news. Конкретная схема/корректировки каждого price series требуют чтения архива; news dates не решают nominal accounting.",
+      "access": "Авторский README дает прямой HF URL full_history.zip. В этом расширении архив не скачивался; предыдущие ограничения/заблокированные загрузки не обходились.",
+      "license": "Верх README освобождает research/commercial rights, ниже остается коммерческий запрет для кода. Не выдавать противоречивое описание за безусловную открытую лицензию на данные Yahoo/news.",
+      "limitations": "Полный terminal event/identifier/previous symbol слой не заявлен; missing delistings не оценены. Статичная price collection может содержать survivorship selection.",
+      "role": "Широкий дополнительный bulk плюс возможные ML/news признаки; membership и event ledger берутся отдельно.",
+      "verification": "Первичный README и download link прочитаны, bytes архива и price coverage не проверены.",
+      "urls": [
+        "https://github.com/Zdong104/FNSPID_Financial_News_Dataset",
+        "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_price/full_history.zip",
+        "https://arxiv.org/abs/2402.06698"
+      ],
+      "refs": [
+        "turn95view2",
+        "turn120view4",
+        "turn86academia49"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "Temporal Relational Stock Ranking: исходный Google Finance archive",
+      "status": "Кандидат для старого исторического дополнения, не готовая production панель",
+      "coverage": "Автор README описывает 30 лет EOD истории более 8000 US stocks; processed experimental subset относится к 2013–2017. Не переносить узкие условия отбора processed на якобы полный рынок.",
+      "fields": "Исходные OHLCV CSV в data/google_finance; отдельные industry/Wikidata relations. Raw означает необработанные автором файлы, а не обязательно nominal unadjusted exchange prices.",
+      "access": "Публичный GitHub авторов. В этом расширении ничего из ранее заблокированных raw archives не загружалось и блокировки не обходились.",
+      "license": "AGPL-3.0 на репозиторий/код; права на исходный Google Finance market data этим не доказаны.",
+      "limitations": "Нет доказанной complete delisted coverage; нет готовой полной истории событий, денежных выплат, доступности старых sector/graph features. Нельзя считать зафиксированный relation graph исторически известным во все даты.",
+      "role": "Сверка недостающих старых котировок и репликация статьи после аудита идентификаторов и adjustment semantics.",
+      "verification": "Первичный README прочитан; число файлов/диапазоны и price rows заново не вычислялись.",
+      "urls": [
+        "https://github.com/fulifeng/Temporal_Relational_Stock_Ranking",
+        "https://arxiv.org/abs/1809.09441"
+      ],
+      "refs": [
+        "turn95view3",
+        "turn86search0",
+        "turn86academia53"
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "Nasdaq/Quandl WIKI prices и versioned research mirrors",
+      "status": "Длинный закрытый архив, не обновляемый поставщик",
+      "coverage": "Основной отчет: около 3000+ акций; официальный архив перестал поддерживаться в 2018. Некоторые mirrors заявляют 1962–27.03.2018, но это не вычисленная нами полная цена-панель и не полная история S&P 500.",
+      "fields": "Исторически WIKI давал unadjusted/adjusted OHLCV, ex-dividend, split ratio. Требуется проверить конкретную версию mirror и terminal coverage.",
+      "access": "Современный официальный URL ранее 404; authenticated endpoint не использован. Сохраненный академический bulk может быть доступен, но работоспособность полного скачивания здесь не доказана.",
+      "license": "Официальное прежнее описание public domain; новый mirror проверять на provenance и точный архив. Не путать WIKI с платным Sharadar.",
+      "limitations": "Остановка 2018, surviving/dead coverage не установлено, payout dates и non-cash distributions не образуют полного ledger. Не заполнять 2018–2026 последней строкой.",
+      "role": "Резерв для overlap audits и старых недостающих интервалов.",
+      "verification": "Использована уже проверенная карточка M06; новых загрузок не было.",
+      "urls": [
+        "https://data.nasdaq.com/data/WIKI-wiki-eod-stock-prices",
+        "https://www.kaggle.com/datasets/marketneutral/quandl-wiki-prices-us-equites"
+      ],
+      "refs": [
+        "turn49search0",
+        "turn49search1"
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "QuantConnect/AlgoSeek US Equities и LEAN",
+      "status": "Бесплатный облачный доступ нельзя называть бесплатной локальной полной базой",
+      "coverage": "Документация US Equities заявляет survivorship-free покрытие US SIP с 1998. Security Master описывает около 27500 бумаг, splits/dividends/delistings/mergers/ticker changes с января 1998.",
+      "fields": "Цена отдельно от Security Master; mapping/factor files и события. Полнота реальных спинофф-позиций и payment-date accounting нашей ВКР требует отдельной проверки поведения LEAN.",
+      "access": "Большинство цен бесплатно используется в облаке. Стандартный локальный download требует paid organization + Security Master; Quant Researcher Security Master — $600/год и daily by-ticker — $1/файл. Bulk daily — $2136/год плюс master; это не zero budget. Open-source LEAN содержит лишь sample data.",
+      "license": "Download license: internal LEAN use, нельзя перераспространять или конвертировать в любой формат. Поэтому облачный exporter в CSV не считать разрешенным обходом локального лицензирования; требуется явное разрешение конкретного набора.",
+      "limitations": "Начало 1998 не закрывает 1990–1997; cloud resource limits и лицензия ограничивают использование в нашем локальном приложении. Open engine license не лицензия на все vendor datasets.",
+      "role": "Дополнительная облачная верификация/репликация при соблюдении правил; не основной free downloadable lake.",
+      "verification": "Проверены первичные licensing и CLI/pricing docs. Входа в аккаунт/выгрузки не было.",
+      "urls": [
+        "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/algoseek/us-equities",
+        "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/us-equity-security-master",
+        "https://www.quantconnect.com/docs/v2/cloud-platform/datasets/licensing",
+        "https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect/us-equity",
+        "https://www.lean.io/docs/v2/lean-cli/key-concepts/getting-started"
+      ],
+      "refs": [
+        "turn81search14",
+        "turn111view3",
+        "turn85view4",
+        "turn85view3",
+        "turn126search3",
+        "turn126search36"
+      ]
+    },
+    {
+      "id": "E09",
+      "name": "QuantQuote: старый free snapshot и нынешний API",
+      "status": "Текущий бесплатный API не закрывает длинную историю",
+      "coverage": "Текущий официальный FAQ: total history с 2000, Starter только 3 года. Старый free daily S&P 500 snapshot 1998–31.07.2013 известен по исследовательским репозиториям; его наличие/полнота и сегодняшние права здесь не подтверждены.",
+      "fields": "Текущий API: EOD OHLCV, split-adjusted by default; dividends и splits отдельными endpoints. Это не гарантирует nominal pre-split OHLC.",
+      "access": "Starter сейчас 300 calls/day, 3 years, API key после регистрации. Продукт $0 не означает 25 лет бесплатно. Старый архив не скачивался; заблокированные альтернативы не искались.",
+      "license": "Current all rights reserved/Terms; исходная полнота/лицензия legacy snapshot отдельно. Не путать современный продукт с давними рекомендациями статьи.",
+      "limitations": "Покрытие delisted и security lineage не доказано. Legacy selection по активным тогда S&P 500 не дает historical union.",
+      "role": "Недавняя дополнительная проверка, либо старый ограниченный benchmark при получении проверенного архива; не ядро максимальной базы.",
+      "verification": "Прочитан актуальный FAQ и главная pricing summary; архивы/API не скачивались.",
+      "urls": [
+        "https://quantquote.com/faq/",
+        "https://quantquote.com/",
+        "https://github.com/ellisvalentiner/QuantQuoteHistoricalIngest"
+      ],
+      "refs": [
+        "turn120view0",
+        "turn120view5",
+        "turn81search10"
+      ]
+    },
+    {
+      "id": "E10",
+      "name": "StockAnalysis.com",
+      "status": "Полезный справочник, но не подтвержденный бесплатный bulk source",
+      "coverage": "Официальный help описывает 130000+ global symbols и разные financial providers; это не число исторических US equities с полными prices/events. Большая глубина financial statements не равно большой глубине raw OHLCV.",
+      "fields": "Публичные company/history/corporate-action страницы; полный экспорт/исторические доступы относятся к подпискам.",
+      "access": "Официальная статья 08.07.2026: нет API, MCP или иной programmatic interface; провайдеры лицензированы для display. Pro предусматривает 1 download/day, Unlimited — неограниченные downloads, оба платные.",
+      "license": "Собственные лицензии сайта на display не разрешают нам массовое перераспространение или программное извлечение. Не предлагать скрытые endpoints или обход Pro.",
+      "limitations": "Нет проверенного полного free bulk, stable-ID intervals, delisted history или event ledger для нашей задачи.",
+      "role": "Ручная справочная сверка отдельных событий/названий; основу собирать из документированных public archives и permitted APIs.",
+      "verification": "Прочитаны official API access help и Pro pricing. Загрузок данных не было.",
+      "urls": [
+        "https://stockanalysis.com/help/faq/api-access/",
+        "https://stockanalysis.com/pro/",
+        "https://stockanalysis.com/help/data-and-downloads/about-our-data/"
+      ],
+      "refs": [
+        "turn125view0",
+        "turn88search7",
+        "turn88search6"
+      ]
+    }
+  ],
+  "actual_audits": {
+    "membership_tiingo": {
+      "calculated_at": "2026-11-13",
+      "membership_rows": 2720,
+      "membership_first": "1996-01-02",
+      "membership_last": "2026-08-18",
+      "metrics": {
+        "symbols": 1209,
+        "exact_metadata_match": 982,
+        "no_exact_match": 227,
+        "exact_match_with_dates": 982,
+        "metadata_starts_after_first_membership_snapshot": 214
+      },
+      "identity_caution": "Metadata exact match is a name match, not a verified issuer/security mapping.",
+      "metadata_only": true,
+      "sources": [
+        "https://github.com/fja05680/sp500",
+        "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"
+      ]
+    },
+    "not_coverage": "982/1209=81.22% — только literal string match; не публиковать этот процент как долю восстановленной истории.227missing могут быть aliases/punctuation/reused/dead names, а 982matches могут относиться кдругому issuer.214late starts также warning, не доказательство 214 утраченныхsecurity histories.",
+    "fb_reuse": {
+      "tiingo_FB": {
+        "assetType": "ETF",
+        "exchange": "BATS",
+        "startDate": "2025-06-26",
+        "endDate": "2026-11-12"
+      },
+      "tiingo_META": {
+        "assetType": "Stock",
+        "exchange": "NASDAQ",
+        "startDate": "2012-05-18",
+        "endDate": "2026-11-12"
+      },
+      "primary_explanation": "ProShares FB — S&P500 Dynamic Buffer ETF,CUSIP74349Y613,inception24.06.2025. Meta изменилаNASDAQ tickerFB→META до открытия 09.06.2022, при этомCUSIP не изменился. Это reuse тикера; не ошибка поставщика лишь потому, что literal FB history не начинается 2012. Дата inception не равна дате первого price observation.",
+      "urls": [
+        "https://www.proshares.com/our-etfs/strategic/fb",
+        "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx"
+      ],
+      "refs": [
+        "turn103search0",
+        "turn103search2",
+        "turn111view0"
+      ]
+    },
+    "defeatbeta_downloads": [
+      {
+        "name": "defeatbeta_spec.json",
+        "url": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/spec.json",
+        "status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "bytes": 6115,
+        "sha256": "bfebda51cfe9cc5dfce3d452d392968ec2f0a87f332d2ccfb7f23aecd0d5e562",
+        "json_type": "dict",
+        "top_level_count": 4
+      },
+      {
+        "name": "defeatbeta_company_tickers.json",
+        "url": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/company_tickers.json",
+        "status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "bytes": 1401229,
+        "sha256": "9f2040ba7f93076415a941738282fd1dd2f8700656b744f023c798303b0a4007",
+        "json_type": "dict",
+        "top_level_count": 10415
+      },
+      {
+        "name": "defeatbeta_stock_split_events.parquet",
+        "url": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/stock_split_events.parquet",
+        "status": 200,
+        "content_type": "application/octet-stream",
+        "bytes": 69861,
+        "sha256": "c859a960775a2129ef4c3bbdb3d4dbbb646d7f58772a8e8db72021ce542ab972",
+        "magic": "PAR1"
+      }
+    ],
+    "defeatbeta_split_file": {
+      "download_file": "expansion_price_checks/defeatbeta_stock_split_events.parquet",
+      "schema": [
+        [
+          "symbol",
+          "VARCHAR",
+          "YES",
+          null,
+          null,
+          null
+        ],
+        [
+          "report_date",
+          "VARCHAR",
+          "YES",
+          null,
+          null,
+          null
+        ],
+        [
+          "split_factor",
+          "VARCHAR",
+          "YES",
+          null,
+          null,
+          null
+        ]
+      ],
+      "count_dates": {
+        "rows": 10221,
+        "symbols": 4542,
+        "min_date": "1992-09-22",
+        "max_date": "2026-11-12"
+      },
+      "control_rows": [
+        {
+          "symbol": "AAPL",
+          "report_date": "2000-06-21",
+          "split_factor": "2:1"
+        },
+        {
+          "symbol": "AAPL",
+          "report_date": "2005-02-28",
+          "split_factor": "2:1"
+        },
+        {
+          "symbol": "AAPL",
+          "report_date": "2014-06-09",
+          "split_factor": "7:1"
+        },
+        {
+          "symbol": "AAPL",
+          "report_date": "2020-08-31",
+          "split_factor": "4:1"
+        },
+        {
+          "symbol": "PFE",
+          "report_date": "1995-07-03",
+          "split_factor": "2:1"
+        },
+        {
+          "symbol": "PFE",
+          "report_date": "1997-07-01",
+          "split_factor": "2:1"
+        },
+        {
+          "symbol": "PFE",
+          "report_date": "1999-07-01",
+          "split_factor": "3:1"
+        },
+        {
+          "symbol": "PFE",
+          "report_date": "2020-11-17",
+          "split_factor": "1054:1000"
+        },
+        {
+          "symbol": "VTRS",
+          "report_date": "1995-08-16",
+          "split_factor": "3:2"
+        },
+        {
+          "symbol": "VTRS",
+          "report_date": "2003-01-28",
+          "split_factor": "3:2"
+        },
+        {
+          "symbol": "VTRS",
+          "report_date": "2003-10-09",
+          "split_factor": "3:2"
+        }
+      ],
+      "warning": "Complete small split-events file read; not price history, not full corporate-actions ledger. Many splits absent is normal for nonsplitting securities."
+    },
+    "defeatbeta_catalog_note": "10415JSON records; observed AAPL/META/PFE/VTRS/GE/GEV/GEHC, not observed TWTR/ATVI/WBA/FB by exact ticker. Каталог неprice universe. Price file475199832 байта — метаданные spec, не скачанный файл.",
+    "jakewright_files": [
+      {
+        "name": "all_stock_data.csv",
+        "bytes": 3512208588
+      },
+      {
+        "name": "all_stock_data.parquet",
+        "bytes": 962269317
+      }
+    ],
+    "jakewright_metadata": "Metadata totalBytes4474477905 — сумма CSV+Parquet, а не размер одного preferred download. lastUpdated13.11.2024. LicenseOther, конкретная лицензия в описании не установлена.",
+    "local_files": [
+      "expansion_work/universe_audit.json",
+      "expansion_work/collection_universe.jsonl",
+      "expansion_price_checks/download_checks.json",
+      "expansion_price_checks/defeatbeta_audit.json",
+      "expansion_price_checks/kaggle_jakewright_metadata.json",
+      "expansion_price_checks/kaggle_jakewright_filelist.json",
+      "expansion_price_checks/tiingo_membership_metadata_overlap.json"
+    ]
+  },
+  "collection_vs_investment_universe": {
+    "collection_universe": "Каталог для сбора может быть сформирован задним числом: все подтвержденные исторические бумаги, их прежние обозначения, предшественники, полученные при spin-off активы и требования к правопреемникам. Собираем всю доступную историю до и после членства в индексе. Позднее добавляем отдельный каталог ранних крупнейших компаний. Тикер не является постоянным ключом.",
+    "investable_universe": "Для торгового решения используется только множество, известное и торгуемое на decision_at по фиксированной политике: историческое членство, время объявления, effective date и доступность цен. Историю будущего участника до включения можно хранить и использовать как доступный lookback после его допуска. Сам факт будущего включения не разрешает покупать его раньше.",
+    "ml_training_universe": "Даже своевременные цены дают future-selection bias, если в обучении за 1996 год используются только компании, которые когда-либо позже вошли в S&P500. Обучающая поперечная выборка должна следовать явной политике доступности на дату. Архив всего исторического объединения не равен известному тогда инвестиционному множеству.",
+    "accounting_universe": "Уже существующие позиции, права, начисленные денежные требования и полученные дочерние бумаги сохраняются до разрешения события, даже после исключения из индекса. Исключение нельзя автоматически считать продажей по последней цене. История до и после членства нужна для lookback и учета последствий событий.",
+    "identifiers": "issuer_id, security_id, listing_id и ticker различаются. Для каждого источника хранить provider_symbol, valid_from, valid_to, exchange, asset_type, currency и evidence. Смена названия или тикера может сохранить ту же бумагу (FB→META); слияние или spin-off может создать другую. Историю, которую поставщик продолжил данными предшественника, хранить отдельно с описанием экономической связи.",
+    "earlier_largest": "Ценовые архивы с 1962 года сами по себе не устанавливают весь состав S&P500 с 1957 года или ранние крупнейшие компании. Для ранжирования до индекса нужны отдельные исторические market cap, shares и идентификаторы. Рейтинг по полной капитализации не равен весам индекса с поправкой на free float."
+  },
+  "free_collection_plan": [
+    {
+      "step": 1,
+      "action": "Зафиксировать версию membership и каталог сбора, сохранив известные пробелы. Каждую строку включить в очередь идентификации. Не записывать price coverage=success на основании метаданных.",
+      "output": "Интервалы security/listing/alias, ссылки на доказательства, желаемая полная история каждой бумаги."
+    },
+    {
+      "step": 2,
+      "action": "Без токенов использовать разрешенные публичные массовые выгрузки. Приоритет — defeatbeta для современной широкой панели; затем Jake Wright после уточнения лицензии. Huge, JacksonCrow, FNSPID, TRSR и WIKI служат резервами. Не повторять заблокированные загрузки и не обходить штатную авторизацию.",
+      "output": "Неизменяемые исходные файлы, хеши, дата получения, версия и происхождение. В этом расширении полные архивы цен не выгружались."
+    },
+    {
+      "step": 3,
+      "action": "Каждый архив сначала профилировать отдельно: фактические символы, диапазоны дат, число строк, дубликаты, единицы OHLC/volume, nominal/adjusted basis и события. Затем пересечь с исторически разрешенными идентификаторами и интервалами жизни бумаги.",
+      "output": "Матрица покрытия security×period×prices/volume/events со статусами missing, unsupported, conflict, accepted. Один общий процент недостаточен."
+    },
+    {
+      "step": 4,
+      "action": "До объединения цен восстановить переименования и повторное использование тикеров. FB/META/новый ETF_FB, пунктуация BRK.B/BRK-B и история предшественника VTRS требуют разных решений. Старые обозначения нельзя массово заменять текущими без доказанной связи.",
+      "output": "Явный mapping по источникам с valid intervals и первичными документами."
+    },
+    {
+      "step": 5,
+      "action": "Собирать всю доступную историю от IPO/listing до прекращения существования или общей даты среза. Не обрезать ее членскими интервалами. Создать очередь событий из dividend/split таблиц; условия non-cash rights, merger consideration, settlement/payment и OTC переходов проверять по SEC и issuer IR.",
+      "output": "Журнал событий и требований с явно неизвестными полями. EDGAR с 1994Q3 не закрывает автоматически события 1950–1980-х."
+    },
+    {
+      "step": 6,
+      "action": "После появления собственного бесплатного токена Tiingo проверить небольшую контрольную партию AAPL, PFE, VTRS, TWTR, ATVI, WBA, META/FB и BRK-B. Проверить реальные bars и CA entitlement, затем планировать партии по разрешенным provider IDs.",
+      "output": "Измеренные размеры ответов, actual endpoint coverage, проверки единиц и реальная оценка числа квотных периодов. Без токена цены Tiingo здесь не выгружены."
+    },
+    {
+      "step": 7,
+      "action": "Разделить первоначальную историю и дальнейшее обновление. Завершенные истории исключенных бумаг кэшировать, активные хвосты и исправления обновлять до общей даты среза. Если активных строк, ETF и учетных потомков больше 500, одного Starter недостаточно для обновления всех каждый месяц.",
+      "output": "Планировщик с контролем 500 unique/month,50/hour,1000/day,1 GB/month и Retry-After. Для остальных — разрешенный bulk source либо честно более ранний общий срез, без обхода квот дополнительными аккаунтами."
+    },
+    {
+      "step": 8,
+      "action": "Ранние десятилетия и крупнейшие компании расширять отдельными источниками исторического состава и капитализации. Неполные объекты сохранять в каталоге. До бэктеста выпускать паспорт пригодности данных, не выбирать удобный набор по доходности стратегий.",
+      "output": "Максимальный архив и отдельно зафиксированная допустимая исследовательская панель. Пробел не означает нулевую доходность или закрытие позиции."
+    }
+  ],
+  "tiingo_acquisition_scale": {
+    "quota_unique_symbols_per_month": 500,
+    "historical_ticker_strings_observed": 1209,
+    "naive_min_quota_periods": 3,
+    "illustrative_batches": [
+      500,
+      500,
+      209
+    ],
+    "period_warning": "Три квотных периода — нижняя граница по числу символов при 1209 разных provider request IDs, не обещание 3×30 дней. После идентификации запросных символов может стать меньше из-за aliases или больше из-за классов, правопреемников и benchmarks. Обновление символа в новом месяце снова использует квоту этого месяца. Модель сброса unique-symbol квоты нужно проверить в аккаунте.",
+    "one_call_per_security_lower_bound": {
+      "requests": 1209,
+      "hourly_quota_windows_min": 25,
+      "daily_quota_windows_min": 2,
+      "note": "Нижние границы числа дискретных квотных окон, не обещание срока выполнения. Доминирует месячный лимит символов. Отдельные metadata+prices дают 2418 запросов, corporate actions добавляют новые запросы."
+    },
+    "bandwidth_bound": "При общем объемеBбайт необходимо минимумceil(B/1 GB)месячных квот. Максимум этой границы и границы по числу символов является необходимым условием, но разбиение, повторы и служебные данные могут потребовать больше. Здесь 1 GB условно равен 10^9 байт; фактическую единицу, учет сжатия и исчерпание квоты нужно измерить на аккаунте.",
+    "footprint_scenarios": [
+      {
+        "assumed_years": 36,
+        "trading_days_per_year_assumption": 252,
+        "symbols_assumption": 1209,
+        "rows_if_every_symbol_spans_every_day": 10968048,
+        "packed_108bytes_per_row_GB": 1.184549,
+        "csv_150bytes_per_row_GB": 1.645207,
+        "json_250bytes_per_row_GB": 2.742012,
+        "warning": "Плановая верхняя прямоугольная оценка, не измеренный реальный объем; реальные бумаги имеют разные lifetimes, пропуски и новые successors."
+      },
+      {
+        "assumed_years": 64,
+        "trading_days_per_year_assumption": 252,
+        "symbols_assumption": 1209,
+        "rows_if_every_symbol_spans_every_day": 19498752,
+        "packed_108bytes_per_row_GB": 2.105865,
+        "csv_150bytes_per_row_GB": 2.924813,
+        "json_250bytes_per_row_GB": 4.874688,
+        "warning": "Плановая верхняя прямоугольная оценка, не измеренный реальный объем; реальные бумаги имеют разные lifetimes, пропуски и новые successors."
+      }
+    ],
+    "example_500symbols_64years_150bytes_csv": {
+      "rows": 8064000,
+      "bytes": 1209600000,
+      "note": "При этих плановых допущениях получается 1.2096 GB:500 длинных историй не помещаются в 1 GB, поэтому партии должны быть меньше. Реальная плотность Tiingo CSV не измерена."
+    },
+    "zero_token_now": "Сейчас доступны inventory, crosswalk, контрольные файлы и разрешенные public bulk. Выполненную выгрузку цен Tiingo без токена заявлять нельзя. Бесплатная регистрация не требует бюджета, но в этом исследовании не проводилась."
+  },
+  "compute_scale": {
+    "purpose": "Арифметические оценки для планирования; рыночные стратегии и полный годовой risk engine не запускались. 500 — пример n рискованных tradable lines, не утверждение что S&P всегда содержит ровно 500 securities.",
+    "covariance": {
+      "monthly_observations": 60,
+      "assets": 500,
+      "rank_bound_centered_sample_covariance": 59,
+      "at_least_zero_eigenvalues": 441,
+      "distinct_covariance_elements": 125250,
+      "dense_float64_bytes": 2000000,
+      "proof": "X имеет 60 строк и 500 столбцов; после вычитания средних rank(X)<=59, Sigma=X.T X/59 имеет такой же верхний предел ранга. При 100 активах это также singular: минимум 41 нулевое собственное значение. Псевдообратная матрица не создает недостающую информацию.",
+      "solutions": "Оценивать shrinkage covariance (например, к положительно определенной diagonal/constant-correlation target) или явную факторную B Sigma_f B.T + D сD>0; подбирать regularization только по train/validation. Long-only QP можно решить и сsingular PSD матрицей, но это не исправляет статистическую неопределенность. Monthly trades не требуют monthly-only risk estimation:5 лет daily дают примерно 1260 joint observations, потенциальный полный ранг 500, но не гарантируют хорошую оценку хвостов.",
+      "factor_example": {
+        "assets": 500,
+        "factors": 20,
+        "loadings": 10000,
+        "factor_cov_unique": 210,
+        "idiosyncratic_variances": 500,
+        "total_entries": 10710,
+        "note": "Это структурное предположение о covariance, не 10710 независимо идентифицированных параметров из 60 месяцев. Sector/history features и loadings должны быть PIT."
+      },
+      "primary_sources": [
+        "https://ledoit.net/honey_abstract.htm",
+        "https://www.cvxgrp.org/cvx_short_course/docs/applications/notebooks/portfolio_optimization.html"
+      ],
+      "refs": [
+        "turn93search0",
+        "turn93search39",
+        "turn122view3"
+      ]
+    },
+    "kelly": {
+      "formulation": "Однопериодный sample Kelly: max sum_s pi_s log(g_s.T w), w>=0,1.T w=1, включаяcash. Логарифмический domain и transaction costs задаются явно.500 risky assets+cash — конечная convex optimization, а не математический запрет.",
+      "no_leverage_limits": "Long-only/no-leverage ограничивает допустимые веса и исключает неограниченное наращивание позиции; не дает достаточной выборки, не устраняет overfit, не обеспечивает annual VaR. При 60 sample outcomes Hessian имеет rank<=60, поэтому может не быть единственности/устойчивости. Mean/cov quadratic approximation не тождественна exact sample log objective.",
+      "cost": "Objective/gradient pass поKсценариям иnактивам требует O(Kn); materialized scenarios K*n*8 bytes. Factor covariance помогает quadratic Markowitz/Kelly approximation, но не устраняет автоматически стоимость точного multi-period adaptive replay.",
+      "primary_source": "https://web.stanford.edu/~boyd/papers/pdf/kelly.pdf",
+      "ref": "turn124view1"
+    },
+    "annual_path_storage": [
+      {
+        "paths": 1000,
+        "days": 252,
+        "assets": 500,
+        "scalar_return_values": 126000000,
+        "float64_bytes": 1008000000,
+        "float64_GiB": 0.938773,
+        "float32_bytes": 504000000,
+        "caveat": "Только один dense return cube; без prices,weights,features,claims,Python/pandas overhead и solver workspace."
+      },
+      {
+        "paths": 10000,
+        "days": 252,
+        "assets": 100,
+        "scalar_return_values": 252000000,
+        "float64_bytes": 2016000000,
+        "float64_GiB": 1.877546,
+        "float32_bytes": 1008000000,
+        "caveat": "Только один dense return cube; без prices,weights,features,claims,Python/pandas overhead и solver workspace."
+      },
+      {
+        "paths": 10000,
+        "days": 252,
+        "assets": 500,
+        "scalar_return_values": 1260000000,
+        "float64_bytes": 10080000000,
+        "float64_GiB": 9.387732,
+        "float32_bytes": 5040000000,
+        "caveat": "Только один dense return cube; без prices,weights,features,claims,Python/pandas overhead и solver workspace."
+      },
+      {
+        "paths": 10000,
+        "days": 252,
+        "assets": 1209,
+        "scalar_return_values": 3046680000,
+        "float64_bytes": 24373440000,
+        "float64_GiB": 22.699535,
+        "float32_bytes": 12186720000,
+        "caveat": "Только один dense return cube; без prices,weights,features,claims,Python/pandas overhead и solver workspace."
+      },
+      {
+        "paths": 100000,
+        "days": 252,
+        "assets": 500,
+        "scalar_return_values": 12600000000,
+        "float64_bytes": 100800000000,
+        "float64_GiB": 93.877316,
+        "float32_bytes": 50400000000,
+        "caveat": "Только один dense return cube; без prices,weights,features,claims,Python/pandas overhead и solver workspace."
+      }
+    ],
+    "batching": {
+      "batch_paths": 128,
+      "days": 252,
+      "assets": 500,
+      "float64_cube_bytes": 129024000,
+      "float64_cube_MiB": 123.046875,
+      "one_day_all_paths_float64_bytes": 40000000,
+      "full_60monthly_history_per_10000paths_bytes": 2400000000,
+      "guidance": "Batch paths и streaming по дням существенно сокращают память; state histories/ML sufficient statistics и claims нужно хранить отдельно. Shared observed prefix возможен; будущие simulated updates расходятся между paths. Нельзя ради ускорения подставить во все paths будущие реальные fit/weights."
+    },
+    "operations": {
+      "dense_gaussian_generation_assuming_full_matmul_2_flops_per_multiply_add": 1260000000000,
+      "factor20_generation_assuming_matmul": 50400000000,
+      "warning": "Это условные floating operation counts при выбранном generator, не секунды и не надежность модели. Idiosyncratic shocks/events/fit/optimization/accounting добавляют работу."
+    },
+    "adaptive_retraining": {
+      "one_start_of_year_assessment_paths": 10000,
+      "monthly_policy_nodes_per_path_upper_example": 12,
+      "policy_nodes_per_assessment": 120000,
+      "annual_remaining_month_counts": [
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "sum_remaining_month_counts": 78,
+      "policy_nodes_for_12_monthly_risk_assessments_one_year": 780000,
+      "policy_nodes_for_36years": 28080000,
+      "fixed_CT": "В каждом инвестиционном эпизодеCиTфиксированы. Ежемесячная оценка симулирует оставшийся горизонт до того жеT. Сумма 78 предполагает 12 оценок до месячного решения, а не 12 новых годовых горизонтов. Реальные counts зависят от timing. Решение на текущую дату можно вычислять один раз и разделять между траекториями; здесь оно включено как консервативный верхний пример.",
+      "fit_time_sensitivity": [
+        {
+          "seconds_per_policy_node_assumption": 0.01,
+          "hours_one_120000_node_assessment": 0.3333333333333333,
+          "hours_36year_28080000_nodes": 78.0
+        },
+        {
+          "seconds_per_policy_node_assumption": 0.1,
+          "hours_one_120000_node_assessment": 3.3333333333333335,
+          "hours_36year_28080000_nodes": 780.0
+        },
+        {
+          "seconds_per_policy_node_assumption": 1,
+          "hours_one_120000_node_assessment": 33.333333333333336,
+          "hours_36year_28080000_nodes": 7800.0
+        }
+      ],
+      "warning": "Время одного узла гипотетическое, не измеренное. Узел включает обновление признаков, обучение, allocation и события. Вложенные сценарии для Kelly, поиск параметра контроля риска, несколько стратегий и seeds увеличивают работу. Общие random numbers уменьшают шум сравнений и повторную генерацию, но не заменяют разные исполнения политики."
+    },
+    "monte_carlo_precision": [
+      {
+        "paths": 1000,
+        "expected_1percent_tail_count": 10.0,
+        "iid_standard_error_of_probability": 0.003146426544510455,
+        "iid_standard_error_percentage_points": 0.3146426544510455
+      },
+      {
+        "paths": 10000,
+        "expected_1percent_tail_count": 100.0,
+        "iid_standard_error_of_probability": 0.00099498743710662,
+        "iid_standard_error_percentage_points": 0.09949874371066199
+      },
+      {
+        "paths": 100000,
+        "expected_1percent_tail_count": 1000.0,
+        "iid_standard_error_of_probability": 0.0003146426544510455,
+        "iid_standard_error_percentage_points": 0.03146426544510455
+      }
+    ],
+    "risk_caveat": "Число paths — вычислительная точность условно на принятой модели; не число независимых исторических лет и не доказательство калибровки. IID standard error неприменим без поправки к зависимым MC draws. Приемка unknown NAV не может удалять неудобные paths. Обновление universe/ML/торговли в scenarios должно повторять историческую политику, без future real membership.",
+    "profiling_gate": "До полного прогона измерить wall time и peak RAM на том же engine с 500 активами: одно реальное решение и небольшая пачка, например 128 траекторий, включая обучение, события и оптимизатор. Затем экстраполировать по фактическим counts. Здесь такой benchmark не выполнялся; сроки на ноутбуке не обещаются."
+  },
+  "acceptance_controls": [
+    "FB/META: не связать историю Facebook с ETF, появившимся в 2025 году.",
+    "AAPL4:1: номинальные цены, количество бумаг и дивиденды должны иметь согласованную единицу акции; volume проверяется отдельно.",
+    "PFE/VTRS: коэффициент 1054:1000 из Yahoo-derived таблицы нельзя автоматически превращать в увеличение количества PFE. Получение VTRS, прав и cash-in-lieu учитывается отдельно.",
+    "TWTR: metadata endDate2022-10-28 не равен последнему торговому дню; merger claim и поступление cash разделены.",
+    "VTRS до 2020 года: история предшественника, продолженная поставщиком, не тождественна номинальной истории новой бумаги; связь M&A документируется.",
+    "Неизвестный существенный cash/claim/NAV: явный блокирующий статус или заранее определенный сценарный протокол, без нуля, ffill и удаления неудачных траекторий.",
+    "В risk paths используются те же фиксированные годовыеC/T, политика universe и правила переобучения, без фактических будущих данных."
+  ],
+  "nonclaims": [
+    "Не восстановлен весь S&P5001957–2026.",
+    "Не доказано полное coverage982Tiingosymbols.",
+    "Не скачаны fullpricearchivesDefeatbeta/Jake/FNSPID/TRSR/WIKI в этом расширении.",
+    "Не проведен полный backtest или performancebenchmark adaptiveannualrisk.",
+    "Платные/облачные лицензии и блокировки не обходились."
+  ]
+}

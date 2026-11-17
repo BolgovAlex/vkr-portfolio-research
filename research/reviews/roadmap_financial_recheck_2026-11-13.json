@@ -1,0 +1,67 @@
+{
+  "review_id": "roadmap-financial-recheck-2026-11-13",
+  "parent_review": "research/reviews/roadmap_financial_review_2026-11-13.json",
+  "reviewed_artifact": {
+    "file": "research/roadmap_iterations.json",
+    "id": "roadmap-2026-11-13-r2",
+    "sha256": "8452586397d8c94aea6bc667fc0b3dc4d923d01f32208e558a9e88289714d0d8"
+  },
+  "scope": "Только повторная проверка закрытия FR01-FR04, без расширения аудита, изменения roadmap или исполнения стратегий.",
+  "checks": [
+    {
+      "id": "FR01",
+      "status": "closed",
+      "scope": "plan",
+      "evidence": [
+        "I4.title и tasks[0,3]: исторический прогноз и отсутствие заявления о времени ML",
+        "I5.tasks[3], acceptance[2]: повтор полного годового допуска и benchmark с настоящим Ridge до freeze"
+      ],
+      "note": "Проверка исправленного планирования; интеграция и ML еще не реализованы."
+    },
+    {
+      "id": "FR02",
+      "status": "closed",
+      "scope": "plan",
+      "evidence": [
+        "I7.start_depends=[I3,I4]",
+        "I7.completion_depends=[I3,I4,I6]",
+        "I7.acceptance[3:5]: окончательная приемка после I6"
+      ],
+      "note": "Ранний UI-прототип и готовое исследовательское приложение теперь различены."
+    },
+    {
+      "id": "FR03",
+      "status": "closed",
+      "scope": "plan",
+      "evidence": [
+        "I5.tasks[2], outputs research/development_plan.json",
+        "I5.acceptance[4]: хеш/дата плана до всех методических исторических настроек; final protocol после выбора и до финала",
+        "early_parallel_actions: карточка G1 параллельно I1/I2"
+      ],
+      "note": "В реализации нужно соблюсти порядок артефактов. Само наличие задачи не закрывает G1 или заморозку."
+    },
+    {
+      "id": "FR04",
+      "status": "closed",
+      "scope": "plan",
+      "evidence": [
+        "I6.tasks[4]: приоритет восстановления ограничений и запрет скрытого изменения f по новому условному VaR",
+        "I6.acceptance[4]: контрпример нарушения ограничения при низкой выгоде"
+      ],
+      "note": "Поведение еще подлежит программной проверке в указанных итерациях."
+    }
+  ],
+  "closed": [
+    "FR01",
+    "FR02",
+    "FR03",
+    "FR04"
+  ],
+  "remaining_review_findings": [],
+  "verdict": {
+    "can_start_I1_I2": true,
+    "roadmap_dependency_corrections_accepted": true,
+    "historical_research_runs_admitted": false,
+    "summary": "Четыре замечания к плану закрыты в r2. Можно начинать I1/I2. Прежние открытые gates генератора/данных/полной ML-политики сохраняются как условия следующих итераций и не считаются реализованными."
+  }
+}

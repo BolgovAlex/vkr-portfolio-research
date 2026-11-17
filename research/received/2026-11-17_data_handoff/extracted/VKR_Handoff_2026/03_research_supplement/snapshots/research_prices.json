@@ -1,0 +1,354 @@
+{
+  "evidence_date": "2026-11-13",
+  "scope": "Internal research subtask: free daily US equity/ETF prices, corporate events and supporting identity/fundamental data; not a finished user deliverable",
+  "records": [
+    {
+      "id": "P01",
+      "name": "Tiingo End-of-Day + public supported_tickers",
+      "class": "conditional_core",
+      "coverage": "Provider advertises some histories from 1962, across US equities/ETFs/mutual funds; actual per-security coverage varies. Current symbol-list sample includes old/dead tickers.",
+      "fields": "raw OHLCV; adjOHLCV; divCash; splitFactor. Public metadata: ticker, exchange, assetType, priceCurrency, startDate, endDate.",
+      "access": "Free account/API token required for prices. Published Free limits 50 requests/hour, 1000/day, 1 GB/month; pricing page lists 500 unique symbols/month. No token provisioned; historical price API not exercised.",
+      "license": "Internal Use Only. Pricing explicitly says data may not be displayed or shared with another person/organization. Do not package raw dataset publicly by default; publication/use terms need checking.",
+      "limitations": "Public ticker zip includes reserved symbols, not guaranteed accessible bars. No claim of complete historical delisted universe. divCash date is ex-date, not payment date. splitFactor can also concern a distribution: cannot blindly turn every factor into an ordinary share split.",
+      "role": "Best documented zero-fee candidate for raw daily accounting and adjusted validation, conditional on actual extraction/audit of historical membership union and critical dead names.",
+      "verification": "Downloaded public supported_tickers.zip: 807566 bytes; 109280 rows, 6 fields. No price validation from Tiingo. TWTR endDate 2022-10-28 includes a nontrading date per SEC, showing metadata is not a tradeable-bar guarantee.",
+      "urls": [
+        "https://www.tiingo.com/products/end-of-day-stock-price-data",
+        "https://www.tiingo.com/pricing",
+        "https://www.tiingo.com/documentation/end-of-day",
+        "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"
+      ],
+      "refs": [
+        "turn7view3",
+        "turn3search3",
+        "turn26view0"
+      ],
+      "next": "Obtain own free token; request actual bars for AAPL,PFE,VTRS,TWTR,ATVI,WBA and check event semantics, delisting tail, gaps, limits before bulk."
+    },
+    {
+      "id": "P02",
+      "name": "Yahoo Finance via yfinance",
+      "class": "conditional_secondary",
+      "coverage": "Long history varies by symbol; useful old US stocks and ETFs. No stable guarantee for delisted securities. Yahoo help says historical prices usually do not precede 1970.",
+      "fields": "OHLCV, Adj Close, splits/dividends; yfinance defaults auto_adjust=True. auto_adjust=False does not itself prove as-traded nominal price basis.",
+      "access": "Unofficial yfinance fetches public interfaces; Yahoo's official CSV download currently requires Gold. Package is not an official free-data entitlement. Sample webpage request returned HTTP429.",
+      "license": "yfinance Apache license covers the code; Yahoo terms govern actual data. README says personal use/research/education and no affiliation. Redistribution not established.",
+      "limitations": "Changing endpoints/rate limits, missing delisted prices, revision risk. Adjusted prices already include distributions; do not also post dividends/splits in nominal ledger. Preserve exact options and original rows; repair=True is transformation, not primary evidence.",
+      "role": "Secondary comparison/source for a limited pilot; prices/features after strict basis audit. Not standalone full historical event ledger.",
+      "verification": "Read official Yahoo help and yfinance documentation; did not download Yahoo bars in this task.",
+      "urls": [
+        "https://github.com/ranaroussi/yfinance/blob/main/README.md",
+        "https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html",
+        "https://help.yahoo.com/kb/SLN28256.html",
+        "https://ca.help.yahoo.com/kb/SLN2311.html"
+      ],
+      "refs": [
+        "turn35search5",
+        "turn35search4",
+        "turn35search0",
+        "turn35search1"
+      ],
+      "next": "Freeze package/options; compare known splits and dividends to issuer documents; separately audit delisted coverage and download rights."
+    },
+    {
+      "id": "P03",
+      "name": "Stooq historical price database",
+      "class": "conditional_secondary",
+      "coverage": "Broad historical equities/ETFs/indices database, but exact date/security completeness and current bulk access not verified here.",
+      "fields": "Typical daily CSV Date/Open/High/Low/Close/Volume; exact adjustment rules must be established for selected feed. No verified event-ledger entitlement tables.",
+      "access": "Public historical-data page exists. In this run both webpage and CSV endpoint returned JavaScript verification HTML; HTTP200 was not a dataset. Do not advertise current unlimited no-key automation.",
+      "license": "Current primary terms could not be read in this run; do not assume open redistribution. Third-party descriptions are not license proof.",
+      "limitations": "Adjusted-vs-nominal ambiguity, inactive names and full corporate-action coverage unverified. Usable only after actual retrieval and provenance checks.",
+      "role": "Potential independent price cross-check and historical patch source, conditional.",
+      "verification": "https://stooq.com/q/d/l/?s=aapl.us&i=d returned 796-byte HTML, no valid price rows; metadata log initially CSV-parsed HTML but flagged invalid in final audit.",
+      "urls": [
+        "https://stooq.com/db/h/",
+        "https://stooq.com/q/d/l/?s=aapl.us&i=d"
+      ],
+      "refs": [
+        "turn7view1"
+      ],
+      "next": "Use normal supported access path and current terms; stop if access challenge remains. Verify AAPL split/PFE spin-off before ledger use."
+    },
+    {
+      "id": "P04",
+      "name": "Kaggle Huge Stock Market Dataset — Boris Marjanovic",
+      "class": "usable_archive_conditional",
+      "coverage": "Author describes US stocks/ETFs on NYSE/NASDAQ/NYSE MKT, snapshot through 2017-11-10. Earliest overall observation not computed in this run; do not promise all tickers from 1990.",
+      "fields": "Date, Open, High, Low, Close, Volume, OpenInt. Author explicitly says prices adjusted for dividends and splits.",
+      "access": "Public Kaggle listing/API metadata read without account. Full archive not downloaded. Official CLI/account may be needed for bulk download.",
+      "license": "Uploader declares CC0: Public Domain; this is uploader's declaration, not independent validation of underlying price-data rights/provenance.",
+      "limitations": "Frozen 2017; no historical S&P membership or weights; no evidence all dead tickers retained. Adjusted-only rows cannot directly power explicit nominal-cash event ledger.",
+      "role": "Large fixed historical return benchmark, possible secondary pre-2017 validation; not full core accounting source.",
+      "verification": "Kaggle dataset metadata API HTTP200: lastUpdated 2017-11-16, totalBytes=809023326, licenseName CC0. File-list API HTTP200. Per-file guessed download URLs HTTP404, so file bytes not verified.",
+      "urls": [
+        "https://www.kaggle.com/datasets/borismarjanovic/price-volume-data-for-all-us-stocks-etfs",
+        "https://www.kaggle.com/api/v1/datasets/view/borismarjanovic/price-volume-data-for-all-us-stocks-etfs"
+      ],
+      "refs": [
+        "turn35search6"
+      ],
+      "next": "Download versioned archive via supported Kaggle route; enumerate min/max dates, ticker count/dead-name coverage, hashes; never infer nominal prices from adjusted Close."
+    },
+    {
+      "id": "P05",
+      "name": "Kaggle Stock Market Dataset — Jackson Crow / Oleh Onyshchak",
+      "class": "usable_archive_conditional",
+      "coverage": "Author explicitly selected tickers CURRENTLY trading on Nasdaq at snapshot; data through 2020-04-01. Per-ticker earliest history varies.",
+      "fields": "Date/Open/High/Low/Close/Adj Close/Volume; Close split-adjusted, Adj Close split+dividend-adjusted. stocks/ and etfs/ folders, symbols_valid_meta.csv.",
+      "access": "Public Kaggle metadata/file list actually read; full data not downloaded.",
+      "license": "Uploader declares CC0; source is Yahoo via yfinance, whose separate terms require checking before republishing.",
+      "limitations": "Explicit survivorship selection, frozen April2020, no historical membership/weights or full payout schedule. Close is NOT nominal pre-split price.",
+      "role": "Reproducible old price archive and technical benchmark; not a survivorship-correct core stock universe.",
+      "verification": "Metadata API HTTP200, lastUpdated 2020-04-02; totalBytes=2748193825; CC0; author description/field semantics recovered. Per-file sample URL HTTP404; no price rows verified.",
+      "urls": [
+        "https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset",
+        "https://www.kaggle.com/api/v1/datasets/view/jacksoncrow/stock-market-dataset"
+      ],
+      "refs": [
+        "turn22view2"
+      ],
+      "next": "Audit archive with explicit snapshot-universe label; use actual historical constituents separately; do not call backtest representative of S&P500 history."
+    },
+    {
+      "id": "P06",
+      "name": "Nasdaq Data Link / Quandl WIKI Prices",
+      "class": "usable_archive_access_unconfirmed",
+      "coverage": "Official catalogue says 3000+ US stocks, history field Jan1996; research archive documentation reports some observations 1962-01-02 to 2018-03-27. Full coverage not measured here.",
+      "fields": "Daily OHLCV, adjusted counterparts, cash dividends and split ratios.",
+      "access": "Former free/public-domain community feed. Official search content says unsupported since 2018-04-11. Live open returned 404; no current API key/download verified.",
+      "license": "Official Nasdaq catalogue describes release into public domain. This does not establish current access or market completeness.",
+      "limitations": "Frozen 2018, vendor explicitly no longer recommends it for investment/analysis; some delisted entries do not prove complete delisted coverage.",
+      "role": "Historical comparison/replication only, particularly if a dated author archive is accessible. Not current feed.",
+      "verification": "Official cached catalogue read; no bars downloaded. Do not conflate official Jan1996 descriptor with longest sparse time range reported elsewhere.",
+      "urls": [
+        "https://data.nasdaq.com/databases/WIKIP",
+        "https://github.com/stefan-jansen/machine-learning-for-trading/blob/main/data/equities/market/us_equities/README.md"
+      ],
+      "refs": [
+        "turn49search0",
+        "turn49search1",
+        "turn7view2"
+      ],
+      "next": "Resolve legitimate downloadable version/API access, verify true min/max and constituent coverage; record terminal 2018 cutoff."
+    },
+    {
+      "id": "P07",
+      "name": "SEC Company Facts / Company Concept XBRL JSON",
+      "class": "usable_core_auxiliary",
+      "coverage": "XBRL mandatory from 2009; data ongoing. Facts can reference earlier comparative periods, not continuous pre-2009 coverage.",
+      "fields": "Concept/units plus end/start, val, accn, form, fy/fp, filed; shares outstanding, financial statement facts. REST per company or nightly companyfacts.zip.",
+      "access": "Free, no authentication/API key; public bulk ZIP and JSON. Actual AAPL shares concept downloaded.",
+      "license": "Public SEC data; follow SEC automated-access policy and preserve attribution/source filing. No commercial provider subscription.",
+      "limitations": "Shares outstanding are not historical investable weight factor/free float; weighted-average diluted EPS shares differ from point-in-time issued shares. Must select only filings available by decision time; latest/revised frames can leak restatements.",
+      "role": "Fundamental ML features and approximate market-cap reconstruction with explicit as-of joins; cannot solve exact historical S&P weights.",
+      "verification": "AAPL EntityCommonStockSharesOutstanding JSON: 10773 bytes, 71 records, end dates 2009-06-27—2026-10-23; fields include accn,filed. Not all-company audit.",
+      "urls": [
+        "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/dei/EntityCommonStockSharesOutstanding.json"
+      ],
+      "refs": [
+        "turn13search0"
+      ],
+      "next": "Map concept basis and original filing; as-of join on acceptance/dissemination timestamp; maintain restatement versions; never label resulting cap as float-adjusted index weight."
+    },
+    {
+      "id": "P08",
+      "name": "SEC Financial Statement Data Sets (+ Notes extension)",
+      "class": "usable_core_auxiliary",
+      "coverage": "Quarterly bulk files 2009Q1—2026Q3 observed. Notes extension through October2026 observed; monthly releases after Nov2020, older data quarterly.",
+      "fields": "Flattened as-filed financial statement data; submission/tag/numeric/presentation tables and SIC. Notes extension contains more detailed facts/text.",
+      "access": "Free ZIP downloads, no API subscription. Documentation/catalogue read; ZIP bytes not downloaded here.",
+      "license": "Public SEC disclosure data; read current fair-access terms. Issuer facts not guaranteed error-free by SEC.",
+      "limitations": "Date reported is not date known; preserve accession+filed/accepted metadata. Coverage small in early2009; not nominal stock-price or event-payment feed. Periodic release may itself lag original filing.",
+      "role": "Reproducible bulk fundamental-feature panel, distinct from CompanyFacts convenience API.",
+      "verification": "Official catalogue confirms 2009Q1 13.22KB and 2026Q3 62.13MB entries; used only to establish availability, not to certify rows.",
+      "urls": [
+        "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
+        "https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets"
+      ],
+      "refs": [
+        "turn13search2",
+        "turn13search3"
+      ],
+      "next": "Read table documentation, inspect 2 periods, reconcile original filing accession; freeze data vintage and publication cutoffs."
+    },
+    {
+      "id": "P09",
+      "name": "SEC EDGAR raw filings, indexes and submissions history",
+      "class": "usable_core_events",
+      "coverage": "EDGAR indexes from 1994Q3 to present; older paper filings not systematically online. Filings include defunct issuers.",
+      "fields": "CIK, company names, form type, filing date, file path, accession; 8-K/exhibits, merger agreements, registration/de-registration, original event terms.",
+      "access": "Free public filings; company submissions JSON and nightly bulk submissions ZIP. No API key.",
+      "license": "Public SEC data; lawful automated fair access. Individual exhibit copyrights/third-party material not implied to be a general republishing license.",
+      "limitations": "Unstructured event extraction/manual review needed. No ready complete stock corporate-action table. CIK is issuer-level, not share-class permanent security identifier. Current ticker fields are not historical ticker map.",
+      "role": "Primary reference for corporate actions, terminal payouts, legal holders' rights and identity reconciliation; essential with any free price feed.",
+      "verification": "Read primary TWTR 8-K: merger Oct27 2022, $54.20 cash claim, suspended before open Oct28. Read PFE 8-K spin-off details. No automated all-events parser or full event panel built.",
+      "urls": [
+        "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+        "https://www.sec.gov/Archives/edgar/data/1418091/000119312522272772/d411753d8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/78003/000119312520298356/d72492d8k.htm"
+      ],
+      "refs": [
+        "turn13search1",
+        "turn41search5",
+        "turn41search0"
+      ],
+      "next": "Create event register with announced/effective/ex/record/pay/claim dates and primary document IDs; verify every material missing event before continuing."
+    },
+    {
+      "id": "P10",
+      "name": "OpenFIGI symbology / mapping API",
+      "class": "usable_core_auxiliary",
+      "coverage": "Active/inactive financial instruments; identifiers retired and never reused. No historical validity interval panel established.",
+      "fields": "FIGI/compositeFIGI/shareClassFIGI, ticker/name/exchange/security type; mapping from external IDs.",
+      "access": "Free anonymous/API-key access. Docs current limits: mapping 25 requests/min no key, 250/min with key; jobs 10/100 respectively. includeUnlistedEquities=true required to include dead/unlisted equities.",
+      "license": "FIGI identifiers and associated metadata advertised as MIT open-data symbology. This does not license every third-party identifier source.",
+      "limitations": "A current mapping call does not reconstruct symbol ownership as of 1995; reuse of tickers needs original filings and validity intervals. Distinguish issuer from share class.",
+      "role": "Stable-ID reconciliation layer; not prices or S&P composition/weights.",
+      "verification": "Read official docs/overview; API mappings not executed.",
+      "urls": [
+        "https://www.openfigi.com/api/documentation",
+        "https://www.openfigi.com/about/overview"
+      ],
+      "refs": [
+        "turn13search4",
+        "turn56view0"
+      ],
+      "next": "Resolve candidate securities with exchange/share-class context; preserve valid_from/valid_to and evidence instead of joining solely on ticker."
+    },
+    {
+      "id": "P11",
+      "name": "Issuer investor-relations corporate-action archives",
+      "class": "usable_core_events_manual",
+      "coverage": "Varies by issuer; Apple dividend archive has old/modern cash dividends and stock splits, Pfizer 2020 spin-off documents, Walgreens 2025 transaction terms.",
+      "fields": "Declared/record/payment dates, nominal per-share cash amounts, split ratios; merger/spin-off consideration and contingent rights.",
+      "access": "Public HTML/PDF, free. No comprehensive standardized bulk archive.",
+      "license": "Public documents readable for citation/fact extraction; not blanket open-data license for all web content.",
+      "limitations": "Scattered archives; ex-date not always supplied; record-date-only rule insufficient when regular-way/when-issued entitlement rules apply. Unknown contingent-right value requires explicit handling.",
+      "role": "Authoritative patch/review source for the small set of material accounting events; do not present as a ready 100-stock dataset.",
+      "verification": "Apple official table: Aug2020 cash dividend $0.82, later Nov2020 $0.205; split trading starts Aug31. Pfizer form8937 states about0.124079 VTRS/PFE and regular-way caveat. WBA announced $11.45 cash + one DAP right (up to $3 uncertain).",
+      "urls": [
+        "https://investor.apple.com/dividend-history/",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019320000060/a8-kexhibit991q3202062.htm",
+        "https://s206.q4cdn.com/795948973/files/doc_downloads/viatris/Distribution-Tax-Basis-Information.pdf",
+        "https://corporate.walgreens.com/news-and-stories/press-releases/2025/wba-definitive-agreement-acquired-by-sycamore-partners/"
+      ],
+      "refs": [
+        "turn41search1",
+        "turn41search2",
+        "turn41search7",
+        "turn41search3"
+      ],
+      "next": "Use official document to determine event type, original units, rights and available cash timing; do not replace missing values with zero."
+    },
+    {
+      "id": "P12",
+      "name": "SimFin Free",
+      "class": "usable_short_window_conditional",
+      "coverage": "Official current Free plan: 5000 US stocks, 5 years chart/fundamentals history; not the 20+years available to Pro.",
+      "fields": "Daily OHLC, adjusted closing price, volume, financial statements/indicators; API/bulk download. Detailed as-reported bulk is Premium.",
+      "access": "Free registration no card, 500 backtesting credits, data API/bulk listed. No account/data call performed.",
+      "license": "Provider subscription terms; pricing FAQ says data usable only while valid subscription and canceling requires deletion of downloaded data. Redistribution entitlement unverified.",
+      "limitations": "Insufficient for1990s/2007 full history. Point-in-time as-reported data cannot be assumed in free tier. Free API documentation may differ from old open-dataset articles.",
+      "role": "Auxiliary recent-window fundamental experiment only; not long-horizon core.",
+      "verification": "Official current pricing read; no data download.",
+      "urls": [
+        "https://www.simfin.com/en/prices/"
+      ],
+      "refs": [
+        "turn3search7"
+      ],
+      "next": "Confirm exact free API exports, report dates and historical restatements; use only if additional recent ML experiment is scientifically warranted."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "X01",
+      "name": "Alpha Vantage as a full free daily stock-history provider",
+      "decision": "Reject for core long daily history under standard free plan.",
+      "why": "Free standard25 requests/day is not entitlement to full daily history: TIME_SERIES_DAILY outputsize=full is Premium; DAILY_ADJUSTED is Premium. Weekly/monthly alternatives cannot replace required daily accounting. Educational unlimited requests are only a possible application and do not establish premium-data entitlement.",
+      "sample": "Real public demo IBM DAILY produced100 observations,2026-06-24—2026-11-12,OHLCV; does not prove full free universe.",
+      "urls": [
+        "https://www.alphavantage.co/documentation/",
+        "https://www.alphavantage.co/support/"
+      ],
+      "refs": [
+        "turn22view4",
+        "turn3search1"
+      ]
+    },
+    {
+      "id": "X02",
+      "name": "Financial Modeling Prep Free as 1990s-present core",
+      "decision": "Reject for requested long history; optional5-year cross-check only.",
+      "why": "Current Basic free lists250 calls/day and5years history; premium data endpoints excluded. Docs say close split-adjusted and adjClose split+dividend-adjusted, so not assume nominal raw OHLC. Actual key and coverage not tested.",
+      "urls": [
+        "https://site.financialmodelingprep.com/developer/docs/pricing",
+        "https://site.financialmodelingprep.com/how-to/how-to-create-a-financial-modeling-prep-account",
+        "https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full"
+      ],
+      "refs": [
+        "turn19search2",
+        "turn19search9",
+        "turn3search8"
+      ]
+    },
+    {
+      "id": "X03",
+      "name": "EODHD Free as full long-history universe",
+      "decision": "Reject general universe at zero budget; keep limited demo for parser/event validation.",
+      "why": "Free plan20calls/day and1year EOD/splits/dividends. Full-history demo covers only fixed named symbols, not historical S&P500 union. Official pages list slightly different demo lists; only tested AAPL is verified here.",
+      "sample": "Downloaded9285 AAPL daily bars1990-01-02—2026-11-12 using publicdemo; nominal close499.23 on2020-08-28 and129.04 on2020-08-31. Volume documented split-adjusted even though OHLC nominal, so retain basis byfield.",
+      "urls": [
+        "https://eodhd.com/help/plans",
+        "https://eodhd.com/financial-apis/api-for-historical-data-and-volumes"
+      ],
+      "refs": [
+        "turn19search3",
+        "turn26view1"
+      ]
+    },
+    {
+      "id": "X04",
+      "name": "FinancialDatasets.ai as free broad stock archive",
+      "decision": "Reject current zero-budget core.",
+      "why": "Current pricing begins with$20credits and paid subscriptions; no broad free plan established. Documentation's30+year core-history claims must not be confused with price bars: current pricing distinguishes L1 price history from financial core history.",
+      "urls": [
+        "https://www.financialdatasets.ai/pricing"
+      ],
+      "refs": [
+        "turn19search0"
+      ]
+    },
+    {
+      "id": "X05",
+      "name": "Sharadar/SF1/SEP/SFP whole data bundle",
+      "decision": "Reject zero-budget core, while using schema as quality benchmark.",
+      "why": "Official prices page labels subscription Paid, history since Dec1997, active+delisted and corporate actions. A small sample is not full permission/access. Free Nasdaq sample is limited to specified tickers and2018-09-01—12-31.",
+      "urls": [
+        "https://sharadar.com/prices",
+        "https://data.nasdaq.com/databases/SEP/documentation?anchor=sample-data"
+      ],
+      "refs": [
+        "turn22view3",
+        "turn49search7"
+      ]
+    }
+  ],
+  "critical_notes": [
+    "No free provider verified here supplies the full package historical S&P500 membership + exact float-adjusted weights + every delisted nominal OHLC + complete event rights/cash dates. Do not merge these distinct coverage claims.",
+    "Tiingo public metadata contains dead names but documented reserved symbols. For TWTR metadata endDate2022-10-28 is not a tradeable day; primary SEC says suspended beforeopen.",
+    "Adjustment factors are vendor total-return constructs, not always share-changing events. A PFE/VTRS spin-off must create a separate asset/claim; post-split AAPL dividends must retain correct share units.",
+    "For annual adaptive VaR the data stack must support the same daily ledger and monthly policy; adjusted-return-only benchmark does not validate nominal event accounting.",
+    "Exactly downloaded samples are logged under prices_samples/verification.json. These are ingestion/schema spot checks, not a complete backtest or data certification.",
+    "SEC financial facts need publication-time joins and original versions; period-end shares do not establish the float-adjusted S&P index weight at that date.",
+    "Code/open-source license is not data license. Kaggle CC0 is uploader-declared; Yahoo provenance remains material. Preserve sources and avoid publicly redistributing restricted raw datasets."
+  ],
+  "sample_artifacts": [
+    "/workspace/scratch/bc5c30f14ab4/prices_samples/verification.json",
+    "/workspace/scratch/bc5c30f14ab4/prices_samples/kaggle_verification.json",
+    "/workspace/scratch/bc5c30f14ab4/prices_samples/kaggle_verification2.json"
+  ]
+}

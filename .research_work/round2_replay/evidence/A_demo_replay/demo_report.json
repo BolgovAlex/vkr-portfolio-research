@@ -1,0 +1,258 @@
+{
+  "artifact": "synthetic technical annual-risk prototype",
+  "all_parameters_are_demonstration_only": true,
+  "environment": {
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "parallel_paths": false,
+    "logical_cpu_count": 16,
+    "prototype_version": "0.1.1",
+    "source_sha256": {
+      "annual_risk/__init__.py": "5c6220f9a5b47a05897a4b30e67b79375cd62ede8abec331348bc580a90b1b46",
+      "annual_risk/contracts.py": "fd7292e85f1d58b88ec95b64e53920723c28f54a6bffc4a17c07598798c65c17",
+      "annual_risk/engine.py": "d936d365cdf6e36f60fb62ff4bc7292e25a1971754ce89182db1311e76c03453",
+      "annual_risk/events.py": "a5c5bb782a1ec3a81aba2ec5050206236d613ebf9fd1d71a0a4bbabcdd82f804",
+      "annual_risk/generation.py": "101c4d8e8e2fc39d3cb04ea85fe9f87278ca8fd7a9b7b7e714259fbf1a03d730",
+      "annual_risk/ledger.py": "7d7d449840af51a5805e46936ff87a266315e8f5d03affddd524022ae36c886e",
+      "annual_risk/policies.py": "bf435eb3754417f2b0aaade8902a8ba8ec10b118461bf177e3756066864d2719",
+      "annual_risk/risk.py": "f8942c82e93243a32106f22ecf960fbdd236bef2026be51a75b23dd05ae412fe",
+      "run_checks.py": "2a87dc865ad27851b7500778624790ed2625cfc72b788f1358ea55527298cda2",
+      "run_demo.py": "a4830b75711ca6bdbb8d0fb8402a47a1c572820e54841fb279cfc9983dfef85f"
+    },
+    "source_unchanged_during_run": true
+  },
+  "configuration": {
+    "seed": 20261113,
+    "initial_capital": 1000.0,
+    "horizon_steps": 252,
+    "calendar_model": "252 artificial trading days; monthly boundaries every 21 days",
+    "synthetic_history_rows": 504,
+    "independent_real_market_observations_used": 0,
+    "assets": [
+      "SYNTH_A",
+      "SYNTH_B"
+    ],
+    "mean_daily_log_returns": [
+      0.0002,
+      0.0001
+    ],
+    "daily_log_return_covariance": [
+      [
+        0.000144,
+        0.00010080000000000001
+      ],
+      [
+        0.00010080000000000001,
+        0.00019600000000000002
+      ]
+    ],
+    "mean_block_length": 8.0,
+    "fee_rate_one_way": 0.002,
+    "alpha": 0.9,
+    "loss_limit": 80.0,
+    "mc_confidence": 0.95,
+    "candidate_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "ridge_penalty": 0.01,
+    "warmup_and_generator_library_fixed_at_origin": true,
+    "real_Kelly_Markowitz_implemented": false,
+    "corporate_events_implemented": false,
+    "cash_interest": 0.0,
+    "terminal_liquidation": true
+  },
+  "random_streams": {
+    "history_spawn_key": [
+      0
+    ],
+    "selection_spawn_key": [
+      1
+    ],
+    "validation_spawn_key": [
+      2
+    ],
+    "benchmark_spawn_key": [
+      3
+    ],
+    "selection_path_sha256": "015fbd357212f56e91729efffab67b147f7fb5699d15c24d4f57dd62c7ff2d80",
+    "validation_path_sha256": "3397cacbba12401e962a337cd7b8bc4aaa7f8bcd126b74d681935d81a3d3c217",
+    "note": "Independent PRNG children conditional on SAME fixed synthetic library; not new real history."
+  },
+  "selection": {
+    "n_paths": 256,
+    "generation_seconds": 0.0033541999982844573,
+    "candidates": [
+      {
+        "risky_fraction": 0.0,
+        "empirical_var": 0.0,
+        "eligible_on_selection_only": true,
+        "simulation_seconds": 1.1371980000003532
+      },
+      {
+        "risky_fraction": 0.25,
+        "empirical_var": 48.69083532254126,
+        "eligible_on_selection_only": true,
+        "simulation_seconds": 1.1722908999981883
+      },
+      {
+        "risky_fraction": 0.5,
+        "empirical_var": 97.38167064508252,
+        "eligible_on_selection_only": false,
+        "simulation_seconds": 1.1735076999975718
+      },
+      {
+        "risky_fraction": 0.75,
+        "empirical_var": 146.072505967624,
+        "eligible_on_selection_only": false,
+        "simulation_seconds": 1.1768980999986525
+      },
+      {
+        "risky_fraction": 1.0,
+        "empirical_var": 194.76334129016504,
+        "eligible_on_selection_only": false,
+        "simulation_seconds": 1.1723419999980251
+      }
+    ],
+    "chosen_fraction": 0.25,
+    "rule": "largest point-estimate-feasible grid fraction; no global optimality claim",
+    "fixed_before_validation": true
+  },
+  "validation": {
+    "n_paths": 1024,
+    "generation_seconds": 0.007116099997801939,
+    "simulation_seconds": 4.738084500000696,
+    "summary": {
+      "n_paths": 1024,
+      "alpha": 0.9,
+      "loss_limit": 80.0,
+      "confidence": 0.95,
+      "empirical_var": 51.73440734971962,
+      "quantile_ci_low": 49.461768895143905,
+      "quantile_ci_high": 54.181701346250634,
+      "exceedances": 10,
+      "exceedance_rate": 0.009765625,
+      "exceedance_rate_upper": 0.016508358301085362,
+      "model_limit_confirmed": true,
+      "uncertainty_scope": "iid Monte Carlo conditional on a fixed generator and policy; not real-market/model uncertainty"
+    },
+    "policy_changed_after_validation": false,
+    "failure_rule": "report unconfirmed; do not reselect on this validation sample"
+  },
+  "benchmarks": [
+    {
+      "mode": "static_buy_and_hold",
+      "n_paths": 100,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.0023669000001973473,
+      "simulation_seconds": 0.3176043999992544,
+      "paths_per_second": 314.8570989578065,
+      "empirical_var": 147.0840067902003
+    },
+    {
+      "mode": "adaptive_frozen_toy_ridge",
+      "n_paths": 100,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.0023669000001973473,
+      "simulation_seconds": 0.4007376999979897,
+      "paths_per_second": 249.5397862504617,
+      "empirical_var": 171.60829661950277
+    },
+    {
+      "mode": "adaptive_refit_toy_ridge",
+      "n_paths": 100,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.0023669000001973473,
+      "simulation_seconds": 0.45750459999908344,
+      "paths_per_second": 218.57703725864252,
+      "empirical_var": 172.2228388187117
+    },
+    {
+      "mode": "static_buy_and_hold",
+      "n_paths": 500,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.0045070000014675315,
+      "simulation_seconds": 1.5888949000000139,
+      "paths_per_second": 314.68412416705195,
+      "empirical_var": 148.90889607202644
+    },
+    {
+      "mode": "adaptive_frozen_toy_ridge",
+      "n_paths": 500,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.0045070000014675315,
+      "simulation_seconds": 1.9938363000001118,
+      "paths_per_second": 250.77284429016163,
+      "empirical_var": 150.9408120007679
+    },
+    {
+      "mode": "adaptive_refit_toy_ridge",
+      "n_paths": 500,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.0045070000014675315,
+      "simulation_seconds": 2.286251199999242,
+      "paths_per_second": 218.69862769242758,
+      "empirical_var": 162.14493907744827
+    },
+    {
+      "mode": "static_buy_and_hold",
+      "n_paths": 2000,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.01201759999821661,
+      "simulation_seconds": 6.354080900000554,
+      "paths_per_second": 314.7583468759149,
+      "empirical_var": 151.29773234708728
+    },
+    {
+      "mode": "adaptive_frozen_toy_ridge",
+      "n_paths": 2000,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.01201759999821661,
+      "simulation_seconds": 8.035464600001433,
+      "paths_per_second": 248.8966226047021,
+      "empirical_var": 158.73464794025085
+    },
+    {
+      "mode": "adaptive_refit_toy_ridge",
+      "n_paths": 2000,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.01201759999821661,
+      "simulation_seconds": 9.208097700000508,
+      "paths_per_second": 217.20012810027958,
+      "empirical_var": 160.65331719240794
+    }
+  ],
+  "cash_control": {
+    "terminal_wealth": 1000.0,
+    "loss": 0.0
+  },
+  "example_trace": {
+    "file": "example_trace.json",
+    "successful_refits": 12,
+    "decisions": 12
+  }
+}

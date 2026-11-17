@@ -1,0 +1,242 @@
+{
+  "executed_at_utc": "2026-11-13T13:05:43.639337+00:00",
+  "python_version": "3.13.2",
+  "script_sha256": "a7cb92072c2e7be1d9c09c09188fca20d24219018a9c89d95c84e5925f389a2b",
+  "method": "Separate literal answers compared to Decimal/Fraction formulas; no ledger or test imports and no fixture values loaded",
+  "control_market_prices_and_fees": "synthetic",
+  "dimensional_examples": "Documented event rates with hypothetical holdings; no reconstructed real quotations or portfolio run",
+  "primary_source_verification_performed_by_this_script": false,
+  "runtime_rejection_behavior_tested_by_this_script": false,
+  "checks_run": 10,
+  "all_passed": true,
+  "checks": [
+    {
+      "case_id": "C01_nominal_split",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "before_nav": "1050",
+        "after_quantity": "20",
+        "after_price": "50",
+        "after_cash": "50",
+        "after_nav": "1050"
+      },
+      "independently_calculated": {
+        "before_nav": "1050",
+        "after_quantity": "20",
+        "after_price": "50",
+        "after_cash": "50",
+        "after_nav": "1050"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "C02_normalized_split",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "normalized_quantity_before": "20",
+        "normalized_quantity_after": "20",
+        "normalized_price_before": "50",
+        "normalized_price_after": "50",
+        "scale_before": "2",
+        "scale_after": "1",
+        "nominal_quantity_after": "20",
+        "after_nav": "1050"
+      },
+      "independently_calculated": {
+        "normalized_quantity_before": "20",
+        "normalized_quantity_after": "20",
+        "normalized_price_before": "50",
+        "normalized_price_after": "50",
+        "scale_before": "2",
+        "scale_after": "1",
+        "nominal_quantity_after": "20",
+        "after_nav": "1050"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "C03_duplicate_split",
+      "kind": "conditional_identity_not_runtime_rejection",
+      "expected_constants": {
+        "required_quantity_after_rejection": "20",
+        "required_price_after_rejection": "50",
+        "required_cash_after_rejection": "50",
+        "required_nav_after_rejection": "1050",
+        "wrong_repeat_quantity": "40",
+        "wrong_repeat_price": "25",
+        "wrong_repeat_nav": "1050"
+      },
+      "independently_calculated": {
+        "required_quantity_after_rejection": "20",
+        "required_price_after_rejection": "50",
+        "required_cash_after_rejection": "50",
+        "required_nav_after_rejection": "1050",
+        "wrong_repeat_quantity": "40",
+        "wrong_repeat_price": "25",
+        "wrong_repeat_nav": "1050"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "C04_dividend_payment_reinvestment",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "claim": "100",
+        "cash_before_payment": "0",
+        "nav_without_ex_mark": null,
+        "known_without_ex_mark": "100",
+        "ex_nav": "1000",
+        "cash_after_payment": "100",
+        "payment_nav": "1000",
+        "reinvestment_cash": "9",
+        "reinvestment_quantity": "11",
+        "reinvestment_nav": "999"
+      },
+      "independently_calculated": {
+        "claim": "100",
+        "cash_before_payment": "0",
+        "nav_without_ex_mark": null,
+        "known_without_ex_mark": "100",
+        "ex_nav": "1000",
+        "cash_after_payment": "100",
+        "payment_nav": "1000",
+        "reinvestment_cash": "9",
+        "reinvestment_quantity": "11",
+        "reinvestment_nav": "999"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "C05_external_distribution",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "parent_quantity": "80",
+        "child_quantity": "10",
+        "before_nav": "4000",
+        "after_nav": "4000"
+      },
+      "independently_calculated": {
+        "parent_quantity": "80",
+        "child_quantity": "10",
+        "before_nav": "4000",
+        "after_nav": "4000"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "C06_fraction_unknown_cash",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "entitlement": "12.5",
+        "whole_quantity": "12",
+        "fraction_quantity": "0.5",
+        "known_subtotal": "4980",
+        "total_while_unknown": null,
+        "cash_before_payment": "0",
+        "confirmed_claim": "20",
+        "nav_after_confirmation": "5000",
+        "cash_after_payment": "20",
+        "nav_after_payment": "5000"
+      },
+      "independently_calculated": {
+        "entitlement": "12.5",
+        "whole_quantity": "12",
+        "fraction_quantity": "0.5",
+        "known_subtotal": "4980",
+        "total_while_unknown": null,
+        "cash_before_payment": "0",
+        "confirmed_claim": "20",
+        "nav_after_confirmation": "5000",
+        "cash_after_payment": "20",
+        "nav_after_payment": "5000"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "C07_external_security_locked",
+      "kind": "conditional_identity_not_runtime_rejection",
+      "expected_constants": {
+        "held_child_quantity": "10",
+        "saleable_child_quantity": "0",
+        "child_value": "400",
+        "cash_after_required_rejection": "0",
+        "nav_after_required_rejection": "4000"
+      },
+      "independently_calculated": {
+        "held_child_quantity": "10",
+        "saleable_child_quantity": "0",
+        "child_value": "400",
+        "cash_after_required_rejection": "0",
+        "nav_after_required_rejection": "4000"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "C08_permitted_sale_with_fee",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "gross_proceeds": "400",
+        "fee": "2",
+        "net_cash": "398",
+        "child_quantity_after_sale": "0",
+        "after_nav": "3998",
+        "nav_change": "-2"
+      },
+      "independently_calculated": {
+        "gross_proceeds": "400",
+        "fee": "2",
+        "net_cash": "398",
+        "child_quantity_after_sale": "0",
+        "after_nav": "3998",
+        "nav_change": "-2"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "AAPL_dimensional_example",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "dividend_per_normalized_unit": "0.205",
+        "hypothetical_nominal_quantity": "100",
+        "equivalent_normalized_quantity": "400",
+        "nominal_claim": "82",
+        "normalized_claim": "82",
+        "wrong_mixed_units_claim": "20.5"
+      },
+      "independently_calculated": {
+        "dividend_per_normalized_unit": "0.205",
+        "hypothetical_nominal_quantity": "100",
+        "equivalent_normalized_quantity": "400",
+        "nominal_claim": "82",
+        "normalized_claim": "82",
+        "wrong_mixed_units_claim": "20.5"
+      },
+      "passed": true,
+      "differences": {}
+    },
+    {
+      "case_id": "PFE_dimensional_example",
+      "kind": "arithmetic_and_units",
+      "expected_constants": {
+        "hypothetical_nominal_quantity": "100",
+        "nominal_cash_claim": "38",
+        "unconverted_provider_amount_times_nominal_quantity": "36.0531"
+      },
+      "independently_calculated": {
+        "hypothetical_nominal_quantity": "100",
+        "nominal_cash_claim": "38",
+        "unconverted_provider_amount_times_nominal_quantity": "36.0531"
+      },
+      "passed": true,
+      "differences": {}
+    }
+  ]
+}

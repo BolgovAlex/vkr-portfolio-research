@@ -1,0 +1,102 @@
+{
+  "status": "descriptive training-period diagnostics, not forecasts or a portfolio backtest",
+  "source": "data\\pilot_us_stocks\\prices_daily.csv",
+  "source_sha256": "2cfe1c6de5f73510c5562563026ff1d5ab5669671d786b94b0b4d3015d7fb1ee",
+  "price_dates": [
+    "2007-01-03",
+    "2013-12-31"
+  ],
+  "return_dates": [
+    "2007-01-04",
+    "2013-12-31"
+  ],
+  "price_rows": 21144,
+  "return_days": 1761,
+  "tickers": [
+    "AAPL",
+    "BAC",
+    "CAT",
+    "CVX",
+    "DE",
+    "JNJ",
+    "JPM",
+    "KO",
+    "MSFT",
+    "PFE",
+    "WMT",
+    "XOM"
+  ],
+  "pair_count": 66,
+  "definition": "log of successive provider adjusted-close ratios; corporate event cash-flow validation remains separate",
+  "acf_lag1_medians": {
+    "return_lag1": -0.08396034974388397,
+    "absolute_return_lag1": 0.27702545602100687,
+    "squared_return_lag1": 0.21212585476834023
+  },
+  "annual_average_correlations": [
+    {
+      "year": "2007",
+      "days": 250,
+      "average_pairwise_pearson": 0.47318518224523937
+    },
+    {
+      "year": "2008",
+      "days": 253,
+      "average_pairwise_pearson": 0.5872397112046938
+    },
+    {
+      "year": "2009",
+      "days": 252,
+      "average_pairwise_pearson": 0.45229109072966156
+    },
+    {
+      "year": "2010",
+      "days": 252,
+      "average_pairwise_pearson": 0.5384120791534776
+    },
+    {
+      "year": "2011",
+      "days": 252,
+      "average_pairwise_pearson": 0.6301850970776726
+    },
+    {
+      "year": "2012",
+      "days": 250,
+      "average_pairwise_pearson": 0.39976481093952565
+    },
+    {
+      "year": "2013",
+      "days": 252,
+      "average_pairwise_pearson": 0.31398369672815857
+    }
+  ],
+  "preselected_pair_correlations": [
+    {
+      "a": "AAPL",
+      "b": "MSFT",
+      "pearson_log_returns": 0.471429906227295,
+      "spearman_log_returns": 0.44911136712250355,
+      "pearson_adjusted_levels": 0.6444484751478141
+    },
+    {
+      "a": "JPM",
+      "b": "BAC",
+      "pearson_log_returns": 0.8127676654823713,
+      "spearman_log_returns": 0.7865389411826194,
+      "pearson_adjusted_levels": 0.2036420367229513
+    },
+    {
+      "a": "XOM",
+      "b": "CVX",
+      "pearson_log_returns": 0.8951273579810561,
+      "spearman_log_returns": 0.8336140035934213,
+      "pearson_adjusted_levels": 0.8804413968469279
+    }
+  ],
+  "rolling_window_note": "63 and 21 days selected for illustration, not tuned or adopted as strategy parameters",
+  "limitations": [
+    "12 retrospectively selected surviving stocks",
+    "no significance or predictive-performance claim",
+    "2007-2013 proposed initial training period only; no 2014-2025 outcome diagnostics"
+  ]
+}

@@ -1,0 +1,638 @@
+{
+  "checked_at": "2026-11-13",
+  "scope": "Внутреннее исследование расширения ВКР: весь исторический S&P500 после возникновения индекса; до1957 — примерно100крупнейшихUSкомпаний по исторической рыночной капитализации. Этот пакет исследует главным образомдо1957,неподтверждаетполныйpost1957membership.",
+  "record_count": 14,
+  "records": [
+    {
+      "id": "H01",
+      "name": "Yale ICF / Goetzmann–Ibbotson–Peng: Old NYSE, цены + дивиденды + справочник",
+      "coverage": {
+        "advertised": "Месячные цены 1815–1925; годовые дивиденды 1825–1870; версия цен от 2021-09-04.",
+        "observed": "1 332 месяца, 671 security ID, 68 850 числовых цен. 29 полностью пустых месяцев; максимум 117 бумаг в месяц, только 20 месяцев с ≥100 ценами; декабрь 1925: 78."
+      },
+      "fields": [
+        "Monthly price",
+        "ID2020 / старый Unique.number",
+        "Company",
+        "Industry/Class/Type (частично)",
+        "Annual dividends"
+      ],
+      "access": "Три официальных файла реально получены с HTTP 200 без регистрации: CSV цен объемом 2.85 MB, дивиденды в XLS и справочник имен с расширением .xls, фактически содержащий CSV.",
+      "license": "Yale предлагает академическое скачивание и требует ссылку на ICF. Явная лицензия на перераспространение raw-файлов не обнаружена; в выдачу только URL и наши аудиты.",
+      "top100_market_cap_fit": "Нет. Ни shares outstanding, ни market cap в проверенных файлах нет; наблюдаемая поперечная выборка обычно меньше 100 бумаг и не равна полной NYSE.",
+      "limitations": [
+        "671 — число ID за 111 лет, а не число компаний, доступных одновременно.",
+        "421 из 671 записей metadata не имеют Class/Type; нельзя без проверки считать все записи обыкновенными акциями.",
+        "Дивиденды: 515 ID × 46 лет, включая 20 466 нулей. Значение нуля не проверено по первичным документам; годовых сумм недостаточно для дневного учета по дате выплаты.",
+        "Ранние версии исправлялись; старые файлы нельзя смешивать без версионирования. Месячные цены нельзя интерполировать в реальные дневные бары."
+      ],
+      "verification": {
+        "level": "downloaded_and_parsed",
+        "file_audit": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/nyse_audit.json",
+        "provenance": "/workspace/scratch/bc5c30f14ab4/expansion_history_provenance.json",
+        "not_done": "Не проверена каждая цена по газетам; ID-связка с CRSP и полный набор делистингов не восстановлены."
+      },
+      "urls": [
+        "https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/new-york-exchange",
+        "https://som.yale.edu/sites/default/files/2022-02/nyse-monthly-price-1815-1925-updated-2021-09-04-with-labels.csv",
+        "https://som.yale.edu/sites/default/files/2021-12/nyse-annual-dividend-1825-1870.xls",
+        "https://som.yale.edu/sites/default/files/2021-12/nyse-firms-1815-1925-updated-2021-09-04.xls",
+        "https://williamgoetzmann.com/new-york-stock-exchange/"
+      ],
+      "refs": [
+        "turn79view0",
+        "turn78view0",
+        "turn104view0"
+      ],
+      "papers": [
+        "Goetzmann, Ibbotson, Peng (2001), A New Historical Database for the NYSE 1815 to 1925, Journal of Financial Markets4:1–32; https://depot.som.yale.edu/icf/papers/fileuploads/2488/original/00-13.pdf"
+      ],
+      "role": "Реально доступный ранний ценовой слой по отдельным бумагам. Подходит для самостоятельного эксперимента с ограниченной выборкой; не является историей top-100."
+    },
+    {
+      "id": "H02",
+      "name": "Sylla–Wilson–Wright / EH.net / ICPSR 4053: ранние котировки США",
+      "coverage": {
+        "advertised": "Проект за 1790–1860 годы: девять рынков США и Лондон; источники за 1786–1862 годы.",
+        "observed": "Полученный New-York.xls: 1790-03-31–1853-12-28; 3 493 строки дат на каждом из 12 листов; 193 115 числовых ячеек котировок. Справочник final: 2 151 код по всем рынкам."
+      },
+      "fields": [
+        "Security/date",
+        "Пары quotation columns code/code+a",
+        "Типы акций и облигаций",
+        "Code/Name/Type/Interest rate/Maturity"
+      ],
+      "access": "EH.net публикует прямые ссылки на XLS. Файлы NYC, securities-index и описание в DOC реально скачаны и прочитаны. ICPSR — альтернативная публикация той же базы, а не независимый источник; доступ через ICPSR нельзя считать безусловно бесплатным для всех.",
+      "license": "EH.net Terms of Use разрешают личные некоммерческие скачивания с уведомлениями; передача и систематическая сборка ограничены. Открытой лицензии на raw redistribution не установлено.",
+      "top100_market_cap_fit": "Нет. Описание прямо сообщает об отсутствии дивидендов и данных о номинале (nominal/par); число акций и капитализация не даны. Надежное ранжирование требует дополнительных корпоративных документов.",
+      "limitations": [
+        "Большинство котировок акций NYC выражены в процентах от номинала (par), а не обязательно в USD.",
+        "Есть цены транзакций, bid/ask и одиночные котировки неопределенного типа; дата иногда относится к газете, иногда к котировке.",
+        "Часть похожих выпусков намеренно разнесена по разным кодам; возможны повторные записи компаний и отдельные классы акций.",
+        "Некоторые неразборчивые дроби заменены на 0.5. Пустые цены не доказывают отсутствие торговли."
+      ],
+      "verification": {
+        "level": "downloaded_and_parsed",
+        "audit": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/individual_files_audit.json",
+        "description_read": "sww_overview.doc преобразован вTXT; прочитаны ограничения, включая отсутствие дивидендов иpar.",
+        "not_done": "Остальные города не скачивались; конечная граница 1853 года относится только к NYC."
+      },
+      "urls": [
+        "https://eh.net/database/early-u-s-securities-prices/",
+        "https://eh.net/wp-content/uploads/2013/11/New-York.xls",
+        "https://eh.net/wp-content/uploads/2013/11/securities-index.xls",
+        "https://eh.net/wp-content/uploads/2013/11/Early-American-Securities-Database-Overview.doc",
+        "https://eh.net/terms-of-use/",
+        "https://www.icpsr.umich.edu/web/ICPSR/studies/4053"
+      ],
+      "refs": [
+        "turn78view1",
+        "turn98view2",
+        "turn127search5"
+      ],
+      "papers": [
+        "Sylla, Wilson, Wright. Price Quotations in Early United States Securities Markets,1790–1860. DOI10.3886/ICPSR04053.v1."
+      ],
+      "role": "Дополнительный первичный слой ранних котировок и идентификаторов; не готовые доходности для стратегий."
+    },
+    {
+      "id": "H03",
+      "name": "Kenneth French Historical Book Equity / Davis–Fama–French",
+      "coverage": {
+        "advertised": "Годовые столбцы за 1926–2001 годы.",
+        "observed": "ZIP содержит DFF_BE_With_Nonindust.txt: 1 794 уникальных PERMNO × 79 полей; 29 812 непропущенных значений BE. Фактические данные относятся к 1926–1998 годам; в 1999–2001 все значения пропущены. В 1926 году есть 467, в 1956 — 700 наблюдений."
+      },
+      "fields": [
+        "CRSP_Permno",
+        "First_Moody_Year",
+        "Last_Moody_Year",
+        "BE1926…BE2001 в млн USD",
+        "missing = -99.990"
+      ],
+      "access": "Официальный ZIP объемом 143 481 байт реально скачан без ключа и полностью разобран. Таблица собрана вручную из справочников Moody по промышленности, коммунальным предприятиям, транспорту, банкам и финансам.",
+      "license": "Copyright Kenneth R. French. Академическая библиотека с публичной ссылкой; явной лицензии на передачу всего ZIP не найдено. В пользовательский архив исходный файл не включать.",
+      "top100_market_cap_fit": "Нет. Book equity — бухгалтерский собственный капитал; нельзя переименовать его в рыночную капитализацию. Нужны отдельные исторические цены и число акций (price × shares).",
+      "limitations": [
+        "PERMNO удобен для стыковки, но не дает самих цен CRSP.",
+        "Описание считает BE доступным к 30 июня года издания Moody. Это опубликованная конвенция автора, а не точный timestamp каждой компании.",
+        "Наличие 1 794 PERMNO не является доказательством покрытия всех компаний NYSE или всех участников S&P 500.",
+        "Число акций, дивиденды, события и цены для исполнения сделок в файле отсутствуют."
+      ],
+      "verification": {
+        "level": "downloaded_and_parsed",
+        "audit": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/french_be_parsed_audit.json",
+        "provenance": "/workspace/scratch/bc5c30f14ab4/expansion_history_provenance.json"
+      },
+      "urls": [
+        "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+        "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_historical_be_data.html",
+        "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Historical_BE_Data.zip"
+      ],
+      "refs": [
+        "turn79view2",
+        "turn78view2",
+        "turn127search6"
+      ],
+      "papers": [
+        "Davis, Fama, French(2000), Characteristics, Covariances and Average Returns:1929–1997, Journal of Finance55:389–406."
+      ],
+      "role": "Практически полезное бесплатное дополнение фундаментальных признаков до 1957 года; не готовый набор для отбора компаний по размеру или расчета доходностей."
+    },
+    {
+      "id": "H04",
+      "name": "Edward F. McQuarrie: railroad stocks, 1831–1871",
+      "coverage": {
+        "advertised": "Месячные цены крупнейших железнодорожных акций за 1831-01–1871-01, дивиденды и капитализация.",
+        "observed": "Первичная авторская страница содержит прямую ссылку на XLSX 2017 года; получение XLSX обычным GET в этой сессии вернуло HTTP 406."
+      },
+      "fields": [
+        "Цены, заявленные автором",
+        "Дивиденды, включая неденежные распределения",
+        "Капитализация",
+        "Ряды отдельных железнодорожных акций"
+      ],
+      "access": "Публичная ссылка на Excel найдена. Файл не получен; фактические листы, число фирм и границы покрытия не подтверждены. Повторные попытки обхода ограничений не выполнялись.",
+      "license": "Автор пишет, что база предназначена для научного использования (scholarly use); общей лицензии на передачу исходных файлов нет. Следует различать публичную статью и файл, на который дана публичная ссылка.",
+      "top100_market_cap_fit": "Частичный кандидат: по авторскому описанию есть капитализация, но отраслевая выборка железных дорог не подтверждает top-100 всех компаний США.",
+      "limitations": [
+        "Работа 2017 года в версии 2021 года помечена как замененная более поздней работой.",
+        "Нельзя переносить авторское утверждение о большой доле железных дорог на полноту ранга 100 без проверки года и рынков.",
+        "Реестр событий включает специфические дивиденды акциями и права; цены и доходности нельзя использовать без проверки."
+      ],
+      "verification": {
+        "level": "public_link_found_download_failed",
+        "http": 406,
+        "manifest": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/download_manifest_extra.json",
+        "no_raw_audit": true
+      },
+      "urls": [
+        "https://www.edwardfmcquarrie.com/?p=281",
+        "https://www.edwardfmcquarrie.com/wp-content/uploads/2017/10/final-database-file-McQuarrie-SSRN-Working-Paper-number-3011486.xlsx",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3011486"
+      ],
+      "refs": [
+        "turn106view0",
+        "turn104search1",
+        "turn108view2"
+      ],
+      "papers": [
+        "McQuarrie(2017, revised2021), Introducing a New Database of19th Century Railroads Before Cowles and Macaulay, SSRN3011486."
+      ],
+      "role": "Перспективный авторский ранний слой капитализации и дивидендов; доступ и массив еще нужно подтвердить."
+    },
+    {
+      "id": "H05",
+      "name": "FRASER: Commercial and Financial Chronicle",
+      "coverage": {
+        "advertised": "Каталог за 1865–1987 годы; еженедельная газета, включая отчеты об акциях и облигациях.",
+        "observed": "Открыты каталог и первичные оцифрованные тексты за 1930 и 1941–1942 годы; панель не извлечена."
+      },
+      "fields": [
+        "Индивидуальные котировки",
+        "Биржевые записи об акциях",
+        "Дневные low/high в некоторых выпусках",
+        "Недельные объемы продаж акций",
+        "Дивиденды и корпоративные сообщения"
+      ],
+      "access": "Публичный архив сканов и OCR. Это исходные исторические документы, а не готовая база CSV.",
+      "license": "FRASER допускает личное и некоммерческое образовательное использование, требует атрибуцию; права на сторонние документы оцениваются отдельно. Условия не разрешают автоматически массовый скрейпинг и перепубликацию.",
+      "top100_market_cap_fit": "Только через отдельный проект реконструкции цен, числа акций, классов и охвата рынка. В обычных биржевых записях объем продаж не равен числу акций в обращении.",
+      "limitations": [
+        "OCR и многоколонная верстка дают ошибки; дроби и слитные строки требуют проверки по конкретным выпускам.",
+        "Дневные high/low не дают автоматически close/open.",
+        "Дату издания нужно отделять от даты котировок и даты события.",
+        "Полнота рынка, оценки выбывших бумаг и ранги 100 не проверены."
+      ],
+      "verification": {
+        "level": "catalog_and_text_inspected",
+        "not_done": "Ни массовое извлечение, ни непрерывность за 1865–1956 годы не проверены."
+      },
+      "urls": [
+        "https://fraser.stlouisfed.org/title/commercial-financial-chronicle-1339",
+        "https://fraser.stlouisfed.org/title/commercial-financial-chronicle-1339/january-27-1942-553890/fulltext",
+        "https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_19420127.pdf",
+        "https://fraser.stlouisfed.org/terms-of-use",
+        "https://fraser.stlouisfed.org/faq"
+      ],
+      "refs": [
+        "turn99view0",
+        "turn98search21",
+        "turn98search25",
+        "turn127search1",
+        "turn127search0"
+      ],
+      "papers": [],
+      "role": "Первичный архив для ручного восстановления и аудита старых цен и событий; связан с H06."
+    },
+    {
+      "id": "H06",
+      "name": "FRASER: Bank and Quotation Record",
+      "coverage": {
+        "advertised": "Ежемесячная публикация за 1928–1985 годы; ранее — Bank and Quotation Section в CFC.",
+        "observed": "Проверен OCR выпуска от 1930-01-10: секции NYSE, Curb и региональных бирж, банки, промышленные и коммунальные компании, обзор дивидендов."
+      },
+      "fields": [
+        "Индивидуальные bid/ask и котировки",
+        "Номинал (par)",
+        "Capital и статьи баланса в банковских таблицах",
+        "История дивидендов и событий по акциям",
+        "Названия бирж и бумаг"
+      ],
+      "access": "Публичные PDF и OCR; проверен первичный выпуск. Прямая ссылка на PDF вернула HTTP 200 с типом application/pdf, но чтение остановлено на лимите 25 MB; целый PDF не сохранен и не визуализирован.",
+      "license": "Применяются условия FRASER и права каждого выпуска; свободное чтение не означает неограниченную передачу файлов или массовый автоматический сбор.",
+      "top100_market_cap_fit": "Возможный источник для связки котировка × выпущенный капитал / номинал после проверки определений; Capital в банковской таблице не равен автоматически рыночной капитализации.",
+      "limitations": [
+        "Год в заголовке публикации не равен дате всех значений: в январском выпуске есть обзор декабря и более старые балансы.",
+        "Нужно отделять число акций в обращении, разрешенный к выпуску капитал, оплаченный капитал, объем торгов и номинал.",
+        "Это не независимая проверка CFC: исторически публикации связаны."
+      ],
+      "verification": {
+        "level": "catalog_and_ocr_inspected; pdf_partial_transfer_only",
+        "manifest": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/bankquotation_pdf_manifest.json",
+        "visual_pdf_check": false
+      },
+      "urls": [
+        "https://fraser.stlouisfed.org/title/bank-quotation-record-5571?browse=1930s",
+        "https://fraser.stlouisfed.org/title/bank-quotation-record-5571/january-10-1930-553191/fulltext",
+        "https://fraser.stlouisfed.org/docs/publications/cfc/bankquotation/cfc_19300110_bq.pdf",
+        "https://fraser.stlouisfed.org/terms-of-use"
+      ],
+      "refs": [
+        "turn99view1",
+        "turn108view1",
+        "turn112view2",
+        "turn127search1"
+      ],
+      "papers": [],
+      "role": "Приоритетный печатный источник для точечных ранних данных о размере компаний и корпоративных событиях; еще не датасет для стратегий."
+    },
+    {
+      "id": "H07",
+      "name": "Moody’s Manuals: открытые исторические тома через HathiTrust",
+      "coverage": {
+        "advertised": "Промышленные, коммунальные, железнодорожные и банковские справочники XX века.",
+        "observed": "Каталог промышленных справочников показывает Full view для 1922, 1927–1930, 1932, 1940–1941 и 1950 годов; 1954–1957 помечены Limited (search only)."
+      },
+      "fields": [
+        "Названия и история компаний",
+        "Баланс и отчет о прибылях и убытках",
+        "Структура капитала",
+        "Число, номинал и классы акций при наличии в томе",
+        "Дивиденды и реорганизации"
+      ],
+      "access": "Открытый каталог; часть томов отмечена Full view. Конкретный reader тома 1930 года при открытии ответил HTTP 403; сам том не скачан. UPenn Online Books дает перечень доступных томов и отраслей.",
+      "license": "Нужно оценивать каждый том: просмотр зависит от региона, не каждый том находится в public domain. Нельзя считать платный архив Mergent или Limited view бесплатным полным набором.",
+      "top100_market_cap_fit": "Может дать число акций и опорный ранг при стыковке с ценами, но нужна проверка состава всех отраслей и рынков, выбывших компаний и дат публикации.",
+      "limitations": [
+        "Печатный справочник; подтвержденной машиночитаемой панели нет.",
+        "Издание обычно содержит отчетность прошлого года: нельзя использовать ее раньше публикации.",
+        "Бухгалтерский капитал, капитал по номиналу и рыночная капитализация — разные величины.",
+        "Отметка Full view в каталоге не доказала успешное скачивание каждого тома в нашей среде."
+      ],
+      "verification": {
+        "level": "primary_catalog_verified; sample_reader_blocked403",
+        "not_done": "Содержимое тома 1930 года, качество OCR и непрерывность по годам не проверены."
+      },
+      "urls": [
+        "https://catalog.hathitrust.org/Record/009386210",
+        "https://babel.hathitrust.org/cgi/pt?id=uc1.l0051007284",
+        "https://onlinebooks.library.upenn.edu/webbin/serial?id=moodysmaninv",
+        "https://catalog.hathitrust.org/Record/009389213",
+        "https://catalog.hathitrust.org/Record/009388776"
+      ],
+      "refs": [
+        "turn117view2",
+        "turn118view1",
+        "turn77search2"
+      ],
+      "papers": [],
+      "role": "Первичные документы для восстановления исторического числа акций; затраты времени высоки."
+    },
+    {
+      "id": "H08",
+      "name": "Graham–Leary–Roberts / Linnainmaa–Roberts: вручную собранная панель отчетности Moody",
+      "coverage": {
+        "advertised": "Отчетность Moody за 1918–1960-е годы, присоединенная к CRSP/Compustat; исследование покрывает XX век.",
+        "observed": "Прочитаны описание NBER, первичная статья и авторская страница Publications & Data; публичный архив исходных данных не найден."
+      },
+      "fields": [
+        "Полные отчеты о прибылях и убытках",
+        "Балансы",
+        "Исторические фундаментальные переменные",
+        "Доходности CRSP в исследовательской стыковке"
+      ],
+      "access": "Статья доступна; доступность самой исходной панели отдельных компаний и разрешение на переиспользование не подтверждены.",
+      "license": "Лицензия отдельной панели, собранной вручную, не установлена. CRSP/Compustat в статье не становятся открытыми данными вследствие публикации PDF.",
+      "top100_market_cap_fit": "Не готовый слой для отбора по размеру: наличие фундаментальных данных не снимает необходимости в ценах, числе акций и полном исходном наборе компаний.",
+      "limitations": [
+        "Авторская страница Publications & Data содержит ссылку на статью; явной ссылки для скачивания всех данных не найдено.",
+        "Ранний Compustat может содержать ретроспективное заполнение по выжившим компаниям: авторы обсуждают эту причину использования Moody.",
+        "Нельзя выдавать данные статьи за реально полученный датасет."
+      ],
+      "verification": {
+        "level": "paper_and_author_page_only",
+        "raw_downloaded": false
+      },
+      "urls": [
+        "https://www.nber.org/papers/w22894",
+        "https://www.nber.org/system/files/working_papers/w22894/w22894.pdf",
+        "https://fnce.wharton.upenn.edu/profile/mrrobert/",
+        "https://finance.wharton.upenn.edu/~mrrobert/resources/Publications/100YearsJFE2015.pdf"
+      ],
+      "refs": [
+        "turn91search0",
+        "turn91search9",
+        "turn106view1",
+        "turn106search8"
+      ],
+      "papers": [
+        "Linnainmaa, Roberts(2018), The History of the Cross-Section of Stock Returns, RFS31:2606–2649.",
+        "Graham, Leary, Roberts(2015), A Century of Capital Structure, JFE118:658–683."
+      ],
+      "role": "Литературный ориентир и кандидат для запроса авторам; не зачислять в полученные открытые массивы."
+    },
+    {
+      "id": "H09",
+      "name": "Ciccolo–Baum / NBER: фирменные балансы за 1926–1977 годы",
+      "coverage": {
+        "advertised": "Данные о доходах и балансах отдельных фирм за 1926–1977 годы из Moody Industrial Manual.",
+        "observed": "NBER WP 1169 сообщает, что данные и программное обеспечение доступны у авторов; действующая прямая ссылка на файл не подтверждена."
+      },
+      "fields": [
+        "Доходы и балансы",
+        "Структура капитала",
+        "Рыночная стоимость торгуемых бумаг в методологии исследования"
+      ],
+      "access": "Публичны описание и статья. Старое обещание available from authors (1983) не является проверкой текущего бесплатного доступа.",
+      "license": "Лицензия исходной панели не установлена; никакой запрос авторам не отправлялся.",
+      "top100_market_cap_fit": "Потенциальные сведения для расчета капитализации, но выборка промышленных компаний ограничена отраслью; top-100 всех компаний не покрыт.",
+      "limitations": [
+        "Не подтверждены размер панели, файлы и текущая доступность.",
+        "Годовая частота не обеспечивает дневные доходности и корпоративные события.",
+        "NBER Macrohistory как каталог макрорядов не является этой фирменной панелью."
+      ],
+      "verification": {
+        "level": "primary_research_description_only",
+        "raw_downloaded": false
+      },
+      "urls": [
+        "https://www.nber.org/papers/w1169",
+        "https://www.nber.org/system/files/chapters/c11418/c11418.pdf",
+        "https://www.nber.org/papers/w0702"
+      ],
+      "refs": [
+        "turn77search0",
+        "turn82search36",
+        "turn82search3"
+      ],
+      "papers": [
+        "Ciccolo, Baum(1983/1985), Changes in the Balance Sheet of the U.S. Manufacturing Sector,1926–1977."
+      ],
+      "role": "Упомянуть как неподтвержденный исторический исследовательский датасет, а не как готовый набор для бесплатного скачивания."
+    },
+    {
+      "id": "H10",
+      "name": "Baltussen–Van Vliet–Van Vliet: cross-section before CRSP, 1866–1926",
+      "coverage": {
+        "advertised": "Новая панель pre-CRSP за 1866–1926 годы; статья принята JFQA в 2026 году.",
+        "observed": "Версия на сайте JFQA объемом 107 страниц описывает 56 424 годовых наблюдения числа акций из CFC для 4 321 обыкновенной акции; доходности и цены берутся из GFD."
+      },
+      "fields": [
+        "Месячные цены, доходности и дивиденды (GFD)",
+        "Собранное вручную годовое число акций в обращении (CFC)",
+        "Рыночная капитализация",
+        "Корпоративные события и фильтры качества"
+      ],
+      "access": "Первичная статья на JFQA реально открыта; публичный архив исходных данных на просмотренных страницах не найден.",
+      "license": "GFD — сторонний лицензируемый источник. Право на передачу вручную собранного слоя числа акций отдельно не установлено; коду или PDF нельзя приписывать лицензию исходных данных.",
+      "top100_market_cap_fit": "Методологически наиболее близок к нужным данным до 1926 года, но не является бесплатным готовым набором: число акций собрано вручную, цены лицензируются.",
+      "limitations": [
+        "Годовое число акций при внутримесячной оценке требует правил доступности и учета корпоративных событий.",
+        "В ранние годы даже отфильтрованная выборка статьи имеет около 40–50 акций, а не 100.",
+        "Нельзя переносить число из старой версии 2021 года (1 488) в версию 2026 года без оговорки.",
+        "Авторы отмечают в ранних данных assessments — требования доплаты от акционеров."
+      ],
+      "verification": {
+        "level": "primary_current_paper_read; no_raw_data",
+        "raw_downloaded": false
+      },
+      "urls": [
+        "https://jfqa.org/2026/09/26/the-cross-section-of-stock-returns-before-crsp/",
+        "https://jfqa.org/wp-content/uploads/2026/09/25460_Cross-Section_of_Stock_Returns_pre-CRSP.pdf",
+        "https://pure.eur.nl/en/publications/the-cross-section-of-stock-returns-before-crsp/",
+        "https://doi.org/10.2139/ssrn.3969743"
+      ],
+      "refs": [
+        "turn98view1",
+        "turn99view4",
+        "turn101view3",
+        "turn112view1",
+        "turn91search5"
+      ],
+      "papers": [
+        "Baltussen, BartvanVliet, PimvanVliet(2026), The Cross-Section of Stock Returns Before CRSP, JFQAforthcoming."
+      ],
+      "role": "Полезный план построения данных о числе акций и капитализации; не обещать переиспользование закрытых исходных данных GFD."
+    },
+    {
+      "id": "H11",
+      "name": "Brownlees–Chabot–Ghysels–Kurz: исторические банки Нью-Йорка",
+      "coverage": {
+        "advertised": "Панель банков до страхования FDIC: 1866–1933 в расширенной версии; ранняя рабочая статья 2015 года заканчивается 1925 годом.",
+        "observed": "Первичные материалы Chicago Fed / Banca d’Italia описывают цены, число акций, дивиденды и балансы; исходный файл не найден."
+      },
+      "fields": [
+        "Цены акций отдельных банков",
+        "Число акций в обращении",
+        "Дивиденды",
+        "Балансы и депозиты",
+        "Доходности за 28 дней, позднее — месячные"
+      ],
+      "access": "Публичные статьи и презентации; прямая ссылка на скачивание исходных данных не найдена. Не смешивать числа банков из разных версий.",
+      "license": "Условия использования самой панели не установлены; наличие статьи ФРБ не доказывает статус public domain для данных авторов.",
+      "top100_market_cap_fit": "Не подходит для всех компаний США; потенциально ценен для специального секторного эксперимента с капитализацией и кризисами.",
+      "limitations": [
+        "Сильный отраслевой отбор: банки NYC.",
+        "В период паник часть индивидуальных балансов не публиковалась: пропуски связаны с риском.",
+        "28 дней не равны календарному месяцу; переход частоты должен быть явным.",
+        "Нужны разрешение, версия и файлы."
+      ],
+      "verification": {
+        "level": "primary_papers_only",
+        "raw_downloaded": false
+      },
+      "urls": [
+        "https://www.chicagofed.org/publications/working-papers/2015/wp2015-09",
+        "https://www.chicagofed.org/-/media/publications/working-papers/2015/wp2015-09-pdf.pdf?sc_lang=en",
+        "https://www.bancaditalia.it/pubblicazioni/altri-atti-seminari/2017/08_novembre_Ghysels.pdf?language_id=1",
+        "https://doi.org/10.1016/j.jbankfin.2020.105736"
+      ],
+      "refs": [
+        "turn90search1",
+        "turn90search8",
+        "turn87search4",
+        "turn118search2"
+      ],
+      "papers": [
+        "Brownlees, Chabot, Ghysels, Kurz(2020), Back to the Future: Backtesting Systemic Risk Measures…, JBF113:105736."
+      ],
+      "role": "Отдельная проверка кризисной устойчивости, если авторы дадут доступ; не основной набор компаний."
+    },
+    {
+      "id": "H12",
+      "name": "Yale Investor Monthly Manual / London Stock Exchange",
+      "coverage": {
+        "advertised": "В заголовке указаны 1869–1929 годы; в описании печатного IMM — 1871–1930.",
+        "observed": "Первичная страница дает ссылки на 4 категории original CSV и TotalData ZIP, а также на архив сканов; файл не скачивался."
+      },
+      "fields": [
+        "Цены",
+        "Дивиденды",
+        "Капитализация",
+        "Отдельные бумаги и разделы railway / bank / misc",
+        "Международные эмитенты, торговавшиеся в Лондоне"
+      ],
+      "access": "Публичные ссылки на CSV/ZIP; реальные даты, число строк и поля конкретного блока еще не проверены.",
+      "license": "Явно указано использование исключительно для академических исследований. Коммерческое использование или передача файлов без разрешения авторов и ICF запрещены; публикации требуют атрибуцию.",
+      "top100_market_cap_fit": "Не готовый ранг 100 компаний США: лондонский листинг не равен всем публичным эмитентам США; американское подмножество надо выделять и проверять.",
+      "limitations": [
+        "Различаются валюты, номиналы и выпуски обыкновенных и привилегированных акций и долговых бумаг.",
+        "Разные границы лет на странице требуют проверки самих файлов.",
+        "Можно использовать как дополнение для железных дорог США или для международного эксперимента; не объединять с NYSE без правил."
+      ],
+      "verification": {
+        "level": "primary_download_page_and_terms_verified",
+        "raw_downloaded": false
+      },
+      "urls": [
+        "https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/london-stock-exchange",
+        "https://som.yale.edu/sites/default/files/2021-12/Totaldata.zip"
+      ],
+      "refs": [
+        "turn108view0",
+        "turn118view2"
+      ],
+      "papers": [],
+      "role": "Академический международный архив с полями капитализации; дополнительный источник, не замена top-100 США."
+    },
+    {
+      "id": "H13",
+      "name": "Cowles / Schwert / NBER Macrohistory: агрегаты для контроля",
+      "coverage": {
+        "advertised": "Cowles: месячные отраслевые и рыночные индексы за 1871–1940 годы. Schwert: месячные данные за 1802–1925 и дневные за 1885–1962 годы.",
+        "observed": "Официальные авторские страницы дают ссылки на XLS/ZIP, но это агрегированные индексы и портфели; новые файлы не скачивались."
+      },
+      "fields": [
+        "Уровень и доходность индекса",
+        "Доходность от изменения цены",
+        "Дивидендная доходность",
+        "Отраслевые ряды цен, прибыли и доходности"
+      ],
+      "access": "Открыты каталоги Yale и Schwert. NBER Macrohistory также содержит макроэкономические и рыночные агрегаты, а не скрытую полную панель отдельных фирм.",
+      "license": "Schwert явно просит цитирование, запрещает передавать файлы другим; коммерческое использование требует разрешения. Условия Yale/NBER проверяются по источнику.",
+      "top100_market_cap_fit": "Нет. Из одного рыночного индекса или среднего по отрасли нельзя восстановить 100 индивидуальных капитализаций.",
+      "limitations": [
+        "Страницы Cowles с названием Stock Prices for All Industries не означают цены каждой компании.",
+        "В Schwert ранняя дивидендная доходность частично оценена.",
+        "Современные статьи сообщают, что оригинальные индивидуальные данные Cowles утеряны; это следует отличать от сохранившихся индексов."
+      ],
+      "verification": {
+        "level": "primary_catalogs_and_methodology_read",
+        "raw_downloaded": false
+      },
+      "urls": [
+        "https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/cowlesdata",
+        "https://www.billschwert.com/dstock.htm",
+        "https://www.billschwert.com/mstock.htm",
+        "https://www.nber.org/research/data/nber-macrohistory-database"
+      ],
+      "refs": [
+        "turn79view1",
+        "turn77search6",
+        "turn77search7",
+        "turn82search9",
+        "turn101view3"
+      ],
+      "papers": [
+        "Schwert(1990), Indexes ofUnitedStatesStockPricesfrom1802to1987, JournalofBusiness63:399–426."
+      ],
+      "role": "Только бенчмарки и контроль истории; исключить из перечня готовых датасетов отдельных бумаг."
+    },
+    {
+      "id": "H14",
+      "name": "Jeremy D. Huff: S&P 500 since 1926 — визуализация и кандидат на производные данные",
+      "coverage": {
+        "advertised": "Месячный график за 1926–2026 годы; до 1957 года — top-500 США, позже — S&P 500.",
+        "observed": "Первичная индексированная страница раскрывает оценку общего размера индекса из размерных групп French с пропорциональным включением пограничной группы. Полосы компаний получены сопоставлением имен CRSP; после декабря 2025 используются прокси."
+      },
+      "fields": [
+        "Производные месячные рыночные стоимости",
+        "Рыночные и секторные агрегаты",
+        "Именованные полосы компаний для top-10",
+        "Источники CRSP/WRDS/French"
+      ],
+      "access": "Публичная визуализация. Полная панель всех 500 компаний не получена; наличие графика ее не доказывает.",
+      "license": "Страница прямо признает права WRDS и поставщиков. Открытая лицензия на исходные данные не установлена; производные данные CRSP остаются в карантине до разрешения.",
+      "top100_market_cap_fit": "Нет: общая стоимость top-500 оценена из средних размерных групп, названия сопоставлены частично, а несопоставленные входят в остаток. Из top-10 нельзя получить ранг 100.",
+      "limitations": [
+        "Секторные доли относятся ко всем публичным компаниям США, а не к S&P 500.",
+        "Сглаживание полос компаний за 13 месяцев и увеличение площади в 1.5 раза — визуальные трансформации, а не настоящие портфельные веса.",
+        "Заявление об actual members с марта 1957 года не проверено по полному историческому реестру.",
+        "Продолжение за 2026 год является оценкой, а не прямым наблюдением CRSP."
+      ],
+      "verification": {
+        "level": "primary_indexed_page_read",
+        "raw_downloaded": false,
+        "not_done": "Репозиторий, исходные файлы и полный исходный набор компаний не аудированы."
+      },
+      "urls": [
+        "https://jeremydhuff.github.io/sp500-since-1926/"
+      ],
+      "refs": [
+        "turn118search0"
+      ],
+      "papers": [],
+      "role": "Показательный пример источника, не подходящего для готового бэктеста; держать отдельно от подтвержденных данных."
+    }
+  ],
+  "conclusions": [
+    "Реально получены и разобраны6файлов3семейств: YaleOldNYSE, EH.netSWWNYC+index, FrenchHistoricalBookEquity. Это полезные старые individualsecurityданные, но ни одно семейство не дает готовый historicaltop100marketcap.",
+    "Основной не закрытый отрезок для нулевого бюджета —1926–1956: статьи используютCRSP/GFDдляцен и ручныеMoody/CFCдлячислаакций; открытого полногослояprice×shares+delistingeventsмы не получили.",
+    "Yale671IDнеозначаетполныйNYSE: максимум117цен/месяц,≥100естьтольков20месяцах. Использоватьего какtop100всейстранынельзя дажеесли добавитьshares.",
+    "До1957нужно отдельно определить universe: USlistedissuers и наборбирж,агрегацияcommonshareclasses; рыночнаястоимостьобычныхакцийнеравнаbookequity,parcapital,authorizedcapitalилиобъемуторгов.",
+    "Если продолжать собственнуюреконструкцию, начатьснебольшогопилота1926/1930/1956: contemporaneousmembership/price/shares,проверкакандидатоввокрестностиранга100,полныйauditисключенныхнепоцене. Затем решать,реалистичнамасштабнаяпанель.",
+    "Месячные/28-дневные/годовыеранниеданные не обеспечивают прежний дневнойучетВКР. Нуженявныйотдельныйраннийэкспериментнаподтвержденнойчастоте илидальнейшаяоцифровка; не создаватьдневнуюисториюинтерполяцией.",
+    "Источникможетбытьдоступендляакадемическогочтения,ноненаделенправомперераспространения. Ввыдачу включатьнашиаудиты/реестр/прямыессылки;6rawфайловоставитьвнутренними доустановленияправ.",
+    "Не обещать весь историческийS&P500с1957поизвестной1996+communityпанели. До1957наборtop100 —новаяполитикаотбора,неS&P100инеS&P500дооснования."
+  ],
+  "actual_download_audits": {
+    "provenance": "/workspace/scratch/bc5c30f14ab4/expansion_history_provenance.json",
+    "download_manifest": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/download_manifest.json",
+    "individual_files_audit": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/individual_files_audit.json",
+    "nyse_audit": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/nyse_audit.json",
+    "french_audit": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/french_be_parsed_audit.json",
+    "extra_downloads": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/download_manifest_extra.json",
+    "pdf_limited_read": "/workspace/scratch/bc5c30f14ab4/expansion_history_checks/bankquotation_pdf_manifest.json"
+  },
+  "download_failures_and_limits": [
+    {
+      "source": "McQuarrie railroadXLSX",
+      "result": "HTTP406; файлнеполучен; повторныхобходныхпопытокнебыло"
+    },
+    {
+      "source": "HathiTrustMoody1930reader",
+      "result": "webHTTP403; томнеполучен"
+    },
+    {
+      "source": "FRASERBankQuotation19300110PDF",
+      "result": "HTTP200application/pdf,превысил25MBлимит;25,000,001байтпрочитано,целыйфайлнеаудированинесохранен"
+    }
+  ],
+  "no_actions": [
+    "Никакихписем/запросовавторамнеотправлялось",
+    "Не выполнялисьбэктесты",
+    "Не повторялисьотклоненныезагрузкиOLPS/cvx/StockNet",
+    "Никакихобходовaccesscontrol",
+    "Не менялисьисходныебайты6полученныхфайлов"
+  ]
+}

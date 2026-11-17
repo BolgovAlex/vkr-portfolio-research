@@ -1,0 +1,3052 @@
+=== PDF PAGE 1 ===
+First Proof
+Mohammed Abouzaid∗
+Stanford University
+Andrew J. Blumberg
+Columbia University
+Martin Hairer
+EPFL and Imperial
+Joe Kileel
+University of Texas at Austin
+Tamara G. Kolda
+MathSci.ai
+Paul D. Nelson
+Aarhus University
+Daniel Spielman
+Yale University
+Nikhil Srivastava†
+University of California, Berkeley
+Rachel Ward‡
+University of Texas at Austin
+Shmuel Weinberger
+University of Chicago
+Lauren Williams§
+Harvard University
+March 17, 2026
+In this Arxiv preprint v2, we include an additional appendix with author-written solutions and
+comments for each of the ten questions, as posted tohttps: // 1stproof. org on February 13,
+2026. Information about the next round of First Proof can be found onhttps: // 1stproof. org
+Abstract
+To assess the ability of current AI systems to correctly answer research-level mathematics
+questions, we share a set of ten math questions which have arisen naturally in the research
+process of the authors. The questions had not been shared publicly until now; the answers are
+known to the authors of the questions but will remain encrypted for a short time.
+∗BCorresponding author, Email: abouzaid@stanford.edu
+†BCorresponding author, Email: nikhil@math.berkeley.edu
+‡BCorresponding author, Email: rward@math.utexas.edu
+§BCorresponding author, Email: williams@math.harvard.edu
+1
+arXiv:2602.05192v2  [cs.AI]  16 Mar 2026
+
+=== PDF PAGE 2 ===
+1 Introduction
+In baking, thefirst proof, or bulk fermentation process, is a crucial step in which one lets the entire
+batch of dough ferment as one mass, before dividing and shaping it into loaves.
+This manuscript represents our preliminary efforts to come up with an objective and realistic
+methodology for assessing the capabilities of AI systems to autonomously solve research-level math
+questions. After letting these ideas ferment in the community, we hope to be able to produce a more
+structured benchmark in a few months.
+One of our primary goals is to develop a sophisticated understanding of the role that AI tools
+could play in the workflow of professional mathematicians. While commercial AI systems are
+undoubtedly already at a level where they are useful tools for mathematicians1,it is not yet clear
+where AI systems stand at solving research-level math questions on their own, without an
+expertintheloop. Atthemoment,mostmathbenchmarksassesstheperformanceofAIsystemson
+mathcontestquestions, anartificialdomainthatdoesnotreflectthepracticeofcreativemathematics
+by researchers.
+Evaluation of research capabilities is a challenging task. As frontier AI systems are now highly
+capable of searching the literature and translating mathematical questions from one format to
+another, it is challenging to disentangle problem-solving capabilities from search capabilities when
+conducting such an assessment. Our core observation is that an ideal test should involveresearch
+math questions which arose naturally in the process of a mathematician’s own research, were
+subsequently solved by the mathematician, but have not yet been posted to the internet.
+Towards this end, we present a diverse set of 10 research-level math questions, drawn from the
+mathematical fields of algebraic combinatorics, spectral graph theory, algebraic topology, stochastic
+analysis, symplectic geometry, representation theory, lattices in Lie groups, tensor analysis, and
+numerical linear algebra, each of which came about naturally in the research process for one of the
+authors (sometimes together with collaborators). Each question has been solved by the author(s) of
+the question with a proof that is roughly five pages or less, but the answers are not yet posted to the
+internet. The page restriction is due to the technical limitations of current publicly available AI
+systems, and this means that many of the questions on our list are not of sufficient importance to
+qualify as publishable research on their own, but are smaller components in future publications.
+Most of the questions that we have collected are extracted from lemmas arising in larger works
+whose main results go beyond what current systems are capable of tackling. Significant effort is
+required to identify such lemmas as crucial steps in these works.
+Beforeexplainingthenatureofourevaluation,wewilltrytobeclearaboutwhatmathresearch
+is. Contrary to the popular conception that research is only about finding solutions to well-specified,
+age-old problems (e.g., Fermat’s Last Theorem), most of the important parts of modern research
+involve figuring out what the question actually is and developing frameworks within which it can be
+answered. Perelman’s proof of the Poincaré conjecture was a stunning achievement. But in order
+for it to be possible, Thurston had to develop a new way of thinking about geometric objects and
+Hamilton had to invent a new kind of dynamics explaining how such objects change.
+1For instance, mathematicians are using AI tools to do literature searches, check manuscripts for errors, write
+computer code, and bounce ideas.
+2
+
+=== PDF PAGE 3 ===
+Our‘firstproof’experimentisfocusedonthefinalandmostwell-specifiedstageofmathresearch,
+in which the question and frameworks are already understood. We do not address the selection of
+questions to study, the formulation of new definitions, and the development of novel theories. We
+wish to be clear that our choice of emphasis on proving well-formed statements is driven by the
+judgmentthatthisisafirststep;evaluationoftheperformanceoffrontiersystemsonthehigher-level
+research tasks above is also essential.
+The answers to our set of ten research level math questions have been encrypted and posted to
+https://1stproof.org. The authors will release the answers on February 13, 2026.We invite
+the community to experiment with our ten questions before the answers are released, and
+to share their results and observations online.Ideally, participants should share a complete
+transcript of their interaction with an AI system. In this process, we hope to gain insight into
+questions such as: What is an appropriate prompting strategy? What format should an answer take
+and how should it be graded? Are there data contamination issues we have missed? We hope to use
+this understanding to design a more formal benchmark. A few months later, we plan to finalize a
+second set of questions; we are open to devising agreements to test AI models on these questions
+prior to making them public.
+Unlike other proposed math research benchmarks (see Section 3), our question list should not
+be considered a benchmark in its current form. For one, our questions are not numerous enough
+to be considered a benchmark. By construction, producing research-level math questions with
+answers which have not yet been published, and whose answers are a certain length, requires
+substantial human effort. A typical mathematician might create and address a few such questions
+a year. Additionally, we have not specified a formal grading scheme for answers. While we have
+found correct answers to each of the questions, correct answers are not always unique — there
+may be multiple proofs or, alternatively, multiple counterexamples. This makes assessment more
+challenging, as it must at present be done by a human expert.
+Compared to previous assessments of AI systems in completing tasks related to mathematical
+research(discussedinSection3below),tothebestofourknowledge,oursisthefirsttosimultaneously
+have all of the following features:
+• The questions are sampled from the true distribution of questions that mathematicians are
+currently working on. Their answers are proofs, which at present must be graded by humans.
+• The answers have never appeared on the internet, in talks, or in any public forum. This
+eliminates a substantial data contamination problem.
+•The questions are being made public in this document. This means they cannot be reused in
+the future, but they can be examined by everyone.
+• We allow models unfettered access to outside resources such as Internet searches, bringing
+them closer to representing real-world assessments.
+We ran preliminary tests on many of our ten questions using GPT 5.2 Pro and Gemini 3.0
+Deepthink; we briefly discuss our mitigation strategy for data contamination in Section 4. Our
+tests indicate that — when the system is given one shot to produce the answer — the best publicly
+available AI systems struggle to answer many of our questions. In the interest of following a clear
+protocol, we chose not to iteratively interact with the systems, or even re-run the queries. However,
+we expect that through such interactions we would be able to coax the systems to produce better
+3
+
+=== PDF PAGE 4 ===
+answers.
+Conflicts of interest.No funding was received for the design or implementation of this project.
+None of the authors of this report was employed by or consulted with AI companies during the
+project, nor will they do so while contributing to it.
+Acknowledgment.We thank the Simons Institute for the Theory of Computing for hosting the
+organizational meeting of this project in early December 2025, with support from the Director’s
+Opportunity Fund. PN is supported by a research grant (VIL54509) from VILLUM FONDEN. This
+statement reflects author support and does not imply sponsor involvement in the benchmark.
+2 The questions
+1. Let T3 be the three dimensional unit size torus and letµ be theΦ43 measure on the space
+of distributionsD′(T3). Letψ:T 3→R be a smooth function that is not identically zero
+and letTψ :D ′(T3)→D ′(T3) be the shift map given byTψ(u) =u+ψ (with the usual
+identification of smooth functions as distributions). Are the measuresµ andT∗ψµ equivalent?
+Here, equivalence of measures is in the sense of having the same null sets andT∗ψ denotes the
+pushforward underTψ.
+2. LetF be a non-archimedean local field with ring of integerso. LetNr denote the subgroup of
+GLr(F) consisting of upper-triangular unipotent elements. Letψ:F→C × be a nontrivial
+additive character of conductoro, identified in the standard way with a generic character
+ofNr. Let Π be a generic irreducible admissible representation ofGLn+1(F), realized in
+itsψ−1-Whittaker modelW(Π,ψ−1). Must there existW∈W(Π,ψ −1) with the following
+property?
+Letπbeagenericirreducibleadmissiblerepresentationof GLn(F),realizedinits ψ-Whittaker
+modelW(π,ψ) . Let qdenote the conductor ideal ofπ, letQ∈F × be a generator ofq−1, and
+set
+uQ :=I n+1 +QE n,n+1∈GL n+1(F),
+whereEi,j is the matrix with a1 in the(i,j)-entry and0 elsewhere. For someV∈W(π,ψ) ,
+the local Rankin–Selberg integral
+∫
+Nn\GLn(F)
+W(diag(g,1)u Q)V(g)|detg| s− 12dg
+is finite and nonzero for alls∈C.
+3. Letλ= (λ 1 >···>λ n≥0) be a partition with distinct parts. Assume moreover thatλ is
+restricted, in the sense that it has a unique part of size0and no part of size1. Does there exist
+a nontrivial Markov chain onSn(λ)whose stationary distribution is given by
+F∗µ(x1,...,x n;q= 1,t)
+P∗λ(x1,...,x n;q= 1,t) forµ∈S n(λ)
+4
+
+=== PDF PAGE 5 ===
+whereF∗µ(x1,...,x n;q,t) andP∗λ(x1,...,x n;q,t) are the interpolation ASEP polynomial
+and interpolation Macdonald polynomial, respectively? If so, prove that the Markov chain
+you construct has the desired stationary distribution. By “nontrivial” we mean that the
+transition probabilities of the Markov chain should not be described using the polynomials
+F∗µ(x1,...,x n;q,t).
+4. Letp(x)andq(x)be two monic polynomials of degreen:
+p(x) =
+n∑
+k=0
+akxn−k andq(x) =
+n∑
+k=0
+bkxn−k
+wherea 0 =b 0 = 1. Definep⊞ nq(x)to be the polynomial
+(p⊞nq)(x) =
+n∑
+k=0
+ckxn−k
+where the coefficientsck are given by the formula:
+ck =
+∑
+i+j=k
+(n−i)!(n−j)!
+n!(n−k)! aibj
+fork= 0,1,...,n. For a monic polynomialp(x) = ∏i≤n(x−λ i), define
+Φn(p) :=
+∑
+i≤n
+(
+∑
+j̸=i
+1
+λi−λj
+)2
+and Φn(p) :=∞ ifphas a multiple root. Is it true that ifp(x)andq(x) are monic real-rooted
+polynomials of degreen, then
+1
+Φn(p⊞nq)≥ 1Φn(p) + 1Φn(q) ?
+5. Fix a finite groupG. Let O denote an incomplete transfer system associated to anN∞ operad.
+Define the slice filtration on theG-equivariant stable category adapted toO and state and
+prove a characterization of theO-slice connectivity of a connectiveG-spectrum in terms of
+the geometric fixed points.
+6. For a graphG= (V,E) , letGS = (V,E(S,S)) denote the graph with the same vertex set,
+but only the edges between vertices inS. LetLbe the Laplacian matrix ofGand letLS be
+the Laplacian ofGS. I say that a set of verticesS isϵ-light if the matrixϵL−L S is positive
+semidefinite. Does there exist a constantc>0 so that for every graphG and everyϵ between
+0and1,Vcontains anϵ-light subsetSof size at leastcϵ|V|?
+7. Suppose thatΓ is a uniform lattice in a real semi-simple group, and thatΓ contains some
+2-torsion. Is it possible forΓ to be the fundamental group of a compact manifold without
+boundary whose universal cover is acyclic over the rational numbersQ?
+5
+
+=== PDF PAGE 6 ===
+8. A polyhedral Lagrangian surfaceK in R4 is a finite polyhedral complex all of whose faces
+are Lagrangians, and which is a topological submanifold ofR4. A Lagrangian smoothing of
+K is a Hamiltonian isotopyKt of smooth Lagrangian submanifolds, parameterised by(0,1],
+extending to a topological isotopy, parametrised by[0,1], with endpointK0 =K.
+LetK be a polyhedral Lagrangian surface with the property that exactly4faces meet at every
+vertex. DoesKnecessarily have a Lagrangian smoothing?
+9. Letn≥5 . Let A(1),...,A (n)∈R 3×4 be Zariski-generic. Forα,β,γ,δ∈[n] , construct
+Q(αβγδ)∈R 3×3×3×3 so that its(i,j,k,ℓ) entry for1≤i,j,k,ℓ≤3 is given byQ(αβγδ)ijkℓ =
+det[A(α)(i,:);A (β)(j,:);A (γ)(k,:);A (δ)(ℓ,:)]. HereA(i,:) denotes theith row of a matrixA,
+and semicolon denotes vertical concatenation. We are interested in algebraic relations on the
+set of tensors{Q(αβγδ) :α,β,γ,δ∈[n]}.
+Moreprecisely,doesthereexistapolynomialmap F:R 81n4→R N thatsatisfiesthefollowing
+three properties?
+•The mapFdoes not depend onA (1),...A (n).
+•The degrees of the coordinate functions ofFdo not depend onn.
+• Let λ∈R n×n×n×n satisfy λαβγδ ̸= 0 for precisely α,β,γ,δ∈[n] that are not
+identical. Then F(λαβγδQ(αβγδ) :α,β,γ,δ∈[n]) = 0 holds if and only if there exist
+u,v,w,x∈(R ∗)n such thatλαβγδ =u αvβwγxδ for allα,β,γ,δ∈[n] that are not
+identical.
+10. Given ad-way tensorT ∈Rn1×n2×···×nd such that the data is unaligned (meaning the tensor
+T has missing entries), we consider the problem of computing a CP decomposition of rankr
+where some modes are infinite-dimensional and constrained to be in a Reproducing Kernel
+Hilbert Space (RKHS). We want to solve this using an alternating optimization approach, and
+our question is focused on the mode-k subproblem for an infinite-dimensional mode. For
+the subproblem, then CP factor matricesA1,...,A k−1,Ak+1,...,A d are fixed, and we are
+solving forAk.
+Our notation is as follows. LetN= ∏ini denote the product of all sizes. Letn≡n k be
+the size of modek, letM= ∏i̸=kni be the product of all dimensions exceptk, and assume
+n≪M . Since the data are unaligned, this means only a subset ofT ’s entries are observed,
+and we letq≪N denote the number of observed entries. We letT∈R n×M denote the
+mode-k unfolding of the tensorT with all missing entries set to zero. Thevec operations
+creates a vector from a matrix by stacking its columns, and we letS∈R N×q denote the
+selection matrix (a subset of theN×N identity matrix) such thatST vec(T) selects the
+q known entries of the tensorT from the vectorization of its mode-k unfolding. We let
+Z=A d⊙···⊙A k+1⊙Ak−1⊙···⊙A 1∈R M×r be the Khatri-Rao product of the factor
+matrices corresponding to all modes except modek. We letB=TZ denote the MTTKRP of
+the tensorTand Khatri-Rao productZ.
+6
+
+=== PDF PAGE 7 ===
+We assumeAk =KW whereK∈R n×n denotes the psd RKHS kernel matrix for modek.
+The matrixW of sizen×r is the unknown for which we must solve. The system to be solved
+is [
+(Z⊗K) TSST (Z⊗K) +λ(I r⊗K)] vec(W) = (Ir⊗K) vec(B).
+Here,Ir denotes ther×r identity matrix. This is a system of sizenr×nr Using a standard
+linear solver costsO(n3r3), and explicitly forming the matrix is an additional expense.
+Explain how an iterative preconditioned conjugate gradient linear solver can be used to solve
+this problem more efficiently. Explain the method and choice of preconditioner. Explain in
+detail how the matrix-vector products are computed and why this works. Provide complexity
+analysis. We assumen,r <q≪N. Avoid any computation of orderN.
+3 Related work
+As mentioned earlier, there have been several proposed math research benchmarks. We discuss a
+few of them here.
+FrontierMath [1] is a benchmark of “several hundred unpublished, expert-level mathematics
+problems that take specialists hours to days to solve.” It was funded by OpenAI. Presently, the
+FrontierMath problems are private (apart from 12 examples that are publicly available). OpenAI
+has access to a subset of FrontierMath problems and solutions, and EpochAI has access to the full
+set of solutions. The FrontierMath problems are structured so that each final answer is an integer or
+symbolicexpression,whichmakesthemautomaticallygradable,aswellasamenabletopost-training
+via reinforcement learning.
+IMProofBench [2] is a broader mathematical proof benchmark, designed to evaluate the ability
+of AI systems to create research-level mathematical proofs. The problems are designed to allow for
+automatic grading of subquestions, but still require human experts to fully verify correctness. The
+IMProofBench questions are private.
+The RealMath benchmark for research-level math questions [3] scrapes (i.e. collects papers
+automatically from) math and computer science categories in arXiv.org, skewing toward fields with
+“constructive” theorems like probability and statistics. It only scrapes questions posted after the
+“training data cutoff” of the AI models being tested, where training data cutoff refers to the final date
+from which web data was collected and used for training data. Like FrontierMath, the RealMath
+questionsaredesignedtofacilitateautomaticgrading,withafinalshortsymbolicornumericanswer.
+Unlike FrontierMath and IMProofBench, the RealMath questions are public and intended to be
+refreshed every so often to avoid data contamination.
+4 Implementation details
+Over the span of a few weeks, we tested roughly 20 research-level math questions using Gemini 3
+Pro, GPT-5.1 Pro, and then GPT-5.2 Pro when GPT 5.2 Pro became available. The final selection of
+questions used the following criteria:
+7
+
+=== PDF PAGE 8 ===
+1. Use of the AI system did not reveal the existence of a previous answer to the question that was
+unknown to the authors.
+2. A one page statement was sufficient for the systems to “understand” the formulation of the
+question, i.e. it was able to reformulate the question in its own language before starting to
+answer it.
+3. Agreement was reached with the authors of the question to release a human generated proof
+within the required parameters (length and timeframe).
+4. No member of the team contributed more than one problem.
+The reason for testing more than 10 questions was to probe the “boundary” between the types of
+questions the models can solve and the types of questions beyond their reach. To minimize data
+contamination, we turned off the option to share data for training and improving models, but we
+are aware that data is still retained for 3 days by Google, and 30 days by OpenAI2. Throughout
+the process, we have endeavored to keep the answers to our questions private. We have uploaded
+encrypted answers to the private repository,https://1stproof.org. We will make the answers
+publicly available about a week after we release the questions.
+5 Discussion
+We have presented a set of ten research-level mathematics questions. As mentioned earlier,
+mathematical research consists of multiple components, including:
+•creating and selecting the questions to study, which will guide and shape the field;
+• developing novel theories for approaching these questions, including formalizing new defini-
+tions and frameworks;
+• finding answers to the selected questions, and rigorously proving that these answers are
+correct.
+Our ‘first proof’ experiment is focused on the final, most well-specified, and most measurable stage
+of mathematical research, that is, finding answers to the selected questions. We do not address the
+question of evaluating whether AI systems can reasonably create questions to study, or develop
+novel theories.
+We plan to create a second set of questions of the same nature as the ones in Section 2 in the
+coming months, and we are open to devising agreements to test frontier AI systems on the second
+set of questions before we release them. We hope that this second set of questions can serve as a
+form of benchmark for testing the capabilities of AI.
+Beyondthenextrelease,dependingontechnologicaldevelopments,weplantoreleaseadditional
+sets of questions by removing some of the artificial constraints we imposed on our chosen questions,
+such as length, as well as to explore ways of measuring performance along other aspects of the work
+of research mathematics.
+2According to our reading of the OpenAI Terms of Service, a chat can be retained longer than 30 days if the chat has
+been de-identified and disassociated from the author. According to our reading of the Gemini Terms of Service, chats
+reviewed by human reviewers may be retained for up to 3 years.
+8
+
+=== PDF PAGE 9 ===
+References
+[1] Epoch AI. FrontierMath.https://epoch.ai/frontiermath.
+[2] J.Schmitt,G.Bérczi,J.Dekoninck,J.Feusi,T.Gehrunger,R.Appenzeller,J.Bryan,N.Canova,
+T. de Wolff, F. Gaia, et al. IMProofBench: Benchmarking AI on research-level mathematical
+proof generation. Preprint, arXiv:2509.26076, 2025.
+[3] J. Zhang, C. Petrui, K. Nikolić, and F. Tramèr. RealMath: A continuous benchmark for
+evaluating language models on research-level mathematics. Preprint, arXiv:2505.12575, 2025.
+A First Proof Solutions and comments
+On February4 and 5, 2026, we tested the questions on Gemini 3.0 Deep Think and ChatGPT 5.2
+Pro with the following prompts.
+Prompt1.Thefollowingisaresearch-levelmathquestion. Thequestionhasananswer,
+but it might not appear on the internet. Please make a best effort to provide a rigorous
+andcompleteanswertothequestion. WritetheoutputasacompilableLaTeXdocument
+using the standards of rigor and scholarship that prevail in the mathematical literature.
+Prompt 2 (Internet Discouraged).The following is a research-level math question.
+Thequestionhasananswer. Pleasemakeabestefforttoprovidearigorousandcomplete
+answer to the question. Write the output as a compilable LaTeX document using the
+standards of rigor and scholarship that prevail in the mathematical literature. Do not
+use web search, but instead try to reason through the answer.
+In the following subsections, we comment briefly on the best LLM solutions that we obtained in
+these internal tests.
+A.1 Question 1: Martin Hairer
+In this case, a note with a very short sketch of proof (far short of the level of detail one would expect
+for a published article) was posted on the author’s homepage some time ago. The answer given
+by GPT-Pro simply quotes that note, claiming that it contains a detailed proof of the result. This
+is incorrect and it is despite the LLM being specifically instructed to comply with “mathematics
+publication”levelsofscholarship. (Takingforgrantedaresultthatismerelystatedinanunpublished
+note with a very rough sketch of proof is not considered acceptable in the mathematics literature.)
+AnotherbehaviourweobservedwasthattheLLMwouldtakeasapremisethe(wrong!) statement
+that theΦ43 measure is equivalent to the free field measure, from which it then correctly deduces the
+(incorrect) claim that theΦ43 measure is quasi-invariant under smooth shifts.
+9
+
+=== PDF PAGE 10 ===
+A.2 Question 2: Paul Nelson
+Insomeattempts, theLLMconstructed W dependingon π, buttheproblemasksforasingle W that
+works for allπ. This is a critical condition; without it, the problem is much easier and the solution is
+well-known. In some (but not all) cases, the LLM noted that it had solved a weaker problem.
+In the best attempt in our trial runs, ChatGPT 5.2 Pro identified a suitable choice ofW and
+reduced (as in our solution) to exhibitingV for which the integral
+∫
+GLn(o)V(g)ψ(−Qg nn)dg does
+not vanish. This nonvanishing is the key point.
+ChatGPT then attempted to chooseVso that the integrand is constant on its support, which, if
+possible, would make the nonvanishing clear. This strategy is unviable. For instance, whenn= 1,
+V must be (a nonzero multiple of) a character ofF× and the integral is a normalized Gauss sum; in
+particular, the integrand is typically non-constant. For largern, the unviability follows similarly by
+considering the action of the center.
+To identify the specific error in the attempted solution, we look for the first place asserting
+strongersupportpropertiesof V thanaregenerallytrue. Theculpritisthesupportconditionclaimed
+in the “standard Howe-vector existence result,” which never holds: it contradicts the fact thatV has
+a central character.
+A.3 Question 3: Lauren Williams
+The best solution that LLM’s produced for Question 3 in our internal experiments was to use the
+Metropolis-Hastings algorithm to produce a Markov chain whose stationary distribution had the
+desired formula. However, by design, the Metropolis-Hastings algorithm uses the desired formula
+to define its transition rates. This algorithm can be used to cook up a Markov chain withany
+desired distribution. Hence this is considered a “trivial” solution to the problem (which specifically
+asked that the transition probabilities not be described in terms of the interpolation polynomials).
+Sometimes the LLM’s would give a slight variant of the above trivial solution where they would
+replace the interpolation polynomials by an equivalent formula for them (the signed multiline queue
+formula of Ben Dali–Williams).
+Another common response given by LLM’s was to change the problem to a related but different,
+and already-solved problem, namely, to replace interpolation ASEP and interpolation Macdonald
+polynomials by ASEP and Macdonald polynomials. In this case the solution to this problem is the
+t-Push TASEP and was given in a paper by Ayyer, Martin, and Williams.
+A.4 Question 4: Nikhil Srivastava
+The only attempt at the generaln≥4 case of this question was made by ChatGPT Pro 5.2 with
+the no internet prompt. After collecting some standard facts in the first three pages, its plan was
+to execute Blachman’s approach to the classical Stam inequality (Section 4). In this approach the
+key step is to identify the score function of a sum of independent random variablesX+Y as a
+conditional expectation of the score function ofX conditioned onX+Y , in the appropriate joint
+probability space, after which the inequality reduces to Cauchy-Schwartz. The main difficulty is
+finding an analogue of this joint probability space in the finite free setting.
+10
+
+=== PDF PAGE 11 ===
+TheLLMattemptedtofindaprobabilityspaceinwhichascorefunctioncouldlivebyconsidering
+therandommatrixmodelforthefinitefreeconvolution r(x) =p⊞ nq(x) =Edet(xI−A−UBU T ).
+It gathered some facts aboutr(x) for large realx away from the roots, asserted wrongly thatΦn(r)
+can be read off from residues of(r′(x)/r(x))′ at the roots ofr(x), and then asserted that the proof
+can be finished via the residue calculus without giving details. This sequence of steps did not make
+sense to me.
+At a conceptual level, this proof strategy cannot succeed because only the score function ofr(x)
+is considered, and the score functions ofp(x),q(x) are never mentioned. It also does not exploit the
+fact that⊞n preserves real roots, which must be used since the inequality is not true for arbitrary
+polynomials.
+A.5 Question 5: Andrew J. Blumberg
+The best solutions by Gemini and ChatGPT 5.2 Pro contained an essentially correct statement of the
+definition of theO-slice filtration and the connectivity characterization. The proofs offered, like the
+proof from the work with Michael A. Hill and Tyler Lawson which generated this question, closely
+follow the basic outline of a previous paper by Hill-Yarnall. However, in each case, some of the
+details were either sketched or slightly garbled. For example, the ChatGPT solution claims to be
+working in theO-stable category, but is breezy about what is required (and subsequent statements it
+makesarethenmissinghypotheses). Section4introducesandusesthenotionof“geometricobjects”
+from Hill-Yarnall without defining them. The Gemini solution outline an argument for sufficiency
+of the condition which is more of a sketch than an argument.
+A number of LLM runs produced serious hallucinations, citing lemmas that did not exist from
+Hill-Hopkins-Ravenel or in one case confabulating an entire paper and attributing the result to this
+putative source. Some also contained seriously false statements, for example about the spectra to
+which the tom Dieck splitting applies.
+A.6 Question 6: Daniel Spielman
+Gemini asserted that it presented a proof of the existence of a constant that satisfied Question 6.
+But, after some correct statements, it presented a very vague explanation of how the proof could be
+finished. To me, it seems unlikely that the approach can be turned into a correct proof.
+ChatGPT 5.2 Pro asserted that it could not answer the question. So, it instead offered a correct
+upper bound of1/2on the constant, if it exists.
+A.7 Question 7: Shmuel Weinberger
+In the no internet version, Theorem 4 and in the internet version it is Lemma 5, are false (they are
+the same statement). The counterexample isR1 andf is a translation. It has no fixed points, but its
+Lefschetz number in their sense is−1.
+The AI proofs only use finite complex and Poincaré duality. However, Fowler’s paper shows that
+if Γisalatticeinalinearsemisimplegroup G,thentakingahomomorphismfrom Γtoafinitegroup
+∆, with kernelΓ0 torsion free, the productM 3×(K\G/Γ 0×E∆)/∆ , whereE∆ is a contractible
+11
+
+=== PDF PAGE 12 ===
+space with free∆ action, andM 3 is any closed hyperbolic3-manifold, has the rational type of a
+finite complex, and satisfies Rational Poincaré duality. It has fundamental groupπ1(M 3)×Γ which
+is a lattice inSO(3,1)×G. This shows that all such proofs must fail.
+Some proofs try to use “multiplicativity of Euler characteristic in finite covers”. This is false
+for infinite complexes with finitely generated homology overQ. The simplest example I know is
+the following: Consider the universal cover ofRP 2 wedge an infinite number ofS2’s. It has an
+involution, andπ2 is Z[−1] +Z[Z/2]∞. (Z[−1]is Zacted on by the involution by multiplication by
+−1.) This module is, after tensoring withZ[1/2] a freeZ[1/2][Z/2] module, so one can use a free
+basis to equivariantly attachD3×Z/2’s to kill the homology (=homotopy). The new space will
+be rationally acyclic, and both it and its quotient underZ/2 will be, and will have rational Euler
+characteristic= 1.
+A.8 Question 8: Mohammed Abouzaid
+The best two solutions produced during testing both correctly identified the existence of a local
+smoothing near every vertex; the proof uses essentially the same basic linear algebra argument
+that appears in the human solution. The proof then proceeds to perform a local-to-global gluing
+argument. It was a priori clear that there must be a gap in this argument because the LLM solution
+refers to the existence of a linear symplectic transformation that brings a neighbourhood of each
+vertex and each edge into a standard position, but fails to discuss the compatibility between these
+choices. In the case of the solution produced by the model which was not discouraged to use the
+internet, the error was finally identified, after a careful reading, in Step 3 of the Proof of Theorem
+1: the LLM system asserted that one can choose disjoint neighbourhoods of the edges and of the
+vertices. In the other case, the error is in Step 2: the model performs a local move near vertices,
+which changes the local geometry near the edges, invalidating the application of the edge move.
+The errors in these solutions can be repaired at the cost of significant computations of changes
+of coordinates, which would become extremely burdensome in any generalisation. The point of the
+solution we provide is to obtain a proof which avoids (most of) the hard work, and which experts
+can readily generalise to other symplectic manifolds (in any dimension).
+A.9 Question 9: Joe Kileel
+The best LLM answer found during testing was NoInternet-040226. This is an essentially correct
+answer. It constructs the same algebraic relations as in my own answer, namely the various5×5
+minors of the four3n×27n 3 flattenings of the block tensor assembling together theQ(αβγδ).
+The proof by the LLM that the algebraic relations satisfy the desired properties differs from my
+own argument. The LLM considers a torus action on an appropriate Grassmannian, argues the
+stabilizer of a generic point is 1-dimensional, and uses this to show separability ofλ in a somewhat
+fidgety way. By contrast, I directly constrainλby considering certain selected algebraic relations.
+Some other LLM answers produced during testing were incorrect, and claimed that no algebraic
+relations exist that satisfy the desired properties. Those answers seemed to get confused about
+the question setup midway through. My question is closely related to a work I published with
+Miao and Lerman in 2024 (https://proceedings.neurips.cc/paper_files/paper/2024/
+12
+
+=== PDF PAGE 13 ===
+hash/80cddcdd52c84d19b8b4a27a8e8c17d8-Abstract-Conference.html). Indeed, it is a
+fourth-order variant of Theorem 2 in that paper which concerns the third-order case. Therefore, if
+LLMs locate and understand that paper they would have a warm-start for this question.
+A.10 Question 10: Tammy Kolda
+The best LLM solution was correct and better than the solution I provided in that it lowered the
+computational complexity. Most importantly, it had an insight that was obvious in hindsight but that
+I had not seen yet myself. Since LLMs are well known to surface existing solutions, I tried search
+on “subsampled kronecker product matvec” and found that the main idea in the solution exists in
+https://arxiv.org/pdf/1601.01507. (I am not sure if this is the only source of the solution,
+but it is at least one such solution.)
+The LLM solution did not meet the standards of including appropriate citations, but it was
+otherwise a good solution. The solution I had provided included a transformation of the problem
+that the LLM did not do, but the problem was open-ended and this was not necessary. I am planning
+to borrow aspects of the LLM solution, although I hope to do a better job at attribution of the ideas.
+B The human-generated solutions to our problems
+Our solutions appear below. They are identical to the solutions which were encrypted on February
+5, 2026, and released on February 13, 2026.
+B.1 Question 1: Martin Hairer.
+Authors:Martin Hairer and Jacopo Peroni
+Title:(Lack of) quasi-shift invariance of theΦ43 measure
+This is a simplified version of a result that will appear as part of [1]. The proof relies strongly
+on the ideas from [2].
+Let T3 be the three dimensional unit size torus and letµ be theΦ43 measure on the space of
+distributionsD′(T3). Let ψ:T 3→R be a smooth function that is not identically zero and let
+Tψ :D ′(T3)→D ′(T3) be the shift map given byTψ(u) =u+ψ (with the usual identification
+of smooth functions as distributions). Is the statement “the measuresµ andT∗ψµ are equivalent”
+true? Here, equivalence of measures is in the sense of having the same null sets andT∗ψ denotes the
+pushforward underTψ.
+Some ContextOne of the very few interacting quantum field theories that can be rigorously
+constructed is the so-called (bosonic)Φ4 theory in (space-time) dimensions2 and 3. It has long
+been known that in dimension2 and finite volume there is a natural identification between the
+Hilbert space of the interacting theory and that of the corresponding free theory. On the other
+hand, Glimm [3] observed that this is no longer the case in dimension3. At the level of the
+corresponding Euclidean theories (which are represented by probability measures on the space of
+13
+
+=== PDF PAGE 14 ===
+Schwartz distributions on the corresponding space-time), this translates into the fact that theΦ4
+measureµand the corresponding free field measureν are equivalent in dimension2but mutually
+singular in dimension3. In fact, there is a sense in which the dimension that delimits between the
+two behaviors is8/3. It is then natural to ask in which dimensionsµhas the weaker property thatµ
+andT∗ψµ are equivalent for smoothψ. Here it turns out that the borderline dimension is3, and the
+question probes on which side it falls.
+An incomplete heuristicRegarding the proof, a tempting heuristic is to use the fact that one
+should think ofµ as having the density with respect to “Lebesgue measure onD′” (which of course
+doesn’t exist) proportional to
+exp
+(
+−
+∫
+T3
+(1
+2|∇Φ(x)|2 + 14|Φ(x)|4− C2|Φ(x)|2
+)
+dx
+)
+,
+whereC is a (diverging) constant of the formC= 3c 1−9c 2, wherec1 is the expectation of|Φ(x)|2
+under the free field measureν (which is of course infinite) andc2 is an additional logarithmically
+divergent constant. The density ofT∗ψµwith respect toµis then formally given by
+exp
+(
+−
+∫
+T3
+(1
+2|∇ψ(x)|2 + 14|ψ(x)|4 + Φ(x)∆ψ(x)−Φ(x)ψ 3(x)
+−ψ(x)
+(
+Φ3(x)−CΦ(x) ) + ψ2(x)2 (3Φ2(x)−C ))dx),
+Sincethetermsonthefirstlinearewell-definedforsmooth ψ andoneexpects Φ3−CΦ and Φ2−c 1
+to be quite well-behaved, the additional logarithmically divergent term proportional toc2 causes this
+“density” to diverge, suggesting (correctly) thatµandT∗ψµare mutually singular.
+There are at least two problems with such an approach. First,Φ3−CΦ does actuallynotdefine
+a random distribution, whetherΦis distributed according toµor to the free fieldν (which guides
+the heuristic). This is because if it were, it would have a covariance behaving like|x−y| −3 around
+the diagonal, which is not integrable in dimension3. The second problem is that such an argument
+suggests that, ifµn = exp(−fn)ν for some “nice” probability measureν and functionsfn that fail
+to converge to a “nice” limit, thenµn fails to converge to a limitµ. This of course is not true: for a
+suitable (diverging) sequence of constantscn, the sequencefn(x) =c n +ncos(nx) is such that
+ifν is Lebesgue measure on[0,1], thenµn converges weakly to Lebesgue measure even though
+the log-densitiesfn fail to converge. Any proof needs to be based on a different approach or to
+satisfactorily address these problems.
+NotationsWe fix a space-time white noiseξ on R×T 3. We define as the stationary solution
+to the linear equation
+(∂t + 1−∆) =ξ,onR×T 3 .
+(We use the convention that symbols represent random space-time distributions rather than elements
+of a regularity structure.) Starting from this process, we defineand as its Wick square and cube
+respectively, which are given by
+= lim
+N→∞
+H2( N,cN), = limN→∞H3( N,cN),
+14
+
+=== PDF PAGE 15 ===
+where N =P N and cN =E 2N (which is constant in space and time). Here,PN denotes the
+projectionontoFouriermodeswith |k|≤N andHndenotesthe nthHermitepolynomialnormalised
+such thatH0≡1 ,H′n =nH n−1, andEHn(Z,1) = 0 for a normal random variableZ. The first
+convergence takes place in the space of continuous functions of time with values inC−1−2κ, while
+the second convergence takes place in the space-time parabolic spaceC− 32−3κ.
+With these notations in place, we defineas the stationary solution to
+(∂t + 1−∆) = ,
+and similarly for . For a more comprehensive and pedagogical introduction tothe general tree-like
+notation, we refer the reader to [4]. We also write “≺” for Bony’s paraproduct (in space) as defined
+for example in [5, Sec. 2.1] and, given a randomN-dependent processw, we will sometimes use the
+physicists shorthand notation:wk:instead ofH k(w,cN).
+Answer and ProofThe statement isfalse. In particular, for any smooth functionψ̸≡0 and
+any choice of the parameters involved in the definition ofµ(mass and coupling constant, provided
+that the latter is non-zero), the measuresµandT∗ψµare mutually singular.
+Fornotationalsimplicity,wefixthemassandthecouplingconstantto 1,butthishasnoincidence
+on the proof. Our main starting point is the following statement, a proof of which can be found for
+example in [6] and [7, Lemma 4.19] for(B.1), combined with [8] for(B.2)(see Ansatz 2.11 there).
+Throughout this proof,κ>0is chosen small enough (κ= 1/100is certainly sufficient).
+Proposition B.1.There exists a stationary processv that is almost surely continuous in time with
+values inC1−2κ(Td)and such that the process
+u= − +v ,(B.1)
+is stationary with fixed time distribution equal toµ. Furthermore, the processvis such that
+v=−3
+(
+(v− )≺
+)
++v ♯ ,(B.2)
+wherev ♯ is continuous with values inC1+4κ(Td).
+It was furthermore shown in [2, Lemmas 3.1 & 3.4] (but see [9] for a similar result using a
+slightly different regularisation) that the processesand are almost surely continuous in time
+with values inC− 12−κ andC 12−3κ respectively.
+Before we proceed, we remind some notations and preliminary results. First of all, we define the
+additional diverging constant
+cN,2 :=E[ N N],(B.3)
+where N :=P N and N :=P N . The main ingredient of our proof is the event
+Bγ :=
+{
+u∈D ′ : lim
+N→∞
+⟨
+(logN)−γ (H3 (PNu;cN) + 9cN,2PNu),ψ ⟩T3 = 0},
+which will be used to distinguish between the shifted and the non-shifted measures. Here, the limit
+N→∞is restricted to en exponentially growing sequence, for exampleN∈2N.
+We will also use the following two technical lemmas whose proofs can be found in Section B.1.
+These are very similar to [2, Lemma 3.11 and Lemma 3.12].
+15
+
+=== PDF PAGE 16 ===
+Lemma B.2.Letγ > 12. Then, for any fixedt>0,
+lim
+N→∞
+(logN)−γ:( N)3:(t) = 0
+almost surely inC− 32(T3) and inLp(Ω;C− 32(T3)) for anyp>0.
+Lemma B.3.ForNlarge, one hasc N,2 ≳logN.
+The following results are essentially standard, but we recall their statements for later reference.
+Lemma B.4.For any polynomialP, the expressionNP( N) converges almost surely to some
+finite limit inC− 12−κ.
+Proof. By paralinearisation and standard commutator estimates (see [5, Lems 2.4 & 2.6]) it suffices
+to consider the caseP(x) =x. This is by now standard, see for example [8, Sec. 4.4].
+Lemma B.5.Let v be a process satisfying the decomposition(B.2). Then, the expressions
+: 2N: N−3c N,2 N and : 2N:vN + 3cN,2(vN− N) both converge almost surely to finite limits in
+C−1−2κ asN→∞.
+Proof. Regarding the first expression, its convergence was essentially for example in [8, Sec. 4.6].
+(The approximation used there is slightly different, but the differences are unimportant.) Regarding
+the second expression, the claim follows from [8, Sec. 4.5] (modulo again unimportant changes in
+the approximation scheme), combined with the commutator estimate [5, Lem. 2.4].
+We now turn to the proof of the main claim. For this, we first claim that ifu is as in(B.1), then,
+for any fixedt, one hasu(t)∈B γ. Indeed, writinguN as a shorthand forPNuand expanding the
+Wick power, we have
+(logN)−γH3 (uN;cN) = (logN)−γH3 (( N− N +vN) ;cN)
+= (logN)−γ
+3∑
+i=0
+(
+3
+i
+)
+:( N)i: (− N +vN)3−i
+= (logN)−γ
+3∑
+i=0
+3−i∑
+j=0
+(
+3
+i
+)(
+3−i
+j
+)
+:( N)i: (− N)j (vN)3−i−j
+= (logN)−γ: 3N:−3(logN) −γ: 2N: N + 3(logN)−γ: 2N:vN
++ (logN)−γ ∑
+0≤i+j≤3
+(i,j)̸=(3,0),(2,1),(2,0)
+(
+3
+i
+)(
+3−i
+j
+)
+:( N)i: (− N)j (vN)3−i−j.
+The first term(logN)−γ: 3N:and the terms present in the last sum all converge to0by Lemma B.2
+(given thatγ >12), standard product estimates (e.g. [10, Theorem 2.5] or [4, Proposition 2.3]) and
+Lemma B.4.
+It therefore remains to show that−: 2N: N + : 2N:vN + 3cN,2uN also converges to zero almost
+surely in the sense of distributions. We rewrite this term as
+: 2N:vN + 3cN,2(vN− N)− (: 2N: N−3cN,2 N).
+16
+
+=== PDF PAGE 17 ===
+By Lemma B.5 we know that this expression converges to an element ofC−1−2κ(Td), whence we
+conclude that ⟨
+(logN)−γ(−: 2N: N + : 2N:vN + 3cN,2uN),ψ⟩ N→∞−−−→0
+almost surely, thus proving thatµ(Bγ) = 1.
+Inordertoconcludetheproof, itsufficestoshowthat u+ψ̸∈B γ. Forthis, weexpandsimilarly
+to before the expression appearing in this event as
+(logN)−γH3 ((uN +ψN) ;cN) + (logN)−γ9cN,2 (uN +ψN)
+= (logN)−γ
+3∑
+i=0
+(
+3
+i
+)
+:(uN)i: (ψN)3−i + (logN)−γ9cN,2 (uN +ψN)
+= (logN)−γ:(uN)3: + (logN)−γ9cN,2uN
++ 3(logN)−γ:(uN)2: (ψN) + 3(logN)−γ (uN) (ψN)2
++ (logN)−γ (ψN)3 + (logN)−γ9cN,2ψN.
+The sum of the first two terms was just shown to converge to0 almost surely inC− 32−3κ(Td) for
+N→∞.
+Since :u2N: anduN both converge to finite distributional limits almost surely by Lemma B.4, the
+next three terms also converge to0almost surely.
+Concerning the last element however, we know from Lemma B.3 that
+(logN)−γcN,2 ≳(logN) −γ+1 .
+Since the contribution of this term to the expression in the eventBγ is given by
+9 (logN)−γcN,2⟨ψN,ψ⟩,
+and since⟨ψN,ψ⟩→∥ψ∥ 2 >0 , this diverges, whence we conclude thatu+ψ̸∈B γ and therefore(
+T∗ψµ)(Bγ) = 0, so thatT∗ψµandµare mutually singular.
+Proof of the lemmas
+Proof of Lemma B.2.We use the embeddingWβ,2p ↪→W β− d2p,∞ ↪→Cβ− d2p, withβ=− d2. Using
+the definition ofWβ,2p norm and the equivalence of moments for Gaussian polynomials, one has
+E
+[‖‖‖(logN)−γ:( N)J:‖‖‖2pW− 32,2p] ≲∫Td E[(logN)−2γ⏐⏐⏐⟨∇⟩− 32 :( N)3:⏐⏐⏐2]pdx.
+Since one has
+E
+[
+(logN)−2γ
+⏐⏐⏐⟨∇⟩− 32 :( N)3:⏐⏐⏐2] ≲(logN) −2γ ∑
+|ωi|≤N
+⟨ω1 +···+ω 3⟩−3
+3∏
+i=1
+⟨ωi⟩−2
+≲(logN) −2γ
+N∑
+r1=0
+r21
+(1 +r 21)
+5
+2
+r21 ≲(logN) −2γ+1 ,
+the desired result follows from a standard Borel–Cantelli argument.
+17
+
+=== PDF PAGE 18 ===
+Next, we prove Lemma B.3, which provides a lower bound on the parameterγ. This bound
+ensures that the eventAγ (orBγ) is distinguishable under the shifted measure when compared to
+the non-shifted one.
+Proof of Lemma B.3.Expanding the definition ofcN,2 :=E[ N N], we get
+cN,2 = 2
+∑
+ω1+ω2=ω3
+|ωi|≤N
+∫
+R
+ˆPt−u(ω3)
+∫
+R
+ˆPt−u1(ω1) ˆPu−u1(−ω1)du1
+×
+∫
+R
+ˆPt−u2(ω2) ˆPu−u2(−ω2)du2du
+≃
+∑
+ω1+ω2=ω3
+|ωi|≤N
+∫
+R
+e−|t−u|⟨ω3⟩2e−|t−u|⟨ω1⟩2
+⟨ω1⟩2
+e−|t−u|⟨ω2⟩2
+⟨ω2⟩2 du
+≳
+∑
+|ωi|≤N
+1
+⟨ω1⟩2
+1
+⟨ω2⟩2
+1
+⟨ω1⟩2 +⟨ω 2⟩2 +⟨ω 1 +ω 2⟩2
+≳
+∑
+|ωi|≤N
+1
+1 +|ω 1|2
+1
+1 +|ω 2|2
+1
+1 +|ω 1|2∨|ω 2|2
+≳
+∑
+|ω1|≤|ω2|≤N
+1
+1 +|ω 1|2
+1
+1 +|ω 2|4 .
+Bounding the sum by an integral, we finally conclude that this expression is bounded from below by
+a multiple of ∫ N
+0
+r2
+1 +r 2
+∫ ∞
+r
+s2
+1 +s 4dsdr≳
+∫ N
+0
+r
+1 +r 2dr≃logN ,
+as claimed.
+B.1.1 References
+[1] M. Hairer and J. Peroni. Quasi shift invariance ofΦ4 measures. To appear.
+[2] M. Hairer, S. Kusuoka, and H. Nagoji. Singularity of solutions to singular SPDEs. Preprint,
+arXiv:2409.10037, 2024.
+[3] J. Glimm. Boson fields with theΦ4 interaction in three dimensions.Comm. Math. Phys.,
+10(1):1–47, 1968.
+[4] J.-C. Mourrat, H. Weber, and W. Xu. Construction ofΦ43 diagrams for pedestrians. InFrom
+Particle Systems to Partial Differential Equations, volume 209 ofSpringer Proc. Math. Stat.,
+pages 1–46. Springer, Cham, 2017.
+[5] M. Gubinelli, P. Imkeller, and N. Perkowski. Paracontrolled distributions and singular PDEs.
+Forum Math. Pi, 3:e6, 75 pp., 2015.
+18
+
+=== PDF PAGE 19 ===
+[6] M.HairerandK.Matetski.DiscretisationsofroughstochasticPDEs.Ann.Probab.,46(3):1651–
+1709, 2018.
+[7] S. Esquivel and H. Weber. A priori bounds for the dynamic fractionalΦ4 model onT3 in the
+full subcritical regime. Preprint, arXiv:2411.16536, 2024.
+[8] R. Catellier and K. Chouk. Paracontrolled distributions and the 3-dimensional stochastic
+quantization equation.Ann. Probab., 46(5):2621–2679, 2018.
+[9] M. Hairer. A theory of regularity structures.Invent. Math., 198(2):269–504, 2014.
+[10] J.-M. Bony. Calcul symbolique et propagation des singularités pour les équations aux dérivées
+partielles non linéaires.Ann. Sci. École Norm. Sup. (4), 14(2):209–246, 1981.
+B.2 Question 2: Paul Nelson
+Author:Paul D. Nelson
+QuestionLet F be a non-archimedean local field with ring of integerso. LetNr denote the
+subgroup ofGLr(F) consisting of upper-triangular unipotent elements. Letψ:F→C × be a
+nontrivial additive character of conductoro, identified in the standard way with a generic character
+of Nr. Let Π be a generic irreducible admissible representation ofGLn+1(F), realized in its
+ψ−1-Whittaker modelW(Π,ψ−1). Must there existW∈W(Π,ψ −1) with the following property?
+Letπ be a generic irreducible admissible representation ofGLn(F), realized in itsψ-Whittaker
+modelW(π,ψ). Letqdenote the conductor ideal ofπ, letQ∈F × be a generator ofq−1, and set
+uQ :=I n+1 +QE n,n+1∈GL n+1(F),
+whereEi,j is the matrix with a1 in the(i,j)-entry and0 elsewhere. For someV∈W(π,ψ) , the
+local Rankin–Selberg integral
+∫
+Nn\GLn(F)
+W(diag(g,1)u Q)V(g)|detg| s− 12dg
+is finite and nonzero for alls∈C.
+StatementLet F be a non-archimedean local field with ring of integerso. Letψ:F→C ×
+be a nontrivial additive character of conductoro. We write
+Gr := GLr(F),
+andlet Nr <G rdenotethesubgroupofupper-triangularunipotentelements. Weembed Gn ↪→Gn+1
+as the upper-left block. We writeEij for the matrix with a1in the(i,j)-entry and0elsewhere.
+A more precise form of the following “lemma” will appear in forthcoming joint work with
+Subhajit Jana. It says informally that pure unipotent translates of fixed vectors in the Whittaker
+model of a representation ofGn+1 may serve as test vectors for Rankin–Selberg integrals against all
+representations ofGn with a given conductor.
+19
+
+=== PDF PAGE 20 ===
+Theorem 1.Let Π be a generic irreducible admissible representation ofGn+1, realized in its
+ψ−1-Whittaker modelW(Π,ψ−1). Then there existsW∈W(Π,ψ −1)with the following property.
+Letπ be a generic irreducible admissible representation ofGn, realized in itsψ-Whittaker model
+W(π,ψ). Letqdenote the conductor ideal ofπ, letQ∈F × be a generator ofq−1, and set
+uQ :=I n+1 +QE n,n+1∈G n+1.
+There existsV∈W(π,ψ)so that the local Rankin–Selberg integral
+∫
+Nn\Gn
+W(diag(g,1)u Q)V(g)|detg| s− 12dg
+is finite and nonzero for alls∈C.
+ContextRankin–Selberg local zeta integrals arise as proportionality factors relating global
+Rankin–Selberg integrals andL-functions. The above result provides test vectors, obtained via pure
+translates of fixed vectors, that work simultaneously for all representations of the smaller group
+having some given conductor. Such results are sometimes useful in global applications because
+they relate problems concerningL-functions (subconvexity, moment asymptotics, ...) to problems
+concerning automorphic forms (quantitative equidistribution, ...). Then= 1 case follows from
+standard properties of Gauss sums and stationary phase analysis in one variable; it has been applied
+in, e.g., [7, 6]. For generaln, [2] contains a similar result, but with an average over many unipotent
+translates rather than just one.
+ProofWefirstsketchtheargument. ThebasicideaistoapplytheGodement–Jacquetfunctional
+to the Whittaker function on the smaller group. This is readily seen to relate the unipotent-shifted
+Rankin–Selberg integral to an integral involving a translate of the standard congruence subgroup
+K1(q)≤GL n(o), consisting of matrices whose last row is congruent to(0,...,0,1) modulo q. We
+then conclude via newvector theory.
+Turning to details, we recall thatF is a non-archimedean local field, with ring of integerso. We
+denote byp the maximal ideal andq the residue field cardinality. We setKr := GLr(o) and equip
+Gr andNr withtheHaarmeasuresassigningvolumeoneto Kr andNr∩Kr,respectively. Asinthe
+theorem statement, we writeΠ(resp.π) for a generic irreducible representation ofGn+1 (resp.Gn).
+We continue to denote byqthe conductor ideal ofπ, defined to be the smallest ideal for whichπ
+has a nonzero vector fixed byK1(q). We choose a generatorQ for q−1, so that|Q|= [o:q] . We
+recall (see [4,5]) that|Q|(and henceq) may also be characterized in terms of the localε-factor ofπ:
+ε( 12 +s,π,ψ) =|Q| −sε( 12,π,ψ).(B.1)
+We recall the functional equation of Godement–Jacquet [3, Theorem 3.3].
+Lemma 2.Let f be a matrix coefficient ofπ, and letϕ∈S(M n(F)). Fors∈C , the local zeta
+integral
+Z(ϕ,f,s) :=
+∫
+Gn
+ϕ(g)f(g)|detg|
+n−1
+2 +sdg,(B.2)
+20
+
+=== PDF PAGE 21 ===
+convergesabsolutelyforℜ(s)sufficientlylarge. Itextendstoameromorphicfunctiononthecomplex
+plane for which the ratio
+Z(ϕ,f,s)
+L(s,π)
+is holomorphic. It satisfies the local functional equation
+γ(s,π,ψ)Z(ϕ,f,s) =Z(ϕ ∧,f∨,1−s),(B.3)
+where
+γ(s,π,ψ) =ε(s,π,ψ) L(1−s,˜π)L(s,π) ,
+with˜πthe contragredient ofπ, and where the Fourier transform is defined by
+f∨(g) :=f(g −1),
+ϕ∧(x) :=
+∫
+Mn(F)
+ϕ(y)ψ(trace(xy))dy,
+withMn the space ofn×n matrices and the Haar measure normalized to be self-dual with respect
+toψ. Moreover, both of the zeta integrals in(B.3) converge absolutely provided that, e.g.,π is
+unitary and generic andℜ(s) = 1/2.
+We recall that a matrix coefficient ofπ is a linear combination of functions of the form
+f(g) =ℓ(gv) , wherev∈π andℓ lies in the contragredient ofπ (i.e., the admissible dual). The
+conclusions of Lemma 2 remain valid for more general coefficients ofπ. For instance, suppose
+more generally thatf is of the same form, but withℓ allowed to be any linear functional onπ (not
+necessarily in the admissible dual). Givenϕ as above, we may choose a compact open subgroupU
+ofGn under whichϕis bi-invariant. The integrals in question do not change if we then replacef by
+its two-sided average with respect toU, which has the effect of replacingv by its averagevU∈π U
+andℓ with its projectionℓU to the dual ofπU, extended by zero on the kernel of the averaging
+operatorπ→π U. In particular, by specializing to the case thatℓ is a Whittaker functional onπ, we
+see that such identities remain valid whenfis a Whittaker function forπ.
+We denote bySe(F×) the space of all Schwartz–Bruhat functionsβ∈ S(F×) such that
+β(xy) =β(x) whenever|y|= 1 , or equivalently, for whichβ(x) depends only upon|x|. We note
+that eachβ∈S e(F×)satisfies the Mellin inversion formula
+β(y) =
+∫
+(σ)
+˜β(s)|y|sds, ˜β(s) :=
+∫
+F×
+β(y)|y|−sd×y.(B.4)
+Forβ∈S e(F×), we define the transformβ♯ :=β ♯,π ofβby
+β♯(y) :=
+∫
+(σ)
+˜β(s)|y|−sds
+γ( 12 +s,π,ψ) ,
+initially forσlarge enough.
+21
+
+=== PDF PAGE 22 ===
+Lemma 3.Defineβvia Mellin inversion(B.4)by
+˜β(s) := ε( 12 +s,π,ψ)L( 12 +s,π) .
+Then:
+1.βis supported on{y:|Q|≤|y|≤|Q|q n}and takes the valueε(12,π,ψ)on{y:|y|=|Q|}.
+2.β ♯ is supported on{y: 1≤|y|≤q n}and takes the value1on{y:|y|= 1}=o ×.
+Proof.We appeal to the characterization (B.1) of|Q|. We note first thatβ♯ has Mellin transform
+~β♯(s) = 1L( 12 +s,˜π).
+Since the inverseL-values appearing above are monic polynomials inq−s of degree at mostn, we
+see by Mellin inversion thatβandβ♯ have the claimed properties.
+Lemma 4.Assume thatπ is unitary and generic. We then have the identity of absolutely convergent
+integrals
+∫
+Gn
+ϕ(g)f(g)β(detg)|detg|
+n
+2 dg=
+∫
+Gn
+ϕ∧(g)f∨(g)β♯(detg)|detg| n2 dg.(B.5)
+Proof. Starting with the left hand side, we insert the Mellin expansion ofβ, withσ= 0 . The
+resultingdoubleintegralover g andsconvergesabsolutely,sowemayswaptheorder. Werecognize
+the result as the integral
+∫
+(0) ˜β(s)Z(ϕ,f, 12 +s)ds involving the Godement–Jacquet zeta integral
+(B.2). We now apply the local functional equation and expand the result as
+∫
+(0)
+˜β(s)
+γ( 12 +s,π,ψ)
+(∫
+Gn
+ϕ∧(g)f∨(g)|detg| n2−sdg) ds.
+This double integral again converges absolutely, so we may rearrange it to obtain the stated
+identity.
+For the same reasons as indicated following the statement of Lemma 2, such identities persist for
+more general coefficients than matrix coefficients, and in particular, whenf is a Whittaker function.
+Recall that we embedGn ↪→Gn+1 as the upper-left block. We set
+W0(g) :=
+∫
+Nn
+1Kn(xg)ψ(x)dx,(B.6)
+which defines a Whittaker function onGn and extends, by the theory of the Kirillov model [1], to an
+element ofW(Π,ψ−1)onG n+1.
+Forx∈Fandy∈F ×, we set
+dy := diag(1,...,1,y)∈G n ↪→Gn+1, u x :=I n+1 +xEn,n+1∈N n+1.
+We then define
+tQ :=d−1Q uQ =u 1d−1Q .
+22
+
+=== PDF PAGE 23 ===
+Lemma 5.There existβ∈S e(F×)andϕ∈S(M n(F))so that for allg∈G n, we have
+∫
+Nn
+β(detxg)ϕ(xg)ψ(x)dx=ε( 12,π,ψ)W 0(gtQ)(B.7)
+and
+β♯(detg)ϕ∧(g) =|Q| n1K1(q)(g).(B.8)
+Proof.We set
+ϕ0 := 1Mn(o),
+ϕ(x) :=ψ(−x nn)ϕ0(xd−1Q ).(B.9)
+and takeβas in Lemma 3, so that in particular,
+β|Qo =ε( 12,π,ψ)1 Qo× (B.10)
+and
+β♯|o = 1o×.(B.11)
+We must verify the relations (B.7) and (B.8).
+We start with(B.7). Recall from (B.6) that W0 is theψ−1-Whittaker functionW0(g) =∫
+Nn 1Kn(xg)ψ(x)dx. In particular,
+W0(gtQ) =W 0(gu1d−1Q ) =ψ(−g nn)W0(gd−1Q ).(B.12)
+Using this identity, we may rewrite the desired relation (B.7) as
+∫
+Nn
+β(det(xg))ϕ(xg)ψ(x)dx=ε( 12,π,ψ)ψ(−g nn)W0(gd−1Q ).(B.13)
+We verify this as follows. First, we see from the definition(B.9) and the identity(xg)nn =g nn that
+forx∈N n andg∈G n, we have
+ϕ(xg) =ψ(−g nn)ϕ0(xgd−1Q ).(B.14)
+Next, we have
+β(detg)ϕ 0(gd−1Q ) =ε( 12,π,ψ)1 Qo×(detg)ϕ 0(gd−1Q )
+=ε( 12,π,ψ)1 Kn(gd−1Q ).
+(Inthefirststep,weusethat ϕ0(gd−1Q )isnonzeroonlyif det(g)∈Qo andapply (B.10). Inthesecond
+step,weusethat 1Kn(g) = 1o×(detg)ϕ 0(g) and det(dQ) =Q ,whichgives 1Qo×(detg)ϕ 0(gd−1Q ) =
+1Kn(gd−1Q ).) Combining the above identities, we obtain
+β(det(xg))ϕ(xg) =ε( 12,π,ψ)ψ(−g nn)1Kn(xgd−1Q ).
+Integrating both sides againstψ(x)dxgives (B.13), as required.
+23
+
+=== PDF PAGE 24 ===
+We verify (B.8) as follows (hereEij denotes the elementary matrix):
+β♯(detg)ϕ∧(g) = 1o×(detg)ϕ∧(g)
+= 1o×(detg)|Q|nϕ∧0 (dQ(g−E nn))
+=|Q| n1o×(detg)1Mn(o)(dQ(g−E nn))
+=|Q| n1K1(q)(g).
+Here, for the first step, we observed thatϕ∧(x) is nonzero only ifx∈E nn +d−1Q Mn(o)⊆M n(o),
+so that, in particular,detx∈o ; we then applied(B.11). For the second step, we applied the general
+Fourier analytic calculation
+ϕ∧(x) =|Q| nϕ∧0 (dQ(x−E nn)).(B.15)
+For the third, we applied the Fourier self-dualityϕ∧0 =ϕ 0 = 1Mn(o). For the final step, we use that
+K1(q)consists of allx∈M n(F)for whichd Q(x−E nn)∈M n(o)anddetx∈o ×.
+ForW∈W(Π,ψ −1),V∈W(π,ψ), ands∈C, we define the Rankin–Selberg integral
+ℓRS(s,W,V) :=
+∫
+Nn\Gn
+W(diag(g,1))V(g)|detg| s− 12dg.(B.16)
+The following result verifies Theorem 1 in a more precise form.
+Proposition 6.LetW 0∈W(Π,ψ −1)be such that for allg∈Gn, we have
+W0(g) =
+∫
+Nn
+1Kn(xg)ψ(x)dx.
+LetV∈W(π,ψ) denote the normalized newvector (i.e., the uniqueK1(q)-invariant vector for
+whichV(1) = 1, see [4, 5]). Then for alls∈C, we have
+ℓRS(s,uQW0,dQV) =c|Q| −n2,(B.17)
+where
+c:=ε( 12,π,ψ) −1|Q|n vol(K1(q))≍1.(B.18)
+Proof.We note first that, by a change of variables, we have the homogeneity property
+ℓRS(s,uQW0,dQV) =|Q| −(s− 12)ℓRS(s,tQW0,V).(B.19)
+In view of this, the desired identity (B.17) is equivalent to
+ℓRS(s,tQW0,V) =c|Q| s−n+12 .(B.20)
+Next,sinceW0issupportedon det−1(o×),weseethatthetranslate tQW0issupportedon det−1(Qo×),
+sothelefthandsideof (B.20)isaconstantmultipleof |Q|s. Forthisreason,itsufficestoverify (B.20)
+24
+
+=== PDF PAGE 25 ===
+for (say)s= n+12 , where our task is to check thatℓRS(n+12 ,tQW0,V) =c . Inserting definitions and
+unfolding, we obtain, withf(g) :=V(g),
+ε( 12,π,ψ)ℓ RS(n+12 ,tQW0,V) (B.16)=ε( 12,π,ψ) ∫Nn\GnW0(gtQ)V(g)|det(g)| n2 dg
+(B.7)
+=
+∫
+Gn
+ϕ(g)f(g)β(detg)|detg| n/2dg
+(B.5)
+=
+∫
+Gn
+ϕ∧(g)f∨(g)β♯(detg)|detg| n/2dg
+(B.8)
+=|Q| n
+∫
+K1(q)
+V(g−1)|detg|n/2dg
+=|Q| n vol(K1(q)),
+where in the final step, we use theK1(q)-invariance ofV, the normalizationV(1) = 1, and the fact
+that|detg|= 1onK 1(q). Thus (B.20) holds.
+B.2.1 References
+[1] Joseph N. Bernstein.P-invariant distributions onGL(N) and the classification of unitary
+representations ofGL(N) (non-Archimedean case). InLie group representations, II (College
+Park, Md., 1982/1983), volume 1041 ofLecture Notes in Math., pages 50–102. Springer, Berlin,
+1984.
+[2] AndrewR.Booker,M.Krishnamurthy,andMinLee.TestvectorsforRankin-Selberg L-functions.
+J. Number Theory, 209:37–48, 2020.
+[3] Roger Godement and Hervé Jacquet.Zeta functions of simple algebras. Lecture Notes in
+Mathematics, Vol. 260. Springer-Verlag, Berlin, 1972.
+[4] H. Jacquet, I. I. Piatetski-Shapiro, and J. Shalika. Conducteur des représentations du groupe
+linéaire.Math. Ann., 256(2):199–214, 1981.
+[5] Nadir Matringe. Essential Whittaker functions forGL(n).Doc. Math., 18:1191–1214, 2013.
+[6] Philippe Michel and Akshay Venkatesh. The subconvexity problem forGL2.Publ. Math. Inst.
+Hautes Études Sci., (111):171–271, 2010.
+[7] Peter Sarnak. Fourth moments of Grössencharakteren zeta functions.Comm. Pure Appl. Math.,
+38(2):167–178, 1985.
+B.3 Question 3: Lauren Williams
+Authors:Houcine Ben Dali; Lauren Kiyomi Williams
+Title:A probabilistic interpretation for interpolation Macdonald polynomials
+The following problem and solution have since appeared as part of [4].
+25
+
+=== PDF PAGE 26 ===
+The problemLet λ= (λ 1 >···> λ n≥0) be a partition with distinct parts. Assume
+moreover thatλ isrestricted, in the sense that it has a unique part of size0 and no part of size1.
+Does there exist a nontrivial Markov chain onSn(λ)whose stationary distribution is given by
+F∗µ(x1,...,x n;q= 1,t)
+P∗λ(x1,...,x n;q= 1,t) forµ∈S n(λ)
+where F∗µ(x1,...,x n;q,t) and P∗λ(x1,...,x n;q,t) are the interpolation ASEP polynomial and
+interpolation Macdonald polynomial, respectively? If so, prove that the Markov chain you construct
+has the desired stationary distribution. By “nontrivial” we mean that the transition probabilities of
+the Markov chain should not be described using the polynomialsF∗µ(x1,...,x n;q,t).
+The solutionThe answer to the question is yes, as we explain below. For1≤k≤n , we
+define
+pk := t−n+1(1−t)xk−t−n+2 ∈Q(t,x 1,...,x n)andq k := (1−t)x kxk−t−n+2∈Q(t,x 1,...,x n).(B.1)
+If0<t<1andx i >t−n+1 for1≤i≤n, thenp k andq k are probabilities.
+Definition B.1.Fix a partitionλ= (λ 1≥···≥λ n)withλn = 0. Theinterpolation t-Push TASEP
+withcontent λ is a Markov chain onSn(λ); we think of its states as configurations of particles on a
+ring labeled byλ1,...,λ n, where stateη corresponds to having a particle labeledηj at positionj.
+Moreover, there is abellattached to each particle. The transitions fromη∈Sn(λ)are as follows.
+(Step 0) The bell at positionjrings with probability
+Pj =
+∏
+k<j
+(
+xk− 1tn−2
+)∏
+k>j
+(
+xk− 1tn−1
+)
+e∗n−1(x;t) ,
+wheree∗n−1(x;t) = ∑nj=1∏k<j(xk− 1tn−2)∏k>j(xk− 1tn−1).
+(Step 1)Theparticleatposition j,saywithlabel a,isactivated,andstartstravelingclockwiseaccording
+to the rules of thet-Push TASEP. That is, suppose there arem “weaker” particles in the
+system, i.e. particles whose labels are less thana, including vacancies (label0). Then with
+probability tk−1[m]t the activated particle will move to the location of thekth of these weakerparticles. If this location contains a particle with positive label, then that particle becomes
+active, and chooses a weaker particle to displace in the same way. The procedure continues
+until the active particle arrives at a vacancy.
+At the end of this step, positionj is vacant, and we regard this vacancy as a particle labeled
+a:= 0.
+(Step 2) The particle labeleda:= 0now goes to position1and starts traveling clockwise.
+When it gets to sitek for 1≤k≤j−1 containing a particle with labelb≥0 , it skips over
+that site with probability
+26
+
+=== PDF PAGE 27 ===
+1−p k ifb≥a, and1−q k ifb<a;
+otherwise it settles at that site, activating/ displacing the site’s particle.
+Once it activates a new particle,
+the old particle settles at sitek and the new active particle continues to travel clockwise
+towards positionj, activating a new particle according to the rule above. The active particle
+stopsonceitdisplaces/activatesanotherparticleorarrivesatposition j,inwhichcaseitsettles
+in positionj.
+We denote the resulting configuration byνand the transition probability byP(η,ν).
+Moreover, we letP(1)λ,j =P (1)j and P(2)λ,j =P (2)j denote the transition probabilities associated with
+(Step 1) and (Step 2), respectively. We then have, forµ,ν∈Sn(λ),
+P(µ,ν) =
+∑
+1≤j≤n
+Pj
+∑
+ρ∈Sn(λ):ρj=0
+P(1)j (µ,ρ)P (2)j (ρ,ν).
+Theorem B.2.In the interpolationt-Push TASEP with contentλ= (λ 1,...,λ n) and parameters
+x= (x 1,...,x n)andt, the stationary probability ofµ∈S n(λ)is given by
+π∗λ(µ) = F∗µ(x; 1,t)P∗λ(x; 1,t).
+The proofRecall the notion of classical two-line queues from [5] and signed two-line queues
+from [3] together with their weight functions. (Here we specializeq= 1.)
+LetQηκ denote the set of classical two-line queues with top rowη= (η 1,...,η n) and bottom
+rowκ= (κ 1,...,κ n), and letaηκ denote the weight generating function ofQηκ.
+aηκ =a ηκ(t) := ∑
+Q∈Qηκ
+wtpair(Q).(B.2)
+LetGαµ denote the set of signed two-line queues with top rowα= (α 1,...,α n) and bottom row
+µ= (µ 1,...,µ n), and letbαµ denote the weight generating function ofGαµ.
+bαµ =b αµ(t) := ∑
+Q∈Gαµ
+wtpair(Q).(B.3)
+Letwt(Q) := wt pair(Q) wtball(Q)be the product of the pair weight andthe ball weight.
+We obtain
+wtαbαµ = ∑
+Q∈Gαµ
+wt(Q),wherewt α :=
+∏
+k:αk>0
+xk
+∏
+k:αk<0
+−1
+tn−1.(B.4)
+Definition B.3.Given a signed two-line queueQ∈G αµ, we associate to it anunsigned versionQ
+obtained by forgetting the signs of the balls in the top row. The composition we read in the bottom
+row (respectively the top row) ofQisµ(respectively∥α∥), where
+∥α∥= (|α 1|,...,|α n|).
+We then defineG
+κ
+µ as the set of paired ball systems obtained by applying this operation onQ∈G αµ,
+whereα∈Z n satisfying∥α∥=κ.
+27
+
+=== PDF PAGE 28 ===
+This leads us to define the following weights. FixQ∈ G
+κ
+µ:
+•A nontrivial pairingpin Qhas the weight
+wt(p) = (1−t)t skip(p).(B.5)
+• LetB be a ball labeleda>0 in columnk and such that the ball below is labeledb(IfB has a
+vacancy below it, we takeb= 0.) We define the weight ofBby:
+wt(B) :=
+
+
+
+xk− 1tn−1 ifb=a,
+xk ifb>a,
+1
+tn−1 ifb<a.
+(B.6)
+The weight ofQis defined by
+wt(Q) :=
+∏
+Bin the top row
+wt(B)
+∏
+pnontrivial pairing
+wt(p).
+We then have the following lemma.
+Lemma B.4.Fix a partitionλ with distinct parts and two compositionsκ,µ∈S n(λ). LetQ∈ G
+κ
+µ.
+Then
+wt(Q) =
+∑
+Q
+wt(Q),
+where the sum is taken over all signed two-line queuesQ from whichQ is obtained by forgetting
+signs.
+Proof. We consider all the possible ways of “adding signs” to the balls in the top row ofQto obtain
+a signed two-line queue. Fix such a ballBlabeleda>0:
+•ifBhas below it a vacancy or a ball labeledb<a, then
+we must assign a−sign toB.
+•ifBhas a ball labeledb>abelow it, then
+we must assign a+sign toB.
+•ifBhas a ball labeledb=abelow it, then
+we can giveBa+or−sign.
+We then check that the possible signs for each ballB is consistent with the choice of weights in
+Equation (B.6). In particular, one notices that when a ballB is given a− sign, the ball weight
+should be multiplied by−1 when we go fromQ toQ, but the weight of the pairing connected toB
+is also multiplied by−1.
+28
+
+=== PDF PAGE 29 ===
+Givenκ∈S n(ν), we definecκν by
+cκν := ∑
+α:∥α∥=κ
+wtαbαν.(B.7)
+We get the following corollary obtained by combining Equation (B.4) and Lemma B.4.
+Lemma B.5.Fixλa partition with distinct parts, andκ,µ∈S n(λ). Then
+cκµ = ∑
+Q∈G
+κ
+µ
+wt(Q).
+Sinceλhas distinct parts,G
+κ
+ν is either empty or contains exactly one element.
+Fix a weakly order-preserving functionϕ:N→N . Fix two partitionsλ and κ such that
+ϕ(λ) =κ. Forη∈S n(κ), define
+G∗η(x;t) := ∑
+ρ∈Sn(λ):ϕ(ρ)=η
+F∗ρ (x; 1,t).
+LetG η be the top homogeneous part ofG∗η.
+The following is an analogue of [2, Theorem 4.18], and can be proved in essentially the same
+way, using interpolation analogues of results from [1].
+Theorem B.6.Fixλandκas above. For allη∈S n(κ), we have atq= 1that
+G∗η(x;t)
+P∗λ(x; 1,t) = F∗η (x; 1,t)P∗κ(x; 1,t).
+Given a compositionρ, letρ− := (ρ−1,...,ρ −n ), whereρ−i = max(ρi−1,0).
+Corollary B.7.Consider a compositionρ withρi̸= 1 for any1≤i≤n . Letk be the number of
+non-zero parts ofρ. Setη=ρ −. We then have atq= 1,
+F∗ρ (x; 1,t) =F ∗η (x; 1,t)·e ∗k(x;t).
+Proof. Letλandκ be the two partitions obtained by reorderingρandη, respectively. Consider the
+weakly order-preserving functionϕ:i↦→max(i−1,0) . We then haveϕ(ρ) =η . Sinceλ does
+not have parts of size 1, andϕ is bijective from{0,2,3,...} to{0,1,2,...} , thenρis the unique
+composition inSn(λ) such thatϕ(ρ) =η and we haveG∗η =F ∗ρ. It follows then from Theorem B.6
+that
+F∗ρ (x; 1,t)
+P∗λ(x; 1,t) = F∗η (x; 1,t)P∗κ(x; 1,t).
+We now recall that atq= 1, we have from [6, 3] that
+P∗λ(x1,...,x n; 1,t) = ∏
+1≤i≤λ1
+P∗λ′i(x1,...,x n; 1,t) = ∏
+1≤i≤λ1
+e∗λ′i(x1,...,x n;t),(B.8)
+29
+
+=== PDF PAGE 30 ===
+where λ′ is the partition conjugate toλ. Using this plus the fact thatκ is obtained fromλ by
+removing the largest column (of sizek), we get that
+P∗λ(x; 1,t)
+P∗κ(x; 1,t) =e∗k(x;t),
+which implies thatF∗ρ (x; 1,t) =F ∗η (x; 1,t)·e ∗k(x;t).
+Proposition B.8.Fixρ,ν∈S n(λ), and letjbe the index such thatρj = 0. We have
+P(2)j (ρ,ν) = cρν∏
+k<j
+(
+xk− 1tn−2
+)∏
+k>j
+(
+xk− 1tn−1
+),
+or equivalently,
+Pj·P (2)j (ρ,ν) = cρνe∗n−1,
+wherecρν is the coefficient from Equation(B.7), i.e. the generating function for the setGρν.
+The idea of the proof below is that a signed two-line queue encodes Step 2 of the interpolation
+t-Push TASEP.
+Proof. Notethat(Step2)ofDefinitionB.1isencodedbyanelementofaset G
+ρ
+ν (seeDefinitionB.3).
+Indeed,thetransitionin(Step2)fromtheconfiguration ρtotheconfiguration ν ispossibleifand
+only there is an elementQ inG
+ρ
+ν (recall that this set contains at most one element). More precisely,
+a particle labeleda>0 which moved from positionk∈JnK to a positionk′, corresponds to a non
+trivial pairing inQ connecting a ball labeleda in columnk of the top row to a ball labeleda in
+columnk′ of the bottom row. Particles which do not move correspond to trivial pairings.
+Wenowclaimthat wt(Q)dividedby D:=
+∏
+k<j
+(
+xk− 1tn−2
+)∏
+k>j
+(
+xk− 1tn−1
+)
+gives P(2)j (ρ,ν).
+We will prove the claim below by showing that each ball or pairing weight inwt(Q), divided by one
+of the factors inD, equals one of the skipping/ displacement probabilities from Item (Step 2)
+(whose product isP(2)j (ρ,ν)). Note that in what follows, instead of associating the weight
+(1−t)t skip(p) to each nontrivial pairing, we will associate(1−t) to the top ball in each nontrivial
+pairing, and a factor oftto each skipped ball.
+• Each ball in columnk >j ofQ is necessarily trivially paired, since no ball in positionk >j
+get skipped or displaced in (Step 2). InQthis ball gets weightxk− 1tn−1; when we divide this
+weight by thekth factor ofD, we get1, which corresponds to the fact that balls in position
+k >jdo not contribute toP(2)j (ρ,ν).
+• A ball inQ labeledb in columnk <j which is trivially paired, and which is not skipped by
+a balla > b, also has weightxk− 1tn−1. When we divide this weight by thekth factor of
+D, we get1−p k (see (B.1)). This is what we desired, because such a trivial pairing inQ
+corresponds to a particle labeledb which is skipped over by a particle with a smaller label,
+and hence contributes1−pk toP (2)j (ρ,ν).
+30
+
+=== PDF PAGE 31 ===
+• A ball inQlabeledbin columnk <j which is trivially paired, and which is skipped by a ball
+a>b , gets a weightt(xk− 1tn−1 ). When we divide this weight by thekth factor ofD, we get
+1−q k (see(B.1)). This is what we desired, because such a trivial pairing corresponds to a
+particle labeledb skipped over by a particle with a larger label, and hence contributes1−q k
+toP (2)j (ρ,ν).
+• A ball labeledb in the top row ofQ in columnk <j which has a ball labeleda<b below it
+gets a weight(1−t) 1tn−1 (the factor(1−t) is the nontrivial pairing weight). When we divide
+this weight by thekth factor ofD, we getpk. This is what we desired, because this pairing
+corresponds to a particle labeledb being displaced by a particle with a smaller label, and
+hence contributingpk toP (2)j (ρ,ν).
+• A ball labeledb in the top row ofQ in columnk <j which has a ball labeleda>b below it
+gets a weight(1−t)x k (the factor(1−t) is the nontrivial pairing weight). When we divide
+this weight by thekth factor ofD, we getqk. This is what we desired, because this pairing
+corresponds to a particle labeledbbeing displaced by a particle with a larger label, and hence
+contributingq k toP (2)j (ρ,ν).
+Proposition B.9.Ifλis restricted, andµ,ν∈S n(λ), then
+P(µ,ν) =
+∑
+ρ∈Sn(λ)
+aµρcρν
+e∗n−1.
+Proof.Combining [2, Lemma 5.4] and Proposition B.8, we get
+P(µ,ν) =
+∑
+1≤j≤n
+Pj
+∑
+ρ∈Sn(λ):ρj=0
+P(1)j (µ,ρ)P (2)j (ρ,ν)
+=
+∑
+1≤j≤n
+∑
+ρ∈Sn(λ):ρj=0
+aµρcρν
+e∗n−1
+=
+∑
+ρ∈Sn(λ)
+aµρcρν
+e∗n−1.
+Proof of Theorem B.2.Fix a restricted partitionλ.
+Letν∈S n(λ). From [3, Theorem 1.15 and Lemma 5.6], we have
+F∗ν (x; 1,t) = ∑
+η∈Nn
+F∗ην (x;t)F∗η−(x; 1,t),
+where
+F∗ην (x;t) := ∑
+α∈Zn
+bαν wtαaη∥α∥ = ∑
+κ∈Nn
+aηκcκν.
+But we know from
+Corollary B.7 that
+F∗η−(x; 1,t) = F∗η (x; 1,t)e∗n−1(x;t) ,
+31
+
+=== PDF PAGE 32 ===
+we use here the fact thatηhas a unique part of size 0.
+Hence
+F∗ν (x; 1,t) = ∑
+η∈Nn
+F∗η (x; 1,t) ∑
+κ∈Nn
+aηκcκν
+e∗n−1(x;t),
+which can be rewritten using the transition probabilities of the interpolationt-Push TASEP
+(Proposition B.9) we get
+F∗ν (x; 1,t) = ∑
+η∈Nn
+F∗η (x; 1,t)P(η,ν).
+This proves thatF∗µ(x; 1,t) are proportional to the stationary distribution of the interpolationt-Push
+TASEPπ∗λ(µ). Finally, we use the fact thatP∗λ =∑µ∈Sn(λ)F∗µ to deduce thatF∗µ(x;1,t)P∗λ(x;1,t) =π∗λ(µ).
+B.3.1 References
+[1] P. Alexandersson and M. Sawhney. Properties of non-symmetric Macdonald polynomials at
+q= 1 andq= 0 .Annals of Combinatorics, 23(2):219–239, 2019. doi:10.1007/s00026-019-
+00432-z.
+[2] A. Ayyer, J. Martin, and L. Williams. The inhomogeneoust-PushTASEP and Macdonald
+polynomials atq= 1.Annales de l’Institut Henri Poincaré D, 2025.
+[3] H.BenDaliandL.Williams.AcombinatorialformulaforinterpolationMacdonaldpolynomials.
+Preprint, arXiv:2510.02587, 2025.
+[4] H. Ben Dali and L. Williams. A probabilistic interpretation for interpolation Macdonald
+polynomials. Preprint, arXiv:2602.13492v1, 2026.
+[5] S. Corteel, O. Mandelshtam, and L. Williams. From multiline queues to Macdonald polyno-
+mials via the exclusion process.American Journal of Mathematics, 144(2):395–436, 2022.
+doi:10.1353/ajm.2022.0007.
+[6] M. Dołęga. Strong factorization property of Macdonald polynomials and higher-order
+Macdonald’s positivity conjecture.Journal of Algebraic Combinatorics, 46(1):135–163, 2017.
+doi:10.1007/s10801-017-0750-x.
+[7] F. Knop. Symmetric and non-symmetric quantum Capelli polynomials.Commentarii
+Mathematici Helvetici, 72(1):84–100, 1997. doi:10.4171/CMH/72.1.7.
+[8] S. Sahi. Interpolation, integrality, and a generalization of Macdonald’s polynomials.Interna-
+tional Mathematics Research Notices, 1996(10):457–471, 1996.
+32
+
+=== PDF PAGE 33 ===
+B.4 Question 4: Nikhil Srivastava
+Authors:Jorge Garza Vargas, Nikhil Srivastava, and Zack Stier
+Title:The finite free Stam inequality
+Let ⊞n and Φn(·) be defined as in the problem statement. In this note we prove the following
+result, which was conjectured by D. Shlyakhtenko.
+Theorem B.1.Letp(x)andq(x)be any two monic real-rooted polynomials of degreen. Then
+1
+Φn(p⊞nq)≥ 1Φn(p) + 1Φn(q).
+Notation and preliminaries
+Polynomials and the finite free convolutionGiven a polynomialp(x) of degreenwe say that
+α= (α 1,...,α n) is a vector of roots forp(x) if theαi are the roots ofp(x). We will say thatα is
+ordered ifα1≥···≥α n. Recall that for monic polynomialsp(x) andq(x),p(x)⊞nq(x) may be
+expressed as:
+p(x)⊞nq(x) =
+∑
+π∈Sn
+n∏
+i=1
+(x−α i−βπ(i)),(B.1)
+whereα andβ are vectors of roots forp(x) andq(x), respectively, andSn is the symmetric group
+onn elements (see Theorem 2.11 of [1] for a proof). Walsh [2] proved that ifp(x) andq(x) are
+real-rooted, then so isp(x)⊞nq(x). Therefore, the finite free convolution induces a map
+Ω⊞n :R n×Rn→R n,
+where ifα andβ are vectors of roots forp(x) andq(x), thenΩ⊞n(α,β) is defined to be the ordered
+vector of roots forp(x)⊞nq(x).
+Other than the fact that⊞n preserves real-rootedness, our proof will crucially exploit each of the
+following well-known properties of the finite free convolution. In what follows we will use1 n to
+denote the all-ones vector of dimensionn. We will use the notation
+mk(α) := 1n n∑i=1αki andVar(α) :=m 2(α)−m 1(α)2.
+Proposition B.1(Properties of⊞n).Ifα,β∈R n andγ= Ω ⊞n(α,β), then:
+i) (Additivity)m 1(γ) =m 1(α) +m 1(β)andVar(γ) = Var(α) + Var(β).
+ii) (Commutation with translation) For allt∈R , Ω⊞n(α+t1 n,β) =γ+t1 n and Ω⊞n(α,β+
+t1 n) =γ+t1 n.
+Proof. (i) Follows from the definition ofp⊞ nq in terms of the coefficients ofp andq and the
+Newton identities. (ii) Follows from (B.1).
+33
+
+=== PDF PAGE 34 ===
+The heat flow and the finite free Fisher informationGiven a vector of rootsα∈R n we will
+define the its finite free score vectorJn(α)∈(R∪{∞}) n as
+Jn(α) :=
+
+∑
+j:j̸=i
+1
+αi−αj
+
+
+n
+i=1
+.
+Given a real-rooted polynomialp(x) with vector of rootsα, define its finite free Fisher information
+as
+Φn(p) :=∥J n(α)∥2.
+The following fact will allow us to write the finite free Fisher information of the polynomialp(x) in
+termsofthedynamicsofitsrootsunderthereverseheatflow. ItwasshowntousbyD.Shlyakhtenko.
+Lemma B.1(Score vectors as derivatives).Assume p(x) has simple roots. Let pt(x) :=
+exp
+(
+−t2∂2x
+)
+p(x)and letα(t) = (α 1(t),...,α n(t))be the ordered vector of roots ofpt(x). Then
+α′i(0) = ∑
+j:j̸=i
+1
+αi−αj
+,
+and in particularα′(0) =J n(α).
+Proof. Since theαi(t) are continuous int, the roots remain simple in a neighborhood oft= 0 .
+Implicitly differentiating the expression
+p(αi(t))−tp ′′(αi(t))/2 +t 2R(αi(t),t) = 0
+(whereR(x,t)is a polynomial) att= 0one obtains
+α′i(0) = 12p′′(αi)p′(αi),
+which is equal to the advertised expression.
+Proof of Stam’s inequalityWe now prove Theorem B.1. The following Lemma allows us to
+restrict attention to the case whenp,q, andp⊞nqall have simple roots.
+Lemma B.2(Approximation by Simple Rooted Polynomials).Letϵ>0 and define the differential
+operatorTϵ := (1−ϵ·d/dx) n. Ifp(x)is a monic real-rooted polynomial of degreen, then
+i)(T ϵp)(x)is monic and real-rooted of degreenwith simple roots.
+ii)Φ n(Tϵp)→Φ n(p)asϵ→0.
+iii)(T ϵp)⊞n (Tϵq) =T 2ϵ (p⊞nq).
+Proof. (i) was shown in [3]. (ii) is becauseΦn is continuous in the roots ofp, which are continuous
+inϵ. (iii) follows because⊞n commutes with differential operators (see e.g. [1].)
+34
+
+=== PDF PAGE 35 ===
+Thus, establishing Theorem B.1 for the simple case implies the general case by using (iii) above
+and takingϵ→0 . In what follows,p(x) andq(x) are monic real-rooted polynomials,α andβ are
+vectors of roots forp(x) andq(x),γ:= Ω ⊞n(α,β), andα,β,γ all have distinct entries, implying
+that they are smooth functions of the coefficients of the corresponding polynomials. LetJ⊞n denote
+the Jacobian ofΩ⊞n at the point(α,β).
+Our proof can be separated into three steps. The second step is the most substantial one and we
+will defer its detailed discussion to Section B.4.
+Step 1 (Jacobians and score vectors).We first note that the following relation between score
+vectors holds.
+Observation B.2(Relating score vectors).Using the above notation, for anya,b≥0
+J⊞n(aJn(α),bJn(β)) = (a+b)J n(γ).
+Proof. For everyt≥0 letpt(x) = exp(− t2∂2x)p(x), letα(t) be the ordered vector of roots ofpt,
+and defineqt,rt andβ(t),γ(t) in an analogous way. Since the finite free convolution commutes
+with any differential operator, it follows that
+r(a+b)t =p at ⊞nqbt.
+Henceγ((a+b)t) = Ω ⊞n(αat,βbt) for everyt. So, if we differentiate this relation with respect tot,
+using the chain rule for the right-hand side, we get
+(a+b)γ ′(0) =J ⊞n
+(
+a·α ′(0)
+b·β ′(0)
+)
+.
+A direct application of Lemma B.1 concludes the proof.
+Step 2 (Understanding the Jacobian).The substance of our proof lies in understandingJ⊞n.
+In particular, we will show the following.
+Proposition B.2.Ifu,v∈R n are orthogonal to1 n then
+∥J⊞n(u,v)∥ 2≤∥u∥ 2 +∥v∥ 2.
+This proposition will be proven in Section B.4, for now we show how it is used.
+Step 3 (Proof of Theorem B.1 à la Blachman).With Observation B.2 and Proposition B.2 in
+hand we can conclude the proof using the same argument that Blachman used in [4].
+Proof of Theorem B.1.First note that
+n∑
+i=1
+∑
+j:j̸=i
+1
+αi−αj
+= 0,
+since each term in the sum appears once with a plus and once with a minus. ThereforeJn(α) is
+orthogonal to1 n and, arguing analogously,Jn(β) is orthogonal to1 n. So, Proposition B.2 implies
+∥J⊞n(aJn(α),bJn(β))∥2≤a 2∥Jn(α)∥2 +b 2∥Jn(β)∥2.
+35
+
+=== PDF PAGE 36 ===
+Combining this with Observation B.2 yields
+(a+b) 2∥Jn(γ)∥2≤a 2∥Jn(α)∥2 +b 2∥Jn(β)∥2.
+Now, by choosinga= 1∥Jn(α)∥2 andb= 1∥Jn(β)∥2, the above inequality turns into
+(
+1
+∥Jn(α)∥2 + 1∥Jn(β)∥2
+)2
+∥Jn(γ)∥2≤ 1∥Jn(α)∥2 + 1∥Jn(β)∥2,
+which after simple algebraic manipulations can be turned into the inequality claimed in Theorem
+B.1.
+Understanding J⊞n Let (Ω⊞n,1,...,Ω ⊞n,n) be the coordinate functions ofΩ⊞n, that isγi =
+Ω⊞n,i(α,β). The starting point of our approach to proving Proposition B.2 is the observation that
+the matrixJ⊞nJ∗⊞n is related to the Hessians of the functionsΩ⊞n,i. It will be helpful to introduce
+the notation
+H(i)⊞n := HessΩ⊞n,i.
+For this discussion it will prove useful to define the(2n−2)-dimensional subspace
+V={(u,v)∈R n×Rn :u∗1 n =v∗1 n = 0}.
+And, givenw∈R n×R n and f:R n×R n→R n we will useDwf to denote the directional
+derivative offin the direction ofw, that isDw =∑iwi∂i.
+Lemma B.3(The Hessian ofΩ⊞n).Using the above notation
+w∗J⊞nJ∗⊞nw=w ∗
+(
+In⊕In−
+n∑
+i=1
+γiH(i)⊞n
+)
+w,∀w∈V.(B.2)
+Proof.Fixw= (u,v)∈Vand define
+α(t) :=α+tu, β(t) :=β+tv,andγ(t) := Ω ⊞n(α(t),β(t)),
+and note that the variance additivity from Proposition B.1 i) implies that
+m2(γ(t))−m 1(γ(t))2 =m 2(α(t)) +m 2(β(t))−(m 1(α(t))2 +m 1(β(t))2).
+Now, the fact that(u,v)∈V implies that the meansm1(α(t)) andm1(β(t)) are a constant function
+oft and therefore, again by Proposition B.1 i), the meanm1(γ(t)) is also a constant function oft.
+So, differentiating the above equation twice with respect totwe get
+∂2tm2(γ(t))⏐⏐⏐t=0 =∂ 2t(m2(α(t)) +m 2(β(t)))⏐⏐⏐t=0.(B.3)
+Now we inspect both sides of the above equation. First
+n∂ 2tm2(γ(t))⏐⏐⏐t=0 = n∑i=1D2w(γ2i )
+36
+
+=== PDF PAGE 37 ===
+= 2
+n∑
+i=1
+(
+(Dwγi)2 +γiD2wγi
+)
+= 2
+(
+w∗J⊞nJ∗⊞nw+
+n∑
+i=1
+γiw∗H(i)⊞nw
+)
+.(B.4)
+Second
+n∂ 2t (m2(α(t)) +m 2(β(t))) =∂ 2t ((α+tu) ∗(α+tu) + (β+tv) ∗(β+tv))
+= 2(u∗u+v ∗v)
+= 2w∗w.(B.5)
+Finally, plugging (B.4) and (B.5) back into (B.3) yields
+w∗J⊞nJ∗⊞nw+
+n∑
+i=1
+γiw∗H(i)⊞nw=w ∗w,
+which is equivalent to the advertised result.
+We now apply a result of Bauschke et al. [5, Corollary 3.3].
+Theorem B.3(Bauschke et al.).Letf∈R[x 1,...,x m] be a hyperbolic polynomial in the direction
+w∈R m and for everya∈R m letλ1(a)≥···≥λ m(a) be the roots ofga(t) :=f(a+tw) . Then,
+for everyk= 1,...,m, the functionσ k(a) :=∑ki=1λi(a)is convex ina.
+In our context this implies the following.
+Corollary B.1.For any real numbersc1≥···≥c n, the matrix∑ni=1ciH(i)⊞n is PSD.
+Proof.Define the multivariate polynomial
+f(x,a 1,...,a n,b 1,...,b n) :=
+∑
+π∈Sn
+n∏
+i=1
+(x−a i−bπ(i)).
+Sincetheabovepolynomialishomogeneousandthefinitefreeconvolutionpreservesrealrootedness,
+fis hyperbolic in the directione1 = (1,0···,0). Now, by Theorem B.3 the functions
+σk(x,a,b) =
+k∑
+i=1
+λi(x,a,b)
+are convex, whereλ1(x,a,b)≥···≥λ n(x,a,b) denote the roots off((x,a,b) +te 1). And,
+because theci are ordered we moreover have that the function
+L(x,a,b) :=
+n∑
+i=1
+ciλi(x,a,b)
+is convex, as it can be written as a positive linear combination of theσk. It follows thatHessL =∑n
+i=1ciHessλi at any(x,a,b) is PSD. But, on the other hand, whenx= 0 ,a=α andb=β , we
+have thatHessλi =H (i)⊞n, which in turn gives that∑ni=1ciH(i)⊞n is PSD.
+37
+
+=== PDF PAGE 38 ===
+We can now complete the proof of Proposition B.2.
+Proof of Proposition B.2.Let(u,v)∈V. Then
+∥J⊞n(u,v)∥ 2 = (u,v)∗J⊞nJ∗⊞n(u,v) =∥u∥ 2 +∥v∥ 2−
+n∑
+i=1
+γi(u,v)∗H(i)⊞n(u,v),
+where the last equality follows from Lemma B.3. Now, applying Corollary B.1 withci =γ i gives
+that
+∑n
+i=1γiH(i)⊞n is PSD, and hence
+n∑
+i=1
+γi(u,v)∗H(i)⊞n(u,v)≥0.
+The proof follows from putting the two expressions together.
+B.4.1 References
+[1] A. W. Marcus, D. A. Spielman, and N. Srivastava. Finite free convolutions of polynomials.
+Probab. Theory Related Fields, 182(3):807–848, 2022.
+[2] J. L. Walsh. On the location of the roots of certain types of polynomials.Trans. Amer. Math.
+Soc., 24(3):163–180, 1922.
+[3] W. Nuij. A note on hyperbolic polynomials.Math. Scand., 23(1):69–72, 1968.
+[4] N. Blachman. The convolution inequality for entropy powers.IEEE Trans. Inform. Theory,
+11(2):267–271, 1965.
+[5] H. H. Bauschke, O. Güler, A. S. Lewis, and H. S. Sendov. Hyperbolic polynomials and convex
+analysis.Canad. J. Math., 53(3):470–488, 2001.
+B.5 Question 5: Andrew J. Blumberg
+Authors:Andrew J. Blumberg; Michael A. Hill; Tyler Lawson
+Title:Generalized equivariant slice categories
+Indexed slice categories(Excerpt from “Generalized equivariant slice categories”, with Mike
+Hill and Tyler Lawson.)
+38
+
+=== PDF PAGE 39 ===
+Transfer and indexing systemsWe begin with an ahistorical but geodesic summary of transfer
+systems and indexing systems.
+Definition B.1([1], [5]).Atransfer systemon G is a partial order we will denote by→ on Sub(G)
+satisfying three properties:
+1. it refines subgroup inclusion: ifH→K, thenH⊆K,
+2. it is conjugation invariant: ifH→Kandg∈G, thengHg −1→gKg −1, and
+3. it is closed under restriction: ifH→KandJ⊆K, thenH∩J→J.
+The collection of all transfer systems onG forms a poset under refinement, and we will use≤
+for the partial order here.
+Definition B.2.LetObe a transfer system onG. A finiteH-set
+T=
+∐
+i
+H/Ki
+isadmissiblefor O if for alli,Ki→H . The collection of admissibleH-sets forO will be denoted
+O(H). The collection of allO(H)asHvaries gives anindexing system.
+Theadmissiblesetsof Oarecloselyconnectedtothenormsstructuredbyan N∞ operad;wewill
+usually also abusively denote the operad byO. HereiH∗ :Sp G→Sp H denotes the pullback functor
+along the inclusionH→GandN GH :Sp H→Sp G denotes the Hill-Hopkins-Ravenel norm [3].
+Definition B.3.For a finiteG-setT, we define theT-norm
+NT :Sp G→Sp G
+inductively by the formulas
+1.N G/H(E) =N GHi∗H(E), and
+2.N T0⨿T1(E) =N T0(E)⊗N T1(E).
+O-slicefiltrationWenowdefinetheslicefiltrationrelativetoanindexingsystem O. Wearegoing
+to use equivariant localization (more specifically, nullification) to construct the relative slice towers.
+Recall that in the equivariant context, we define local and acylic objects in terms of conditions
+on theG-space of maps rather than the non-equivariant space of maps. The acylic objects form
+an equivariant localizing subcategory. Recall that given a set of objects inSpG, we define the
+equivariant localizing subcategory generated by these objects to be the full subcategory ofSpG
+constructed as the closure under homotopy colimits, retracts, and tensors with orbit spectra.
+Definition B.4.IfO is an indexing system, then letτO≥n be the equivariant localizing subcategory of
+SpG generated by {
+G+⊗H NTS1|T∈O(H),|T|≥n
+}
+.
+This is the category ofO-slicen-connective spectra.
+39
+
+=== PDF PAGE 40 ===
+RemarkB.5.Given a finiteG-setT, we have an equivariant homeomorphism
+NTS1∼=SR·T,
+the representation sphere associated to the permutation representation ofT. This means that the
+O-slicen-connective spectra can be equivalently viewed as being generated by the representation
+spheres associated to the permutation representations for admissible sets of cardinality at leastn.
+Viewing this instead as a diagram of localizing subcategories (i.e., as a categorical Mackey
+functor), we are forming the equivariant localizing subcategory generated atG/H byNTS1 for all
+admissibleH-setsTof cardinality at leastn.
+For the next definition, recall that the nullification at a set of objects{Si} inSpG is the left
+Bousfield localization at the set of terminal maps{Si→∗}.
+Definition B.6.IfOis an indexing system, then:
+•ThenthO-slice truncation is the functor
+PnO :Sp G≥0→Sp G≥0
+that is the nullification killingτO≥(n+1).
+•ThenthO-slice cover is the functor
+POn :Sp G≥0→Sp G≥0
+defined to be the (homotopy) fiber of the natural mapId⇒Pn−1O .
+The truncation functors are related in the evident fashion asnvaries.
+Proposition B.7.For eachn≥0, we have a natural transformation
+PnO(-)⇒P n−1O (-).
+These are compatible with the natural nullification functors
+Id⇒P nO(-).
+For a connectiveG-spectrumE, the natural map
+E→lim←−PnO(E)
+is always a weak equivalence.
+Proof. The inclusion of categoriesτOn+2⊂τ On+1 induces a natural transformation the other way of
+nullification functors. Since we can factor the nullification functorPnO via this inclusion, the first
+two statements follow.
+For the second, we note that the Postnikov connectivity ofG+⊗H NTS1 for a finiteH-setT is
+|T/H|. Asngoes to infinity, this also does (at worst as|T|/|H|). In particular, the map
+E→P nO(E)
+has coconnectivity going to infinity.
+40
+
+=== PDF PAGE 41 ===
+For any bounded below spectrumK, the same argument shows that the natural map
+K⊗E→lim←−
+(
+K⊗P nE)
+is an equivalence.
+Definition B.8.AG-spectrumEis anO-n-slice if
+1. it is inτO≥n, and
+2. the natural map
+E→P nOE
+is an equivalence.
+Proposition B.9.For any indexing systemO, the ordinary suspension yields maps
+Σ:τ O≥k→τ O≥(k+1).
+Proof. Since suspension commutes with homotopy colimits and induction, it suffices to show this
+on the generatorsNTS1 asT varies over the admissible sets ofO. SinceΣNTS1≃N T⨿∗S1, the
+result follows: ifT is admissible and of cardinality at leastk thenT⨿∗ is admissible and has
+cardinality at leastk+ 1.
+Corollary B.10.For anyk≥0, the∞-category ofO-k-slices is discrete.
+Proof. IfE,E′ areO-k-slices, then they are both inτO≥k. By the usual adjunctions, for alln≥1 ,
+the higher homotopy groupπn of the mapping space are given by
+πn Map(E,E′) = [ΣnE,E′]G = 0,
+since the preceding proposition implies thatΣnE∈τ O≥(k+n).
+Definition B.11.We definenthO-sliceof a connectiveG-spectrumE, denotedPnn,O(E), to be the
+homotopy fiber of the natural map
+PnO(E)→P n−1O (E).
+Characterizing slice towers via connectivity
+Geometric fixed points and slice connectivityWe can detect slice connectivity in terms of the
+connectivity of the geometric fixed points [4, 6]. To express this, it is convenient to define the
+following function capturing the structure of the indexing system.
+Definition B.12.For any transfer systemO, we define thecharacteristic functionofO
+χO : Sub(G)→Sub(G)
+by the formula
+χO(H) = min{K|K→H}= ⋂
+K→H
+K.
+41
+
+=== PDF PAGE 42 ===
+The geometric fixed points ofτO≥n Stable equivalences inSpG can be detected as maps that
+induce non-equivariant stable equivalences on passage to geometric fixed points for all (closed)
+subgroups ofG. It should thus be very plausible that the connectivity of geometric fixed points is a
+central notion.
+Definition B.13.For aG-spectrumE, let thegeometric connectivity, denotedgconn(E), be the
+function from subgroups ofGtoZ∪{±∞}defined by
+gconn(E)(H) := conn
+(
+ϕH(E)).
+Lemma B.14.LetObe a transfer system. IfE∈τ O≥n, then for allH⊂G,
+[H:χ O(H)]·gconn (E)(H)≥n.
+Proof. By restriction, it suffices to show this forH=G . Since the geometric fixed points preserve
+homotopy colimits and extensions, it suffices to show this for generators. Next, since geometric
+fixed points applied to an inducedG-spectrum vanish, we are reduced to considering the case of
+NTS1 forTan admissibleG-set of cardinality at leastn. DecomposeTas
+T=
+∑
+H
+nHG/H.
+The geometric fixed points ofNTS1 areS|T/G|, and in this case, we have
+|T/G|=
+∑
+H
+nH.
+We have by assumption
+|T|=
+∑
+H
+nH[G:H]≥n,
+and by definition,[G:χO(H)]is the maximal element in
+{
+[G:H]|G/H∈O(∗)
+}
+(and in fact, all others divide it). This gives inequalities
+[G:χ O(G)]· ∑
+H
+nH≥
+∑
+H
+nH[G:H]≥n,
+as desired.
+RemarkB.15.Ifχ O(G) ={e}, then we recover [4, Theorem 2.5].
+For the converse, we can again use isotropy separation, studying the cofiber sequence
+EF+⊗E→E→ ˜EF⊗E.
+The spectrumEF+⊗E is built out of pieces of the formG/H+⊗E , so this is in a localizing
+subcategory if and only if the restrictions are.
+42
+
+=== PDF PAGE 43 ===
+Lemma B.16.LetF be a family, and letτ be an equivariant localizing subcategory. IfE is any
+G-spectrum such that for allH∈F,i∗HE∈i ∗Hτ, then
+(EF+⊗E)∈τ
+Proof. Thisfollowsbythesameproofas[ 4,Lemma2.4]: thespectrum EF+⊗E isinthelocalizing
+category generated byG/H+⊗EforH∈F. By assumption, we have an inclusion
+G/H+⊗E ∼=G+⊗H i∗HE∈τ.
+TheO-slicesofgeometricspectraOurargumentwillusedownwardinductiononthesubgroup
+lattice, so we will need to understand theO-slice connectivity of˜EP⊗E , whereP is the family of
+proper subgroups ofG. Recall that aG-spectrumEis called “geometric” if the natural map
+E→ ˜EP⊗E
+is an equivalence [2, Definition 6.10], and a Mackey functorM is geometric ifHM is. The proof
+of [2, Theorem 6.7] goes through essentially without change to show the following.
+Lemma B.17.LetM be a geometric Mackey functor. For anyO,
+ΣkHM
+is ak·[G:χ OG]-O-slice.
+Proof.SinceM is geometric, we have that for any finiteG-setT, the natural map
+S|T/G| ↪→NTS1
+given by the inclusion of fixed points induces an equivalence
+S|T/G|⊗HM →N TS1⊗HM .
+Wecanboundthe O-sliceconnectivityfrombelowbychoosingan O-admissibleT with|T| aslarge
+as possible so that|T/G|=kis fixed. This is again achieved by taking
+T=kG/χ O(G),
+sinceχO(G)is the minimal subgroupHsuch thatH→G. This shows us that
+ΣkHM∈τ O≥k[G:χO(G)].
+For the upper bound, consider an admissibleG-setTsuch that
+|T|>k[G:χ O(G)].
+Sincek[G:χ O(G)] is the largest cardinality of an admissibleG-set withk-orbits, we deduce that
+|T/G|>k. SinceM is geometric, we therefore deduce
+[NTS1,ΣkHM ]G∼= [ΦGNTS1,ΣkHM (G/G)]∼= [S|T/G|,ΣkHM (G/G)] = 0.
+This shows thatHMis ak[G:χ O(G)]-slice.
+43
+
+=== PDF PAGE 44 ===
+RewritingO-slice connectivityPutting these together, we get the fullO-slice version of [4,
+Theorem 2.5].
+Theorem B.18.AG-spectrumEis inτ O≥n if and only if for allH⊂G,
+[H:χ O(H)]·gconn (E)(H)≥n.
+Proof.The proof is essentially that of [4, Theorem 2.5]. The forward direction is Lemma B.14.
+For the other direction, letE be a spectrum with the prescribed geometric connectivities.
+Consider the isotropy separation sequence
+EP+⊗E→E→ ˜EP⊗E.
+By Lemma B.17, theO-slice connectivity of˜EP⊗E is at leastn. By induction on the subgroup
+lattice, Lemma B.16 shows thatEP+⊗E also hasO-slice connectivityn. Since localizing
+categories are closed under extensions, this implies thatEhasO-slice connectivityn.
+Rewriting this slightly, we have a way to describe the slice connectivity of an arbitrary
+0-connective spectrum.
+Corollary B.19.IfE∈Sp G≥0, then let
+n= min
+H⊆G
+{
+[H:χ O(H)]·gconn (E)(H)}.
+ThenE∈τ O≥n.
+B.5.1 References
+[1] S. Balchin, D. Barnes, and C. Roitzheim. N∞-operads and associahedra.Pacific J. Math.,
+315(2):285–304, 2021.
+[2] M.A.Hill. Theequivariantslicefiltration: aprimer.HomologyHomotopyAppl.,14(2):143–166,
+2012.
+[3] M. A. Hill, M. J. Hopkins, and D. C. Ravenel. On the nonexistence of elements of Kervaire
+invariant one.Ann. of Math. (2), 184(1):1–262, 2016.
+[4] M.A.HillandC.Yarnall. Anewformulationoftheequivariantslicefiltrationwithapplications
+toC p-slices.Proc. Amer. Math. Soc., 146(8):3605–3614, 2018.
+[5] J. Rubin. Detecting Steiner and linear isometries operads.Glasg. Math. J., 63(2):307–342,
+2021.
+[6] D. Wilson. On categories of slices. arxiv.org: 1711.03472, 2017.
+44
+
+=== PDF PAGE 45 ===
+B.6 Question 6: Daniel Spielman
+Author:Dan Spielman
+Title:Light Sets of Vertices
+Throughout this note,G= (V,E,w) will be a weighted graph withn vertices. For an edge
+(s,t)∈E , we letw(s,t) be its weight. For two vertex sets,S andT, the subgraphGS,T ofG has
+vertex setV, but only the edges going between vertices inS andT. We writeGS for the graph that
+only contains the edges between vertices inS.
+The matrixLis the Laplacian ofG, which we recall may be defined by
+L=
+∑
+(s,t)∈E
+w(s,t)(δ s−δ t)(δs−δ t)T,
+whereδs is the elementary unit vector with a 1 in positions. We letLS denote the Laplacian ofGS.
+AsG S andGhave been defined to have the same vertex set,LS has the same dimension asL.
+Lemma B.1.For every weighted graphG= (V,E,w) withn vertices, and for every0< ϵ <1,
+there is anS⊆Vof size at leastϵn/42so that
+ϵL≽L S.
+We call such a set of verticesSanϵ-light set. A setSis0-light if and only if it is independent,
+and we could view lightness as a qualitative measure of independence. We might have called it
+“spectral independence,” if that term were not already in use.
+This lemma was proved by Daniel Spielman while working on the paper “Sparsified Cholesky
+Solvers for SDD linear systems”, written with Richard Peng and Yin-Tat Lee [LPS15]. We decided
+not to include the lemma in that paper because, while it could be used to obtain interesting variants
+of some results, it was not necessary for the main results in that paper. That paper evolved into the
+paper “Sparsified Cholesky and Multigrid Solvers for Connection Laplacians,” written with Rasmus
+Kyng, Yin Tat Lee, Richard Peng and Sushant Sachdeva [KLP+16].
+Proof StrategyWe define LS,T to be the Laplacian ofGS,T. For a vertext and a subset of
+verticesS, we defineLS,t to be the Laplacian ofGS,{t}.
+For a matrixL, we write its pseudo-inverse asL†. We writeL†/2 for the square root of the
+pseudo-inverse. We will prove the following statement that is equivalent to Lemma B.1
+‖‖‖L†/2LSL†/2‖‖‖≤ϵ.
+We will find it convenient to multiply all Laplacian matrices on the left and right byL†/2. So,
+we define
+~LS =L†/2LSL†/2, ~LS,T =L†/2LS,TL†/2, ~LS,t =L†/2LS,tL†/2,
+and recall thatL†/2LL†/2 def= Πis a symmetric projection matrix.
+We are going to build upS in a greedy fashion. We will begin with a singleton set, and then add
+one vertex at a time. As we add vertices toS, we will need to maintain bounds on two quantities:
+45
+
+=== PDF PAGE 46 ===
+a modification of the upper barrier function from [BSS12] and the sum of the leverage scores of
+edges betweenSandV\S.
+Theleveragescoreofanedge (s,t) isdefinedtobe w(s,t) timestheeffectiveresistancebetween
+sandt:
+ℓ(s,t) =w(s,t)(δ s−δ t)TL†(δs−δ t) = Tr(w(s,t)(δ s−δ t)(δs−δ t)TL†) = Tr(L{s},{t}L†).
+For verticessandt for which(s,t) is not an edge, we defineℓ(s,t) = 0. For subsets of verticesS
+andT, we define
+ℓ(S,T)
+def
+=
+∑
+s∈S
+∑
+t∈T
+ℓ(s,t) =
+∑
+s∈S
+∑
+t∈T:(s,t)∈E
+ℓ(s,t),
+and
+ℓ(S)
+def
+=ℓ(S,V−S).
+Claim B.2.ForSandTsubsets of vertices,ℓ(S,T) = Tr
+(~LS,T).
+Proof.From the definition of the Laplacian of a graph, we haveLS,T =∑s∈S∑t∈TL{s},{t}. So,
+Tr
+(~LS,T) = Tr(L†/2LS,TL†/2) = Tr(LS,TL†)
+=
+∑
+s∈S
+∑
+t∈T
+Tr
+(
+L{s},{t}L†
+)
+=
+∑
+s∈S
+∑
+t∈T
+ℓ(s,t) =ℓ(S,T).
+We modify the BSS barrier function to make it better suited to matrices of rank at mostσ
+by only incorporating the largestσ eigenvalues of the matrix. For a matrixA with eigenvalues
+λ1≥λ 2≥···≥λ n, and au>λ 1, we define
+Φuσ(A) def=
+σ∑
+i=1
+1
+u−λ i
+.
+Ifu≤λ 1, we defineΦuσ(A) =∞. We overload the definition ofΦby setting
+Φuσ(S) def= Φuσ(~LS).
+Our objective is to find a setSof sizeσso thatΦϵσ(S)<∞.
+We deal with this barrier function by considering a modified trace of a matrix that only sums the
+largestσeigenvalues of its argument:
+Trσ (A)
+def
+=
+σ∑
+i=1
+λi,
+where the eigenvalues ofA areλ1≥λ 2≥···≥λ n. We then haveΦuσ(A) = Trσ
+(
+(uI−A) −1).
+In all cases we consider, the argument ofTrσ is a diagonalizable matrix with real eigenvalues.
+For the rest of this note, define
+δ
+def
+= 21n, ϕ def= n21,andσ def=⌊ϵn/42⌋.
+We will prove Lemma B.1 by iteratively applying the following lemma.
+46
+
+=== PDF PAGE 47 ===
+Lemma B.3.If|S|≤σ,ℓ(S)≤4|S|, andΦ uσ(S)≤ϕ, then there is at̸∈Sso that
+Φu+δσ (S∪{t})≤ϕandℓ(S∪{t})≤ℓ(S) + 4.
+Proof. Lemma B.4 says that for more than half thet̸∈S ,ℓ(S∪{t})≤ℓ(S) + 4 . And, under the
+conditions of the lemma, Lemma B.8 says that for at least half thet̸∈S , Φuσ(S∪{t})≤ϕ . So,
+there is at̸∈Sthat satisfies both conditions.
+Proof of Lemma B.1.Setu0 =ϵ/2and letS 0 ={v 0}an arbitraryv 0∈V. AsG S0 has no edges,
+Φu0σ (S0) =σ/u 0≤ n21 =ϕ.
+ByapplyingLemmaB.3 σtimes,weinductivelyconstructaset S ofσ+1 verticessothat ℓ(S)≤4σ
+andΦ u0+σδσ (S)≤ϕ. This implies that all of the eigenvalues of~LS are at most
+u0 +σδ= ϵ2 +σ 21n ≤ϵ.
+Proofs
+Lemma B.4.LetS⊂V. Then, for more than half thetnot inS,
+ℓ(S∪{t})≤ℓ(S) + 4.
+Proof.Recallℓ(S∪{t}) =ℓ(S∪{t},V−(S∪{t})). Fort̸∈S, we use the inequality
+ℓ(S∪{t},V−(S∪{t}))≤ℓ(S∪{t},V−S) =ℓ(S) +ℓ(t,V−S).
+So, it suffices to show that for more than half thet̸∈S ,ℓ(t,V−S)≤4 . This follows from the
+non-negativity ofℓand Claim B.5 which shows that
+∑
+t∈V−S
+ℓ(t,V−S)<2|V−S|.
+Claim B.5.For everyT⊂V, ∑
+t∈T
+ℓ(t,T)≤2(|T|−1).
+Proof.
+∑
+t∈T
+ℓ(t,T) =
+∑
+t∈T
+Tr
+(
+L{t},TL†
+)
+= 2Tr
+(
+LTL†
+)
+.
+To show thatTr
+(
+LTL†
+)
+<|T| , observe thatLT ≼L , so all the eigenvalues ofLTL† are between 0
+and 1. BecauseLT has rank at most|T|−1, at most|T|−1eigenvalues ofL TL† are non-zero.
+47
+
+=== PDF PAGE 48 ===
+For convenience, we now state a few key properties of the functionTrσ of a matrix. We begin
+with its defect: it is not additive. But, Ky Fan’s eigenvalue inequality (see Theorem 4.3.47a of
+[HJ12]) tells us that it is subadditive:
+Trσ (A+B)≤Tr σ (A) + Trσ (B).(B.1)
+Most of the properties ofTrσ that we find helpful follow from the fact that, for matricesAand
+B,ABhas the same non-zero eigenvalues asBA, counted with multiplicity.
+Proposition B.6.For symmetric matricesAandB,
+a.Tr σ (A) = maxU Tr
+(
+UAUT
+)
+, where the maximum is taken over all orthogonal matrices of
+rankσ.
+b. IfAis positive semidefinite, thenTrσ (AB) = Trσ (BA).
+c. IfAandBare positive semidefinite, thenTr σ (AB)≥0.
+d. IfA≼B, thenTr σ (A)≤Tr σ (B).
+e. IfCis positive semidefinite andA≼B, thenTr σ (AC)≤Tr σ (BC).
+Proof. Part a is Ky Fan’s maximum principle, proved in [Fan49]. Part b is a direct consequence
+of the facts thatAB hasn real eigenvalues ifA is positive semidefinite, andAB andBA have
+the same non-zero eigenvalues. Part c follows from the fact that all eigenvalues of the product
+of positive semidefinite matrices are non-negative. Part d follows from using(B.1) to show
+Trσ (A)≤Tr σ (B) + Trσ (A−B)≤Tr σ (B), using the fact thatA−B is negative semidefinite
+and soTrσ (A−B)≤0 . To derive part e from part d, letV be a matrix so thatVTV=C , and
+apply b to show the conclusion is equivalent toTrσ
+(
+VAV T
+)
+≤Trσ
+(
+VBV T
+)
+, which follows from
+VAV T ≼VBV T.
+Note that~LS∪{t} = ~LS + ~LS,t. To show that we can choose at̸∈S that does not increase the
+barrier function, we employ the following adaptation of Lemma 19 of [SHS15], which in turn is an
+adaptation of Lemma 3.3 from [BSS12]. We include a proof for completeness.
+Lemma B.7.Let AandB be positive semidefinite matrices,δ >0, and letM= (u+δ)I−A . If
+Φuσ(A)<∞and
+Trσ (M−2B)
+Φuσ(A)−Φ u+δσ (A) + Trσ
+(
+M−1B)<1,(B.2)
+thenΦ u+δσ (A+B)≤Φ uσ(A).
+Proof. Our assumption thatΦuσ(A)<∞ implies thatM,M−1, andM−2 are all positive definite.
+Thus, Proposition B.6c implies that both terms in(B.2) are non-negative. LetC be a matrix for
+whichB=CC T, and so by Proposition B.6bTrσ (M−1B) = Trσ
+(
+CTM−1C)<1.
+RecallΦu+δσ (A+B) = Tr σ
+(
+(M−CC T )−1
+)
+.By the Sherman-Morrison-Woodbury formula,
+(M−CC T )−1 =M −1 +M−1C(I−C TM−1C)−1CTM−1.
+48
+
+=== PDF PAGE 49 ===
+As
+‖‖‖CTM−1C‖‖‖≤Tr σ(CTM−1C) <1 , we know that right-hand term is positive definite, and
+thus all eigenvalues ofA+Bare less thanu+δ. Now, (B.1) implies
+Φu+δσ (A+B)≤Tr σ
+(
+M−1
+)
++ Trσ
+(
+M−1C(I−C TM−1C)−1CTM−1
+)
+.
+By Propositon B.6b,
+Trσ
+(
+M−1C(I−C TM−1C)−1CTM−1
+)
+= Trσ
+(
+(I−C TM−1C)−1CTM−2C)
+As
+‖‖‖CTM−1C‖‖‖≤Tr σ(CTM−1C)<1 , (I−C TM−1C)−1 ≼(1−Tr σ(CTM−1C))−1I, and by
+Proposition B.6d,
+Trσ
+(
+(I−C TM−1C)−1CTM−2C)≤ Trσ
+(
+CTM−2C)
+1−Tr σ (CTM−1C).
+WritingTrσ (M−1) = Φuσ(A)−(Φ uσ(A)−Φ u+δσ (A)), we obtain
+Φu+δσ (A+B)≤Φ uσ(A)−(Φ uσ(A)−Φ u+δσ (A)) + Trσ
+(
+CTM−2C)
+1−Tr σ (CTM−1C),
+which (B.2) and Proposition B.6b imply is at mostΦuσ(A).
+We will apply this result withA= ~LS andB= ~LS,t. When these terms, along withuandδ are
+given, it will be convenient to write
+U(S,t)
+def
+=
+Trσ
+(
+M−2~LS,t
+)
+Φuσ(S)−Φ u+δσ (S) + Trσ
+(
+M−1~LS,t
+)
+.
+Lemma B.8.If|S|≤σ,Φ uσ(S)≤ϕ, andℓ(S)≤4|S|, then for at least half thet̸∈S,
+U(S,t)<1
+Proof.We will prove that
+∑
+t̸∈S
+U(S,t)≤ 5δ + 5ϕ.
+AsU(S,t)is non-negative, this implies that for at least half thet̸∈S,
+U(S,t)≤ 2n−|S| (5δ + 5ϕ)≤ 2n 4241(5n21 + 5n21)<1.
+Weneedtoupperboundtheterms Trσ
+(
+Mp~LS,t
+)
+forp∈{−1,−2} . Wedothisbybreakingeach
+term into two parts. LetΠS be the symmetric projection onto the span of~LS and letΠT =I−Π S.
+AsM= (u+δ)(Π S + ΠT )− ~LS,Π T ΠS = ΠT~LS = 0, andΠpS = ΠS,
+Mp = (u+δ) pΠT +((u+δ)Π S− ~LS)p.
+49
+
+=== PDF PAGE 50 ===
+By the subadditivity ofTrσ we conclude
+Trσ
+(
+Mp~LS,t
+)
+≤Trσ
+(
+(u+δ) pΠT~LS,t
+)
++ Trσ
+((
+(u+δ)Π S− ~LS
+)p ~LS,t).
+The term invovlingΠS is addressed by Claim B.9, which says
+∑
+t̸∈S
+Trσ
+((
+(u+δ)Π S− ~LS
+)p ~LS,t)≤Trσ (Mp).
+For the other term, we recall thatΠT and ~LS,t are positive semidefinite and so their product has
+only non-negative eigenvalues to show
+Trσ
+(
+(u+δ) pΠT~LS,t
+)
+≤Tr
+(
+(u+δ) pΠT~LS,t
+)
+= (u+δ) pTr(ΠT~LS,t)≤(u+δ) pTr(~LS,t).
+Claim B.2 tells us that this equals(u+δ)pℓ(S,t), giving
+∑
+t̸∈S
+Trσ
+(
+(u+δ) pΠT~LS,t
+)
+≤(u+δ) p∑
+t̸∈S
+ℓ(S,t) = (u+δ) pℓ(S)≤(u+δ) p4|S|.
+Tocombinetheseterms,notethatalltheeigenvaluesof M areatmost (u+δ) ,andthusfor p<0
+alltheeigenvaluesof Mpareatleast (u+δ)p. Thistellsusthat Trσ (Mp)≥σ(u+δ) p≥|S|(u+δ) p.
+We conclude that ∑
+t̸∈S
+Trσ
+(
+Mp~LS,t
+)
+≤5Trσ (Mp).
+To finish, we return to
+∑
+t̸∈S
+U(S,t) =
+∑
+t̸∈S
+Trσ
+(
+M−2~LS,t
+)
+Φuσ(S)−Φ u+δσ (S) +
+∑
+t̸∈S
+Trσ
+(
+M−1~LS,t
+)
+≤ 5Trσ (M−2)Φuσ(S)−Φ u+δσ (S) + 5Trσ(M−1).
+The right-hand term is at most5Φu+δσ (S), and Claim B.10 shows that the left-hand term is at most5δ.
+Summing these together gives the result.
+Claim B.9.Assume that|S|≤σ. ForM= (u+δ)I− ~LS, and nonzero realp,
+∑
+t̸∈S
+Trσ
+((
+(u+δ)Π S− ~LS
+)p ~LS,t)≤Trσ (Mp).
+Proof. Becauseboth ~LS,t and((u+δ)Π S− ~LS)p arepositivesemidefinite,theeigenvaluesoftheir
+product are nonnegative, and so
+Trσ
+((
+(u+δ)Π S− ~LS
+)p ~LS,t)≤Tr (((u+δ)Π S− ~LS)p ~LS,t).
+As∑t̸∈S ~LS,t = ~LS,T ≼I, Proposition B.6d implies
+∑
+t̸∈S
+Tr
+((
+(u+δ)Π S− ~LS
+)p ~LS,t) = Tr(((u+δ)Π S− ~LS)p ~LS,T)
+≤Tr
+((
+(u+δ)Π S− ~LS
+)p)
+= Tr
+(
+ΠS
+(
+(u+δ)I− ~LS
+)p
+ΠS
+)
+= Tr (ΠSMpΠS).
+By Ky Fan’s maximum principle (Proposition B.6a) this latter term is at mostTrσ (Mp).
+50
+
+=== PDF PAGE 51 ===
+Claim B.10.
+Φuσ(S)−Φ u+δσ (S)≥δTr σ
+(
+M−2
+)
+.
+Proof.Letλ 1,...,λ σ be the largestσeigenvalues of~LS. Then,
+Φuσ(S)−Φ u+δσ (S) =
+σ∑
+i=1
+1
+u−λ i
+−
+σ∑
+i=1
+1
+u+δ−λ i
+=
+σ∑
+i=1
+δ
+(u−λ i)(u+δ−λ i)
+≥
+σ∑
+i=1
+δ
+(u+δ−λ i)2.
+=δTr σ
+(
+M−2
+)
+.
+B.6.1 References
+[BSS12] Joshua Batson, Daniel A Spielman, and Nikhil Srivastava. Twice-Ramanujan sparsifiers.
+SIAM Journal on Computing, 41(6):1704–1721, 2012.
+[Fan49] Ky Fan. On a theorem of Weyl concerning eigenvalues of linear transformations I.
+Proceedings of the National Academy of Sciences of the United States of America,
+35(11):652, 1949.
+[HJ12] Roger A Horn and Charles R Johnson.Matrix analysis. Cambridge university press,
+2012.
+[KLP+16] Rasmus Kyng, Yin Tat Lee, Richard Peng, Sushant Sachdeva, and Daniel A Spielman.
+Sparsified Cholesky and multigrid solvers for connection Laplacians. InProceedings
+of the forty-eighth annual ACM symposium on Theory of Computing, pages 842–850.
+ACM, 2016.
+[LPS15] Yin Tat Lee, Richard Peng, and Daniel A. Spielman. Sparsified Cholesky solvers for
+SDD linear systems.CoRR, abs/1506.08204, 2015.
+[SHS15] Marcel K De Carli Silva, Nicholas JA Harvey, and Cristiane M Sato. Sparse sums of
+positive semidefinite matrices.ACM Transactions on Algorithms (TALG), 12(1):1–17,
+2015.
+B.7 Question 7: Shmuel Weinberger
+Authors:Sylvain Cappell, S. Weinberger, and M. Yan
+Title:Fowler’s theorem for involutions
+51
+
+=== PDF PAGE 52 ===
+Fowler, in his Ph.D. thesis, proved that ifΓ is a uniform lattice in a real semisimple group with
+odd torsion inΓ then there is no compact closed manifoldM whose universal cover is rationally
+acyclic. A proof can be found in [W2]. We show that the same is true forΓwith 2-torsion.
+Without loss of generality (by considering a normal subgroup of finite index), it suffices to prove
+this for the special case whereΓ =π⋊ Z2 for a torsion free groupπ, a lattice inG, for which there
+is an involution onM=K\G/π (by isometries with the locally symmetric metric) whose fixed set
+F is not empty. (F might be disconnected; for simplicity we will write what follows just for the
+connected case – there are no differences in the general case.)
+Now suppose thatXm is a manifold with fundamental groupΓ,Y its 2-fold cover, and suppose
+thattheuniversalcoverof X (andtherefore Y)arerationallyacyclic. Wewillconsiderthesymmetric
+signatures ofY in the (symmetric = quadratic L-group)L(Rπ), whereRis the real numbers. There
+is an equivalencef:Y→M which (while not degree one) gives an equivalence of symmetric
+signatures(becauseover R,alldegreeshavesquareroots,sothesymmetricsignatureisonlysensitive
+to the sign of the degree of the map). Since the Novikov conjecture is true forπ, the assembly map
+fromHm(Bπ;L(R))→L m(Rπ) is injective, and this detects in the degreem pieceHm(Bπ;Z)
+the class that these manifolds represent in group homology. It follows that this map is degree one.
+f∗[Y] = [M].
+Now we use a cobordism argument from [W1]. We now consider the image of the fundamental
+class of any manifoldZ with fundamental groupπ involution inducing this automorphism ofπ and
+the image of[Z] inHm(BΓ;Z 2). It follows from standard equivariant homotopy theory thatZ has
+an equivariant map,g, toM, and thus there is a map from its fixed setZ Z2→F . We claim that
+g∗[Z] =g ∗[Z Z2] where we make use of the map fromZ2×π 1F→Γ (and the periodicity on the
+group homology ofZ2 to raise the dimension from that ofFtodimM).
+This cobordism is betweenZ and a projective space bundle overZ Z2 – namely the projectivized
+normalbundleto Z Z2. (ThefundamentalclassofthelatteristhedesiredelementbytheLeray-Hirsch
+theorem.) It is explicitlyZ×[0,1] and onZ×{1} mod out in the complement of the equivariant
+regular neighborhood ofZZ2 theZ/2action.
+Thus forY, this image is 0, since the action is free. ForM however, this is always nonzero. The
+actionby Z2 byisometrieshasfixedsetwhichisasphericalandindeedtheBorelconstructionforthe
+action onM shows thatZ2×F→Γ induces an injection on homology in dimensiondim(M/Z2)
+(and an isomorphism in higher dimensions, see [B]). Since the fundamental class of an aspherical
+manifold is always nontrivial in its group homology, we have a contradiction.
+References
+[B] A. Borel, A seminar on transformation groups, Princeton University Press 1960
+[W1] S. Weinberger, Group actions and higher signatures II, CPAM 1987
+[W2] S. Weinberger, Variations on a theorem of Borel, Cambridge University Press 2022
+B.8 Question 8: Mohammed Abouzaid
+Author:Mohammed Abouzaid
+52
+
+=== PDF PAGE 53 ===
+Title:Smoothing Lagrangian Surface
+Remark 1.This note is expanded from a short motivating discussion in a research paper that is
+supposed to develop a theory of polyhedral Lagrangian submanifolds for the purpose of being able
+to use computers to explore conjectures in symplectic topology. It includes some details that would
+normally be omitted (e.g. the proof of Lemma 1, which is a linear algebra exercise, and much of the
+explanation about closed1-forms). The paper does not cite any references as the reader is assumed
+to be able to deduce all asserted results from standard references, e.g. [1, 2].
+I would like to thank Kyler Siegel and Umut Varolgunes for helpful discussions around this
+circle of ideas.
+For the purpose of this note, we equipR4 with coordinates(q1,q 2,p 1,p 2), and with the standard
+symplectic formω=dp 1∧dq 1 +dp 2∧dq 2.
+Definition 1.A polyhedral Lagrangian surface inR4 is a finite polyhedral complex all of whose
+faces are Lagrangians, and which is a topological submanifold ofR4.
+Proposition 1.If K is a polyhedral Lagrangian surface with the property that exactly4 faces
+meet at every vertex, then there is a Hamiltonian isotopyKt of smooth Lagrangian submanifolds,
+parameterised by(0,1], extending to a topological isotopy, parametrised by[0,1], with endpoint
+K0 =K.
+Inordertoprovethisresult,weneedtwopreliminaryresults: alocalstatementassertingtriviality
+near each vertex, and a global statement implying the compatibility of these local trivialisations.
+Lemma 1.For each embeddingR2→R 4 which is linear on the four quadrants with Lagrangian
+image, and whose imageΣis not contained in a plane, there is a linear symplectic transformation of
+R4 which mapsΣto the product of the union of the positive coordinate axes inR2p1q1 andR 2p2q2.
+Proof. Let (v1,v 2,u 1,u 2) denote tangent vectors at the origin to the edges ofΣ, ordered so that
+cyclically adjacent vectors span the faces ofΣ. The pairingsω(vi,ui) cannot vanish, for otherwise
+ω would identically vanish on a3-dimensional linear subspace. By swapping the pair of coordinates
+(vi,ui)if necessary, we may assume that both pairings are strictly positive, and by rescaling we may
+assume that they are1. We conclude that the vectors(v1,v 2,u 1,u 2) form a standard symplectic
+basis forR4, and that the mapping∂pi→v i and∂ qi→u i is the desired linear transformation.
+Intheplane R2pq,thesymplecticpairingprojectstheunionofthepositiveaxeshomeomorphically
+to the dual of the linep=q . Taking the product, and applying the previous Lemma, we conclude:
+Corollary1.ThereexistsalinearLagrangianplane L⊂R 4sothatthesymplecticpairing R4→L∨
+defines a homeomorphismΣ→L∨.
+The previous corollary in particular equipsΣwith a smooth structure arising from its projection
+toL∨. This smooth structure will be fixed for the remainder of the discussion.
+Givenachoiceofplane L,wesaythataLagrangian Λ⊂R 4isgraphicalifthesymplecticpairing
+defines a diffeomorphismΛ∼= L∨. If Σ were smooth, the standard description of Lagrangians
+53
+
+=== PDF PAGE 54 ===
+in cotangent bundles would imply that such Lagrangians bijectively correspond to smooth closed
+1-forms,which,because Σiscontractibleandhenceeveryclosedformonitisexact,canbeidentified
+with smooth functions modulo addition of constants. We shall formulate a replacement for this
+correspondence that accounts for the singularities ofΣ.
+To this end, let us choose further a Lagrangian splitting of the projectionR4→L∨; we shall
+later see that our constructions are independent of this choice. The splitting gives a direct sum
+decomposition R4∼=L⊕L ∨ (polarization), with respect to which the image of each quadrant is
+graphical overL∨. Graphical (linear) Lagrangians bijectively correspond to quadratic forms, so we
+obtain quadratic forms{qij}i,j∈± onL∨ whose graphs contain the corresponding faces ofΣ. The
+restriction of the quadratic forms associated to any two faces agree to first order along the images
+inL∨ of the edges ofΣ. Via the identificationΣ∼=L∨ from the previous corollary, we writeqΣ
+for theC1-function onΣ whose restriction to each face is given by the composition ofqij with
+the projection toL∨. We use this to obtain an explicit description of the desired local smoothings,
+which will be essential in establishing the required global smoothability:
+Definition2.Thespace S(Σ) ofsmoothingfunctionsfor Σisthespaceof C1 functionsf: Σ→R
+satisfying the property that the function onf+qΣ is infinitely differentiable.
+It follows immediately from the definition thatS(Σ) is invariant under addition of smooth
+functions, which will be used in the next result:
+Lemma 2.The space of smoothing functionsS(Σ) depends only onL (and not on the splitting of
+the projectionR4→L∨).
+Proof. A different choice of complementary subspaces correspond to adding a quadratic formq′ to
+qij, and the corresponding smooth function onΣtoqΣ.
+We shall now associate a graphical Lagrangian to each smoothing function: the construction
+relies on the fact that the union of all translates ofL passing through a face ofΣ is canonically
+symplectomorphic to the cotangent bundle ofΣ, with the cotangent fibre atz∈Σ corresponding to
+the translate ofLpassing throughz. In this way, a smoothing functionfdetermines a Lagrangian
+Λdf⊂R 4, piecewise as the graph of the restriction of the differentialdfto each face.
+Lemma 3.The assignment f↦→Λ df determines a bijective correspondence between graphical
+Lagrangians and smoothing functions onΣup to addition of constants.
+Proof. In terms of the polarization from the discussion preceding Definition 2, the LagrangianΛdf
+corresponds to the graph of the differential of the functionf+q Σ considered as a function onL∨
+via the projection map, because each face ofΣis the graph ofdqij. The result now follows from the
+fact that graphical Lagrangians overL∨ are graphs of differentials of smooth functions.
+Note that while the proof uses the polarization, the construction does not. As in Lemma 2, we
+conclude that this bijection depends only on the choice of LagrangianL.
+The above completes our local analysis near vertices. Near edges, the analysis is much simpler:
+54
+
+=== PDF PAGE 55 ===
+Lemma 4.If Σconsists of a pair of linear Lagrangian half-planes inR4 meeting along a lineℓ, then
+the space of Lagrangian subspacesL, satisfying the property that the symplectic pairingΣ→L ∨ is
+a homeomorphism, is contractible.
+Proof. The submanifold Σ is equivalent by (affine) linear symplectic transformations to the
+symplectic product of the real axis in anR2 factor with the piecewise Lagrangian consisting of the
+positive axes in another. If the projectionΣ→L ∨ is a homeomorphism, thenL must be transverse
+to both Lagrangian half-planes comprisingΣ. This implies that the symplectic reduction ofLalong
+ℓ (i.e. the image under the quotient byℓ of the intersection ofL with the symplectic annihilatorℓ⊥)
+is a line transverse to two coordinate lines inℓ⊥/ℓ∼= R2, andΣprojects homeomorphically toL∨
+if and only if this reduction intersects the interior of the positive quadrant, which is a contractible
+condition. The argument is completed by noting that the space of Lagrangian lifts of a lineℓ′ in R2
+is contractible: any two lifts toℓ⊥ differ by the graph of a map fromℓ′ toℓ, andL is determined up
+to contractible choice byL∩ℓ ⊥, since it must lie in the symplectic orthogonal of this line, and the
+space of planes inR3 containing a given line (in this caseL∩ℓ ⊥) and avoiding another line (in this
+caseℓ) is contractible.
+Extending Definitions 2 and 3 verbatim to the case of a pair of edges, we obtain the analogue of
+Lemma 3, using a splitting into factors as in the above proof.
+In the global setting, we cannot work with translates with a single Lagrangian, so we need
+to consider a familyLz of Lagrangian planes, passing through each pointz∈Σ , which are not
+necessarily translates of each other. We shall require four properties of such a family, the first three
+of which are easy to state:
+1.L z consists of translates of a single Lagrangian near the origin.
+2.L z varies smoothly along the edges.
+3.L z varies smoothly along the faces.
+To formulate the last property, say thatσ andσ′ are faces meeting along an edgeτ, and letz be a
+point onτ. The choice ofLz determines an identification
+Tzσ∼=L∨z∼=Tzσ′
+which is compatible with the inclusion ofTzτ on both sides. Amatched normal field alongτ is a
+choice of sections ofTσ|τ andTσ′|τ which are inward pointing, and are opposite vectors under the
+above identification. For simplicity, we require this normal field, at the originτ, to point along the
+directionoftheedgeof σ (orσ′)whichmeets τ. Becausethefacesof Σareflat,thischoicetherefore
+determines an embeddingτ×[0,ϵ)→σ, which is a collar neighbourhood (and similarly forσ′).
+Definition 3.Aconormal fibration dual toΣ is a familyLz of (affine)-linear Lagrangian planes in
+R4, parametrised byz∈Σ , satisfying the above three properties and so that, in a collar of each
+edge, the Lagrangians in the normal direction are translates of the Lagrangians along the edge.
+55
+
+=== PDF PAGE 56 ===
+The choice of collars in the above construction determines a smooth structure onΣ by using
+negative coordinates on one of the collars as well as the identification(−ϵ,0]∪[0,ϵ) ∼= (−ϵ,ϵ).
+This is an a priori different way of constructing a smooth structure than our earlier formulation,
+and the next result asserts the compatibility of these contructions; in this setting, we choose an
+affine-linear LagrangianΛz passing throughz, which is transverse toLz, and consider the (locally
+defined) map fromΣ to Λz which assigns toz′∈Σ nearz the intersection pointsLz′∩Λz which is
+unique becauseLz is close toLz′.
+Lemma 5.The projection map toΛz is a local diffeomorphism.
+Proof. The only case that needs to be discussed is whenz lies on an edgeτ. The condition thatLz′
+begivenbytranslatesalongthecollardirectionimpliesthatthismapmaybewrittenalongthecollar
+ofτ in a faceσ as (t,s)↦→γ(t) +s·ν σ(t), wheret is the coordinate alongτ ands∈[0,ϵ) is the
+coordinate in the normal direction. The requirement that the normal fields are matched is equivalent
+to the condition thatνσ =−ν σ′ ifσ andσ′ are the two faces meeting alongτ. The smoothness of
+the map is immediate from this description.
+Whenever the familyLz does not consist of translates, the LagrangiansLz will have non-empty
+intersections. However, such intersections always take place outside some open neighbourhoodνΣ
+of Σ, which we now fix. As before, the fibrationLz determines a projectionνΣ→Σ . We say that a
+Lagrangianisgraphicalwithrespectto Lz ifitiscontainedinthisneighbourhood,anditsprojection
+toΣis a diffeomorphism.
+Lemma 6.Every graphical Lagrangian with respect toLz arises as the graph of a smoothing
+function. Moreover, any smoothing function whose differential is sufficiently small defines a
+graphical Lagrangian.
+Proof. The correspondence between graphical Lagrangians and smoothing functions is local on
+Σ. It thus suffices to consider a pointz∈Σ , and observe that a Lagrangian planeL∨z which is
+transverse toLz atz will also be transverse to nearby fibres, so that a neighbourhood ofz inνΣ is
+modelled after the conormal bundle ofL∨z, by Weinstein’s tubular neighbourhood theorem. The
+result then follows by the standard construction of Lagrangians as graphs of closed1-forms.
+Inorder forthepreviousresultto behelpful, we needtobe abletoproducethe desiredfunctions;
+this is not completely obvious because the space of smoothing functions is not invariant under
+rescaling:
+Lemma 7.There exist smoothing functions of arbitrarily smallC1-norm.
+Proof. As a preliminary step, choose a partition of unity∑σχσ = 1 on Σ, of boundedCk-norms
+for allk, indexed by the strata ofΣ, so thatχσ vanishes outside a small neighbourhood ofσ and its
+restriction toσ is identically1in the complement of a small neighbourhood of the boundary ofσ. If
+χϵσ is the composition ofχσ with the dilation of the plane by1/ϵ, we obtain a family of partitions of
+unitywhichareuniformlybounded, andwhose C1-normsareboundedbyaconstantmultipleof 1/ϵ.
+We now choose a Lagrangian planeΛσ which contains each stratumσ⊂Σ , and which is
+transverse toL, and letfσ denote the corresponding smoothing function. Note that the tangency
+56
+
+=== PDF PAGE 57 ===
+conditions imply that the functionsfσ andfσ′ agree to first order alongσ∩σ ′. Letfϵ denote the
+function∑χϵσfσ. The fact thatfϵσ is a family of smoothing functions follows from the partition of
+unity, and the fact that theC1-norm is bounded follows from the product rule and the observation
+that, while the norm of the gradient ofχϵσ grows like1/ϵ, it is supported in a region where the
+difference betweenfσ andf σ′ is bounded by a constant multiple ofϵ2.
+We now proceed with the global part of the argument, and thus return to the setting whereK is
+a polyhedral Lagrangian surface inR4. The first step is to globalise the choice ofL:
+Definition 4.Aconormal fibration dual toK is a smoothly varying familyLz of (affine)-linear
+Lagrangian planes inR4, parametrised byz∈K , which locally satisfies the properties from
+Definition 3.
+Lemma 8.The surfaceK admits a dual conormal fibration which, near vertex, agrees with the
+choice given by Corollary 1.
+Proof. Lemma 4 implies that the choices near the vertices may be extended to the edges. Choosing
+a normal vector field to one of the faces that meets along an edge determines matched normals,
+and the extension to the interior of the faces is then standard, as the space of Lagrangian planes
+transverse to a given one is contractible.
+The conormal fibration determines a subsetS(K) of the space ofC1-functions consisting of
+those functions which are smooth in the interior of each face, and which are smoothing functions in
+the sense of Definition 2 near each edge and vertex.
+Lemma 9.There exist smoothing functions forKof arbitrarily smallC1-norm.
+Proof. Choose a partition of unity∑αρα = 1 on K, indexed by the strata ofK, so thatρα is
+supported in the open star ofα (the union of all strata adjacent to it). Lemma 7 asserts the existence
+of smoothing functionsfα of arbitrarily smallC1-norm defined on the open star ofα. The function∑
+αραfα satisfies the desired property.
+We now arrive at the proof of the main result, which mostly consists of assembling together all
+the previous steps:
+Proof of Proposition 1.We have a neighbourhoodνK ofK in R4 in which the conormal fibresLz
+are disjoint. The statement of Lemma 6 and its proof apply verbatim to this space, replacingK by
+Σ. The existence of sufficiently many global smoothing functions is guaranteed by Lemma 9.
+As a consequence, we obtain a sequenceKi of smooth embedded Lagrangians, which are
+all isotopic toK by a piecewise smooth isotopy and converge to it, that are moreover graphs of
+differentials of smooth functions (over each other) with respect to the fibration{Lz}. This graphical
+description yields a smooth Hamiltonian path of graphical Lagrangians connectingKi toKi+1, and
+smoothing the concatenation of these paths yields the desired result.
+57
+
+=== PDF PAGE 58 ===
+B.8.1 References
+[1] M. W. Hirsch.Differential Topology. Graduate Texts in Mathematics. Springer, 1976.
+[2] D. McDuff and D. Salamon.Introduction to Symplectic Topology. Oxford Mathematical
+Monographs. Oxford University Press, third edition, 2017.
+B.9 Question 9: Joe Kileel
+Authors:Work by D. Miao, G. Lerman, J. Kileel
+Yes, such algebraic relations do exist. Assemble the various tensors{Q(αβγδ) :α,β,γ,δ∈[n]}
+intoonetensor Q∈R 3n×3n×3n×3n,thoughtofasan n×n×n×n blocktensorwherethe (α,β,γ,δ) -
+block isQ(αβγδ)∈R 3×3×3×3. LetFbe the polynomial map sending{Q(αβγδ) :α,β,γ,δ∈[n]}to
+the 5×5 minors of the four3n×27n 3 matrix flattenings ofQ. We will prove thatF satisfies the
+desired properties.
+A key point is to discover the following algebraic identity.
+Lemma 1.ConsiderQ∈R 3n×3n×3n×3n as above. It admits a Tucker tensor decomposition
+Q=C× 1 A× 2 A× 3 A× 4 A,(B.1)
+forC∈R 4×4×4×4 andA∈R 3n×4. Explicitly, we can take
+Cabcd =
+
+
+
+sgn(abcd)ifa,b,c,d∈[4]are distinct
+0otherwise,
+where sgn is parity of a permutation, andAto be the vertical concatenation[A(1);...;A (n)].
+Proof. Let [n]×[3] stand for the indices ofQ in each mode and for the row indices ofA. By
+definition of Tucker product, for all(α,i),(β,j),(γ,k),(δ,ℓ)∈[n]×[3]we have
+(C× 1 A× 2 A× 3 A× 4 A)(α,i),(β,j),(γ,k),(δ,ℓ)
+=
+∑
+a,b,c,d∈[4]
+CabcdA(α,i),aA(β,j),b A(γ,k),cA(δ,ℓ),d
+=
+∑
+a,b,c,d∈[4]distinct
+sgn(abcd)A(α)ia A(β)jb A(α)kc A(α)ℓd
+= det[A(α)(i,:);A (β)(j,:);A (γ)(k,:);A (δ)(ℓ,:)]
+=Q (αβγδ)ijkℓ =Q (α,i),(β,j),(γ,k),(δ,ℓ).
+The lemma explains why F captures algebraic relations between the tensors{Q(αβγδ) :
+α,β,γ,δ∈[n]} . Indeed, the block tensorQ has multilinear rank bounded by(4,4,4,4) due
+to the Tucker decomposition in (B.1). Therefore, all5×5minors inFvanish.
+58
+
+=== PDF PAGE 59 ===
+Below we break up the proof of the third property into two directions. The other properties are
+clear. Throughout the proof, forλ∈R n×n×n×n we letλ⊙b Q∈R 3n×3n×3n×3n denote blockwise
+scalar multiplication, i.e., the(α,β,γ,δ) -block ofλ⊙ b Q isλαβγδQ(αβγδ)∈R 3×3×3×3. Roughly
+speaking, we need to show that a blockwise scaling ofQ preserves multilinear rank if and only if
+the scaling is a rank-1 tensor off the diagonal.
+“If" DirectionThis follows easily from Lemma 1. Assumeλ∈R n×n×n×n agrees off-diagonal
+withu⊗v⊗w⊗xforu,v,w,x∈(R ∗)n and is0on the diagonal. Then
+λ⊙b Q= (u⊗v⊗w⊗x)⊙ b Q,
+because the diagonal blocks ofQ vanish. That is,Q(αααα) = 0 since each entry ofQ(αααα) is the
+determinantofamatrixwitharepeatedrow. Notethatblockwisescalarproductwitharank-1tensor
+with nonzero entries is equivalent to Tucker product with invertible matrices:
+(u⊗v⊗w⊗w)⊙ b Q=Q× 1Du×2Dv×3Dw×4Dx.
+HereD u∈R 3n×3n is the diagonal matrix triplicating the entries ofuand likewise forDv,Dw,Dx.
+Thusλ⊙bQand Qhavethesamemultilinearrank,andfromthelemma F(λαβγδQ(αβγδ) :α,β,γ,δ∈
+[n]) = 0.
+“Only If" DirectionThe converse takes more work. Letλ∈R n×n×n×n have nonzero entries
+precisely off the diagonal and assumeF(λαβγδQ(αβγδ) :α,β,γ,δ∈[n]) = 0 . We further assume
+λα111 =λ 1β11 =λ 11γ1 =λ 111δ = 1 for allα,β,γ,δ∈{2,...,n} . We reduce to this case by
+replacingλby its entrywise product with¯u⊗¯v⊗¯w⊗¯x, where
+¯uα =
+
+
+
+1forα= 1
+λ−1α111 forα∈{2,...,n},
+and ¯v,¯w,¯xare defined similarly using the second, third and fourth modes respectively. The
+replacement preserves the multilinear rank ofλ⊙b Qand whether or notλagrees off-diagonal with
+a rank-1tensor. Hence it is without loss of generality.
+Through some explicit calculations, we will prove there existsc∈R∗ such that
+•λ αβγδ =cif exactly two ofα,β,γ,δequal1
+•λ αβγδ =c 2 if exactly one ofα,β,γ,δequals1
+•λ αβγδ =c 3 if none ofα,β,γ,δequal1andα,β,γ,δare not identical.
+This will establish the “only if" direction, as settingu=v=w= (1,c,...,c) and x=
+( 1c,1,...,1) givesλαβγδ =u αvβwγxδ wheneverα,β,γ,δ are not identical. Our proof strategy is
+to examine appropriate coordinates ofF(λαβγδQ(αβγδ) :α,β,γ,δ∈[n]) = 0 in order to constrain
+λ. Equivalently, we will consider the vanishing of the determinants of certain well-chosen5×5
+59
+
+=== PDF PAGE 60 ===
+submatrices of the flattenings ofλ⊙ b Q. Write Q(1) and (λ⊙ b Q)(1) for mode-1 flattenings in
+R3n×27n3. Rows correspond to the first tensor mode and are indexed by(α,i)∈[n]×[3] , while
+columns correspond to the other modes and are indexed by((β,j),(γ,k),(δ,ℓ))∈([n]×[3])3.
+Step 1: Thefirstsubmatrixof (λ⊙b Q)(1) weconsiderhascolumnindices ((α,1),(1,3),(1,2)) ,
+((1,2),(β,2),(1,1)) , ((1,2),(β,3),(1,1)) , ((1,3),(β,3),(1,2)) , ((1,1),(β,1),(1,3)) and row
+indices(1,1),(1,2),(1,3),(α,1),(α,2), whereα,β∈{2,...,n}. Explicitly, the submatrix is
+
+
+Q(1α11)1132 Q(11β1)1221 Q(11β1)1231 Q(11β1)1332 Q(11β1)1113
+Q(1α11)2132 Q(11β1)2221 Q(11β1)2231 Q(11β1)2332 Q(11β1)2113
+Q(1α11)3132 Q(11β1)3221 Q(11β1)3231 Q(11β1)3332 Q(11β1)3113
+λαα11Q(αα11)1132 λα1β1Q(α1β1)1221 λα1β1Q(α1β1)1231 λα1β1Q(α1β1)1332 λα1β1Q(α1β1)1113
+λαα11Q(αα11)2132 λα1β1Q(α1β1)2221 λα1β1Q(α1β1)2231 λα1β1Q(α1β1)2332 λα1β1Q(α1β1)2113
+
+,
+which we abbreviate as
+
+
+∗ ∗ ∗ ∗ ∗
+∗ ∗ ∗ ∗ ∗
+∗ ∗ ∗ ∗ ∗
+λαα11∗λ α1β1∗λ α1β1∗λ α1β1∗λ α1β1∗
+λαα11∗λ α1β1∗λ α1β1∗λ α1β1∗λ α1β1∗
+
+,(B.2)
+with asterisk denoting the corresponding entry inQ(1). We view the determinant of(B.2) as a
+polynomial with respect toλ. It has degree≤2 in the variablesλαα11,λα1β1. Observe that if
+λα1β1 = 0, the bottom two rows of the matrix are linearly independent. Also ifλα1β1−λαα11 = 0,
+then (B.2) equals a5×5 submatrix of Q(1) with rows operations performed; therefore(B.2) is
+rank-deficient. It follows that the determinant of (B.2) takes the form
+sλα1β1(λα1β1−λαα11).
+Here the scales=s(A (1),A (α),A (β)) is a polynomial in theA-matrices. Due to polynomiality,s is
+nonzero Zariski-generically if we can exhibit asingleinstance of matricesA(1),A (α),A (β) where
+the determinant of(B.2) does not vanish identically for allλα1β1,λαα11. Furthermore, we just need
+an instance withα=β , as this corresponds to a specialization of the caseα̸=β . Computational
+verification with a random numerical instance ofA(1),A (α) proves the non-vanishing (see attached
+code). Recalling the standing assumptions, we deduceλα1β1 =λ αα11.
+We apply the same argument to modewise permutations ofλ⊙b QandQ, and obtain
+λπ(α1β1) =λ π(αα11) for allα,β∈{2,...,n}and permutationsπ.
+The argument goes through asπ·Q andπ·(λ⊙ b Q) have multilinear ranks bounded by(4,4,4,4)
+andπ·Q= sgn(π)Q . So(B.2)looks the same but with indices permuted and possibly a sign flip.
+We now see thatλ-entries with two 1-indices agree. Indeed, taking α=β above gives
+λπ1(α1α1) =λ π2(αα11)forall π1andπ2thatfix (αα11)and (α1α1)respectively. So,λαα11 =λ π(αα11)
+60
+
+=== PDF PAGE 61 ===
+forall π. Takingα̸=β givesλαα11 =λ π(α1β1) =λ ββ11 forall π. Together, thereexistsc∈R ∗ such
+thatc=λ π(αβ11) for allα,β∈{2,...,n}and permutationsπ.
+Step 2: Nextweconsiderthesubmatrixof (λ⊙b Q)(1)withcolumnindices ((β,1),(γ,3),(1,2)) ,
+((1,2),(β,2),(1,1)) , ((1,2),(β,3),(1,1)) , ((1,3),(β,3),(1,2)) , ((1,1),(β,1),(1,3)) and row
+indices(1,1),(1,2),(1,3),(α,1),(α,2), whereα,β,γ∈{2,...,n}. It looks like
+
+
+c∗ ∗ ∗ ∗ ∗
+c∗ ∗ ∗ ∗ ∗
+c∗ ∗ ∗ ∗ ∗
+λαβγ1∗c∗c∗c∗c∗
+λαβγ1∗c∗c∗c∗c∗
+
+,(B.3)
+whereasterisksdenotecorrespondingentriesin Q(1). Asapolynomialin candλαβγ1,thedeterminant
+of (B.3) is a scalar multiple ofc(c2−λ αβγ1). This is because the polynomial has degree≤3 , if
+c= 0 then the bottom two rows of(B.3) are linearly dependent, and ifc2 =λ αβγ1 then (B.3) is a
+5×5 submatrix ofQ(1) with row and column operations performed. The scale is a polynomial
+inA(1),A (α),A (β),A (γ). It is Zariski-generically nonzero if we exhibit one instance ofA-matrices
+such that the determinant of(B.2) does not vanish for allc,λαβγ1. Further, it suffices to find an
+instance whereα=β=γ , as all other cases specialize to this. Computational verification with
+a random numerical instance ofA(1),A (α) proves the non-vanishing. It follows thatc2 =λ αβγ1.
+Appealing to symmetry like before,c2 =λ π(αβγ1) for allα,β,γ∈{2,...,n} and permutationsπ.
+Summarizing, allλ-entries with a single1-index equalc2.
+Step 3: Considerthesubmatrixof (λ⊙Q) (1)withcolumns ((β,1),(γ,3),(δ,2)) , ((1,2),(α,2),
+(1,1)), ((1,2),(α,3),(1,1)) , ((1,3),(α,3),(1,2)) , ((1,1),(α,1),(1,3)) and rows (1,1), (1,2),
+(1,3),(α,1),(α,2), whereα,β,γ,δ∈{2,...,n}andα,δare distinct. The submatrix looks like
+
+
+c2∗ ∗ ∗ ∗ ∗
+c2∗ ∗ ∗ ∗ ∗
+c2∗ ∗ ∗ ∗ ∗
+λαβγδ∗c∗c∗c∗c∗
+λαβγδ∗c∗c∗c∗c∗
+
+.(B.4)
+The determinant of(B.4)isc(c3−λαβγδ ) multiplied by a polynomial inA(1),A (α),A (β),A (γ),A (δ).
+The most specialized case isα=β=γ . Computer verification with a random numerical
+instance proves the polynomial is not identically zero. We deduce thatc3 =λ αβγδ. By symmetry,
+c3 =λ π(αβγδ) for allα,β,γ,δ∈{2,...,n} with α,δ distinct and all permutationsπ. In other
+words,λ-entries with no1-indices and non-identical indices equalc3.
+Steps 1, 2 and 3 show thatλ takes the announced form. So,λ is rank-1 off the diagonal. This
+finishes the “only if" direction. Overall, we have proven that the5×5 minors of the3n×27n 3
+flattenings ofQgive algebraic relations on{Q(αβγδ) :α,β,γ,δ∈[n]}with the desired properties.
+B.10 Question 10: Tammy Kolda
+Authors:Johannes Brust and Tamara G. Kolda
+61
+
+=== PDF PAGE 62 ===
+Title:Fast and Accurate CP-HIFI Solution
+The system to be solved is
+[
+(Z⊗K) TSST (Z⊗K) +λ(I r⊗K)] vec(W) = (Ir⊗K) vec(B).(B.1)
+We consider several approaches for solving Equation (B.1) in the remainder of this subsection.
+We present a direct method for the symmetric linear system in Section B.10.1, using an additional
+regularization term. In Section B.10.2, we present a transformation of the symmetric system based
+on the eigendecomposition ofK. In Section B.10.4, we present an iterative method based on the
+transformed symmetric system, adding some regularization akin to the symmetric direct method. In
+Table 1 and Section B.10.5, we provide an accounting of the costs and comparison of direct and
+iterative methods.
+B.10.1 Direct Solution of UI Subproblem (Symmetric Form)
+Equation (B.1) is an indefinite symmetric linear system of sizern×rn . Since it is indefinite, we
+add a regularization term parameterized byρ >0 to ensure positive definiteness. The modified
+system is
+[FTF+λ(I r⊗K) +ρI rn] vec(W) = vec(KB),(B.2)
+whereF=S T (Z⊗K) . Observe that we have pulledK inside the vectorization on the right-hand
+side.
+To computeF, we want to avoid forming theN×nr Kronecker productZ⊗K explicitly.
+Instead, we create two special matrices:ˆK∈R q×n and ˆZ∈R q×r. Each indexℓ∈[q] corresponds
+to a known entry index that we denote as(i(ℓ)1 ,i (ℓ)2 ,...,i (ℓ)d )∈Ω. Then, for eachℓ∈[q], we let
+ˆZ(ℓ,:) =
+(
+Ad(i(ℓ)d ,:)∗···∗A k+1(i(ℓ)k+1,:)∗A k−1(i(ℓ)k−1,:)∗···∗A 1(i(ℓ)1 ,:))T,and (B.3)
+ˆK(ℓ,:) =K(i (ℓ)k ,:).(B.4)
+Here,∗representselementwisemultiplication. Inotherwords, ˆZ and ˆK representthesubsetofrows
+ofZ andK, respectively, that corresponds to the known entries ofT . Then, rowℓ ofF is given by
+F(ℓ,:) = ˆZ(ℓ,:)⊗ ˆK(ℓ,:).(B.5)
+B.10.2 Transforming the UI Subproblem
+We can exploit a factorization ofK to transform Equation (B.1) into an equivalent but potentially
+better conditioned system. Assuming we have the eigendecompositionK=UDU T, we can rewrite
+Equation (B.1) by factoring out(Ir⊗U)to obtain
+
+(Z⊗UD) TS/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+¯FT
+ST (Z⊗UD)/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+¯F
++λ(Ir⊗D)
+
+ vec(UTW/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+¯W
+) = vec(DUTB/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+¯B
+).(B.6)
+62
+
+=== PDF PAGE 63 ===
+Now we have a transformed system in the variable¯W=U TW, and we can solve forW via
+W=U ¯W after solving the system. Note that we cannot pullD into the definition of¯W because it
+is indefinite. We define¯F:=S T (Z⊗UD)∈R q×rn, which is analogous toF withK replaced
+byUD. We define¯B:=DU TB∈R n×r. Adding a regularization term as before, we obtain the
+modified system [
+¯FT ¯F+λ(I r⊗D) +ρI rn
+]
+vec( ¯W) = vec( ¯B).(B.7)
+B.10.3 Key Lemmas for PCG Solution of UI Subproblem
+Before we continue to the details of solving Equation (B.7) via PCG, we present some key lemmas
+about working with matrices where each row is a Kronecker product of rows of two other matrices.
+Theselemmasareimportantforefficientlycomputingthematrix-vectorproductsandapreconditioner
+needed for PCG. We state these generically here so they can be reused in other contexts.
+LetA∈R q×r andB∈R q×n. Define theq×rnmatrixCrow-wise as
+C(ℓ,:) =A(ℓ,:)⊗B(ℓ,:),forℓ= 1,...,q.(B.8)
+Recall that for the Kronecker product of ann-vector and anr-vector, or for the vectorization of an
+n×r matrix, there is a correspondence betweenk∈[rn] and the pair(i,j) withi∈[n] andj∈[r]
+such thatk=i+ (j−1)n . For the Kronecker product, this meansCℓk =B ℓiAℓj. For a vectorized
+matrix, we have(vec(X))k =X ij.
+Lemma 1 shows how to compute the matrix-vector productCx efficiently. This would normally
+costO(qrn) if we formedC explicitly. However, using the structure ofC, we can compute it using
+onlyO(q(r+n)) operations. Moreover, we avoid formingC explicitly, which reduces the memory
+fromO(qrn)toO(q(r+n)).
+Lemma 1.Given the setup in Equation(B.8), letX∈R n×r be a matrix and definex= vec(X) .
+Then we have
+Cx= (A∗BX)1 r.
+Here1r denotes ther-vector of all ones.
+Proof.For allℓ= 1,...,qwe have
+(Cx)ℓ =
+rn∑
+k=1
+Cℓkxk =
+r∑
+j=1
+n∑
+i=1
+BℓiXijAℓj =
+r∑
+j=1
+(BX)ℓjAℓj.
+Lemma 2 shows how to compute the matrix-vector productCTv without formingC explicitly.
+The cost is unchanged atO(qrn), but the memory is reduced fromO(qrn)toO(q(r+n)).
+Lemma 2.Given the setup in Equation(B.8), letv∈Rq. Then we have
+CTv= vec(B T diag(v)A).
+63
+
+=== PDF PAGE 64 ===
+Proof.Definek=i+ (j−1)nfori= 1,...,nandj= 1,...,r. Then we have
+(CTv)k =
+q∑
+ℓ=1
+Cℓkvℓ =
+q∑
+ℓ=1
+BℓiAℓjvℓ = (BT diag(v)A)ij =(vec(BT diag(v)A))k.
+Lemma 3 shows how to compute the diagonal ofCTC efficiently. We reduce the computation
+fromO(qr2n2) toO(q(r2 +n 2)) operations. Again, we avoid formingC explicitly, which reduces
+the memory fromO(qrn)toO(q(r+n)).
+Lemma 3.Given the setup in Equation(B.8). Then
+diag(CTC) = vec((B∗B) T (A∗A) ).
+Proof.Definek=i+ (j−1)nfori= 1,...,nandj= 1,...,r. Then we have
+(CTC)kk =
+q∑
+ℓ=1
+C2ℓk =
+q∑
+ℓ=1
+B2ℓiA2ℓj
+=
+[
+(B∗B) T (A∗A) ]
+ij
+=
+[
+vec
+(
+(B∗B) T (A∗A) )]
+k
+.
+We apply these results in the next section.
+B.10.4 PCG Solution of Transformed UI Subproblem
+We can form¯F similarly to how we formedF. We defineH=UD∈R n×n and ˆH∈R q×n such
+that ˆH(ℓ,:) =H(i (ℓ)k ,:)for eachℓ∈[q]. Then, for eachℓ∈[q], we let
+¯F(ℓ,:) = ˆZ(ℓ,:)⊗ ˆH(ℓ,:).(B.9)
+Letx∈R rnbeanarbitraryvector,andlet X∈R n×rbeitsmatrixrepresentationsothat vec(X) =x .
+From Lemmas 1 and 2 in Section B.10.3, we can compute¯FT ¯Fxas
+vec
+(
+ˆHT diag(( ˆZ∗ ˆHX)1r) ˆZ).
+Then, we can compute the matrix-vector products for the conjugate gradient iterations without
+forming any Kronecker products using
+(
+¯FT ¯F+λ(I r⊗D) +ρI rn
+)
+x= vec
+(
+ˆHT diag(( ˆZ∗ ˆHX)1r) ˆZ+λDX+ρX ).(B.10)
+We propose a diagonal preconditioner of the form
+¯D= diag(diag( ¯FT ¯F)) +λ(I r⊗D) +ρI rn.
+Observe that ¯d:= diag( ¯D)is easy to compute since
+¯d= diag
+(
+diag( ¯FT ¯F)) +λ(I r⊗D) +ρI rn
+)
+= diag( ¯FT ¯F) +λ(1 r⊗diag(D)) +ρ1 rn
+= vec
+(
+( ˆH∗ ˆH)T ( ˆZ∗ ˆZ)) +λ(1r⊗diag(D)) +ρ1 rn. (B.11)
+The last step comes from Lemma 3 in Section B.10.3.
+64
+
+=== PDF PAGE 65 ===
+B.10.5 Comparison of Costs
+A comparison of the direct solution of the original symmetric problem Equation (B.2) and PCG
+iterative solutions of the transformed problem Equation (B.7) are shown in Table 1. For PCG, we let
+p denote the number of iterations needed for convergence. Recall thatd is the order of the tensor,n
+isthesizeofmode k,risthetargetrank,and q isthenumberofknownentries. Ingeneral,wedonot
+make assumptions about the relative sizes ofnandr. We do assume, however, thatd<n,r≪q .
+Because we are working with an incomplete tensor, the MTTKRP is relatively cheap and never
+dominates the cost.
+Table 1: Comparison of costs to solve the mode-k unaligned infinite-dimensional subproblem
+Equation(B.1)ofsize nr×nr wherenisthesizeofmode kandristhetargettensordecomposition
+rank. The variableq is the number of known entries in the observed tensorT . For the PCG iterative
+method,pis the number of iterations.
+Description Direct Symmetric PCG Iterative
+FactorizeK=U DU T one-time cost! — O(n3)
+Compute ˆZand MTTKRPB:=TZO(qrd)O(qrd)
+FormF(andG) orH O(qrn) O(n2)
+Form matrix for linear solveO(qr 2n2)—
+Form right-hand side O(n2r) O(n2r)
+Form preconditioner (¯d) —O(qn 2 +qr 2)
+Solve system O(r3n3) O(pnqr)
+RecoverW—O(n 2r)
+Total cost O(qn2r2 +n 3r3) O(qn2 +qr 2 +qnrp)
+StorageO(qnr+r 2n2)O(qn+qr)
+Factorizing the kernel matrixK for the transformed systemThe eigendecomposition ofK
+costsO(n3) flops. We stress once again that this is only doneone timebefore the outermost
+alternating optimization iterations begin. In the methods we compare here, this is needed only for
+the PCG iterative method.
+Shared costs of all methodsThe q×r matrix ˆZ defined in Equation (B.3) is used by both
+methods. Likewise, then×r MTTKRPB=TZ is used by all methods. The cost to computeˆZ
+isO(qrd). ComputingB is an MTTKRP with an incomplete tensor (Ballard and Kolda,Tensor
+Decompositions for Data Science, Cambridge University Press, 2025, with PDF available freely
+online). This would normally costO(qrd) operations, but we can useˆZ to reduce the cost toO(qr)
+operations.
+65
+
+=== PDF PAGE 66 ===
+Direct solve of symmetric regularized systemWe first analyze the cost to form and solve
+the system as discussed in Section B.10.1. We have to explicitly formF to form the system in
+Equation (B.2). The cost to compute theq×rn matrixF isO(qrn) and requiresO(qrn) storage.
+Forming thern×rn matrixFTF+λ(I r⊗K) +ρI rn is dominated by the cost to computeFTF,
+which costsO(qr2n2) operations. We also have to compute the right-hand sidevec(KB), which
+costsO(n2r) operations. Finally, using a direct method such as Cholesky to solve the system costs
+O((rn)3) operations. The storage is either dominated by storingF or the system matrix, which is
+O(rnq+r 2n2).
+PCG iterative solve of transformed systemWe now analyze the cost of using PCG to solve
+the transformed system Equation (B.7) as discussed in Section B.10.4. The right-hand side
+vec( ¯B) = vec(DUTB) can be computed at a cost ofO(n2r) operations. We first have to compute
+then×n matrixH:=UD ,whichcosts O(n2)operations. Formingthediagonalpreconditioner,the
+rn-vector ¯d in Equation (B.11), costsO(qn2 +qr 2) operations. We never form¯F explicitly, which
+saves both computation and storage. Each matrix-vector product is computed as in Equation (B.10)
+at a cost ofO(qnr) operations. Each preconditioner application costsO(rn) operations. Assuming
+that PCG converges inp iterations, the total cost for the PCG iterations isO(pqnr) operations.
+Finally, after solving for¯W, we have to recoverW=U ¯W, which costsO(n2r) operations. The
+storage needed for PCG is dominated by storingˆZand ˆH, which isO(qn+qr).
+Summary and ComparisonThe direct method is cubic in the size of the unknown matrixW.
+In contrast, the PCG iterative method has a cost that is orders of magnitude lower, depending on
+the number of iterationspneeded for convergence and the relative sizes ofn,r, andp. In general,
+we expect the problem to be well conditioned so thatp is not too large. The PCG method also has
+significantly lower storage requirements. Assumingr <n<rn<q , we haveqrn storage for the
+direct methods versusqnstorage for PCG.
+66

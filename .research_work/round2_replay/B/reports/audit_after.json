@@ -1,0 +1,112 @@
+{
+  "audit_kind": "independent_adversarial_economic_reproduction",
+  "all_market_inputs_synthetic": true,
+  "historical_portfolio_tested": false,
+  "executed_at_utc": "2026-11-13T12:00:17.738214+00:00",
+  "module_sha256": "79efa44f5b15eede622673b440d877c6384971e010b842abcbb3a840da36abed",
+  "cases": [
+    {
+      "id": "A01_trade_with_unknown_fraction",
+      "economic_requirement": "An unvalued material claim must block strategy trading",
+      "before": {
+        "cash": "100",
+        "positions": {
+          "parent": "100",
+          "child": "12"
+        },
+        "valuation": {
+          "blocked": "IncompleteValuation",
+          "message": "Incomplete NAV: claim:spin:cash_in_lieu"
+        }
+      },
+      "attempt": {
+        "status": "rejected",
+        "exception": "IncompleteValuation",
+        "message": "Incomplete NAV: claim:spin:cash_in_lieu",
+        "state_unchanged": true,
+        "after": {
+          "cash": "100",
+          "positions": {
+            "parent": "100",
+            "child": "12"
+          },
+          "valuation": {
+            "blocked": "IncompleteValuation",
+            "message": "Incomplete NAV: claim:spin:cash_in_lieu"
+          }
+        }
+      }
+    },
+    {
+      "id": "A02_dividend_cum_mark_double_count",
+      "economic_requirement": "A mark explicitly including a detached dividend must be rejected",
+      "attempt": {
+        "status": "rejected",
+        "exception": "PriceBasisError",
+        "message": "Ambiguous cum-right quote after a separation; identify the event",
+        "state_unchanged": true,
+        "after": {
+          "cash": "0",
+          "positions": {
+            "parent": "10"
+          },
+          "valuation": {
+            "blocked": "IncompleteValuation",
+            "message": "Incomplete NAV: mark:parent"
+          }
+        }
+      }
+    },
+    {
+      "id": "A03_ex_buyer_inherits_stale_cum_mark",
+      "economic_requirement": "An ex-date buyer must not inherit the old cum-dividend valuation",
+      "attempt": {
+        "status": "rejected",
+        "exception": "IncompleteValuation",
+        "message": "Incomplete NAV: mark:parent",
+        "state_unchanged": true,
+        "after": {
+          "cash": "100",
+          "positions": {
+            "parent": "0"
+          },
+          "valuation": {
+            "total": "100",
+            "known_subtotal": "100",
+            "unknown_components": []
+          }
+        }
+      }
+    },
+    {
+      "id": "A04_pre_split_nominal_price_reintroduced",
+      "economic_requirement": "Pre-split nominal quotes cannot revalue post-split shares without conversion",
+      "before": {
+        "cash": "0",
+        "positions": {
+          "parent": "20"
+        },
+        "valuation": {
+          "blocked": "IncompleteValuation",
+          "message": "Incomplete NAV: stale_mark:parent"
+        }
+      },
+      "attempt": {
+        "status": "rejected",
+        "exception": "PriceBasisError",
+        "message": "Quote precedes the latest unit/right change",
+        "state_unchanged": true,
+        "after": {
+          "cash": "0",
+          "positions": {
+            "parent": "20"
+          },
+          "valuation": {
+            "blocked": "IncompleteValuation",
+            "message": "Incomplete NAV: stale_mark:parent"
+          }
+        }
+      }
+    }
+  ]
+}

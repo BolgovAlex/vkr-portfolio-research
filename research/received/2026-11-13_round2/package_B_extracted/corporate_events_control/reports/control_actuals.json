@@ -1,0 +1,1362 @@
+{
+  "executed_at_utc": "2026-11-13T12:04:04.496344+00:00",
+  "python_version": "3.12.14",
+  "data_kind": "synthetic",
+  "purpose": "Actual execution logging of the existing eight controls, not a new oracle",
+  "expected_values_source": "Unchanged frozen fixtures/control_cases.json and original test arguments",
+  "oracle_sha256": "6ecd243daef7c4822cf09a74deed881e88176fe20d69219fdb925e5aad700d40",
+  "executed_source_sha256": {
+    "corporate_events.py": "79efa44f5b15eede622673b440d877c6384971e010b842abcbb3a840da36abed",
+    "tests/test_control_cases.py": "d4765a47996d58ec3af3b3513a65ca84f5b2977068339c7cfe19980006f3691b",
+    "control_results.py": "18f79a470e3bde0a88f6ec6de4642e59dd9646665706b8c2790d2ee2c225a177"
+  },
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "case_id": "C01_nominal_split",
+      "test": "__main__.RecordingControls.test_01_split_nominal_preserves_value_and_cash",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": null,
+          "last_action_stage": null,
+          "expected_nav_argument_from_original_test": "1050",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1050",
+            "known_subtotal": "1050",
+            "unknown_components": []
+          },
+          "actual_cash": "50",
+          "actual_positions": {
+            "SYN-A": "10"
+          },
+          "actual_sellable": {
+            "SYN-A": "10"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "100",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C01_nominal_split",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 0,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "SPLIT-C01",
+          "last_action_stage": "split",
+          "expected_nav_argument_from_original_test": "1050",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1050",
+            "known_subtotal": "1050",
+            "unknown_components": []
+          },
+          "actual_cash": "50",
+          "actual_positions": {
+            "SYN-A": "20"
+          },
+          "actual_sellable": {
+            "SYN-A": "20"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "50",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C01_nominal_split",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": false,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "C02_normalized_split",
+      "test": "__main__.RecordingControls.test_02_same_split_in_normalized_units_preserves_coordinates",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": null,
+          "last_action_stage": null,
+          "expected_nav_argument_from_original_test": "1050",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1050",
+            "known_subtotal": "1050",
+            "unknown_components": []
+          },
+          "actual_cash": "50",
+          "actual_positions": {
+            "SYN-A": "20"
+          },
+          "actual_sellable": {
+            "SYN-A": "20"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "2"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "50",
+              "basis": "normalized",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C02_normalized_split",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 0,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "SPLIT-C02",
+          "last_action_stage": "split",
+          "expected_nav_argument_from_original_test": "1050",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1050",
+            "known_subtotal": "1050",
+            "unknown_components": []
+          },
+          "actual_cash": "50",
+          "actual_positions": {
+            "SYN-A": "20"
+          },
+          "actual_sellable": {
+            "SYN-A": "20"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "50",
+              "basis": "normalized",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C02_normalized_split",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": false,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "C03_duplicate_split",
+      "test": "__main__.RecordingControls.test_03_duplicate_split_cannot_multiply_quantity_again",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "SPLIT-C03",
+          "last_action_stage": "split",
+          "expected_nav_argument_from_original_test": "1050",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1050",
+            "known_subtotal": "1050",
+            "unknown_components": []
+          },
+          "actual_cash": "50",
+          "actual_positions": {
+            "SYN-A": "20"
+          },
+          "actual_sellable": {
+            "SYN-A": "20"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "50",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C01_nominal_split",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": false,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "SPLIT-C03",
+          "last_action_stage": "split",
+          "expected_nav_argument_from_original_test": "1050",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1050",
+            "known_subtotal": "1050",
+            "unknown_components": []
+          },
+          "actual_cash": "50",
+          "actual_positions": {
+            "SYN-A": "20"
+          },
+          "actual_sellable": {
+            "SYN-A": "20"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "50",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C01_nominal_split",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": false,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "C04_dividend_payment_reinvestment",
+      "test": "__main__.RecordingControls.test_04_dividend_is_claim_then_cash_then_separate_reinvestment",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": null,
+          "last_action_stage": null,
+          "expected_nav_argument_from_original_test": "1000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1000",
+            "known_subtotal": "1000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-A": "10"
+          },
+          "actual_sellable": {
+            "SYN-A": "10"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "100",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C04_dividend_payment_reinvestment",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 0,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "DIVIDEND-C04",
+          "last_action_stage": "dividend_entitlement",
+          "expected_nav_argument_from_original_test": null,
+          "expected_known_subtotal_argument_from_original_test": "100",
+          "actual_valuation": {
+            "total": null,
+            "known_subtotal": "100",
+            "unknown_components": [
+              "mark:SYN-A"
+            ]
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-A": "10"
+          },
+          "actual_sellable": {
+            "SYN-A": "10"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {},
+          "actual_claims": {
+            "DIVIDEND-CLAIM-C04": {
+              "claim_id": "DIVIDEND-CLAIM-C04",
+              "kind": "cash_dividend",
+              "amount": "100",
+              "pay_date": "2020-01-06",
+              "underlying_id": "SYN-A",
+              "underlying_quantity": "10",
+              "source_event_id": "DIVIDEND-C04",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C04_dividend_payment_reinvestment",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              }
+            }
+          },
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 3,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 20,
+            "sequence": 0
+          },
+          "last_event_id": "EX-MARK-C04",
+          "last_action_stage": "mark",
+          "expected_nav_argument_from_original_test": "1000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1000",
+            "known_subtotal": "1000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-A": "10"
+          },
+          "actual_sellable": {
+            "SYN-A": "10"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "90",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C04_dividend_payment_reinvestment",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {
+            "DIVIDEND-CLAIM-C04": {
+              "claim_id": "DIVIDEND-CLAIM-C04",
+              "kind": "cash_dividend",
+              "amount": "100",
+              "pay_date": "2020-01-06",
+              "underlying_id": "SYN-A",
+              "underlying_quantity": "10",
+              "source_event_id": "DIVIDEND-C04",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C04_dividend_payment_reinvestment",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              }
+            }
+          },
+          "successful_journal_entry_count": 2,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 4,
+          "last_moment": {
+            "day": "2020-01-06",
+            "phase": 40,
+            "sequence": 0
+          },
+          "last_event_id": "PAY-C04",
+          "last_action_stage": "payment",
+          "expected_nav_argument_from_original_test": "1000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "1000",
+            "known_subtotal": "1000",
+            "unknown_components": []
+          },
+          "actual_cash": "100",
+          "actual_positions": {
+            "SYN-A": "10"
+          },
+          "actual_sellable": {
+            "SYN-A": "10"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "90",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C04_dividend_payment_reinvestment",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 3,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 5,
+          "last_moment": {
+            "day": "2020-01-07",
+            "phase": 30,
+            "sequence": 0
+          },
+          "last_event_id": "REINVEST-C04",
+          "last_action_stage": "trade",
+          "expected_nav_argument_from_original_test": "999",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "999",
+            "known_subtotal": "999",
+            "unknown_components": []
+          },
+          "actual_cash": "9",
+          "actual_positions": {
+            "SYN-A": "11"
+          },
+          "actual_sellable": {
+            "SYN-A": "11"
+          },
+          "actual_unit_scales": {
+            "SYN-A": "1"
+          },
+          "actual_marks": {
+            "SYN-A": {
+              "value": "90",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C04_dividend_payment_reinvestment",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 4,
+          "nav_assertion_passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "C05_external_distribution",
+      "test": "__main__.RecordingControls.test_05_external_distribution_preserves_parent_and_total_value",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": null,
+          "last_action_stage": null,
+          "expected_nav_argument_from_original_test": "4000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "4000",
+            "known_subtotal": "4000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "80"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "80"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "50",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": true,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 0,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "SPIN-C05",
+          "last_action_stage": "ex_separation",
+          "expected_nav_argument_from_original_test": "4000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "4000",
+            "known_subtotal": "4000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "10"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "0"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "45",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            },
+            "SYN-CHILD": {
+              "value": "40",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "C06_fraction_unknown_cash",
+      "test": "__main__.RecordingControls.test_06_fraction_remains_unknown_until_independent_cash_confirmation",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": null,
+          "last_action_stage": null,
+          "expected_nav_argument_from_original_test": "5000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "5000",
+            "known_subtotal": "5000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "100"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "100"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "50",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": true,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 0,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "SPIN-C06",
+          "last_action_stage": "ex_separation",
+          "expected_nav_argument_from_original_test": null,
+          "expected_known_subtotal_argument_from_original_test": "4980",
+          "actual_valuation": {
+            "total": null,
+            "known_subtotal": "4980",
+            "unknown_components": [
+              "claim:FRACTION-SPIN-C06"
+            ]
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "100",
+            "SYN-CHILD": "12"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "100",
+            "SYN-CHILD": "0"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "45",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            },
+            "SYN-CHILD": {
+              "value": "40",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {
+            "FRACTION-SPIN-C06": {
+              "claim_id": "FRACTION-SPIN-C06",
+              "kind": "cash_in_lieu",
+              "amount": null,
+              "pay_date": null,
+              "underlying_id": "SYN-CHILD",
+              "underlying_quantity": "0.500",
+              "source_event_id": "SPIN-C06",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              }
+            }
+          },
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 3,
+          "last_moment": {
+            "day": "2020-01-03",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "CONFIRM-C06",
+          "last_action_stage": "claim_confirmation",
+          "expected_nav_argument_from_original_test": "5000",
+          "expected_known_subtotal_argument_from_original_test": "5000",
+          "actual_valuation": {
+            "total": "5000",
+            "known_subtotal": "5000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "100",
+            "SYN-CHILD": "12"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "100",
+            "SYN-CHILD": "0"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "45",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            },
+            "SYN-CHILD": {
+              "value": "40",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {
+            "FRACTION-SPIN-C06": {
+              "claim_id": "FRACTION-SPIN-C06",
+              "kind": "cash_in_lieu",
+              "amount": "20",
+              "pay_date": "2020-01-06",
+              "underlying_id": "SYN-CHILD",
+              "underlying_quantity": "0.500",
+              "source_event_id": "SPIN-C06",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              }
+            }
+          },
+          "successful_journal_entry_count": 2,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 4,
+          "last_moment": {
+            "day": "2020-01-06",
+            "phase": 40,
+            "sequence": 0
+          },
+          "last_event_id": "PAY-C06",
+          "last_action_stage": "payment",
+          "expected_nav_argument_from_original_test": "5000",
+          "expected_known_subtotal_argument_from_original_test": "5000",
+          "actual_valuation": {
+            "total": "5000",
+            "known_subtotal": "5000",
+            "unknown_components": []
+          },
+          "actual_cash": "20",
+          "actual_positions": {
+            "SYN-PARENT": "100",
+            "SYN-CHILD": "12"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "100",
+            "SYN-CHILD": "0"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "45",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            },
+            "SYN-CHILD": {
+              "value": "40",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C06_fraction_unknown_cash",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 3,
+          "nav_assertion_passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "C07_external_security_locked",
+      "test": "__main__.RecordingControls.test_07_external_locked_position_is_valued_but_cannot_be_sold",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": null,
+          "last_action_stage": null,
+          "expected_nav_argument_from_original_test": "4000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "4000",
+            "known_subtotal": "4000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "80"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "80"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "50",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": true,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 0,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-02",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "SPIN-C07",
+          "last_action_stage": "ex_separation",
+          "expected_nav_argument_from_original_test": "4000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "4000",
+            "known_subtotal": "4000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "10"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "0"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "45",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            },
+            "SYN-CHILD": {
+              "value": "40",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 1,
+          "nav_assertion_passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "C08_permitted_sale_with_fee",
+      "test": "__main__.RecordingControls.test_08_release_then_sale_of_external_security_charges_fee_once",
+      "status": "passed",
+      "snapshots": [
+        {
+          "checkpoint": 1,
+          "last_moment": {
+            "day": "2020-01-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": null,
+          "last_action_stage": null,
+          "expected_nav_argument_from_original_test": "4000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "4000",
+            "known_subtotal": "4000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "80"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "80"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "50",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": true,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 0,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 2,
+          "last_moment": {
+            "day": "2020-01-03",
+            "phase": 10,
+            "sequence": 0
+          },
+          "last_event_id": "DELIVERY-C08",
+          "last_action_stage": "delivery_release",
+          "expected_nav_argument_from_original_test": "4000",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "4000",
+            "known_subtotal": "4000",
+            "unknown_components": []
+          },
+          "actual_cash": "0",
+          "actual_positions": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "10"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "10"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "45",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            },
+            "SYN-CHILD": {
+              "value": "40",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 2,
+          "nav_assertion_passed": true
+        },
+        {
+          "checkpoint": 3,
+          "last_moment": {
+            "day": "2020-01-03",
+            "phase": 30,
+            "sequence": 0
+          },
+          "last_event_id": "SALE-C08",
+          "last_action_stage": "trade",
+          "expected_nav_argument_from_original_test": "3998",
+          "expected_known_subtotal_argument_from_original_test": null,
+          "actual_valuation": {
+            "total": "3998",
+            "known_subtotal": "3998",
+            "unknown_components": []
+          },
+          "actual_cash": "398",
+          "actual_positions": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "0"
+          },
+          "actual_sellable": {
+            "SYN-PARENT": "80",
+            "SYN-CHILD": "0"
+          },
+          "actual_unit_scales": {
+            "SYN-PARENT": "1",
+            "SYN-CHILD": "1"
+          },
+          "actual_marks": {
+            "SYN-PARENT": {
+              "value": "45",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            },
+            "SYN-CHILD": {
+              "value": "40",
+              "basis": "nominal",
+              "evidence": {
+                "status": "synthetic",
+                "source": "synthetic-control-fixture:C05_external_distribution",
+                "available_at": {
+                  "day": "2020-01-01",
+                  "phase": 10,
+                  "sequence": 0
+                }
+              },
+              "includes_rights": false,
+              "executable": true,
+              "observed_at": null,
+              "included_event_ids": []
+            }
+          },
+          "actual_claims": {},
+          "successful_journal_entry_count": 3,
+          "nav_assertion_passed": true
+        }
+      ]
+    }
+  ],
+  "test_log": "test_01_split_nominal_preserves_value_and_cash (__main__.RecordingControls.test_01_split_nominal_preserves_value_and_cash) ... ok\ntest_02_same_split_in_normalized_units_preserves_coordinates (__main__.RecordingControls.test_02_same_split_in_normalized_units_preserves_coordinates) ... ok\ntest_03_duplicate_split_cannot_multiply_quantity_again (__main__.RecordingControls.test_03_duplicate_split_cannot_multiply_quantity_again) ... ok\ntest_04_dividend_is_claim_then_cash_then_separate_reinvestment (__main__.RecordingControls.test_04_dividend_is_claim_then_cash_then_separate_reinvestment) ... ok\ntest_05_external_distribution_preserves_parent_and_total_value (__main__.RecordingControls.test_05_external_distribution_preserves_parent_and_total_value) ... ok\ntest_06_fraction_remains_unknown_until_independent_cash_confirmation (__main__.RecordingControls.test_06_fraction_remains_unknown_until_independent_cash_confirmation) ... ok\ntest_07_external_locked_position_is_valued_but_cannot_be_sold (__main__.RecordingControls.test_07_external_locked_position_is_valued_but_cannot_be_sold) ... ok\ntest_08_release_then_sale_of_external_security_charges_fee_once (__main__.RecordingControls.test_08_release_then_sale_of_external_security_charges_fee_once) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.014s\n\nOK\n",
+  "historical_strategy_executed": false
+}

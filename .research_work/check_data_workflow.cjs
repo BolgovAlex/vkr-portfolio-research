@@ -1,0 +1,20 @@
+const fs=require('fs');const path=require('path');const {pathToFileURL}=require('url');const {chromium}=require('playwright');
+(async()=>{
+ const file=path.resolve('VKR_data_and_agent_workflow_2026-11-12.html');const dir=path.resolve('.research_work/preview_data');fs.mkdirSync(dir,{recursive:true});
+ const browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage({viewport:{width:1320,height:1080},deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.route('https://**/*',r=>r.abort());await page.goto(pathToFileURL(file).href);
+ await page.screenshot({path:path.join(dir,'overview.png')});
+ const links=await page.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+ const brokenLocal=links.filter(x=>!/^https?:|^#/.test(x)&&!fs.existsSync(path.resolve(path.dirname(file),decodeURIComponent(x))));
+ const brokenAnchors=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].map(a=>a.hash.slice(1)).filter(id=>!document.getElementById(id)));
+ const desktopOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ await page.locator('#verified').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'data.png')});
+ await page.locator('#workflow').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'workflow.png')});
+ await page.locator('#expand').click();const cards=await page.locator('details[open]').count();
+ await page.locator('#paper-P4').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'paper.png')});
+ await page.locator('#collapse').click();const allClosed=await page.locator('details[open]').count()===0;
+ await page.setViewportSize({width:390,height:844});await page.goto(pathToFileURL(file).href);await page.screenshot({path:path.join(dir,'mobile.png')});
+ const mobileOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ const check={cards,allClosed,brokenLocal,brokenAnchors,desktopOverflow,mobileOverflow,errors};fs.writeFileSync(path.join(dir,'checks.json'),JSON.stringify(check,null,2));console.log(JSON.stringify(check));
+ await browser.close();if(cards!==7||!allClosed||brokenLocal.length||brokenAnchors.length||desktopOverflow||mobileOverflow||errors.length)process.exit(1);
+})().catch(e=>{console.error(e);process.exit(1)});

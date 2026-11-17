@@ -1,0 +1,77 @@
+{
+  "id": "first-stock-experiment-draft",
+  "status": "Первый исследовательский запуск не допущен; технические компоненты воспроизведены, следующий шаг I1/I2",
+  "dataset": "../data/pilot_us_stocks/",
+  "universe": {
+    "status": "proposed fixed universe for first controlled experiment, not supervisor-approved",
+    "selection_date": "2026-11-12",
+    "selection_basis": "two illustrative existing stocks in each of six broad groups; no strategy performance was used; retrospective survivor selection remains",
+    "tickers": [
+      "AAPL",
+      "MSFT",
+      "JPM",
+      "BAC",
+      "XOM",
+      "CVX",
+      "JNJ",
+      "PFE",
+      "KO",
+      "WMT",
+      "CAT",
+      "DE"
+    ],
+    "groups": {
+      "AAPL": "технологии",
+      "MSFT": "технологии",
+      "JPM": "банки",
+      "BAC": "банки",
+      "XOM": "энергетика",
+      "CVX": "энергетика",
+      "JNJ": "здравоохранение",
+      "PFE": "здравоохранение",
+      "KO": "потребительские компании",
+      "WMT": "потребительские компании",
+      "CAT": "промышленность",
+      "DE": "промышленность"
+    },
+    "group_note": "manual broad grouping for pilot, not historical GICS or a point-in-time classification dataset",
+    "date_from": "2007-01-03",
+    "date_to": "2025-12-31",
+    "currency": "USD",
+    "etf_allocation": "none in first experiment; optional small index ETF sleeve later",
+    "disallowed_claim": "does not represent all equities or an unbiased historical stock-selection strategy"
+  },
+  "main_question": "Добавляет ли простой ML-прогноз пользу к Kelly после одинаковых расходов в фиксированной совокупности отдельных акций?",
+  "first_models": [
+    "равные веса",
+    "Kelly с историческим прогнозом",
+    "Kelly с Ridge либо Elastic Net"
+  ],
+  "later_comparators": [
+    "Markowitz",
+    "порог ребалансировки и поправка на неопределенность"
+  ],
+  "frequency": "месячные решения, дневные исходные ряды",
+  "proposed_split": {
+    "initial_training": "2007-2013",
+    "development": "2014-2021",
+    "final": "2022-2025",
+    "status": "предложение, не утверждено; файлы полного периода не изолированы"
+  },
+  "before_strategy_run": [
+    "зафиксировать правила корпоративных событий и режим цены/полной доходности",
+    "проверить ручную бухгалтерию и отсутствие двойного учета дивидендов",
+    "зафиксировать состав, ограничения, параметры, расходы и временные границы",
+    "выдать разработке только допустимый период",
+    "описать цель сравнения как условную по выбранным компаниям",
+    "не применять PFE 1054:1000 как буквальный сплит без проверки распределения VTRS",
+    "согласовать базу единиц AAPL: provider OHLC/дивиденды/количество акций",
+    "сохранить Markowitz и отдельно проверить осуществимость годового VaR"
+  ],
+  "event_cases": "../data/moex_event_cases/",
+  "event_case_limit": "отдельные проверки обработки, не активы долларового портфеля",
+  "hse_access": "Студент сообщил об отправке заявки WIND на вс-ср, 15-18 ноября по контексту, по 2 часа. Предоставление доступа, API и покрытие событий не подтверждены.",
+  "time_series_followup": "time_series_research.json; новые методы пока предложения",
+  "latest_protocol_review": "reviews/2026-11-13_package_review.json",
+  "latest_roadmap": "roadmap_iterations.json"
+}

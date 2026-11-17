@@ -1,0 +1,214 @@
+[
+  {
+    "id": "alpha_ibm_compact",
+    "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=IBM&apikey=demo",
+    "http_status": 200,
+    "content_type": "application/json",
+    "bytes": 21300,
+    "sha256": "c451e9244aeed7772e07ea6d0c9420f4636fba89141136c9bf493f1d24ede87b",
+    "top_level_type": "dict",
+    "rows": 100,
+    "min_date": "2026-06-24",
+    "max_date": "2026-11-12",
+    "fields": [
+      "1. open",
+      "2. high",
+      "3. low",
+      "4. close",
+      "5. volume"
+    ]
+  },
+  {
+    "id": "eodhd_aapl",
+    "url": "https://eodhd.com/api/eod/AAPL.US?api_token=demo&from=1990-01-01&to=2026-11-12&fmt=json",
+    "http_status": 200,
+    "content_type": "application/json",
+    "bytes": 1148357,
+    "sha256": "2cda86951143876e408ce655e0722431e2310beecb1262e70f0031b77e3d75ef",
+    "top_level_type": "list",
+    "rows": 9285,
+    "fields": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "adjusted_close",
+      "volume"
+    ],
+    "min_date": "1990-01-02",
+    "max_date": "2026-11-12",
+    "split_check": [
+      {
+        "date": "2020-08-28",
+        "open": 504.05,
+        "high": 505.77,
+        "low": 498.31,
+        "close": 499.23,
+        "adjusted_close": 120.8638,
+        "volume": 187629916
+      },
+      {
+        "date": "2020-08-31",
+        "open": 127.58,
+        "high": 131,
+        "low": 126,
+        "close": 129.04,
+        "adjusted_close": 124.9626,
+        "volume": 225702688
+      }
+    ]
+  },
+  {
+    "id": "stooq_aapl",
+    "url": "https://stooq.com/q/d/l/?s=aapl.us&i=d",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 796,
+    "sha256": "3b4e4d31ece092479a090b4b7fa469d07842e183cc5b057a4facdd6f0d954f18",
+    "min_date": null,
+    "max_date": null,
+    "split_check": [],
+    "valid_dataset": false,
+    "parser_note": "HTTP 200 body was HTML JavaScript challenge. csv.DictReader parsing is invalid; no stock data downloaded.",
+    "invalid_parser_rows": 2,
+    "invalid_parser_fields": [
+      "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex",
+      "nofollow\"></head><body><noscript>This site requires JavaScript to verify your browser. Please enable JavaScript and reload.</noscript><script nonce=\"nc5tHYYLllwn7J8vWrfnUQ\">",
+      null
+    ],
+    "verified_price_rows": 0
+  },
+  {
+    "id": "sec_aapl_shares",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/dei/EntityCommonStockSharesOutstanding.json",
+    "http_status": 200,
+    "content_type": "application/json",
+    "bytes": 10773,
+    "sha256": "b9e94b876150fa492e74a856d9a091444eb41789a4637846c5f547869b4697c4",
+    "top_level_type": "dict",
+    "rows": 71,
+    "fields": [
+      "end",
+      "val",
+      "accn",
+      "fy",
+      "fp",
+      "form",
+      "filed",
+      "frame"
+    ],
+    "min_date": "2009-06-27",
+    "max_date": "2026-10-23"
+  },
+  {
+    "id": "tiingo_tickers",
+    "url": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip",
+    "http_status": 200,
+    "content_type": "binary/octet-stream",
+    "bytes": 807566,
+    "sha256": "0ea25837a9ffcdc0028ab10f0557d70982955601eb2e83373fb9a8f1ff69074c",
+    "archive_files": [
+      "supported_tickers.csv"
+    ],
+    "rows": 109280,
+    "fields": [
+      "ticker",
+      "exchange",
+      "assetType",
+      "priceCurrency",
+      "startDate",
+      "endDate"
+    ],
+    "critical_tickers": [
+      {
+        "ticker": "AAPL",
+        "exchange": "NASDAQ",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "1980-12-12",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "ATVI",
+        "exchange": "NASDAQ",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "1993-10-25",
+        "endDate": "2023-10-13"
+      },
+      {
+        "ticker": "GM",
+        "exchange": "NYSE",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "2010-11-18",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "IVV",
+        "exchange": "NYSE",
+        "assetType": "ETF",
+        "priceCurrency": "USD",
+        "startDate": "2000-05-19",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "PFE",
+        "exchange": "NYSE",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "1972-06-01",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "SPY",
+        "exchange": "NYSE",
+        "assetType": "ETF",
+        "priceCurrency": "USD",
+        "startDate": "1993-01-29",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "TWTR",
+        "exchange": "NYSE",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "2013-11-07",
+        "endDate": "2022-10-28"
+      },
+      {
+        "ticker": "VOO",
+        "exchange": "NYSE",
+        "assetType": "ETF",
+        "priceCurrency": "USD",
+        "startDate": "2010-09-09",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "VTRS",
+        "exchange": "NASDAQ",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "2020-11-16",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "WB",
+        "exchange": "NASDAQ",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "2014-04-17",
+        "endDate": "2026-11-12"
+      },
+      {
+        "ticker": "WBA",
+        "exchange": "NASDAQ",
+        "assetType": "Stock",
+        "priceCurrency": "USD",
+        "startDate": "1985-07-01",
+        "endDate": "2025-08-28"
+      }
+    ]
+  }
+]

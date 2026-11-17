@@ -1,0 +1,243 @@
+{
+  "artifact": "synthetic technical annual-risk prototype",
+  "all_parameters_are_demonstration_only": true,
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "parallel_paths": false
+  },
+  "configuration": {
+    "seed": 20261113,
+    "initial_capital": 1000.0,
+    "horizon_steps": 252,
+    "calendar_model": "252 artificial trading days; monthly boundaries every 21 days",
+    "synthetic_history_rows": 504,
+    "independent_real_market_observations_used": 0,
+    "assets": [
+      "SYNTH_A",
+      "SYNTH_B"
+    ],
+    "mean_daily_log_returns": [
+      0.0002,
+      0.0001
+    ],
+    "daily_log_return_covariance": [
+      [
+        0.000144,
+        0.00010080000000000001
+      ],
+      [
+        0.00010080000000000001,
+        0.00019600000000000002
+      ]
+    ],
+    "mean_block_length": 8.0,
+    "fee_rate_one_way": 0.002,
+    "alpha": 0.9,
+    "loss_limit": 80.0,
+    "mc_confidence": 0.95,
+    "candidate_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "ridge_penalty": 0.01,
+    "warmup_and_generator_library_fixed_at_origin": true,
+    "real_Kelly_Markowitz_implemented": false,
+    "corporate_events_implemented": false,
+    "cash_interest": 0.0,
+    "terminal_liquidation": true
+  },
+  "random_streams": {
+    "history_spawn_key": [
+      0
+    ],
+    "selection_spawn_key": [
+      1
+    ],
+    "validation_spawn_key": [
+      2
+    ],
+    "benchmark_spawn_key": [
+      3
+    ],
+    "selection_path_sha256": "1d4717f735011d15f0c25e3bfb8e95f94946acc1b015df393703d29de032a17f",
+    "validation_path_sha256": "849a877de9381e0b7f39665d326744599cf5e2355a1af67cef0e5aec2243b6d7",
+    "note": "Independent PRNG children conditional on SAME fixed synthetic library; not new real history."
+  },
+  "selection": {
+    "n_paths": 256,
+    "generation_seconds": 0.015394448999359156,
+    "candidates": [
+      {
+        "risky_fraction": 0.0,
+        "empirical_var": 0.0,
+        "eligible_on_selection_only": true,
+        "simulation_seconds": 0.8714696389997698
+      },
+      {
+        "risky_fraction": 0.25,
+        "empirical_var": 48.69083532254183,
+        "eligible_on_selection_only": true,
+        "simulation_seconds": 0.8717485090000991
+      },
+      {
+        "risky_fraction": 0.5,
+        "empirical_var": 97.38167064508366,
+        "eligible_on_selection_only": false,
+        "simulation_seconds": 0.8650399890002518
+      },
+      {
+        "risky_fraction": 0.75,
+        "empirical_var": 146.0725059676256,
+        "eligible_on_selection_only": false,
+        "simulation_seconds": 0.9444816560007894
+      },
+      {
+        "risky_fraction": 1.0,
+        "empirical_var": 194.76334129016743,
+        "eligible_on_selection_only": false,
+        "simulation_seconds": 0.9323806180000247
+      }
+    ],
+    "chosen_fraction": 0.25,
+    "rule": "largest point-estimate-feasible grid fraction; no global optimality claim",
+    "fixed_before_validation": true
+  },
+  "validation": {
+    "n_paths": 1024,
+    "generation_seconds": 0.012866009999925154,
+    "simulation_seconds": 3.8563876839998557,
+    "summary": {
+      "n_paths": 1024,
+      "alpha": 0.9,
+      "loss_limit": 80.0,
+      "confidence": 0.95,
+      "empirical_var": 51.73440734971973,
+      "quantile_ci_low": 49.46176889514413,
+      "quantile_ci_high": 54.18170134625086,
+      "exceedances": 10,
+      "exceedance_rate": 0.009765625,
+      "exceedance_rate_upper": 0.01650835830108534,
+      "model_limit_confirmed": true,
+      "uncertainty_scope": "iid Monte Carlo conditional on a fixed generator and policy; not real-market/model uncertainty"
+    },
+    "policy_changed_after_validation": false,
+    "failure_rule": "report unconfirmed; do not reselect on this validation sample"
+  },
+  "benchmarks": [
+    {
+      "mode": "static_buy_and_hold",
+      "n_paths": 100,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.002039942999545019,
+      "simulation_seconds": 0.2561530989996754,
+      "paths_per_second": 390.39152909146225,
+      "empirical_var": 147.08400679020178
+    },
+    {
+      "mode": "adaptive_frozen_toy_ridge",
+      "n_paths": 100,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.002039942999545019,
+      "simulation_seconds": 0.34699797600023885,
+      "paths_per_second": 288.18611898742364,
+      "empirical_var": 171.6082966195047
+    },
+    {
+      "mode": "adaptive_refit_toy_ridge",
+      "n_paths": 100,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.002039942999545019,
+      "simulation_seconds": 0.37875066099968535,
+      "paths_per_second": 264.0259418585756,
+      "empirical_var": 172.22283881871283
+    },
+    {
+      "mode": "static_buy_and_hold",
+      "n_paths": 500,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.008200482000574993,
+      "simulation_seconds": 1.3669832390005467,
+      "paths_per_second": 365.76893244541094,
+      "empirical_var": 148.90889607202723
+    },
+    {
+      "mode": "adaptive_frozen_toy_ridge",
+      "n_paths": 500,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.008200482000574993,
+      "simulation_seconds": 1.6532440129994939,
+      "paths_per_second": 302.43569374423197,
+      "empirical_var": 150.94081200076926
+    },
+    {
+      "mode": "adaptive_refit_toy_ridge",
+      "n_paths": 500,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.008200482000574993,
+      "simulation_seconds": 2.0669052929997633,
+      "paths_per_second": 241.90755217155333,
+      "empirical_var": 162.14493907744964
+    },
+    {
+      "mode": "static_buy_and_hold",
+      "n_paths": 2000,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.015348169000390044,
+      "simulation_seconds": 5.630561008999393,
+      "paths_per_second": 355.20439203187317,
+      "empirical_var": 151.2977323470883
+    },
+    {
+      "mode": "adaptive_frozen_toy_ridge",
+      "n_paths": 2000,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.015348169000390044,
+      "simulation_seconds": 6.768542406000051,
+      "paths_per_second": 295.4845932895504,
+      "empirical_var": 158.73464794025256
+    },
+    {
+      "mode": "adaptive_refit_toy_ridge",
+      "n_paths": 2000,
+      "n_days": 252,
+      "n_assets": 2,
+      "risky_fraction": 0.75,
+      "generation_seconds_shared": 0.015348169000390044,
+      "simulation_seconds": 7.137049375999595,
+      "paths_per_second": 280.2278497225453,
+      "empirical_var": 160.65331719240908
+    }
+  ],
+  "cash_control": {
+    "terminal_wealth": 1000.0,
+    "loss": 0.0
+  },
+  "example_trace": {
+    "file": "example_trace.json",
+    "successful_refits": 12,
+    "decisions": 12
+  }
+}

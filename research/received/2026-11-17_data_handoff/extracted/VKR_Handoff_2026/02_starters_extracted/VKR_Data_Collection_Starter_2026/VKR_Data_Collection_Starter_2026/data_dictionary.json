@@ -1,0 +1,146 @@
+{
+  "status": "research_design_not_complete_market_database",
+  "as_of": "2026-11-13",
+  "target_registry_fields": {
+    "membership_symbol": "Строка из исходного membership, не постоянный security_id.",
+    "first_observed_snapshot": "Первая дата присутствия строки в доступных снимках; не гарантированная дата вступления.",
+    "last_observed_snapshot": "Последняя дата присутствия строки в доступных снимках; не гарантированная дата исключения.",
+    "snapshot_occurrences": "Число снимков с данной строкой, не число дней в индексе.",
+    "metadata_exact_match_count": "Совпадение строки в metadata, не подтверждение идентичности или данных.",
+    "metadata_first_date": "Начало заявленной истории современной записи поставщика.",
+    "metadata_last_date": "Конец заявленной истории современной записи поставщика.",
+    "identity_verified": "false: не выполнено разрешение исторической идентичности всех целей.",
+    "target_price_panel_verified": "false: не подтверждена полная целевая ценовая панель для этой строки.",
+    "fundamental_panel_verified": "false: не подтверждена целевая фундаментальная панель для этой строки.",
+    "member_in_final_source_snapshot": "Присутствует в последнем снимке файла, а не гарантированно на 2026-11-13.",
+    "present_in_first_source_snapshot": "Присутствует в первом доступном снимке файла.",
+    "notes": "Пояснения к ограничениям сопоставления."
+  },
+  "proposed_warehouse_tables": [
+    {
+      "table": "issuers",
+      "key_dimensions": "issuer_id",
+      "purpose": "Экономическая/юридическая компания; исторические названия и связи контроля"
+    },
+    {
+      "table": "securities",
+      "key_dimensions": "security_id, issuer_id",
+      "purpose": "Конкретный выпуск, класс, валюта, тип, listing/delisting; отдельная судьба акции"
+    },
+    {
+      "table": "security_aliases",
+      "key_dimensions": "security_id, provider, alias, valid_from/to",
+      "purpose": "Исторические тикеры, CIK/FIGI/ISIN/PERMNO при наличии законного источника; evidence"
+    },
+    {
+      "table": "index_memberships",
+      "key_dimensions": "index_id, security_id, effective_from/to",
+      "purpose": "Дата объявления и эффективное время включения/исключения, источник изменения"
+    },
+    {
+      "table": "fund_holdings",
+      "key_dimensions": "fund_id, security_id, holdings_date, available_at",
+      "purpose": "Количество, стоимость, вес, cash; дата портфеля отделена от даты публикации"
+    },
+    {
+      "table": "prices",
+      "key_dimensions": "security_id, timestamp, provider, version",
+      "purpose": "Номинальные OHLCV, биржа, сессия, валюта; adjusted отдельно для контроля"
+    },
+    {
+      "table": "corporate_actions",
+      "key_dimensions": "event_id, security_id, action_type",
+      "purpose": "Ex/record/pay/effective dates, cash, ratios, successor, currency, evidence, uncertainty"
+    },
+    {
+      "table": "filings",
+      "key_dimensions": "accession, issuer_id",
+      "purpose": "Форма, отчетный период, filed/accepted/available, оригинальный файл и SHA-256"
+    },
+    {
+      "table": "fundamental_facts",
+      "key_dimensions": "accession, tag, context, unit, period",
+      "purpose": "Все версии значений; raw и normalized отдельно, dimensions не теряются"
+    },
+    {
+      "table": "feature_snapshots",
+      "key_dimensions": "security_id, decision_time, feature_version",
+      "purpose": "As-of значения и IDs исходных фактов/цен; правила отсутствия"
+    },
+    {
+      "table": "coverage_provenance",
+      "key_dimensions": "object_id, source_id, check_version",
+      "purpose": "Полнота, конфликты, права, ограничения, качество, дата загрузки и проверки"
+    }
+  ],
+  "fundamental_groups": [
+    {
+      "group": "Идентичность и календарь",
+      "fields": "CIK, security_id, accession, form, period_start/end, fiscal_year/quarter, filed_at, accepted_at, available_at",
+      "checks": "Не соединять текущий ticker с историей без проверки; report date не является датой знания"
+    },
+    {
+      "group": "Отчет о прибылях",
+      "fields": "Revenue, cost of revenue, gross profit, operating income, pretax income, income taxes, net income, EPS",
+      "checks": "Различать квартал, YTD, год, continuing operations и долю обычных акционеров"
+    },
+    {
+      "group": "Баланс",
+      "fields": "Assets, cash, receivables, inventory, liabilities, current assets/liabilities, debt, common equity",
+      "checks": "Показатели на дату; отрицательный equity является наблюдением, а не пропуском"
+    },
+    {
+      "group": "Денежный поток",
+      "fields": "Operating CF, investing CF, financing CF, capex, dividends, repurchases, issuance",
+      "checks": "YTD сначала преобразуется в квартальный поток по сопоставимым версиям"
+    },
+    {
+      "group": "Акции и капитализация",
+      "fields": "Shares outstanding по классам, weighted-average basic/diluted shares, nominal price, market cap",
+      "checks": "Нельзя использовать weighted-average shares вместо количества акций для капитализации"
+    },
+    {
+      "group": "Рост",
+      "fields": "YoY revenue / earnings / assets / cash flow; изменения маржи",
+      "checks": "Сопоставимые периоды и доступные на дату версии; знак и нулевая база требуют явных правил"
+    },
+    {
+      "group": "Доходность капитала",
+      "fields": "ROA, ROE, ROIC; gross/operating/net margins",
+      "checks": "Согласовать числитель и среднюю базу; отрицательные знаменатели отмечать"
+    },
+    {
+      "group": "Долговая нагрузка",
+      "fields": "Debt/assets, net debt, interest coverage, debt/EBITDA",
+      "checks": "EBITDA и debt задаются формулой; нет единого универсального тега для всех компаний"
+    },
+    {
+      "group": "Ликвидность",
+      "fields": "Current ratio, quick ratio, cash/assets",
+      "checks": "Для банков и страховых использовать отдельную схему признаков"
+    },
+    {
+      "group": "Оценка",
+      "fields": "E/P, B/P, CF/P, dividend yield; P/E и P/B при допустимых знаменателях",
+      "checks": "Цена на дату решения; только доступные тогда фундаментальные знаменатели"
+    },
+    {
+      "group": "Качество",
+      "fields": "Accruals, CF/net income, dilution, investment growth, buybacks",
+      "checks": "Расчет воспроизводим; отсутствие показателя не приравнивается к нулю"
+    },
+    {
+      "group": "Сегменты и текст",
+      "fields": "Segments, geographic exposure, risk factors, MD&A, auditor and going-concern flags",
+      "checks": "Хранить context/dimensions; модель текста не должна использовать будущие документы"
+    }
+  ],
+  "temporal_conventions": [
+    "UTC timestamps с сохранением исходной временной зоны и правил торговой сессии.",
+    "valid_from/to для действительности идентификатора; available_at для доступности информации.",
+    "Не назначать факту available_at=period_end без доказательства.",
+    "Периоды членства хранить как полуоткрытые интервалы [effective_from, effective_to), с явно установленным временем применения.",
+    "Сырые версии не уничтожать; raw/current-revised и as-of представления различаются.",
+    "Фискальный период, календарный период и дата публикации не взаимозаменяемы."
+  ]
+}

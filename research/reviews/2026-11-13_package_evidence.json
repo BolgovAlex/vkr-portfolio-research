@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-13",
+  "scope": "Source review, local integrity and small arithmetic checks; no strategy experiment",
+  "local_integrity": [
+    {
+      "file": "corporate_actions.jsonl",
+      "matches_manifest": true,
+      "sha256": "97d1240a4e38ff136897900431d930ad567e0c28224b124ee432b77520b47d3a"
+    },
+    {
+      "file": "prices_daily.csv",
+      "matches_manifest": true,
+      "sha256": "2cfe1c6de5f73510c5562563026ff1d5ab5669671d786b94b0b4d3015d7fb1ee"
+    },
+    {
+      "file": "quality.json",
+      "matches_manifest": true,
+      "sha256": "19980d752666a96777eccef811ac8e2cd53b123d9b00aaec4c5a4f99de949be3"
+    },
+    {
+      "file": "rf_daily_percent.csv",
+      "matches_manifest": true,
+      "sha256": "e98759e6f26a53abdc7acaff32bc55624431a66bb6221e49f88809e8b3ff9972"
+    },
+    {
+      "file": "rf_monthly_percent.csv",
+      "matches_manifest": true,
+      "sha256": "ff9c212096f120df0ad19835ce640b8d08792b7908cfcb7540c78eacf2de2a42"
+    },
+    {
+      "file": "universe.json",
+      "matches_manifest": true,
+      "sha256": "c208cdb23234b98f37ea2291548eb5c13758858ca402795b37c37bdf0e2d31f8"
+    }
+  ],
+  "pilot_rows": 57360,
+  "pilot_tickers": 12,
+  "provider_events": [
+    {
+      "ticker": "AAPL",
+      "event_type": "dividends",
+      "date": "2020-08-07",
+      "provider_fields": {
+        "amount": 0.205,
+        "date": 1596807000
+      },
+      "source_id": "yahoo_pilot_AAPL"
+    },
+    {
+      "ticker": "AAPL",
+      "event_type": "splits",
+      "date": "2020-08-31",
+      "provider_fields": {
+        "date": 1598880600,
+        "numerator": 4.0,
+        "denominator": 1.0,
+        "splitRatio": "4:1"
+      },
+      "source_id": "yahoo_pilot_AAPL"
+    },
+    {
+      "ticker": "PFE",
+      "event_type": "splits",
+      "date": "2020-11-17",
+      "provider_fields": {
+        "date": 1605623400,
+        "numerator": 1054.0,
+        "denominator": 1000.0,
+        "splitRatio": "1054:1000"
+      },
+      "source_id": "yahoo_pilot_PFE"
+    }
+  ],
+  "provider_prices": [
+    {
+      "date": "2020-08-28",
+      "ticker": "AAPL",
+      "open": "126.01249694824219",
+      "high": "126.44249725341797",
+      "low": "124.57749938964844",
+      "close": "124.80750274658203",
+      "volume": "187630000.0",
+      "adjclose": "120.9556655883789"
+    },
+    {
+      "date": "2020-08-31",
+      "ticker": "AAPL",
+      "open": "127.58000183105469",
+      "high": "131.0",
+      "low": "126.0",
+      "close": "129.0399932861328",
+      "volume": "225702700.0",
+      "adjclose": "125.05754852294922"
+    }
+  ],
+  "sp500_intervals": {
+    "rows": 1262,
+    "unique_tickers": 1209,
+    "missing_start_dates": 0,
+    "reversed_closed_intervals": 0,
+    "sha256": "b2f4fe2f2e4dce8eaf0eb4fbd3946a32a20c1ddfe69687dfca3b6b59a0b71f9f",
+    "provenance": ".research_work/sp500_intervals_provenance.json",
+    "limit": "Schema/count/basic date ordering only. Historical correctness, announcement times, permanent IDs and complete market coverage not established."
+  },
+  "synthetic_checks": [
+    {
+      "basis": "Synthetic already split-adjusted series: price 25 before and after event, quantity 10",
+      "consistent_nav_before": 250,
+      "consistent_nav_after": 250,
+      "incorrect_nav_if_quantity_is_also_multiplied_by_four": 1000
+    },
+    {
+      "basis": "Synthetic one-share cash dividend: price 100 -> 99, dividend claim 1, payment later",
+      "nav_before": 100,
+      "nav_on_ex_date": 100,
+      "nav_after_payment": 100,
+      "spendable_dividend_before_payment": 0
+    }
+  ],
+  "primary_checks": [
+    {
+      "url": "https://investor.apple.com/dividend-history/",
+      "read": "Table header and 2020 rows",
+      "verified": "Amounts explicitly not split adjusted; August 2020 dividend 0.82, split 4:1, later dividend 0.205; columns Declared/Record/Payable, not Ex-date"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312520298356/d72492d8k.htm",
+      "read": "Item 2.01 and distribution terms",
+      "verified": "Distribution of approximately 0.124079 VTRS shares per PFE share; provider 1054:1000 cannot be assumed to mean more PFE shares"
+    },
+    {
+      "url": "https://github.com/fja05680/sp500/blob/master/README.md",
+      "read": "Files and Notes 1-5; full interval CSV via connector",
+      "verified": "Historical index-membership candidate and 1262 interval rows; author documents reconstruction limitations"
+    },
+    {
+      "url": "https://arxiv.org/html/2410.23536v1",
+      "read": "2.2 and Data at beginning of section 4",
+      "verified": "Displayed transaction cost is TC(u) based on investments; empirical stock list uses 2022 year-end names for a sample beginning in 2022",
+      "limit": "Not a proof audit, implementation reproduction or verification of journal version"
+    }
+  ]
+}

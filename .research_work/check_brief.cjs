@@ -1,0 +1,25 @@
+const fs=require('fs');const path=require('path');const {pathToFileURL}=require('url');
+const {chromium}=require('playwright');
+(async()=>{
+ const file=path.resolve('VKR_research_brief_2026-11-12.html');const dir=path.resolve('.research_work/preview');fs.mkdirSync(dir,{recursive:true});
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ const page=await browser.newPage({viewport:{width:1280,height:1100},deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.route('https://**/*',r=>r.abort());await page.goto(pathToFileURL(file).href);
+ await page.screenshot({path:path.join(dir,'overview.png')});
+ await page.locator('#methods').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'methods.png')});
+ await page.locator('#paper-2 summary').click();await page.locator('#paper-2').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'article.png')});
+ await page.locator('#expand').click();
+ const allOpen=await page.locator('details[open]').count();
+ const anchorAudit=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(id=>!document.getElementById(id)));
+ await page.locator('#changes').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'changes.png')});
+ await page.locator('#discussion').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'discussion.png')});
+ await page.locator('#collapse').click();const allClosed=await page.locator('details[open]').count()===0;
+ await page.evaluate(()=>location.hash='paper-13');await page.waitForFunction(()=>document.getElementById('paper-13').open);
+ const desktopOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ await page.setViewportSize({width:390,height:844});await page.goto(pathToFileURL(file).href);await page.screenshot({path:path.join(dir,'mobile.png')});
+ const mobileOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ const result={cards:allOpen,allClosed,anchorAudit,desktopOverflow,mobileOverflow,errors};
+ fs.writeFileSync(path.join(dir,'checks.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+ await browser.close();if(allOpen!==14||!allClosed||anchorAudit.length||desktopOverflow||mobileOverflow||errors.length)process.exit(1);
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,103 @@
+{
+  "as_of": "2026-11-13",
+  "scope": "Daily prices; versioned quarterly numeric facts; monthly 200-feature float32 panels; monthly fund holdings; selected source reports. Global scenarios already include US and Russia.",
+  "assumptions": {
+    "trading_days_per_year": 252,
+    "periods_per_year": 4,
+    "raw_metrics": 300,
+    "fact_versions": 3,
+    "feature_count": 200,
+    "feature_dtype_bytes": 4,
+    "months_per_year": 12,
+    "price_bytes_per_row": [
+      25,
+      60
+    ],
+    "long_fact_bytes_per_row": [
+      15,
+      60
+    ],
+    "monthly_feature_bytes_per_row": [
+      600,
+      1000
+    ],
+    "holding_bytes_per_row": [
+      30,
+      70
+    ],
+    "numeric_auxiliary_fraction": 0.15,
+    "working_space_multiplier": [
+      2,
+      3
+    ],
+    "source_documents_per_issuer_year": 6,
+    "compressed_bytes_per_selected_document": [
+      250000,
+      2000000
+    ],
+    "backup_copies": 1,
+    "notes": [
+      "Byte-per-row ranges are design margins informed by samples, not a measured universal compression ratio.",
+      "Average observed years allow IPOs, delistings and missing early history; they do not claim uniform coverage since 1990.",
+      "Three numerical versions budget storage; they do not establish that three original vintages are downloadable.",
+      "300 normalized raw metric values per quarter is a capacity assumption; real panels are sparse and regional coverage differs.",
+      "Numeric auxiliary fraction covers additional reference, event, FX and quality tables only approximately.",
+      "Working space multiplier includes the canonical numeric base plus transient copies and experimental extracts; full source documents are added separately.",
+      "Selected document size is a planning assumption after storage compression; scanned/image-heavy reports may substantially exceed 2 MB.",
+      "monthly_feature_bytes_per_row is calibrated as a design range for 200 float32 features. When changing feature_count or feature_dtype_bytes, revise that disk range separately; matrix RAM changes automatically.",
+      "Permanent OCR/text copies, embeddings/vector indexes and model checkpoints are not separately sized.",
+      "One backup covers canonical numeric data and raw documents, not reproducible temporary working files.",
+      "A complete archive of every form, exhibit, image, news story or intraday trade is outside this finite model."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "US_RU",
+      "label": "US historical S&P universe plus Russia",
+      "securities": 1750,
+      "issuers": 1600,
+      "average_price_years": 25,
+      "average_fundamental_years": 15,
+      "average_feature_years": 15,
+      "funds": 40,
+      "average_positions_per_fund": 150,
+      "average_holdings_years": 10
+    },
+    {
+      "id": "US_BROAD_RU",
+      "label": "Broad US stock history plus Russia; capacity assumption, not complete measured coverage",
+      "securities": 15000,
+      "issuers": 12000,
+      "average_price_years": 25,
+      "average_fundamental_years": 15,
+      "average_feature_years": 15,
+      "funds": 100,
+      "average_positions_per_fund": 500,
+      "average_holdings_years": 15
+    },
+    {
+      "id": "WORLD_CORE",
+      "label": "Core global panel, includes US and Russia",
+      "securities": 20000,
+      "issuers": 16000,
+      "average_price_years": 20,
+      "average_fundamental_years": 12,
+      "average_feature_years": 12,
+      "funds": 250,
+      "average_positions_per_fund": 500,
+      "average_holdings_years": 10
+    },
+    {
+      "id": "WORLD_WIDE",
+      "label": "Broad global historical panel, includes US and Russia",
+      "securities": 75000,
+      "issuers": 50000,
+      "average_price_years": 25,
+      "average_fundamental_years": 20,
+      "average_feature_years": 20,
+      "funds": 500,
+      "average_positions_per_fund": 600,
+      "average_holdings_years": 15
+    }
+  ]
+}

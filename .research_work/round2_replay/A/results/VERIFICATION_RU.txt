@@ -1,0 +1,33 @@
+A6 — фактически выполненная проверка версии 0.1.1
+Это внутренний воспроизводимый аудит, не независимое внешнее ревью.
+
+Тесты: 46; failures=0; errors=0; skipped=0; 0.060227130 с без импорта/старта Python.
+Команды: python run_checks.py; python run_demo.py
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+Linux-6.18.57-x86_64-with-glibc2.41
+NumPy 2.3.5, SciPy 1.17.0; последовательные пути.
+
+Предыдущие A5 результаты и их повтор сохранены в ../evidence относительно проекта.
+Сопоставление полного A5 и окончательного A6: массивы потерь, validation summary, выбранный f, пути и example trace совпали точно.
+Исправлены граничные дефекты: исходное денежное разбиение, сумма весов, большой резерв, ковариация малого масштаба, граница квантиля.
+Также проверяются ставки комиссии при прямом вызове ledger.
+
+Настройки демонстрационные, не утверждены для ВКР.
+Selection N=256, выбран f=0.25; validation N=1024.
+VaR=51.7344073497; MC CI=[49.4617688951;54.1817013463].
+Нарушений: 10/1024; доля=0.9765625000%; верхняя граница=1.6508358301%.
+Рыночных наблюдений 0; только условная MC-проверка фиксированного генератора и политики.
+
+Окончательный замер (один запуск каждого сочетания), секунды:
+ 100 | static_buy_and_hold | simulator=0.294221705 | shared_generation=0.002780749
+ 100 | adaptive_frozen_toy_ridge | simulator=0.336991499 | shared_generation=0.002780749
+ 100 | adaptive_refit_toy_ridge | simulator=0.433006171 | shared_generation=0.002780749
+ 500 | static_buy_and_hold | simulator=1.384091240 | shared_generation=0.005025980
+ 500 | adaptive_frozen_toy_ridge | simulator=1.633971610 | shared_generation=0.005025980
+ 500 | adaptive_refit_toy_ridge | simulator=1.954397045 | shared_generation=0.005025980
+2000 | static_buy_and_hold | simulator=5.803153998 | shared_generation=0.024582327
+2000 | adaptive_frozen_toy_ridge | simulator=7.077005988 | shared_generation=0.024582327
+2000 | adaptive_refit_toy_ridge | simulator=7.526626968 | shared_generation=0.024582327
+
+Полная стратегия Kelly/Markowitz + исследовательский ML + события: время НЕ ИЗМЕРЕНО.
+Подробная постановка, аудит, контрольные случаи, источники и следующие измерения: ../Package_A_annual_risk_A6.txt относительно проекта.
