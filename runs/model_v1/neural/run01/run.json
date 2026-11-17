@@ -1,0 +1,1729 @@
+{
+  "run_id": "neural/run01",
+  "status": "completed",
+  "question_id": "S05-v1-ranking-stacking-neural-r1",
+  "reason_for_run": "Prespecified v1 development comparison",
+  "stage": "development",
+  "protocol_id": "S05-v1-ranking-stacking-neural-r1",
+  "protocol_sha256": "b53f43d6ffa49b800067f30078b802d6225d9edb5a6cb43b6f5507f7e2857e98",
+  "input_hashes": {
+    "data/release_v1/manifest.json": "4fd41157115a49bea81a7df4392ba0e410b1663d4cade17f5f0406b81be3fcf2",
+    "data/release_v1/integration/features.parquet": "43e984f5c6afef4a37ea4a88c43fb0a6fe1050c006bdbd8f2af515e4c914b73e",
+    "data/release_v1/integration/labels.parquet": "6bb025c31d03859ff60342bcbd2a96a1ecb02943fa129691bc051613ec58523f",
+    "research/data_release_v1/integration/field_contract.json": "accdbdfc7870e3154b0704684caa6560558b687ad8bf25eac4fb9cc36c6b8047",
+    "data/release_v1/market_inputs/monthly_signals.csv": "70135b4292a59b7bf30add84275a1d9740f9e4928a36e74085566f0ec9cd34e0"
+  },
+  "code_hashes": {
+    "baseline.py": "af3c34a4571aa61341428e7e29dd49ae7d56e78be699bb2eb8ab4d69a8120786",
+    "common.py": "922f7fafb7a64cf7a5fd09f5f81bbf938567519cb28dcd9ce5f5777118bc06bd",
+    "neural.py": "c59b323439df6d81db2fccfb47df895ef297b19e2c1f4a5978d52c3c41310075",
+    "neural_run.py": "e3b8588f19a28b2ef995718efc36690410e81358a30ecc2649d196a0d24909e4",
+    "prefit.py": "0a5e231f75e5dc066d98ed1465e44a48fbcc4e885d6d59aba7c3b985221dd8ef",
+    "rank_run.py": "9cf55ca05868fb8dd5e24c35f4c59a8dc126bb81662c34ce57ad1adcee16af2f",
+    "ranking.py": "f038e6e03c7e579b36106731ee50a138e0be9c364ba7b068c41925bbe11cd23c",
+    "stacking.py": "c87901444c59baaa588d0e23a29ba3c72f2a7e21c783b57385bc267ea27b5f0a"
+  },
+  "seed": 20261117,
+  "started_at": "2026-11-17T18:09:59.635490+00:00",
+  "data_period": [
+    2007,
+    2021
+  ],
+  "fit_label_cutoff": "strictly prior to fold fit_at",
+  "configuration": {
+    "id": "S05-v1-ranking-stacking-neural-r1",
+    "question": "Can rank-target training improve monthly stock ordering, and can temporal stacking or a numerically converged MLP improve raw-return forecasts over simple comparators on the same v1 dates and assets?",
+    "scope": "Exploratory development. Previously inspected regime. No final holdout, portfolio execution or after-cost conclusions.",
+    "release_commit": "4cbace7a90f3e5fea09f4a3255e0338bb804c887",
+    "seed": 20261117,
+    "inputs": [
+      "data/release_v1/manifest.json",
+      "data/release_v1/integration/features.parquet",
+      "data/release_v1/integration/labels.parquet",
+      "research/data_release_v1/integration/field_contract.json",
+      "data/release_v1/market_inputs/monthly_signals.csv"
+    ],
+    "target": "next_month_return_adjusted",
+    "calendar": {
+      "oof_start": 2010,
+      "eval_start": 2014,
+      "end": 2021,
+      "fit_time_utc": "22:30:00",
+      "signal_time_utc": "23:00:00",
+      "fit_frequency": "first market month-end of every year; expand from earliest v1 signal",
+      "limits": "train only signal_at, label_end and label_available strictly before fit; predict all eligible keys, including unlabeled December 2021. No future-label filter before forecasting."
+    },
+    "preprocess": {
+      "winsor_quantiles": [
+        0.005,
+        0.995
+      ],
+      "missing": "per-column training median; entire unavailable feature mapped to zero and recorded",
+      "scaling": "equal-date weighted mean and standard deviation after clipping and imputation; constant scale=1; no diagnostic missing flags",
+      "same_rows": "all fitted model families receive identical completed-label rows per annual refit. Neural inner diagnostics are separate."
+    },
+    "baselines": {
+      "historical": "Mean of each security_id's labels in last 60 completed signal months, equal-date global mean fallback",
+      "momentum": "signal momentum_252 as dimensionless ordering score",
+      "ridge_raw": {
+        "alpha": 1000,
+        "solver": "cholesky",
+        "fit_intercept": true
+      },
+      "ridge_market": {
+        "alpha": 1000,
+        "solver": "cholesky",
+        "fit_intercept": true
+      },
+      "hgb_raw": {
+        "loss": "squared_error",
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 100,
+        "l2_regularization": 10,
+        "early_stopping": false,
+        "random_state": 20261117
+      }
+    },
+    "ranking": {
+      "rank_ridge": {
+        "alpha": 1000,
+        "solver": "cholesky",
+        "fit_intercept": true
+      },
+      "rank_hgb": {
+        "loss": "squared_error",
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 100,
+        "l2_regularization": 10,
+        "early_stopping": false,
+        "random_state": 20261117
+      }
+    },
+    "rank_target": "For each completed training date, (average rank - 0.5)/count - 0.5, using observed returns only. Squared-error surrogate.",
+    "stacking": {
+      "alpha": 100,
+      "min_dates": 36,
+      "libraries": {
+        "3": [
+          "historical",
+          "ridge_raw",
+          "hgb_raw"
+        ],
+        "4": [
+          "historical",
+          "ridge_raw",
+          "hgb_raw",
+          "mlp_primary"
+        ]
+      },
+      "rule": "Equal means and train-standardized Ridge with intercept. Meta fit only earlier base out-of-time predictions with completed labels and equal date weights. No library selection."
+    },
+    "neural": {
+      "hidden_units": 8,
+      "l2": 0.01,
+      "adam_steps": 300,
+      "adam_learning_rate": 0.003,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08,
+      "lbfgs_maxiter": 3000,
+      "lbfgs_maxfun": 6000,
+      "lbfgs_gtol": 1e-05,
+      "lbfgs_ftol": 1e-14,
+      "lbfgs_maxls": 50,
+      "bfgs_maxiter": 1500,
+      "bfgs_maxfun": 3000,
+      "bfgs_gtol": 1e-05,
+      "certificate_gradient_inf": 0.0001,
+      "history_every": 10
+    },
+    "neural_diagnostics": {
+      "validation_months": 24,
+      "selection": "none; use fixed final optimizer checkpoint for primary and Adam step 300 for contrast; record optimizer status separately from gradient criterion",
+      "inner_fit": "purge labels not complete before first validation signal date 22:30 UTC; fit preprocessing only on inner train",
+      "seeding": "20261117 + year on outer, +10000 additionally on inner"
+    },
+    "budget": {
+      "base_fits": 36,
+      "rank_fits": 16,
+      "neural_objectives": 20,
+      "meta_fits": 16,
+      "hyperparameter_selection": 0,
+      "technical_retry": "preserve failed attempt logs; same settings for recoverable technical failures. Changes to scientific design require a recorded new protocol."
+    },
+    "evaluation": {
+      "rank": "Equal-month average Spearman with average ties; undefined constant months reported, pairwise compare only shared defined dates. Top-versus-bottom realized quintile spread on all predicted keys ranked prior to resolving labels, lexicographic tie break; report missing outcome exposures and omit affected spread months.",
+      "return": "Equal-month MSE, MAE, OOS R2 vs historical, bias, signed calibration slope and Pearson correlation. Momentum and percentile rank predictions have no return units.",
+      "primary_contrasts": [
+        [
+          "rank_ic",
+          "rank_ridge",
+          "ridge_raw"
+        ],
+        [
+          "rank_ic",
+          "rank_hgb",
+          "hgb_raw"
+        ],
+        [
+          "rank_ic",
+          "rank_ridge",
+          "historical"
+        ],
+        [
+          "rank_ic",
+          "rank_hgb",
+          "historical"
+        ],
+        [
+          "mse",
+          "stack3",
+          "mean3"
+        ],
+        [
+          "mse",
+          "stack4",
+          "mean4"
+        ],
+        [
+          "mse",
+          "mlp_primary",
+          "mlp_adam"
+        ],
+        [
+          "mse",
+          "mlp_primary",
+          "historical"
+        ]
+      ],
+      "secondary": [
+        "stack3/stack4 vs historical and each base",
+        "ridge_raw vs ridge_market",
+        "rank candidates vs momentum",
+        "per-calendar-year metrics"
+      ],
+      "bootstrap": {
+        "block_months": 6,
+        "reps": 5000,
+        "seed": 20261117,
+        "interval": 0.95,
+        "correction": "Bonferroni simultaneous intervals across the eight primary comparisons; unadjusted intervals descriptive",
+        "rule": "Fixed circular month blocks on full common observed month grid; exclude undefined pairs within resample, not from time axis."
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0"
+  },
+  "errors": [],
+  "models_fitted": 20,
+  "fits": [
+    {
+      "year": 2010,
+      "kind": "outer",
+      "seed": 20263127,
+      "fit_at_utc": "2010-01-29T22:30:00+00:00",
+      "train_rows": 7001,
+      "train_dates": 24,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2009-12-31",
+      "train_label_available_max_at_utc": "2010-01-29T22:00:00+00:00",
+      "train_label_end_max_date": "2010-01-29",
+      "training_key_sha256": "e91ffa77c968ff8245022c4d05b974c4160f5c4b0e80061ab0cc7bd8734f5a09",
+      "started_at": "2026-11-17T18:09:59.705531+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:00.226581+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.906656983957318e-06,
+      "objective": 0.45263539367751454,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.469789018326839,
+          "gradient_inf": 0.009144964475960365,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 302,
+          "function_calls": 331,
+          "objective": 0.45263539367751454,
+          "gradient_inf": 9.906656983957318e-06
+        }
+      ],
+      "checkpoint": "2010_outer_checkpoint.npz"
+    },
+    {
+      "year": 2011,
+      "kind": "outer",
+      "seed": 20263128,
+      "fit_at_utc": "2011-01-31T22:30:00+00:00",
+      "train_rows": 10735,
+      "train_dates": 36,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2010-12-31",
+      "train_label_available_max_at_utc": "2011-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2011-01-31",
+      "training_key_sha256": "9349ee3c7463756de8a378a702ba40a385b832e074f9f96922d0b8ef646778aa",
+      "started_at": "2026-11-17T18:10:00.278788+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:01.403336+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.847350300045242e-06,
+      "objective": 0.45613089566516574,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.47214984647067665,
+          "gradient_inf": 0.005409666754870155,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 404,
+          "function_calls": 433,
+          "objective": 0.45613089566516574,
+          "gradient_inf": 8.847350300045242e-06
+        }
+      ],
+      "checkpoint": "2011_outer_checkpoint.npz"
+    },
+    {
+      "year": 2012,
+      "kind": "outer",
+      "seed": 20263129,
+      "fit_at_utc": "2012-01-31T22:30:00+00:00",
+      "train_rows": 14533,
+      "train_dates": 48,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2011-12-30",
+      "train_label_available_max_at_utc": "2012-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2012-01-31",
+      "training_key_sha256": "0a55ee07e3450c2bba93fa01a7b81cb41a40fff3c5b03283abc7d1031b693552",
+      "started_at": "2026-11-17T18:10:01.465225+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:03.565915+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.211491098490857e-06,
+      "objective": 0.461859558059153,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.48250937058357424,
+          "gradient_inf": 0.004269371199191491,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 457,
+          "function_calls": 497,
+          "objective": 0.461859558059153,
+          "gradient_inf": 9.211491098490857e-06
+        }
+      ],
+      "checkpoint": "2012_outer_checkpoint.npz"
+    },
+    {
+      "year": 2013,
+      "kind": "outer",
+      "seed": 20263130,
+      "fit_at_utc": "2013-01-31T22:30:00+00:00",
+      "train_rows": 18453,
+      "train_dates": 60,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2012-12-31",
+      "train_label_available_max_at_utc": "2013-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2013-01-31",
+      "training_key_sha256": "9c2a671843cc9e96d01e363bf2a9d21629846afe99aab9ac78c8598e7948bcfc",
+      "started_at": "2026-11-17T18:10:03.662267+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:06.800149+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.464355663686401e-06,
+      "objective": 0.4668368666399777,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.4877761413484355,
+          "gradient_inf": 0.01071456589586722,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 494,
+          "function_calls": 537,
+          "objective": 0.4668368666399777,
+          "gradient_inf": 8.464355663686401e-06
+        }
+      ],
+      "checkpoint": "2013_outer_checkpoint.npz"
+    },
+    {
+      "year": 2014,
+      "kind": "outer",
+      "seed": 20263131,
+      "fit_at_utc": "2014-01-31T22:30:00+00:00",
+      "train_rows": 22508,
+      "train_dates": 72,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2013-12-31",
+      "train_label_available_max_at_utc": "2014-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2014-01-31",
+      "training_key_sha256": "0a1ece9a6be55db49f30eaa2407ffaf9b5bc307c1262782bc46ce8fb67d30940",
+      "started_at": "2026-11-17T18:10:06.879829+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:10.032427+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.38205006919242e-06,
+      "objective": 0.4734539064722498,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.5011561956792976,
+          "gradient_inf": 0.00803132010576488,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 455,
+          "function_calls": 492,
+          "objective": 0.4734539064722498,
+          "gradient_inf": 8.38205006919242e-06
+        }
+      ],
+      "checkpoint": "2014_outer_checkpoint.npz"
+    },
+    {
+      "year": 2014,
+      "kind": "inner",
+      "seed": 20273131,
+      "fit_at_utc": "2012-01-31T22:30:00+00:00",
+      "train_rows": 14533,
+      "train_dates": 48,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2011-12-30",
+      "train_label_available_max_at_utc": "2012-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2012-01-31",
+      "training_key_sha256": "0a55ee07e3450c2bba93fa01a7b81cb41a40fff3c5b03283abc7d1031b693552",
+      "started_at": "2026-11-17T18:10:10.063860+00:00",
+      "validation_rows": 7975,
+      "validation_key_sha256": "eccab97ce28ce4e5112129553189d9bb28dac9aab31379ec74c21bf0f4139e62",
+      "validation_dates": [
+        "2012-01-31",
+        "2012-02-29",
+        "2012-03-30",
+        "2012-04-30",
+        "2012-05-31",
+        "2012-06-29",
+        "2012-07-31",
+        "2012-08-31",
+        "2012-09-28",
+        "2012-10-31",
+        "2012-11-30",
+        "2012-12-31",
+        "2013-01-31",
+        "2013-02-28",
+        "2013-03-28",
+        "2013-04-30",
+        "2013-05-31",
+        "2013-06-28",
+        "2013-07-31",
+        "2013-08-30",
+        "2013-09-30",
+        "2013-10-31",
+        "2013-11-29",
+        "2013-12-31"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:11.593070+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.40851279808934e-06,
+      "objective": 0.4618604243519854,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.48477071103428276,
+          "gradient_inf": 0.007479534204136749,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 330,
+          "function_calls": 359,
+          "objective": 0.4618604243519854,
+          "gradient_inf": 9.40851279808934e-06
+        }
+      ],
+      "checkpoint": "2014_inner_checkpoint.npz"
+    },
+    {
+      "year": 2015,
+      "kind": "outer",
+      "seed": 20263132,
+      "fit_at_utc": "2015-01-30T22:30:00+00:00",
+      "train_rows": 26667,
+      "train_dates": 84,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2014-12-31",
+      "train_label_available_max_at_utc": "2015-01-30T22:00:00+00:00",
+      "train_label_end_max_date": "2015-01-30",
+      "training_key_sha256": "b2fe73495c7a684ba5c276ec7badd97c419621ef39cda61f4ff5884a8e4ef2bf",
+      "started_at": "2026-11-17T18:10:11.676307+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:15.076947+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.747423259386662e-06,
+      "objective": 0.4776993469562578,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.4862235117512343,
+          "gradient_inf": 0.003628078247960854,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 383,
+          "function_calls": 424,
+          "objective": 0.4776993469562578,
+          "gradient_inf": 8.747423259386662e-06
+        }
+      ],
+      "checkpoint": "2015_outer_checkpoint.npz"
+    },
+    {
+      "year": 2015,
+      "kind": "inner",
+      "seed": 20273132,
+      "fit_at_utc": "2013-01-31T22:30:00+00:00",
+      "train_rows": 18453,
+      "train_dates": 60,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2012-12-31",
+      "train_label_available_max_at_utc": "2013-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2013-01-31",
+      "training_key_sha256": "9c2a671843cc9e96d01e363bf2a9d21629846afe99aab9ac78c8598e7948bcfc",
+      "started_at": "2026-11-17T18:10:15.111297+00:00",
+      "validation_rows": 8214,
+      "validation_key_sha256": "1e2f97dd3812ba54f9a5ec86782a89813864c2bc383af4cce6ccc170368bdc9d",
+      "validation_dates": [
+        "2013-01-31",
+        "2013-02-28",
+        "2013-03-28",
+        "2013-04-30",
+        "2013-05-31",
+        "2013-06-28",
+        "2013-07-31",
+        "2013-08-30",
+        "2013-09-30",
+        "2013-10-31",
+        "2013-11-29",
+        "2013-12-31",
+        "2014-01-31",
+        "2014-02-28",
+        "2014-03-31",
+        "2014-04-30",
+        "2014-05-30",
+        "2014-06-30",
+        "2014-07-31",
+        "2014-08-29",
+        "2014-09-30",
+        "2014-10-31",
+        "2014-11-28",
+        "2014-12-31"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:17.738474+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.333874691029852e-06,
+      "objective": 0.46681766653610257,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.47708242739509016,
+          "gradient_inf": 0.0065627104809436124,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 418,
+          "function_calls": 458,
+          "objective": 0.46681766653610257,
+          "gradient_inf": 9.333874691029852e-06
+        }
+      ],
+      "checkpoint": "2015_inner_checkpoint.npz"
+    },
+    {
+      "year": 2016,
+      "kind": "outer",
+      "seed": 20263133,
+      "fit_at_utc": "2016-01-29T22:30:00+00:00",
+      "train_rows": 30957,
+      "train_dates": 96,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2015-12-31",
+      "train_label_available_max_at_utc": "2016-01-29T22:00:00+00:00",
+      "train_label_end_max_date": "2016-01-29",
+      "training_key_sha256": "222d31f95aabc9f6c663ce11c83020e643c67dd19e9623e0ec70db94fa6d1246",
+      "started_at": "2026-11-17T18:10:17.834104+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:21.607879+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.063282565265475e-06,
+      "objective": 0.48185781893712143,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.49851518250872323,
+          "gradient_inf": 0.0075286611713676005,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 358,
+          "function_calls": 392,
+          "objective": 0.48185781893712143,
+          "gradient_inf": 9.063282565265475e-06
+        }
+      ],
+      "checkpoint": "2016_outer_checkpoint.npz"
+    },
+    {
+      "year": 2016,
+      "kind": "inner",
+      "seed": 20273133,
+      "fit_at_utc": "2014-01-31T22:30:00+00:00",
+      "train_rows": 22508,
+      "train_dates": 72,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2013-12-31",
+      "train_label_available_max_at_utc": "2014-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2014-01-31",
+      "training_key_sha256": "0a1ece9a6be55db49f30eaa2407ffaf9b5bc307c1262782bc46ce8fb67d30940",
+      "started_at": "2026-11-17T18:10:21.661226+00:00",
+      "validation_rows": 8449,
+      "validation_key_sha256": "b0ee646628d8f2cbf53b15ab971361c41b40da18197d0b68fffc79bd47a3fb84",
+      "validation_dates": [
+        "2014-01-31",
+        "2014-02-28",
+        "2014-03-31",
+        "2014-04-30",
+        "2014-05-30",
+        "2014-06-30",
+        "2014-07-31",
+        "2014-08-29",
+        "2014-09-30",
+        "2014-10-31",
+        "2014-11-28",
+        "2014-12-31",
+        "2015-01-30",
+        "2015-02-27",
+        "2015-03-31",
+        "2015-04-30",
+        "2015-05-29",
+        "2015-06-30",
+        "2015-07-31",
+        "2015-08-31",
+        "2015-09-30",
+        "2015-10-30",
+        "2015-11-30",
+        "2015-12-31"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:25.024712+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.0264943888133e-06,
+      "objective": 0.4734110694437969,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.49770600146022603,
+          "gradient_inf": 0.009983559253962654,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 445,
+          "function_calls": 477,
+          "objective": 0.4734110694437969,
+          "gradient_inf": 9.0264943888133e-06
+        }
+      ],
+      "checkpoint": "2016_inner_checkpoint.npz"
+    },
+    {
+      "year": 2017,
+      "kind": "outer",
+      "seed": 20263134,
+      "fit_at_utc": "2017-01-31T22:30:00+00:00",
+      "train_rows": 35459,
+      "train_dates": 108,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2016-12-30",
+      "train_label_available_max_at_utc": "2017-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2017-01-31",
+      "training_key_sha256": "66ca7209a09bb1efa8644cdebcfcbae9241eaa44eae8b0c326b881dbf402668e",
+      "started_at": "2026-11-17T18:10:25.135605+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:29.811861+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.966268635792734e-06,
+      "objective": 0.4845912509074204,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.5082091438509462,
+          "gradient_inf": 0.007882748781673363,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 429,
+          "function_calls": 460,
+          "objective": 0.4845912509074204,
+          "gradient_inf": 9.966268635792734e-06
+        }
+      ],
+      "checkpoint": "2017_outer_checkpoint.npz"
+    },
+    {
+      "year": 2017,
+      "kind": "inner",
+      "seed": 20273134,
+      "fit_at_utc": "2015-01-30T22:30:00+00:00",
+      "train_rows": 26667,
+      "train_dates": 84,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2014-12-31",
+      "train_label_available_max_at_utc": "2015-01-30T22:00:00+00:00",
+      "train_label_end_max_date": "2015-01-30",
+      "training_key_sha256": "b2fe73495c7a684ba5c276ec7badd97c419621ef39cda61f4ff5884a8e4ef2bf",
+      "started_at": "2026-11-17T18:10:29.874915+00:00",
+      "validation_rows": 8792,
+      "validation_key_sha256": "1a58a9bedcae6a0e5d558151cbf735d37471f8b95394d5c7ce13aed69c5b77db",
+      "validation_dates": [
+        "2015-01-30",
+        "2015-02-27",
+        "2015-03-31",
+        "2015-04-30",
+        "2015-05-29",
+        "2015-06-30",
+        "2015-07-31",
+        "2015-08-31",
+        "2015-09-30",
+        "2015-10-30",
+        "2015-11-30",
+        "2015-12-31",
+        "2016-01-29",
+        "2016-02-29",
+        "2016-03-31",
+        "2016-04-29",
+        "2016-05-31",
+        "2016-06-30",
+        "2016-07-29",
+        "2016-08-31",
+        "2016-09-30",
+        "2016-10-31",
+        "2016-11-30",
+        "2016-12-30"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:34.327266+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.548790603689002e-06,
+      "objective": 0.47706096108252816,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.4951352702521278,
+          "gradient_inf": 0.010707790822721323,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 581,
+          "function_calls": 635,
+          "objective": 0.47706096108252816,
+          "gradient_inf": 8.548790603689002e-06
+        }
+      ],
+      "checkpoint": "2017_inner_checkpoint.npz"
+    },
+    {
+      "year": 2018,
+      "kind": "outer",
+      "seed": 20263135,
+      "fit_at_utc": "2018-01-31T22:30:00+00:00",
+      "train_rows": 40232,
+      "train_dates": 120,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2017-12-29",
+      "train_label_available_max_at_utc": "2018-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2018-01-31",
+      "training_key_sha256": "5de20d92bcb7a45413c49e49013d931216cac5498d9ab7c91ed36cfabc7cffcc",
+      "started_at": "2026-11-17T18:10:34.447505+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:40.131143+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 7.300538072991126e-06,
+      "objective": 0.4866544801243809,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.5046616308796568,
+          "gradient_inf": 0.006147463635567746,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 486,
+          "function_calls": 527,
+          "objective": 0.4866544801243809,
+          "gradient_inf": 7.300538072991126e-06
+        }
+      ],
+      "checkpoint": "2018_outer_checkpoint.npz"
+    },
+    {
+      "year": 2018,
+      "kind": "inner",
+      "seed": 20273135,
+      "fit_at_utc": "2016-01-29T22:30:00+00:00",
+      "train_rows": 30957,
+      "train_dates": 96,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2015-12-31",
+      "train_label_available_max_at_utc": "2016-01-29T22:00:00+00:00",
+      "train_label_end_max_date": "2016-01-29",
+      "training_key_sha256": "222d31f95aabc9f6c663ce11c83020e643c67dd19e9623e0ec70db94fa6d1246",
+      "started_at": "2026-11-17T18:10:40.182601+00:00",
+      "validation_rows": 9275,
+      "validation_key_sha256": "448b30e7529d99ee6445c35e9ca806e7083f4a9ecb6734f675d5ecae482763fd",
+      "validation_dates": [
+        "2016-01-29",
+        "2016-02-29",
+        "2016-03-31",
+        "2016-04-29",
+        "2016-05-31",
+        "2016-06-30",
+        "2016-07-29",
+        "2016-08-31",
+        "2016-09-30",
+        "2016-10-31",
+        "2016-11-30",
+        "2016-12-30",
+        "2017-01-31",
+        "2017-02-28",
+        "2017-03-31",
+        "2017-04-28",
+        "2017-05-31",
+        "2017-06-30",
+        "2017-07-31",
+        "2017-08-31",
+        "2017-09-29",
+        "2017-10-31",
+        "2017-11-30",
+        "2017-12-29"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:44.442580+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.666038520173218e-06,
+      "objective": 0.48164566692289246,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.4985089063427091,
+          "gradient_inf": 0.005338840758307309,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 441,
+          "function_calls": 479,
+          "objective": 0.48164566692289246,
+          "gradient_inf": 8.666038520173218e-06
+        }
+      ],
+      "checkpoint": "2018_inner_checkpoint.npz"
+    },
+    {
+      "year": 2019,
+      "kind": "outer",
+      "seed": 20263136,
+      "fit_at_utc": "2019-01-31T22:30:00+00:00",
+      "train_rows": 45145,
+      "train_dates": 132,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2018-12-31",
+      "train_label_available_max_at_utc": "2019-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2019-01-31",
+      "training_key_sha256": "e0260d18a5ea9f594c5942a008480b9df8fbdd4a35e4040774720234281e7e73",
+      "started_at": "2026-11-17T18:10:44.567331+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:52.033225+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.25970492267312e-06,
+      "objective": 0.489089487704618,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.4978208236355517,
+          "gradient_inf": 0.0074218440144591035,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 588,
+          "function_calls": 648,
+          "objective": 0.489089487704618,
+          "gradient_inf": 8.25970492267312e-06
+        }
+      ],
+      "checkpoint": "2019_outer_checkpoint.npz"
+    },
+    {
+      "year": 2019,
+      "kind": "inner",
+      "seed": 20273136,
+      "fit_at_utc": "2017-01-31T22:30:00+00:00",
+      "train_rows": 35459,
+      "train_dates": 108,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2016-12-30",
+      "train_label_available_max_at_utc": "2017-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2017-01-31",
+      "training_key_sha256": "66ca7209a09bb1efa8644cdebcfcbae9241eaa44eae8b0c326b881dbf402668e",
+      "started_at": "2026-11-17T18:10:52.090091+00:00",
+      "validation_rows": 9686,
+      "validation_key_sha256": "087de51dbe9390844877bbcbf6e4c7a9957b6a6666a91e7e3ae20ff9a83cfdc5",
+      "validation_dates": [
+        "2017-01-31",
+        "2017-02-28",
+        "2017-03-31",
+        "2017-04-28",
+        "2017-05-31",
+        "2017-06-30",
+        "2017-07-31",
+        "2017-08-31",
+        "2017-09-29",
+        "2017-10-31",
+        "2017-11-30",
+        "2017-12-29",
+        "2018-01-31",
+        "2018-02-28",
+        "2018-03-29",
+        "2018-04-30",
+        "2018-05-31",
+        "2018-06-29",
+        "2018-07-31",
+        "2018-08-31",
+        "2018-09-28",
+        "2018-10-31",
+        "2018-11-30",
+        "2018-12-31"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:10:56.377167+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.082602828907986e-06,
+      "objective": 0.48493490201972755,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.49576389418693223,
+          "gradient_inf": 0.006176710659658762,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 346,
+          "function_calls": 375,
+          "objective": 0.48493490201972755,
+          "gradient_inf": 9.082602828907986e-06
+        }
+      ],
+      "checkpoint": "2019_inner_checkpoint.npz"
+    },
+    {
+      "year": 2020,
+      "kind": "outer",
+      "seed": 20263137,
+      "fit_at_utc": "2020-01-31T22:30:00+00:00",
+      "train_rows": 50192,
+      "train_dates": 144,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2019-12-31",
+      "train_label_available_max_at_utc": "2020-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2020-01-31",
+      "training_key_sha256": "d8de463b20e2d8bb58f53896788fe7aac84e6e81026a4fff5bc172ca178652d6",
+      "started_at": "2026-11-17T18:10:56.544290+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:11:02.101371+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.298123318636885e-06,
+      "objective": 0.4907074991721569,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.49940932379136777,
+          "gradient_inf": 0.008727768658643872,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 297,
+          "function_calls": 332,
+          "objective": 0.4907074991721569,
+          "gradient_inf": 8.298123318636885e-06
+        }
+      ],
+      "checkpoint": "2020_outer_checkpoint.npz"
+    },
+    {
+      "year": 2020,
+      "kind": "inner",
+      "seed": 20273137,
+      "fit_at_utc": "2018-01-31T22:30:00+00:00",
+      "train_rows": 40232,
+      "train_dates": 120,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2017-12-29",
+      "train_label_available_max_at_utc": "2018-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2018-01-31",
+      "training_key_sha256": "5de20d92bcb7a45413c49e49013d931216cac5498d9ab7c91ed36cfabc7cffcc",
+      "started_at": "2026-11-17T18:11:02.183264+00:00",
+      "validation_rows": 9960,
+      "validation_key_sha256": "4bc4e4905eac024d3ae1015de2baa436538637fd4a9a98cb104aaf178f04874f",
+      "validation_dates": [
+        "2018-01-31",
+        "2018-02-28",
+        "2018-03-29",
+        "2018-04-30",
+        "2018-05-31",
+        "2018-06-29",
+        "2018-07-31",
+        "2018-08-31",
+        "2018-09-28",
+        "2018-10-31",
+        "2018-11-30",
+        "2018-12-31",
+        "2019-01-31",
+        "2019-02-28",
+        "2019-03-29",
+        "2019-04-30",
+        "2019-05-31",
+        "2019-06-28",
+        "2019-07-31",
+        "2019-08-30",
+        "2019-09-30",
+        "2019-10-31",
+        "2019-11-29",
+        "2019-12-31"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:11:07.371452+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 8.08700320853649e-06,
+      "objective": 0.4863421386875977,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.49458650381765346,
+          "gradient_inf": 0.002794376083145468,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 392,
+          "function_calls": 435,
+          "objective": 0.4863421386875977,
+          "gradient_inf": 8.08700320853649e-06
+        }
+      ],
+      "checkpoint": "2020_inner_checkpoint.npz"
+    },
+    {
+      "year": 2021,
+      "kind": "outer",
+      "seed": 20263138,
+      "fit_at_utc": "2021-01-29T22:30:00+00:00",
+      "train_rows": 55438,
+      "train_dates": 156,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2020-12-31",
+      "train_label_available_max_at_utc": "2021-01-29T22:00:00+00:00",
+      "train_label_end_max_date": "2021-01-29",
+      "training_key_sha256": "c07c25f27bbe9b91893471d4616c9fed4f9bac2ef23f986d1617c2b39f268e0f",
+      "started_at": "2026-11-17T18:11:07.522301+00:00",
+      "status": "completed",
+      "ended_at": "2026-11-17T18:11:13.439969+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.763872277720846e-06,
+      "objective": 0.49503334275124516,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.5000818875837078,
+          "gradient_inf": 0.004155351485877699,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 274,
+          "function_calls": 309,
+          "objective": 0.49503334275124516,
+          "gradient_inf": 9.763872277720846e-06
+        }
+      ],
+      "checkpoint": "2021_outer_checkpoint.npz"
+    },
+    {
+      "year": 2021,
+      "kind": "inner",
+      "seed": 20273138,
+      "fit_at_utc": "2019-01-31T22:30:00+00:00",
+      "train_rows": 45145,
+      "train_dates": 132,
+      "train_signal_first": "2008-01-31",
+      "train_signal_last": "2018-12-31",
+      "train_label_available_max_at_utc": "2019-01-31T22:00:00+00:00",
+      "train_label_end_max_date": "2019-01-31",
+      "training_key_sha256": "e0260d18a5ea9f594c5942a008480b9df8fbdd4a35e4040774720234281e7e73",
+      "started_at": "2026-11-17T18:11:13.513298+00:00",
+      "validation_rows": 10293,
+      "validation_key_sha256": "2fa1aec07ff490f2d0b9523275272e21af8c2f03cd2dcd081efb58485277506a",
+      "validation_dates": [
+        "2019-01-31",
+        "2019-02-28",
+        "2019-03-29",
+        "2019-04-30",
+        "2019-05-31",
+        "2019-06-28",
+        "2019-07-31",
+        "2019-08-30",
+        "2019-09-30",
+        "2019-10-31",
+        "2019-11-29",
+        "2019-12-31",
+        "2020-01-31",
+        "2020-02-28",
+        "2020-03-31",
+        "2020-04-30",
+        "2020-05-29",
+        "2020-06-30",
+        "2020-07-31",
+        "2020-08-31",
+        "2020-09-30",
+        "2020-10-30",
+        "2020-11-30",
+        "2020-12-31"
+      ],
+      "status": "completed",
+      "ended_at": "2026-11-17T18:11:18.526313+00:00",
+      "stationary": true,
+      "optimizer_success": true,
+      "gradient_inf": 9.171212463746775e-06,
+      "objective": 0.48899428124165545,
+      "phases": [
+        {
+          "phase": "adam",
+          "steps": 300,
+          "objective": 0.4961139407052643,
+          "gradient_inf": 0.003959516242690135,
+          "stopped_by": "fixed_prefit_step_budget"
+        },
+        {
+          "phase": "L-BFGS-B",
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "iterations": 289,
+          "function_calls": 324,
+          "objective": 0.48899428124165545,
+          "gradient_inf": 9.171212463746775e-06
+        }
+      ],
+      "checkpoint": "2021_inner_checkpoint.npz"
+    }
+  ],
+  "prediction_rows": 53890,
+  "prediction_key_sha256": "560f79a16dfad2cf978ec7f2a36190aaf6dbc7a188ad15dad08fb145e0966626",
+  "blas_threads": 1,
+  "ended_at": "2026-11-17T18:11:18.620078+00:00",
+  "outputs": [
+    {
+      "path": "2010_fold_audit.json",
+      "sha256": "8fcf30f5f6225e6f31f8ad0e13e7a5f308b4efb765e31b854c7d48c049bedb1a",
+      "bytes": 557
+    },
+    {
+      "path": "2010_outer_checkpoint.npz",
+      "sha256": "66946cb18f25ab04f2d357788956c084e93f2c5919e13d94d296aa19cdf9ef5b",
+      "bytes": 3532
+    },
+    {
+      "path": "2010_outer_curve.jsonl",
+      "sha256": "d9fc5b70e9a8f539136d72742e420843884b50b7af6b7003e466503aa737ef76",
+      "bytes": 16388
+    },
+    {
+      "path": "2010_outer_optimizer.json",
+      "sha256": "f5abde7e9dc847b1f7b30895a41655a20bf2dbaaa623388f3a7dd9d977c9504a",
+      "bytes": 141568
+    },
+    {
+      "path": "2010_outer_preprocessor.json",
+      "sha256": "41ca9000b9009ed2be7767389709168722af2273fba9c907348bb6dafdc8b8c7",
+      "bytes": 3287
+    },
+    {
+      "path": "2011_fold_audit.json",
+      "sha256": "d4d731df89e4a578546837e538e6a9cb76f171761683c7b1386856b06376bc83",
+      "bytes": 558
+    },
+    {
+      "path": "2011_outer_checkpoint.npz",
+      "sha256": "115a2b4aa380d3fb5023e9f58cfe372f4b54a2bbccd8bf4717c286bc8230678a",
+      "bytes": 3527
+    },
+    {
+      "path": "2011_outer_curve.jsonl",
+      "sha256": "6c2bb3f98174322288be1e9366c6cae93cc40d61e0453e8ed87a52f6fea9ff1f",
+      "bytes": 19010
+    },
+    {
+      "path": "2011_outer_optimizer.json",
+      "sha256": "bc9fd50bfeb66d9035130e13e79b6bc0dd020bdc51a61f76826fc4415d690512",
+      "bytes": 164982
+    },
+    {
+      "path": "2011_outer_preprocessor.json",
+      "sha256": "5e87742efe70b7d0222b9e7495f1b37f41df2a9e8c2aab67c1109089a31311c2",
+      "bytes": 3281
+    },
+    {
+      "path": "2012_fold_audit.json",
+      "sha256": "a35e4b9ad5d792e8025cb5117043a1ba99781538f1a567377d3b38765e656727",
+      "bytes": 558
+    },
+    {
+      "path": "2012_outer_checkpoint.npz",
+      "sha256": "44b22745a14a7be6a1f190e8ec898eb8590228c7f90e92d485294b52b4bafb86",
+      "bytes": 3528
+    },
+    {
+      "path": "2012_outer_curve.jsonl",
+      "sha256": "e9439ba5a85d1426507bd218dbc0d46c66874e6df5d0565afe3f973b7d530e8a",
+      "bytes": 20290
+    },
+    {
+      "path": "2012_outer_optimizer.json",
+      "sha256": "f1888e9f013592b91a42dc422d25f95475ad34354884958419a09004e322bf4a",
+      "bytes": 177012
+    },
+    {
+      "path": "2012_outer_preprocessor.json",
+      "sha256": "e208028930771128afd9e72d03465aafb12caccad72139218474bfdfd9adf893",
+      "bytes": 3272
+    },
+    {
+      "path": "2013_fold_audit.json",
+      "sha256": "f4810ff2533a7634e203f1781aeff489cd1dae503739a58db658972ec1e688f8",
+      "bytes": 558
+    },
+    {
+      "path": "2013_outer_checkpoint.npz",
+      "sha256": "e452ead445a68e54feb67ebb72dabf53f708bfdb148c17bdba23b258bfb39173",
+      "bytes": 3527
+    },
+    {
+      "path": "2013_outer_curve.jsonl",
+      "sha256": "ef4c54a208e976d0c979e14681a8dfef8cb6011563258aff40fae2df250ee94e",
+      "bytes": 21320
+    },
+    {
+      "path": "2013_outer_optimizer.json",
+      "sha256": "5ca5ad270ee0d45ff007b320427aa9edb7f8655beb653024ef659a1f49683c68",
+      "bytes": 185423
+    },
+    {
+      "path": "2013_outer_preprocessor.json",
+      "sha256": "1768e68f19fc5a6b53a87994ec96bd76a2ebce6e8871ec7d41cadf101b0af6ed",
+      "bytes": 3272
+    },
+    {
+      "path": "2014_fold_audit.json",
+      "sha256": "bdf7c29a9cc09ab823a2001247a281179c520c2af46507ea548a2ee03a55789e",
+      "bytes": 558
+    },
+    {
+      "path": "2014_inner_checkpoint.npz",
+      "sha256": "4187768d8f6d5ebe3a900105f097f990606bda20ca0aab387acda9ead48c373f",
+      "bytes": 3530
+    },
+    {
+      "path": "2014_inner_curve.jsonl",
+      "sha256": "297574be3a2a85c2ae0728763fe99108620a40876564d7d35fedc94df219ebcb",
+      "bytes": 18196
+    },
+    {
+      "path": "2014_inner_optimizer.json",
+      "sha256": "ec6e7b56599fb03156e5b84f0a05978405be51da6d81e92b1f19d018e3bfdfcc",
+      "bytes": 148754
+    },
+    {
+      "path": "2014_inner_preprocessor.json",
+      "sha256": "e208028930771128afd9e72d03465aafb12caccad72139218474bfdfd9adf893",
+      "bytes": 3272
+    },
+    {
+      "path": "2014_outer_checkpoint.npz",
+      "sha256": "ebf23b6239bdee23e95c53bb88f6bce7974e78f9776f98c16a0de36212b7d2dd",
+      "bytes": 3523
+    },
+    {
+      "path": "2014_outer_curve.jsonl",
+      "sha256": "99b29757aa5d9782526d2948f21baed394ad296ca2c35e83e5941d30e0423758",
+      "bytes": 20280
+    },
+    {
+      "path": "2014_outer_optimizer.json",
+      "sha256": "6675eb3f9ab950b9a6e820c740a6a882014b86e003b456f156c6c35258cb60f0",
+      "bytes": 176398
+    },
+    {
+      "path": "2014_outer_preprocessor.json",
+      "sha256": "c3a657ff634b411ab10cb7c95173840d952aa3d0f626d1a6c63a2daca3b53424",
+      "bytes": 3272
+    },
+    {
+      "path": "2015_fold_audit.json",
+      "sha256": "dda18f727ff266d3dfac2c1444388df0f70a92314fe0828c505457a78a63767f",
+      "bytes": 558
+    },
+    {
+      "path": "2015_inner_checkpoint.npz",
+      "sha256": "9a9387d3a572e0850e7e5f5b199c14337601f4eb8aaa7cf32aa6d5f3a1793312",
+      "bytes": 3530
+    },
+    {
+      "path": "2015_inner_curve.jsonl",
+      "sha256": "8c2f9e83499a4b1ffc23f9435f7397ec9a168a13cae1e384b66f3e4458d0a4c6",
+      "bytes": 20455
+    },
+    {
+      "path": "2015_inner_optimizer.json",
+      "sha256": "a30ea3ca477c6ee1fff230d270d6fff8a22973fc525b191128b20ad033c5e814",
+      "bytes": 169198
+    },
+    {
+      "path": "2015_inner_preprocessor.json",
+      "sha256": "1768e68f19fc5a6b53a87994ec96bd76a2ebce6e8871ec7d41cadf101b0af6ed",
+      "bytes": 3272
+    },
+    {
+      "path": "2015_outer_checkpoint.npz",
+      "sha256": "aa5083ae7740a63ace00e560864903ab3fd2f0162b5bb58dea73556d3f73b566",
+      "bytes": 3528
+    },
+    {
+      "path": "2015_outer_curve.jsonl",
+      "sha256": "94ae6affd54b959b4efa6ad6871374f963637177040d4e7796ba3c8f17157cd1",
+      "bytes": 18465
+    },
+    {
+      "path": "2015_outer_optimizer.json",
+      "sha256": "bf799d56a55ca724288b3a86306b3f5b6b2898a976379e83c69f8d7b23f206f7",
+      "bytes": 159938
+    },
+    {
+      "path": "2015_outer_preprocessor.json",
+      "sha256": "8821a2fa5cc4946c85a093843aca1a0973feef6d840dd3b6f8392c9dcba0e8e2",
+      "bytes": 3274
+    },
+    {
+      "path": "2016_fold_audit.json",
+      "sha256": "945ab017a46eac873f6cf6b7ac30dd334d7bf615031784f53c4a9eee0a7d1d0f",
+      "bytes": 558
+    },
+    {
+      "path": "2016_inner_checkpoint.npz",
+      "sha256": "537e604503b9aad4ffb3360b3dc131d245bfd784b6bdba17e346e2e20b171744",
+      "bytes": 3530
+    },
+    {
+      "path": "2016_inner_curve.jsonl",
+      "sha256": "5072ae390a5e8ccc82a4402ef1af723d9bef0f81ae26fa2ddca264c9ff81de29",
+      "bytes": 21243
+    },
+    {
+      "path": "2016_inner_optimizer.json",
+      "sha256": "1d770455a5bd9cd903a321e5f956779b8b1e494492aa6a6fa8ccabe30a13717e",
+      "bytes": 175302
+    },
+    {
+      "path": "2016_inner_preprocessor.json",
+      "sha256": "c3a657ff634b411ab10cb7c95173840d952aa3d0f626d1a6c63a2daca3b53424",
+      "bytes": 3272
+    },
+    {
+      "path": "2016_outer_checkpoint.npz",
+      "sha256": "b6fd9553b238eae80fe183bebcdcb94fe8b976817b4ef0902e868126a8bc272f",
+      "bytes": 3525
+    },
+    {
+      "path": "2016_outer_curve.jsonl",
+      "sha256": "7c0cde3a5abc99455e2d4d3648e85b6f0b7a4debba866970daab388468aa6fc0",
+      "bytes": 17658
+    },
+    {
+      "path": "2016_outer_optimizer.json",
+      "sha256": "861ef418866f96316c18039fe4e76540b55d208a7df3a552812b4fdc8174c402",
+      "bytes": 153742
+    },
+    {
+      "path": "2016_outer_preprocessor.json",
+      "sha256": "67c18b2b65d16ada302469287dd5c15f6c92dcdebf0edfdc102d1e6ca50a830e",
+      "bytes": 3278
+    },
+    {
+      "path": "2017_fold_audit.json",
+      "sha256": "73df69bb347c903b7a51f7074b551367a981e4ff3edc24175b070fe407b51674",
+      "bytes": 559
+    },
+    {
+      "path": "2017_inner_checkpoint.npz",
+      "sha256": "d8a7a803f76737cd873c2390d018357082f37c5f11eceb279e2b885ae84fee1a",
+      "bytes": 3531
+    },
+    {
+      "path": "2017_inner_curve.jsonl",
+      "sha256": "ba86eb5af0a1c7e586b6f7cd5409b5d891de717561b74040d1a231d4f8116686",
+      "bytes": 25146
+    },
+    {
+      "path": "2017_inner_optimizer.json",
+      "sha256": "c0720db59c31b7142ebd7d7cc561c5bc3611c39fb0922a637828c92e042e71fe",
+      "bytes": 207136
+    },
+    {
+      "path": "2017_inner_preprocessor.json",
+      "sha256": "8821a2fa5cc4946c85a093843aca1a0973feef6d840dd3b6f8392c9dcba0e8e2",
+      "bytes": 3274
+    },
+    {
+      "path": "2017_outer_checkpoint.npz",
+      "sha256": "3d95fc31114083813370635fa3a57261488fe81904e07f5045c78825ba59a917",
+      "bytes": 3522
+    },
+    {
+      "path": "2017_outer_curve.jsonl",
+      "sha256": "98681834ab72579183d9d29a34896a831cbd35786e6629fe08e1681ba8e5756f",
+      "bytes": 19470
+    },
+    {
+      "path": "2017_outer_optimizer.json",
+      "sha256": "317c38b279a13a9cd5e5622e2e095665576aa4834c9f280854a60f0cc852c635",
+      "bytes": 170027
+    },
+    {
+      "path": "2017_outer_preprocessor.json",
+      "sha256": "d13b9fdc378dc8b4ef88c33dd47fcc03bdc364526d471e426611416fb31fb9fe",
+      "bytes": 3280
+    },
+    {
+      "path": "2018_fold_audit.json",
+      "sha256": "365fb2e20bace0bcfdc79a8d5ecdd6fe84e8d5491cddf00325eb0108ee8f9fdd",
+      "bytes": 559
+    },
+    {
+      "path": "2018_inner_checkpoint.npz",
+      "sha256": "0afe5e8fa40666f84104425b8c0e385f24f995b959ad2f6b85748d179fd75edc",
+      "bytes": 3527
+    },
+    {
+      "path": "2018_inner_curve.jsonl",
+      "sha256": "ab261fa660d7ccaece3c65a61fa7d7705d9ee3d16285f60fc8965de48f27a42b",
+      "bytes": 21272
+    },
+    {
+      "path": "2018_inner_optimizer.json",
+      "sha256": "4e71000258801d3db5bec41744fea40a86e97a5d0124c912b1d495c614b58fac",
+      "bytes": 174487
+    },
+    {
+      "path": "2018_inner_preprocessor.json",
+      "sha256": "67c18b2b65d16ada302469287dd5c15f6c92dcdebf0edfdc102d1e6ca50a830e",
+      "bytes": 3278
+    },
+    {
+      "path": "2018_outer_checkpoint.npz",
+      "sha256": "254212cf59862892e581e259be3f161f38e9ece4d1d975256f25b20fb7ddcc04",
+      "bytes": 3529
+    },
+    {
+      "path": "2018_outer_curve.jsonl",
+      "sha256": "baf538a36c8a19647495bcf1d3ac8bde7e660cdfef0aa620f53b8b2011745ea3",
+      "bytes": 21060
+    },
+    {
+      "path": "2018_outer_optimizer.json",
+      "sha256": "c3032ec783005da89947a45e8b78cc5e60d59216bbd75733cbb1a23670806245",
+      "bytes": 183314
+    },
+    {
+      "path": "2018_outer_preprocessor.json",
+      "sha256": "5493ccc2f005668548e196a5e68455f3cfa6dcc234268318e5e115ba72eb33b3",
+      "bytes": 3277
+    },
+    {
+      "path": "2019_fold_audit.json",
+      "sha256": "932d40a76537935a5c92f5d30fd6ab961e189254d3b2628d04a1edfc2d8ebc33",
+      "bytes": 559
+    },
+    {
+      "path": "2019_inner_checkpoint.npz",
+      "sha256": "87673573a2676eda4e5a473b7ce3574ddfaef60eb94280166362fa10aa127f8e",
+      "bytes": 3528
+    },
+    {
+      "path": "2019_inner_curve.jsonl",
+      "sha256": "26ee208398818db86f4e52e8c7224792d33816c4b8ae6ebd19e1992cf41623ce",
+      "bytes": 18487
+    },
+    {
+      "path": "2019_inner_optimizer.json",
+      "sha256": "6109588613131c09404c6e69b7f03e7120194d3f7112445ee76c80e6ed40fe00",
+      "bytes": 152140
+    },
+    {
+      "path": "2019_inner_preprocessor.json",
+      "sha256": "d13b9fdc378dc8b4ef88c33dd47fcc03bdc364526d471e426611416fb31fb9fe",
+      "bytes": 3280
+    },
+    {
+      "path": "2019_outer_checkpoint.npz",
+      "sha256": "a0f5c88b2bd151bd452c73cf8825c42ee6dd10593f14bd69f825aa64bcdb43ad",
+      "bytes": 3525
+    },
+    {
+      "path": "2019_outer_curve.jsonl",
+      "sha256": "05f5776119d0f8925b9eef1b248daaba4aee4ee6bbe3ad7101a3690a9426441c",
+      "bytes": 23682
+    },
+    {
+      "path": "2019_outer_optimizer.json",
+      "sha256": "d61bc4c8cbf31200287603182d84858e6fd17b4e7a776e9da8070c6cfe72ee94",
+      "bytes": 206966
+    },
+    {
+      "path": "2019_outer_preprocessor.json",
+      "sha256": "178225ec2507fae41b834464f2cd8ef765602728e096d5dfb5d5ce5d981cc266",
+      "bytes": 3279
+    },
+    {
+      "path": "2020_fold_audit.json",
+      "sha256": "139e3382bf080d3d30ba378f3872f9bc71eeef529902e286662f23f17c970e83",
+      "bytes": 559
+    },
+    {
+      "path": "2020_inner_checkpoint.npz",
+      "sha256": "1d10f38e976d264701100718c6982468370fa77ff88a01049f5ba624cbeccc30",
+      "bytes": 3534
+    },
+    {
+      "path": "2020_inner_curve.jsonl",
+      "sha256": "0f82681fd6f024e93084618bafd10caf3bc86cdc652f3829ac8eff954448df0d",
+      "bytes": 19868
+    },
+    {
+      "path": "2020_inner_optimizer.json",
+      "sha256": "f654a30f46ae7207b07bf94b33d900ad9d475debdb7ffa99fdc22816bfdefa51",
+      "bytes": 162980
+    },
+    {
+      "path": "2020_inner_preprocessor.json",
+      "sha256": "5493ccc2f005668548e196a5e68455f3cfa6dcc234268318e5e115ba72eb33b3",
+      "bytes": 3277
+    },
+    {
+      "path": "2020_outer_checkpoint.npz",
+      "sha256": "b581eca9dba00d0d57b89ad52254ec0c5d35b078b35752dc9fe6ee8a9db981e6",
+      "bytes": 3528
+    },
+    {
+      "path": "2020_outer_curve.jsonl",
+      "sha256": "db418aa37b5bff0df819d6378da25b5feafbf44c1298b4df49bbbb2d0b216ffc",
+      "bytes": 16068
+    },
+    {
+      "path": "2020_outer_optimizer.json",
+      "sha256": "aa867e3bd16f787864288a1fa74fcecf3347f2c12b7175619a03b008864db00f",
+      "bytes": 139438
+    },
+    {
+      "path": "2020_outer_preprocessor.json",
+      "sha256": "c312c62eda597dcde6da4c1053eab46dc3b0aa03ccc512f849ee1c08176e6b95",
+      "bytes": 3283
+    },
+    {
+      "path": "2021_fold_audit.json",
+      "sha256": "e6422401bed3dbba778651732dd4345fd16068d55f7cc2c4b9e31134c20e7d12",
+      "bytes": 559
+    },
+    {
+      "path": "2021_inner_checkpoint.npz",
+      "sha256": "517fb41fbb043981c43205c7e7e263d775e6b5e2a118338a2c7af7ae3ef72c6c",
+      "bytes": 3527
+    },
+    {
+      "path": "2021_inner_curve.jsonl",
+      "sha256": "c427dc7c924d5173a8a0dda74fa4be30584f416679173612f08ba1e14f64bf3a",
+      "bytes": 16793
+    },
+    {
+      "path": "2021_inner_optimizer.json",
+      "sha256": "96f9d193fba685370554c255fe608dc16d9092b07c4d5a0a7308b94f68bbe371",
+      "bytes": 138637
+    },
+    {
+      "path": "2021_inner_preprocessor.json",
+      "sha256": "178225ec2507fae41b834464f2cd8ef765602728e096d5dfb5d5ce5d981cc266",
+      "bytes": 3279
+    },
+    {
+      "path": "2021_outer_checkpoint.npz",
+      "sha256": "bbaf113b43a63ede2ba46ce54c8977a9a3d37d5faa65ef86363d9afaaa088697",
+      "bytes": 3517
+    },
+    {
+      "path": "2021_outer_curve.jsonl",
+      "sha256": "27d57e5cbc0bb6b80590e4d63f555fc663b85c7494d3fe73c18838df289fac14",
+      "bytes": 15565
+    },
+    {
+      "path": "2021_outer_optimizer.json",
+      "sha256": "b1420a9296aaafc91dbd2e5d6c3097329a6df33efac0afd037920d372d8e2adc",
+      "bytes": 134234
+    },
+    {
+      "path": "2021_outer_preprocessor.json",
+      "sha256": "728d1ceaa38f25871cba53bcae91dd42376d83bd62f9574abbc4fa651ad9d202",
+      "bytes": 3277
+    },
+    {
+      "path": "fit_attempts.jsonl",
+      "sha256": "5283abd19ceb57954b39433d200b976c7af3cf571ec35b2a2b9aa3cf48254d27",
+      "bytes": 38603
+    },
+    {
+      "path": "predictions.parquet",
+      "sha256": "fbabf6584eed981ee42e00c30662541d072b2d453d67c4e729dd7263b28dcf46",
+      "bytes": 1068749
+    }
+  ]
+}
