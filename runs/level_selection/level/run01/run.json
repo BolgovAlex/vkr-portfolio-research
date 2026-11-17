@@ -1,0 +1,194 @@
+{
+  "id": "S05-v1-level-selection-r1",
+  "stage": "development",
+  "status": "complete",
+  "started_at": "2026-11-17T18:34:20.265237+00:00",
+  "seed": 20261117,
+  "hashes": {
+    "id": "S05-v1-level-selection-r1",
+    "frozen_at_utc": "2026-11-17T18:33:38.848031+00:00",
+    "fits_before_freeze": 0,
+    "protocol_sha256": "91d17ac6a4b0a7a8943f0a44d90b12ddf80b008898e556249da518a88ea8f64d",
+    "inputs": {
+      "data/release_v1/manifest.json": "4fd41157115a49bea81a7df4392ba0e410b1663d4cade17f5f0406b81be3fcf2",
+      "data/release_v1/integration/features.parquet": "43e984f5c6afef4a37ea4a88c43fb0a6fe1050c006bdbd8f2af515e4c914b73e",
+      "data/release_v1/integration/labels.parquet": "6bb025c31d03859ff60342bcbd2a96a1ecb02943fa129691bc051613ec58523f",
+      "research/data_release_v1/integration/field_contract.json": "accdbdfc7870e3154b0704684caa6560558b687ad8bf25eac4fb9cc36c6b8047",
+      "data/release_v1/market_inputs/monthly_signals.csv": "70135b4292a59b7bf30add84275a1d9740f9e4928a36e74085566f0ec9cd34e0",
+      "tools/model_v1/common.py": "922f7fafb7a64cf7a5fd09f5f81bbf938567519cb28dcd9ce5f5777118bc06bd",
+      "research/model_v1/protocol.json": "b53f43d6ffa49b800067f30078b802d6225d9edb5a6cb43b6f5507f7e2857e98"
+    },
+    "code": {
+      "tools/level_selection/shared.py": "d924dea7f6e9ea8a36cddd42bc68a36905491502bc78b68cc22974e1ac65d586",
+      "tools/level_selection/level.py": "a31fbebe2207e51e7411f8be188e39915802db4d68ef6bf87667f67d15dcf8a5",
+      "tools/level_selection/selection.py": "61702b3b8af94b321fca2a8ad490610c6efe4239d577284cc94d2aa3ccc2f44a",
+      "tools/level_selection/probability.py": "3252f9e963e672b1d1298421d79cadf6bcda3225f22b63d9c64e966a8829616d"
+    },
+    "folds": [
+      {
+        "year": 2014,
+        "fit_at": "2014-01-31T22:30:00+00:00",
+        "rows": 22508,
+        "dates": 72,
+        "last_train_signal": "2013-12-31",
+        "last_label_end": "2014-01-31",
+        "last_label_available": "2014-01-31T22:00:00+00:00",
+        "train_keys_sha256": "0a1ece9a6be55db49f30eaa2407ffaf9b5bc307c1262782bc46ce8fb67d30940",
+        "prediction_keys_sha256": "3c42bc24cbfda0c5ae8d7941359d8fe46532eb445ad69736a20033f42481153f",
+        "prediction_rows": 4159
+      },
+      {
+        "year": 2015,
+        "fit_at": "2015-01-30T22:30:00+00:00",
+        "rows": 26667,
+        "dates": 84,
+        "last_train_signal": "2014-12-31",
+        "last_label_end": "2015-01-30",
+        "last_label_available": "2015-01-30T22:00:00+00:00",
+        "train_keys_sha256": "b2fe73495c7a684ba5c276ec7badd97c419621ef39cda61f4ff5884a8e4ef2bf",
+        "prediction_keys_sha256": "717435541e8c0dcdb61dc07bd2670b0debd1517e671dda2f765874f18aaafe74",
+        "prediction_rows": 4292
+      },
+      {
+        "year": 2016,
+        "fit_at": "2016-01-29T22:30:00+00:00",
+        "rows": 30957,
+        "dates": 96,
+        "last_train_signal": "2015-12-31",
+        "last_label_end": "2016-01-29",
+        "last_label_available": "2016-01-29T22:00:00+00:00",
+        "train_keys_sha256": "222d31f95aabc9f6c663ce11c83020e643c67dd19e9623e0ec70db94fa6d1246",
+        "prediction_keys_sha256": "15eaba0d99c670cac4fcf066b365108e931e1808b2b2942bb4cbc4486b916966",
+        "prediction_rows": 4502
+      },
+      {
+        "year": 2017,
+        "fit_at": "2017-01-31T22:30:00+00:00",
+        "rows": 35459,
+        "dates": 108,
+        "last_train_signal": "2016-12-30",
+        "last_label_end": "2017-01-31",
+        "last_label_available": "2017-01-31T22:00:00+00:00",
+        "train_keys_sha256": "66ca7209a09bb1efa8644cdebcfcbae9241eaa44eae8b0c326b881dbf402668e",
+        "prediction_keys_sha256": "dec4d19ffa60443a533e12b8d335b1a889701d9332a40b524c73d17abaf65feb",
+        "prediction_rows": 4773
+      },
+      {
+        "year": 2018,
+        "fit_at": "2018-01-31T22:30:00+00:00",
+        "rows": 40232,
+        "dates": 120,
+        "last_train_signal": "2017-12-29",
+        "last_label_end": "2018-01-31",
+        "last_label_available": "2018-01-31T22:00:00+00:00",
+        "train_keys_sha256": "5de20d92bcb7a45413c49e49013d931216cac5498d9ab7c91ed36cfabc7cffcc",
+        "prediction_keys_sha256": "8f048c7812bd562a488ed653a1619675294e1e9dd066c77fe3a85a27802c259c",
+        "prediction_rows": 4913
+      },
+      {
+        "year": 2019,
+        "fit_at": "2019-01-31T22:30:00+00:00",
+        "rows": 45145,
+        "dates": 132,
+        "last_train_signal": "2018-12-31",
+        "last_label_end": "2019-01-31",
+        "last_label_available": "2019-01-31T22:00:00+00:00",
+        "train_keys_sha256": "e0260d18a5ea9f594c5942a008480b9df8fbdd4a35e4040774720234281e7e73",
+        "prediction_keys_sha256": "fe6ec033654077c081d683c371631ccc000991e4de5f5148f833ae1cbee5a154",
+        "prediction_rows": 5047
+      },
+      {
+        "year": 2020,
+        "fit_at": "2020-01-31T22:30:00+00:00",
+        "rows": 50192,
+        "dates": 144,
+        "last_train_signal": "2019-12-31",
+        "last_label_end": "2020-01-31",
+        "last_label_available": "2020-01-31T22:00:00+00:00",
+        "train_keys_sha256": "d8de463b20e2d8bb58f53896788fe7aac84e6e81026a4fff5bc172ca178652d6",
+        "prediction_keys_sha256": "0a606e3b47834145fcab3e4a0dd4475acdeeca2be27fa159b64558b01e306348",
+        "prediction_rows": 5246
+      },
+      {
+        "year": 2021,
+        "fit_at": "2021-01-29T22:30:00+00:00",
+        "rows": 55438,
+        "dates": 156,
+        "last_train_signal": "2020-12-31",
+        "last_label_end": "2021-01-29",
+        "last_label_available": "2021-01-29T22:00:00+00:00",
+        "train_keys_sha256": "c07c25f27bbe9b91893471d4616c9fed4f9bac2ef23f986d1617c2b39f268e0f",
+        "prediction_keys_sha256": "a73969b726a47adc1006d56c7ebd5a97a1c5f968a11add972d0ac99ca025ba5a",
+        "prediction_rows": 5451
+      }
+    ]
+  },
+  "lane": "level",
+  "code": {
+    "level.py": "a31fbebe2207e51e7411f8be188e39915802db4d68ef6bf87667f67d15dcf8a5",
+    "probability.py": "3252f9e963e672b1d1298421d79cadf6bcda3225f22b63d9c64e966a8829616d",
+    "selection.py": "61702b3b8af94b321fca2a8ad490610c6efe4239d577284cc94d2aa3ccc2f44a",
+    "shared.py": "d924dea7f6e9ea8a36cddd42bc68a36905491502bc78b68cc22974e1ac65d586"
+  },
+  "fitted_models": 8,
+  "prediction_rows": 38383,
+  "prediction_dates": 96,
+  "prediction_columns": [
+    "level_zero",
+    "level_mean60",
+    "level_ewma12",
+    "level_ridge",
+    "sh_full",
+    "sh_half",
+    "sh_n24",
+    "historical"
+  ],
+  "ended_at": "2026-11-17T18:34:21.207226+00:00",
+  "outputs": [
+    {
+      "file": "fold_2014.json",
+      "sha256": "9af8eb859b8326419da4db0ed58afd479d3e4ff7a9707d706fc5fcaedc009cbb",
+      "bytes": 5053
+    },
+    {
+      "file": "fold_2015.json",
+      "sha256": "d226646ac882b2901eb05732d4bae2a24c877597792a646e11181738a6e7b11d",
+      "bytes": 5087
+    },
+    {
+      "file": "fold_2016.json",
+      "sha256": "4d72acf17b3123188afd75e81c1f278db93e3a98014bbd20b9a45a043a14e5b7",
+      "bytes": 5169
+    },
+    {
+      "file": "fold_2017.json",
+      "sha256": "3d9ebc4bb0e8d5eef7d9cabbc9a449340db207fbb294fc57b3be9621880e113c",
+      "bytes": 5294
+    },
+    {
+      "file": "fold_2018.json",
+      "sha256": "b23808fcfc436f6c8e30ef3c4b9d9f9055e1cf460820d9ac7d21b7afc23bb605",
+      "bytes": 5247
+    },
+    {
+      "file": "fold_2019.json",
+      "sha256": "0e3178f111ad628009cb50c691bb57fa095d61571429b85db3447379771985a0",
+      "bytes": 5294
+    },
+    {
+      "file": "fold_2020.json",
+      "sha256": "8a7e94c8606c939b293c4804c5a4f90a48692b37229ce6a4a946049104c4e8b4",
+      "bytes": 5320
+    },
+    {
+      "file": "fold_2021.json",
+      "sha256": "7485cac6bd6ed61ec056745e0799ddc8dc3808a8748008bbc34785285787e39f",
+      "bytes": 5242
+    },
+    {
+      "file": "predictions.parquet",
+      "sha256": "ea099cc2b7b75e4261e0394b6d499ee9f05ce657f08d94dfb24841f887887d32",
+      "bytes": 1005734
+    }
+  ]
+}
