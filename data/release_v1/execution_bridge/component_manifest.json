@@ -1,0 +1,108 @@
+{
+  "component": "execution_bridge",
+  "version": "release_v1",
+  "status": "PASS",
+  "counts": {
+    "all_analytic_feature_keys": 60891,
+    "execution_monthly_eligible_rows": 30011,
+    "execution_monthly_eligible_symbols": 413,
+    "ineligible_rows": 30880,
+    "last_month_analytic_rows": 461,
+    "last_month_execution_eligible_rows": 382,
+    "labels_read": 0,
+    "models_fitted": 0
+  },
+  "inputs": [
+    {
+      "path": "data/release_v1/integration/component_manifest.json",
+      "sha256": "41cb6eb130aec3a44ded9305a6a9026d85be149218d8c1520046aaa28cb0df4a",
+      "bytes": 7144
+    },
+    {
+      "path": "data/release_v1/integration/features.parquet",
+      "sha256": "43e984f5c6afef4a37ea4a88c43fb0a6fe1050c006bdbd8f2af515e4c914b73e",
+      "bytes": 4627314
+    },
+    {
+      "path": "data/release_v1/prices/component_manifest.json",
+      "sha256": "cdd6dd3455dbec3fcc242d3a417c68c775d26d77640cd22be4d1305f629f17ee",
+      "bytes": 7842
+    },
+    {
+      "path": "data/release_v1/prices/analytical_admitted_daily.parquet",
+      "sha256": "2a522be81513faaafc7787a766e35410bd479df369197e90a0f824f48b5d9c06",
+      "bytes": 69450861
+    },
+    {
+      "path": "data/release_v1/prices/admission.csv",
+      "sha256": "b5b9b43974d2956803eb06d02e965b2d96e722cc57f1acde89979ce474907d87",
+      "bytes": 220133
+    },
+    {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/release_v1/execution_bridge/counts_by_date.csv",
+      "sha256": "8dc4da9d7d52290d0c55b7031299ca780b4c330600d5256edd336443cf500a9f",
+      "bytes": 5363
+    },
+    {
+      "path": "data/release_v1/execution_bridge/eligible_monthly_keys.parquet",
+      "sha256": "ee4f8e54745b60b69d2e08597cd9426458bbcf048eba5c12a7f4a4a1f763716e",
+      "bytes": 26222
+    },
+    {
+      "path": "data/release_v1/execution_bridge/ineligible_reason_counts.csv",
+      "sha256": "483365b5685306ec724dee3a6ca41bc2248d5f349eca708c3eb4332e2b056cee",
+      "bytes": 162
+    },
+    {
+      "path": "data/release_v1/execution_bridge/monthly_eligibility.parquet",
+      "sha256": "63879106798cb2cbdb2051a48b16c84963bb263fbccd38d7bf03e512e9693181",
+      "bytes": 33319
+    }
+  ],
+  "build_script": {
+    "path": "tools/data_release/execution_bridge/build.py",
+    "sha256": "3418b463cabfa3aef8f11f42b9180dcec02d336055ecc4cfcd5216db03d5bf56",
+    "bytes": 9889
+  },
+  "validation": {
+    "path": "research/data_release_v1/execution_bridge/validation.json",
+    "sha256": "1002b8d10beccf2890e08bf195102e2bb5fce92a1a0e69976d59502d927c6f39",
+    "bytes": 2509
+  },
+  "schema": {
+    "security_id": "object",
+    "source_symbol": "object",
+    "signal_date": "object",
+    "exact_monthend_execution_admitted": "bool",
+    "execution_feature_eligible_253": "bool",
+    "execution_cohort_id": "object",
+    "exact_monthend_price_observed": "bool",
+    "execution_valid_from": "object",
+    "execution_monthly_eligible_asof": "bool",
+    "next_actual_execution_session": "object",
+    "next_session_within_quote_release": "bool",
+    "ineligible_reason": "object",
+    "cohort_entry_policy": "object"
+  },
+  "contract": {
+    "feature_values": "Unchanged integration/features.parquet; bridge is eligibility/keys only. All seven market predictors verified by recomputation inside execution cohorts on eligible keys.",
+    "eligibility": "exact monthend execution admission AND253observations inside that execution cohort; analytic feature eligibility already required by the key set",
+    "cohort_transition": "Independent cohort begins with empty positions. No seamless carried-position exit/reentry through a cut or borrowed price warmup.",
+    "next_session": "Strictly next XNYS4.13.3 session; final2021-12-31 signal maps to2022-01-03 from calendar only, no future quotes. Calendar session is not a filled trade.",
+    "no_future_filter": "No labels read or filtered; final month and unavailable next quotes remain in all-key and eligible-key outputs.",
+    "secondary_gates": "Historical universe publication-asof, first-vintage fundamental limits and execution-data qualifications remain in the original component contracts."
+  },
+  "verification_script": {
+    "path": "tools/data_release/execution_bridge/verify.py",
+    "sha256": "7afc8f14268bafa40631b07011b9a702f358ccf0581de8cb5c347263f93ae7c8",
+    "bytes": 2462
+  },
+  "all_bridge_fields_are_diagnostics_or_keys_not_predictors": true
+}

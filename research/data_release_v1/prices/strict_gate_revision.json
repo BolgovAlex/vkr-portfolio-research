@@ -1,0 +1,19 @@
+{
+  "purpose": "data-quality gate refinement before release freeze, no model training",
+  "before": {"execution_symbols":467,"execution_rows":1110795,"matched_cash_events":15297},
+  "before_status": "diagnostic candidate before strict quantity-proof and cash-precision review, not a certified lane",
+  "changes": [
+    "Every unverified quantity/source split event inside2007-2021 cuts the strict execution interval, including round ratios; only primary-verified AAPL7:1 and4:1 events are allowed.",
+    "Future ordinary source factors reverse source quote normalization only; no future quote values or quantity executions are used. Future complex factors still block historical nominal admission without an anchor.",
+    "Cash nominal amount tolerance tightened from max(0.001USD,0.2percent) to max(0.000051USD,abs(amount)*0.00001). Differently adjusted amounts cannot be passed by the wider old tolerance.",
+    "An unparsable Nasdaq amount now falls back to consensus rather than skipping a potentially recoverable cash record.",
+    "UA control correction clarified: raw Low21.0 was wrong; independent Low20.57 with matching High21.825 and Close21.13. Open20.87 was already correct."
+  ],
+  "primary_quantity_evidence": {
+    "url":"https://investor.apple.com/dividend-history/",
+    "read_on":"2026-11-17",
+    "read_scope":"Primary dividend history table explicitly says amounts not split adjusted, and lists7-for-1 June9,2014 and4-for-1 August31,2020 split rows.",
+    "local_download_status":"403 on issuer IR table, newsroom attempts timed out; read through web tool, no bypass; only source facts recorded in verified_quantity_events.csv",
+    "corroborating_urls":["https://www.apple.com/newsroom/2020/07/apple-reports-third-quarter-results/","https://www.nasdaqtrader.com/TraderNews.aspx?id=dtn2014-16"]
+  }
+}

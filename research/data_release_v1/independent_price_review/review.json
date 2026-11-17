@@ -1,0 +1,2317 @@
+{
+  "status": "PASS",
+  "admission_scope": "PASS only for explicit conditional data lanes, not universal primary certification",
+  "errors": [],
+  "findings": [
+    {
+      "severity": "limitation",
+      "detail": "Adjusted-close analytical lane is conditional vendor data and a reconstructed current cohort, not historical first-vintage membership or complete delisting coverage."
+    },
+    {
+      "severity": "limitation",
+      "detail": "Two secondary payment-date vendors may share errors. Matched Digrin/Yahoo nominal amount supports scale consistency; it is not universal primary issuer certification."
+    },
+    {
+      "severity": "limitation",
+      "detail": "Ordinary split-ratio candidates are not independent primary verification of every quantity-changing corporate action. Complex source factors are normalization metadata only."
+    },
+    {
+      "severity": "limitation",
+      "detail": "Published payable dates can fall on weekends; actual broker receipt and spendable next-session cash remain explicit conventions."
+    },
+    {
+      "severity": "reviewed_case",
+      "detail": "Digrin APTV raw contains GBP entries. Actual consensus+Yahoo intersection had0 nonUSD events; no falsely admitted APTV cash was observed. Explicit USD gate now prevents accidental numeric matches."
+    },
+    {
+      "severity": "primary_source_checked",
+      "url": "https://investor.apple.com/dividend-history/",
+      "read_scope": "2012-2013 cash rows and2014/2020 split rows",
+      "detail": "Apple table explicitly uses nominal cash amounts, not split adjusted. Three cash override amounts/dates and split ratios7/4 agree with the issuer table. Ex-dates remain Yahoo-mapped because the issuer table shows declaration/record/payable rather than ex-date."
+    }
+  ],
+  "counts": {
+    "checks": 126206,
+    "raw_price_rows_verified": 1887231,
+    "raw_price_sources_verified": 546,
+    "independent_corrections": 1,
+    "matched_cash_events_verified": 14266,
+    "late_split_metadata_events": 66,
+    "complex_normalization_events": 144,
+    "matched_cash_events": 14266,
+    "post2021_quote_rows": 0
+  },
+  "seed": 20261117,
+  "samples": [
+    {
+      "symbol": "CVS",
+      "site": "digrin",
+      "source_file": "data/release_v1/dividends/raw/digrin_CVS.html",
+      "sha256": "825e7888c5c2e248d297a1282d84010bddaeb14a61f75e8983ed9f6a68f46a3f",
+      "table_rows": 60
+    },
+    {
+      "symbol": "CVS",
+      "site": "dividendhistory",
+      "source_file": "data/release_v1/dividends/raw/dividendhistory_CVS.html",
+      "sha256": "480a8932ff703ea76a892bcb30cd06801cfca99af237766d5bee03b61b8636f4",
+      "table_rows": 60
+    },
+    {
+      "symbol": "AJG",
+      "site": "digrin",
+      "source_file": "data/release_v1/dividends/raw/digrin_AJG.html",
+      "sha256": "7432398ce828efdbe182ba847251e04578323833384fe009460b26ed03940ac9",
+      "table_rows": 60
+    },
+    {
+      "symbol": "AJG",
+      "site": "dividendhistory",
+      "source_file": "data/release_v1/dividends/raw/dividendhistory_AJG.html",
+      "sha256": "b510058888c15b1d972f9a9fc39a5f95d5f0de2350ae56866f6d96df28700b71",
+      "table_rows": 60
+    },
+    {
+      "symbol": "FIS",
+      "site": "digrin",
+      "source_file": "data/release_v1/dividends/raw/digrin_FIS.html",
+      "sha256": "1e5143e5baa5ed856bcafb0cb5b97989bc33790754b85f349ecb33e0e44c647d",
+      "table_rows": 60
+    },
+    {
+      "symbol": "FIS",
+      "site": "dividendhistory",
+      "source_file": "data/release_v1/dividends/raw/dividendhistory_FIS.html",
+      "sha256": "1a9af4459ae22f166edcab384fb204296f962d60ba3bc043de0faa2e7d78c361",
+      "table_rows": 61
+    },
+    {
+      "symbol": "EOG",
+      "site": "digrin",
+      "source_file": "data/release_v1/dividends/raw/digrin_EOG.html",
+      "sha256": "d82343cd03e71172f6735978326e9823101eebb72712dd9c03d9a095bb7a58b9",
+      "table_rows": 62
+    },
+    {
+      "symbol": "EOG",
+      "site": "dividendhistory",
+      "source_file": "data/release_v1/dividends/raw/dividendhistory_EOG.html",
+      "sha256": "390946e47a5dfe360dc6b35327b51b67226401cfb9154b76352308bc36bd2da8",
+      "table_rows": 62
+    },
+    {
+      "symbol": "EXR",
+      "site": "digrin",
+      "source_file": "data/release_v1/dividends/raw/digrin_EXR.html",
+      "sha256": "2dc9149b28c1b2247df4948daac3b0c52e2fa9c7109e1a1d229d0a6b91621a01",
+      "table_rows": 58
+    },
+    {
+      "symbol": "EXR",
+      "site": "dividendhistory",
+      "source_file": "data/release_v1/dividends/raw/dividendhistory_EXR.html",
+      "sha256": "83c2a552b6391d7013616463b5f5a4a54fd9e98622f632a2cc19b44f3a5c49fe",
+      "table_rows": 58
+    }
+  ],
+  "price_manifest_sha256": "cdd6dd3455dbec3fcc242d3a417c68c775d26d77640cd22be4d1305f629f17ee",
+  "dividend_manifest_sha256": "4d58ef3d9e59c2aaff230d4f95478f1adb33ba13ef1e843cb924ceb7bdd29a73",
+  "code_sha256": "b863123e05b9220a48258b92720135ef543334208a2d86f2ba84274e2f1a2977",
+  "reviewed_code": [
+    {
+      "path": "tools/data_release/prices/build_release.py",
+      "sha256": "cca7c67a40b98ec4d8a63cf34bf76f9d3f3033304ff2bd76237d1b7bea9399f9"
+    },
+    {
+      "path": "tools/data_release/build_paydate_consensus.py",
+      "sha256": "088900507205c6a5d754d9307875f5b6e3c599c61b0f3188cee0c5e60ef70a3f"
+    }
+  ],
+  "models_fitted": 0,
+  "raw_hashes": [
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/A.json",
+      "sha256": "d9aee14a2a3adcbeed750c632371c46631fb964c0393a8a31806c727b5a9c0ec"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AAL.json",
+      "sha256": "6c6b08fe8f94d9587d821fad8e32463524118d0f74a8d4dfb56552e4dc327c9f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AAP.json",
+      "sha256": "91b95ad8d6afc61fc1aa339ef08e0b174c460499d985059a3d7f858dd9633983"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AAPL.json",
+      "sha256": "01d584671c7435bdbc63f59d0c8cfecc6e847b2602319064e526e3fe682fcf4a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ABBV.json",
+      "sha256": "58940aa65e49704ffa1ea1e025ec63454400f5580bbf510d77dd9527297b0302"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ABC.json",
+      "sha256": "dddd2e20be7f4ae9240f4754d8201300264675bf4d052a80debf5ab47855dfcf"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ABT.json",
+      "sha256": "f7d59c7000ab871e8eb07d4454bf95b9c5ceef0b78b74a3e7e7b8eea1ef38092"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ACN.json",
+      "sha256": "17f7ae572b4c167bd23ce61a2a576b7159066d606cc60cbb301f261e53eab2f5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ADBE.json",
+      "sha256": "d6c47e1069baa1bbf68402c857c07219f09a3e72743bb4aed0325a9c3e626ab7"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ADCT.json",
+      "sha256": "6731623186fb2a3ff3feaf33a89ada25e75da4f136f709436a5c0f573e04fd20"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ADI.json",
+      "sha256": "6c01d5c4b46f35d9fcbb798397da1bd3e1257aabacbba3a31a629bca280070bb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ADM.json",
+      "sha256": "aea572a534e3fe7141d19e9873bcaa8b10ebea46486f1c4cc7e468f7b67f2742"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ADP.json",
+      "sha256": "27c39d15035c08e10edbe3141132081577f3c89ba69ed6f2ec3d4bce5250df5b"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ADS.json",
+      "sha256": "34d25b3e349dde149bf5d36d7ee7fbb76ade5eddec1ad53162e8327cfef664a4"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ADSK.json",
+      "sha256": "dfe39c43a7259d3e4d0941491f66bf12ebcf491ee6cd3d17b2dfd39a449ffea8"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ADT.json",
+      "sha256": "5446812aa41fb346f300f92fda0bcc05f57f8e0c95b3c6d71b310351f15275af"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AEE.json",
+      "sha256": "ad9f01148891c4321f65f1e0c473b75f52fc7a29e38d5745bcc75f1d1f58df5b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AEP.json",
+      "sha256": "d7747b57a1e37987a80e304470a01a70bab88679ef2bccc0957fa3c7e45470ca"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AES.json",
+      "sha256": "ebaf893d033166db3bd6dc2f96147c2065104c2807937618171fdb61da50246a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AFL.json",
+      "sha256": "fd5c23db8b1e5ae25bf4bf0682ac2396ea2c80fbc47a75d91ce4f4bb2cc56ec1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AIG.json",
+      "sha256": "a10935cbc4b7dff7623bed2aedcc874b289ad3ef59e87214b79e1acdfc2ccdc3"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_AIV.json",
+      "sha256": "8a098f7b4af78b355c85f8a38ce83bd268813903deea478022f11c5c3ea0fa6b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AIZ.json",
+      "sha256": "489202cc7603902c67aa9f73217f115087f8d0a7cc5f3ff80be0a5511a7581c5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AJG.json",
+      "sha256": "55644fafdafef724c0e8b9d0b2c20a6214899089dec31fed6feb52d5a1b2b741"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AKAM.json",
+      "sha256": "1b4c85384dae3e7087aa68499ad780e0b4b5d3a21f5eb8c8df8d0743f90bc3e3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ALB.json",
+      "sha256": "9d39cf165e33c5856e877ffb2c97137a98c7008a0616cf03b23d07aa17bfc126"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ALGN.json",
+      "sha256": "f81f177862811330274b0602079a5c3d8971a8b4aa21d63d432bc135e80a3bf3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ALK.json",
+      "sha256": "d36073286bcf60ce4838a4ad25be344c716300f7c9ac49babfb1edd35369da1e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ALL.json",
+      "sha256": "f1d7ff42af27e8930ba77cff462567509398ec07315e95e0e08c5c97cab643f2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ALLE.json",
+      "sha256": "b77902662ba62f7e31f6d6e577d48e75e79283223de128d2c5711ffdc02adf5f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AMAT.json",
+      "sha256": "2694845c62164b924f94056f7d7fa7c8ad2cdcc55084949a1cc1ba86739d8fb7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AMCR.json",
+      "sha256": "0441a1be4af249f71e2af2f565b47deb7a0c501dd756226486bc9a7e20074116"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AMD.json",
+      "sha256": "f96e707fd5f0b564097fd469b8e1ea934e141b4fb866b2413e3ce1808c45b80a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AME.json",
+      "sha256": "2f550a9680f9a25a42180bdfe52e41207d292f57ff71afcda6d15f20781332bc"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_AMG.json",
+      "sha256": "3a1f52aa5bb1cb3816308e12f1f6c26246ab558ee99fa693d2633cfe956a7769"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AMGN.json",
+      "sha256": "76cb483873ebecf5532b5e2e89f2504e546065512916d0f92191c3e0bc4cc061"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AMP.json",
+      "sha256": "16395e6ba43d731c53b2cc88870ee458184698348a09e1aae73b067587db3edd"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AMT.json",
+      "sha256": "2c7eb5e945a30461612dd6770a33c80588742485a30b854f161bbd229191047c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AMZN.json",
+      "sha256": "82c0ce6497eaf869b0f58289a6690b9fc25b20773a60eac1d8bffef4b10948de"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_AN.json",
+      "sha256": "e4f52b06e0df31599f1f77e2d6fca9ab2fe2e1c2e1ddbaf75ec9604aa88827ac"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ANET.json",
+      "sha256": "5267f8f761f3543a3a203dcb90614993f2359413a927562ed3d991ee71efb7f8"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ANF.json",
+      "sha256": "b57356ca3a47820fcd5f2a1662312e603d1404dacb5cda6b0e7ff82f31b30777"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ANTM.json",
+      "sha256": "a48cca29252d697e13429949d2500a36ec18bba30860b60593dd03819b928f2a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AON.json",
+      "sha256": "314d79b44f45cec70a887d7e6861028100052fc13e51574f60dfd4f44aee571b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AOS.json",
+      "sha256": "f71b15101258f72438918403ce15330ba9ca34c0bf9a700fa7c9a7119b30524f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/APA.json",
+      "sha256": "c5f450131900d136a3ccb7b0c1232053b4215aa921bae8914dbe14976464ebaf"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/APD.json",
+      "sha256": "7507b0a54df2a0a6d136194f2e7a8ecdf03ed7f5ae16cc2bd0b5d33316159f60"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/APH.json",
+      "sha256": "c332552795680a17a10dd59b1c51498b104dc8c371971d7a719cb576a042d008"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/APTV.json",
+      "sha256": "fe5a1ada7f92e5fe2c923b1e2d3fc267be55d36cfa25aa375630e48b12c3820e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ARE.json",
+      "sha256": "d8c098acc3f54e5dc113a0b70b4df33e861c525fc488262e6e9cfe06596bbdbe"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ASH.json",
+      "sha256": "81964a3add076f3fc99ffbf3afd40d987b2be7ef18d99bdce7995034751414a5"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ATI.json",
+      "sha256": "495ad4f04130168c58f39d9ce09f00a5c7b8be6a1d029f479ec84e99b39cf26e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ATO.json",
+      "sha256": "9322bfbd3662ead3decd71d5e73303a77e6b2bfefd4958073ca1718b170e48ce"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AVGO.json",
+      "sha256": "0786b58b284b135d080249a5e348c1ba14d2eb31ae90504af95448cbba9813f6"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AVY.json",
+      "sha256": "8466ea772eec2cc730f2cf0fafd709c830aef36f40c8de3ea2f930500bde6965"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AWK.json",
+      "sha256": "058a70e8caa9821f0311e5866aacb2a2ae2d38f02a51be9067d63f5be686ad99"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AXP.json",
+      "sha256": "7f73063b9091509cb9b50f993038ee9f38b1004ea38c566df30895bccdc150b4"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_AYI.json",
+      "sha256": "71327cf6a2f02d7eedbce3dd99de214a511635f6ef1ec97c6db2b9c312f99056"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/AZO.json",
+      "sha256": "a0d66d87c1550be0fa276b0c5e476cccb8ef3ff525eea36426c18ba9be111d13"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BA.json",
+      "sha256": "2b980c4d0e57ccfc0abef6fe9b4f8b40818e5ca220e516cf08aba6b13ab3be64"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BAC.json",
+      "sha256": "4dd4ee68f0d1d4037eb8d5152cfb157911a4d920af51df2a7328e2913ee7e73f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BAX.json",
+      "sha256": "dfafd59c68842fb4849548cc1ad7cc085e2e339a778b6b02a7fdcc4bccb0d862"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BBWI.json",
+      "sha256": "7a7b64484a1e3a0deace8060238da1d66e40d823ca5eaf56d149953644f4ad77"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BBY.json",
+      "sha256": "3f0221b86d0ed3b36ac9d6adccb2ff3668cf787b14822326252bf438f4cdcac2"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_BC.json",
+      "sha256": "06c5a0e03853688fa02dd6754bf2bf7b5f5b302ea6b8269a222192792746309c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BDX.json",
+      "sha256": "a7930cd467d881a3862c98d305e1c3dec36e62127dadc29a8b9bcd4ea5fc4afb"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_BEAM.json",
+      "sha256": "db930621d269fdf20fc464e66e88c852b059322a360745959125e43050a0fd73"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BEN.json",
+      "sha256": "487f5d8f570e51be8ddc11d5fb26a06e341e344b406144cc0bb21773c77bf6b5"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_BF.B.json",
+      "sha256": "223f0f842c73baa2023f6b70b5881d808d46e1771a35c560f94cf20f12e15a84"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_BHF.json",
+      "sha256": "e508545fbb4ce86a07314445d9e82f2ecd89a732b56953117d4f7d0392165d62"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BIIB.json",
+      "sha256": "2f492fdfac5f85b72e48cb14615952b6e38f6df254da7d8f7d0ea3687dc83323"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BIO.json",
+      "sha256": "091ed086780e2d3375128e237e3e5cb5401e7415ed4ee7b5273fc17ea81041e0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BKNG.json",
+      "sha256": "16b81c2e7ac817f73220a1b65b6d380d36e4da1ebbdc1e3c3d04b8a5c838b0fe"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BKR.json",
+      "sha256": "bd47a0b687c7298a8e7030b8a56285370bc64976791e895fb38e2f49f5124797"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BLK.json",
+      "sha256": "43d7f6036b13b4c3051baa133b08024cf91421a10d28b7c0be5f33399381cca8"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_BLL.json",
+      "sha256": "3ca62866cf7ef5f4ab5c5d32f6c8fd0aa9763eaa2f7dced853a05bba963b7262"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BMY.json",
+      "sha256": "d49123d328ae606b177bbdf155df6a41506c85d379d39914bbce5d1b8f8bae83"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BR.json",
+      "sha256": "00e105b533864502fdd9c2b460570b2944703d1edf64d39c0f15846c301c70e6"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_BRK.B.json",
+      "sha256": "fdf1659850c2dffebad10f080e1cbe6e3df4abe60ed8e7f13d9b2d23b540ad64"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BRO.json",
+      "sha256": "c4b21cad0006cceb5dec630b8bb4dac82458e6d18c6a27dfc1643a1bd27687c5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BSX.json",
+      "sha256": "44365985277dfd6dd5c9f18cf3d1cd038f7637341d3c0819b7e179a7a922657f"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_BUD.json",
+      "sha256": "4e51823e3cd9ac8ae5005a706e9f7ffa84bc893173a13d3d93be3f4f74ac82b2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BWA.json",
+      "sha256": "a2063619abad3537451a183a48066c4ba5c4ea9f70bc4e35284ce949b14e3362"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/BXP.json",
+      "sha256": "17b52f589d6dc958088024c43c0d5246c75fb0b51bc50fa2c0788fea05dfba05"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/C.json",
+      "sha256": "f3aef82ed35602ce685c67e583ec0d94c5f402b0bb6e2252d93b11e9a8d6e3b1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CAG.json",
+      "sha256": "c655d44b49fdf8c3991f389002dd3743c984318e9460ca43eb473b7ef03ca4c1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CAH.json",
+      "sha256": "966b86b5efb58d45c415f35787c87ca36d175ca4f5f26cd2028379b038956946"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CARR.json",
+      "sha256": "46ef398004fcb4e5a8cc0cb4b1adf0de2acda7bed6b614c0c4eb9a243863d8ac"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CAT.json",
+      "sha256": "857cb384b22e600ad311fe9e777b579c83df6285ab3ae784d9f72ac74b59ee3e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CB.json",
+      "sha256": "f33485ff11f5d2718264515a26f6ed9f966b0dbf370e553a76956c46837e252d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CBOE.json",
+      "sha256": "2aacf26db5ef62d24232d9fa9c6abfcee5f19a241c3909988d11bd4ab60ce7bd"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CBRE.json",
+      "sha256": "07d647fa0079c06ea28b866085bb633f489add112edfe7a289582ad4fce471f2"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_CCEP.json",
+      "sha256": "bf98f7c30fac446ad4633b141ac6a84359637ac9365034f4e40f48000a8aba9a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CCI.json",
+      "sha256": "8c2b86e688ba2264d3127fb2f997db88d0cd604d9fae24ba912362f1525d8ce2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CCL.json",
+      "sha256": "410155c0778e5686be1d55cde3ffa1c9b61c9ce913f45d07962f62e767b10136"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CDNS.json",
+      "sha256": "413dc9060230b8b023e8bc607ffa2b72664ed742dce2090083afad5cfc479127"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CDW.json",
+      "sha256": "17bbd56cfaf646955efb81cae836c96c55a7c8be4ef6210482e2c48c6c8c8d34"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CE.json",
+      "sha256": "b470f76bce1070beea2f7536f16d87efe93b5a891488177e6ac3dd5f65cde298"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CF.json",
+      "sha256": "dcf7c6d76cd716571321ebe86a791cff021f6c224e7aaa94670fd5984ff7410f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CFG.json",
+      "sha256": "cbd83a221a617f71d85c130a56c2687cd92c4e8ea0a7c79ed82e1266f603f7a0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CHD.json",
+      "sha256": "99dedd532d16f4d6cd1af869b7a8df0bd0c4ce45461b333121ce912c9c1f65cc"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CHRW.json",
+      "sha256": "386d960055d62b7b55e1d9499b54d01a545ebb1a501d8f6b4f3678f316423112"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CHTR.json",
+      "sha256": "db841c6164e2744d320d8d9fa61908cd4c8597696d86e4b393fabfc498f6a1f5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CI.json",
+      "sha256": "a13ba16921740af510325d9ce48b59811b1a9517dcc4557708e2acd996309f2c"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_CIEN.json",
+      "sha256": "3f4db29f8df254ad127c2235b2d0c609398c57160eb707d2170b18d9d347f27b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CINF.json",
+      "sha256": "fbfdf8bd7567786e4b0dcd97b01635d97af526d59bd8dcbb325e9bf3846ad117"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CL.json",
+      "sha256": "1685fe62c6e39c4ef30d71a2b448db5b984fa2b7cdece77bd2c0d69bff91aec1"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_CLF.json",
+      "sha256": "665f35b71b91f4a0455e719214a35ed036875f4aed4faec280cf2b14620d89f4"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CLX.json",
+      "sha256": "618630b67b0cc6e50502a13750391e25b9cc10d4f545e3b134a03e1dd9f0efba"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CMCSA.json",
+      "sha256": "71d5cd57e2a9f80a16ccbd6e1d83ee68624a8e578ea4fa7d4d0c7e3f1b5b2d6a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CME.json",
+      "sha256": "caa458a6dff824fdecf7595ed613d4dacdabbee53ee8a27d23056c70b8aeed1a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CMG.json",
+      "sha256": "38d19883b2bb07a83626f588e7a36c015bc65feea53cb72d8dd62469483eee4a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CMI.json",
+      "sha256": "5d7bf7fb234eb5e8a85398e6c51d3b57407e7549ad1b87d6b7c9f6294721d84e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CMS.json",
+      "sha256": "11d1decf8789e75a5304397bc916c9ccf3e4d81b3a2ad0b266da1533a02c4086"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CNC.json",
+      "sha256": "0a174b40126e28e2dae77c46dc201a8021718b4eb729e0f19bf0f078e58cb882"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CNP.json",
+      "sha256": "52093f4d8dc82100965c557f5250b706b3d8704a4cf28b09355ec042a147e5b7"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_CNX.json",
+      "sha256": "298ab6ae41947904cc33b3283b489b495b0b709b165d2d89c4c6022d9cbe5065"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/COF.json",
+      "sha256": "4f1c489eb1bc7ed5040f0d2ba075bef8862969ece3eb82f98ac526975f9844ae"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/COO.json",
+      "sha256": "58f0ab1a0698aae27388bc63b0447a69dc5c61a04c3d6895299896f21817beb6"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/COP.json",
+      "sha256": "364ae1894114e151267b523826c57ea39797eaecf6b0b44a9f42ffd2ad070e35"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/COST.json",
+      "sha256": "c8bd859ecbb7c024f2147bc102493f306ddc7e3e94b79c6e11b3c733933b9864"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_COTY.json",
+      "sha256": "75b091053f59cdfd6d52f997406c414df03a177679ad15bcc80ca1802601c21c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CPB.json",
+      "sha256": "972d2d5c5993cbfe35e34b458207b7b51e1f7df8d49010bd54da33ac320ffa8a"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_CPRI.json",
+      "sha256": "59048e385ba4c3a09df5e6e87fe346aa5ad401c661594271a883cd6d7b668857"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CPRT.json",
+      "sha256": "62f58e28176eadc7207d1c3be7d3014406c17399650f502c43e9a9785f00c91c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CRL.json",
+      "sha256": "00238d170aa57f2cd514f18e81c6fd0518a4cad35bb945e9410fe95be5980cbc"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CRM.json",
+      "sha256": "a06181765793044ed542b30672e85be78a8c6f68e4a7b892cb620c4bbf54e983"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CSCO.json",
+      "sha256": "cdd6f2a5a6a45f10200229addef7f639962f8c555dda7ced2aed4b7370e22e20"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CSX.json",
+      "sha256": "bf77013e631e681842a82d68a581fc9463da95e99eaa48bec826330418c1ff9e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CTAS.json",
+      "sha256": "0f07fd64f88904f6935cb64855429bb92f1cfed28e578c16d09a1195d6cc6fbe"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_CTL.json",
+      "sha256": "7fcbb6aada8adfbfdff266b41494b8806cf3963f84f33e4cd6a430c938263549"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CTSH.json",
+      "sha256": "99b1b940b06da2e457c0c244672a2b58d0a07cc3024015535d984fe9eaeabcb2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CTVA.json",
+      "sha256": "f1d4eefe485ca90c1329876d02eefb54af54efbc0fe543efce90802d65967128"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CVS.json",
+      "sha256": "cac8b0e2e389431ab0a82d5c5ea44d1b696f0bced40f53a16ec6f434c459fc38"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CVX.json",
+      "sha256": "ca95dcd6fb77887ab1e8d9bc63c1cd4c40c88facddddfae36bd5f48fd5b3d81f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/CZR.json",
+      "sha256": "59eec2e4cc448bc1d5cf93ddc5f504ced36a44ae601cbc9532f5b228e96c9421"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/D.json",
+      "sha256": "500547715c67b283eeeae557d63dab5f905989d4df87f5fc84d6a984cd7f374c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DAL.json",
+      "sha256": "6f25da12f79f6c3991b8abbde870aa4bd1b6c8d65b70960f3df93c5b1b916cc3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DD.json",
+      "sha256": "78c338573d083b5e38beb215af24ae3fadc05a82fd4a22696f8e706c3be56576"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_DDS.json",
+      "sha256": "61f689407ae46e459399238d7c63d76e3be2886cb0531a211d742d5a3f1e95fc"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DE.json",
+      "sha256": "97efbfa51a0143354ee594ed47e833e5c85f90b6bdd070cd389336ed02b962f1"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_DELL.json",
+      "sha256": "f66b16cb1afa33bad7491d36492550a2c80c02fc65d5fa81d9169d1f48349273"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DG.json",
+      "sha256": "b3e93a50b00a3669cd6ddef924378029d0e069bcc159f29414f2bd148ab6e2a6"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DGX.json",
+      "sha256": "d9e8e7b2a4e76b3497e0fd8d648d6698b6f338323cdfb21383e3cca83469cb3f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DHI.json",
+      "sha256": "8a7259cc78b2f2f93995d6970854f405b155b3190af950eead400e4a2c71da2e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DHR.json",
+      "sha256": "7790aad5eaff9b66f58866b9f7ccb3fbdbe3bf483c778864d0b0ec8bb9b15a90"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DIS.json",
+      "sha256": "8fd0037d54a1a6a3e4f75e310a5ea8e55a252737d343daad581341795640cc5a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DLR.json",
+      "sha256": "cdf5060adf658aade3e97e0490430e05df149867fa429e6cd02d9ed9d3b4e5d3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DLTR.json",
+      "sha256": "726d8c8a93ac487394405e2663ae023ebda9f92d8b420af3ae43ddae76650fc0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DOV.json",
+      "sha256": "20e19022ed3dcec7e11448c7f945492831ff9819887b17d183010f15a4bf167b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DOW.json",
+      "sha256": "ddb2eb402ac4bef36f691891a9d0bf04cd83fbc64c7ec664db21380df9a586f8"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DPZ.json",
+      "sha256": "eb37cb1673c991f393dc14a2c424546f13901fcba2e61ac7dd124ae652f27853"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DRI.json",
+      "sha256": "6a7f8e90335879212e2d84889f6478c9817cc465beac5c1fbf2c6e6a95f5c677"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DTE.json",
+      "sha256": "02ed319928d6298ba7a05c67781dbaded93a3e6d281ccee3670f23adf633fcf9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DUK.json",
+      "sha256": "5dd1ebda43b48c92b4af05941d4755d4ed61a6651e80ee4d30c0fb7b1b4d352d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DVA.json",
+      "sha256": "ac6eba30c4c954da9eb3c525f63285246133a736b31385b7aacd2dc26f227719"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DVN.json",
+      "sha256": "5e2b5e45f9e5d8b84f563a2f517d2212918c5c7daf839b6a7de8d7666f8848ca"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DXC.json",
+      "sha256": "853b0f20a21e215b0c05d09a15a644ad7512f6127fefd106f0b5721614c8d94b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/DXCM.json",
+      "sha256": "78ee04d0fa5bf468df5f7ef2386a5cb4f15d206e32a6e864b89019c2ea5cfc5b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EBAY.json",
+      "sha256": "ca1fad594ce0150de510f1e3e07b93f512800aacf82cefe8fc26054d5d3ed792"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ECL.json",
+      "sha256": "2024d6f0f475e0a3b1a0f2c28a6feace9689936be025db450abc295deb66a7af"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ED.json",
+      "sha256": "ffc36c0b1509b1451afec3c7e0935bdcf963ab754ad35834a453d45bc50cafe1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EFX.json",
+      "sha256": "64f7e023f656bcd3e2ae31f4eb25a3472281b78d5372d02e9e22cd01a0968d12"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EIX.json",
+      "sha256": "f62915028c68b50569c3c106d1e08410394a5c37456f4a003b153e7a5be4a3ba"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EL.json",
+      "sha256": "66c8fe4cc84390886e5c845b13171f8587563927f2539d9aed74983d361ab02f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EMN.json",
+      "sha256": "817fb3c61c12407f78936650f676a8488c17ca9d2694e94105cfe233ed1e565a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EMR.json",
+      "sha256": "2e0bdda5ecf2a7fcd050c51f342e72f4c3db7f23e1a5fa4f35983a16ecf5e4bb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ENPH.json",
+      "sha256": "f968212236061ebc7e66e4e8470fe8f74bf8267b36a38870c7bbca5465d68bf3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EOG.json",
+      "sha256": "dbb9524b9ec8c699039ca5a840eb4f7656e68e7227c729b04a93684e531c2176"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EPAM.json",
+      "sha256": "5ed135e8593e835731d227620c86f734e9f2effc069e216a0af0548fe9d1600a"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_EQ.json",
+      "sha256": "4aaadfbf26665ae4c9425aba3a001a4c5ac78fc165b69a7f8d9eb2cf412d36ac"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EQIX.json",
+      "sha256": "ae699987c3eaad906988ff6a5b9c553de3ac54dd02633b8b0a843c3a490be0b1"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_EQT.json",
+      "sha256": "c692644ae606a4d65a3eb4cad749cf6b234048b7fc0a05cc3779dbab21f37af6"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ES.json",
+      "sha256": "942b62ef322eb32e3614f8f5e19bbe9d8e1b17e242dc20939b3be5bc608365de"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ESS.json",
+      "sha256": "57c82ed9561f10f419a899d720a76580d12b28e73a7a2b349dca943932e1074c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ETN.json",
+      "sha256": "8a2a90e73776a5ad0fb86c6681866ce3c8a0bdf45e1571c5851bb8707a6fa5cf"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ETR.json",
+      "sha256": "ef35da1f54360a65a0402998c63dc2b4df73f7bea4112586054582c14ea8c6cb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ETSY.json",
+      "sha256": "d7e15ff8ca62cf14a590d69499e7e3215fe472a817e83eeeb42e05267fc6d873"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EVRG.json",
+      "sha256": "97815378b3a3e75d61320e823fc30ae73afc7577bcfc01510c637ce25b192b0c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EW.json",
+      "sha256": "d016085542470ab321dd861f1bd4630e2b2637a8e1fcaba64076912c66009e93"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EXC.json",
+      "sha256": "d468dbc3a12cc4b9da1a907b66b9c1d08c03e3482cb1b1acc6d3028f50b4cc7f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EXPD.json",
+      "sha256": "6c1fffc57d24d528ab0d73eee76ec3263155454442b032384ee5bf1af255bfe4"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EXPE.json",
+      "sha256": "9eaa3837a670f05786ee0c094ef55dd029c89033d464133f6d3ab8b993f07f9c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/EXR.json",
+      "sha256": "4da633fc67cdab089d276775b330395ae8c80cb690fb950cc348371d1125014b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/F.json",
+      "sha256": "aa10ffb45a3593269d04a952c976a76319fccdab12f98d1f49d8c92151846bff"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FANG.json",
+      "sha256": "300874a14743bb95daff77777309968f7469dd2f0070c0940b9172bbe5fa70fb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FAST.json",
+      "sha256": "c90e21015465e01b00c3fb34843bd6e9f7f0689aa5cb1343053ec2edf2d31be2"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FB.json",
+      "sha256": "ed7117222c4a79a68728b0fa26d886ab7d23a58682b9f2174ba29a63149f2757"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FBHS.json",
+      "sha256": "5dc779d89c19f4953299a1076186c8c01f5dd51051d19ca02c207bd9175c63d7"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FCPT.json",
+      "sha256": "05cbf636091c2cbcd738db29cd42bed9ca8589d623ecad3dcb75300c514ba054"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FCX.json",
+      "sha256": "567ca1db35f37ac0c9e28d5780ac45336aaeda77b0d660c75b4bdc15919cdf8b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FDS.json",
+      "sha256": "75609f094b1e76e3fe234e44caf5c7a862a181b67df066499510c56fcf5cb6ae"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FDX.json",
+      "sha256": "b43623eeee8d5bbbb477c8bf37b85a206e7e6679bf8d2ede2e559149620a176a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FE.json",
+      "sha256": "f609be07844ba9dcce4dc208cb15a64db2337f203a37fd5a6f09ec17312a5907"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FFIV.json",
+      "sha256": "01bc4100737e5a0251284017ea82b05ebd6a0c544cc8d9e1226cf27c1a9b56e7"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FHN.json",
+      "sha256": "813a9ca4aa297e8cd173d8f6442503f603a9c798b74ad9002156e898adf0adcb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FIS.json",
+      "sha256": "f40d80dc8bbc1c95d3bdd48a626ddf2541987af0883b764b7a1862fe217768e6"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FISV.json",
+      "sha256": "f063f199e67942f706015ef0656c4d1018010b181d34c63b5ba1e466ae2d0e87"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FITB.json",
+      "sha256": "53a563f3571f751cc77fcf54fb3d510cc6de7f0b7239b55f8349f0a6af99f99a"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FLR.json",
+      "sha256": "229880549cbfdca8c3da00d5e286e9c3b9ba73d79308d9d6651a1d9f09de5858"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FLS.json",
+      "sha256": "04ea554c8787ab8eb00809acd9f5207022904edae02daa06759cfef9b330dfe2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FMC.json",
+      "sha256": "3ad70552e523eb303d726a332aeb4928e39db2e1b59aab566f6e3bd1f1748c9d"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FOSL.json",
+      "sha256": "829472af11dae7c14e490710cf7d4e14144f8a3e93b258c495d61a82b801d77f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FOX.json",
+      "sha256": "7c995c2c59e41f641bcb3ff7bf1fdc89b942607db3b73aebdf95c693d95d8474"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FOXA.json",
+      "sha256": "b700ded98d0d4b7b37dc454b1a0d68d20ae7c247e34151e12454c99919126fce"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FRT.json",
+      "sha256": "28a3e46ab5aa613c50c5a4ce0963c9ffc5bd4666288618344a81218d1dde363e"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FSLR.json",
+      "sha256": "060f9bcc8b2a3730bfe40382ca44a2e3b9ff7cb37153f976c87bd138cd68da0a"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_FTI.json",
+      "sha256": "54fa053bc955f44e5dae9f06db7dbcec729d7b27cb28e33c5c7865ad9c5d20a8"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FTNT.json",
+      "sha256": "458fe6e7df2a9e9627cd945fa611911e515e5449861709ad7e9c842f7e3921ba"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/FTV.json",
+      "sha256": "14a987348782588c82ca13aa3481086b5afd34e8fc18874f086ff2f0b6449a3f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GD.json",
+      "sha256": "b0011d11c9418cc68faa89f2ae40f10a0befcbfdd2f0d58eb9c7ef4e0eceba6a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GE.json",
+      "sha256": "3269481165449060a14cd0bc7177c447bf4f37ba0c0860e50edac806af87e2f1"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_GHC.json",
+      "sha256": "24b72cb168aecd5b6eef16e8bce159eda62288a07597366e786b33183f3ad161"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GILD.json",
+      "sha256": "253aec6eb35e3fb4d618cd9a83e02d953860a52a59e5f2bccf19ee7da9e8c22c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GIS.json",
+      "sha256": "041f644195a5ad2bad2b175978fa8c984e04ddc5c365c6eb16a10ed8900de0a7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GL.json",
+      "sha256": "c50ab11ba081a980ef0c91022bc142e66c0dcc60ac370c92e3e1b9128dbb1dc1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GLW.json",
+      "sha256": "156161fe85a6ffc30a9eee9a984cda56ee18f1a687f2f4aa8a3b5cecf56a5450"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GM.json",
+      "sha256": "245239c970e6db94db42016d51325231a3f001f3341a01d5c46a7b022bedff63"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_GME.json",
+      "sha256": "228c349ee99b39ff10c78fec67b97c3fffa6c39bc1579631cbb6440b12e1d4ca"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GNRC.json",
+      "sha256": "e6eb2c19c831a9690df26057bcf75e948d5f1aab1f53a8768fb9fa2668082f2e"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_GNW.json",
+      "sha256": "9dfa8cb89430791e82ad568c59ac0405d76f3f0a5ec5afff43f80cf548d12638"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GOOG.json",
+      "sha256": "917d950ac0546465cecb607a7ed1a9c861f083805a6035b359160d6f69058a9b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GOOGL.json",
+      "sha256": "5465c01aca051bd11de1260d5a81c5f90d00770e9b9183d7575d1d9d3af5d76b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GPC.json",
+      "sha256": "a539b4743fca10bd30593422be613ef4fcc9cebf4588d89caa315239be526bb0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GPN.json",
+      "sha256": "970d23fcb514cf3b1d9e114d6014588f875d686626c9cccea5cb8e881c03dfd0"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_GPS.json",
+      "sha256": "8b8067bc8bf366c1f48daa6fbafddabe2531736bfb5626ae60004944acfffe41"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GRMN.json",
+      "sha256": "9f9495a64d0de1ee49ca26ad4440a2cf35f48f6958460c7b485e3b136cc450fc"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GS.json",
+      "sha256": "a6dbd2c863831a95d5943dcbf484ab5021c8eb68a6aa50cd172e041d6f4097e2"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_GT.json",
+      "sha256": "00f96d6e2618abcb6def6d4b1d9c15724746bcc42ab3a9cb3101503deb2d49f7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/GWW.json",
+      "sha256": "e36640e118d8e37465bc2188fb70f2c69787b39652136bfde4090d746a2ee21d"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_H.json",
+      "sha256": "858f5f120acbe4edce16ea47ee33e0a0481f7164a5433d40128c177ddf01c9d1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HAL.json",
+      "sha256": "5faddc879bcdd6441a30cd5454b9353be9e19674e7d4cf569f857e1773753f4b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HAS.json",
+      "sha256": "9263fe09df4663bdd85f2530139d78703cbf23d50481bfac5f69d8eefb3bd73b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HBAN.json",
+      "sha256": "a5a20c2406f1eb7030029789976129b7d4104aca899b00a8e427ee0385da25a7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HCA.json",
+      "sha256": "b9b631b0fa3fb7be317a1f0818daf64b016346326af75f2509c8b9b9e21762c4"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HD.json",
+      "sha256": "e3a1d741b12126140c290e0e3ac55548054a6bbe36cc67e58711ade801c6b177"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_HFC.json",
+      "sha256": "76527daebb0b7eeb7704c747d753465e34bc8b5ef58cba303c2ccee1794d14ff"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HIG.json",
+      "sha256": "159b4a903d2ab0c2b74cd58e2b1baffdf478095a480c6d6e247bc721da0cef54"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HII.json",
+      "sha256": "cb89517497422f2481eb1534ddc43cf6e8025cb7926b2a4318b9d97b39f5f316"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HLT.json",
+      "sha256": "91d3a162bb0c76d2732b1c86e152c5763a659dcd7c733bfbc78bf7e89e8c305d"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_HOG.json",
+      "sha256": "10758fdb18eb686b141fc29515cc92d39984ee9e68733f150f6077902001ad1d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HON.json",
+      "sha256": "e9a2c0d8077a9bef892e933c411d27531ef3f73bcda3fe92a40317796441cc07"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_HP.json",
+      "sha256": "9b5d54c9229b45bf6cb27a0d303221532c4a2cd97da3738f0bd47dff9f503511"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HPE.json",
+      "sha256": "d2b09750ef2ae4930c8326a53dd5667fb3a752524b045917e5843aafec77d33e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HPQ.json",
+      "sha256": "c61d5b6e711c2306553c6d83a82a3cc8cdd9cdf889fbb4c5c032ecd43034f62d"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_HRB.json",
+      "sha256": "96e4bf81672918035b9df1badaf7389ad1210290d9d9d5e61df5760d51e00759"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HRL.json",
+      "sha256": "ae4b77cc6c977f2ba4270b426893bf7fe02b45ce9ce69301d1fcf9eb78694667"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HSIC.json",
+      "sha256": "16555061547c822dc3891143463e131ed526e504119761f6b1ddd0bb8d698631"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HST.json",
+      "sha256": "81caa70e57b93a1c3da4989f0954eb85939ced2e2f4a9e15d6d8c2930af616ec"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HSY.json",
+      "sha256": "4d07df65f9693589f8e3c6f8355700d3556f423579da9923ea81cef400a175f2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HUM.json",
+      "sha256": "eb7984875ec71b00290aa6fd6fb48cfc5954b3abf42bcd98374efdcbdfe9593f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/HWM.json",
+      "sha256": "00dd069f25f77635e161afdc1bd8de256389c9ff6273e07d3ead2cfd17d74247"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IBM.json",
+      "sha256": "9c3a66d4ecc851ebe113d000c14f8865cbb53240b0b0f44f30fe3b3218776b6b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ICE.json",
+      "sha256": "8f048ed474dbf54450e3ba2c5b8e670036e19a2ae2377b319becd678db35cb03"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IDXX.json",
+      "sha256": "d9d4e4e3baea3d65305f7016d7c6bfe4db15552802efb73620cdc921908e8c8d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IEX.json",
+      "sha256": "555e040beac5e319fcb2b04d96e5f5f8fc01b0c4a324441948c0d6cc3aadb177"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IFF.json",
+      "sha256": "994a5ab5406c075a2c8115f1a23c1167c0ff2e7a12f2968f4bad304cfd4f9e45"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ILMN.json",
+      "sha256": "f861a1240b82a3e52d4ca57eb33cdfa0fdb4fe0f7fc784e5b04e44b3c71d80d8"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/INCY.json",
+      "sha256": "0ec5fcbdee2c03874b9a13efb01b72e7b192d1dfb167f6e3502152ee8a14bb53"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/INTC.json",
+      "sha256": "27af2177e0c81f09c7d76db1d71bccf19f1fab741248b5fa5a890b02738757c8"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/INTU.json",
+      "sha256": "3b395832b0d9a4e205494396d4fd25746e9b032dac5b09d5a91f25db9fc68468"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IP.json",
+      "sha256": "dd967aa46b34d9d6c0cb1398967fb93fee06b22d766b44b96bcb8b32cfbc8f20"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IPGP.json",
+      "sha256": "bcd714d0a8fb06ae97151add11f13753bc18b010cf46835157886edbc34272ea"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IQV.json",
+      "sha256": "3baf365ba218c04599e0883d5051eb89a9750e21f0e8789828cf10cbbc4980ec"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IR.json",
+      "sha256": "5a5137f3deacccb976019de5eae2ab2f0a0271c5be7816b55b89b496742b5956"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IRM.json",
+      "sha256": "e3ec475243fadbfad40507b3459f0dddd3fa47e1d34291db41c2d8bb0e66ae28"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ISRG.json",
+      "sha256": "985ce1faa4a49bbb3740b22ec9eebf099bb57e0d9b867242b7f15b99ceaebc6f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IT.json",
+      "sha256": "ee70e31766a46ccea5fa78bce8176ed6ffe70c0d99eeaf69f34196188bf2c9b1"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_ITT.json",
+      "sha256": "ac32cb3f9ee2de18324b8471cc1ecc95d62b95d3bc87a8c16a39d5d14c525cfe"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ITW.json",
+      "sha256": "b2cd152c5f0679672319c40de8c6860b59aeba0fb565193161f5429e9b8ab330"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/IVZ.json",
+      "sha256": "373eceb069680aff7c1ebd3729f60b716ed9a7281a0a28214cb710f8ae1fadb0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/J.json",
+      "sha256": "ffa6dbc29033ce596960ee9db181a11ea188862d46a08e6da9e87204bbcdfae9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/JBHT.json",
+      "sha256": "1f6cc6ebda0575d789ac1d2f8bed4bba38f490c54e3ab3c2e2e933a5220bd7b5"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_JBL.json",
+      "sha256": "6b6c43b93ac186b47c75f4c795bcb51ed32d169d0e2b184e1ce274c34d312e90"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/JCI.json",
+      "sha256": "7d52398603b5a714930c34b823e8b41bdfffd58663c1752702d0213d44f5e354"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_JEF.json",
+      "sha256": "c9c16ab3ee1b7dc36d4d8e1cd46d144a6f2f5486120977fe2d72d14dc51c1a1b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/JKHY.json",
+      "sha256": "2bfc9307eda0d952c7a34d7f180479c7acd6801504fdd366f358c96ecc4643bc"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/JNJ.json",
+      "sha256": "e2f02f59499955aa27cd2c0cf45a0a109c88948dd3117cc83d9b0efe5d62716a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/JPM.json",
+      "sha256": "02a684f36ba1c2d1c49126853ed33c2e47da0c79276b22812c0f2cb377d784fa"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_KBH.json",
+      "sha256": "0a1fa76c65f230fa4fa29c33b2cab2fc0d2b71d915af89d99b0ced495c13755f"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_KDP.json",
+      "sha256": "8fb56ef44e6f042a00e7d268049ce3e3613dfe445c2680ae4a3617ae64422301"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KEY.json",
+      "sha256": "4d425d63eb1edd5ba62c4fc0e1de009b5cd208479f3a389e2ab3bbd0f3e6e08a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KEYS.json",
+      "sha256": "879e35022d63a69609ec06c17a40f93afd82d934fb917439825c03846bd148ed"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KHC.json",
+      "sha256": "f6218c504f890f9983c4ec745678bd074707f0f03692aa3d75729c02b0c5b836"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KIM.json",
+      "sha256": "87dedb3d4cd3291bfd0d3bc383074d21cdbe7ed57a69e41ff3e5b99b3a0183b6"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KLAC.json",
+      "sha256": "ee1aa41d52611756c6ddea678ed385b29fb7b7a7c81ee9c616518e34283be95d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KMB.json",
+      "sha256": "daf91d3fc02a9a90bacc2b35938068a5d68a18d4bdcae8f92e1a5ec5f8f1315d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KMI.json",
+      "sha256": "b4cf72e52e06339fade5963e8ebeeba1bbc0a81f07245d75819eb52b06c5a798"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KMX.json",
+      "sha256": "a109f575912ed7650a45f31607cd3963ed7ccc5c0a9359b675ffb89b52f99d2a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KO.json",
+      "sha256": "d277048e3ac637802fe77f0c8e820d6e8b4bde2c3f3728941568b69fe9da6be9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/KR.json",
+      "sha256": "3f70ec99af65d89930c386adf9146b94f1489313b61df9343df3cadeb3595e7d"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_KSS.json",
+      "sha256": "1ba27a324f3f0560adcdd893abc3b8662aca5afaabef9c7893746f4e038fcec9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/L.json",
+      "sha256": "a1b958fc5eac99e9cb4ea81a00d2d24138054507de9c1f9e67cac9cd56910afd"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_LB.json",
+      "sha256": "f2dc7f11289d24edd6cc632ea33cf87b934175f15373bcb3bfa9e9af9de9afb3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LDOS.json",
+      "sha256": "8f5e23f134ddcc9a47055ee1f67d9968dda81fe8643d53f9f429c04a8199da3c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LEN.json",
+      "sha256": "c92c15461a428ed5180bbb27582b4d0edf4160951871823d07e814bf2b012822"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LH.json",
+      "sha256": "87fa3aa1dab508bdc5cc89bebc290c102715bceb0ca878a4064603600557181b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LHX.json",
+      "sha256": "7b7ea10f6cd903b3f752deb27aed19189039a8df31d0ab657e0bda5f82050600"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LIN.json",
+      "sha256": "95725a75b91a402c0284689b505c50ed6d51da27cba1575266bbaac0c048aabc"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LKQ.json",
+      "sha256": "2b2aee488783a1291ab4d881c73fc6bb45a6e69be5ecd1d909e0a47bab683599"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LLY.json",
+      "sha256": "10ef56543facb5c72e0f6f0acd33d23c8b0e3f15eced5b748430175a9cf9ec37"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LMT.json",
+      "sha256": "3f619e577c674c87414970585a22294aad9f07b8106d15d3af6ec1f1fcdf27b3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LNC.json",
+      "sha256": "b8940d6775cac4b68f38d1f6e58c4f4cc71820ae6c5b553d00521b36e9608d48"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LNT.json",
+      "sha256": "a3eec547358f79101a8dffbe40510d4e4534bbcf738166f74d63a2a39b7db7ba"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LOW.json",
+      "sha256": "02849950ad27110bfffa198a416c53ea7b47fc684e8869452c79599a9e98c84f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LRCX.json",
+      "sha256": "552f303d998d206f594ad1d6193dfbece41734198fd6cc1ca923b35f89d3db88"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LUMN.json",
+      "sha256": "f2622c933214f459687e66655cedbf738724ba859cf2c9495ce2375ad8df3aad"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LUV.json",
+      "sha256": "fc0ed3252b6980da94a9b640841225b7744a626aa6a1a3baa5a95af1183e70c9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LVS.json",
+      "sha256": "25cd430807c2e363cfe8799148effc0424f18c214c23f83867ff475566a1afc2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LW.json",
+      "sha256": "4c62c890e63b440535c2cf2e17e4eb02cb45ea24a3982d3f5c03808bbdf29522"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LYB.json",
+      "sha256": "84d5978171ee05d6bc82e0f599711e92b9b7f85d59bf4a448f5e3954b725f826"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/LYV.json",
+      "sha256": "535b9599b887d6aa2ea813063d7bdbb8b4e2049cadb81db48baa8d0b2c3f8465"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_M.json",
+      "sha256": "5c9b8c6a7837e345028f437539762e4cdb298c25245430b63f3355485cc928e5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MA.json",
+      "sha256": "63ea03d0b5504f0041213dff4192eedd051c20a21c1437abc1ef1c968541be0d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MAA.json",
+      "sha256": "28ac8966e9fdb4e5b5388eb0c3ce6ba2e65e5bc211a22a117675a22bfb3991ab"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_MAC.json",
+      "sha256": "af241d04e33b59e56b5b1b3004b87a8c5322d61e4c71a8ea81e9b1caa6f66b86"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MAR.json",
+      "sha256": "ffeafca9c8e4087a328697afc94d890319260ce0add08942e2a24f5ab1cf4f5c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MAS.json",
+      "sha256": "0f4cd0a0ba347527ee6c8fc4581208796ef3effd5273ad64ef3746d318493796"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_MAT.json",
+      "sha256": "1a48d4a22da5aec0437c30b5fa39fee2021ce22af44721dbea2cf5e4c0104b02"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_MBI.json",
+      "sha256": "e12a005608052e0f59bdae95f17ed8baf8f2442c518411202ef5dff1abb05cca"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MCD.json",
+      "sha256": "ef168c9c82733154c0b3e06da8abbd3cfc3df80ee659621ddafa76acd124d89a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MCHP.json",
+      "sha256": "84b8fb281b507c24c56111d225ffc8ef71355bf342000c8ce39a4fd65376e598"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MCK.json",
+      "sha256": "3a4d293ed9d475d2193d701c192b9ee79964074787a9562ef10d246b71ef8093"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MCO.json",
+      "sha256": "291ca3df6ea4452a4796d28f9d002f19e3c243115ef2752fd4fa618082a61817"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MDLZ.json",
+      "sha256": "d3ab0f20f71092b108c9cc84ab13110110a4cb3d01b830414df0ee5c4a5ddc57"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MDT.json",
+      "sha256": "d2ec147040d27c17d52b6b79d99141cfba007e8d619db48968f30677c5dc5025"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MET.json",
+      "sha256": "079f58da14dfceb509d50e8532bb0b296f26b58cfbeeb01d9efc9978ab04d2cd"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MGM.json",
+      "sha256": "4f340aa7ca09c3c522bb84fe45e49e3491cda39ffe1c4fec5b90b09fa1c75447"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MHK.json",
+      "sha256": "95ff7051d04082269232e21d1bbab03546562b0607803171e5ab1f18f2c8f5c3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MKC.json",
+      "sha256": "b1eda59020b786ee68a77193c5ef5649e4ad4312dcf46e43edeacda9d40556ff"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MKTX.json",
+      "sha256": "7246117605232286c0c9b51c90eb2e60eb48dc3db69b6a77e9bf08124deef165"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MLM.json",
+      "sha256": "8efce0b256fc8e85242a3cec640f032e81f1d3f4e969c3bf0cc14e579e399c35"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_MMI.json",
+      "sha256": "c25b00381368b45f2462ecf76a27fb65f40f1432723fca15034bff3046e64219"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MMM.json",
+      "sha256": "bf555bdffbde3a3619824dbb1944584177330d45f0aba84a523d24bbbea1571e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MNST.json",
+      "sha256": "1270ce05da200c9b4e67aa80f5fd15e40aa291de029b5d6dc9c69896f443ffb1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MO.json",
+      "sha256": "5eba88564e6b237a0cf4cd6c96fc3724e09282d1783cfc273edcaf847ea5fd5f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MOS.json",
+      "sha256": "caa4da6d0c50a655960ac526cabfdf68f78d37bb71701281147399cbbde4b948"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MPC.json",
+      "sha256": "25d43cd3dcffa8248b7ee46c13978749567fd252c9e8859afabb084b05852419"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MPWR.json",
+      "sha256": "1b34e60b05cbbca8cb52be5e10fbdf33355611058b986c3683eff9c5e9551612"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MRK.json",
+      "sha256": "cb43d8ef519d9baaa3e95aa2b68cdfe542d8c860be48c006a1ef40b7b3858537"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MRNA.json",
+      "sha256": "bc4eac93060480f08106c4aa8cca6aeff459fb3ea4d028df2784134d4f6e56c0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MS.json",
+      "sha256": "2464315fe28acf08b9c18ba6fa50135baf46b1449e403562e9de69e07829e315"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MSCI.json",
+      "sha256": "ca0d8b32dad7c4894acc86d77170611403bbbc4adacaa136126667fd46c0c50f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MSFT.json",
+      "sha256": "a6d94e1ede7a523ebb6d5cc148c01449ad5820c67dac495421e98771281196e5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MSI.json",
+      "sha256": "ecc99dfa8861186f3abd7d931f1121d707feefb3ac6ddb0cf5a06ff94225ab44"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MTB.json",
+      "sha256": "75e7a8a61f7ca80912c55c8ed4e9e4d7e7ed436ee705b07d4c2f1f451585f466"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MTCH.json",
+      "sha256": "abb34f29ece4375ffdbe3e8232626484ca4540d748abfc3de51fd6fb98eb4c9c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MTD.json",
+      "sha256": "6ac4f7a736de6109bf0f6bc729bfd3126727dca71c1c5f861fe7bb8b7b10c9d3"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_MTG.json",
+      "sha256": "d2687f6bdc78af87b9206878f90d7a05a67b4eea8ccebf7c15014424e9ee6cb4"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_MTW.json",
+      "sha256": "5d9c21a4c0d231780ab0f548705ec7807e6517c713f7cd47f34e22ec0b4d3969"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/MU.json",
+      "sha256": "10e7fb4a2f4c5cf289681c305abd8fe172949894ea6f5086695d550690e11d37"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_MUR.json",
+      "sha256": "31b084678dbf08c45b246ad3de035831dab1e16a7c858c81a7d2985e94b820f4"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_NAVI.json",
+      "sha256": "d0e21d99307ce57c8b34f82a7409c6077c75cea218fc0f874ca71d8f9b71ade2"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_NBR.json",
+      "sha256": "b99ad04eaecdd07e3596331a686b974537b2bdd5bc3ab72394c1ca376ee86aa0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NCLH.json",
+      "sha256": "7deecdff77a952923d7ff65e0b1533b2c98a3f74aca45b40fa013872938fa651"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NDAQ.json",
+      "sha256": "9356f776647d791e32f3467ecc04105a3ca48e48f869ed7d1f9d7ec6a5ac9c8e"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_NE.json",
+      "sha256": "3a41971f6ed5fe6d075dbbc60083584ce186dfc1677dddda12b9ab00706fe4ba"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NEE.json",
+      "sha256": "cae1fa1a317ae65397bd9de061092a18ac3ee7110f89059fd193f635c4ce95ed"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NEM.json",
+      "sha256": "714c64a671059ef7fddc1deeaec7e241f5b2e33f67e2636a5cb21990f0ee1b4c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NFLX.json",
+      "sha256": "c56aafcca59b4dd0185fbf7699021de2071bc4bd6c8f933666c9ec2fb2362855"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NI.json",
+      "sha256": "7485a086b5dbd93814883d9f343faa5b55ea0540cd5b96dbe058688f56fbd8e9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NKE.json",
+      "sha256": "1b6ac8fc42f3ae1d59e2463400f97f150b3171ff9f0e45f83e98a27565976119"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_NKTR.json",
+      "sha256": "8891ec8c4b7384972e5d786a3304e7b824bf9fabb97036f6a2718a42c1c3ba5a"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_NLOK.json",
+      "sha256": "85a6cf5df0545337358141d89a182a3c404e75c2c6837c8c1b46725006db8676"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NOC.json",
+      "sha256": "df075d2698f5f76e097cc8a496df40c528baeda8716978dbca4a199724032e13"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_NOV.json",
+      "sha256": "2d8f5e8336aa5f3c8d442c9dfa7f621171095099ac6314f20f376b455e1fc3f7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NOW.json",
+      "sha256": "2b87ed365ee5709595cc9ae88fd2f47bab508fbc2811f3d4ed2d380b1ae0b3c4"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NRG.json",
+      "sha256": "18c5fb38fc33910352cd55db617ceb4b2106382f5849a0fdf170109fa15a163e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NSC.json",
+      "sha256": "ae4db3d81305c1cf54d432f9cc8317eb7c48f595353588337800c05705e4c536"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NTAP.json",
+      "sha256": "b942a7eb04082976d640a2f9fbb755179498aa2820e3aecfde45fcb700d69966"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NTRS.json",
+      "sha256": "e4ccbd63e150a6b135616c786ca19de47f5317fbfc1acfd9e326bf30ead34948"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NUE.json",
+      "sha256": "0165406130b01dbeb231938527266753580b5317d64a0d5f6d8bc88a81c50cf8"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NVDA.json",
+      "sha256": "f44806a172c7b1d229568af24f3919689c6d6f413357eccd73ce9a5ba04450ca"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NVR.json",
+      "sha256": "4aec6aaa7d1202c1462f38ecfcc57af90ed7bc3c02c8a568871cd82140c64acd"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NWL.json",
+      "sha256": "c5d5a0c93ac60d2d6ab88032052cddce26d5999daef202531fe29b5aeae3560b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NWS.json",
+      "sha256": "d38967745157530acc7dbdb02e2ca0d3f437bfa57d3029ed438e98e492996a6d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NWSA.json",
+      "sha256": "acf591a8425e5dc1a64df3e5b1a9fb205f604ec0a76219dfa2ac85865ac9adb2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/NXPI.json",
+      "sha256": "708a9fbb6ff0bb8644f21082c32113fc790b843fd46b18f7f1c43dffd46cb70e"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_NYT.json",
+      "sha256": "ff171200bfed8a793e941ddb76762589767ecc83d6c991bea1c74f423e99b339"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/O.json",
+      "sha256": "811858616e11a243f24300f095434f7f704aa7b34e55d12000413634d7cf23a2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ODFL.json",
+      "sha256": "7c8155357b5a38895f8c16cb2055dde48394e3e5885f4a408fc9df51257400f7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/OGN.json",
+      "sha256": "3ba4d3476cf1446e0454007817c394f8642c5adc279b0d622d1db21b96ff1d5d"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_OI.json",
+      "sha256": "c2710db3ca050450a89641c35619acc298c53441e70cda3654ded1d21a5bdaf4"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/OKE.json",
+      "sha256": "38471796afd0a86da51f357894b433ab0a352e174fb068883548ebd790776b7e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/OMC.json",
+      "sha256": "c2d9c4298eb48d8a75d42b89f5ea7abb29c732b4999e6a115a23ca2b4deebb9a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ORCL.json",
+      "sha256": "ab43b53c2fd7e848a017e352a44ec7564e271c6efeda55ca821f9ef0e2969607"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ORLY.json",
+      "sha256": "eb0d0b7c41df514eb97eed939c39111384425537237b7965a5cf0d498181341b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/OTIS.json",
+      "sha256": "b5f723523a29ff34cf17cc6db22b6e4124bba4f5f2bfbc00c56d4bfe28074388"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/OXY.json",
+      "sha256": "16cf20bfe7611f4e03124410cf72ec41fb145cb1fd002e7761913fa740e97aab"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PAYC.json",
+      "sha256": "0db0410a9df427f63db964d35a4e2f3454995dbc824684aa3187d8524c160164"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PAYX.json",
+      "sha256": "6454404aafed3b9f802d5da90c096a2015f5111613238ebb53fee0b08093a625"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PCAR.json",
+      "sha256": "dcf52a3a0aa8427b1f46622b2a91125a4803c43416c0db781db633d621c7c50f"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_PCG.json",
+      "sha256": "9394616586afed8f1d04b08cdee9879fe98cd0e42757ac4200b2a4bbf3a109cc"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_PD.json",
+      "sha256": "d523cc24344dbdd7ace9317691bc994907591c44918bc510b8e99e17c2ece681"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PEG.json",
+      "sha256": "25fb64a96c8df326208010bcb860c94aeb0e2b921e439ef78dc9a19dfacdef9c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PENN.json",
+      "sha256": "f4f91424cd2486648251f7cf91a3a53d10653af088c976bc959890360991b1dd"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PEP.json",
+      "sha256": "f78d9cf0f3422bafa8824d7cb77d66b4c5e81fd0d7e837c1445de97e43e2a742"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PFE.json",
+      "sha256": "3758ca5567e3364e6a13e69d4b983f7a2441f371d3190dd119818bf1febf09cf"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PFG.json",
+      "sha256": "196d9ee36532cc3d1a0cbe66d6e357ec8b44094c07838dfd0ff117da37169f3d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PG.json",
+      "sha256": "44e74c2798716bf401ff6ac01dcb946f6584b7b4a03b0baca1f5105ad51cf428"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PGR.json",
+      "sha256": "ad5769971e152a9e2b3505747a59b23acd673f98eeb6403bfed9738fb53c58c0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PH.json",
+      "sha256": "66f6acb6c392464c25a6491908f4d04997efe8b03b25c5c5aeda550b8f6413e5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PHM.json",
+      "sha256": "c9a9d7a9f7ea57d314248a797e2900458c578220abfefc85fc48ad7934c2c699"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PKG.json",
+      "sha256": "a9aaaec4c5320e10b2ba429a6d347b4a0e61bcb8217371bcac828d78f166c06e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PLD.json",
+      "sha256": "d43a081e116557f115480806c01243abff961b59a47fddf1c61aceaee4209519"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PM.json",
+      "sha256": "a3d6087f0dcf154ea06d18d2cc11d0f3fe59a359565e799e616cbddae45a98b7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PNC.json",
+      "sha256": "7905c130075b4ee6fcedc369ae7e91af51a45cf93262d311d7ead7e97fa0d4d9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PNR.json",
+      "sha256": "ad2553f25f08ca7d65fa7f7952391c52d426b0d9a46b30ad35840780d4901e0d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PNW.json",
+      "sha256": "17fd9172c76055445b3821541fcc424629ade7957d43676c6f5c62f12eb03a41"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/POOL.json",
+      "sha256": "9c6aa380089d2017168563442595259d6acd138cc05d41ac45451d55a37e1085"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PPG.json",
+      "sha256": "85acd78a0ffce738c099067ce977ff5a76c760e73c4ac787db787713ea4c20d1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PPL.json",
+      "sha256": "ccac46378baf5162bc49a26da4a78ef8c4dd8b9b51f037a841c390c4bd235a3a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PRU.json",
+      "sha256": "1e982dd08943145c4484b9a55c5c59e5e885d6a8f224c6d97c486a70cf09f0fb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PSA.json",
+      "sha256": "a819df9dc7fb84c96483bcbcfe9c659580701a1a97c65413a9ae2db34f9cd0f9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PSX.json",
+      "sha256": "28297b584abb256dd9845b2421bdbcf5990d7d12c5d8a0d02e9d2417de77d206"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PTC.json",
+      "sha256": "4d6cc7c868f24b3f09b45ed7133acb2615ee8269f82b70fb38f603911dbb1c54"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PVH.json",
+      "sha256": "e4649cb842888c34dc83694b58dc05944a94626b8a49d46bf42304f93b26c410"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PWR.json",
+      "sha256": "fbdda7787372ff3826400e43a9f01c844718626b4ff7b096745abb79d78f5043"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/PYPL.json",
+      "sha256": "c0580854b37228be444c733e7f461e8e0c5a2d36ccf3b1294de49e1f2f7a332e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/QCOM.json",
+      "sha256": "cf2b0607de28d7b67d5b55043b5e3ef2d493b946bace0f6cb55b7c3a3400cba9"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_R.json",
+      "sha256": "0efa369ae361c0a48abe19b71e35b61ebc47d50815079890b0a359bdba936bbe"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RCL.json",
+      "sha256": "a748f6f2c9d378b780eb83abb4aadaeec62067b360e368199faa5fba2b94cd77"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_RE.json",
+      "sha256": "f17a1845204d57c276eca03845ca8d98b4ac12bb1a959aaef03e07f42a2200a6"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/REG.json",
+      "sha256": "dc93e1f85e7206a988dd4ee8886b119e312c9d6eae2457b5099e60f94ddf0597"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/REGN.json",
+      "sha256": "13ef2afc0340e66e2d342064940e328f863a65af63b57e4d47563d1906bc3024"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RF.json",
+      "sha256": "900182d07507c57fdfe6ae7a65155425a205344628a32676f9f5930dfd21d81b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RHI.json",
+      "sha256": "d523413078e4e191554d8255e2f2a9a968ddfb782721e5eeed5790228775459b"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_RIG.json",
+      "sha256": "434a92d18996ee8f527b25213af02243daac680f62a399049319f9d5d0519ac7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RJF.json",
+      "sha256": "e4d00efac3c0309441ae2ba36b9122b1809f990589d2650cc4ba630d2d46a1ae"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RL.json",
+      "sha256": "6427374786a3a3a25e2d73e106b74c6ba1a9b05e634d3d06126cc5805c9b51f9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RMD.json",
+      "sha256": "5af0ae1e0081edd0b0e1be8e069353a744e10bc94f5aa8d842ed69d92069ee46"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ROK.json",
+      "sha256": "57cbf0cc1f2e52f93ee5aedef0314f6d240d7e7022ef7045c566e3d0da5f4d1a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ROL.json",
+      "sha256": "8c62476e52cd831cbf2fe20bfa6919c08d6db34523d6555ed2249f9eb3a5c103"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ROP.json",
+      "sha256": "9fbda0e07cef68d59657fec52b2481734bdb8ba8ef05a986f22207e856f745f1"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ROST.json",
+      "sha256": "be9885a12e31a67a61c6046113362ffe447b15e25ef227f68678a5dfbd7f03a0"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_RRC.json",
+      "sha256": "6c98e2d7209d65b07dd0f8097514985106c318e21a0e1f43a88aa60a3f3f8963"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RSG.json",
+      "sha256": "5c103d55d44d79b5296788fef3cb642767693d9bf6574ad4eade4cd8084d708e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/RTX.json",
+      "sha256": "bfbd0656b8164ab241806be3add61dd1ee1e9dcca2665b30ea8ebac5516e79b0"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_SANM.json",
+      "sha256": "27b2d80b3911310e264c7dc434d5235dec25a70b631c8bd297585fda00375067"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SBAC.json",
+      "sha256": "5a8356d5e9e6fc34c050219fc7785b9191fea9e8f8fb325eb06fb995300e59d9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SBUX.json",
+      "sha256": "156ee3f6e9f3f5b7aae01755e05a05975097b6669bf59733414c9463fcb4e84e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SCHW.json",
+      "sha256": "5dff5688602143c3f9e20aef2e3d74195501af8b4682d4d6be861cfd448657a4"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_SE.json",
+      "sha256": "f2a7a36069aa45d67c1e41bf65da2741af32d44cb766250fcfa0891b80994bdb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SEDG.json",
+      "sha256": "623f3ef439336328f20fb9323269c0621b530635a9e26e8cdcdbd1bcf7e68a73"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SHW.json",
+      "sha256": "ec49bfb97d5c3cf15053d16b0505f5899143e70d1a5333567654fb239e215dad"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_SIG.json",
+      "sha256": "0654a97eeb8f250feb308da400f92403afc63a19ff9ca10f7f25f6e333ea54b3"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_SII.json",
+      "sha256": "a716aa592e9757bef97804db79a17412c31b706271549b6e3ff9be591ca2114d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SJM.json",
+      "sha256": "3df754b45d4d09ac9aab2903eec29a12bccd5807b801ebad55b7285347b3166f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SLB.json",
+      "sha256": "5cdd2113182d95b6d0eb7d664b405083c7abe840c4558a978647d66859b9b312"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_SLM.json",
+      "sha256": "225e92314c6c8cab68a0129aa95db6a91cc0954a73dfe209ee1a0b7ac404cad3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SNA.json",
+      "sha256": "661aa6716a75bc7a0d9caca7e57e7db4f9980518649fd65443537c8fb0541492"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SNPS.json",
+      "sha256": "5e6fbeef9e407186443d65957a9b9b6d77d1e54fae676f454442ed59c3e7a373"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SO.json",
+      "sha256": "f9a83cc5e320c2bcd92e8528ed7b093c32a255f5f62b47f7061714583eecfed9"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SPG.json",
+      "sha256": "dbaf193142c16439c9e9c16ad551b07cc62106c3d83121191835c781bf5bf178"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SPGI.json",
+      "sha256": "bd0747b6e5b681d8b18434d68a0585f5c438c6be1c257383aa11539e0c03120a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SRE.json",
+      "sha256": "84e60e8de9ac6e697c24791be14378d0428fc5671d0cf8f6e1dcbd271518d6ce"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_SSP.json",
+      "sha256": "4244070b7099d8cc5bc913a49f0de2a643d1ad8c3336e33df717b6c1cb6b1916"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/STE.json",
+      "sha256": "b223e8dc4080e53007b04fa82b5b87885645c73e51ed8c33229ba27b40a8fa2c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/STT.json",
+      "sha256": "c7e1f8c39aea30ef1d05fb73e3d0e7298feb391d5f8b88b9347812656a587e83"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/STX.json",
+      "sha256": "4234692b03bf3e67bb92c4b78ba7590ec330c6379ecd13bacbdbd3991b160edb"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/STZ.json",
+      "sha256": "7e36a10fcca4788db1a9214e25bd89f5feebb1e0e29bf5fe0fe6ed39a88debbe"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_SUN.json",
+      "sha256": "4c08cda4402b20670fd8e2ce1362bc616ea354bdf6324b77d6172aac59bfcf16"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SWK.json",
+      "sha256": "e0d9e9dd6939d8ab49073f1d2f54314f22f4331a05849c4128786a79e17dfbea"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SWKS.json",
+      "sha256": "1def86f5e4a5bc1df010fea77fd7c33b9d5e5fa2828aa567515b240460d296af"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SYF.json",
+      "sha256": "351f83522aa73e36fa208a6b628a7669151c3e37bebc26bdb026f18baeebead5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SYK.json",
+      "sha256": "4ebcb46d09eefeb97622f4ee14e6937aa70cafe309455a00285b723d21f532bd"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/SYY.json",
+      "sha256": "a4548c0f864ba8ec820ab137c40b58802b753348f5059ff1d8561b4d1ff8d887"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/T.json",
+      "sha256": "6f56f08b65f42cc4cd5dcaa0ec43913df8ac02f37dd681c7c861518c6f272ca5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TAP.json",
+      "sha256": "6730160f209bd7abc845c9c99a3259e7c6a7c2c768a955e1ed4268eb04efcbbf"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_TDC.json",
+      "sha256": "3e5818f328a07c4696663ec76176038d3d4a298177e764e97a23297b91703c3b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TDG.json",
+      "sha256": "4b6d03a6d64a59c5b6f10a9ec6d61d753ac734d2a35932285dc10b6a632bd0b5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TDY.json",
+      "sha256": "62cb7840837b3327253a33f6de15e9387e07f1eb634ab5021e5d95a98f052613"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TECH.json",
+      "sha256": "7b87bc0fcb30585e373692e4aa8f753c77a776119299b771cc6bf95b5118de91"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TEL.json",
+      "sha256": "feca03c37d218a9c61a0dfabced1cc86ffc3de36f79878fafee3fd736a4aef03"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TER.json",
+      "sha256": "b8c6a273dea4d590380d52a330be60b976424d1263ce00b145223e079f6aa3f2"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TFC.json",
+      "sha256": "1f78efec5304f25ef1566b7750f0ccfd3221264f014679ac6bf822652d2ef119"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TFX.json",
+      "sha256": "8c38da30809850ce306623963354f710e55bc8667e49f983cba22c44dbe0cf31"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TGT.json",
+      "sha256": "7cc669194dd7e65c34e6982088f7631be0d72c7b4af66c8e684cb69ebe9dbeeb"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_THC.json",
+      "sha256": "75162bcc31040eb404cf1b3e0c5cfdcd6cb8726607da8236e1524ab5ef25e05b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TJX.json",
+      "sha256": "e727ae61ee30dd082e403f5e433f24e22af0a0729514de2b6fc26800f96bfa17"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TMO.json",
+      "sha256": "f956f3f15393084754255311dba977bf905f157321bf3df2f3c273bbc91ea498"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TMUS.json",
+      "sha256": "60378460f5d2af06a4c2a7c4b8682b0f03a753a94be43e5bd9a1089ac66ef7c5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TPR.json",
+      "sha256": "1e9160df5091420b1004e50e8467aa5a1d1806c9a0cc6534965dc563996b7ed1"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_TRIP.json",
+      "sha256": "83d65119becaf72f7994699c42348477d850b352b3716204e4e99db817acea32"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TRMB.json",
+      "sha256": "fab6f5ed8f68f334aaf7df8e6a77fa78a11c7c9371b98e803c7d68b006c0d08b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TROW.json",
+      "sha256": "e7005a3155bc3a97bb531370fea7c96916f8b7afc22a83ec777da1ffa76c71fa"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TRV.json",
+      "sha256": "2c566a86b6758bb727de048847f29c03722cfb22c26b378c424c3bc73e5efaaf"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TSCO.json",
+      "sha256": "4b27d8518ee5225cf194eab15f55fdeb3fe6ad88ef9a5fafd7c0dcd6c02e59ed"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TSLA.json",
+      "sha256": "999bfb43a710dd67a4ba314d930cb098cbf4200af0e7ba5ec8a42026eb97f349"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TSN.json",
+      "sha256": "3dc921969c9e517f2318e797252e607e6d230a1729add3292a6464626dc9c09d"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TT.json",
+      "sha256": "db3a0ea2ceeea833e3c32a87d21a7e4c8c2b3338a6b1dc2f309f448ea6e41447"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TTWO.json",
+      "sha256": "fb5e8463eda50a8b9cb9602c474629962e458a78eb114c40947445f9e87b866a"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TXN.json",
+      "sha256": "a82c9ed2e79c1df371cc70d8a42e33e1113f6cc35aa579e8053bf48197a50856"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TXT.json",
+      "sha256": "c49530b94b8c20f3a6127cdf61adc1c11188bf3f5566cddaf70e834f1349f7e5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/TYL.json",
+      "sha256": "e3fcdc07cddacecb97644b5dc19c03afcc48a6c85e2c6f656535750b96e4960d"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_UA.json",
+      "sha256": "b214ea2af57139b701b13c76eb32d9dccc82aa56f3257bde4f498ae57953058e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/UAA.json",
+      "sha256": "ac75984c2dc77c616dd160cc0cfc1fda6787b5802c362e3a0defa87dad162c09"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/UAL.json",
+      "sha256": "5f034440a934fc0d0fbb75adf042d19c900a68036b6d1a52502a6a4fc7b16d56"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/UDR.json",
+      "sha256": "39ed0a58dc88ef40df03d243797fae70b10022e5eaa11755de2cae936e062a81"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/UHS.json",
+      "sha256": "823b776582c824cd630105663fc398d14127ae1b7c0d7d85d298d59e4f4a25ef"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ULTA.json",
+      "sha256": "0936ddccae44ae5cd3770be6ab105a8ff2409dd2898cbedd424ba829e4e7c396"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/UNH.json",
+      "sha256": "5c479688f39d59788f1d487e7027632964a3f456d05a900797111e8214ea43cc"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_UNM.json",
+      "sha256": "5406950b2ab865a3a1f833d55db439d28ad2d34a301a426753eb4901cb08ec19"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/UNP.json",
+      "sha256": "af4753ec06ebab1e3cdf4e9cd9f6abbf6cc4a7562672c8098c0faa970122a9f5"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/UPS.json",
+      "sha256": "deb80e585f088d016822de67a77ddbb6aff758635f48f2e1ae0110784796f2dd"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_URBN.json",
+      "sha256": "a9983488dfcf001c2170f6427d920ac4915e678e6ecf3face8889355b7ebb27e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/URI.json",
+      "sha256": "c2907b907780cca499668b2a9723e3ef7b1edf8d704e9d067a96ebccac513901"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/USB.json",
+      "sha256": "f527675c365dea6a2870a2a3217be5cfcb7ba823e0ce6e113933b11d36e347e3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/V.json",
+      "sha256": "cfc8bacc025c8491e6cab45f890e83d8f46032780a4b10d1ac3fba7250eca6c0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VFC.json",
+      "sha256": "8bf2d5175560eee4e828edff0719bb770b3ed1771b33b741652ba049353aeb83"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_VIAV.json",
+      "sha256": "f8cc742aadbe4921fd2b114e0fa28d8cbb27e278be3ea3a8e4350b6595c3c6f3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VLO.json",
+      "sha256": "7379e8d27fd4760bcf5b2a4695dda8f2ec310821b514c3d9ca60f443dff63ebe"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VMC.json",
+      "sha256": "996cdc4abe12791b9cd3a3ea534e583cba931f0808e12569e026ebe17770b292"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VNO.json",
+      "sha256": "ac2df5156fba6af54936495205a50045a855649b7b96bcfc36e5604268e5ec59"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VRSK.json",
+      "sha256": "73c67c438486af2ce174c7e00da762bf4f998ad8f56168ec12e60fb49584f390"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VRSN.json",
+      "sha256": "25601227508d0e5d4bed6dfadc6dddca774d75e06efd9cf953ac7ae57c03c686"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VRTX.json",
+      "sha256": "9d13e1e97c5aa1acdaac125c53ec3c1589f139a64b8aa7480f541b21e745d438"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VTR.json",
+      "sha256": "fbbc4d49750ef8c85344b1b5ab2898cf286cf230c25c42be454d604cc0f31844"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VTRS.json",
+      "sha256": "194b533a25b057ef62427e508de9f3fd05c668e89137a91991720e3b6a732461"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/VZ.json",
+      "sha256": "94966d20153f379616646fd7b76761754c1bfc6dfd83e3fc3455a2dd7f22cf49"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WAB.json",
+      "sha256": "112b779f880a492ca012ef50332b2b9b552e475aea928d27936f0a21256bffea"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WAT.json",
+      "sha256": "60bf9ff26284e804a9e5ceb840d41bc5a1482093f7ee91a14199eb629f93de5e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WDC.json",
+      "sha256": "61ff2924dfe6b6fd7054477e98bdcb543d23fbe787505516ebffabe5a820e5e7"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WEC.json",
+      "sha256": "cec288ce64fc1bd3ffed97a05ce7d65c7b64bc1baabd14259a302ab6345b55d0"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WELL.json",
+      "sha256": "d9cb7164893e976dfa4158b594cf73d6132c7f04f1ab9542c63470a71cd044be"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_WEN.json",
+      "sha256": "1233578958b2e9a6b454323465da309be0d9ecf3e7f800afd9c28a1dc370e3c4"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WFC.json",
+      "sha256": "8ee0ebfd2be9a506b7f4c195213e6cbb96727c9c84c24fe407b90f95c43f408b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WHR.json",
+      "sha256": "10007b5b1d2b0a0cbf34ec9ff72296e95abd95171205b0a67b4fd0ef102dde84"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WM.json",
+      "sha256": "ece03ef435f08c9cb7ecaffd9f8188883c5d229f84fb1641f28c1d4c2297121c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WMB.json",
+      "sha256": "3b84807444185187db796d5658d67c8077c66f3cc80049f83fb9427f74781616"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WMT.json",
+      "sha256": "59dc156ed34f7e50869c4a9990db4e1f63c48ff5bbb8b2fb0214faeee6ee474f"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WRB.json",
+      "sha256": "8c8545c3088b54a13e54afe1911dd1dd62691af856ee172c36cd7c86b29e89ab"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WST.json",
+      "sha256": "c21e510540ca2cd6617279ca8bbbc5a57fda584e614942f6948bfe896d8e8d3c"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WY.json",
+      "sha256": "e134a575e4fd1ee266598c9d7ce9521fdf6dc2b61e048665097452af54952480"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/WYNN.json",
+      "sha256": "97eb08897468dacc04a314e28d6fa8f4e41fa51479fbc03d1cade0a58e3b0671"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/XEL.json",
+      "sha256": "68eae1f4b0c7615b4ac8bb51d8ea1af3e632a44c30672c0b8c0fa9093ec49f3b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/XOM.json",
+      "sha256": "f33a52ad8474547a7df9eeca391d57bfeb11fa95ada5efdb925ab0e86622c995"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/XRAY.json",
+      "sha256": "25e0490dc6d7ad915fc17fbaa888b727adecc2f4436ecec0f17a2a0fd6326490"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/XYL.json",
+      "sha256": "741b81fb90c1a524490a50504a7dd54bffda8074e9bc23d2505cd237893c1b7e"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/YUM.json",
+      "sha256": "b7ce27f7bd69b8d4e962e7d79ec090128e7748b4207d0bf3aec0f9c52bd717d3"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ZBH.json",
+      "sha256": "c5d3422a94fe2194bca028724be0896a2c6a8310eb8a12c774a2187ca951481b"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ZBRA.json",
+      "sha256": "db80709fc4aae50bccd699acb7746815781bf66b0b61397d0560d8aeb630d891"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ZION.json",
+      "sha256": "cf4a7299bc9f77c0ffccd28522c283a51eb0e8dfced63d2e942dbb5d13c6c526"
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/yahoo/ZTS.json",
+      "sha256": "bcb1635a60cb0e71dfc693e17242d10dcda50093a814ea4f01b37d570a542bcc"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_PKI.json",
+      "sha256": "fb34329b0e44c33642536c5af0d02495fc7cefaeecdd31b6bbc274a0fd312c56"
+    },
+    {
+      "path": "data/release_v1/prices/raw/daily_WLTW.json",
+      "sha256": "14ae0e81cdd07422f675f0644f54e0ac0bf7e001813e8ca0ff3b1f7d9f413559"
+    }
+  ]
+}

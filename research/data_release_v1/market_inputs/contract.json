@@ -1,0 +1,24 @@
+{
+  "calendar": "XNYS exchange_calendars4.13.3; NASDAQ common regular sessions use same calendar; actual dated UTC open/close retained",
+  "window": [
+    "2007-01-01",
+    "2021-12-31"
+  ],
+  "first_vintage_known": false,
+  "daily_availability": "22:00UTC conservative post-close research convention, including early closes; not exact first-published timestamp",
+  "signal": "23:00UTC at actual last market session of month",
+  "calendar_crosscheck": "Every session matches saved SPY quote dates and French daily RF dates exactly; irregular closures checked",
+  "benchmark": "SPY adjusted close ratio, analytical total-return proxy; distributions and fund expense are not deducted/added a second time",
+  "cash": "French daily/monthly RF in percent divided by100; not annualized percentage and not promised broker yield",
+  "rf_comparison": "Daily and monthly files are independently rounded; exact compounding equality is not forced",
+  "signal_features": "Realized RF and realized benchmark labels are outcome/reference inputs; not contemporaneously available predictors. A lagged-rate predictor needs its own publication contract.",
+  "costs": "Commission/slippage schedules are explicit research configuration, not reconstructed brokerage data; no invented paid feed",
+  "units": "USD prices, ordinary fractional returns; nominal execution not admitted from benchmark prices",
+  "no_fitting": true,
+  "sources": {
+    "calendar": "https://github.com/gerrymanoim/exchange_calendars/tree/v4.13.3",
+    "calendar_docs": "https://github.com/gerrymanoim/exchange_calendars/blob/master/README.md",
+    "rf": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+    "spy": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1167609600&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true"
+  }
+}

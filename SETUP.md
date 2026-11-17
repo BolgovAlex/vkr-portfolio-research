@@ -2,6 +2,8 @@
 
 Репозиторий `BolgovAlex/vkr-portfolio-research` хранит планы, исходные пакеты A/B/C, код, проверки, обзоры, локальные снимки данных и материалы дополнительного исследования. Актуальный маршрут находится в `ROADMAP.md`, фактическая история - в `research/journal.jsonl`.
 
+Текущий набор для дальнейшей работы - [данные v1](research/data_release_v1/README.md), канонические указатели в `data/release_v1/manifest.json`. Для чтения достаточно Git и отдельного окружения по `requirements-data.txt`; сырые ответы нужны только для полного аудита. [Инструкция v1](research/data_release_v1/REPRODUCE.md) описывает загрузчик, закрытый архив исходников и проверки без обучения. Все старые наборы и модельные результаты сохранены отдельно.
+
 Для первых выполненных исследований акций используется отдельная [инструкция воспроизведения](research/first_research/REPRODUCE.md) и `requirements-first-research.txt`. Их входы, прогнозы и отчеты включены в Git; дополнительные снимки SEC/Yahoo лежат в [выпуске first-research-2026-11-17](https://github.com/BolgovAlex/vkr-portfolio-research/releases/tag/first-research-2026-11-17). Быстрая проверка новой поставки: `python tools/verify_first_research.py`.
 
 ## Получить рабочую копию

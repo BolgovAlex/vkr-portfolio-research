@@ -1,0 +1,713 @@
+{
+  "component": "fundamentals",
+  "release_version": "v1",
+  "canonical_build_id": "issuer_layer_v5",
+  "status": "PASS",
+  "main": {
+    "values": "data/release_v1/fundamentals/issuer_layer_v5/security_numeric_view.parquet",
+    "fundmonthly": "data/release_v1/fundamentals/issuer_layer_v5/security_monthly_values_and_reasons.parquet",
+    "annual": "data/release_v1/fundamentals/issuer_layer_v5/security_annual_versions.parquet",
+    "issuer_annual": "data/release_v1/fundamentals/issuer_layer_v5/annual_feature_versions.parquet",
+    "fact_components": "data/release_v1/fundamentals/issuer_layer_v5/annual_fact_components.parquet",
+    "identity_eligibility": "data/release_v1/fundamentals/issuer_layer_v5/identity_eligibility_diagnostic.parquet",
+    "field_contracts": "research/data_release_v1/fundamentals/issuer_layer_v5/field_contract.json",
+    "missing_reasons": "research/data_release_v1/fundamentals/issuer_layer_v5/absence_contract.json",
+    "coverage": "research/data_release_v1/fundamentals/issuer_layer_v5/coverage_by_signal.csv",
+    "verification": "research/data_release_v1/fundamentals/issuer_layer_v5/verification.json",
+    "source_register": "research/data_release_v1/fundamentals/issuer_layer_v5/source_register.json"
+  },
+  "files": [
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/annual_fact_components.parquet",
+      "bytes": 809123,
+      "sha256": "b6207669cc514d46080cc25b2d9785dbe6d0167ffdb86076649feb3ee89ee411",
+      "rows": 126083,
+      "schema": [
+        {
+          "name": "cik",
+          "type": "string"
+        },
+        {
+          "name": "accession",
+          "type": "string"
+        },
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "unit",
+          "type": "string"
+        },
+        {
+          "name": "period_start",
+          "type": "string"
+        },
+        {
+          "name": "period_end",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "source_filed",
+          "type": "string"
+        },
+        {
+          "name": "form",
+          "type": "string"
+        },
+        {
+          "name": "source_fy",
+          "type": "string"
+        },
+        {
+          "name": "source_fp",
+          "type": "string"
+        },
+        {
+          "name": "source_frame",
+          "type": "string"
+        },
+        {
+          "name": "source_sha256",
+          "type": "string"
+        },
+        {
+          "name": "source_path",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/annual_feature_versions.parquet",
+      "bytes": 6352871,
+      "sha256": "0280535962ce25cac01927351580bf4b02cb74e78a4753f61b2c3bb252917e43",
+      "rows": 90302,
+      "schema": [
+        {
+          "name": "cik",
+          "type": "string"
+        },
+        {
+          "name": "feature",
+          "type": "string"
+        },
+        {
+          "name": "accession",
+          "type": "string"
+        },
+        {
+          "name": "period_start",
+          "type": "string"
+        },
+        {
+          "name": "period_end",
+          "type": "string"
+        },
+        {
+          "name": "prior_period_end",
+          "type": "string"
+        },
+        {
+          "name": "source_filed",
+          "type": "string"
+        },
+        {
+          "name": "available_date",
+          "type": "string"
+        },
+        {
+          "name": "numerator",
+          "type": "string"
+        },
+        {
+          "name": "denominator",
+          "type": "string"
+        },
+        {
+          "name": "annual_value",
+          "type": "double"
+        },
+        {
+          "name": "derivation",
+          "type": "string"
+        },
+        {
+          "name": "components_json",
+          "type": "string"
+        },
+        {
+          "name": "source_sha256",
+          "type": "string"
+        },
+        {
+          "name": "source_path",
+          "type": "string"
+        },
+        {
+          "name": "version_id",
+          "type": "string"
+        },
+        {
+          "name": "annual_admitted",
+          "type": "bool"
+        },
+        {
+          "name": "admission_basis",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/direct_derived_reconciliation.parquet",
+      "bytes": 154989,
+      "sha256": "be3899794dec769aa8afbb8b654643fbb88c80d627613a9131743b520dfb2336",
+      "rows": 11358,
+      "schema": [
+        {
+          "name": "cik",
+          "type": "string"
+        },
+        {
+          "name": "accession",
+          "type": "string"
+        },
+        {
+          "name": "feature",
+          "type": "string"
+        },
+        {
+          "name": "period_end",
+          "type": "string"
+        },
+        {
+          "name": "period_start",
+          "type": "string"
+        },
+        {
+          "name": "source_filed",
+          "type": "string"
+        },
+        {
+          "name": "reported",
+          "type": "string"
+        },
+        {
+          "name": "derived",
+          "type": "string"
+        },
+        {
+          "name": "difference",
+          "type": "string"
+        },
+        {
+          "name": "exact_match",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/identity_eligibility_diagnostic.parquet",
+      "bytes": 11127,
+      "sha256": "caf078132b82a7a3a3d963c052fd9e25d1ffc780871d2f1784598ab572ec7dba",
+      "rows": 115200,
+      "schema": [
+        {
+          "name": "security_id",
+          "type": "string"
+        },
+        {
+          "name": "source_symbol",
+          "type": "string"
+        },
+        {
+          "name": "signal_date",
+          "type": "string"
+        },
+        {
+          "name": "identity_eligible_asof",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/issuer_monthly_values_and_reasons.parquet",
+      "bytes": 2202952,
+      "sha256": "c5e113fa9e5ebed291b79dd877ee4cdf26479e6395338ac8722c8ab102650f81",
+      "rows": 840780,
+      "schema": [
+        {
+          "name": "issuer_id",
+          "type": "string"
+        },
+        {
+          "name": "cik",
+          "type": "string"
+        },
+        {
+          "name": "signal_date",
+          "type": "string"
+        },
+        {
+          "name": "feature",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "double"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "absence_type",
+          "type": "string"
+        },
+        {
+          "name": "version_id",
+          "type": "string"
+        },
+        {
+          "name": "period_end",
+          "type": "string"
+        },
+        {
+          "name": "source_filed",
+          "type": "string"
+        },
+        {
+          "name": "available_date",
+          "type": "string"
+        },
+        {
+          "name": "reporting_age_days",
+          "type": "double"
+        },
+        {
+          "name": "research_mask_allowed",
+          "type": "bool"
+        },
+        {
+          "name": "source_first_vintage_proven",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/issuer_numeric_view.parquet",
+      "bytes": 398353,
+      "sha256": "9de153f065b541477ef1c16ac8b5b695247d4d53f13e8eaa28ae76d32b756db2",
+      "rows": 93420,
+      "schema": [
+        {
+          "name": "issuer_id",
+          "type": "string"
+        },
+        {
+          "name": "cik",
+          "type": "string"
+        },
+        {
+          "name": "signal_date",
+          "type": "string"
+        },
+        {
+          "name": "asset_growth_same_filing",
+          "type": "double"
+        },
+        {
+          "name": "assets_reference_age_days",
+          "type": "double"
+        },
+        {
+          "name": "cash_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "equity_parent_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "equity_total_including_nci_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "liabilities_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "net_income_parent_to_assets_end",
+          "type": "double"
+        },
+        {
+          "name": "operating_cashflow_total_to_assets_end",
+          "type": "double"
+        },
+        {
+          "name": "profit_consolidated_to_assets_end",
+          "type": "double"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/security_annual_versions.parquet",
+      "bytes": 6663394,
+      "sha256": "530a9129ebd4ad72a65d7884f21e4194aac85cae21df226a244c69d40686da27",
+      "rows": 88900,
+      "schema": [
+        {
+          "name": "cik",
+          "type": "string"
+        },
+        {
+          "name": "feature",
+          "type": "string"
+        },
+        {
+          "name": "accession",
+          "type": "string"
+        },
+        {
+          "name": "period_start",
+          "type": "string"
+        },
+        {
+          "name": "period_end",
+          "type": "string"
+        },
+        {
+          "name": "prior_period_end",
+          "type": "string"
+        },
+        {
+          "name": "source_filed",
+          "type": "string"
+        },
+        {
+          "name": "available_date",
+          "type": "string"
+        },
+        {
+          "name": "numerator",
+          "type": "string"
+        },
+        {
+          "name": "denominator",
+          "type": "string"
+        },
+        {
+          "name": "annual_value",
+          "type": "double"
+        },
+        {
+          "name": "derivation",
+          "type": "string"
+        },
+        {
+          "name": "components_json",
+          "type": "string"
+        },
+        {
+          "name": "source_sha256",
+          "type": "string"
+        },
+        {
+          "name": "source_path",
+          "type": "string"
+        },
+        {
+          "name": "version_id",
+          "type": "string"
+        },
+        {
+          "name": "annual_admitted",
+          "type": "bool"
+        },
+        {
+          "name": "admission_basis",
+          "type": "string"
+        },
+        {
+          "name": "security_id",
+          "type": "string"
+        },
+        {
+          "name": "source_symbol",
+          "type": "string"
+        },
+        {
+          "name": "issuer_id",
+          "type": "string"
+        },
+        {
+          "name": "link_valid_from",
+          "type": "string"
+        },
+        {
+          "name": "link_valid_to_exclusive",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/security_monthly_values_and_reasons.parquet",
+      "bytes": 2180336,
+      "sha256": "51137e5b8225a2b04c92e099b45d6d0339e01785cb3813153c5abb8778555f1c",
+      "rows": 1036800,
+      "schema": [
+        {
+          "name": "security_id",
+          "type": "string"
+        },
+        {
+          "name": "source_symbol",
+          "type": "string"
+        },
+        {
+          "name": "issuer_id",
+          "type": "string"
+        },
+        {
+          "name": "issuer_cik",
+          "type": "string"
+        },
+        {
+          "name": "signal_date",
+          "type": "string"
+        },
+        {
+          "name": "feature",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "double"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "absence_type",
+          "type": "string"
+        },
+        {
+          "name": "version_id",
+          "type": "string"
+        },
+        {
+          "name": "period_end",
+          "type": "string"
+        },
+        {
+          "name": "source_filed",
+          "type": "string"
+        },
+        {
+          "name": "available_date",
+          "type": "string"
+        },
+        {
+          "name": "reporting_age_days",
+          "type": "double"
+        },
+        {
+          "name": "identity_eligible_asof",
+          "type": "bool"
+        },
+        {
+          "name": "research_mask_allowed",
+          "type": "bool"
+        },
+        {
+          "name": "source_first_vintage_proven",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "path": "data/release_v1/fundamentals/issuer_layer_v5/security_numeric_view.parquet",
+      "bytes": 393674,
+      "sha256": "6b2f1799a523b6945fb0982b672a7b3bec1eabaa5ddde94714f0214653d9964d",
+      "rows": 115200,
+      "schema": [
+        {
+          "name": "security_id",
+          "type": "string"
+        },
+        {
+          "name": "source_symbol",
+          "type": "string"
+        },
+        {
+          "name": "signal_date",
+          "type": "string"
+        },
+        {
+          "name": "asset_growth_same_filing",
+          "type": "double"
+        },
+        {
+          "name": "assets_reference_age_days",
+          "type": "double"
+        },
+        {
+          "name": "cash_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "equity_parent_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "equity_total_including_nci_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "liabilities_to_assets",
+          "type": "double"
+        },
+        {
+          "name": "net_income_parent_to_assets_end",
+          "type": "double"
+        },
+        {
+          "name": "operating_cashflow_total_to_assets_end",
+          "type": "double"
+        },
+        {
+          "name": "profit_consolidated_to_assets_end",
+          "type": "double"
+        }
+      ]
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/absence_contract.json",
+      "bytes": 1244,
+      "sha256": "135074bd3cb626c88cebab7b5b5a34046c036f8235719bbddd3da921cf587bf7"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/absence_counts.json",
+      "bytes": 6690,
+      "sha256": "3a2bccd39ed026fc03909d66339c88c4ad83b9dbaf2eee6f9e4689eced12c5f8"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/admission.json",
+      "bytes": 1126,
+      "sha256": "26876a46e116814a3807a5dcd7de41fc9a0b587de9c70d3c76909a56368df7d9"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/concept_definitions.json",
+      "bytes": 6283,
+      "sha256": "3e46bdf247b26a046eedd9013a4b238c6b2c681c540d50f69519d3a1dfb54d97"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/coverage_by_signal.csv",
+      "bytes": 84021,
+      "sha256": "694fd2528581aec70e5c94a933391a1883dc48b8a607f5cc8586e10d480d9199"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/current_SIC_quarantine.csv",
+      "bytes": 109659,
+      "sha256": "88f7f0dcd442f8207276d0ffef68314280a5931a780daabe15200e47cab52ca4"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/field_contract.json",
+      "bytes": 5522,
+      "sha256": "f2ee31271818601bb34678824712d0e3022407d0a73a97c9c6dd9e9a08a3a4be"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/hard_case_coverage.csv",
+      "bytes": 2809,
+      "sha256": "e5939e8cf353ec1830c6e3f12fa554b9453ee65c1accd5f6bb0aa92c7f761c81"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/issuer_coverage.json",
+      "bytes": 496122,
+      "sha256": "e48898ac149a00e6a9b3fdcf0b4bc16a8bdabced522748d8ed7c5416a4f59610"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/issuer_summary.json",
+      "bytes": 1084,
+      "sha256": "c25cbdf4f71f4238a107920ab46cc7799207f9a6351895d1a89704483785e840"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/primary_scope_evidence.json",
+      "bytes": 1760,
+      "sha256": "8b265cd03c77daa19d9ad131721af696d8454f16ff6ed6395556ea134432b234"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/quarterly_YTD_audit.json",
+      "bytes": 9303,
+      "sha256": "abcd6dd3acc72fa7c492f0447d98e7fa0016b8fb601f4f7aed19e13a8aaaaa7f"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/security_absence_counts.json",
+      "bytes": 8022,
+      "sha256": "ac77db62df02348bb8af94a4bdd9a3b133ed65c8f2f818e26f7ad36625a7cf10"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/security_summary.json",
+      "bytes": 448,
+      "sha256": "ef63ef167a2efce42af8a30caa44f93fdef3c614cc56911726ecd9d5ea17aed0"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/source_register.json",
+      "bytes": 272917,
+      "sha256": "002dd70f662d4bbf40c594b9dbc3574db059ad88649ce4e79573d35f00bf1466"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/verification.json",
+      "bytes": 457,
+      "sha256": "e0a6fe9814787eb3f8819f7dfbd8926cae9f1551832e02dd1ea2beb101cbf9ac"
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/README.md",
+      "bytes": 9913,
+      "sha256": "96edf3be2e9e41a871d4aacd71b2cd6b66c3a9a3cec382eed1b4c6c2c137f8c9"
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/data_release/fundamentals/build.py",
+      "sha256": "8f2bd44f7112fa0cd902cb5edf8c90ba99c71ecd07a87af41252908555359196"
+    },
+    {
+      "path": "tools/data_release/fundamentals/collect_missing.ps1",
+      "sha256": "c3f6a7d6886449e79c4697bbade3a448fa68acc3353dd946cfce9ca391b8898f"
+    },
+    {
+      "path": "tools/data_release/fundamentals/download_missing_ciks.json",
+      "sha256": "d4818a979522678ee039363a5751bb8971d4aac11531120c5aa50bb8f769429f"
+    },
+    {
+      "path": "tools/data_release/fundamentals/finalize.py",
+      "sha256": "f25dd3655738c0b78895d5471f3a572ba3143cbd00fa61ef26e79ede2d7d6108"
+    },
+    {
+      "path": "tools/data_release/fundamentals/join_security.py",
+      "sha256": "9721c895eada14d63325f3342b97f64a1a24305b149992c5bc6e043c4cb54bc6"
+    },
+    {
+      "path": "tools/data_release/fundamentals/supplemental_audit.py",
+      "sha256": "b279cbc1123e056f2f652a6f4c7e28f791916e5e8712c47f25e4cfcb34ab09fb"
+    },
+    {
+      "path": "tools/data_release/fundamentals/verify.py",
+      "sha256": "389df10f6279a7079637c097d7cf65e152920777ec4a449371f42b618d363a29"
+    }
+  ],
+  "source_CIK_count": 519,
+  "source_not_collected_admitted_CIKs": [],
+  "identity_master_sha256": "7cfe2eeaa2dffa074dc5fce142989646ccbd5c56013a91d21eb4406511a75b7f",
+  "issuer_links_sha256": "886b2c33fff332874d20f4542031a232509d973ea19d0047468d53c8aed7825e",
+  "feature_schema_version": "SEC_annual_independent_v1",
+  "models_fitted": 0,
+  "targets_read": false,
+  "first_vintage_history_proven": false,
+  "legacy_attempts": "Root fundamental files and issuer_layer_v2/v3/v4 preserved as superseded development attempts; excluded from canonical release pointers."
+}

@@ -1,0 +1,99 @@
+{
+  "feature_schema_version": "SEC_annual_independent_v1",
+  "features": {
+    "equity_parent_to_assets": {
+      "unit": "ratio",
+      "direct": "StockholdersEquity",
+      "derived": [
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+        "MinorityInterest"
+      ],
+      "operation": "subtract",
+      "meaning": "Permanent equity attributable to parent / period-end assets"
+    },
+    "net_income_parent_to_assets_end": {
+      "unit": "ratio",
+      "direct": "NetIncomeLoss",
+      "derived": [
+        "ProfitLoss",
+        "NetIncomeLossAttributableToNoncontrollingInterest"
+      ],
+      "operation": "subtract",
+      "meaning": "Annual profit attributable to parent / period-end assets; not average-assets ROA"
+    },
+    "operating_cashflow_total_to_assets_end": {
+      "unit": "ratio",
+      "direct": "NetCashProvidedByUsedInOperatingActivities",
+      "derived": [
+        "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+        "CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations"
+      ],
+      "operation": "add",
+      "meaning": "Annual operating cash flow including discontinued activities / period-end assets"
+    },
+    "cash_to_assets": {
+      "unit": "ratio",
+      "direct": "CashAndCashEquivalentsAtCarryingValue",
+      "meaning": "Cash and equivalents excluding separately tagged restricted cash / assets"
+    },
+    "liabilities_to_assets": {
+      "unit": "ratio",
+      "direct": "Liabilities",
+      "meaning": "Reported total liabilities / assets; never inferred as Assets minus equity"
+    },
+    "equity_total_including_nci_to_assets": {
+      "unit": "ratio",
+      "direct": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "meaning": "Permanent equity including noncontrolling interest / assets"
+    },
+    "profit_consolidated_to_assets_end": {
+      "unit": "ratio",
+      "direct": "ProfitLoss",
+      "meaning": "Annual consolidated profit including noncontrolling interests / period-end assets"
+    },
+    "asset_growth_same_filing": {
+      "unit": "ratio",
+      "direct": "Assets",
+      "meaning": "Assets / unique comparable prior Assets in the SAME filing minus one"
+    },
+    "assets_reference_age_days": {
+      "unit": "days",
+      "direct": "Assets",
+      "meaning": "Signal date minus latest available annual Assets period-end; distinct from each ratio age"
+    }
+  },
+  "denominator": "same issuer,accession,period-end,USD; annual flow330-400days; Assets positive",
+  "reported_priority": "Exact reported concept wins; alternate scopes never silently substituted. Parent/total distinctions retained. Derived parent/CFO arithmetic is explicitly recorded.",
+  "latest_version": "Latest eligible period-end then latest source_filed; ambiguous same-day numeric/context rejected",
+  "availability": "filed strictly before signal and filed+one calendar day<=signal; date-only conservative, not exact acceptance timestamp",
+  "max_reporting_age_days": 550,
+  "absence_policy": "No fabricated zeros, no future fill, missing-reason fields excluded from model features by default; absence does not establish economic non-reporting",
+  "default_predictor_fields": [
+    "equity_parent_to_assets",
+    "net_income_parent_to_assets_end",
+    "operating_cashflow_total_to_assets_end",
+    "cash_to_assets",
+    "liabilities_to_assets",
+    "equity_total_including_nci_to_assets",
+    "profit_consolidated_to_assets_end",
+    "asset_growth_same_filing",
+    "assets_reference_age_days"
+  ],
+  "forbidden_predictor_fields": [
+    "absence_type",
+    "research_mask_allowed",
+    "source_first_vintage_proven",
+    "source paths/hashes",
+    "currentSIC"
+  ],
+  "original_old4_difference": "Ratios are independent per-feature as-of observations, no requirement that all4concepts coexist. Age is latest annualAssets reference; each ratio also has its own reporting age. Not byte-equivalent to original coupled4.",
+  "excluded_features": [
+    "E/P",
+    "B/P",
+    "historical SIC/sectors",
+    "quarterly reconstructed CFO",
+    "market capitalization/shares without basis admission"
+  ],
+  "source_limit": "Current CompanyFacts snapshot filtered by original filed dates, not a first-vintage exhaustive historical feed",
+  "models_fitted": 0
+}

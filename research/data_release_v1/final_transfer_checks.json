@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "date": "2026-11-17",
+  "models_fitted": 0,
+  "scope": "Actual no-fit command executions after frozen component integration; new files retain code and input hashes in the root manifest",
+  "executions": [
+    {"command": "python -S tools/data_release/verify_release.py --raw-required", "exit_code": 0, "checked_files": 5567, "errors": []},
+    {"command": "data-only Python tools/data_release/integration/load_data.py --smoke --verifycomponentfiles", "exit_code": 0, "feature_rows": 60891, "label_rows": 60891, "eligibility_rows": 115200, "predictor_count": 16, "observed_labels": 60427, "missing_labels_preserved": 464, "diagnostics_loaded": false},
+    {"command": "python -S tools/data_release/restore_raw_sources.py data/external_archives/data_release_v1_raw_20261117.zip", "exit_code": 0, "restored": 0, "already_identical": 5276},
+    {"command": "python -S tools/verify_workspace.py", "exit_code": 0, "verified_files": 49, "errors": []},
+    {"command": "python -S tools/verify_first_research.py", "exit_code": 0, "checked_files": 144, "errors": []},
+    {"command": "python -S tools/verify_iterations.py", "exit_code": 0, "checked_files": 220, "saved_I1_tests": 70, "errors": []},
+    {"command": "python -S tools/sync_readme_roadmap.py --check", "exit_code": 0, "result": "README roadmap matches canonical Markdown"},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "source_bundle": {"files": 5276, "bytes": 58285629, "sha256": "fc7f65a7011d5187785ac60affe60972edda00bceffa1cf3a20f3d6abf788b3d", "github_server_digest_matches": true},
+  "limits": "PASS is restricted data admission and transfer integrity, not a completed historical portfolio backtest or universal vendor truth certificate. File counts above refer to the recorded execution; the final manifest also includes this report."
+}

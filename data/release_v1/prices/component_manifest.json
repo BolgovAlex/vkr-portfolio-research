@@ -1,0 +1,162 @@
+{
+  "component": "prices",
+  "version": "release_v1",
+  "period": [
+    "2007-01-01",
+    "2021-12-31"
+  ],
+  "counts": {
+    "requested_symbols": 640,
+    "symbols_with_rows": 636,
+    "daily_rows": 2158136,
+    "analytical_symbols": 517,
+    "analytical_rows": 1809440,
+    "execution_symbols": 433,
+    "execution_rows": 940076,
+    "cash_events": 22222,
+    "matched_actual_cash_events": 14266,
+    "corrections": 1,
+    "models_trained": 0
+  },
+  "pointers": {
+    "daily_panel": "data/release_v1/prices/daily_panel.parquet",
+    "analytical_admitted_daily": "data/release_v1/prices/analytical_admitted_daily.parquet",
+    "execution_admitted_daily": "data/release_v1/prices/execution_admitted_daily.parquet",
+    "events": "data/release_v1/prices/events.csv.gz",
+    "admission": "data/release_v1/prices/admission.csv",
+    "monthly_panel": "data/release_v1/prices/monthly_panel.parquet",
+    "corrections": "data/release_v1/prices/corrections.csv",
+    "source_register": "data/release_v1/prices/source_register.csv"
+  },
+  "files": {
+    "admission.csv": {
+      "path": "data/release_v1/prices/admission.csv",
+      "sha256": "b5b9b43974d2956803eb06d02e965b2d96e722cc57f1acde89979ce474907d87",
+      "bytes": 220133
+    },
+    "analytical_admitted_daily.parquet": {
+      "path": "data/release_v1/prices/analytical_admitted_daily.parquet",
+      "sha256": "2a522be81513faaafc7787a766e35410bd479df369197e90a0f824f48b5d9c06",
+      "bytes": 69450861
+    },
+    "corrections.csv": {
+      "path": "data/release_v1/prices/corrections.csv",
+      "sha256": "ca1fc9752f1a22def27c86cd599b506204a443d6b7c9c4e00b754d735de9d065",
+      "bytes": 280
+    },
+    "cost_inputs.json": {
+      "path": "data/release_v1/prices/cost_inputs.json",
+      "sha256": "b99031eec85d2a505fd73d9e2daeefb14b8ae03aa4815a8fe7d3f4ad6e9c960a",
+      "bytes": 1317
+    },
+    "daily_panel.parquet": {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    "events.csv.gz": {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    "execution_admitted_daily.parquet": {
+      "path": "data/release_v1/prices/execution_admitted_daily.parquet",
+      "sha256": "1658cfa9ccdc9a90fa42232eab1603454761242cbebbe94ddf8df5401b69efdb",
+      "bytes": 36076567
+    },
+    "monthly_panel.parquet": {
+      "path": "data/release_v1/prices/monthly_panel.parquet",
+      "sha256": "e5577ab7b875a728a038f4b5fa3b71fbea2532cdb681bc5dff558fa152ed4942",
+      "bytes": 1517873
+    },
+    "primary_cash_overrides.csv": {
+      "path": "data/release_v1/prices/primary_cash_overrides.csv",
+      "sha256": "cd90ece4f4d99297cf56ff1b90b6fc4df39ded5fbde02fd09c9e0a0321797bb6",
+      "bytes": 1033
+    },
+    "provider_metadata.csv": {
+      "path": "data/release_v1/prices/provider_metadata.csv",
+      "sha256": "39a87439cbdcb02692d3b41ccfd8dbed220183937a105bcb59035e6d0130a990",
+      "bytes": 261170
+    },
+    "request_queue.csv": {
+      "path": "data/release_v1/prices/request_queue.csv",
+      "sha256": "12b0e60bc7fac64cb1b3e72a4fc8caf1410fa3d7ff959de967622b2efacaed35",
+      "bytes": 70484
+    },
+    "request_queue_future.csv": {
+      "path": "data/release_v1/prices/request_queue_future.csv",
+      "sha256": "e6ee2ddd902fe06c7d7973b7226fdc6a77762cf206585cb5e98406310e232267",
+      "bytes": 65807
+    },
+    "source_register.csv": {
+      "path": "data/release_v1/prices/source_register.csv",
+      "sha256": "65a48e438dde94ac56df31bedbf453de81c7cca22c953ed6b2d5841d98362f4a",
+      "bytes": 151767
+    },
+    "verified_quantity_events.csv": {
+      "path": "data/release_v1/prices/verified_quantity_events.csv",
+      "sha256": "6227209c4e07f3b2fc432df429ef816b05f6764a456ce124673ed9df792ebd09",
+      "bytes": 428
+    }
+  },
+  "identity_master_sha256": "7cfe2eeaa2dffa074dc5fce142989646ccbd5c56013a91d21eb4406511a75b7f",
+  "calendar_sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+  "schema": {
+    "date": "object",
+    "open_provider": "float64",
+    "high_provider": "float64",
+    "low_provider": "float64",
+    "close_provider": "float64",
+    "volume": "float64",
+    "adjusted_close": "float64",
+    "open_original": "float64",
+    "low_original": "float64",
+    "source_symbol": "object",
+    "provider_symbol": "object",
+    "security_id": "object",
+    "source_kind": "object",
+    "source_split_normalization_factor": "float64",
+    "analytical_admitted": "bool",
+    "execution_admitted": "bool",
+    "ohlc_quality_valid": "bool",
+    "execution_feature_eligible_253": "bool",
+    "execution_cohort_id": "object",
+    "return_adjusted_1d": "float64",
+    "open_nominal": "float64",
+    "high_nominal": "float64",
+    "low_nominal": "float64",
+    "close_nominal": "float64",
+    "daily_bar_available_at_utc": "object"
+  },
+  "limitations": [
+    "Conditional provider adjusted-close analytical lane does not prove complete delisting returns or point-in-time universe.",
+    "Execution admission is per row and bounded by independent empty-inventory cohort; instrument-level True means at least253 rows, not full-period support.",
+    "Complex/spinoff/source factors are not quantity splits; only intervals after excluded events can be admitted, with no carried positions across the exclusion.",
+    "Exact agreement of secondary payment dates is conditional, not primary certification; matched nominal amounts may still share upstream data.",
+    "Raw future responses contribute only split normalization metadata, never post2021 quote values.",
+    "Archived fallback and unresolved endpoints remain quarantined; no zero terminal returns.",
+    "Absent exact market month-end means absent monthly observation; no padding.",
+    "Membership/publication-asof eligibility and execution/analytical feature warmups are separate gates."
+  ],
+  "build_script_sha256": "cca7c67a40b98ec4d8a63cf34bf76f9d3f3033304ff2bd76237d1b7bea9399f9",
+  "cash_amount_tolerance_usd": "max(0.000051,abs(independent_nominal_amount)*0.00001)",
+  "quantity_proof_policy": "All in-window source split events cut strict execution unless explicitly primary-verified in verified_quantity_events.csv; ordinary ratio is not quantity proof.",
+  "cash_consensus_input": {
+    "path": "data/release_v1/dividends/paydates_consensus.csv",
+    "sha256": "a1034c2508bd6f115daaaf60980eea757a07c887202c63021c0fd02cefecc676"
+  },
+  "cash_observations_input": {
+    "path": "data/release_v1/dividends/parsed_observations.csv",
+    "sha256": "fe212948a876dd516e45e269c91aebaab8743a3dee3d1316559b2a484d7badae"
+  },
+  "execution_interval_contract": {
+    "entry": "independent research cohort starting with empty inventory at execution_valid_from",
+    "minimum_observed_sessions": 253,
+    "feature_eligibility": "execution_feature_eligible_253 requires253 observations inside that execution cohort",
+    "no_implicit_transition": "Do not exit/reenter a carried position across an excluded event automatically; no prices, features or cash rights borrowed from before the execution cohort.",
+    "blockers": "latest unmatched ex-date, complex source factor, or invalid OHLC; complex post2021 normalization factor blocks all2007-2021 execution rows",
+    "payment_dates": "Nasdaq API or exact two-secondary-vendor agreement/primary issuer override; not universal primary certification",
+    "cash_amount": "provider cash reversed by complete source normalization chain, checked against nominal candidate from independent source; differently adjusted amounts are not matched"
+  }
+}

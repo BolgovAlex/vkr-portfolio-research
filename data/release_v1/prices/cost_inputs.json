@@ -1,0 +1,18 @@
+{
+  "status": "research_scenarios_not_observed_broker_tariffs",
+  "currency": "USD",
+  "scenarios": [
+    {"id": "frictionless_diagnostic", "commission_bps_per_traded_notional": 0, "slippage_bps_per_traded_notional": 0},
+    {"id": "low", "commission_bps_per_traded_notional": 1, "slippage_bps_per_traded_notional": 4},
+    {"id": "base", "commission_bps_per_traded_notional": 2, "slippage_bps_per_traded_notional": 8},
+    {"id": "stress", "commission_bps_per_traded_notional": 5, "slippage_bps_per_traded_notional": 20}
+  ],
+  "charging_rule": "sum(abs(executed_quantity_delta) * nominal_execution_price) * (commission_bps + slippage_bps) / 10000",
+  "drift": "quantity deltas are relative to positions after price drift and corporate actions, not previous target weights",
+  "initial_purchase_charged": true,
+  "final_liquidation": "report mark-to-market and liquidated outcomes separately; charge liquidation only when performed",
+  "taxes": "not observed in these inputs; tax-free research convention must be explicit in any protocol",
+  "market_impact": "not estimated; source volume is not independently reconciled to nominal shares",
+  "double_count_guard": "do not add cash dividends to adjusted-close returns; use nominal ledger plus actual cash events for execution",
+  "model_training_performed": false
+}
