@@ -35,12 +35,13 @@ def prepare_config():
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--mode',choices=['init','prepare','run'],required=True);parser.add_argument('--expected-sha');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--mode',choices=['init','prepare','run'],required=True);parser.add_argument('--expected-sha');parser.add_argument('--run-id',default='run01');args=parser.parse_args()
     if args.mode=='init':prepare_config();print('Initialized before fitting');return
     cfg=json.loads(CONFIG.read_text(encoding='utf8'))
     assert sha(REF)==cfg['reference_code_sha256']
     refpath=ROOT/cfg['reference_config'];assert sha(refpath)==cfg['reference_config_sha256']
     rcfg=json.loads(refpath.read_text(encoding='utf8'))
+    base.model_imports()
     panel,coverage=previous.load_panel(rcfg)
     cols=['new_'+c for c in rcfg['expanded_feature_names']]
     masks=['missing_'+c for c in cols]
@@ -53,7 +54,8 @@ def main():
         dump(OUT/'preflight.json',{'status':'passed','fits':0,'forecast_rows':len(pred),'known_labels':int(pred.target.notna().sum()),'dates':int(pred.signal_date.nunique()),'configuration_sha256':sha(CONFIG),'code_sha256':sha(Path(__file__)),'annual':annual})
         print('Prepared, no model fit');return
     assert cfg['status']=='accepted_before_fit' and sha(CONFIG)==args.expected_sha
-    folder=ROOT/'runs/missingness_20261117/run01';assert not folder.exists();folder.mkdir(parents=True)
+    assert args.run_id and all(c.isalnum() or c in '_-' for c in args.run_id)
+    folder=ROOT/'runs/missingness_20261117'/args.run_id;assert not folder.exists();folder.mkdir(parents=True)
     dump(folder/'frozen_config.json',cfg)
     manifest={'status':'running','started_at':datetime.now(timezone.utc).isoformat(),'configuration_sha256':sha(CONFIG),'code_sha256':sha(Path(__file__)),'errors':[]}
     study=base.Study(rcfg,folder)

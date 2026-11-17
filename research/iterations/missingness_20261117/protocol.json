@@ -1,5 +1,5 @@
 {
-  "id": "missingness-ablation-20261117-r1",
+  "id": "missingness-ablation-20261117-r2",
   "status": "accepted_before_fit",
   "fixed_models": {
     "ridge_alpha": 10000,
@@ -19,5 +19,12 @@
   "comparison": "market vs market+five missing flags vs previously frozen market+five values/indicators; same emitted rows and common known labels",
   "decomposition": "Descriptive equal-date MSE=mean-error-squared + within-date error variance; no extra fits or selection.",
   "risk_proxy": "Within-date Spearman of trailing daily volatility63 and absolute next-month return, descriptive proxy, not realized volatility forecast.",
-  "accepted_at": "2026-11-17T16:23:46.833780+00:00"
+  "accepted_at": "2026-11-17T16:24:57.390073+00:00",
+  "revision": {
+    "reason": "Reference model_imports initialization was omitted; first run stopped before estimator or preprocessing fit. Add initialization and a fresh output runid. No scientific changes or outcome metrics.",
+    "failed_run": "runs/missingness_20261117/run01",
+    "failed_attempt_count": 1,
+    "actual_estimators_fitted_in_failed_run": 0,
+    "valid_fit_budget": 10
+  }
 }
