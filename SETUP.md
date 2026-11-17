@@ -31,15 +31,20 @@ python tools/verify_workspace.py --snapshot
 
 ## Повторить имеющиеся проверки A и B
 
-Проверенная локальная версия Python - 3.13. Создай виртуальное окружение, активируй его способом своей системы и выполни:
+Проверенная локальная версия Python - 3.13. Сначала создай виртуальное окружение:
 
 ```sh
 python -m venv .venv
+```
+
+Активируй его: на Windows PowerShell `.venv\Scripts\Activate.ps1`; на Linux/macOS `source .venv/bin/activate`. Затем выполни:
+
+```sh
 python -m pip install -r requirements.txt
 python tools/verify_workspace.py --components
 ```
 
-Команды установки и проверки выполняй после активации окружения. На Windows PowerShell: `.venv\Scripts\Activate.ps1`; на Linux/macOS: `source .venv/bin/activate`. Можно вместо активации вызывать Python непосредственно из окружения.
+Можно вместо активации вызывать Python непосредственно из окружения.
 
 Проверки компонентов запускаются во временных копиях, сохраняя прежние отчеты. Это синтетические проверки учета и риска, а не историческая оценка стратегии. Пакеты A/B еще не составляют готовую общую систему; ограничения описаны в roadmap.
 
