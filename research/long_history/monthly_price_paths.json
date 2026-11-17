@@ -1,0 +1,29 @@
+{
+  "status": "completed_candidate_path_audit",
+  "source_model_admission": false,
+  "fits": 0,
+  "rows": 156559,
+  "months": 312,
+  "reasons": {
+    "source_ratio_candidate": 155419,
+    "next_month_member_price_unknown_or_exited": 589,
+    "right_censored_at_end_2025": 503,
+    "known_identity_conflict": 28,
+    "invalid_next_quote": 9,
+    "invalid_signal_quote": 9,
+    "quote_gap_or_halt_within_month": 2
+  },
+  "months_with_candidate_ratio": 311,
+  "min_candidates_per_nonterminal_month": 487,
+  "max_candidates_per_nonterminal_month": 505,
+  "extreme_ratios_flagged_le_minus_80_or_gt_200_pct": 8,
+  "input": {
+    "path": ".research_work/long_history/prices/member_daily.parquet",
+    "sha256": "9c1765bb8db5da1725ac678e91591e4ac4e2bf576621cb2637319d873d23dd52"
+  },
+  "output": {
+    "path": ".research_work/long_history/prices/verified_path_candidates_monthly.parquet",
+    "sha256": "50aa12402ed401b5f94e2627170b38c0b2cfdd0baa8defb7fe4148a36000812a"
+  },
+  "limits": "Same source label continuity, a monthly quality diagnostic. Exits are preserved as unresolved here; later observed trading and verified settlement require separate evidence. No filling, no zero delisting loss, no nominal or issuer identity certification."
+}

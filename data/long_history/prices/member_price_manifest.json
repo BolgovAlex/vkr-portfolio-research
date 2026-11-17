@@ -1,0 +1,170 @@
+{
+  "run_id": "member_prices_2000_2025_v1",
+  "status": "completed_candidate_price_coverage_audit",
+  "reason_for_run": "Measure exact known-interval price coverage, distinguishing carried values and tradable evidence.",
+  "started_at": "2026-11-17T18:56:11.392018+00:00",
+  "ended_at": "2026-11-17T18:56:22.869340+00:00",
+  "configuration": {
+    "period": [
+      "2000-01-01",
+      "2025-12-31"
+    ],
+    "interval": "[start,end)",
+    "calendar": "Exact common XNYS regular sessions",
+    "seed": null,
+    "forward_fill": false,
+    "archive_suffix_policy": "Exact literal labels including -YYYYMM; no ticker cleaning, stitching or terminal payout creation.",
+    "price_close_flag": "Positive finite close, source present, and absent from all three explicit non-trade flags.",
+    "volume_flag": "Positive finite provider volume, using provider basis only.",
+    "origin_policy": "External collector has mixed upstream source bases and recorded splices; all values remain candidates.",
+    "execution_and_identity_admitted": false,
+    "models_fitted": 0
+  },
+  "source_links": {
+    "price_snapshot": "https://github.com/Johnbrick123/sp500-data/releases/download/data/prices.parquet",
+    "price_asset_id": 757722499,
+    "membership_asset_id": 757722523,
+    "membership_snapshot": "https://github.com/Johnbrick123/sp500-data/releases/download/data/membership_intervals.parquet",
+    "method": "https://github.com/Johnbrick123/sp500-data/blob/main/README.md",
+    "no_trade": "https://github.com/Johnbrick123/sp500-data/releases/download/data/no_trade_days.csv",
+    "exit_gaps": "https://github.com/Johnbrick123/sp500-data/releases/download/data/exit_gaps.csv"
+  },
+  "input_hashes": [
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_membership_intervals.parquet",
+      "sha256": "83141f0c7d9eb69793db60694432426ea94eaa8c92e7e50c741bb5f605c48d54",
+      "bytes": 36155
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_exit_gaps.csv",
+      "sha256": "7fd978df63316793d0b9c7497ba13aa48789f71c02b2db919e884fb0f215364a",
+      "bytes": 691
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "data/long_history/universe/monthly_membership.csv.gz",
+      "sha256": "21819285e6c7bd611535fe7ac518b0d4e46b5a863da0c50e376eea8f139cc7f0",
+      "bytes": 2099102
+    },
+    {
+      "path": "tools/long_history/prices_member_audit.py",
+      "sha256": "5b29653ced3142505d86c29e72a2dad6a2be8c4da3647d4fd9abd75b7ff86303",
+      "bytes": 14639
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/long_history/prices/member_price_by_date.csv",
+      "sha256": "b053afc1d7e87135885c09cf6ddde446fb0776ce70bc68320cdc3d3e1cb94599",
+      "bytes": 530199
+    },
+    {
+      "path": "data/long_history/prices/member_price_by_year.csv",
+      "sha256": "ca04fafb3ee10ee5844e82aa1ec697e92e46b2c53a2d187ed16ff2832d85aa96",
+      "bytes": 3763
+    },
+    {
+      "path": "data/long_history/prices/member_price_by_ticker.csv",
+      "sha256": "3277a5a6231319341857c19e6a70bf3dd0ba4aecbb75c92a4a34307f5ba86012",
+      "bytes": 77142
+    },
+    {
+      "path": "data/long_history/prices/member_price_month_ends_by_year.csv",
+      "sha256": "dd99a71fd872436c0cbe1f69a52c8ac991bb1519990159f4a25cd12388854180",
+      "bytes": 2610
+    },
+    {
+      "path": "data/long_history/prices/member_price_sources_by_year.csv",
+      "sha256": "34bbc73fb50e3ca9ffa7cf7a1b5211d138b6eb96a7b71c249ce4a9cc4b30fa79",
+      "bytes": 4783
+    },
+    {
+      "path": "data/long_history/prices/member_price_nontrade.csv",
+      "sha256": "103393a99dc5be04b54295afb77ced09afde54993c4f65e8153144920924a3d4",
+      "bytes": 3649
+    },
+    {
+      "path": "data/long_history/prices/member_price_missing_or_nontrade.csv",
+      "sha256": "b17971badf2419ba52f4695434afaabd6d40018d40bd67f7d9f2bfe4a7df774b",
+      "bytes": 7621
+    },
+    {
+      "path": "data/long_history/prices/member_price_exits.csv",
+      "sha256": "8f927ae11d8ae67b26171a90fd92edba81351febb9c4b72d26ee1e899ba4fd5a",
+      "bytes": 58542
+    },
+    {
+      "path": "data/long_history/prices/member_price_delisted_cases.csv",
+      "sha256": "8ad9fd486d99640e22466f1da418acefc4138b26b762267d679bcf899d1698f2",
+      "bytes": 5303
+    }
+  ],
+  "local_candidate_views": [
+    {
+      "path": ".research_work/long_history/prices/member_daily.parquet",
+      "sha256": "9c1765bb8db5da1725ac678e91591e4ac4e2bf576621cb2637319d873d23dd52",
+      "bytes": 74693760
+    },
+    {
+      "path": ".research_work/long_history/prices/member_month_end.parquet",
+      "sha256": "6201994e0e045b077aa03a3ab645da3185f4e324f4a44ea6f7521f48459c9f94",
+      "bytes": 4331703
+    }
+  ],
+  "metrics": {
+    "full_parquet_rows": 12304994,
+    "window_price_rows_all_tickers_including_nonmembers": 5855861,
+    "window_price_rows_outside_xnys_by_source": {},
+    "exchange_sessions": 6539,
+    "month_ends": 312,
+    "member_labels": 1084,
+    "membership_exits": 610,
+    "nontrade_source_vs_companion_in_target": {
+      "right_only": 21,
+      "both": 15,
+      "left_only": 0
+    },
+    "no_trade_union_exact_member_pairs": 40,
+    "member_pairs": 3281184,
+    "exact_price_row": 3281045,
+    "carried_patch": 15,
+    "listed_no_trade": 36,
+    "provider_exit_gap": 7,
+    "nontrade_union": 40,
+    "valid_close_row": 3281022,
+    "valid_adj_close_row": 3281022,
+    "valid_ohlc_row": 2966730,
+    "valid_ohlcv_row": 2966691,
+    "crsp_family_row": 321758,
+    "zero_volume_with_valid_close": 44,
+    "month_end_member_pairs": 156559,
+    "month_end_valid_closes": 156550,
+    "month_end_valid_ohlcv": 141629,
+    "member_nontrade_exits": 21,
+    "member_exits_missing_close_including_nontrade": 88
+  },
+  "review": {
+    "checks": [
+      "calendar bounds/unique/order/312 month ends",
+      "nonnegative membership intervals",
+      "unique member-label/date and price-label/date keys",
+      "daily/yearly/ticker totals agree",
+      "monthly keys equal separate universe output",
+      "no carried, catalogued, or provider exit-gap row flagged as observed close"
+    ]
+  }
+}

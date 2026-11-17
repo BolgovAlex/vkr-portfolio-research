@@ -1,0 +1,39 @@
+{
+  "id": "long-history-2000-2025-audit",
+  "status": "source_feasibility_and_coverage_audit",
+  "target_window": [
+    "2000-01-01",
+    "2025-12-31"
+  ],
+  "warmup_window": [
+    "1999-01-01",
+    "1999-12-31"
+  ],
+  "target_market": "Individual US equities on dated large-cap candidate roster, USD. Index ETF only as reference here.",
+  "price_roles": {
+    "analytical": "Provider total-return input only if basis known and observed endpoint; synthetic carry excluded from returns.",
+    "nominal": "Observed eligible trades or trustworthy nominal quotes, day/asset gated. Separate out corporate rights, amount, payment date, delivery and terminal settlement."
+  },
+  "panel_rule": "All exchange sessions and 312 month-end dates appear in the reference calendar. Assess expected rows against the dated membership/life/venue grid. Preserve holes and terminal cases with a reason. No artificial daily price or zero loss.",
+  "reason_taxonomy": [
+    "market_closed_outside_grid",
+    "not_in_candidate_universe",
+    "pre_listing_or_post_verified_terminal",
+    "halt_or_no_trade_verified",
+    "retained_mark_not_a_trade",
+    "unknown_source_gap",
+    "identity_or_class_unresolved",
+    "action_price_basis_unresolved",
+    "terminal_value_or_cash_timing_unresolved",
+    "target_right_censored"
+  ],
+  "fundamental_rule": "Reporting facts are observations with reference period and separate as-of availability. Follow filings; no assumption of XBRL coverage before mandates or daily new filings. A long price-only track and a verified fundamental-information track get separate coverage results.",
+  "scope_limits": [
+    "Third-party snapshots require identity, event and execution checks. Download/public access does not establish transfer rights or accuracy.",
+    "An output quote is not necessarily a trade. Inferred or carried values may be useful for marked NAV under a documented convention but never become trades or calm realized returns.",
+    "Models are deferred in this data audit. Existing v1 and all old experiments stay as frozen vintages.",
+    "December 2025 has no next month outcome inside the declared end date. Use a separate extension for future endpoints if needed.",
+    "Metric uncertainty from time dependence. Long historical span for crisis stress and risk; compare rolling and expanding estimation weights with a fixed, causal protocol."
+  ],
+  "model_fits": 0
+}

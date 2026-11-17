@@ -1,0 +1,206 @@
+{
+  "run_id": "early_late_76_quote_checks_v1",
+  "started_at": "2026-11-17T18:57:57.399183+00:00",
+  "ended_at": "2026-11-17T18:58:03.236906+00:00",
+  "status": "completed_candidate_data_audit",
+  "configuration": {
+    "fixed_cohort": {
+      "technology": "AAPL MSFT IBM INTC CSCO ORCL TXN HPQ",
+      "energy": "XOM CVX COP EOG SLB OXY HAL",
+      "financials": "JPM BAC WFC C GS USB FITB ZION",
+      "health_care": "JNJ PFE MRK ABT BMY UNH CVS CI",
+      "consumer_staples": "PG KO PEP CL WMT COST TGT KMB",
+      "consumer_discretionary": "MCD HD LOW F GM SBUX BBY",
+      "communication_services": "DIS CMCSA",
+      "industrials": "CAT DE HON LMT GD UNP NSC",
+      "utilities": "DUK SO ED AEP NEE D",
+      "real_estate": "BXP VNO O SPG PLD AMT WY AIV",
+      "materials": "DD DOW APD SHW FCX NEM IP"
+    },
+    "cohort_n": 76,
+    "seed": null,
+    "models_fitted": 0,
+    "returns": "Differences of simple adjusted close returns only on common adjacent XNYS dates; no filling.",
+    "caveat": "Exact provider labels only; cross-source descendants may share Yahoo and disagree in historical basis."
+  },
+  "raw_inputs": [
+    {
+      "path": "data/release_v1/prices/admission.csv",
+      "sha256": "b5b9b43974d2956803eb06d02e965b2d96e722cc57f1acde89979ce474907d87",
+      "bytes": 220133
+    },
+    {
+      "path": "data/release_v1/prices/source_register.csv",
+      "sha256": "65a48e438dde94ac56df31bedbf453de81c7cca22c953ed6b2d5841d98362f4a",
+      "bytes": 151767
+    },
+    {
+      "path": "data/release_v1/identity/security_master.csv",
+      "sha256": "7cfe2eeaa2dffa074dc5fce142989646ccbd5c56013a91d21eb4406511a75b7f",
+      "bytes": 599755
+    },
+    {
+      "path": "data/release_v1/prices/analytical_admitted_daily.parquet",
+      "sha256": "2a522be81513faaafc7787a766e35410bd479df369197e90a0f824f48b5d9c06",
+      "bytes": 69450861
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "data/long_history/prices/yahoo_early_requests.jsonl",
+      "sha256": "3959cf94d572c2c7bf6564c8ce90fb4252604c788aa9ef8d943afe5948cee00a",
+      "bytes": 35211
+    },
+    {
+      "path": ".research_work/long_history/prices/member_daily.parquet",
+      "sha256": "9c1765bb8db5da1725ac678e91591e4ac4e2bf576621cb2637319d873d23dd52",
+      "bytes": 74693760
+    },
+    {
+      "path": "tools/long_history/prices_source_checks.py",
+      "sha256": "f0d81bd4b3bf3c0820545c11aaa410c5b070b4cd41c88f3a983c46d368e773f6",
+      "bytes": 14500
+    },
+    {
+      "path": "tools/long_history/prices_yahoo_probe.py",
+      "sha256": "55a4ec8fec8264204f9ca8223c1144579088f538dcf17c5d8a2cf583dfa46a9a",
+      "bytes": 3614
+    },
+    {
+      "path": "data/release_v1/prices/retry_future.jsonl",
+      "sha256": "895f87c8ab7ec86a77c94ad04f27a4a01d3c1c49ef2de8620378745a0d462082",
+      "bytes": 3257
+    },
+    {
+      "path": ".research_work/first_research/prices/cache/full_history.zip",
+      "sha256": "03da4fce7ebea90d5715ba3501773d410ae663b617027b338ef000a9955dab91",
+      "bytes": 589525596
+    }
+  ],
+  "fnspid_revision": "bf9189c41527198897d1af3e17b1a0095279fc45",
+  "fnspid_url": "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/bf9189c41527198897d1af3e17b1a0095279fc45/Stock_price/full_history.zip",
+  "early_yahoo_http_statuses": {
+    "200": 74,
+    "400": 2
+  },
+  "span_summary": [
+    {
+      "source": "fnspid_archive",
+      "window": "1999_2006",
+      "rows": 136665,
+      "tickers_with_rows": 68,
+      "exact_full_window_tickers": 67,
+      "within_span_missing": 0,
+      "tickers_with_within_span_gaps": 0,
+      "exact_first_session_tickers": 67,
+      "exact_last_session_tickers": 68
+    },
+    {
+      "source": "fnspid_archive",
+      "window": "2022_2025",
+      "rows": 29000,
+      "tickers_with_rows": 58,
+      "exact_full_window_tickers": 0,
+      "within_span_missing": 0,
+      "tickers_with_within_span_gaps": 0,
+      "exact_first_session_tickers": 58,
+      "exact_last_session_tickers": 0
+    },
+    {
+      "source": "yahoo_early_direct",
+      "window": "1999_2006",
+      "rows": 148731,
+      "tickers_with_rows": 74,
+      "exact_full_window_tickers": 73,
+      "within_span_missing": 0,
+      "tickers_with_within_span_gaps": 0,
+      "exact_first_session_tickers": 73,
+      "exact_last_session_tickers": 74
+    },
+    {
+      "source": "yahoo_late_reused",
+      "window": "2022_2025",
+      "rows": 76228,
+      "tickers_with_rows": 76,
+      "exact_full_window_tickers": 76,
+      "within_span_missing": 0,
+      "tickers_with_within_span_gaps": 0,
+      "exact_first_session_tickers": 76,
+      "exact_last_session_tickers": 76
+    }
+  ],
+  "comparison_summary": [
+    {
+      "comparison": "release_v1_vs_johnbrick",
+      "edges": 269742,
+      "tickers": 76,
+      "deltas_gt_1bp": 1004,
+      "deltas_gt_50bp": 13,
+      "max_delta_bp": 217.226294204127
+    },
+    {
+      "comparison": "yahoo_early_vs_fnspid",
+      "edges": 136597,
+      "tickers": 68,
+      "deltas_gt_1bp": 668,
+      "deltas_gt_50bp": 351,
+      "max_delta_bp": 762.7819482903964
+    },
+    {
+      "comparison": "yahoo_early_vs_johnbrick",
+      "edges": 116604,
+      "tickers": 70,
+      "deltas_gt_1bp": 3594,
+      "deltas_gt_50bp": 1127,
+      "max_delta_bp": 1051.1354817024464
+    },
+    {
+      "comparison": "yahoo_late_vs_johnbrick",
+      "edges": 73950,
+      "tickers": 75,
+      "deltas_gt_1bp": 375,
+      "deltas_gt_50bp": 0,
+      "max_delta_bp": 34.40206483132036
+    }
+  ],
+  "output_hashes": [
+    {
+      "path": "data/long_history/prices/quote_check_spans.csv",
+      "sha256": "8869d3a788ba687d7f06794fed24f7cf47122a05e81bda5ed66ae114c5c69db8",
+      "bytes": 69232
+    },
+    {
+      "path": "data/long_history/prices/quote_check_internal_gaps.csv",
+      "sha256": "79ed9c2e0cab241bf6dc307aa4af4437410f6a2d186514e1c17e22afc339caa0",
+      "bytes": 27
+    },
+    {
+      "path": "data/long_history/prices/quote_check_adjusted_comparison.csv",
+      "sha256": "0d7103cdf334dc614077bcebb6154a39692aacc36bad8765271e265ac0fb4517",
+      "bytes": 24883
+    },
+    {
+      "path": "data/long_history/prices/quote_check_large_deltas.csv",
+      "sha256": "ddd38dc324f09b648168e6c3444368c5a0da916c538a95a41defbe3aa30fa52d",
+      "bytes": 86733
+    },
+    {
+      "path": "data/long_history/prices/fnspid_delisted_exact.csv",
+      "sha256": "4aefb18b2d3d5f47d4fdbfc50bbd95f3388784c54b7160cb31e4da254ced500d",
+      "bytes": 1011
+    },
+    {
+      "path": "data/long_history/prices/quote_check_raw_provenance.csv",
+      "sha256": "1243fcb987802e6d64c3aeba29bfffb3ce249232cca80f88e1b35afbaa7d02ba",
+      "bytes": 35446
+    }
+  ],
+  "local_quote_view": {
+    "path": ".research_work/long_history/prices/quote_check_yahoo_daily.parquet",
+    "sha256": "0cd6f91f9c25e5950c0f1e471482c52bd1a94e2f671558e4d83cb48b6e9cff29",
+    "bytes": 5264328
+  }
+}
