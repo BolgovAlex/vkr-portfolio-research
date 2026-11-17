@@ -1,0 +1,50 @@
+{
+  "id": "price-admission-exploratory-20261117-r1",
+  "created_at_utc": "2026-11-17T14:52:10.614942+00:00",
+  "fit_allowed": true,
+  "scope": "exploratory_forecast_only",
+  "market_backtest_admitted": false,
+  "permanent_identity_admitted": false,
+  "universe": "Fixed retrospective SP500 snapshot at2021-12-31,505symbols",
+  "available_series": 499,
+  "forecast_eligible_series": 497,
+  "allowed_start": "2007-01-01",
+  "allowed_end": "2021-12-31",
+  "data_file": "prices_daily.csv.gz",
+  "panel_sha256": "a527ccafdfd5d56144bc0026de1554caec0d3902586ab0ad83175041701d5ae3",
+  "manifest_file": "manifest.json",
+  "manifest_sha256": "59bfad3a6b1977a74a94f4a4023349689081cabba1e08d155409e0991103135d",
+  "excluded_tickers": [
+    "CTRA",
+    "FB"
+  ],
+  "exclusion_reasons": {
+    "CTRA": "Multiple unexplained gross adjusted-price ratios above3 and abrupt level/volume switches in FNSPID; raw series preserved, source/identity unresolved.",
+    "FB": "Known reuse of historical Facebook ticker by a different current security; current ticker-to-CIK lookup unsafe. This is a pre-fit conservative identity exclusion."
+  },
+  "soft_manual_review_available_tickers": [
+    "ABC",
+    "ANTM",
+    "BF.B",
+    "BRK.B"
+  ],
+  "soft_flags_are_not_price_only_exclusions": true,
+  "soft_flag_scope": "Historical/fundamental identity joins remain unverified. BF.B->BF-B and BRK.B->BRK-B are explicit provider punctuation aliases, with distinct raw files; no class mixing. Historical ABC/ANTM series are not renamed or stitched.",
+  "required_consumer_rules": [
+    "Exclude both named hard tickers before feature construction/fitting for every method.",
+    "Use only emitted rows and completed labels within2007-2021. No raw current metadata or post2021 archive rows as model inputs.",
+    "Do not fill missing tails or internal gaps; align masks and dates across methods.",
+    "Do not add dividends to adjusted-close analytical returns.",
+    "Do not treat this panel as nominal execution prices or as validated corporate-action accounting.",
+    "No conclusion of survivorship-bias removal.",
+    "Recheck temporal availability and exact issuer mapping before fundamental joins."
+  ],
+  "evidence": [
+    "structural_verification.json",
+    "manual_source_checks.json",
+    "coverage_by_ticker.csv",
+    "coverage_by_month.csv",
+    "failures.json"
+  ],
+  "decision_origin": "Hard/soft distinction confirmed by root before any forecast fit; known flags frozen before metrics were viewed."
+}

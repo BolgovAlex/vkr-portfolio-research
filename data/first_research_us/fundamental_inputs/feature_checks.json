@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "scope": "Source/normalization/date checks only, not historical identity or backtest admission",
+  "monthly_rows": 48668,
+  "monthly_symbols": 407,
+  "monthly_ciks": 404,
+  "annual_cohorts": 7165,
+  "checks": {
+    "unique_instrument_month": true,
+    "source_filed_strictly_before_signal": true,
+    "availability_floor_before_or_on_signal": true,
+    "source_cohort_values_match": true,
+    "no_post2021_signal": true,
+    "hard_identity_exclusions": true,
+    "apple_2020_raw_amounts_and_ratios": true,
+    "apple_same_day_report_excluded": true
+  },
+  "manual_apple_case": {
+    "source_accn": "0000320193-20-000096",
+    "source_filed": "2020-10-30",
+    "period_end": "2020-09-26",
+    "amounts_USD": {
+      "assets": "323888000000",
+      "equity": "65339000000",
+      "net_income": "57411000000",
+      "operating_cashflow": "80674000000"
+    },
+    "ratios": {
+      "f_equity_to_assets": "0.2017333152200760756804821420",
+      "f_net_income_to_assets_end": "0.1772557180259842908659783629",
+      "f_operating_cashflow_to_assets_end": "0.2490799288642987699451662303"
+    },
+    "2020-10-30_used_period": "2019-09-28",
+    "2020-11-30_used_period": "2020-09-26"
+  },
+  "unresolved": [
+    "Historical ticker-CIK linkage is provisional.",
+    "Date-only availability convention is not exact intraday publication.",
+    "No price basis or corporate-action backtest admission granted."
+  ]
+}

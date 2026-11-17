@@ -1,0 +1,173 @@
+{
+  "checked_on": "2026-11-17",
+  "question": "Каково реальное покрытие доступных бесплатных цен для фиксированного большого разведочного набора?",
+  "model_performance_used": false,
+  "universe_symbols": 505,
+  "available_symbols": 499,
+  "missing_symbols": [
+    "NLSN",
+    "PKI",
+    "SEE",
+    "SIVB",
+    "VIAC",
+    "WLTW"
+  ],
+  "yahoo_series": 454,
+  "fnspid_fallback_series": 45,
+  "end_2021_covered_series": 475,
+  "not_reaching_end_2021": [
+    {
+      "ticker": "ABC",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "ABMD",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "ANTM",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "ATVI",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "BLL",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "CERN",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "CMA",
+      "last_date": "2020-04-01",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "CTXS",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "DISCA",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "DISCK",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "DRE",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "FB",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "FBHS",
+      "last_date": "2020-04-01",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "FRC",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "GPS",
+      "last_date": "2020-06-19",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "INFO",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "IPG",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "MMC",
+      "last_date": "2020-06-19",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "NLOK",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "PBCT",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "RE",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "SBNY",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "TWTR",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    },
+    {
+      "ticker": "XLNX",
+      "last_date": "2020-07-02",
+      "source": "fnspid_fallback"
+    }
+  ],
+  "row_count_summary": {
+    "min": 161,
+    "median": 3777,
+    "max": 3777
+  },
+  "findings": [
+    {
+      "id": "P01",
+      "fact": "Broad scale obtained:499symbols,1752658dailyquotes,all emitted dates2007-2021.",
+      "limit": "Fixed2021universeis retrospective and doesnot establish unbiased historical selection."
+    },
+    {
+      "id": "P02",
+      "fact": "Yahoo alone supplied454of505 symbols;FNSPIDprovided45additional series without within-series stitching.",
+      "limit": "Source vintage and historical ticker handling differ; fallback is marked in every emitted row."
+    },
+    {
+      "id": "P03",
+      "fact": "24available series do not reach2021-12-31.",
+      "limit": "A source tail is not a delisting date; terminal outcomes and missing dates remain unexplained."
+    },
+    {
+      "id": "P04",
+      "fact": "CTRA archive shows multiple gross adjusted-price discontinuities above3; this series and current-mapping-conflicted FB are quarantined before fitting.",
+      "limit": "Cause is not independently established; raw values remain intact and no isolated tail losses are deleted."
+    },
+    {
+      "id": "P05",
+      "fact": "Three exact row/date checks matched all six numeric fields to saved Yahoo source responses.",
+      "limit": "This verifies extraction, not independent exchange prices or nominal share basis."
+    }
+  ],
+  "next_step": "Run the predeclared analytical forecast study using price_admission.json, then independently resolve security/event/fundamental links before historical trading tests."
+}

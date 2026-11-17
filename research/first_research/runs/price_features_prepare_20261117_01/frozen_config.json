@@ -1,0 +1,205 @@
+{
+  "id": "forecast-pilot-20261117-r1",
+  "status": "draft_waiting_parent_acceptance",
+  "run_authorization": {
+    "status": "not_authorized_to_fit",
+    "accepted_by": null,
+    "accepted_at": null
+  },
+  "study_type": "exploratory_forecast_research_not_portfolio_backtest",
+  "question": "Do pooled regularized linear or shallow nonlinear models, and their equal average, improve next-month analytical return forecasts over an asset historical-mean control in a large retrospective US stock panel? Separately, do admitted as-of fundamentals improve a fixed Ridge on identical support?",
+  "thesis_gate_effect": "Does not close G1/G2 or select the final thesis method.",
+  "universe": {
+    "file": "data/first_research_us/price_inputs/universe_20211231.csv",
+    "selection_date": "2021-12-31",
+    "expected_symbols": 505,
+    "minimum_successfully_loaded_symbols": 300,
+    "minimum_scored_assets_per_date": 200,
+    "identity_key": "research_symbol:<TICKER>, a technical key, not a proven permanent security identity",
+    "selection_limit": "Retrospective 2021 membership and obtainable history; not survivor-free, not point-in-time historical index eligibility.",
+    "unresolved_identity_policy": "Preserve flags and exclusions; do not silently join renamed/reused tickers or share classes. Report exact affected symbols.",
+    "forecast_eligibility": "Past features and training history only; missing future label never determines whether a forecast is emitted. Scoring uses the explicit known-label mask and fails rather than silently deleting low-coverage dates.",
+    "named_identity_exclusions": "Before preparation/fitting exclude all complete symbols marked needs_named_identity_review in the frozen source manifest, plus any explicit price_admission excluded_tickers; preserve full list and input hash."
+  },
+  "inputs": {
+    "prices": "data/first_research_us/price_inputs/prices_daily.csv.gz",
+    "price_manifest": "data/first_research_us/price_inputs/manifest.json",
+    "fundamentals": "data/first_research_us/fundamental_inputs/monthly_features.csv",
+    "fundamental_admission": "data/first_research_us/fundamental_inputs/feature_admission.json",
+    "allowed_root": "data/first_research_us",
+    "source_date_min": "2007-01-01",
+    "source_date_max": "2021-12-31",
+    "forbidden_outcome_period": "2022-2025",
+    "price_admission": "data/first_research_us/price_inputs/price_admission.json"
+  },
+  "calendar": {
+    "month_end": "Last observed US date in each month in the allowed panel; missing symbol month-end is not carried forward.",
+    "features_available_at": "month-end date 22:00 UTC, a conservative research convention after US regular close",
+    "fit_at": "first evaluated month-end of each year at 22:30 UTC",
+    "signal_at": "each month-end at 23:00 UTC",
+    "label_end": "next consecutive calendar month's observed month-end at 21:00 UTC",
+    "label_available_at": "same next month-end at 22:00 UTC",
+    "training_rule": "feature_available_at <= its historical signal_at; label_end < fit_at AND label_available_at < fit_at for the exact saved label version",
+    "price_snapshot_caveat": "The availability times above are modeling conventions. Adjusted series can be revised; this is not first-vintage price verification."
+  },
+  "target": {
+    "formula": "adjclose_next_month_end/adjclose_signal_month_end - 1",
+    "units": "ordinary return fraction",
+    "interpretation": "Analytical adjusted-price total-return proxy, not executable Open-to-Open return and not a portfolio outcome",
+    "no_double_dividends": true,
+    "require_consecutive_months": true,
+    "missing_endpoint": "Keep an explicit missing-label record; score only a common known-label mask and disclose the excluded denominator and exit cases."
+  },
+  "market_features": [
+    "return_1m",
+    "return_3m",
+    "return_6m",
+    "return_12m",
+    "momentum_12m_skip_1m",
+    "daily_volatility_21",
+    "daily_volatility_63",
+    "drawdown_252",
+    "log_volume_ratio_21_252",
+    "panel_mean_return_1m",
+    "panel_mean_daily_volatility_63"
+  ],
+  "feature_rules": {
+    "daily_warmup_observations": 253,
+    "volume_feature": "log(mean(provider volume last21)/mean(provider volume last252)); ratios only, provider units unresolved for trading impact",
+    "no_current_sector_or_static_fundamentals": true,
+    "panel_features": "Cross-sectional equal means at the same signal date using only available own-history features; retrospective universe restriction disclosed.",
+    "imputation": "No market-feature imputation. The first fundamental paired study requires all four registered fields; missing facts are disclosed as coverage attrition, never zero-filled.",
+    "scaling": "Weighted training-only StandardScaler for Ridge; no full-panel normalization or clipping selected from outcome results."
+  },
+  "split": {
+    "initial_fit_signal_years": [
+      2008,
+      2013
+    ],
+    "parameter_selection_signal_years": [
+      2014,
+      2016
+    ],
+    "last_selection_signal_month": "2016-11",
+    "pilot_evaluation_signal_years": [
+      2017,
+      2021
+    ],
+    "last_scored_signal_month": "2021-11",
+    "selection_freeze_before": "2017-01-01T00:00:00+00:00",
+    "selection_freeze_interpretation": "Algorithmic information cutoff, not a claim that this study was physically preregistered in 2017. Physical config acceptance occurs in 2026 before any fitting.",
+    "split_unit": "all assets of one signal date together",
+    "refit": "annually on the first evaluated signal of the year, expanding completed past labels; all trained models and historical control share the refit cadence",
+    "minimum_training_labels_per_asset": 24,
+    "minimum_train_rows": 3000,
+    "maximum_train_rows": null,
+    "interpretation": "2017-2021 is a later development-pilot evaluation, not the thesis final period and not protected unseen data. No reselection after pilot evaluation."
+  },
+  "market_track": {
+    "controls": [
+      "zero",
+      "asset_historical_mean_last60_training_labels"
+    ],
+    "ridge": {
+      "alpha_grid": [
+        1.0,
+        100.0,
+        10000.0
+      ],
+      "fit_intercept": true
+    },
+    "hist_gradient_boosting": {
+      "max_leaf_nodes_grid": [
+        7,
+        15
+      ],
+      "max_iter": 100,
+      "learning_rate": 0.05,
+      "min_samples_leaf": 100,
+      "l2_regularization": 10.0,
+      "early_stopping": false
+    },
+    "selection_metric": "equal-date mean MSE on the 2014-2016 selection predictions",
+    "tie_break": "smallest parameter-grid index; no manual re-ranking",
+    "ensemble": "equal mean of the selected Ridge and selected shallow boosting forecasts, no learned weights",
+    "maximum_validation_estimator_fits": 15,
+    "maximum_evaluation_estimator_fits": 10,
+    "total_estimator_fit_budget": 25
+  },
+  "fundamental_track": {
+    "status": "conditional_on_asof_feature_admission_not_automatically_ready",
+    "model": "Ridge with alpha=100, training-only scaling, identical chronological schedule",
+    "fixed_market_columns": "same market_features",
+    "fundamental_columns": [
+      "f_equity_to_assets",
+      "f_net_income_to_assets_end",
+      "f_operating_cashflow_to_assets_end",
+      "f_reporting_age_days"
+    ],
+    "primary_pair": [
+      "fixed_ridge_market_only_common_support",
+      "fixed_ridge_market_plus_fundamentals_common_support"
+    ],
+    "minimum_nonmissing_fundamental_fields": 4,
+    "minimum_scored_assets_per_date": 200,
+    "selection": "No parameter selection in this track. Same rows/dates for both sides; report coverage attrition separately.",
+    "maximum_estimator_fits": 10,
+    "admission_requirement": "Parent-accepted feature_admission.json must document CIK/security mapping scope, formulas, unit/context and latest eligible filing version before each signal. Missing admission produces a documented skipped track, not a claim of fundamental benefit.",
+    "fact_contract": "Annual10-K, same accession/period-end/USD; annual flow duration and instant balance date matched. net_income/assets_end is a named proxy, not average-assets ROA. filed date-only strictly earlier than signal date; precise acceptance time not established. No E/P or B/P before market-cap and share-basis admission.",
+    "insufficient_sample": "Before any fundamental fit, verify the registered common-sample counts and label coverage. If insufficient, save skipped_registered_sample_insufficient with zero fundamental fits; no result-dependent relaxation."
+  },
+  "measurement": {
+    "forecast_primary": "OOS R2 relative to identical asset historical-mean forecasts, with each signal date equally weighted",
+    "selection_primary": "equal-date MSE on the selection interval only",
+    "diagnostics": [
+      "MSE",
+      "MAE",
+      "Rank IC mean/median/IQR/count",
+      "bias",
+      "error correlation",
+      "forecast coverage",
+      "runtime",
+      "training sample sizes"
+    ],
+    "undefined_rank_ic": "constant forecasts or cross-section -> undefined, not zero",
+    "portfolio_metrics": "not computed in this study; no claim of best investment method or transaction-cost-adjusted return"
+  },
+  "budget": {
+    "max_total_estimator_fits": 35,
+    "max_candidate_configurations": 5,
+    "max_wall_seconds": 1800,
+    "threads": 2,
+    "seed": 20261117,
+    "retries": "No extra hyperparameter trials; numerical/data failures logged and reviewed before any revised protocol."
+  },
+  "outputs": [
+    "frozen_config.json",
+    "input_hashes.json",
+    "environment.json",
+    "attempts.jsonl",
+    "prepared_panel.csv.gz",
+    "coverage.json",
+    "selection_predictions.csv.gz",
+    "evaluation_predictions.csv.gz",
+    "metrics_by_date.csv",
+    "summary.json",
+    "run_manifest.json",
+    "log.txt"
+  ],
+  "causal_checks_before_fit": [
+    "reject any input date after2021",
+    "all assets of a signal date in one part",
+    "features invariant to later-price perturbation",
+    "future and unpublished labels excluded by both timestamp filters",
+    "no training without explicit accepted config hash"
+  ],
+  "not_claimed": [
+    "PIT unbiased investment universe",
+    "permanent historical identities verified",
+    "executability of adjusted close",
+    "first-vintage price verification",
+    "final thesis method selected",
+    "scientific contribution approved",
+    "historical portfolio backtest or annual VaR implementation"
+  ]
+}

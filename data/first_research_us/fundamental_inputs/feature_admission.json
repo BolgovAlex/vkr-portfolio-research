@@ -1,0 +1,113 @@
+{
+  "status": "accepted_for_exploratory_ablation",
+  "scope": "Exploratory annual-fundamental ablation, not G2 or historical security-master admission",
+  "configuration": {
+    "name": "annual_same_accession_four_features_v1",
+    "forms": [
+      "10-K",
+      "10-K/A"
+    ],
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "tags": {
+      "Assets": "assets",
+      "StockholdersEquity": "equity",
+      "NetIncomeLoss": "net_income",
+      "NetCashProvidedByUsedInOperatingActivities": "operating_cashflow"
+    },
+    "min_annual_duration_days": 330,
+    "max_annual_duration_days": 400,
+    "minimum_period_end": "2005-01-01",
+    "maximum_filed_exclusive": "2022-01-01",
+    "maximum_period_end_exclusive": "2022-01-01",
+    "coherence": "All four source concepts use the same CIK/accession/period_end/USD; NI/CFO also use identical annual period_start.",
+    "revision_policy": "Use the most recent period_end first, then latest available filed-date version; unresolved same-day conflicting accession cohorts are excluded.",
+    "availability_policy": "filed date + one calendar day, with source_filed strictly before the monthly signal_date; no exact intraday acceptance time claimed.",
+    "features": {
+      "f_equity_to_assets": "StockholdersEquity / Assets at period_end",
+      "f_net_income_to_assets_end": "annual NetIncomeLoss / Assets at period_end; not average-assets ROA",
+      "f_operating_cashflow_to_assets_end": "annual CFO / Assets at period_end",
+      "f_reporting_age_days": "signal_date - source period_end in calendar days"
+    },
+    "negative_values": "Negative equity, net income and CFO are retained; the Assets denominator must be positive.",
+    "identity_policy": "Current ticker-CIK candidates remain provisional; classes are not treated as separate issuers.",
+    "not_used": [
+      "market capitalization",
+      "shares outstanding",
+      "E/P",
+      "B/P",
+      "future-filed restatements"
+    ]
+  },
+  "feature_columns": [
+    "f_equity_to_assets",
+    "f_net_income_to_assets_end",
+    "f_operating_cashflow_to_assets_end",
+    "f_reporting_age_days"
+  ],
+  "identity_status": "current_mapping_unverified_historically",
+  "source_cutoffs": "filed<2022-01-01; period_end<2022-01-01; filed strictly before each signal date",
+  "parent_decision_required": "Decide whether provisional identity limitations permit the explicitly exploratory ablation.",
+  "monthly_features_available": true,
+  "monthly_features_sha256": "d66d28c304137c3d61c35d9c781f69a4965625288f31c6dc26ce1b21f63d636e",
+  "code_sha256": "91f06d26694145438d8ba01d6b5c47233cf0f24265bff3418d1f07504f17aaba",
+  "coverage": {
+    "created_at_utc": "2026-11-17T14:54:11.414273+00:00",
+    "collection_complete": true,
+    "normalization_partial": false,
+    "source_requests_recorded": 900,
+    "companyfacts_200": 450,
+    "submissions_200": 450,
+    "issuer_status_counts": {
+      "annual_cohorts_available": 404,
+      "no_complete_annual_cohort": 46
+    },
+    "normalized_fact_rows": 49294,
+    "annual_cohort_rows": 7165,
+    "monthly_rows": 48668,
+    "monthly_rows_by_year": {
+      "2014": 4115,
+      "2015": 4181,
+      "2016": 4248,
+      "2017": 4334,
+      "2018": 4488,
+      "2019": 4676,
+      "2020": 4820,
+      "2021": 4878,
+      "2013": 4013,
+      "2009": 20,
+      "2010": 1751,
+      "2011": 3307,
+      "2012": 3837
+    },
+    "monthly_symbols": 407,
+    "monthly_issuers": 404,
+    "same_day_ambiguous_issuer_months_excluded": 0,
+    "diagnostics": {
+      "nonannual_duration_excluded": 22469,
+      "nonpositive_assets": 2
+    },
+    "named_identity_exclusions": [
+      "CTRA",
+      "FB"
+    ],
+    "named_identity_soft_review": [
+      "ABC",
+      "ANTM",
+      "BF.B",
+      "BRK.B",
+      "PKI",
+      "VIAC",
+      "WLTW"
+    ],
+    "limits": [
+      "Current ticker-CIK linkage remains historically unverified.",
+      "Date-only filed availability convention, not exact intraday acceptance time.",
+      "No full historical universe or corporate-event admission.",
+      "No models trained or strategy outcomes measured."
+    ]
+  },
+  "accepted_at_utc": "2026-11-17T14:57:44.361185+00:00",
+  "accepted_by": "root_assistant_under_explicit_user_request_for_first_research",
+  "parent_scope": "Descriptive/forecast pilot only with disclosed provisional identity. Not G2, nominal accounting, causal security master or final thesis admission."
+}

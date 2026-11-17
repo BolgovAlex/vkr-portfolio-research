@@ -1,0 +1,776 @@
+{
+  "run_id": "forecast_pilot_20261117_r2_01",
+  "status": "completed_forecast_research",
+  "question_id": "Do pooled regularized linear or shallow nonlinear models, and their equal average, improve next-month analytical return forecasts over an asset historical-mean control in a large retrospective US stock panel? Separately, do admitted as-of fundamentals improve a fixed Ridge on identical support?",
+  "reason_for_run": "exploratory_forecast_research_not_portfolio_backtest",
+  "stage": "development_exploratory",
+  "protocol_id": "forecast-pilot-20261117-r2",
+  "code_version_or_hash": "48204aa127445284f5d55b2d1c31de83e1627c18f5613042568790e025d0acc9",
+  "input_hashes": {
+    "data\\first_research_us\\price_inputs\\prices_daily.csv.gz": "a527ccafdfd5d56144bc0026de1554caec0d3902586ab0ad83175041701d5ae3",
+    "data\\first_research_us\\price_inputs\\manifest.json": "59bfad3a6b1977a74a94f4a4023349689081cabba1e08d155409e0991103135d",
+    "data\\first_research_us\\price_inputs\\price_admission.json": "d4086823138d4aa5d7ee847ee91c92b948c7ca745fe4767551ec05b77aad3af7"
+  },
+  "configuration_sha256": "3a749e5b648f86874f4e3556fddd1adc6115d5cfb420dffb6c86afc6f6c06d13",
+  "data_period": [
+    "2007-01-01",
+    "2021-12-31"
+  ],
+  "fit_label_cutoff": "per annual fit, label_end and label_available_at strictly earlier",
+  "configuration": {
+    "id": "forecast-pilot-20261117-r2",
+    "status": "accepted_exploratory_protocol_frozen_before_fit",
+    "run_authorization": {
+      "status": "accepted_for_exploratory_run",
+      "accepted_by": "root_assistant_under_explicit_user_request",
+      "accepted_at": "2026-11-17T15:07:45.201399+00:00",
+      "scope": "First exploratory forecast and paired fundamental ablation only; G1/G2 and final thesis selection remain open"
+    },
+    "study_type": "exploratory_forecast_research_not_portfolio_backtest",
+    "question": "Do pooled regularized linear or shallow nonlinear models, and their equal average, improve next-month analytical return forecasts over an asset historical-mean control in a large retrospective US stock panel? Separately, do admitted as-of fundamentals improve a fixed Ridge on identical support?",
+    "thesis_gate_effect": "Does not close G1/G2 or select the final thesis method.",
+    "universe": {
+      "file": "data/first_research_us/price_inputs/universe_20211231.csv",
+      "selection_date": "2021-12-31",
+      "expected_symbols": 505,
+      "minimum_successfully_loaded_symbols": 300,
+      "minimum_scored_assets_per_date": 200,
+      "identity_key": "research_symbol:<TICKER>, a technical key, not a proven permanent security identity",
+      "selection_limit": "Retrospective 2021 membership and obtainable history; not survivor-free, not point-in-time historical index eligibility.",
+      "unresolved_identity_policy": "Preserve flags and exclusions; do not silently join renamed/reused tickers or share classes. Report exact affected symbols.",
+      "forecast_eligibility": "Past features and training history only; missing future label never determines whether a forecast is emitted. Scoring uses the explicit known-label mask and fails rather than silently deleting low-coverage dates.",
+      "named_identity_exclusions": "Authoritative pre-fit hard list is price_admission.excluded_tickers only (currently CTRA and FB). Other needs_named_identity_review flags remain disclosed soft review, not automatic drops. Preserve exact list, reasons and input hash before any fitting."
+    },
+    "inputs": {
+      "prices": "data/first_research_us/price_inputs/prices_daily.csv.gz",
+      "price_manifest": "data/first_research_us/price_inputs/manifest.json",
+      "fundamentals": "data/first_research_us/fundamental_inputs/monthly_features_fresh.csv",
+      "fundamental_admission": "data/first_research_us/fundamental_inputs/feature_admission_fresh.json",
+      "allowed_root": "data/first_research_us",
+      "source_date_min": "2007-01-01",
+      "source_date_max": "2021-12-31",
+      "forbidden_outcome_period": "2022-2025",
+      "price_admission": "data/first_research_us/price_inputs/price_admission.json"
+    },
+    "calendar": {
+      "month_end": "Last observed US date in each month in the allowed panel; missing symbol month-end is not carried forward.",
+      "features_available_at": "month-end date 22:00 UTC, a conservative research convention after US regular close",
+      "fit_at": "first evaluated month-end of each year at 22:30 UTC",
+      "signal_at": "each month-end at 23:00 UTC",
+      "label_end": "next consecutive calendar month's observed month-end at 21:00 UTC",
+      "label_available_at": "same next month-end at 22:00 UTC",
+      "training_rule": "feature_available_at <= its historical signal_at; label_end < fit_at AND label_available_at < fit_at for the exact saved label version",
+      "price_snapshot_caveat": "The availability times above are modeling conventions. Adjusted series can be revised; this is not first-vintage price verification."
+    },
+    "target": {
+      "formula": "adjclose_next_month_end/adjclose_signal_month_end - 1",
+      "units": "ordinary return fraction",
+      "interpretation": "Analytical adjusted-price total-return proxy, not executable Open-to-Open return and not a portfolio outcome",
+      "no_double_dividends": true,
+      "require_consecutive_months": true,
+      "missing_endpoint": "Keep an explicit missing-label record; score only a common known-label mask and disclose the excluded denominator and exit cases."
+    },
+    "market_features": [
+      "return_1m",
+      "return_3m",
+      "return_6m",
+      "return_12m",
+      "momentum_12m_skip_1m",
+      "daily_volatility_21",
+      "daily_volatility_63",
+      "drawdown_252",
+      "log_volume_ratio_21_252",
+      "panel_mean_return_1m",
+      "panel_mean_daily_volatility_63"
+    ],
+    "feature_rules": {
+      "daily_warmup_observations": 253,
+      "volume_feature": "log(mean(provider volume last21)/mean(provider volume last252)); ratios only, provider units unresolved for trading impact",
+      "no_current_sector_or_static_fundamentals": true,
+      "panel_features": "Cross-sectional equal means at the same signal date using only available own-history features; retrospective universe restriction disclosed.",
+      "imputation": "Within each estimator fit: training-only SimpleImputer(strategy=median,add_indicator=True,keep_empty_features=True), same fitted transform on training/prediction rows. An all-empty training feature receives a neutral technical zero plus its missing indicator; this is never treated as an observed financial zero. The first fundamental primary sample still requires all four registered raw fields before imputation; coverage is disclosed.",
+      "scaling": "Weighted training-only StandardScaler for Ridge; no full-panel normalization or clipping selected from outcome results.",
+      "nonfinite_predictions": "Every forecast/control must be finite on every emitted row. A nonfinite forecast fails the run; method-specific scoring masks are forbidden. Only one common known-target mask is used."
+    },
+    "split": {
+      "initial_fit_signal_years": [
+        2008,
+        2013
+      ],
+      "parameter_selection_signal_years": [
+        2014,
+        2016
+      ],
+      "last_selection_signal_month": "2016-11",
+      "pilot_evaluation_signal_years": [
+        2017,
+        2021
+      ],
+      "last_scored_signal_month": "2021-11",
+      "selection_freeze_before": "2017-01-01T00:00:00+00:00",
+      "selection_freeze_interpretation": "Algorithmic information cutoff, not a claim that this study was physically preregistered in 2017. Physical config acceptance occurs in 2026 before any fitting.",
+      "split_unit": "all assets of one signal date together",
+      "refit": "annually on the first evaluated signal of the year, expanding completed past labels; all trained models and historical control share the refit cadence",
+      "minimum_training_labels_per_asset": 24,
+      "minimum_train_rows": 3000,
+      "maximum_train_rows": null,
+      "interpretation": "2017-2021 is a later development-pilot evaluation, not the thesis final period and not protected unseen data. No reselection after pilot evaluation."
+    },
+    "market_track": {
+      "controls": [
+        "zero",
+        "asset_historical_mean_last60_training_labels"
+      ],
+      "ridge": {
+        "alpha_grid": [
+          1.0,
+          100.0,
+          10000.0
+        ],
+        "fit_intercept": true
+      },
+      "hist_gradient_boosting": {
+        "max_leaf_nodes_grid": [
+          7,
+          15
+        ],
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "min_samples_leaf": 100,
+        "l2_regularization": 10.0,
+        "early_stopping": false
+      },
+      "selection_metric": "equal-date mean MSE on the 2014-2016 selection predictions",
+      "tie_break": "smallest parameter-grid index; no manual re-ranking",
+      "ensemble": "equal mean of the selected Ridge and selected shallow boosting forecasts, no learned weights",
+      "maximum_validation_estimator_fits": 15,
+      "maximum_evaluation_estimator_fits": 10,
+      "total_estimator_fit_budget": 25
+    },
+    "fundamental_track": {
+      "status": "conditional_on_asof_feature_admission_not_automatically_ready",
+      "model": "Ridge with alpha=100, training-only scaling, identical chronological schedule",
+      "fixed_market_columns": "same market_features",
+      "fundamental_columns": [
+        "f_equity_to_assets",
+        "f_net_income_to_assets_end",
+        "f_operating_cashflow_to_assets_end",
+        "f_reporting_age_days"
+      ],
+      "primary_pair": [
+        "fixed_ridge_market_only_common_support",
+        "fixed_ridge_market_plus_fundamentals_common_support"
+      ],
+      "minimum_nonmissing_fundamental_fields": 4,
+      "minimum_scored_assets_per_date": 200,
+      "selection": "No parameter selection in this track. Same rows/dates for both sides; report coverage attrition separately.",
+      "maximum_estimator_fits": 10,
+      "admission_requirement": "Parent-accepted feature_admission.json must document CIK/security mapping scope, formulas, unit/context and latest eligible filing version before each signal. Missing admission produces a documented skipped track, not a claim of fundamental benefit.",
+      "fact_contract": "Annual10-K, same accession/period-end/USD; annual flow duration and instant balance date matched. net_income/assets_end is a named proxy, not average-assets ROA. filed date-only strictly earlier than signal date; precise acceptance time not established. No E/P or B/P before market-cap and share-basis admission.",
+      "insufficient_sample": "Before any fundamental fit, verify the registered common-sample counts and label coverage. If insufficient, save skipped_registered_sample_insufficient with zero fundamental fits; no result-dependent relaxation.",
+      "maximum_reporting_age_days": 550,
+      "freshness_rule": "0 <= signal_date - period_end <=550 calendar days; stale records excluded before common support and before any fit; no future replacement or result-dependent relaxation",
+      "input_integrity": "The actual fundamental CSV SHA256 must equal the parent-accepted admission monthly_features_sha256 both before and after CSV reading. Admission cap must equal registered cap."
+    },
+    "measurement": {
+      "forecast_primary": "OOS R2 relative to identical asset historical-mean forecasts, with each signal date equally weighted",
+      "selection_primary": "equal-date MSE on the selection interval only",
+      "diagnostics": [
+        "MSE",
+        "MAE",
+        "Rank IC mean/median/IQR/count",
+        "bias",
+        "error correlation",
+        "forecast coverage",
+        "runtime",
+        "training sample sizes"
+      ],
+      "undefined_rank_ic": "constant forecasts or cross-section -> undefined, not zero",
+      "portfolio_metrics": "not computed in this study; no claim of best investment method or transaction-cost-adjusted return"
+    },
+    "budget": {
+      "max_total_estimator_fits": 35,
+      "max_candidate_configurations": 5,
+      "max_wall_seconds": 1800,
+      "threads": 2,
+      "seed": 20261117,
+      "retries": "No extra hyperparameter trials; numerical/data failures logged and reviewed before any revised protocol."
+    },
+    "outputs": [
+      "frozen_config.json",
+      "input_hashes.json",
+      "environment.json",
+      "attempts.jsonl",
+      "prepared_panel.csv.gz",
+      "coverage.json",
+      "selection_predictions.csv.gz",
+      "evaluation_predictions.csv.gz",
+      "metrics_by_date.csv",
+      "summary.json",
+      "run_manifest.json",
+      "log.txt"
+    ],
+    "causal_checks_before_fit": [
+      "reject any input date after2021",
+      "all assets of a signal date in one part",
+      "features invariant to later-price perturbation",
+      "future and unpublished labels excluded by both timestamp filters",
+      "no training without explicit accepted config hash",
+      "training-only imputer medians unchanged by future-test transforms; NaN and all-empty training features explicitly handled",
+      "fundamental declared CSV SHA checked before and after read; mismatch or concurrent mutation fails",
+      "freshness boundary550 included,551 excluded; future filing unavailable"
+    ],
+    "not_claimed": [
+      "PIT unbiased investment universe",
+      "permanent historical identities verified",
+      "executability of adjusted close",
+      "first-vintage price verification",
+      "final thesis method selected",
+      "scientific contribution approved",
+      "historical portfolio backtest or annual VaR implementation"
+    ],
+    "revision": {
+      "supersedes_protocol_id": "forecast-pilot-20261117-r1",
+      "reason": "Before any research estimator fit or inspection of model outcomes, parent found stale reporting carry-forwards. Apply a preselected reporting age <=550 calendar days. Dates, models, grids, feature definitions and fit budgets otherwise unchanged.",
+      "origin": "Parent research decision before any fit",
+      "previous_protocol_sha256_at_revision": "68b1ade4e07a865516bb5802f43a9ca0c88fda575900df0e8951ffcc79d03ddc",
+      "archived_previous_runner": ".research_work/first_research/forecast/archive/run_forecast_pilot_r1_before_freshness.py",
+      "archived_previous_runner_sha256": "c335c4b8cc7496fb91d8f66dd3ab907a669561eecba41db821687c43d789cdfd",
+      "fits_before_revision": 0,
+      "model_outcomes_inspected_before_revision": false
+    }
+  },
+  "seed": 20261117,
+  "started_at": "2026-11-17T15:08:13.283269+00:00",
+  "ended_at": "2026-11-17T15:08:32.510936+00:00",
+  "outputs": [
+    "attempts.jsonl",
+    "causal_self_checks.json",
+    "coverage.json",
+    "environment.json",
+    "error_correlations.csv",
+    "evaluation_predictions.csv.gz",
+    "frozen_config.json",
+    "fundamental_metrics_by_date.csv",
+    "fundamental_predictions.csv.gz",
+    "input_hashes.json",
+    "metrics_by_date.csv",
+    "prepared_panel.csv.gz",
+    "run_manifest.json",
+    "selected_parameters.json",
+    "selection_metrics_by_date.csv",
+    "selection_predictions.csv.gz",
+    "summary.json"
+  ],
+  "metrics": {
+    "status": "completed_forecast_research",
+    "selected_parameters": {
+      "ridge_alpha": 10000.0,
+      "hgb_max_leaf_nodes": 7,
+      "information_cutoff": "2017-01-01T00:00:00+00:00"
+    },
+    "selection_metrics": {
+      "hgb_0": {
+        "OOS_R2": -0.012992965446086524,
+        "MSE": 0.005010470364272559,
+        "MAE": 0.05269228811866279,
+        "bias": 0.005995286484584748,
+        "mean_rank_IC": -0.006248334202556042,
+        "median_rank_IC": -0.00012240256774015981,
+        "rank_IC_IQR": 0.09856746671610997,
+        "rank_IC_dates": 35,
+        "dates": 35,
+        "asset_months_scored": 15743
+      },
+      "hgb_1": {
+        "OOS_R2": -0.04248246903183506,
+        "MSE": 0.005156331479614495,
+        "MAE": 0.053394361746095055,
+        "bias": 0.006611924040117741,
+        "mean_rank_IC": -0.019108148736951245,
+        "median_rank_IC": 0.0032131192064717177,
+        "rank_IC_IQR": 0.1531283023111784,
+        "rank_IC_dates": 35,
+        "dates": 35,
+        "asset_months_scored": 15743
+      },
+      "historical": {
+        "OOS_R2": 0.0,
+        "MSE": 0.004946204500113308,
+        "MAE": 0.05215686175696222,
+        "bias": 0.006282777066967617,
+        "mean_rank_IC": -0.030745103468404818,
+        "median_rank_IC": -0.024420268742067867,
+        "rank_IC_IQR": 0.19324108627066267,
+        "rank_IC_dates": 35,
+        "dates": 35,
+        "asset_months_scored": 15743
+      },
+      "ridge_0": {
+        "OOS_R2": -0.009387694928745693,
+        "MSE": 0.00499263795901556,
+        "MAE": 0.0524828925121172,
+        "bias": 0.002800322582435344,
+        "mean_rank_IC": 0.01256000628984103,
+        "median_rank_IC": 0.03939258914296721,
+        "rank_IC_IQR": 0.22272276437145724,
+        "rank_IC_dates": 35,
+        "dates": 35,
+        "asset_months_scored": 15743
+      },
+      "ridge_1": {
+        "OOS_R2": -0.008683879304250519,
+        "MSE": 0.004989156743006433,
+        "MAE": 0.0524667709696727,
+        "bias": 0.0027906309544809033,
+        "mean_rank_IC": 0.012753603088266391,
+        "median_rank_IC": 0.039877525074091986,
+        "rank_IC_IQR": 0.22239294262097647,
+        "rank_IC_dates": 35,
+        "dates": 35,
+        "asset_months_scored": 15743
+      },
+      "ridge_2": {
+        "OOS_R2": 0.01650339574227022,
+        "MSE": 0.00486457532982574,
+        "MAE": 0.05185835774826363,
+        "bias": 0.002082432090263982,
+        "mean_rank_IC": 0.015763584041199787,
+        "median_rank_IC": 0.03390987383817022,
+        "rank_IC_IQR": 0.23372303541161787,
+        "rank_IC_dates": 35,
+        "dates": 35,
+        "asset_months_scored": 15743
+      },
+      "zero": {
+        "OOS_R2": 0.0145493861485263,
+        "MSE": 0.004874240260871581,
+        "MAE": 0.05181039079142006,
+        "bias": -0.011792295199824141,
+        "mean_rank_IC": null,
+        "median_rank_IC": null,
+        "rank_IC_IQR": null,
+        "rank_IC_dates": 0,
+        "dates": 35,
+        "asset_months_scored": 15743
+      }
+    },
+    "evaluation_metrics": {
+      "equal_mean": {
+        "OOS_R2": -0.036863506510955046,
+        "MSE": 0.008363309048684191,
+        "MAE": 0.0641171803011241,
+        "bias": -0.0056499431008433364,
+        "mean_rank_IC": 0.011045890486561655,
+        "median_rank_IC": 0.006103373799061592,
+        "rank_IC_IQR": 0.24449310043357675,
+        "rank_IC_dates": 59,
+        "dates": 59,
+        "asset_months_scored": 27799
+      },
+      "hgb": {
+        "OOS_R2": -0.06668731344581236,
+        "MSE": 0.008603866955137878,
+        "MAE": 0.06492180549829121,
+        "bias": -0.008346444469813342,
+        "mean_rank_IC": 0.010477427565368133,
+        "median_rank_IC": 0.009127118187445661,
+        "rank_IC_IQR": 0.15866123202202004,
+        "rank_IC_dates": 59,
+        "dates": 59,
+        "asset_months_scored": 27799
+      },
+      "historical": {
+        "OOS_R2": 0.0,
+        "MSE": 0.008065969142675994,
+        "MAE": 0.06301933296210985,
+        "bias": -0.0020324578754438005,
+        "mean_rank_IC": 0.058012573487127204,
+        "median_rank_IC": 0.0760799736688473,
+        "rank_IC_IQR": 0.22125396957835686,
+        "rank_IC_dates": 59,
+        "dates": 59,
+        "asset_months_scored": 27799
+      },
+      "ridge": {
+        "OOS_R2": -0.02758023465307491,
+        "MSE": 0.008288430464335458,
+        "MAE": 0.06404959662765194,
+        "bias": -0.0029534417318733334,
+        "mean_rank_IC": 0.009619385698008798,
+        "median_rank_IC": 0.0012918121166546944,
+        "rank_IC_IQR": 0.25362094156924114,
+        "rank_IC_dates": 59,
+        "dates": 59,
+        "asset_months_scored": 27799
+      },
+      "zero": {
+        "OOS_R2": -0.030540527537772588,
+        "MSE": 0.008312308095396712,
+        "MAE": 0.0645172907087344,
+        "bias": -0.016365756221471003,
+        "mean_rank_IC": null,
+        "median_rank_IC": null,
+        "rank_IC_IQR": null,
+        "rank_IC_dates": 0,
+        "dates": 59,
+        "asset_months_scored": 27799
+      }
+    },
+    "fundamental_track": {
+      "status": "input_admitted",
+      "source_rows": 40657,
+      "common_rows": 40500,
+      "rows_not_admitted": 42780,
+      "admission_sha256": "cecb7839c33847df50bc82543355143ad8112f30924e54f5a94f478a838fc19f",
+      "fundamental_input_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+      "fundamental_sha256_checks": {
+        "declared_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+        "before_read_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+        "after_read_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de"
+      },
+      "maximum_reporting_age_days": 550,
+      "scope": {
+        "status": "accepted_for_exploratory_ablation",
+        "scope": "Exploratory forecast ablation only; annual SEC facts with pre-fit reporting-age gate. Not G2 or final thesis admission.",
+        "configuration": {
+          "name": "annual_same_accession_four_features_v1",
+          "forms": [
+            "10-K",
+            "10-K/A"
+          ],
+          "taxonomy": "us-gaap",
+          "currency": "USD",
+          "tags": {
+            "Assets": "assets",
+            "StockholdersEquity": "equity",
+            "NetIncomeLoss": "net_income",
+            "NetCashProvidedByUsedInOperatingActivities": "operating_cashflow"
+          },
+          "min_annual_duration_days": 330,
+          "max_annual_duration_days": 400,
+          "minimum_period_end": "2005-01-01",
+          "maximum_filed_exclusive": "2022-01-01",
+          "maximum_period_end_exclusive": "2022-01-01",
+          "coherence": "All four source concepts use the same CIK/accession/period_end/USD; NI/CFO also use identical annual period_start.",
+          "revision_policy": "Use the most recent period_end first, then latest available filed-date version; unresolved same-day conflicting accession cohorts are excluded.",
+          "availability_policy": "filed date + one calendar day, with source_filed strictly before the monthly signal_date; no exact intraday acceptance time claimed.",
+          "features": {
+            "f_equity_to_assets": "StockholdersEquity / Assets at period_end",
+            "f_net_income_to_assets_end": "annual NetIncomeLoss / Assets at period_end; not average-assets ROA",
+            "f_operating_cashflow_to_assets_end": "annual CFO / Assets at period_end",
+            "f_reporting_age_days": "signal_date - source period_end in calendar days"
+          },
+          "negative_values": "Negative equity, net income and CFO are retained; the Assets denominator must be positive.",
+          "identity_policy": "Current ticker-CIK candidates remain provisional; classes are not treated as separate issuers.",
+          "not_used": [
+            "market capitalization",
+            "shares outstanding",
+            "E/P",
+            "B/P",
+            "future-filed restatements"
+          ]
+        },
+        "feature_columns": [
+          "f_equity_to_assets",
+          "f_net_income_to_assets_end",
+          "f_operating_cashflow_to_assets_end",
+          "f_reporting_age_days"
+        ],
+        "identity_status": "current_mapping_unverified_historically",
+        "source_cutoffs": "filed<2022-01-01; period_end<2022-01-01; filed strictly before each signal date",
+        "freshness_rule": {
+          "field": "f_reporting_age_days",
+          "operator": "<=",
+          "max_days": 550
+        },
+        "freshness_decision_origin": "Root decision before fitting: retain annual reporting age <= 550 calendar days, approximately 18 months.",
+        "monthly_features_file": "data/first_research_us/fundamental_inputs/monthly_features_fresh.csv",
+        "monthly_features_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+        "unfiltered_monthly_features_sha256": "d66d28c304137c3d61c35d9c781f69a4965625288f31c6dc26ce1b21f63d636e",
+        "filter_code_sha256": "f5252629b86fdfb5a721bc5b25f522a181eb18133027e92835550edc04c73de1",
+        "normalization_code_sha256": "91f06d26694145438d8ba01d6b5c47233cf0f24265bff3418d1f07504f17aaba",
+        "filter_report_file": "data/first_research_us/fundamental_inputs/freshness_filter_report.json",
+        "filter_report_sha256": "442c742bd08d2d8685db8de8ef912973e6d09e024dea12a6e5f8dc5d28b42221",
+        "coverage": {
+          "rows": 40657,
+          "tickers": 407,
+          "ciks": 404,
+          "by_year": {
+            "2009": {
+              "rows": 20,
+              "tickers": 10,
+              "ciks": 10
+            },
+            "2010": {
+              "rows": 1751,
+              "tickers": 186,
+              "ciks": 186
+            },
+            "2011": {
+              "rows": 3282,
+              "tickers": 296,
+              "ciks": 295
+            },
+            "2012": {
+              "rows": 3642,
+              "tickers": 321,
+              "ciks": 320
+            },
+            "2013": {
+              "rows": 3588,
+              "tickers": 309,
+              "ciks": 308
+            },
+            "2014": {
+              "rows": 3466,
+              "tickers": 306,
+              "ciks": 305
+            },
+            "2015": {
+              "rows": 3082,
+              "tickers": 277,
+              "ciks": 276
+            },
+            "2016": {
+              "rows": 2882,
+              "tickers": 256,
+              "ciks": 254
+            },
+            "2017": {
+              "rows": 2914,
+              "tickers": 255,
+              "ciks": 252
+            },
+            "2018": {
+              "rows": 3355,
+              "tickers": 296,
+              "ciks": 293
+            },
+            "2019": {
+              "rows": 3970,
+              "tickers": 344,
+              "ciks": 341
+            },
+            "2020": {
+              "rows": 4319,
+              "tickers": 370,
+              "ciks": 367
+            },
+            "2021": {
+              "rows": 4386,
+              "tickers": 371,
+              "ciks": 368
+            }
+          }
+        },
+        "parent_decision_required": "Completed: parent accepted the exact fresh view for exploratory ablation; not G2 or final thesis admission.",
+        "limits": [
+          "The gate does not validate historical ticker-CIK identities or recover omitted financial concepts.",
+          "This output is not authorization of a corporate-action backtest or G2.",
+          "Missing or stale facts are excluded, never filled with a future version.",
+          "Current ticker-CIK linkage remains historically unverified.",
+          "Date-only filed availability convention, not exact intraday acceptance time.",
+          "No full historical universe or corporate-event admission.",
+          "No models trained or strategy outcomes measured."
+        ],
+        "parent_acceptance": {
+          "by": "root_assistant_under_explicit_user_request",
+          "at": "2026-11-17T15:03:29.750992+00:00",
+          "scope": "Exploratory forecast study only",
+          "freshness_chosen_before_any_fit": true
+        }
+      },
+      "metrics": {
+        "fixed_fundamental": {
+          "OOS_R2": 0.018959452733859905,
+          "MSE": 0.007762093124622237,
+          "MAE": 0.06257141143256176,
+          "bias": 0.002914486241553461,
+          "mean_rank_IC": 0.010377358978366587,
+          "median_rank_IC": 0.006389318982043981,
+          "rank_IC_IQR": 0.16015493283018561,
+          "rank_IC_dates": 59,
+          "dates": 59,
+          "asset_months_scored": 16713
+        },
+        "fixed_market": {
+          "OOS_R2": 0.018666443447289183,
+          "MSE": 0.007764411444058757,
+          "MAE": 0.06254689080822749,
+          "bias": 0.0028486919717592503,
+          "mean_rank_IC": 0.014478469385136358,
+          "median_rank_IC": 0.0019174041297935107,
+          "rank_IC_IQR": 0.22670665522777814,
+          "rank_IC_dates": 59,
+          "dates": 59,
+          "asset_months_scored": 16713
+        },
+        "historical": {
+          "OOS_R2": 0.0,
+          "MSE": 0.007912102253319515,
+          "MAE": 0.06295383585918833,
+          "bias": -0.0019350737485974942,
+          "mean_rank_IC": 0.05447159192256902,
+          "median_rank_IC": 0.05055031778914585,
+          "rank_IC_IQR": 0.22735699168958778,
+          "rank_IC_dates": 59,
+          "dates": 59,
+          "asset_months_scored": 16713
+        },
+        "zero": {
+          "OOS_R2": -0.03299498924890232,
+          "MSE": 0.00817316198210401,
+          "MAE": 0.06441242026971307,
+          "bias": -0.016695393654189327,
+          "mean_rank_IC": null,
+          "median_rank_IC": null,
+          "rank_IC_IQR": null,
+          "rank_IC_dates": 0,
+          "dates": 59,
+          "asset_months_scored": 16713
+        }
+      },
+      "annual_admission": [
+        {
+          "year": 2017,
+          "fit_at": "2017-01-31T22:30:00+00:00",
+          "training_rows": 21092,
+          "eligible_assets": 326,
+          "prediction_rows": 2658,
+          "low_coverage_dates": [],
+          "missing_target_rows": 0
+        },
+        {
+          "year": 2018,
+          "fit_at": "2018-01-31T22:30:00+00:00",
+          "training_rows": 23941,
+          "eligible_assets": 332,
+          "prediction_rows": 2956,
+          "low_coverage_dates": [],
+          "missing_target_rows": 0
+        },
+        {
+          "year": 2019,
+          "fit_at": "2019-01-31T22:30:00+00:00",
+          "training_rows": 27370,
+          "eligible_assets": 348,
+          "prediction_rows": 3532,
+          "low_coverage_dates": [],
+          "missing_target_rows": 0
+        },
+        {
+          "year": 2020,
+          "fit_at": "2020-01-31T22:30:00+00:00",
+          "training_rows": 31201,
+          "eligible_assets": 358,
+          "prediction_rows": 3867,
+          "low_coverage_dates": [],
+          "missing_target_rows": 0
+        },
+        {
+          "year": 2021,
+          "fit_at": "2021-01-29T22:30:00+00:00",
+          "training_rows": 35504,
+          "eligible_assets": 371,
+          "prediction_rows": 3700,
+          "low_coverage_dates": [],
+          "missing_target_rows": 0
+        }
+      ]
+    },
+    "fits": 35,
+    "elapsed_seconds": 8.822028099995805,
+    "annual_selection_admission": [
+      {
+        "year": 2014,
+        "fit_at": "2014-01-31T22:30:00+00:00",
+        "training_rows": 31286,
+        "eligible_assets": 443,
+        "prediction_rows": 5316,
+        "low_coverage_dates": [],
+        "missing_target_rows": 0
+      },
+      {
+        "year": 2015,
+        "fit_at": "2015-01-30T22:30:00+00:00",
+        "training_rows": 36817,
+        "eligible_assets": 450,
+        "prediction_rows": 5400,
+        "low_coverage_dates": [],
+        "missing_target_rows": 0
+      },
+      {
+        "year": 2016,
+        "fit_at": "2016-01-29T22:30:00+00:00",
+        "training_rows": 42423,
+        "eligible_assets": 457,
+        "prediction_rows": 5027,
+        "low_coverage_dates": [],
+        "missing_target_rows": 0
+      }
+    ],
+    "annual_evaluation_admission": [
+      {
+        "year": 2017,
+        "fit_at": "2017-01-31T22:30:00+00:00",
+        "training_rows": 48118,
+        "eligible_assets": 464,
+        "prediction_rows": 5568,
+        "low_coverage_dates": [],
+        "missing_target_rows": 0
+      },
+      {
+        "year": 2018,
+        "fit_at": "2018-01-31T22:30:00+00:00",
+        "training_rows": 53996,
+        "eligible_assets": 475,
+        "prediction_rows": 5700,
+        "low_coverage_dates": [],
+        "missing_target_rows": 0
+      },
+      {
+        "year": 2019,
+        "fit_at": "2019-01-31T22:30:00+00:00",
+        "training_rows": 59881,
+        "eligible_assets": 481,
+        "prediction_rows": 5772,
+        "low_coverage_dates": [],
+        "missing_target_rows": 0
+      },
+      {
+        "year": 2020,
+        "fit_at": "2020-01-31T22:30:00+00:00",
+        "training_rows": 65769,
+        "eligible_assets": 485,
+        "prediction_rows": 5677,
+        "low_coverage_dates": [],
+        "missing_target_rows": 22
+      },
+      {
+        "year": 2021,
+        "fit_at": "2021-01-29T22:30:00+00:00",
+        "training_rows": 71456,
+        "eligible_assets": 486,
+        "prediction_rows": 5104,
+        "low_coverage_dates": [],
+        "missing_target_rows": 0
+      }
+    ],
+    "limits": [
+      "PIT unbiased investment universe",
+      "permanent historical identities verified",
+      "executability of adjusted close",
+      "first-vintage price verification",
+      "final thesis method selected",
+      "scientific contribution approved",
+      "historical portfolio backtest or annual VaR implementation"
+    ]
+  },
+  "errors": [],
+  "review": {
+    "scope": "exploratory forecasts only"
+  },
+  "student_decision": "research authorized; specific config accepted by parent before fit",
+  "supersedes": null
+}

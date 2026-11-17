@@ -1,0 +1,38 @@
+{
+  "name": "annual_same_accession_four_features_v1",
+  "forms": [
+    "10-K",
+    "10-K/A"
+  ],
+  "taxonomy": "us-gaap",
+  "currency": "USD",
+  "tags": {
+    "Assets": "assets",
+    "StockholdersEquity": "equity",
+    "NetIncomeLoss": "net_income",
+    "NetCashProvidedByUsedInOperatingActivities": "operating_cashflow"
+  },
+  "min_annual_duration_days": 330,
+  "max_annual_duration_days": 400,
+  "minimum_period_end": "2005-01-01",
+  "maximum_filed_exclusive": "2022-01-01",
+  "maximum_period_end_exclusive": "2022-01-01",
+  "coherence": "All four source concepts use the same CIK/accession/period_end/USD; NI/CFO also use identical annual period_start.",
+  "revision_policy": "Use the most recent period_end first, then latest available filed-date version; unresolved same-day conflicting accession cohorts are excluded.",
+  "availability_policy": "filed date + one calendar day, with source_filed strictly before the monthly signal_date; no exact intraday acceptance time claimed.",
+  "features": {
+    "f_equity_to_assets": "StockholdersEquity / Assets at period_end",
+    "f_net_income_to_assets_end": "annual NetIncomeLoss / Assets at period_end; not average-assets ROA",
+    "f_operating_cashflow_to_assets_end": "annual CFO / Assets at period_end",
+    "f_reporting_age_days": "signal_date - source period_end in calendar days"
+  },
+  "negative_values": "Negative equity, net income and CFO are retained; the Assets denominator must be positive.",
+  "identity_policy": "Current ticker-CIK candidates remain provisional; classes are not treated as separate issuers.",
+  "not_used": [
+    "market capitalization",
+    "shares outstanding",
+    "E/P",
+    "B/P",
+    "future-filed restatements"
+  ]
+}
