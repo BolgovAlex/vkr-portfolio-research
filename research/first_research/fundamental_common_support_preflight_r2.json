@@ -1,0 +1,244 @@
+{
+  "status": "passed_fresh_common_support_preflight_not_model_result",
+  "model_fit_performed": false,
+  "outcome_value_metrics_computed": false,
+  "configuration_sha256": "53cb932d5361d1fa0fc9714f437b26407c105e693a0c7b8e2f90ab63bd60e07b",
+  "runner_sha256": "48204aa127445284f5d55b2d1c31de83e1627c18f5613042568790e025d0acc9",
+  "preflight_code_sha256": "109d12259f85eee1d5a4a6add06654a2a2e6778b24d29f934c0f52e7e110d3d6",
+  "prepared_panel_sha256": "ef4c4245bbf7b295a467d5d052aeec56cb4f55fd53297474f306197156cc7d25",
+  "fundamental_input_admission": {
+    "status": "input_admitted",
+    "source_rows": 40657,
+    "common_rows": 40500,
+    "rows_not_admitted": 42780,
+    "admission_sha256": "cecb7839c33847df50bc82543355143ad8112f30924e54f5a94f478a838fc19f",
+    "fundamental_input_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+    "fundamental_sha256_checks": {
+      "declared_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+      "before_read_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+      "after_read_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de"
+    },
+    "maximum_reporting_age_days": 550,
+    "scope": {
+      "status": "accepted_for_exploratory_ablation",
+      "scope": "Exploratory forecast ablation only; annual SEC facts with pre-fit reporting-age gate. Not G2 or final thesis admission.",
+      "configuration": {
+        "name": "annual_same_accession_four_features_v1",
+        "forms": [
+          "10-K",
+          "10-K/A"
+        ],
+        "taxonomy": "us-gaap",
+        "currency": "USD",
+        "tags": {
+          "Assets": "assets",
+          "StockholdersEquity": "equity",
+          "NetIncomeLoss": "net_income",
+          "NetCashProvidedByUsedInOperatingActivities": "operating_cashflow"
+        },
+        "min_annual_duration_days": 330,
+        "max_annual_duration_days": 400,
+        "minimum_period_end": "2005-01-01",
+        "maximum_filed_exclusive": "2022-01-01",
+        "maximum_period_end_exclusive": "2022-01-01",
+        "coherence": "All four source concepts use the same CIK/accession/period_end/USD; NI/CFO also use identical annual period_start.",
+        "revision_policy": "Use the most recent period_end first, then latest available filed-date version; unresolved same-day conflicting accession cohorts are excluded.",
+        "availability_policy": "filed date + one calendar day, with source_filed strictly before the monthly signal_date; no exact intraday acceptance time claimed.",
+        "features": {
+          "f_equity_to_assets": "StockholdersEquity / Assets at period_end",
+          "f_net_income_to_assets_end": "annual NetIncomeLoss / Assets at period_end; not average-assets ROA",
+          "f_operating_cashflow_to_assets_end": "annual CFO / Assets at period_end",
+          "f_reporting_age_days": "signal_date - source period_end in calendar days"
+        },
+        "negative_values": "Negative equity, net income and CFO are retained; the Assets denominator must be positive.",
+        "identity_policy": "Current ticker-CIK candidates remain provisional; classes are not treated as separate issuers.",
+        "not_used": [
+          "market capitalization",
+          "shares outstanding",
+          "E/P",
+          "B/P",
+          "future-filed restatements"
+        ]
+      },
+      "feature_columns": [
+        "f_equity_to_assets",
+        "f_net_income_to_assets_end",
+        "f_operating_cashflow_to_assets_end",
+        "f_reporting_age_days"
+      ],
+      "identity_status": "current_mapping_unverified_historically",
+      "source_cutoffs": "filed<2022-01-01; period_end<2022-01-01; filed strictly before each signal date",
+      "freshness_rule": {
+        "field": "f_reporting_age_days",
+        "operator": "<=",
+        "max_days": 550
+      },
+      "freshness_decision_origin": "Root decision before fitting: retain annual reporting age <= 550 calendar days, approximately 18 months.",
+      "monthly_features_file": "data/first_research_us/fundamental_inputs/monthly_features_fresh.csv",
+      "monthly_features_sha256": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+      "unfiltered_monthly_features_sha256": "d66d28c304137c3d61c35d9c781f69a4965625288f31c6dc26ce1b21f63d636e",
+      "filter_code_sha256": "f5252629b86fdfb5a721bc5b25f522a181eb18133027e92835550edc04c73de1",
+      "normalization_code_sha256": "91f06d26694145438d8ba01d6b5c47233cf0f24265bff3418d1f07504f17aaba",
+      "filter_report_file": "data/first_research_us/fundamental_inputs/freshness_filter_report.json",
+      "filter_report_sha256": "442c742bd08d2d8685db8de8ef912973e6d09e024dea12a6e5f8dc5d28b42221",
+      "coverage": {
+        "rows": 40657,
+        "tickers": 407,
+        "ciks": 404,
+        "by_year": {
+          "2009": {
+            "rows": 20,
+            "tickers": 10,
+            "ciks": 10
+          },
+          "2010": {
+            "rows": 1751,
+            "tickers": 186,
+            "ciks": 186
+          },
+          "2011": {
+            "rows": 3282,
+            "tickers": 296,
+            "ciks": 295
+          },
+          "2012": {
+            "rows": 3642,
+            "tickers": 321,
+            "ciks": 320
+          },
+          "2013": {
+            "rows": 3588,
+            "tickers": 309,
+            "ciks": 308
+          },
+          "2014": {
+            "rows": 3466,
+            "tickers": 306,
+            "ciks": 305
+          },
+          "2015": {
+            "rows": 3082,
+            "tickers": 277,
+            "ciks": 276
+          },
+          "2016": {
+            "rows": 2882,
+            "tickers": 256,
+            "ciks": 254
+          },
+          "2017": {
+            "rows": 2914,
+            "tickers": 255,
+            "ciks": 252
+          },
+          "2018": {
+            "rows": 3355,
+            "tickers": 296,
+            "ciks": 293
+          },
+          "2019": {
+            "rows": 3970,
+            "tickers": 344,
+            "ciks": 341
+          },
+          "2020": {
+            "rows": 4319,
+            "tickers": 370,
+            "ciks": 367
+          },
+          "2021": {
+            "rows": 4386,
+            "tickers": 371,
+            "ciks": 368
+          }
+        }
+      },
+      "parent_decision_required": "Completed: parent accepted the exact fresh view for exploratory ablation; not G2 or final thesis admission.",
+      "limits": [
+        "The gate does not validate historical ticker-CIK identities or recover omitted financial concepts.",
+        "This output is not authorization of a corporate-action backtest or G2.",
+        "Missing or stale facts are excluded, never filled with a future version.",
+        "Current ticker-CIK linkage remains historically unverified.",
+        "Date-only filed availability convention, not exact intraday acceptance time.",
+        "No full historical universe or corporate-event admission.",
+        "No models trained or strategy outcomes measured."
+      ],
+      "parent_acceptance": {
+        "by": "root_assistant_under_explicit_user_request",
+        "at": "2026-11-17T15:03:29.750992+00:00",
+        "scope": "Exploratory forecast study only",
+        "freshness_chosen_before_any_fit": true
+      }
+    }
+  },
+  "common_rows_before_market_feature_filter": 40500,
+  "complete_common_rows": 40410,
+  "minimum_scored_assets_per_date": 217,
+  "years": [
+    {
+      "year": 2017,
+      "fit_at": "2017-01-31T22:30:00+00:00",
+      "train_rows": 21092,
+      "eligible_assets": 326,
+      "dates": 12,
+      "min_forecast_assets_per_date": 217,
+      "max_forecast_assets_per_date": 227,
+      "min_scored_assets_per_date": 217,
+      "max_scored_assets_per_date": 227,
+      "forecast_rows": 2658,
+      "known_label_rows": 2658
+    },
+    {
+      "year": 2018,
+      "fit_at": "2018-01-31T22:30:00+00:00",
+      "train_rows": 23941,
+      "eligible_assets": 332,
+      "dates": 12,
+      "min_forecast_assets_per_date": 223,
+      "max_forecast_assets_per_date": 253,
+      "min_scored_assets_per_date": 223,
+      "max_scored_assets_per_date": 253,
+      "forecast_rows": 2956,
+      "known_label_rows": 2956
+    },
+    {
+      "year": 2019,
+      "fit_at": "2019-01-31T22:30:00+00:00",
+      "train_rows": 27370,
+      "eligible_assets": 348,
+      "dates": 12,
+      "min_forecast_assets_per_date": 270,
+      "max_forecast_assets_per_date": 300,
+      "min_scored_assets_per_date": 270,
+      "max_scored_assets_per_date": 300,
+      "forecast_rows": 3532,
+      "known_label_rows": 3532
+    },
+    {
+      "year": 2020,
+      "fit_at": "2020-01-31T22:30:00+00:00",
+      "train_rows": 31201,
+      "eligible_assets": 358,
+      "dates": 12,
+      "min_forecast_assets_per_date": 310,
+      "max_forecast_assets_per_date": 328,
+      "min_scored_assets_per_date": 310,
+      "max_scored_assets_per_date": 328,
+      "forecast_rows": 3867,
+      "known_label_rows": 3867
+    },
+    {
+      "year": 2021,
+      "fit_at": "2021-01-29T22:30:00+00:00",
+      "train_rows": 35504,
+      "eligible_assets": 371,
+      "dates": 11,
+      "min_forecast_assets_per_date": 334,
+      "max_forecast_assets_per_date": 340,
+      "min_scored_assets_per_date": 334,
+      "max_scored_assets_per_date": 340,
+      "forecast_rows": 3700,
+      "known_label_rows": 3700
+    }
+  ]
+}

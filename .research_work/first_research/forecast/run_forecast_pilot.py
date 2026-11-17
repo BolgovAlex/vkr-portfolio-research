@@ -17,6 +17,7 @@ from pathlib import Path
 import platform
 import shutil
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -147,6 +148,36 @@ def causal_training_mask(panel, fit_at):
             & (panel['feature_available_at'] <= panel['signal_at']))
 
 
+def read_fundamental_csv(path, declared_sha256, reader=None):
+    """Require exact admitted bytes both before and after CSV parsing."""
+    if (not isinstance(declared_sha256, str) or len(declared_sha256) != 64
+            or any(c not in '0123456789abcdef' for c in declared_sha256)):
+        raise ValueError('Fundamental admission must declare a valid monthly_features_sha256')
+    before = sha(path)
+    if before != declared_sha256:
+        raise ValueError('Fundamental CSV does not match its admitted SHA256 before reading')
+    result = (reader or pd.read_csv)(path, parse_dates=['signal_date'])
+    after = sha(path)
+    if after != declared_sha256:
+        raise ValueError('Fundamental CSV changed during reading')
+    return result, {'declared_sha256': declared_sha256, 'before_read_sha256': before,
+                    'after_read_sha256': after}
+
+
+def fundamental_row_mask(merged, cfg):
+    cols = cfg['fundamental_track']['fundamental_columns']
+    finite = np.isfinite(merged[cols].apply(pd.to_numeric, errors='coerce')).sum(axis=1)
+    allowed = ((merged['fundamental_available_at'] <= merged['signal_at'])
+               & (finite >= cfg['fundamental_track']['minimum_nonmissing_fundamental_fields']))
+    if 'source_filed' in merged:
+        allowed &= pd.to_datetime(merged['source_filed']).dt.date < merged['signal_date'].dt.date
+    cap = cfg['fundamental_track'].get('maximum_reporting_age_days')
+    if cap is not None:
+        age = pd.to_numeric(merged['f_reporting_age_days'], errors='coerce')
+        allowed &= age.between(0, cap, inclusive='both')
+    return allowed
+
+
 def fundamental_join(panel, cfg):
     path = data_path(cfg['inputs']['fundamentals'])
     admission_path = data_path(cfg['inputs']['fundamental_admission'])
@@ -155,7 +186,10 @@ def fundamental_join(panel, cfg):
     admission = json.loads(admission_path.read_text(encoding='utf-8-sig'))
     if admission.get('status') != 'accepted_for_exploratory_ablation':
         return None, {'status': 'skipped', 'reason': 'fundamental_admission_not_accepted'}
-    fund = pd.read_csv(path, parse_dates=['signal_date'])
+    fund, hash_checks = read_fundamental_csv(path, admission.get('monthly_features_sha256'))
+    cap = cfg['fundamental_track'].get('maximum_reporting_age_days')
+    if cap is not None and admission.get('freshness_rule', {}).get('max_days') != cap:
+        raise ValueError('Fundamental admission and config have different reporting-age caps')
     cols = cfg['fundamental_track']['fundamental_columns']
     required = ['instrument_id', 'signal_date', 'feature_available_at'] + cols
     if any(col not in fund for col in required):
@@ -165,16 +199,14 @@ def fundamental_join(panel, cfg):
     fund['fundamental_available_at'] = pd.to_datetime(fund['feature_available_at'], utc=True)
     fund = fund.drop(columns='feature_available_at')
     merged = panel.merge(fund, on=['instrument_id', 'signal_date'], how='left', validate='one_to_one', suffixes=('', '_fund'))
-    finite = np.isfinite(merged[cols].apply(pd.to_numeric, errors='coerce')).sum(axis=1)
-    allowed = ((merged['fundamental_available_at'] <= merged['signal_at'])
-               & (finite >= cfg['fundamental_track']['minimum_nonmissing_fundamental_fields']))
-    if 'source_filed' in merged:
-        allowed &= pd.to_datetime(merged['source_filed']).dt.date < merged['signal_date'].dt.date
+    allowed = fundamental_row_mask(merged, cfg)
     merged['fundamentals_admitted_here'] = allowed
     merged = merged[allowed].copy()
     return merged, {'status': 'input_admitted', 'source_rows': len(fund), 'common_rows': len(merged),
                     'rows_not_admitted': int((~allowed).sum()), 'admission_sha256': sha(admission_path),
-                    'fundamental_input_sha256': sha(path), 'scope': admission}
+                    'fundamental_input_sha256': hash_checks['after_read_sha256'],
+                    'fundamental_sha256_checks': hash_checks, 'maximum_reporting_age_days': cap,
+                    'scope': admission}
 
 
 def scores(predictions, baseline='historical', minimum_scored_assets=200):
@@ -289,7 +321,7 @@ class Study:
             eligible = counts[counts >= min_count].index
             train = train[train['instrument_id'].isin(eligible)]
             test = selection[selection['instrument_id'].isin(eligible) & selection['market_features_complete']].copy()
-            threshold = self.cfg['universe']['minimum_scored_assets_per_date'] if track == 'market' else self.cfg['fundamental_track']['minimum_scored_assets_per_date']
+            threshold = self.cfg['universe']['minimum_scored_assets_per_date'] if track.startswith('market') else self.cfg['fundamental_track']['minimum_scored_assets_per_date']
             # Forecast eligibility is based only on known features/history.
             # Missing future endpoints are handled by scoring, not used to
             # decide whether the forecast would have been emitted.
@@ -362,9 +394,42 @@ def self_checks(cfg):
     assert transformed[0, 0] == 3.0 and transformed[0, 2] == 0.0
     assert np.isfinite(transformed).all()
     assert 2 in imputer.indicator_.features_
+    # The freshness boundary is a pre-fit data gate, not an outcome-tuned filter.
+    cap = cfg['fundamental_track'].get('maximum_reporting_age_days')
+    if cap is not None:
+        synthetic = pd.DataFrame({c: [1., 1., 1., 1.] for c in cfg['fundamental_track']['fundamental_columns']})
+        synthetic['f_reporting_age_days'] = [cap-1, cap, cap+1, cap]
+        synthetic['signal_date'] = pd.Timestamp('2018-01-31')
+        synthetic['signal_at'] = pd.Timestamp('2018-01-31T23:00:00Z')
+        synthetic['fundamental_available_at'] = pd.to_datetime(['2018-01-30T00:00:00Z']*3+['2018-02-01T00:00:00Z'])
+        synthetic['source_filed'] = '2018-01-29'
+        assert fundamental_row_mask(synthetic, cfg).tolist() == [True, True, False, False]
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temporary:
+        path = Path(temporary)/'synthetic_fundamental.csv'
+        path.write_text('signal_date,value\n2017-01-31,1\n', encoding='utf8')
+        declared = sha(path)
+        read_fundamental_csv(path, declared)
+        try:
+            read_fundamental_csv(path, '0'*64)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Declared fundamental SHA mismatch was not rejected')
+        def mutate_after_read(p, **kwargs):
+            frame = pd.read_csv(p, **kwargs)
+            p.write_text(p.read_text(encoding='utf8')+'2017-02-28,2\n', encoding='utf8')
+            return frame
+        try:
+            read_fundamental_csv(path, declared, reader=mutate_after_read)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Fundamental file mutation during reading was not rejected')
     return {'status': 'passed', 'checks': ['future-price invariance of historical features', 'both label timing filters',
             'unpublished completed target rejected', 'post2021 input rejected', 'selection-month cutoff',
-            'training-only median invariant to future transform; test NaN and all-empty training column handled'],
+            'training-only median invariant to future transform; test NaN and all-empty training column handled',
+            'fundamental reporting-age boundary and future filing availability',
+            'fundamental declared SHA before/after reading; mismatch and in-read mutation rejected'],
             'model_fit_performed': False, 'synthetic_preprocessor_fit_performed': True, 'synthetic_only': True}
 
 
@@ -375,6 +440,7 @@ def main():
     parser.add_argument('--expected-config-sha256')
     parser.add_argument('--run-id')
     parser.add_argument('--with-fundamentals', action='store_true')
+    parser.add_argument('--self-check-output', default='research/first_research/forecast_causal_self_checks.json')
     args = parser.parse_args()
     config_path = (ROOT/args.config).resolve()
     cfg = json.loads(config_path.read_text(encoding='utf-8-sig'))
@@ -384,7 +450,9 @@ def main():
         result = self_checks(cfg)
         result['configuration_sha256'] = sha(config_path)
         result['code_sha256'] = sha(Path(__file__))
-        output = ROOT/'research/first_research/forecast_causal_self_checks.json'
+        output = (ROOT/args.self_check_output).resolve()
+        if not output.is_relative_to((ROOT/'research/first_research').resolve()):
+            raise ValueError('Self-check evidence must remain in research/first_research')
         dump(output, result)
         print(json.dumps(result));return
     if not args.run_id or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-' for c in args.run_id):
