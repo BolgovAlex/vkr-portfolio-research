@@ -1,9 +1,9 @@
 {
-  "id": "model-families-and-targets-20261117-r1",
+  "id": "model-families-20261117-r2",
   "status": "accepted_before_fit",
   "run_authorization": {
     "status": "accepted_for_exploratory_run",
-    "accepted_at": "2026-11-17T16:20:25.220002+00:00",
+    "accepted_at": "2026-11-17T16:23:46.825217+00:00",
     "scope": "S05fixed40fitmodel-families/targets, developmentreuse"
   },
   "question": "What limits monthly equity forecasts: model family, shrinkage of the simple mean, or the common-market component of the target?",
@@ -144,5 +144,13 @@
     "Nine values and their missingness are a combined information packet; no causal attribution to individual fundamental ratios.",
     "Six fixed model configurations do not represent exhaustive optimization of each family.",
     "Failed fits/nonfinite predictions stop the run; convergence warnings retained without extra attempts."
-  ]
+  ],
+  "revision": {
+    "reason": "Ridge n_iter_=None caused telemetry TypeError after first model.fit and before predictions or evaluation. Guard fixed without changing models, data, targets or metrics.",
+    "previous_run": "runs/model_families_20261117/run01",
+    "failed_telemetry_fits": 1,
+    "new_valid_fit_budget": 40,
+    "aggregate_estimator_fits_including_failure": 41,
+    "outcome_metrics_seen_before_revision": false
+  }
 }

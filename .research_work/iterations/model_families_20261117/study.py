@@ -18,6 +18,9 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def dump(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8')
 def residualize(frame):
     return frame['target']-frame.groupby('signal_date')['target'].transform('mean')
+def iteration_metadata(model):
+    value=getattr(model,'n_iter_',None)
+    return None if value is None else int(value)
 def controls(train,test):
     hist=train.sort_values('signal_date').groupby('instrument_id')['target'].apply(lambda x:x.tail(60).mean())
     pooled=float(train.groupby('signal_date')['target'].mean().sort_index().tail(60).mean())
@@ -57,7 +60,7 @@ class Study:
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter('always');model.fit(X,y,sample_weight=weights)
             rec['warnings']=[{'category':type(w.message).__name__,'message':str(w.message)} for w in caught]
-            if hasattr(model,'n_iter_'):rec['n_iter']=int(model.n_iter_)
+            if hasattr(model,'n_iter_'):rec['n_iter']=iteration_metadata(model)
             if hasattr(model,'loss_'):rec['loss']=float(model.loss_)
             prediction=model.predict(Xt)
             assert prediction.shape==(len(test),) and np.isfinite(prediction).all()
@@ -110,6 +113,11 @@ def main():
     synthetic_pred=np.array([.1,.2]);pooled=.01;raw=synthetic_pred+pooled
     assert np.array_equal(raw,synthetic_pred+pooled)
     checks['checks']+=['training residualization invariant to later-label perturbations','test label means never used to reconstruct raw predictions']
+    from types import SimpleNamespace
+    assert iteration_metadata(SimpleNamespace(n_iter_=None)) is None
+    assert iteration_metadata(SimpleNamespace(n_iter_=17))==17
+    assert iteration_metadata(SimpleNamespace()) is None
+    checks['checks'].append('iteration telemetry handles None, integer and absent n_iter_ without estimator fit')
     pre=[]
     for year,fit_at,train,test in folds(panel,base):
         hist,pool=controls(train,test);assert np.isfinite(hist).all() and np.isfinite(pool)
