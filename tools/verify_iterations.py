@@ -12,6 +12,10 @@ MANIFESTS=[
     'data/validated_pilot/manifest.json',
     'research/iterations/fund_models_20261117/delivery_manifest.json',
     'research/iterations/i2_resolution_20261117/delivery_manifest.json',
+    'research/iterations/data_bottlenecks_20261117/delivery_manifest.json',
+    'research/iterations/model_families_20261117/delivery_manifest.json',
+    'research/iterations/methods_diagnosis_20261117/delivery_manifest.json',
+    'research/iterations/missingness_20261117/delivery_manifest.json',
 ]
 
 

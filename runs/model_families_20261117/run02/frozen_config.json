@@ -1,0 +1,156 @@
+{
+  "id": "model-families-20261117-r2",
+  "status": "accepted_before_fit",
+  "run_authorization": {
+    "status": "accepted_for_exploratory_run",
+    "accepted_at": "2026-11-17T16:23:46.825217+00:00",
+    "scope": "S05fixed40fitmodel-families/targets, developmentreuse"
+  },
+  "question": "What limits monthly equity forecasts: model family, shrinkage of the simple mean, or the common-market component of the target?",
+  "reference_protocol": "research/iterations/fund_models_20261117/protocol.json",
+  "reference_protocol_sha256": "91f8b043996521fd686c22a7fa47e5ae0974c185b862fd100ffc7cc9391979e8",
+  "reference_loader": ".research_work/iterations/fund_models_20261117/study.py",
+  "reference_loader_sha256": "823fc5c1bcf21877b7e1bdd09118473dc7cee02545b7e64269e37a9fd6473a70",
+  "frozen_inputs": {
+    "research/first_research/runs/forecast_pilot_20261117_r2_01/prepared_panel.csv.gz": "9365bac9f48f9bbd1510d2005966b548006b0ff35c251f29ca0ba23d69786d6a",
+    "data/first_research_us/fundamental_inputs/monthly_features_fresh.csv": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+    "data/first_research_us/fundamental_inputs/feature_admission_fresh.json": "cecb7839c33847df50bc82543355143ad8112f30924e54f5a94f478a838fc19f",
+    "data/iterations/fundamentals_20261117/monthly_features_long.csv.gz": "05c89a09c4f0b596fea80974782601fd0e6a89e80718d7efb669552b18fb4906",
+    "research/iterations/fundamentals_20261117/feature_admission.json": "fc66ce5709179410e558f5106928153c021df8ad1328a2e1b327793a1efa55f2"
+  },
+  "features": "reference all9: eleven market, four old annual and five distinct new annual values, training-only median plus missing indicators",
+  "groups_are_not_tuned": true,
+  "raw_models": {
+    "ridge": {
+      "alpha": 10000.0
+    },
+    "elastic_net": {
+      "alpha": 0.001,
+      "l1_ratio": 0.5,
+      "max_iter": 2000,
+      "tol": 0.0001,
+      "selection": "cyclic"
+    },
+    "extra_trees": {
+      "n_estimators": 200,
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "max_features": 0.7,
+      "n_jobs": 2
+    },
+    "hgb": {
+      "max_leaf_nodes": 7,
+      "max_iter": 100,
+      "learning_rate": 0.05,
+      "min_samples_leaf": 100,
+      "l2_regularization": 10.0,
+      "early_stopping": false
+    },
+    "huber": {
+      "epsilon": 1.35,
+      "alpha": 0.0001,
+      "max_iter": 500,
+      "tol": 1e-05
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        32,
+        16
+      ],
+      "activation": "relu",
+      "solver": "adam",
+      "alpha": 0.01,
+      "batch_size": 1024,
+      "learning_rate_init": 0.001,
+      "max_iter": 100,
+      "early_stopping": false,
+      "tol": 0.0001,
+      "n_iter_no_change": 101,
+      "shuffle": true
+    }
+  },
+  "residual_models": [
+    "ridge",
+    "hgb"
+  ],
+  "controls": [
+    "zero",
+    "historical_asset_last60",
+    "pooled_equaldate_last60dates",
+    "half_shrunk_asset_to_pooled"
+  ],
+  "training": {
+    "years": [
+      2017,
+      2021
+    ],
+    "last_signal_month": "2021-11",
+    "refit": "annual at first signal month-end22:30UTC",
+    "minimum_asset_labels": 24,
+    "labels": "signal_at,label_end,label_available_at strictly before fit_at, feature_available_at<=own signal",
+    "weights": "equal total weight per training signal date, normalized to mean one",
+    "preprocessing": "Within each estimator fit: training-only SimpleImputer(median,add_indicator=True,keep_empty_features=True); weighted StandardScaler for ridge,elastic_net,huber,mlp only",
+    "convergence": "Retain and report warnings/n_iter/loss; never increase iterations or retune in response to evaluation performance"
+  },
+  "targets": {
+    "raw": "next-month analytical adjusted-close ratio minus one",
+    "residual_training": "subtract equal-weight mean target of each completed training date on the admitted training frame",
+    "residual_evaluation": "label-only reference subtracts realized equal-weight mean on the common known-label scoring cross-section; never passed to prediction or imputation",
+    "raw_reconstruction": "residual prediction plus annual frozen pooled-past-mean control only; never realized test mean",
+    "missing_labels": "Forecast all common marketeligible rows, retain22unknown labels, same known-label mask for all methods"
+  },
+  "metrics": {
+    "raw": [
+      "equal-date MSE",
+      "MAE",
+      "OOS_R2 versus same perasset historical control",
+      "diagnostic OOS_R2 versus zero forecast",
+      "RankIC",
+      "bias",
+      "runtime"
+    ],
+    "residual": [
+      "residual MSE",
+      "MAE",
+      "residual OOS_R2 versus residual historical-mean control",
+      "RankIC"
+    ],
+    "no_cross_target_MSE_ranking": true,
+    "zero_reference_limit": "Ordinary analytical return versus zero, not excess return net of RF; not directly equivalent to the excess-return literature denominator."
+  },
+  "bootstrap": {
+    "method": "circular blocks of paired monthly MSE, not individual asset rows",
+    "block_months": 6,
+    "resamples": 2000,
+    "seed": 20261117,
+    "CI": 0.95,
+    "contrasts": "Every raw method including two residual-to-raw reconstructions versus raw historical; two residual methods versus residual historical. Pooled control separately versus historical.",
+    "multiplicity": "Unadjusted exploratory intervals, not independent confirmatory discoveries"
+  },
+  "budget": {
+    "raw_fits": 30,
+    "residual_fits": 10,
+    "max_total_fits": 40,
+    "max_wall_seconds": 1800,
+    "threads": 2,
+    "seed": 20261117,
+    "hyperparameter_trials": 0
+  },
+  "limits": [
+    "Retrospective2021cohort and provisional source/security mappings.",
+    "2017-2021already inspected and reused as development period.",
+    "No2022-2025inputs/outcomes used; full snapshot locally accessible, not unknown protected test.",
+    "Analytical price-return forecast, not executable portfolio or annual-risk result.",
+    "Nine values and their missingness are a combined information packet; no causal attribution to individual fundamental ratios.",
+    "Six fixed model configurations do not represent exhaustive optimization of each family.",
+    "Failed fits/nonfinite predictions stop the run; convergence warnings retained without extra attempts."
+  ],
+  "revision": {
+    "reason": "Ridge n_iter_=None caused telemetry TypeError after first model.fit and before predictions or evaluation. Guard fixed without changing models, data, targets or metrics.",
+    "previous_run": "runs/model_families_20261117/run01",
+    "failed_telemetry_fits": 1,
+    "new_valid_fit_budget": 40,
+    "aggregate_estimator_fits_including_failure": 41,
+    "outcome_metrics_seen_before_revision": false
+  }
+}

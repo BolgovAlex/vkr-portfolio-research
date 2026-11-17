@@ -1,0 +1,36 @@
+{
+  "scope": "Objective identity/event/source diagnostics, not deletion based on model performance",
+  "cases": [
+    {
+      "symbol": "BHF",
+      "status": "confirmed_pre_regular_history_unsupported",
+      "primary_url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-155",
+      "read": "NasdaqJuly11,2017 alert: BHFWV anticipatedJuly17, BHF regularwayAugust7; source10-K also confirms actualAugust7 regularway start",
+      "supporting_url": "https://www.sec.gov/Archives/edgar/data/1685040/000116760918000005/brighthouse-12312017x10k.htm",
+      "regular_way_from": "2017-08-07",
+      "decision": "Do not use pre2017-08-07 source history as BHFregular-way features. A future admitted reconstruction must reset feature warmup from validated beginning, not reuse preceding cents series. Remaining source identity still quarantined."
+    },
+    {
+      "symbol": "ADCT",
+      "status": "no_membership_price_overlap_and_current_issuer_IPO2020",
+      "primary_url": "https://ir.adctherapeutics.com/2020-05-14-ADC-Therapeutics-Announces-Pricing-of-Upsized-Initial-Public-Offering",
+      "read": "May14,2020 issuer IPO pricing release; SEC2021 annual report states IPOonNYSEinMay2020",
+      "supporting_url": "https://www.sec.gov/Archives/edgar/data/1771910/000177191022000004/adc-20211231.htm",
+      "decision": "Historical registry interval ends2007, recoveredsource begins2020. Exact string cannot recover that historical member; no automatic issuer correspondence."
+    },
+    {
+      "symbol": "AIV",
+      "status": "unexplained_adjusted_price_drop_quarantined",
+      "primary_url": "https://www.aimco.com/aimco-reports-year-end-2020-results/",
+      "read": "2020results opening separation paragraph: actual separationDecember15,2020",
+      "decision": "The recovered adjusted ratio0.09685onJuly6,2020 cannot be attributed to the December15 separation just because a spin-off exists. Needs independent source reconstruction; no ad-hoc10x correction."
+    },
+    {
+      "symbol": "ANTM",
+      "status": "registry_uses_retrospective_symbol_label",
+      "primary_url": "https://www.miaxglobal.com/sites/default/files/alert-files/WLP_NameSymbol_change_ANTM.pdf",
+      "read": "OCCmemo35702 November24,2014: underlyingWLP→ANTMeffectiveDecember3,2014",
+      "decision": "Registry labelANTMextendsbefore2014. It is an issuer-lineage label in those dates, not literal contemporaneous stock symbol. New monthly crosswalk explicitly usesWLPbeforeDecember3,2014."
+    }
+  ]
+}

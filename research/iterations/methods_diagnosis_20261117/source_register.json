@@ -1,0 +1,100 @@
+{
+  "id": "methods-diagnosis-s01-20261117",
+  "checked_on": "2026-11-17",
+  "scope": "Primary-source method reading for falsifiable hypotheses; no model fits or claimed reproduction",
+  "sources": [
+    {
+      "id": "GKX2020",
+      "title": "Gu, Kelly, Xiu. Empirical Asset Pricing via Machine Learning",
+      "url": "https://dachxiu.chicagobooth.edu/download/ML.pdf",
+      "version": "RFS33(5),2020,doi10.1093/rfs/hhaa009; author-hosted published PDF",
+      "status": "прочитан метод",
+      "read_sections": ["1.3 penalized regression", "1.7 selected neural-network regularization paragraphs, PDFpp22-23", "1.8 performance evaluation, PDFpp23-24", "2.1 data, PDFpp25-26"],
+      "findings": ["Outcome is conditional excess return", "Individual-return R2 benchmark is zero excess forecast, not an individual historical mean", "Nonlinear methods, regularization and data breadth must be distinguished"],
+      "limit": "Selected method sections read; no complete reproduction. Reported R2 is not numerically comparable to the present raw-return historical-control R2.",
+      "access_note": "Publisher URL failed; author-hosted PDF read successfully"
+    },
+    {
+      "id": "Peterson2018",
+      "title": "Kelly's Criterion in Portfolio Optimization: A Decoupled Problem",
+      "url": "https://arxiv.org/pdf/1710.00431v2",
+      "version": "arXiv1710.00431v2,2018-02-17",
+      "status": "прочитан метод",
+      "read_sections": ["section2, PDFpp3-6, selected derivation and equations9-11", "section3 introductory setup"],
+      "findings": ["Coupled and decoupled functions are distinct", "Marginal reduction simplifies the decoupled problem"],
+      "limit": "No optimization reproduction; not adopted as equivalent to joint portfolio log-wealth.",
+      "access_note": "HTML version unavailable; PDF text read"
+    },
+    {
+      "id": "CartaConversano2020",
+      "title": "Practical Implementation of the Kelly Criterion: Optimal Growth Rate, Number of Trades, and Rebalancing Frequency for Equity Portfolios",
+      "url": "https://www.frontiersin.org/journals/applied-mathematics-and-statistics/articles/10.3389/fams.2020.577050/full",
+      "version": "Frontiers2020,doi10.3389/fams.2020.577050",
+      "status": "прочитан метод",
+      "read_sections": ["3.2.1 single-equity implementation and cost assumptions", "3.2.2 sample construction", "3.2.3 rolling monthly experiment,24-monthlookback"],
+      "findings": ["Single-equity and portfolio experiments use distinct setups", "Rolling42-equitycomparison uses2007-2018monthlyreturns and24-monthlookback"],
+      "limit": "No full reproduction, no numerical table re-analysis; missing-value selection and execution assumptions differ from this project."
+    },
+    {
+      "id": "ChenMcCoy2023",
+      "title": "Missing Values Handling for Machine Learning Portfolios",
+      "url": "https://arxiv.org/html/2207.13071v5",
+      "version": "arXiv2207.13071v5,2023-11-28",
+      "status": "прочитан метод",
+      "read_sections": ["3.1 preprocessing", "3.3 simple mean imputation", "5.2 return-forecasting families", "5.3 out-of-sample and tuning"],
+      "findings": ["Imputation and return forecasting are separate experimental axes", "Annual re-estimation/tuning and sorting are explicit", "Predictor-month transformation defines what zero imputation means"],
+      "limit": "No reproduction. Their imputation findings and long-short results are not transferred to our five ratios or their missing indicators."
+    },
+    {
+      "id": "ChenZimmermann2021",
+      "title": "Open Source Cross-Sectional Asset Pricing",
+      "url": "https://www.federalreserve.gov/econres/feds/open-source-cross-sectional-asset-pricing.htm",
+      "version": "FEDS2021.037; published2022version is distinct",
+      "status": "прочитана аннотация",
+      "read_sections": ["abstract and data/code links"],
+      "findings": ["Provides a reproduction-oriented predictor/data catalog"],
+      "limit": "Full paper method not read in this review; predictor existence does not establish price join, vintage correctness or out-of-sample benefit here."
+    },
+    {
+      "id": "StackingDocs172",
+      "title": "scikit-learn StackingRegressor documentation",
+      "url": "https://scikit-learn.org/1.7/modules/generated/sklearn.ensemble.StackingRegressor.html",
+      "version": "1.7.2",
+      "status": "прочитан метод",
+      "read_sections": ["description", "cv parameter and prefit warning, lines623-666"],
+      "findings": ["Final estimator uses cross-validated base predictions", "DefaultKFoldwithshuffleFalse is not a causal expanding-time evaluation"],
+      "limit": "API method inspected, not an implemented temporal stacker in this project."
+    },
+    {
+      "id": "ArchDocs720",
+      "title": "arch Forecasting documentation",
+      "url": "https://arch.readthedocs.io/en/latest/univariate/forecasting.html",
+      "version": "Rendered documentation7.2.0 on2026-11-17",
+      "status": "прочитан метод",
+      "read_sections": ["Analytical Forecasts", "Simulation Forecasts", "Forecasting Options", "Understanding Forecast Output"],
+      "findings": ["Conditional mean and variance forecasts are distinct outputs", "Multiple-step forecasting may require analytical recursion or simulated/bootstrap paths"],
+      "limit": "No ARCH/GARCH fit performed; a univariate variance forecast does not establish joint adaptive annual VaR."
+    },
+    {
+      "id": "BatesGranger1969",
+      "title": "The Combination of Forecasts",
+      "url": "https://doi.org/10.1057/jors.1969.103",
+      "version": "Journalarticle1969; publisheronline2017 record",
+      "status": "прочитана аннотация",
+      "read_sections": ["publisherabstract"],
+      "findings": ["Past forecast errors can determine combination weights"],
+      "limit": "Full method not read; no claim of automatic superiority or reproduced weights."
+    },
+    {
+      "id": "Engle2003Lecture",
+      "title": "Risk and Volatility: Econometric Models and Financial Practice",
+      "url": "https://www.nobelprize.org/uploads/2018/06/engle-lecture.pdf",
+      "version": "Nobellecture2003",
+      "status": "найден",
+      "read_sections": [],
+      "limit": "PDF returned403 in this session. No method-reading or reproduction status assigned. Risk-method notes rely on the separately read primary arch documentation."
+    }
+  ],
+  "models_fitted": 0,
+  "paper_methods_reproduced": []
+}

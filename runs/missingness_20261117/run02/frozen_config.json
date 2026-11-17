@@ -1,0 +1,30 @@
+{
+  "id": "missingness-ablation-20261117-r2",
+  "status": "accepted_before_fit",
+  "fixed_models": {
+    "ridge_alpha": 10000,
+    "hgb_leaves": 7
+  },
+  "reference_config": "research/iterations/fund_models_20261117/protocol.json",
+  "reference_config_sha256": "91f8b043996521fd686c22a7fa47e5ae0974c185b862fd100ffc7cc9391979e8",
+  "reference_code_sha256": "823fc5c1bcf21877b7e1bdd09118473dc7cee02545b7e64269e37a9fd6473a70",
+  "prior_predictions": "runs/fund_models_20261117/run01/predictions.csv.gz",
+  "prior_predictions_sha256": "4c5cf7548ef20a01ec81605ca1096f0c9f59c66ada2bccfe6ccf7184d62d3508",
+  "objective": "Separate predictive information of five feature availability indicators from values+indicators on identical market support.",
+  "fit_budget": 10,
+  "seed": 20261117,
+  "models": "2 fixed families*5 annual fits, no parameter search",
+  "data_period": "Same2007-2021input,2017-2021Novdevelopmentreuse; no2022+ outcomes",
+  "masks": "Known at own signal after original filed/availability/freshness gate; no future presence or row filtering",
+  "comparison": "market vs market+five missing flags vs previously frozen market+five values/indicators; same emitted rows and common known labels",
+  "decomposition": "Descriptive equal-date MSE=mean-error-squared + within-date error variance; no extra fits or selection.",
+  "risk_proxy": "Within-date Spearman of trailing daily volatility63 and absolute next-month return, descriptive proxy, not realized volatility forecast.",
+  "accepted_at": "2026-11-17T16:24:57.390073+00:00",
+  "revision": {
+    "reason": "Reference model_imports initialization was omitted; first run stopped before estimator or preprocessing fit. Add initialization and a fresh output runid. No scientific changes or outcome metrics.",
+    "failed_run": "runs/missingness_20261117/run01",
+    "failed_attempt_count": 1,
+    "actual_estimators_fitted_in_failed_run": 0,
+    "valid_fit_budget": 10
+  }
+}
