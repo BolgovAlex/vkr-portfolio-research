@@ -1,0 +1,173 @@
+{
+  "checked_on": "2026-11-12",
+  "quality_audit": "../.research_work/data_audit/quality_audit.json",
+  "manifests": [
+    "../.research_work/data_audit/access_manifest.json",
+    "../.research_work/data_audit/extended_access_manifest.json"
+  ],
+  "institutional": {
+    "hse": "https://tes.hse.ru/databases",
+    "wind_request": "https://economics.hse.ru/polls/991598718.html",
+    "status": "публичная запись о доступе и ссылка на форму найдены; пользовательский доступ и нужная выгрузка не проверены"
+  },
+  "failed_probes": [
+    {
+      "provider": "Stooq",
+      "result": "вместо CSV вернулся HTML с проверкой JavaScript"
+    },
+    {
+      "provider": "FRED exploratory graph URL",
+      "result": "тайм-аут; корректный CSV-экспорт в этой проверке не подтвержден, используется скачанный RF French"
+    }
+  ],
+  "validation_limits": [
+    "нет полного независимого сопоставления с котировками эмитентов",
+    "нет полной истории закрытых ETF или выбывших акций",
+    "нет bid/ask и фактических торговых издержек",
+    "права публичного распространения исходных данных не подтверждены; в публичный репозиторий сначала выносить код и инструкции, не сырые данные"
+  ],
+  "available_etf_snapshot": {
+    "provider": "Yahoo Finance chart endpoint",
+    "tickers": [
+      "SPY",
+      "IWM",
+      "QQQ",
+      "EFA",
+      "EEM",
+      "IEF",
+      "TLT",
+      "TIP",
+      "LQD",
+      "GLD",
+      "VNQ",
+      "DBC"
+    ],
+    "start": "2007-01-03",
+    "end": "2025-12-31",
+    "rows_per_ticker": 4780,
+    "rows_total": 57360,
+    "currency": "USD",
+    "fields": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "adjclose"
+    ],
+    "events": [
+      "dividends",
+      "splits"
+    ],
+    "status": "скачано и проверено на базовом уровне; не готовый исследовательский panel с подтвержденной исторической доступностью"
+  },
+  "available_industry_snapshot": {
+    "provider": "Kenneth R. French Data Library",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+    "blocks": [
+      {
+        "dataset": "french_12_monthly",
+        "block": "value weighted returns",
+        "rows": 1203,
+        "columns": [
+          "NoDur",
+          "Durbl",
+          "Manuf",
+          "Enrgy",
+          "Chems",
+          "BusEq",
+          "Telcm",
+          "Utils",
+          "Shops",
+          "Hlth",
+          "Money",
+          "Other"
+        ],
+        "first_date": "192607",
+        "last_date": "202609",
+        "duplicate_dates": 0,
+        "missing_sentinels": 0,
+        "units": "percent, divide by 100 before portfolio arithmetic",
+        "selected_2007_2025_rows": 228
+      },
+      {
+        "dataset": "french_12_daily",
+        "block": "value weighted returns",
+        "rows": 26338,
+        "columns": [
+          "NoDur",
+          "Durbl",
+          "Manuf",
+          "Enrgy",
+          "Chems",
+          "BusEq",
+          "Telcm",
+          "Utils",
+          "Shops",
+          "Hlth",
+          "Money",
+          "Other"
+        ],
+        "first_date": "19260701",
+        "last_date": "20260930",
+        "duplicate_dates": 0,
+        "missing_sentinels": 0,
+        "units": "percent, divide by 100 before portfolio arithmetic",
+        "selected_2007_2025_rows": 4780
+      },
+      {
+        "dataset": "french_factors_monthly",
+        "block": "factors and RF",
+        "rows": 1203,
+        "columns": [
+          "Mkt-RF",
+          "SMB",
+          "HML",
+          "RF"
+        ],
+        "first_date": "192607",
+        "last_date": "202609",
+        "duplicate_dates": 0,
+        "missing_sentinels": 0,
+        "units": "percent, divide by 100 before portfolio arithmetic",
+        "selected_2007_2025_rows": 228
+      },
+      {
+        "dataset": "french_factors_daily",
+        "block": "factors and RF",
+        "rows": 26338,
+        "columns": [
+          "Mkt-RF",
+          "SMB",
+          "HML",
+          "RF"
+        ],
+        "first_date": "19260701",
+        "last_date": "20260930",
+        "duplicate_dates": 0,
+        "missing_sentinels": 0,
+        "units": "percent, divide by 100 before portfolio arithmetic",
+        "selected_2007_2025_rows": 4780
+      }
+    ],
+    "status": "скачано; первые блоки выделены и сверены с оригинальными архивами",
+    "units": "проценты; перед расчетом делить на 100"
+  },
+  "current_research_priority": "Отдельные акции; индексные ETF только дополнительная небольшая доля. Ранее скачанные наборы сохранены как вспомогательные.",
+  "primary_stock_panel_status": "Подготовлен первый фиксированный набор 12 акций США, 57360 дневных строк; полноценная историческая совокупность всего рынка с выбывшими компаниями еще не собрана.",
+  "stock_access_probe": "../.research_work/data_audit/stock_access_probe.json",
+  "stock_pilot": "../data/pilot_us_stocks/manifest.json",
+  "moex_event_cases": "../data/moex_event_cases/case_notes.json",
+  "expanded_audit": "../.research_work/stock_data_audit/stock_sources_audit.json",
+  "hse_evidence": "../.research_work/hse_stock_access.json",
+  "community_dataset_audit": "time_series_research.json",
+  "free_us_delisted_examples": "WBA: data/hf_stock_probe, последний положительный объем 27.08.2025; TWTR/ATVI: извлечены из FNSPID, история только до 02.07.2020. Неполный набор жизненных циклов.",
+  "received_package_review": "reviews/2026-11-13_package_review.json",
+  "event_semantics_warning": "Локальные AAPL/PFE проверены точечно: согласовать базу сплитов и дивидендов; PFE 1054:1000 не применять как обычный сплит. См. reviews/2026-11-13_package_evidence.json.",
+  "historical_sp500_candidate": {
+    "path": "../.research_work/sp500_intervals_received.csv",
+    "rows": 1262,
+    "status": "Получен CSV; полнота, постоянные ID и историческая доступность не установлены"
+  }
+}

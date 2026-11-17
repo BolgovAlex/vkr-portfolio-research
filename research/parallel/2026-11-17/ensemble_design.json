@@ -1,0 +1,255 @@
+{
+  "id": "ensemble-research-proposal-2026-11-17",
+  "created_on": "2026-11-17",
+  "status": "research_design_not_frozen_not_implemented",
+  "idea_origin": {
+    "ensemble_and_contextual_trust": "student_current_dialogue",
+    "restricted_ladder_and_time_protocol": "agent_proposal",
+    "novelty": "not_established"
+  },
+  "not_done": [
+    "training",
+    "hyperparameter_search",
+    "2022-2025_strategy_evaluation",
+    "portfolio_implementation",
+    "empirical_ensemble_advantage"
+  ],
+  "terminology": {
+    "stacking": "A meta-model combines prior out-of-sample base predictions.",
+    "learned_convex_blend": "A restricted linear stacking model with nonnegative constant weights summing to one.",
+    "conditional_gate": "Input-dependent model weights based only on information available at the prediction time.",
+    "super_learner": "A named cross-validated ensemble framework; no universal finite-sample or market-profit guarantee."
+  },
+  "candidate_ladder": [
+    {
+      "level": 0,
+      "name": "historical_forecast",
+      "role": "required_control"
+    },
+    {
+      "level": 1,
+      "name": "individual_models",
+      "maximum_proposed_families": 3,
+      "families": [
+        "regularized_linear",
+        "shallow_gradient_boosting",
+        "optional_random_forest"
+      ],
+      "status": "library_and_grids_not_fixed"
+    },
+    {
+      "level": 2,
+      "name": "equal_mean",
+      "role": "required_control_for_learned_combination"
+    },
+    {
+      "level": 3,
+      "name": "convex_regularized_blend",
+      "constraints": [
+        "a_m >= 0",
+        "sum_m a_m = 1"
+      ],
+      "penalty": "tau * ||a - uniform||^2",
+      "loss": "mean_date mean_asset (target - prediction)^2",
+      "tau": null
+    },
+    {
+      "level": 4,
+      "name": "regularized_linear_stacker",
+      "inputs": "base OOF predictions only at first",
+      "intercept": "candidate",
+      "status": "optional_if_budget_supports"
+    },
+    {
+      "level": 5,
+      "name": "conditional_mixture",
+      "gate": "softmax of small predefined context",
+      "context_candidates": [
+        "past_market_volatility",
+        "age_of_available_fundamental_report",
+        "historically_available_sector_if_verified"
+      ],
+      "status": "optional_research_extension"
+    }
+  ],
+  "forecast_contract": {
+    "shared_target": "same numeric return target, asset key, prediction time and execution-to-execution horizon",
+    "portfolio_costs": "handled in the common portfolio accounting; not model-specific target definitions",
+    "rank_scores": "must be calibrated to expected-return scale using past data before use as Kelly mean",
+    "feature_ablation": [
+      "prices",
+      "prices_plus_fundamentals",
+      "separate_sector_addition"
+    ],
+    "comparison_support": "same assets and dates for the primary paired comparison; coverage effect reported separately"
+  },
+  "time_protocol": {
+    "split_unit": "unique signal dates, mapping all assets of a date to the same part",
+    "base_prediction_rule": "Every historical OOF prediction uses a fit and model selection that would have been available before that prediction.",
+    "feature_cutoff": "max(feature.available_at) <= signal_at; fit transformations use permitted history only",
+    "label_cutoff": "label_available_at < fit_at; unfinished or unpublished targets excluded",
+    "meta_training_rows": "past chronological OOF forecasts with prediction_time < meta_fit_at and label_available_at < meta_fit_at",
+    "warmup_prefix": "No causal OOF forecasts; never fill with in-sample fitted values.",
+    "tuning": "chronological inner splits for base parameters, ensemble parameters and any context; outer result not reused for inner selection",
+    "production_refit": "bases refit on allowed past; meta-model fit on stored earlier OOF forecasts; schedule fixed before final evaluation",
+    "gap": "derive from actual label intervals and availability; one row or one month is not automatically sufficient",
+    "final_period": "no model, ensemble or context selection using 2022-2025 in this task; prior full data access must be disclosed"
+  },
+  "required_oof_columns": [
+    "instrument_id",
+    "signal_at",
+    "prediction_at",
+    "fit_at",
+    "feature_available_at_max",
+    "label_start",
+    "label_end",
+    "label_available_at",
+    "model_id",
+    "model_version",
+    "training_start",
+    "training_end",
+    "prediction",
+    "target_when_available"
+  ],
+  "sklearn_check": {
+    "documentation_version": "1.9.1",
+    "checked_on": "2026-11-17",
+    "StackingRegressor": "uses cross_val_predict for meta training; ordinary KFold without shuffle is not time-causal",
+    "prefit": "same-data base predictions for meta training risk severe overfitting",
+    "TimeSeriesSplit": "initial train prefix is not in any test fold; split rows need explicit mapping from dates for stock panels",
+    "cross_val_predict": "requires concatenated test indices to be a permutation of every input sample",
+    "source_commit": "afe5bcd80ce17fd8ca88c33beb17534bd36423bc",
+    "source_lines": "1118-1123",
+    "recommended_construction": "explicit chronological OOF table, rather than an unverified drop-in StackingRegressor",
+    "runtime_test_performed": false
+  },
+  "diversity_diagnostics": [
+    "OOF error correlation by date and cross-section",
+    "common-sign fraction",
+    "forecast support",
+    "blend weight stability",
+    "gate weight concentration",
+    "neighboring-configuration sensitivity"
+  ],
+  "annual_var_contract": {
+    "must_reproduce": [
+      "base-model refit schedule",
+      "meta-model update schedule",
+      "gate update schedule",
+      "available historical prefixes",
+      "completed labels",
+      "feature updates",
+      "portfolio trades and costs"
+    ],
+    "forbidden": "fitting base/meta/gate weights on the full pre-generated future path",
+    "fixed_model_variant": "valid only as a separately specified policy, applied identically in historical and scenario evaluations",
+    "fundamentals": "joint report arrival/value model or an explicitly fixed-fundamental policy; frozen reports only in VaR are an approximation if history updates them",
+    "valuation_ratios": "E/P and B/P can change as simulated price changes even with frozen accounting facts",
+    "runtime": "measure full ensemble-policy path before fixing simulation size; no budget or path count selected here"
+  },
+  "acceptance_checks": [
+    "All OOF fit, feature and label times can be audited.",
+    "Changing future data does not change earlier forecasts, weights or decisions.",
+    "Primary comparison has identical assets, dates, information, trading, costs and risk rules.",
+    "Learned mixture compared to best individual and equal average; gate compared to constant weights.",
+    "All candidate configurations and failed attempts recorded.",
+    "Selection on development, fixed final evaluation; inconclusive difference can produce no reliable ensemble advantage.",
+    "Annual policy simulation matches actual feature/model updates or approximation scope is measured and disclosed."
+  ],
+  "sources": [
+    {
+      "id": "W92",
+      "title": "Wolpert (1992), Stacked Generalization",
+      "url": "https://doi.org/10.1016/S0893-6080(05)80023-1",
+      "read_copy": "https://cafri-labs.github.io/lab-manual/papers/wolpert1992.pdf",
+      "version": "Neural Networks 5(2), 241-259, 1992",
+      "sections_read": [
+        "2.2",
+        "2.3",
+        "2.4",
+        "selected parts of 4.2"
+      ],
+      "status": "прочитан метод",
+      "limit": "No reproduction; chronology and panel adaptation are our proposal."
+    },
+    {
+      "id": "BG69",
+      "title": "Bates and Granger (1969), The Combination of Forecasts",
+      "url": "https://doi.org/10.1057/jors.1969.103",
+      "version": "Journal of the Operational Research Society 20(4), 451-468",
+      "sections_read": [
+        "publisher abstract"
+      ],
+      "status": "прочитана аннотация",
+      "limit": "Full estimator derivation and empirical results not reproduced."
+    },
+    {
+      "id": "SL07",
+      "title": "van der Laan, Polley and Hubbard (2007), Super Learner",
+      "url": "https://biostats.bepress.com/ucbbiostat/paper222/",
+      "doi": "https://doi.org/10.2202/1544-6115.1309",
+      "version": "Berkeley Working Paper 222, July 2007; journal record September 2007",
+      "sections_read": [
+        "author-repository abstract",
+        "journal abstract record"
+      ],
+      "status": "прочитана аннотация",
+      "limit": "Oracle assumptions not checked for our dependent panel."
+    },
+    {
+      "id": "MOE91",
+      "title": "Jacobs, Jordan, Nowlan and Hinton (1991), Adaptive Mixtures of Local Experts",
+      "url": "https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf",
+      "doi": "https://doi.org/10.1162/NECO.1991.3.1.79",
+      "version": "Neural Computation 3, 79-87, 1991",
+      "sections_read": [
+        "1",
+        "2",
+        "equations 1.1-1.5",
+        "gating architecture"
+      ],
+      "status": "прочитан метод",
+      "limit": "Original application is vowel discrimination, not asset-return or portfolio evidence."
+    },
+    {
+      "id": "SKSTACK",
+      "title": "scikit-learn StackingRegressor",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingRegressor.html",
+      "version": "1.9.1 documentation accessed 2026-11-17",
+      "sections_read": [
+        "method description",
+        "cv",
+        "prefit",
+        "passthrough"
+      ],
+      "status": "прочитан метод",
+      "limit": "Docs and code checked, implementation not run."
+    },
+    {
+      "id": "SKCV",
+      "title": "scikit-learn cross_val_predict",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.cross_val_predict.html",
+      "source_url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/afe5bcd80ce17fd8ca88c33beb17534bd36423bc/sklearn/model_selection/_validation.py",
+      "version": "1.9.1 documentation and source commit afe5bcd80ce17fd8ca88c33beb17534bd36423bc",
+      "sections_read": [
+        "description of test coverage",
+        "source lines 1118-1123"
+      ],
+      "status": "прочитан метод",
+      "limit": "Not a runtime reproduction."
+    },
+    {
+      "id": "SKTIME",
+      "title": "scikit-learn TimeSeriesSplit",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+      "version": "1.9.1 documentation accessed 2026-11-17",
+      "sections_read": [
+        "definition",
+        "gap",
+        "examples"
+      ],
+      "status": "прочитан метод",
+      "limit": "Stock-panel date and label rules are additional project requirements."
+    }
+  ]
+}

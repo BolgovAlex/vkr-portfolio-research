@@ -1,0 +1,23 @@
+{
+  "id": "metrics-label-availability-review-2026-11-17",
+  "date": "2026-11-17",
+  "reviewer_role": "ensemble_research",
+  "status": "resolved_in_proposal",
+  "finding": "Ending a label interval does not establish availability of the exact version used for fitting.",
+  "changed_locations": [
+    "metrics_and_selection.json:/comparison_contract/dates",
+    "metrics_and_selection.json:/selection_protocol/1",
+    "metrics_and_selection.md:rule-of-selection step 2"
+  ],
+  "resolution": "All fitted components now require label_end < fit_at and label_available_at < fit_at; observation features must be available at their own signal_at. Label source/version/availability are preserved. Final dev refit uses the same restrictions before the first final decision and excludes unfinished tail labels or later revisions.",
+  "static_checks": {
+    "json_change_scope_exactly_two_paths": true,
+    "markdown_change_scope_exactly_step_2": true,
+    "both_label_time_filters_present": true,
+    "feature_signal_time_filter_present": true,
+    "label_version_preservation_required": true,
+    "final_dev_refit_future_exclusion_explicit": true,
+    "json_parse_valid": true
+  },
+  "scope": "Specification correction only. No models were trained and no experimental or portfolio runs were performed; runtime causality is not claimed as verified."
+}

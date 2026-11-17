@@ -1,0 +1,74 @@
+{
+  "run_id": "fundamentals-data-audit-20261117-01",
+  "status": "completed_descriptive_audit",
+  "question_id": "R1/R3",
+  "reason_for_run": "Проверить реальное содержимое фундаментальных архивов перед ML-исследованием и бэктестом",
+  "stage": "descriptive_research_not_strategy_experiment",
+  "protocol_id": "research-program-2026-11-17-r1",
+  "code_version_or_hash": "5959a0abd7b3989b4d6c96acb84c5d957cf75a205773ab614de827dac22b9581",
+  "input_hashes": {
+    "VKR_CVM_DFP_2010_2026.zip": "ba059e8fd5e85e39663b65760392ca8177ba4bd6cb90f8f982ccaceaf46097b1",
+    "VKR_CVM_ITR_2011_2026.zip": "9ea915d7f6e9fa25a459a7ab2808815921c56ae04c52d2f2ef1429b73bb23114"
+  },
+  "data_period": "DFP 2010,2015,2020; ITR 2011,2015,2020. Метаданные архивов 2010-2026; версии фактов могут быть позднее отчетного года.",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "financial_probes": {
+      "DFP": [
+        2010,
+        2015,
+        2020
+      ],
+      "ITR": [
+        2011,
+        2015,
+        2020
+      ]
+    },
+    "forms": [
+      "BPA_con",
+      "BPP_con",
+      "DRE_con",
+      "DFC_MI_con"
+    ],
+    "python": "3.10.11",
+    "model_training": false,
+    "strategy_evaluation": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": "2026-11-17T13:54:42.417766+00:00",
+  "outputs": [
+    "research/audits/2026-11-17_fundamentals/cvm_fundamental_suitability.json"
+  ],
+  "metrics": {
+    "archive_inventory": {
+      "annual_archives": 33,
+      "csv_members": 608,
+      "uncompressed_bytes": 15574447771,
+      "metadata_rows": 49908,
+      "distinct_metadata_cnpj": 1225
+    },
+    "financial_rows_read": 2335107
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "основной исполнитель; предметная проверка делегирована отдельно",
+    "checks": [
+      "сопоставление с исходным манифестом",
+      "числовые примеры версий и длительностей потоков"
+    ],
+    "evidence": [
+      "research/audits/2026-11-17_fundamentals/cvm_fundamental_suitability.json"
+    ],
+    "unresolved": [
+      "Full 67-million-row financial recount not performed; all metadata and six selected annual archives were inspected.",
+      "CNPJ is a legal entity, not a mapped tradable share. No price linkage is established here.",
+      "Sample account codes are coverage probes, not a universally approved cross-sector semantic mapping.",
+      "Metadata publication dates may be day-only and numeric archives can contain later revisions.",
+      "No model, feature selection or market backtest was run. Financial probes precede 2022."
+    ]
+  },
+  "student_decision": "приоритет фундаментального исследования по прямому указанию студента; выбор модели не сделан",
+  "supersedes": null
+}

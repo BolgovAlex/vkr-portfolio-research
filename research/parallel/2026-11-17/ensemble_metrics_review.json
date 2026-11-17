@@ -1,0 +1,135 @@
+{
+  "id": "ensemble-metrics-document-review-2026-11-17",
+  "reviewer_role": "ensemble research agent performing a separate document review",
+  "date": "2026-11-17",
+  "scope": "Cross-document research protocol review, not independent certification, code verification, data admission or G1 approval",
+  "reviewed_snapshot": [
+    {
+      "path": "research/parallel/2026-11-17/metrics_and_selection.md",
+      "sha256": "51c6d72b574057dd6264bab24244833bbc56c01c1c1fb3cf44b9a3046aa55d18"
+    },
+    {
+      "path": "research/parallel/2026-11-17/metrics_and_selection.json",
+      "sha256": "1164016f947b1a5741bb762a5f5a514b3f9ff123f372fd91e7cc9269bc2e493d"
+    },
+    {
+      "path": "research/research_program.json",
+      "sha256": "21fbc4b29e960cf0fabff3fcf4b4e0d56d36a5d5f5431da9374d327dcfc5534e"
+    },
+    {
+      "path": "research/acceptance_criteria.md",
+      "sha256": "a0172c69670c6d7825d0961b04633cf111845ede64d6107c33d3fcf1e4629d7e"
+    }
+  ],
+  "status": "one_consistency_gap_found",
+  "checks": [
+    {
+      "topic": "winner selection",
+      "result": "pass",
+      "evidence": [
+        "metrics_and_selection.md: Правило выбора и вывода, steps 3 and 5",
+        "metrics_and_selection.json:/selection_protocol/3",
+        "metrics_and_selection.json:/selection_protocol/4"
+      ],
+      "conclusion": "Development winner is selected before final outcomes; final assessment does not trigger reselection."
+    },
+    {
+      "topic": "common comparison support",
+      "result": "pass",
+      "evidence": [
+        "metrics_and_selection.json:/comparison_contract",
+        "acceptance_criteria.md: Данные для бэктеста and Честный исторический тест"
+      ],
+      "conclusion": "Same point-in-time asset/date support, costs and risk policy; coverage loss separated from fundamental information effect."
+    },
+    {
+      "topic": "time OOF and meta learning",
+      "result": "pass_with_finding",
+      "evidence": [
+        "metrics_and_selection.md: Метрики прогноза, paragraph on sequential base predictions",
+        "research_program.json:/steps/4/acceptance",
+        "ensemble_design.json:/time_protocol"
+      ],
+      "conclusion": "Chronological OOF is required. The compact metrics contract should also explicitly require target availability before fitting."
+    },
+    {
+      "topic": "fundamental feature ablation",
+      "result": "pass",
+      "evidence": [
+        "metrics_and_selection.json:/comparison_contract/forecast_ablation",
+        "metrics_and_selection.md: Общие обозначения и сопоставимость",
+        "research_program.json:/steps/2/acceptance",
+        "research_program.json:/steps/4/acceptance"
+      ],
+      "conclusion": "Fundamental information is tested on common historical support; no advance claim that it must outperform."
+    },
+    {
+      "topic": "adaptive annual VaR",
+      "result": "pass",
+      "evidence": [
+        "metrics_and_selection.json:/metrics[id=R01]/limits",
+        "metrics_and_selection.md: final paragraph in Метрики портфеля, риска и исполнения",
+        "research_program.json:/steps/5/acceptance",
+        "acceptance_criteria.md: Риск адаптивной стратегии"
+      ],
+      "conclusion": "Full policy reproduces available features, model/ensemble updates, trades and events; freezing fundamental facts only in VaR is marked as an approximation."
+    },
+    {
+      "topic": "uncertainty and repeated attempts",
+      "result": "pass",
+      "evidence": [
+        "metrics_and_selection.json:/uncertainty_proposal/scope",
+        "metrics_and_selection.json:/multiple_testing",
+        "metrics_and_selection.json:/metrics[id=M01]"
+      ],
+      "conclusion": "Paired temporal blocks do not fully account for model selection; attempts and secondary tests are recorded."
+    },
+    {
+      "topic": "scope and gates",
+      "result": "pass",
+      "evidence": [
+        "research_program.json:/question_status",
+        "research_program.json:/no_claims",
+        "acceptance_criteria.md: Что остается открытым"
+      ],
+      "conclusion": "No new trained winner, full PIT panel, approved contribution or closed G1 is claimed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "EMR01",
+      "priority": "P2",
+      "status": "open",
+      "title": "Согласовать доступность метки до обучения",
+      "locations": [
+        {
+          "file": "research/parallel/2026-11-17/metrics_and_selection.json",
+          "field": "/comparison_contract/dates",
+          "fragment": "labels end before decisions"
+        },
+        {
+          "file": "research/parallel/2026-11-17/metrics_and_selection.json",
+          "field": "/selection_protocol/1",
+          "fragment": "completed labels"
+        },
+        {
+          "file": "research/parallel/2026-11-17/metrics_and_selection.md",
+          "section": "Правило выбора и вывода, шаг 2",
+          "fragment": "label_end < decision_time"
+        }
+      ],
+      "risk": "Окончание периода метки не гарантирует, что конкретная используемая версия результата уже доступна к обучению. Если исполнитель ограничится кратким контрактом метрик, базовая модель, калибровка или метамодель могут получить еще не доступную метку.",
+      "existing_stronger_contract": "research/parallel/2026-11-17/ensemble_design.json:/time_protocol/label_cutoff and /meta_training_rows",
+      "recommendation": "Явно требовать label_available_at < fit_at <= signal_at для каждого базового, мета- и калибровочного обучения; label_end и available_at признаков проверять отдельно. Сохранить общий блок всех активов одной даты.",
+      "verification": "Документальная проверка наличия этого условия в кратком контракте метрик. Исполнение и причинный тест остаются будущей работой."
+    }
+  ],
+  "not_performed": [
+    "model fitting",
+    "outcome comparison",
+    "implementation tests",
+    "final-period evaluation",
+    "formal statistical proof"
+  ],
+  "gate_effect": "G1 and research/data admission gates remain open"
+}

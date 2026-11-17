@@ -1,0 +1,126 @@
+{
+  "id": "data-criteria-review-2026-11-17",
+  "date": "2026-11-17",
+  "role": "separate data/criteria review",
+  "verdict": "No claim of a completed backtest panel found; three wording clarifications and explicit G2 status are recommended before treating this as the acceptance register.",
+  "gate_status": {
+    "G1": "open",
+    "G2": "open",
+    "historical_backtest_admitted": false
+  },
+  "read_snapshots": [
+    {
+      "file": "research/acceptance_criteria.md",
+      "sha256": "a0172c69670c6d7825d0961b04633cf111845ede64d6107c33d3fcf1e4629d7e"
+    },
+    {
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "sha256": "f68c222bf8dcc4bec3afed83602fe9e86e72a0db6017b84fdc9be089ddd945f8"
+    },
+    {
+      "file": "research/research_program.json",
+      "sha256": "21fbc4b29e960cf0fabff3fcf4b4e0d56d36a5d5f5431da9374d327dcfc5534e"
+    },
+    {
+      "file": "research/data_access_policy.json",
+      "sha256": "715108739a830b2d5a9e1100a9148b6d2bfb90dcbe4f41fdae50e235ff52f150"
+    }
+  ],
+  "confirmed_correct": [
+    {
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "line": 7,
+      "conclusion": "1225 CNPJ explicitly called legal entities; number of tradable securities and price coverage not established."
+    },
+    {
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "line": 9,
+      "conclusion": "2335107 financial rows are a partial audit; full 67-million-row recount is not claimed."
+    },
+    {
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "line": 22,
+      "conclusion": "Late-version example does not claim every amount changed or initial amount is known."
+    },
+    {
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "line": 30,
+      "conclusion": "45-row sample and full Parquet metadata distinguished; full file not claimed downloaded; viewer revision limit disclosed."
+    },
+    {
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "line": 32,
+      "conclusion": "PERMNO linkage and original-vintage limits retained; WRDS excluded signals disclosed."
+    },
+    {
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "line": 61,
+      "conclusion": "Fundamentals frozen only in VaR are explicitly an approximation if historical policy updates them."
+    },
+    {
+      "file": "research/data_access_policy.json",
+      "line": 11,
+      "conclusion": "Removal of WIND follows student decision and is not called an official refusal."
+    },
+    {
+      "file": "research/data_access_policy.json",
+      "line": 16,
+      "conclusion": "Brazil described as a separate conditional research panel; no unverified B3 price path is promised."
+    }
+  ],
+  "findings": [
+    {
+      "id": "DCR01",
+      "priority": 2,
+      "file": "research/acceptance_criteria.md",
+      "start_line": 30,
+      "end_line": 30,
+      "issue": "The word control can be read as presence of five records rather than substantive portfolio accounting reconciliation. This does not close G2 on its own.",
+      "suggested_text": "Для G2 сохраняются ручные предметные сверки пяти доступных корпоративных событий либо всех, если их меньше: первичный источник, даты, база цен и количеств, состояние позиций/денег/требований до и после, ожидаемый результат и фактическая сверка. По возможности охватываются разные типы событий. Контрольные AAPL и PFE/VTRS обязательны. Пять проверок являются частью G2, а не всей его приемкой."
+    },
+    {
+      "id": "DCR02",
+      "priority": 2,
+      "file": "research/acceptance_criteria.md",
+      "start_line": 44,
+      "end_line": 45,
+      "related_location": {
+        "file": "research/research_program.json",
+        "line": 78,
+        "json_pointer": "/steps/5/acceptance"
+      },
+      "issue": "Yearly risk and adaptive replay are preserved, but fixed original capital C and endpoint T are not explicit in the summary acceptance contract. They must not be reset at each rebalance.",
+      "suggested_text": "В основном годовом режиме фиксируются исходный капитал C и конечная дата T. Потеря равна C минус капитал в T; промежуточная ребалансировка не переносит T и не заменяет C текущим NAV. Сценарии повторяют заданные обновления фундаментальных признаков, базовых моделей и метамодели, торговлю, события и расходы. Скользящий новый годовой горизонт, просадка и касание уровня - отдельные объекты."
+    },
+    {
+      "id": "DCR03",
+      "priority": 2,
+      "file": "research/fundamentals_research_2026-11-17.md",
+      "start_line": 30,
+      "end_line": 30,
+      "issue": "The sample is accurately called small, but its scope matters: it covers just two PERMNO and early months, not a cross-section demonstrating feature completeness.",
+      "suggested_text": "Образец охватывает два PERMNO за 198601-198803; он подтверждает доступ и схему. Полнота 209 признаков и охват основной исследовательской панели по нему не установлены."
+    },
+    {
+      "id": "DCR04",
+      "priority": 3,
+      "file": "research/research_program.json",
+      "start_line": 108,
+      "end_line": 115,
+      "json_pointer": "/no_claims",
+      "issue": "G1 is explicitly open, but whole G2 is not named in the no-claims register. R1/R2 outputs could otherwise be mistaken for complete data admission.",
+      "suggested_text": "не закрыт G2: общая панель цен, признаков, исторических ключей и событий еще не допущена"
+    }
+  ],
+  "b3_scope_note": {
+    "status": "No unsupported claim in the four reviewed files",
+    "supporting_report": "research/parallel/2026-11-17/backtest_data_readiness.md",
+    "required_if_added": "Any future B3 route must remain conditional on authorized acquisition/use, nominal-price semantics, actions and identity checks; no files downloaded in this review."
+  },
+  "review_limits": [
+    "Review of acceptance wording and bounded audit interpretation, not certification of all 67 million financial rows",
+    "No models trained or strategy results compared",
+    "No research gate closed",
+    "No other project files modified"
+  ]
+}

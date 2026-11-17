@@ -1,0 +1,303 @@
+{
+  "id": "backtest-data-readiness-2026-11-17",
+  "date": "2026-11-17",
+  "role": "Separate research verification, not external certification",
+  "decision_status": "proposals and observed checks; no thesis gate closed",
+  "market_backtest_ready": false,
+  "models_fitted": false,
+  "portfolio_engine_implemented": false,
+  "final_period_used_for_selection": false,
+  "cvm_independent_inventory": {
+    "inner_archives": 33,
+    "csv_members": 608,
+    "metadata_rows": 49908,
+    "distinct_metadata_cnpj": 1225,
+    "uncompressed_bytes": 15574447771
+  },
+  "cvm_financial_scope": {
+    "reported_rows_read_by_prior_audit": 2335107,
+    "prior_audit_counter_sum_checked": true,
+    "full_financial_rows_recounted_here": false,
+    "all_67m_financial_rows_recounted_here": false,
+    "point_checks": [
+      "DFP-2010 Banco do Brasil filing versions and current asset value",
+      "ITR-2020 Eletrobras same-period quarter/YTD revenue rows"
+    ],
+    "financial_years_selected_in_prior_audit": {
+      "DFP": [
+        2010,
+        2015,
+        2020
+      ],
+      "ITR": [
+        2011,
+        2015,
+        2020
+      ]
+    }
+  },
+  "openap_local_sample": {
+    "rows": 45,
+    "fields": 211,
+    "signals_excluding_ids": 209,
+    "unique_permno": 2,
+    "month_range": [
+      198601,
+      198803
+    ],
+    "nonmissing_counts": {
+      "BM": 10,
+      "Accruals": 0,
+      "AssetGrowth": 0,
+      "Mom12m": 14
+    },
+    "metadata_revision": "ad1dfba5a6d80c4ce53ce6b8127f5a949dda1e40",
+    "viewer_sample_separately_revision_pinned": false,
+    "full_predictors_parquet_downloaded": false,
+    "predictors_parquet_bytes_from_metadata": 1934347395
+  },
+  "required_inputs": [
+    {
+      "input": "historical_universe",
+      "available": "1209 ticker-string registry and candidate historical S&P membership intervals",
+      "remaining": "dated security identities and eligibility; failures/departures; constituent provenance",
+      "ready": false
+    },
+    {
+      "input": "issuer_security_identifiers",
+      "available": "pilot tickers, CVM CNPJ, sample PERMNO, individual MOEX ISIN",
+      "remaining": "date-valid issuer-security-provider crosswalk; class/reorganization rules",
+      "ready": false
+    },
+    {
+      "input": "daily_execution_prices",
+      "available": "12-stock US pilot and selected free provider samples",
+      "remaining": "panel-wide nominal OHLC verification; gaps; market calendar; executable timing",
+      "ready": false
+    },
+    {
+      "input": "delisting_terminal_outcomes",
+      "available": "selected US and MOEX historical cases",
+      "remaining": "full trade tails, payouts, conditional rights and availability dates",
+      "ready": false
+    },
+    {
+      "input": "corporate_actions",
+      "available": "provider events and control cases AAPL/PFE/VTRS",
+      "remaining": "canonical economic events, share/dollar basis, date and anti-double-count checks",
+      "ready": false
+    },
+    {
+      "input": "fundamental_versions",
+      "available": "large CVM raw set and OpenAP small sample/documentation",
+      "remaining": "as-of issuer facts, version-aware periods, scales and consolidation; US full panel",
+      "ready": false
+    },
+    {
+      "input": "valuation_ratios",
+      "available": "definitions and selected accounting fields",
+      "remaining": "date-valid shares/market caps and matching earnings/equity perimeter",
+      "ready": false
+    },
+    {
+      "input": "historical_sector",
+      "available": "current reference files and manual pilot groups",
+      "remaining": "historical classification or declared approximation",
+      "ready": false
+    },
+    {
+      "input": "cash_currency_costs",
+      "available": "French USD RF and proposed cost scenarios",
+      "remaining": "chosen units/convention; other-market rates/FX; execution-cost assumptions",
+      "ready": false
+    },
+    {
+      "input": "information_and_label_timing",
+      "available": "protocol requirements",
+      "remaining": "testable available_at, signal_at, execution_at and label_end across all inputs",
+      "ready": false
+    },
+    {
+      "input": "coverage_report",
+      "available": "partial source audits",
+      "remaining": "security-month-field/year/sector intersection; missingness and retention policy",
+      "ready": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "DATA01",
+      "severity": "material",
+      "fact": "Independent ZIP-directory/metadata recount matches 33 archives, 608 CSV, 49908 metadata rows, 1225 CNPJ, 15574447771 uncompressed bytes",
+      "action": "Preserve distinction between legal entities, securities and independent ML observations"
+    },
+    {
+      "id": "DATA02",
+      "severity": "material",
+      "fact": "Banco do Brasil 2010 numeric assets row uses v3 filed 2011-04-30; v1/v2 filed 2011-02-17",
+      "action": "Do not attach first filing date to every latest numeric record; unchanged first-version amount not established"
+    },
+    {
+      "id": "DATA03",
+      "severity": "material",
+      "fact": "Eletrobras 2020-06-30 ITR v1 code 3.01 appears for both Jan-Jun and Apr-Jun with ORDEM_EXERC ULTIMO",
+      "action": "Use exact flow duration in quarterly/TTM construction; same code and current-exercise flag are insufficient"
+    },
+    {
+      "id": "DATA04",
+      "severity": "material",
+      "fact": "OpenAP sample covers only two PERMNO and 45 rows; two inspected accounting features are fully null in this sample",
+      "action": "Do not claim broad feature completeness from this sample; measure pinned projected columns on a larger historical subset"
+    },
+    {
+      "id": "DATA05",
+      "severity": "blocking_for_openap_join",
+      "fact": "Historical public PERMNO-to-security/issuer bridge is not established",
+      "action": "Audit identities first; keep independent SEC feature construction as viable parallel US route"
+    },
+    {
+      "id": "DATA06",
+      "severity": "material",
+      "fact": "Monthly signals and author monthly return intervals require alignment with the thesis execution calendar",
+      "action": "Construct labels for actual allowed executions; signs and full-history transformations must not add future knowledge"
+    },
+    {
+      "id": "DATA07",
+      "severity": "material",
+      "fact": "B3 official page states limitations on automated collection; no B3 files obtained in this audit",
+      "action": "Treat CVM+B3 as conditional foreign backup until authorized acquisition/use and actions are checked"
+    },
+    {
+      "id": "DATA08",
+      "severity": "material",
+      "fact": "Fundamental refresh and ensemble state are inputs to the future adaptive strategy",
+      "action": "Specify joint future-variable model or a matching explicitly frozen policy; do not silently freeze only inside VaR"
+    }
+  ],
+  "main_route": {
+    "market": "US",
+    "plan": "Free prices/actions and version-aware SEC issuer facts; OpenAP extension conditional on historical PERMNO linkage; select actual universe/window from measured intersection before method performance",
+    "fallback_within_us": "Own SEC feature panel avoids requiring PERMNO for all data, but still needs dated ticker/security/CIK links"
+  },
+  "foreign_backup": {
+    "market": "Brazil",
+    "plan": "CVM accounting plus independently accepted B3 prices/actions",
+    "status": "conditional; prices not locally verified, acquisition/use conditions and events unresolved"
+  },
+  "additional_backup": {
+    "market": "Russia MOEX",
+    "status": "archive price cases present; full fundamentals/actions not complete; market switch requires substantive decision"
+  },
+  "primary_sources": [
+    {
+      "url": "https://www.openassetpricing.com/data/",
+      "type": "author_data_page",
+      "version": "2026.10 release; read 2026-11-17",
+      "sections_read": [
+        "Overview",
+        "Documentation"
+      ],
+      "status": "прочитан метод",
+      "limit": "Release/access documentation; no predictor performance reproduced"
+    },
+    {
+      "url": "https://www.openassetpricing.com/faq/",
+      "type": "author_method_faq",
+      "version": "live snapshot read 2026-11-17",
+      "sections_read": [
+        "annual accounting lag",
+        "signal sign",
+        "end-of-month convention",
+        "Cat.Data"
+      ],
+      "status": "прочитан метод",
+      "limit": "Publication conventions, not independent first-vintage verification"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "type": "regulator_data_documentation",
+      "version": "page updated 2026-11-16; read 2026-11-17",
+      "sections_read": [
+        "included financial forms",
+        "weekly resubmissions",
+        "historical repository"
+      ],
+      "status": "прочитан метод",
+      "limit": "Documents schema/source behavior; financial vintage audit is local and partial"
+    },
+    {
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "type": "regulator_api_documentation",
+      "version": "page reviewed 2025-04-08; read 2026-11-17",
+      "sections_read": [
+        "submissions",
+        "XBRL APIs",
+        "Company Facts",
+        "Frames",
+        "bulk data"
+      ],
+      "status": "прочитан метод",
+      "limit": "Free issuer facts do not establish historical security/PERMNO mapping"
+    },
+    {
+      "url": "https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/",
+      "type": "exchange_historical_data_page",
+      "version": "live page read 2026-11-17",
+      "sections_read": [
+        "data use notice",
+        "historical range",
+        "adjustment convention",
+        "included fields"
+      ],
+      "status": "прочитан метод",
+      "limit": "No B3 file downloaded; authorized acquisition/use conditions unresolved"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "research/audits/2026-11-17_fundamentals/cvm_fundamental_suitability.json",
+      "sha256": "fd70bbf3f29f53a512bebbc33fc544ea48990f91ebe8c0b6568a497b652ffcf9"
+    },
+    {
+      "path": "research/audits/2026-11-17_fundamentals/openap_readme.md",
+      "sha256": "a71b0f6fbe4259b4c0b1e77fe3a61a043ebd5ecb5d276c20d3f30cf92142a146"
+    },
+    {
+      "path": "research/audits/2026-11-17_fundamentals/openap_dataset_info.json",
+      "sha256": "f138f5472e7aef2f864e6d04c3be02e38cc172ba8e50ba1e90352761783bb02b"
+    },
+    {
+      "path": "research/audits/2026-11-17_fundamentals/openap_file_metadata.json",
+      "sha256": "aefe094ad6893b2653096085b069dc553432ef1ab4e25a8dae5d14a7caecf08b"
+    },
+    {
+      "path": "research/audits/2026-11-17_fundamentals/openap_first_rows.json",
+      "sha256": "1aaaeb6faaf5810c55e6c86e43e9352169a466c53f4fa8c8153a0b6650e04323"
+    },
+    {
+      "path": "research/audits/2026-11-17_fundamentals/openap_signal_doc.csv",
+      "sha256": "0ceb11020c2138c2477b732948beaac2e67ccaad8428753e3a79af2bb5ea0178"
+    },
+    {
+      "path": "data/pilot_us_stocks/manifest.json",
+      "sha256": "98cd2fc6d0d0e66ab0785eaab908e657f32b0d171b468ce3081b101c976fffe9"
+    },
+    {
+      "path": ".research_work/community_data_audit/sample_quality.json",
+      "sha256": "3b9c2f472fc9537ce841e81d7810f1ad06d83bfe3468c983900e19edef1f7781"
+    },
+    {
+      "path": "data/moex_event_cases/case_notes.json",
+      "sha256": "93f6d77332119cf67e70b0fcaba79cc2af9a4e563de16113041a06552480d1c3"
+    }
+  ],
+  "next_deliverable": "Coverage/identity matrix on a heterogeneous audit queue including active, renamed, delisted and multi-class securities; no model selection on final outcomes",
+  "scope_limits": [
+    "No all-market completeness guarantee",
+    "No reconstruction of first-version accounting amounts",
+    "No full PERMNO-security bridge verified",
+    "No returns or strategy selection performed",
+    "No B3 dataset downloaded",
+    "Five corporate events need saved substantive checks, not mere presence in a table"
+  ]
+}

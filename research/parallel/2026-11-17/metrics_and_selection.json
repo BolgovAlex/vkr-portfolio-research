@@ -1,0 +1,494 @@
+{
+  "id": "metrics-selection-proposal-2026-11-17",
+  "status": "proposal_not_frozen",
+  "origin": "Agent research in response to explicit student request; no model performance measured",
+  "requirements_basis": [
+    "Project Hub 3.1 sections 2 and 6-10",
+    "research/acceptance_criteria.md",
+    "research/protocol_draft.json"
+  ],
+  "data_access": {
+    "outcome_selection_period_excluded": "2022-2025",
+    "actual_model_fitting": false,
+    "actual_strategy_comparison": false,
+    "final_period_status": "Proposed retrospective final evaluation; full source snapshot was previously accessible, not a protected unseen test"
+  },
+  "comparison_contract": {
+    "universe": "Same point-in-time eligible instruments; separate coverage experiment for fundamental sample loss",
+    "dates": "One decision date across all instruments belongs to one fold. For the exact saved label version at every fit_at, require label_end < fit_at AND label_available_at < fit_at. For each historical or current observation, features must satisfy feature_available_at <= signal_at. Preserve label source, version and availability timestamp; ending a return interval alone does not establish availability.",
+    "costs": "Same actual-trade costs on drifted holdings; entry and endpoint liquidation explicitly included",
+    "forecast_ablation": "Hold allocator, scenario construction and risk policy fixed",
+    "allocator_ablation": "Hold forecast and scenario moments fixed",
+    "failure_policy": "Missing NAV, failed solver or path is explicit failure/incompleteness; never silently excluded"
+  },
+  "metrics": [
+    {
+      "id": "F01",
+      "group": "forecast",
+      "name_ru": "OOS R2 к историческому прогнозу",
+      "formula": "1 - sum_t mean_i((r_i,t+1-pred_i,t)^2) / sum_t mean_i((r_i,t+1-benchmark_i,t)^2)",
+      "aggregation": "Equal weight per decision date; identical point-in-time eligible sample and missingness policy",
+      "unit": "ratio",
+      "direction": "higher",
+      "role": "forecast_primary",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "benchmark uses completed past labels only",
+        "zero denominator is undefined",
+        "not the selection target for final portfolio"
+      ]
+    },
+    {
+      "id": "F02",
+      "group": "forecast",
+      "name_ru": "MSE / MAE",
+      "formula": "MSE_t=mean_i(e_i,t^2); MAE_t=mean_i(abs(e_i,t))",
+      "aggregation": "First within date, then equal-weight mean and median over dates",
+      "unit": "return squared / return",
+      "direction": "lower",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "F03",
+      "group": "forecast",
+      "name_ru": "Rank IC",
+      "formula": "IC_t=Spearman(pred_i,t, r_i,t+1)",
+      "aggregation": "Mean, median, IQR, positive fraction and count over defined dates",
+      "unit": "correlation",
+      "direction": "higher",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "average ranks for ties",
+        "constant or insufficient cross section -> undefined, not zero",
+        "do not count assets as independent time observations"
+      ]
+    },
+    {
+      "id": "F04",
+      "group": "forecast",
+      "name_ru": "Смещение и калибровка",
+      "formula": "bias=mean_t mean_i(pred-r); r=a+b*pred+error",
+      "aggregation": "Out-of-training predictions, equal date weights; report a,b and errors",
+      "unit": "return / slope",
+      "direction": "bias near zero and scale near one",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "F05",
+      "group": "ensemble",
+      "name_ru": "Разнообразие прогнозов и ошибок",
+      "formula": "corr(pred_m,pred_n); corr(error_m,error_n)",
+      "aggregation": "By date and development window; same eligible rows",
+      "unit": "correlation",
+      "direction": "diagnostic only",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "decorrelation alone does not prove economic improvement"
+      ]
+    },
+    {
+      "id": "P01",
+      "group": "portfolio",
+      "name_ru": "Парная разница среднего чистого log-роста",
+      "formula": "Delta=mean_t[log(V_method,t/V_method,{t-1})-log(V_control,t/V_control,{t-1})]",
+      "aggregation": "Monthly, matched dates, each date once; paired temporal-block uncertainty interval",
+      "unit": "log growth per month",
+      "direction": "higher",
+      "role": "primary",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "all costs and initial/final trades included",
+        "NAV includes cash, reserve, positions and recognized receivables",
+        "nonpositive or unknown NAV is a failure state, not a deleted observation"
+      ]
+    },
+    {
+      "id": "P02",
+      "group": "portfolio",
+      "name_ru": "Конечный капитал и CAGR",
+      "formula": "terminal_NAV; CAGR=(V_end/V_start)^(1/Y)-1",
+      "aggregation": "Y from actual calendar span; full net account",
+      "unit": "currency / fraction per year",
+      "direction": "higher",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "P03",
+      "group": "portfolio",
+      "name_ru": "Волатильность и Sharpe",
+      "formula": "sd(R_net); SR=mean(R_net-R_cash)/sd(R_net-R_cash)",
+      "aggregation": "Monthly base frequency; annualized statistic only with stated serial-dependence convention",
+      "unit": "return / ratio",
+      "direction": "tradeoff",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "square-root-of-time annualization is conditional, not universal",
+        "zero variance yields undefined Sharpe"
+      ]
+    },
+    {
+      "id": "P04",
+      "group": "portfolio",
+      "name_ru": "Максимальная просадка",
+      "formula": "MDD=max_d[1-V_d/max_{s<=d}(V_s)]",
+      "aggregation": "Daily full-account NAV",
+      "unit": "fraction",
+      "direction": "lower",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "P05",
+      "group": "portfolio",
+      "name_ru": "Время под максимумом",
+      "formula": "max length of interval with V_d<previous running peak",
+      "aggregation": "Daily; unrecovered final interval reported as right-censored",
+      "unit": "calendar/trading days",
+      "direction": "lower",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "R01",
+      "group": "risk",
+      "name_ru": "Годовой терминальный VaR",
+      "formula": "L=C-V_T; VaR_alpha=inf{x:P(L<=x)>=alpha}",
+      "aggregation": "Fixed original C/T for each episode; model validation paths separated from f selection paths",
+      "unit": "currency and fraction of C",
+      "direction": "lower",
+      "role": "mandatory",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "adaptive policy including forecast updates and ensemble weights must be reproduced",
+        "not maximum drawdown or barrier hitting",
+        "Monte Carlo precision does not remove model error"
+      ]
+    },
+    {
+      "id": "R02",
+      "group": "risk",
+      "name_ru": "Годовой ES",
+      "formula": "ES_alpha=min_q[q+sum_s(p_s*max(L_s-q,0))/(1-alpha)]",
+      "aggregation": "Same episode loss and scenario distribution as R01, probability mass at quantile handled",
+      "unit": "currency and fraction of C",
+      "direction": "lower",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "finite scenario tail average must handle quantile boundary mass",
+        "not a replacement for VaR"
+      ]
+    },
+    {
+      "id": "R03",
+      "group": "risk",
+      "name_ru": "Превышения VaR",
+      "formula": "I(L_actual>VaR_forecast)",
+      "aggregation": "Non-overlapping realized annual episodes preferred: count, rate, magnitudes, clusters, N",
+      "unit": "count / fraction / currency",
+      "direction": "diagnostic only",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "few years at high alpha give low power",
+        "overlapping annual windows are dependent",
+        "an exceedance alone is not proof of misspecification"
+      ]
+    },
+    {
+      "id": "R04",
+      "group": "risk",
+      "name_ru": "Превышения денежного лимита",
+      "formula": "I(L_actual>L_limit)",
+      "aggregation": "Same fixed C/T; separate from VaR forecast calibration",
+      "unit": "count / fraction / currency",
+      "direction": "lower",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "model compliance is not a guarantee about realized loss"
+      ]
+    },
+    {
+      "id": "E01",
+      "group": "execution",
+      "name_ru": "Полный торговый оборот",
+      "formula": "TO_k=sum_i(abs(delta_q_exec_i*P_exec_i))/NAV_pretrade,k",
+      "aggregation": "Sum by period and annual rate; include entry and prescribed final liquidation; no 1/2 factor",
+      "unit": "fraction of NAV",
+      "direction": "lower conditional on growth",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "E02",
+      "group": "execution",
+      "name_ru": "Комиссии и расходы",
+      "formula": "sum_k fee_k; cost_bps=10000*sum(fee)/sum(abs(notional))",
+      "aggregation": "Total money, by year and by executed volume",
+      "unit": "currency / basis points",
+      "direction": "lower",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "E03",
+      "group": "execution",
+      "name_ru": "Доли денег и резерва",
+      "formula": "cash_share=cash/NAV; reserve_share=reserve/NAV",
+      "aggregation": "Mean, quantiles and time series, reserve is subset of settled cash when ledger uses that convention",
+      "unit": "fraction",
+      "direction": "diagnostic only",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "no double counting of reserve in NAV"
+      ]
+    },
+    {
+      "id": "E04",
+      "group": "execution",
+      "name_ru": "Концентрация",
+      "formula": "max_i(full_account_w_i); risky_HHI=sum_i((w_i/sum_j risky_w_j)^2); effective_risky_positions=1/risky_HHI",
+      "aggregation": "By decision and realized holding dates; zero risky exposure -> HHI/effective count undefined",
+      "unit": "fraction / count",
+      "direction": "diagnostic only",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "E05",
+      "group": "execution",
+      "name_ru": "Ликвидность",
+      "formula": "abs(executed_notional)/past_average_daily_traded_value",
+      "aggregation": "Only with validated units and past-only volume; report max/quantiles and blocked trades",
+      "unit": "fraction",
+      "direction": "lower conditional on growth",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "not a calibrated market-impact estimate"
+      ]
+    },
+    {
+      "id": "S01",
+      "group": "stability",
+      "name_ru": "Устойчивость по окнам",
+      "formula": "Delta_window; sign share; median; worst window; contribution of best year",
+      "aggregation": "Fixed development folds and prespecified final diagnostics",
+      "unit": "log growth / count",
+      "direction": "higher and less concentrated in one episode",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "D01",
+      "group": "quality",
+      "name_ru": "Покрытие и доступность",
+      "formula": "valid_asset_months / point_in_time_eligible_asset_months; forecast_missing_count; accounting_age_days",
+      "aggregation": "By date/sector/data-source; expose selection and failure masks",
+      "unit": "fraction / days / count",
+      "direction": "higher coverage, explicit exclusions",
+      "role": "admission_gate",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "current membership must not be projected backward",
+        "missing fundamental values do not justify ex-post survivor filters"
+      ]
+    },
+    {
+      "id": "D02",
+      "group": "quality",
+      "name_ru": "Конец жизни бумаги и ошибки",
+      "formula": "explained_exit_cases; solver_failures; unknown_NAV; failed_paths",
+      "aggregation": "Counts with full denominators, affected dates and remedies",
+      "unit": "count / fraction",
+      "direction": "lower failures",
+      "role": "admission_gate",
+      "status": "proposal_not_frozen",
+      "limits": [
+        "failed paths must not disappear from risk tail",
+        "no invented terminal payoff"
+      ]
+    },
+    {
+      "id": "C01",
+      "group": "compute",
+      "name_ru": "Время и память",
+      "formula": "wall_time_train, wall_time_predict, wall_time_rebalance, wall_time_full_annual_policy, peak_RAM",
+      "aggregation": "Machine/version/config recorded; include all base and meta training and OOF preparation",
+      "unit": "seconds / bytes",
+      "direction": "lower after feasibility and effect",
+      "role": "diagnostic",
+      "status": "proposal_not_frozen",
+      "limits": []
+    },
+    {
+      "id": "M01",
+      "group": "search",
+      "name_ru": "Объем подбора",
+      "formula": "attempt count including hyperparameters, feature sets, seeds, ensemble definitions and retries",
+      "aggregation": "Single append-only registry; do not report only successful trials",
+      "unit": "count",
+      "direction": "diagnostic only",
+      "role": "mandatory",
+      "status": "proposal_not_frozen",
+      "limits": []
+    }
+  ],
+  "selection_hierarchy": [
+    "Data/accounting/causal/risk/solver admission",
+    "Highest aggregate net mean log-growth on external development folds",
+    "Predeclared practical tie zone and stable window results",
+    "Lower turnover and runtime, then fewer learning levels"
+  ],
+  "selection_protocol": [
+    "Freeze candidate families, feature groups, small grids, benchmark, common eligible sample, folds and attempt budget before fitting.",
+    "Fit base hyperparameters, preprocessing/scalers, calibration, ensemble weights and the meta-model only through inner chronological windows. Every fitted component requires both label_end < fit_at and label_available_at < fit_at for the exact saved label version, plus features available at their own signal_at. Final refitting on development must use a declared fit_at before the first final decision and the same filters: exclude unfinished development-tail labels and versions published later; never substitute the latest revised label.",
+    "Generate past-only OOF predictions for meta-training; evaluate the complete selection procedure on later external development folds.",
+    "Choose development winner using P01 over concatenated unique outer dates; selection still uses these folds, so this is not independent final evidence.",
+    "Freeze one main final contrast and update schedule; final outcomes do not trigger winner reselection.",
+    "Estimate paired temporal-block interval for final Delta; assess practical effect, feasibility and prespecified stability diagnostics."
+  ],
+  "uncertainty_proposal": {
+    "level": 0.95,
+    "resamples": 5000,
+    "main_mean_block_months": 6,
+    "sensitivity_mean_block_months": [
+      3,
+      12
+    ],
+    "status": "Draft starting values; history adequacy and block method need approval before final test",
+    "resampling_unit": "Time blocks of matched method-control log-return differences, not independent assets",
+    "scope": "Conditional on saved fitted/selected strategies; full algorithmic uncertainty needs repeated refitting as a separate analysis",
+    "stationarity_limit": "Block resampling does not automatically repair arbitrary regime change",
+    "block_method": null,
+    "block_method_status": "To choose after reading/validating a specific temporal block procedure; not implemented here"
+  },
+  "practical_effect": {
+    "delta_g": null,
+    "unit": "monthly log-growth",
+    "decision_rule": "Set from economic meaning and costs before candidate selection; assess attainable interval width on development data",
+    "wealth_multiplier": "exp(H_months*delta_g)"
+  },
+  "conclusion_categories": [
+    {
+      "status": "development_selected",
+      "rule": "Best eligible development score under frozen tie-breaks; no guaranteed future win"
+    },
+    {
+      "status": "practically_superior_supported",
+      "rule": "Final paired CI lower bound > delta_g plus admission and risk/stability checks"
+    },
+    {
+      "status": "positive_but_practical_size_not_confirmed",
+      "rule": "Lower bound >0 but <=delta_g"
+    },
+    {
+      "status": "superiority_not_established",
+      "rule": "CI crosses zero or data lack precision; not proof of equivalence"
+    },
+    {
+      "status": "invalid_or_incomplete",
+      "rule": "Data, accounting, causal or execution admission fails; do not rank as an ordinary successful run"
+    }
+  ],
+  "multiple_testing": {
+    "all_attempts_recorded": true,
+    "primary_contrast_count": 1,
+    "secondary_formal_tests": "Freeze family and adjustment, e.g. Holm; remaining diagnostics exploratory",
+    "DSR": "Optional secondary Sharpe-selection diagnostic only; effective dependent trial count and assumptions require justification; not a replacement for final temporal validation"
+  },
+  "open_decisions": [
+    "final universe and temporal boundaries",
+    "main control and candidate family count",
+    "delta_g and practical tie policy",
+    "risk alpha, limit and Monte Carlo validation precision",
+    "block bootstrap variant, block length and finite-sample adequacy",
+    "search and compute budget",
+    "secondary hypothesis family and correction"
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Bailey and Lopez de Prado, The Deflated Sharpe Ratio",
+      "version": "2014-07-31",
+      "url": "https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+      "status": "прочитан метод",
+      "read_sections": [
+        "Multiple Testing",
+        "Selection Bias",
+        "Backtest Overfitting",
+        "The Deflated Sharpe Ratio",
+        "Appendix A.3"
+      ],
+      "scope": "Selection inflation and dependence of trial count; no reproduction or chosen DSR implementation"
+    },
+    {
+      "id": "S2",
+      "title": "Lo, The Statistics of Sharpe Ratios",
+      "version": "2002",
+      "url": "https://alo.mit.edu/publications/page/18/",
+      "status": "прочитана аннотация",
+      "read_sections": [
+        "author-hosted abstract"
+      ],
+      "scope": "Serial dependence matters for annualization; full estimator not read or chosen"
+    },
+    {
+      "id": "S3",
+      "title": "Rockafellar and Uryasev, Conditional Value-at-Risk for General Loss Distributions",
+      "version": "2001-11-28 preprint, published 2002",
+      "url": "https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf",
+      "status": "прочитан метод",
+      "read_sections": [
+        "setup for general/discrete distributions",
+        "Theorem 10",
+        "scenario formula (49)"
+      ],
+      "scope": "ES minimization representation and discrete quantile mass; full proofs and implementation not reproduced"
+    }
+  ],
+  "parent_integration_note": "Do not freeze numeric proposal automatically; no source implies superiority of a candidate or ensemble in this project.",
+  "active_program": "research/research_program.json",
+  "decision_labels": {
+    "development_selected": "Лидер временной валидации, выбранный по заранее заданной процедуре",
+    "practically_superior_supported": "Преимущество над выбранным до финала контролем поддержано финальной проверкой",
+    "superiority_not_established": "Убедительного преимущества не установлено; это не доказательство равенства"
+  },
+  "control_selection": {
+    "fundamental_ablation": "Same learning family and same audited point-in-time eligible sample; price-only vs price-plus-fundamentals",
+    "ensemble_contrast": "Compare with the best single selected on development only and a simple equal-prediction blend; freeze main control before final",
+    "risk_budget": "Same f-selection/risk-check procedure, not a promise of equal chosen f or equal realized risk; expose those differences"
+  },
+  "attempt_budget_reference": {
+    "source": "Project Hub 3.1 section 9",
+    "starting_cap_per_model": 12,
+    "exception_cap_per_model": 20,
+    "status": "Hub planning reference; exact family/grid and total nested/ensemble budget still require prior freeze",
+    "counts_include": [
+      "features",
+      "hyperparameters",
+      "meta-model variants",
+      "weighting rules",
+      "manual retries",
+      "meaningful seeds"
+    ],
+    "deterministic_seed_repetition": "Do not multiply deterministic runs without a reason"
+  }
+}
