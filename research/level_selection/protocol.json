@@ -1,0 +1,185 @@
+{
+  "id": "S05-v1-level-selection-r1",
+  "question": "Does separating the cohort mean from the cross-section help simple forecasts on v1, and do reversal and operating cash flow to assets contain incremental ranking or downside information?",
+  "scope": "Development evaluation on previously inspected 2014–2021; adjusted close outcomes through 2021-12. Economically feasible execution is outside scope.",
+  "date": "2026-11-17",
+  "previous_experiment_commit": "c74e65a78d0f32e17a32cf56b14f9a303c9115f3",
+  "seed": 20261117,
+  "calendar": {
+    "start": 2014,
+    "end": 2021,
+    "fit": "Annual on first month-end, 22:30 UTC, predictions at each month-end 23:00 UTC, same timing and keys as prior S05 v1",
+    "train": "Expanding; strictly prior signal, label end and available timestamp. Evaluation mask is known outcome on common forecast keys."
+  },
+  "target": {
+    "r": "v1 next_month_return_adjusted",
+    "m": "Mean of known r within the eligible v1 signal month, a retrospective equal-weight cohort level, not the S&P 500 index.",
+    "d": "r - m in completed training/evaluation cohorts; realized m never used for predictions."
+  },
+  "features": {
+    "rev": "Negative centered midrank of momentum_21 over entire available signal-date cross-section.",
+    "cfo": "Centered midrank of operating_cashflow_total_to_assets_end among the observed, neutral zero for unavailable; no missing flag used as a predictor.",
+    "market": [
+      "market_mom21 = median(momentum_21)",
+      "market_mom63 = median(momentum_63)",
+      "market_vol63 = median(volatility_63_annualized)"
+    ],
+    "lookahead": "Feature ranks and medians use eligible signals, including rows with future missing outcomes. Cofactors, timestamps and missingness follow v1."
+  },
+  "level": {
+    "level_zero": 0,
+    "level_mean60": 60,
+    "level_ewma12": {
+      "window": 60,
+      "half_life": 12
+    },
+    "level_ridge": {
+      "alpha": 24,
+      "solver": "cholesky",
+      "fit_intercept": true,
+      "features": [
+        "market_mom21",
+        "market_mom63",
+        "market_vol63"
+      ],
+      "scale": "training mean/std population, zero scale -> 1"
+    }
+  },
+  "shrinkage": {
+    "window": 60,
+    "constant_weight": 0.5,
+    "count_prior": 24,
+    "method": "Per security_id observed d mean over last 60 completed signal dates, 0 for no history. Scores sh_full=dmean, sh_half=.5*dmean, sh_n24=n/(n+24)*dmean; center every score per forecast month. Raw forecast = common level_mean60 + score. Baseline historical is per-stock raw past60 mean, common mean fallback."
+  },
+  "selection": {
+    "ridge": {
+      "alpha": 1000,
+      "solver": "cholesky",
+      "fit_intercept": true
+    },
+    "regression_target": "d, using equal-month normalized weights, all train keys with y observed",
+    "model_variants": {
+      "res_ridge_rev": [
+        "rev"
+      ],
+      "res_ridge_cfo": [
+        "cfo"
+      ],
+      "res_ridge_both": [
+        "rev",
+        "cfo"
+      ]
+    },
+    "rules": {
+      "rev_rule": "rev",
+      "cfo_rule": "cfo",
+      "blend_rule": "(rev+cfo)/2"
+    },
+    "rule_output": "Unitless and uses ordering metrics only; model residuals centered each date and combined with same level_mean60 for return metrics."
+  },
+  "probability": {
+    "threshold": -0.05,
+    "logistic": {
+      "C": 1,
+      "solver": "lbfgs",
+      "max_iter": 500,
+      "tol": 1e-8
+    },
+    "features": {
+      "risk": [
+        "volatility_63_annualized",
+        "market_mom21",
+        "market_mom63",
+        "market_vol63"
+      ],
+      "signals": [
+        "volatility_63_annualized",
+        "market_mom21",
+        "market_mom63",
+        "market_vol63",
+        "rev",
+        "cfo"
+      ]
+    },
+    "window": 60,
+    "estimation": "Annual equal-date weighted logistic and train-only weighted scaling, hard event y <= threshold. Baseline equal-date event rate last60. Estimate two bin means via ratio of weighted sums in last60, combine with probabilities as illustrative E[r]."
+  },
+  "budget": {
+    "level_ridge": 8,
+    "residual_ridge": 24,
+    "logistic": 16,
+    "total": 48,
+    "hyperparameter_search": 0,
+    "technical_retry": "Preserve failed attempts; rerun unchanged scientific settings only."
+  },
+  "evaluation": {
+    "primary": [
+      [
+        "level_mse",
+        "level_ewma12",
+        "level_mean60"
+      ],
+      [
+        "level_mse",
+        "level_ridge",
+        "level_mean60"
+      ],
+      [
+        "centered_mse",
+        "sh_full",
+        "zero"
+      ],
+      [
+        "centered_mse",
+        "sh_half",
+        "sh_full"
+      ],
+      [
+        "centered_mse",
+        "sh_n24",
+        "sh_half"
+      ],
+      [
+        "rank_ic",
+        "rev_rule",
+        "zero"
+      ],
+      [
+        "cfo_rank_ic",
+        "cfo_rule",
+        "zero"
+      ],
+      [
+        "rank_ic",
+        "res_ridge_both",
+        "res_ridge_rev"
+      ],
+      [
+        "brier",
+        "prob_risk",
+        "prob_hist"
+      ],
+      [
+        "brier",
+        "prob_signals",
+        "prob_risk"
+      ]
+    ],
+    "null_rank": "Control 'zero' is a test against zero mean IC, not a Spearman calculation for a tied forecast.",
+    "observed_cfo": "Report rank of rev_rule, cfo_rule, blend_rule and all residual regressions on identical known+as-of CFO observed rows, plus all-label full comparison with neutral missing CFO.",
+    "centered": "Within observed assessment rows center each dimensional return score and compute MSE against d. For raw MSE combine day level_mean60 and score centered on all signal keys before evaluating.",
+    "secondary": [
+      "Common per-date Rank IC, equal-month MAE/MSE, raw OOS R2 against historical and against constant level_mean60, top-minus-bottom fifth spread (choose on signal rows, declare missing; for CFO cohort choose on CFO observed as-of).",
+      "Equal-month Brier, logloss, ROC AUC of loss event, calibration using fixed bins [0,.1,...,1] with equal date weights, observed tail rate and moments.",
+      "Repeat aggregate summaries for 2014–2017 and 2018–2021 as temporal stability diagnostics; assess relation cash flow scores vs month-level returns without inferring economic effect.",
+      "Check empirical moment estimates against level and historical mean; conditional means pooled across assets, all dependence/calibration issues disclosed."
+    ],
+    "bootstrap": {
+      "block_months": 6,
+      "reps": 5000,
+      "interval": 0.95,
+      "seed": 20261117,
+      "method": "Circular monthly paired block bootstrap, Bonferroni simultaneous intervals across 10 primary contrasts."
+    }
+  }
+}
