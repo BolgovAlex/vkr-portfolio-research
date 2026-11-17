@@ -1,17 +1,29 @@
 {
-  "status": "PARTIAL_I2_NOT_CLOSED",
-  "event_parameters": "canonicalized_and_independently_checked",
-  "event_case_scope": "2020AAPL/PFE/VTRS",
-  "price_rows": 257,
-  "source_prices_as_nominal": "NOT_ADMITTED",
-  "nominal_backtest_allowed": false,
-  "missing": [
-    "documented unit/adjustment basis for every OHLC field including pre-spinPFE",
-    "independent nominal OHLC reconciliation around both events",
-    "actual CIL amount/payment and delivery, or separately tested fractional research accounting"
+  "canonical_stage": "S04",
+  "status": "admitted_for_defined_continuous_case_research_mode",
+  "mode": "continuous_nominal_case_positions_delayed_model_delivery_with_information_blackout",
+  "scope": "AAPL/PFE2020nominalcaseexecution; fractionalVTRSvaluation and modeldelivery with informationblackout",
+  "nominal_rows": 234,
+  "nominal_data": "../data/iterations/i2_resolution_20261117/nominal_2020_cases.csv",
+  "closure": "iterations/i2_resolution_20261117/closure.json",
+  "contract": "iterations/i2_resolution_20261117/research_contract.json",
+  "tests": "iterations/i2_resolution_20261117/test_report.json",
+  "independent_review": "roadmap_review_20261117/i2_independent_review_r3.json",
+  "global_nominal_equity_panel_admitted": false,
+  "whole_broker_reconstruction_admitted": false,
+  "VTRS_execution_admitted": false,
+  "actual_broker_delivery_observed": false,
+  "assumed_delivery_date": "2020-11-20",
+  "policy_blackout": [
+    "2020-11-17",
+    "2020-11-18",
+    "2020-11-19"
   ],
-  "deferred_to_later_iteration": "Full scenario generator; I2 defines its input contract only",
-  "source_register": "iterations/i2_data_20261117/source_register.json",
-  "arithmetic": "iterations/i2_data_20261117/independent_event_arithmetic.json",
-  "why_not_closed": "Primary events and candidate independent quotes are available, but numerical provider agreement does not establish nominal units. The I2 nominal market-data acceptance remains unmet."
+  "unsupported_modes": [
+    "whole broker CIL reconstruction",
+    "actual broker delivery evidence",
+    "VTRS execution from valuation proxies",
+    "global nominal stock panel"
+  ],
+  "prior_partial_audit": "archive/event_admission_20261117/data_admission.json"
 }

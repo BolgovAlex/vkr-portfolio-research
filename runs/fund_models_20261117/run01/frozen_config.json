@@ -1,0 +1,359 @@
+{
+  "id": "expanded-fundamental-ablation-20261117-r1",
+  "status": "accepted_exploratory_protocol_frozen_before_fit",
+  "run_authorization": {
+    "status": "accepted_for_exploratory_run",
+    "accepted_at": "2026-11-17T15:56:48.508918+00:00",
+    "scope": "S03/S05: fixed40fit exploratory ablation, no parameter selection"
+  },
+  "study_type": "development_reuse_exploratory_feature_ablation",
+  "question": "Do five separately defined annual SEC features improve fixed Ridge or shallow boosting forecasts relative to market inputs, and relative to the earlier four-field set, on exactly the same market-eligible rows?",
+  "thesis_gate_effect": "Does not admit the full historical universe or select the final portfolio method.",
+  "universe": {
+    "file": "data/first_research_us/price_inputs/universe_20211231.csv",
+    "selection_date": "2021-12-31",
+    "expected_symbols": 505,
+    "minimum_successfully_loaded_symbols": 300,
+    "minimum_scored_assets_per_date": 200,
+    "identity_key": "research_symbol:<TICKER>, a technical key, not a proven permanent security identity",
+    "selection_limit": "Retrospective 2021 membership and obtainable history; not survivor-free, not point-in-time historical index eligibility.",
+    "unresolved_identity_policy": "Preserve flags and exclusions; do not silently join renamed/reused tickers or share classes. Report exact affected symbols.",
+    "forecast_eligibility": "Past features and training history only; missing future label never determines whether a forecast is emitted. Scoring uses the explicit known-label mask and fails rather than silently deleting low-coverage dates.",
+    "named_identity_exclusions": "Authoritative pre-fit hard list is price_admission.excluded_tickers only (currently CTRA and FB). Other needs_named_identity_review flags remain disclosed soft review, not automatic drops. Preserve exact list, reasons and input hash before any fitting."
+  },
+  "inputs": {
+    "prices": "data/first_research_us/price_inputs/prices_daily.csv.gz",
+    "price_manifest": "data/first_research_us/price_inputs/manifest.json",
+    "fundamentals": "data/first_research_us/fundamental_inputs/monthly_features_fresh.csv",
+    "fundamental_admission": "data/first_research_us/fundamental_inputs/feature_admission_fresh.json",
+    "allowed_root": "data/first_research_us",
+    "source_date_min": "2007-01-01",
+    "source_date_max": "2021-12-31",
+    "forbidden_outcome_period": "2022-2025",
+    "price_admission": "data/first_research_us/price_inputs/price_admission.json"
+  },
+  "calendar": {
+    "month_end": "Last observed US date in each month in the allowed panel; missing symbol month-end is not carried forward.",
+    "features_available_at": "month-end date 22:00 UTC, a conservative research convention after US regular close",
+    "fit_at": "first evaluated month-end of each year at 22:30 UTC",
+    "signal_at": "each month-end at 23:00 UTC",
+    "label_end": "next consecutive calendar month's observed month-end at 21:00 UTC",
+    "label_available_at": "same next month-end at 22:00 UTC",
+    "training_rule": "feature_available_at <= its historical signal_at; label_end < fit_at AND label_available_at < fit_at for the exact saved label version",
+    "price_snapshot_caveat": "The availability times above are modeling conventions. Adjusted series can be revised; this is not first-vintage price verification."
+  },
+  "target": {
+    "formula": "adjclose_next_month_end/adjclose_signal_month_end - 1",
+    "units": "ordinary return fraction",
+    "interpretation": "Analytical adjusted-price total-return proxy, not executable Open-to-Open return and not a portfolio outcome",
+    "no_double_dividends": true,
+    "require_consecutive_months": true,
+    "missing_endpoint": "Keep an explicit missing-label record; score only a common known-label mask and disclose the excluded denominator and exit cases."
+  },
+  "market_features": [
+    "return_1m",
+    "return_3m",
+    "return_6m",
+    "return_12m",
+    "momentum_12m_skip_1m",
+    "daily_volatility_21",
+    "daily_volatility_63",
+    "drawdown_252",
+    "log_volume_ratio_21_252",
+    "panel_mean_return_1m",
+    "panel_mean_daily_volatility_63"
+  ],
+  "feature_rules": {
+    "daily_warmup_observations": 253,
+    "volume_feature": "log(mean(provider volume last21)/mean(provider volume last252)); ratios only, provider units unresolved for trading impact",
+    "no_current_sector_or_static_fundamentals": true,
+    "panel_features": "Cross-sectional equal means at the same signal date using only available own-history features; retrospective universe restriction disclosed.",
+    "imputation": "Per fit, train-only median+missing indicators for old/new fields; keep all-empty training columns as technical zero+flag. Same marketeligible support across all groups. No missing-feature row filter, no forwardfill beyond source550day gate.",
+    "scaling": "Weighted training-only StandardScaler for Ridge; no full-panel normalization or clipping selected from outcome results.",
+    "nonfinite_predictions": "Every forecast/control must be finite on every emitted row. A nonfinite forecast fails the run; method-specific scoring masks are forbidden. Only one common known-target mask is used.",
+    "outlier_policy": "No outcome-based winsorization or deletion. Source-verified CBOE assetgrowth extreme retained."
+  },
+  "split": {
+    "initial_fit_signal_years": [
+      2008,
+      2013
+    ],
+    "parameter_selection_signal_years": [
+      2014,
+      2016
+    ],
+    "last_selection_signal_month": "2016-11",
+    "pilot_evaluation_signal_years": [
+      2017,
+      2021
+    ],
+    "last_scored_signal_month": "2021-11",
+    "selection_freeze_before": "2017-01-01T00:00:00+00:00",
+    "selection_freeze_interpretation": "Algorithmic information cutoff, not a claim that this study was physically preregistered in 2017. Physical config acceptance occurs in 2026 before any fitting.",
+    "split_unit": "all assets of one signal date together",
+    "refit": "annually on the first evaluated signal of the year, expanding completed past labels; all trained models and historical control share the refit cadence",
+    "minimum_training_labels_per_asset": 24,
+    "minimum_train_rows": 3000,
+    "maximum_train_rows": null,
+    "interpretation": "2017-2021 is a later development-pilot evaluation, not the thesis final period and not protected unseen data. No reselection after pilot evaluation."
+  },
+  "market_track": {
+    "controls": [
+      "zero",
+      "asset_historical_mean_last60_training_labels"
+    ],
+    "ridge": {
+      "alpha_grid": [
+        1.0,
+        100.0,
+        10000.0
+      ],
+      "fit_intercept": true
+    },
+    "hist_gradient_boosting": {
+      "max_leaf_nodes_grid": [
+        7,
+        15
+      ],
+      "max_iter": 100,
+      "learning_rate": 0.05,
+      "min_samples_leaf": 100,
+      "l2_regularization": 10.0,
+      "early_stopping": false
+    },
+    "selection_metric": "equal-date mean MSE on the 2014-2016 selection predictions",
+    "tie_break": "smallest parameter-grid index; no manual re-ranking",
+    "ensemble": "equal mean of the selected Ridge and selected shallow boosting forecasts, no learned weights",
+    "maximum_validation_estimator_fits": 15,
+    "maximum_evaluation_estimator_fits": 10,
+    "total_estimator_fit_budget": 25
+  },
+  "fundamental_track": {
+    "status": "conditional_on_asof_feature_admission_not_automatically_ready",
+    "model": "Ridge with alpha=100, training-only scaling, identical chronological schedule",
+    "fixed_market_columns": "same market_features",
+    "fundamental_columns": [
+      "f_equity_to_assets",
+      "f_net_income_to_assets_end",
+      "f_operating_cashflow_to_assets_end",
+      "f_reporting_age_days"
+    ],
+    "primary_pair": [
+      "fixed_ridge_market_only_common_support",
+      "fixed_ridge_market_plus_fundamentals_common_support"
+    ],
+    "minimum_nonmissing_fundamental_fields": 0,
+    "minimum_scored_assets_per_date": 200,
+    "selection": "No parameter selection in this track. Same rows/dates for both sides; report coverage attrition separately.",
+    "maximum_estimator_fits": 10,
+    "admission_requirement": "Parent-accepted feature_admission.json must document CIK/security mapping scope, formulas, unit/context and latest eligible filing version before each signal. Missing admission produces a documented skipped track, not a claim of fundamental benefit.",
+    "fact_contract": "Annual10-K, same accession/period-end/USD; annual flow duration and instant balance date matched. net_income/assets_end is a named proxy, not average-assets ROA. filed date-only strictly earlier than signal date; precise acceptance time not established. No E/P or B/P before market-cap and share-basis admission.",
+    "insufficient_sample": "Before any fundamental fit, verify the registered common-sample counts and label coverage. If insufficient, save skipped_registered_sample_insufficient with zero fundamental fits; no result-dependent relaxation.",
+    "maximum_reporting_age_days": 550,
+    "freshness_rule": "0 <= signal_date - period_end <=550 calendar days; stale records excluded before common support and before any fit; no future replacement or result-dependent relaxation",
+    "input_integrity": "The actual fundamental CSV SHA256 must equal the parent-accepted admission monthly_features_sha256 both before and after CSV reading. Admission cap must equal registered cap.",
+    "scope": "Earlier complete-case pair is not reused. All groups evaluated on same marketeligible sample, fundamental missingness encoded by train-only transformations."
+  },
+  "measurement": {
+    "forecast_primary": "OOS R2 relative to identical asset historical-mean forecasts, with each signal date equally weighted",
+    "selection_primary": "equal-date MSE on the selection interval only",
+    "diagnostics": [
+      "MSE",
+      "MAE",
+      "Rank IC mean/median/IQR/count",
+      "bias",
+      "error correlation",
+      "forecast coverage",
+      "runtime",
+      "training sample sizes"
+    ],
+    "undefined_rank_ic": "constant forecasts or cross-section -> undefined, not zero",
+    "portfolio_metrics": "not computed in this study; no claim of best investment method or transaction-cost-adjusted return"
+  },
+  "budget": {
+    "max_total_estimator_fits": 40,
+    "max_candidate_configurations": 8,
+    "max_wall_seconds": 1800,
+    "threads": 2,
+    "seed": 20261117,
+    "retries": "No extra hyperparameter trials; numerical/data failures logged and reviewed before any revised protocol."
+  },
+  "outputs": [
+    "frozen_config.json",
+    "input_hashes.json",
+    "environment.json",
+    "attempts.jsonl",
+    "prepared_panel.csv.gz",
+    "coverage.json",
+    "selection_predictions.csv.gz",
+    "evaluation_predictions.csv.gz",
+    "metrics_by_date.csv",
+    "summary.json",
+    "run_manifest.json",
+    "log.txt"
+  ],
+  "causal_checks_before_fit": [
+    "reject any input date after2021",
+    "all assets of a signal date in one part",
+    "features invariant to later-price perturbation",
+    "future and unpublished labels excluded by both timestamp filters",
+    "no training without explicit accepted config hash",
+    "training-only imputer medians unchanged by future-test transforms; NaN and all-empty training features explicitly handled",
+    "fundamental declared CSV SHA checked before and after read; mismatch or concurrent mutation fails",
+    "freshness boundary550 included,551 excluded; future filing unavailable"
+  ],
+  "not_claimed": [
+    "2021retrospectivecohort, provisional identities and saved mixed-provider prices.",
+    "Analytical adjusted-return proxy, not executable portfolio return.",
+    "2017-2021period already inspected in earlier work; current study openly reuses development data.",
+    "No2022-2025inputs, outcomes or selection used. Full raw historical source remains locally accessible, not protected unknown test.",
+    "Different SEC concepts retain distinct names; no silent replacement of parent equity/NI.",
+    "Current issuer mappings and source retrieval2026 do not establish first-vintage PIT history.",
+    "No portfolio, Kelly weights, costs or annual VaR evaluated.",
+    "Five features are data candidates; no investment-method winner is selected by this forecast experiment."
+  ],
+  "revision": {
+    "purpose": "New feature information ablation; old experiment and inputs unchanged"
+  },
+  "old_feature_names": [
+    "f_equity_to_assets",
+    "f_net_income_to_assets_end",
+    "f_operating_cashflow_to_assets_end",
+    "f_reporting_age_days"
+  ],
+  "expanded_feature_names": [
+    "cash_to_assets",
+    "liabilities_to_assets",
+    "total_equity_including_nci_to_assets",
+    "consolidated_profit_to_assets_end",
+    "asset_growth_same_filing"
+  ],
+  "feature_groups": {
+    "market": [
+      "return_1m",
+      "return_3m",
+      "return_6m",
+      "return_12m",
+      "momentum_12m_skip_1m",
+      "daily_volatility_21",
+      "daily_volatility_63",
+      "drawdown_252",
+      "log_volume_ratio_21_252",
+      "panel_mean_return_1m",
+      "panel_mean_daily_volatility_63"
+    ],
+    "old4": [
+      "return_1m",
+      "return_3m",
+      "return_6m",
+      "return_12m",
+      "momentum_12m_skip_1m",
+      "daily_volatility_21",
+      "daily_volatility_63",
+      "drawdown_252",
+      "log_volume_ratio_21_252",
+      "panel_mean_return_1m",
+      "panel_mean_daily_volatility_63",
+      "f_equity_to_assets",
+      "f_net_income_to_assets_end",
+      "f_operating_cashflow_to_assets_end",
+      "f_reporting_age_days"
+    ],
+    "new5": [
+      "return_1m",
+      "return_3m",
+      "return_6m",
+      "return_12m",
+      "momentum_12m_skip_1m",
+      "daily_volatility_21",
+      "daily_volatility_63",
+      "drawdown_252",
+      "log_volume_ratio_21_252",
+      "panel_mean_return_1m",
+      "panel_mean_daily_volatility_63",
+      "new_cash_to_assets",
+      "new_liabilities_to_assets",
+      "new_total_equity_including_nci_to_assets",
+      "new_consolidated_profit_to_assets_end",
+      "new_asset_growth_same_filing"
+    ],
+    "all9": [
+      "return_1m",
+      "return_3m",
+      "return_6m",
+      "return_12m",
+      "momentum_12m_skip_1m",
+      "daily_volatility_21",
+      "daily_volatility_63",
+      "drawdown_252",
+      "log_volume_ratio_21_252",
+      "panel_mean_return_1m",
+      "panel_mean_daily_volatility_63",
+      "f_equity_to_assets",
+      "f_net_income_to_assets_end",
+      "f_operating_cashflow_to_assets_end",
+      "f_reporting_age_days",
+      "new_cash_to_assets",
+      "new_liabilities_to_assets",
+      "new_total_equity_including_nci_to_assets",
+      "new_consolidated_profit_to_assets_end",
+      "new_asset_growth_same_filing"
+    ]
+  },
+  "study_inputs": {
+    "prepared_panel": "research/first_research/runs/forecast_pilot_20261117_r2_01/prepared_panel.csv.gz",
+    "old_features": "data/first_research_us/fundamental_inputs/monthly_features_fresh.csv",
+    "old_admission": "data/first_research_us/fundamental_inputs/feature_admission_fresh.json",
+    "new_features": "data/iterations/fundamentals_20261117/monthly_features_long.csv.gz",
+    "new_admission": "research/iterations/fundamentals_20261117/feature_admission.json"
+  },
+  "frozen_inputs": {
+    "research/first_research/runs/forecast_pilot_20261117_r2_01/prepared_panel.csv.gz": "9365bac9f48f9bbd1510d2005966b548006b0ff35c251f29ca0ba23d69786d6a",
+    "data/first_research_us/fundamental_inputs/monthly_features_fresh.csv": "d4d2728871a5ae595f88034ba18952d9e4789032d97a26885f216acee6c319de",
+    "data/first_research_us/fundamental_inputs/feature_admission_fresh.json": "cecb7839c33847df50bc82543355143ad8112f30924e54f5a94f478a838fc19f",
+    "data/iterations/fundamentals_20261117/monthly_features_long.csv.gz": "05c89a09c4f0b596fea80974782601fd0e6a89e80718d7efb669552b18fb4906",
+    "research/iterations/fundamentals_20261117/feature_admission.json": "fc66ce5709179410e558f5106928153c021df8ad1328a2e1b327793a1efa55f2"
+  },
+  "base_code_sha256": "48204aa127445284f5d55b2d1c31de83e1627c18f5613042568790e025d0acc9",
+  "fixed_models": {
+    "ridge_alpha": 10000,
+    "hgb_max_leaf_nodes": 7,
+    "hgb_max_iter": 100,
+    "source": "Transferred fixed values chosen by the earlier market-only2014-2016 selection; not retuned for new feature groups.",
+    "annual_fits": "4groups*2families*5years=40",
+    "hyperparameter_trials": 0
+  },
+  "bootstrap": {
+    "method": "circular moving-block bootstrap of paired monthly equal-date MSE, not asset rows",
+    "block_months": 6,
+    "resamples": 2000,
+    "CI": 0.95,
+    "seed": 20261117,
+    "primary_contrasts_per_family": [
+      [
+        "new5",
+        "market"
+      ],
+      [
+        "all9",
+        "old4"
+      ]
+    ],
+    "multiplicity": "Unadjusted exploratory intervals; four contrasts not independent confirmatory tests."
+  },
+  "study_limits": [
+    "2021retrospectivecohort, provisional identities and saved mixed-provider prices.",
+    "Analytical adjusted-return proxy, not executable portfolio return.",
+    "2017-2021period already inspected in earlier work; current study openly reuses development data.",
+    "No2022-2025inputs, outcomes or selection used. Full raw historical source remains locally accessible, not protected unknown test.",
+    "Different SEC concepts retain distinct names; no silent replacement of parent equity/NI.",
+    "Current issuer mappings and source retrieval2026 do not establish first-vintage PIT history.",
+    "No portfolio, Kelly weights, costs or annual VaR evaluated.",
+    "Five features are data candidates; no investment-method winner is selected by this forecast experiment."
+  ],
+  "active_selection": "None. No parameter search or ensemble selection in this experiment.",
+  "active_evaluation_period": [
+    "2017-01",
+    "2021-11"
+  ]
+}

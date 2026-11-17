@@ -1,7 +1,7 @@
 {
   "id": "protocol-draft-2026-11-17-research-r1",
   "status": "Основной маршрут и итерации собраны после ревью; окончательные численные параметры и исследовательский протокол еще не зафиксированы",
-  "basis": "Project Hub 3.1; текущая подготовка дополняет W02-W04, не закрывает G1-G3",
+  "basis": "Project Hub3.1; canonical stages and current statuses in ROADMAP.md",
   "confirmed_by_user": {
     "data_budget": "только бесплатные источники, доступ через ВШЭ, возможно через Сбербанк",
     "own_contribution": "собственные преобразования данных, учет издержек и содержательное улучшение метода допустимы и желательны",
@@ -147,7 +147,7 @@
     "supersedes_protocol": "protocol-draft-2026-11-12-r4",
     "student_approval": false
   },
-  "execution_readiness": "Первый прогнозный пилот завершен; 70 проверок нового общего учета прошли. Полный исторический событийный бэктест не начат из-за неподтвержденной номинальной базы OHLC и модели выплат/доставки. См. iterations/README.md.",
+  "execution_readiness": "Разведочные сравнения S03/S05 выполняются; общий учет S04 реализован и проверен. Дальнейшие зависимости и статусы находятся в ROADMAP.md.",
   "received_candidate_plan": {
     "status": "Входящий черновик, не замена согласованных требований",
     "variants": [
@@ -183,9 +183,9 @@
     ]
   },
   "latest_roadmap": {
-    "file": "roadmap_iterations.json",
-    "status": "маршрут реализации после исследовательского выбора",
-    "current_research": "research_program.json"
+    "file": "../ROADMAP.md",
+    "numbering": "S01-S12",
+    "status": "canonical"
   },
   "implementation_status": {
     "component_replay": "component_replay_2026-11-13.json",
@@ -195,11 +195,16 @@
     "phase_gap_reproduced": true,
     "full_research_policy_ready": false,
     "nominal_real_pilot_admitted": false,
-    "historical_strategy_runs": 0
+    "historical_strategy_runs": 0,
+    "current_bridge_report": "../runs/accounting_risk_bridge/report.json",
+    "phase_gap_fixed_in_shared_adapter": true,
+    "controlled_event_case_admitted": true,
+    "controlled_event_case_report": "iterations/i2_resolution_20261117/closure.json",
+    "latest_forecast_run": "../runs/fund_models_20261117/run01/summary.json"
   },
-  "research_quantity_mode": "Непрерывные позиции для основного исследования; целые номинальные акции и округление - отдельный продуктовый режим. B v2 пока требует целые сделки, расширение включено в I1.",
-  "current_stage": "Исследования исторических и фундаментальных данных; общий учет I1 реализован, допуск реальных событийных цен I2 частичный.",
-  "research_program": "research_program.json",
+  "research_quantity_mode": "Общий адаптер S04 поддерживает целые и дробные сделки. Модель дробного распределения и доставки проверяется отдельно от брокерского учета.",
+  "current_stage": "S02-S05: historical data, fundamentals and forecast comparisons; S04controlled research case mode admitted",
+  "research_program": "../ROADMAP.md",
   "acceptance_criteria": "acceptance_criteria.md",
   "model_choice_status": "Победитель не назначен. Список методов, параметры, критерии и бюджет фиксируются до сравнительного подбора; фундаментальная информация проверяется отдельной парной абляцией.",
   "fundamental_research": {
@@ -240,5 +245,5 @@
     "final_thesis_method_selected": false,
     "limits": "Retrospective2021cohort; provisional identities; adjustedprice analytical target; not historical portfolio backtest;2022-2025not used in fitting/selection, full snapshot was previously accessible."
   },
-  "iteration_progress": "iterations/README.md"
+  "iteration_progress": "../ROADMAP.md"
 }

@@ -7,8 +7,8 @@
   "cash": "T+0 trade cash is an explicit research approximation; dividend at payment phase cannot fund earlier trade",
   "reserve": "not tradable; settled inflows allocated by fixed episode active fraction; receivables never settled cash",
   "spinoff": "PFE unchanged, VTRS separate; held external assets persist outside selection universe",
-  "whole_mode": "12VTRS plus unknown CIL for100PFE; unknown CIL stops NAV, no zero-imputation",
-  "continuous_research_mode": "fractional holdings are a separate model assumption, never a claim of actual broker fractional delivery",
+  "whole_mode": "Unsupported for actual VTRSbrokerCIL/delivery; unknown cash never set to zero",
+  "continuous_research_mode": "FractionalVTRS held as security, no fictional CIL; modeldelivery20Nov, policyblackout17-19Nov, exact publication availability enforced",
   "availability": "effective, publication, conservative decision availability, delivery and cash availability stored separately; later exact ratio cannot enter earlier forecast",
   "scenario_generator": {
     "basis": "joint nominal ex-event price paths plus explicitly modeled future cash/events",
@@ -16,5 +16,8 @@
     "prohibition": "total-return shock plus separately added dividends/spinoff value is forbidden",
     "admission": "contract only; complete generator not implemented"
   },
-  "full_snapshot": "raw history may include later data; derived cases restricted2020, no fitting/selection on2022-2025"
+  "full_snapshot": "raw history may include later data; derived cases restricted2020, no fitting/selection on2022-2025",
+  "canonical_stage": "S04",
+  "active_case_contract": "iterations/i2_resolution_20261117/research_contract.json",
+  "active_case_mode": "continuous_nominal_case_positions_delayed_model_delivery_with_information_blackout"
 }

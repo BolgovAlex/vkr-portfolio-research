@@ -21,6 +21,9 @@ def digest(path):
 
 
 def main():
+    current=ROOT/'research/data_admission.json'
+    if current.exists() and json.loads(current.read_text(encoding='utf8')).get('canonical_stage')=='S04':
+        raise SystemExit('Historical partial-audit builder: current S04 admission is preserved. Use tools/i2_resolution/build_resolution.py for the supported case mode.')
     OUT.mkdir(exist_ok=True, parents=True)
     REPORT.mkdir(exist_ok=True, parents=True)
     sources = {

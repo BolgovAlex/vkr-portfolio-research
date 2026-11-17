@@ -10,6 +10,8 @@ MANIFESTS=[
     'research/iterations/data_identity_20261117/review_r2_manifest.json',
     'research/iterations/fundamentals_20261117/delivery_manifest.json',
     'data/validated_pilot/manifest.json',
+    'research/iterations/fund_models_20261117/delivery_manifest.json',
+    'research/iterations/i2_resolution_20261117/delivery_manifest.json',
 ]
 
 

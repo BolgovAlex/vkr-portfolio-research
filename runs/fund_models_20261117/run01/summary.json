@@ -1,0 +1,258 @@
+{
+  "status": "completed_exploratory_model_ablation",
+  "metrics": {
+    "hgb_all9": {
+      "OOS_R2": -0.051282221049729904,
+      "MSE": 0.008479609955230998,
+      "MAE": 0.06442760956315395,
+      "bias": -0.007255506592063543,
+      "mean_rank_IC": 0.010777742688975548,
+      "median_rank_IC": -0.006566553459067756,
+      "rank_IC_IQR": 0.1451005635950517,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "hgb_market": {
+      "OOS_R2": -0.06668731344582013,
+      "MSE": 0.008603866955137934,
+      "MAE": 0.06492180549829135,
+      "bias": -0.00834644446981369,
+      "mean_rank_IC": 0.010477427565368133,
+      "median_rank_IC": 0.009127118187445661,
+      "rank_IC_IQR": 0.15866123202202004,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "hgb_new5": {
+      "OOS_R2": -0.06592952929591167,
+      "MSE": 0.008597754691567963,
+      "MAE": 0.0649007871443534,
+      "bias": -0.008259659058895518,
+      "mean_rank_IC": 0.00818768190006791,
+      "median_rank_IC": 0.015378124620597095,
+      "rank_IC_IQR": 0.15868244156052713,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "hgb_old4": {
+      "OOS_R2": -0.055225048646507346,
+      "MSE": 0.008511412680961495,
+      "MAE": 0.06461389436173705,
+      "bias": -0.008008005600813037,
+      "mean_rank_IC": 0.009466640696760927,
+      "median_rank_IC": 0.003865266433577407,
+      "rank_IC_IQR": 0.11639331545157897,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "historical": {
+      "OOS_R2": 0.0,
+      "MSE": 0.008065969142675987,
+      "MAE": 0.06301933296210982,
+      "bias": -0.0020324578754437987,
+      "mean_rank_IC": 0.058012573487127204,
+      "median_rank_IC": 0.0760799736688473,
+      "rank_IC_IQR": 0.22125396957835686,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "ridge_all9": {
+      "OOS_R2": -0.02389925850078045,
+      "MSE": 0.008258739824276119,
+      "MAE": 0.06397931195297314,
+      "bias": -0.0022766310902754415,
+      "mean_rank_IC": 0.017195030098539645,
+      "median_rank_IC": 0.01220945140214647,
+      "rank_IC_IQR": 0.24532050959663657,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "ridge_market": {
+      "OOS_R2": -0.027580234653074687,
+      "MSE": 0.008288430464335451,
+      "MAE": 0.0640495966276519,
+      "bias": -0.0029534417318733425,
+      "mean_rank_IC": 0.009619385698008798,
+      "median_rank_IC": 0.0012918121166546944,
+      "rank_IC_IQR": 0.25362094156924114,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "ridge_new5": {
+      "OOS_R2": -0.022685770181366305,
+      "MSE": 0.008248951864936726,
+      "MAE": 0.06390596801054493,
+      "bias": -0.002169039202316547,
+      "mean_rank_IC": 0.023894027398737,
+      "median_rank_IC": 0.01911258529515791,
+      "rank_IC_IQR": 0.2554699128673882,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "ridge_old4": {
+      "OOS_R2": -0.026335783405263324,
+      "MSE": 0.00827839275897104,
+      "MAE": 0.0640437096715769,
+      "bias": -0.002510415707418532,
+      "mean_rank_IC": 0.00653484670897945,
+      "median_rank_IC": 0.0074745877949341346,
+      "rank_IC_IQR": 0.24489261927642875,
+      "rank_IC_dates": 59,
+      "dates": 59,
+      "asset_months_scored": 27799
+    },
+    "zero": {
+      "OOS_R2": -0.030540527537772588,
+      "MSE": 0.008312308095396707,
+      "MAE": 0.06451729070873434,
+      "bias": -0.016365756221470996,
+      "mean_rank_IC": null,
+      "median_rank_IC": null,
+      "rank_IC_IQR": null,
+      "rank_IC_dates": 0,
+      "dates": 59,
+      "asset_months_scored": 27799
+    }
+  },
+  "paired_contrasts": [
+    {
+      "family": "ridge",
+      "base_group": "market",
+      "expanded_group": "new5",
+      "MSE_difference_expanded_minus_base": -3.947859939872724e-05,
+      "relative_MSE_reduction": 0.004763097135048633,
+      "MSE_difference_CI95": [
+        -8.156209455799356e-05,
+        -8.066224182617445e-06
+      ],
+      "relative_MSE_reduction_CI95": [
+        0.0013123500943157036,
+        0.007575309771214679
+      ],
+      "months_improved": 37,
+      "months": 59,
+      "intervals": "Unadjusted exploratory circular moving-block bootstrap; not four independent confirmatory discoveries"
+    },
+    {
+      "family": "ridge",
+      "base_group": "old4",
+      "expanded_group": "all9",
+      "MSE_difference_expanded_minus_base": -1.9652934694918734e-05,
+      "relative_MSE_reduction": 0.0023740036583337343,
+      "MSE_difference_CI95": [
+        -4.129140028206592e-05,
+        -4.289464915029062e-06
+      ],
+      "relative_MSE_reduction_CI95": [
+        0.0006755132858989211,
+        0.003615804734291557
+      ],
+      "months_improved": 39,
+      "months": 59,
+      "intervals": "Unadjusted exploratory circular moving-block bootstrap; not four independent confirmatory discoveries"
+    },
+    {
+      "family": "hgb",
+      "base_group": "market",
+      "expanded_group": "new5",
+      "MSE_difference_expanded_minus_base": -6.1122635699691414e-06,
+      "relative_MSE_reduction": 0.0007104088896121574,
+      "MSE_difference_CI95": [
+        -5.0830969693909066e-05,
+        4.525318363503161e-05
+      ],
+      "relative_MSE_reduction_CI95": [
+        -0.006391041163556793,
+        0.0065135553619758025
+      ],
+      "months_improved": 33,
+      "months": 59,
+      "intervals": "Unadjusted exploratory circular moving-block bootstrap; not four independent confirmatory discoveries"
+    },
+    {
+      "family": "hgb",
+      "base_group": "old4",
+      "expanded_group": "all9",
+      "MSE_difference_expanded_minus_base": -3.180272573049812e-05,
+      "relative_MSE_reduction": 0.0037364802909433115,
+      "MSE_difference_CI95": [
+        -7.117802353144619e-05,
+        3.626947940380979e-06
+      ],
+      "relative_MSE_reduction_CI95": [
+        -0.0004843493449315672,
+        0.009368614426960853
+      ],
+      "months_improved": 32,
+      "months": 59,
+      "intervals": "Unadjusted exploratory circular moving-block bootstrap; not four independent confirmatory discoveries"
+    }
+  ],
+  "annual_admission": [
+    {
+      "year": 2017,
+      "fit_at": "2017-01-31T22:30:00+00:00",
+      "training_rows": 48118,
+      "eligible_assets": 464,
+      "prediction_rows": 5568,
+      "low_coverage_dates": [],
+      "missing_target_rows": 0
+    },
+    {
+      "year": 2018,
+      "fit_at": "2018-01-31T22:30:00+00:00",
+      "training_rows": 53996,
+      "eligible_assets": 475,
+      "prediction_rows": 5700,
+      "low_coverage_dates": [],
+      "missing_target_rows": 0
+    },
+    {
+      "year": 2019,
+      "fit_at": "2019-01-31T22:30:00+00:00",
+      "training_rows": 59881,
+      "eligible_assets": 481,
+      "prediction_rows": 5772,
+      "low_coverage_dates": [],
+      "missing_target_rows": 0
+    },
+    {
+      "year": 2020,
+      "fit_at": "2020-01-31T22:30:00+00:00",
+      "training_rows": 65769,
+      "eligible_assets": 485,
+      "prediction_rows": 5677,
+      "low_coverage_dates": [],
+      "missing_target_rows": 22
+    },
+    {
+      "year": 2021,
+      "fit_at": "2021-01-29T22:30:00+00:00",
+      "training_rows": 71456,
+      "eligible_assets": 486,
+      "prediction_rows": 5104,
+      "low_coverage_dates": [],
+      "missing_target_rows": 0
+    }
+  ],
+  "fits": 40,
+  "elapsed_seconds": 16.682838200009428,
+  "limits": [
+    "2021retrospectivecohort, provisional identities and saved mixed-provider prices.",
+    "Analytical adjusted-return proxy, not executable portfolio return.",
+    "2017-2021period already inspected in earlier work; current study openly reuses development data.",
+    "No2022-2025inputs, outcomes or selection used. Full raw historical source remains locally accessible, not protected unknown test.",
+    "Different SEC concepts retain distinct names; no silent replacement of parent equity/NI.",
+    "Current issuer mappings and source retrieval2026 do not establish first-vintage PIT history.",
+    "No portfolio, Kelly weights, costs or annual VaR evaluated.",
+    "Five features are data candidates; no investment-method winner is selected by this forecast experiment."
+  ]
+}
