@@ -1,0 +1,186 @@
+{
+  "id": "S05-v1-ranking-stacking-neural-r1",
+  "question": "Can rank-target training improve monthly stock ordering, and can temporal stacking or a numerically converged MLP improve raw-return forecasts over simple comparators on the same v1 dates and assets?",
+  "scope": "Exploratory development. Previously inspected regime. No final holdout, portfolio execution or after-cost conclusions.",
+  "release_commit": "4cbace7a90f3e5fea09f4a3255e0338bb804c887",
+  "seed": 20261117,
+  "inputs": [
+    "data/release_v1/manifest.json",
+    "data/release_v1/integration/features.parquet",
+    "data/release_v1/integration/labels.parquet",
+    "research/data_release_v1/integration/field_contract.json",
+    "data/release_v1/market_inputs/monthly_signals.csv"
+  ],
+  "target": "next_month_return_adjusted",
+  "calendar": {
+    "oof_start": 2010,
+    "eval_start": 2014,
+    "end": 2021,
+    "fit_time_utc": "22:30:00",
+    "signal_time_utc": "23:00:00",
+    "fit_frequency": "first market month-end of every year; expand from earliest v1 signal",
+    "limits": "train only signal_at, label_end and label_available strictly before fit; predict all eligible keys, including unlabeled December 2021. No future-label filter before forecasting."
+  },
+  "preprocess": {
+    "winsor_quantiles": [
+      0.005,
+      0.995
+    ],
+    "missing": "per-column training median; entire unavailable feature mapped to zero and recorded",
+    "scaling": "equal-date weighted mean and standard deviation after clipping and imputation; constant scale=1; no diagnostic missing flags",
+    "same_rows": "all fitted model families receive identical completed-label rows per annual refit. Neural inner diagnostics are separate."
+  },
+  "baselines": {
+    "historical": "Mean of each security_id's labels in last 60 completed signal months, equal-date global mean fallback",
+    "momentum": "signal momentum_252 as dimensionless ordering score",
+    "ridge_raw": {
+      "alpha": 1000,
+      "solver": "cholesky",
+      "fit_intercept": true
+    },
+    "ridge_market": {
+      "alpha": 1000,
+      "solver": "cholesky",
+      "fit_intercept": true
+    },
+    "hgb_raw": {
+      "loss": "squared_error",
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 100,
+      "l2_regularization": 10,
+      "early_stopping": false,
+      "random_state": 20261117
+    }
+  },
+  "ranking": {
+    "rank_ridge": {
+      "alpha": 1000,
+      "solver": "cholesky",
+      "fit_intercept": true
+    },
+    "rank_hgb": {
+      "loss": "squared_error",
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 100,
+      "l2_regularization": 10,
+      "early_stopping": false,
+      "random_state": 20261117
+    }
+  },
+  "rank_target": "For each completed training date, (average rank - 0.5)/count - 0.5, using observed returns only. Squared-error surrogate.",
+  "stacking": {
+    "alpha": 100,
+    "min_dates": 36,
+    "libraries": {
+      "3": [
+        "historical",
+        "ridge_raw",
+        "hgb_raw"
+      ],
+      "4": [
+        "historical",
+        "ridge_raw",
+        "hgb_raw",
+        "mlp_primary"
+      ]
+    },
+    "rule": "Equal means and train-standardized Ridge with intercept. Meta fit only earlier base out-of-time predictions with completed labels and equal date weights. No library selection."
+  },
+  "neural": {
+    "hidden_units": 8,
+    "l2": 0.01,
+    "adam_steps": 300,
+    "adam_learning_rate": 0.003,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-8,
+    "lbfgs_maxiter": 3000,
+    "lbfgs_maxfun": 6000,
+    "lbfgs_gtol": 0.00001,
+    "lbfgs_ftol": 1e-14,
+    "lbfgs_maxls": 50,
+    "bfgs_maxiter": 1500,
+    "bfgs_maxfun": 3000,
+    "bfgs_gtol": 0.00001,
+    "certificate_gradient_inf": 0.0001,
+    "history_every": 10
+  },
+  "neural_diagnostics": {
+    "validation_months": 24,
+    "selection": "none; use fixed final optimizer checkpoint for primary and Adam step 300 for contrast; record optimizer status separately from gradient criterion",
+    "inner_fit": "purge labels not complete before first validation signal date 22:30 UTC; fit preprocessing only on inner train",
+    "seeding": "20261117 + year on outer, +10000 additionally on inner"
+  },
+  "budget": {
+    "base_fits": 36,
+    "rank_fits": 16,
+    "neural_objectives": 20,
+    "meta_fits": 16,
+    "hyperparameter_selection": 0,
+    "technical_retry": "preserve failed attempt logs; same settings for recoverable technical failures. Changes to scientific design require a recorded new protocol."
+  },
+  "evaluation": {
+    "rank": "Equal-month average Spearman with average ties; undefined constant months reported, pairwise compare only shared defined dates. Top-versus-bottom realized quintile spread on all predicted keys ranked prior to resolving labels, lexicographic tie break; report missing outcome exposures and omit affected spread months.",
+    "return": "Equal-month MSE, MAE, OOS R2 vs historical, bias, signed calibration slope and Pearson correlation. Momentum and percentile rank predictions have no return units.",
+    "primary_contrasts": [
+      [
+        "rank_ic",
+        "rank_ridge",
+        "ridge_raw"
+      ],
+      [
+        "rank_ic",
+        "rank_hgb",
+        "hgb_raw"
+      ],
+      [
+        "rank_ic",
+        "rank_ridge",
+        "historical"
+      ],
+      [
+        "rank_ic",
+        "rank_hgb",
+        "historical"
+      ],
+      [
+        "mse",
+        "stack3",
+        "mean3"
+      ],
+      [
+        "mse",
+        "stack4",
+        "mean4"
+      ],
+      [
+        "mse",
+        "mlp_primary",
+        "mlp_adam"
+      ],
+      [
+        "mse",
+        "mlp_primary",
+        "historical"
+      ]
+    ],
+    "secondary": [
+      "stack3/stack4 vs historical and each base",
+      "ridge_raw vs ridge_market",
+      "rank candidates vs momentum",
+      "per-calendar-year metrics"
+    ],
+    "bootstrap": {
+      "block_months": 6,
+      "reps": 5000,
+      "seed": 20261117,
+      "interval": 0.95,
+      "correction": "Bonferroni simultaneous intervals across the eight primary comparisons; unadjusted intervals descriptive",
+      "rule": "Fixed circular month blocks on full common observed month grid; exclude undefined pairs within resample, not from time axis."
+    }
+  }
+}
