@@ -1,0 +1,21 @@
+{
+  "id": "s02-development-outcomes-v1",
+  "first_signal": "2000-01-01",
+  "last_development_session": "2021-12-31",
+  "last_development_publication_utc": "2022-01-01T05:00:00Z",
+  "signal_rows": "Union of frozen S02 analytical admissions and the accepted twelve-date early supplement. No fresh eligibility decision.",
+  "outcome": "Ratio of archive adjusted closes on exact consecutive monthly decision sessions minus one. All intervening exchange sessions must have valid non-carried closes of the same archived source. Never stitch series or outcomes.",
+  "proofs": {
+    "vanguard_exact_cusip_ticker": "Same exact CUSIP and literal historical ticker observed at a meeting on or after the outcome endpoint, within 370 days. Preserve archive provider and price-source continuity from the signal to the dated observation.",
+    "spy_exact_cusip_valuation": "A USD SPY valuation with exact CUSIP on or after the endpoint, within 200 days. Compare archival raw close / published USD value per share against the signal's most recent disclosed holding valuation. Preserve archive provider and source continuity from the signal to the dated observation.",
+    "spy_legacy_name_valuation": "The same valuation check for legacy documents, using a unique exact normalized name. Both reports must contain the unique identical name or an exact CUSIP for the issue. The baseline identity was first linked to a unique dated Vanguard CUSIP and ticker at the signal. Track this separately from exact CUSIP evidence."
+  },
+  "matching_tolerance": 0.0005,
+  "max_days_to_vanguard_observation": 370,
+  "max_days_to_spy_valuation": 200,
+  "conflict_rule": "Reject proof if a competing CUSIP for ticker or competing ticker for CUSIP is publicly observed from the signal's original ticker observation to the terminal proof date, excluding obsolete observations strictly earlier than the signal's ticker snapshot when they are already superseded. Compare only publications available by the time of the proof.",
+  "terminal_rule": "Missing or disputed prices and provider-declared series endings remain unresolved. Never infer cash or successor value. Known archive retirement dated within the return window quarantines the row. No borrowed cross-issue ticker return.",
+  "label_information_timestamp": "Maximum of ending session decision timestamp and corroborating document public timestamp. This is the lower bound implied by saved sources: archive vendor first-vintage is unverified.",
+  "financial_use": "Coverage and analytical price-path diagnostic only. No earnings labels or portfolio applications admitted by this protocol.",
+  "seed": null
+}

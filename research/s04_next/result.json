@@ -1,0 +1,88 @@
+{
+  "run_id": "s04_20261118_dtc_settlement_v1",
+  "status": "passed_calendar_research_checks",
+  "question_id": "S04.1/S04.3",
+  "reason_for_run": "Separate trade, clearing and purchasing-power dates",
+  "stage": "development",
+  "protocol_id": "s04_next_candidate_clearing_v1",
+  "code_version_or_hash": {
+    "tools/s04_next/build.py": "91c781b783e47d13e0df765368af665dc4e7ad713a38abc3ee2d41f1bfabc75c",
+    "tools/s04_next/calendar.py": "5af715bf671d2b468e10705a2629537a02d04197636d051eaeaa129a57d4b03c",
+    "tools/stage_close/s04_settlement.py": "ef50f88e62711a60ef0c855c00cdefed9a1bf295bf46c2e2d9f51da087def712",
+    "tools/stage_close/s04_execution.py": "e133a0df115a532b286ae9a9bcf2058555205d35c3abf33201d5eb41e76f8d8c",
+    "tools/stage_close/s04_check.py": "aaa5e48109bd77bc0737f5665c79fe1464917c8fa79c88fac2218004cc2850ba",
+    "integration/corporate_events_i1.py": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3"
+  },
+  "input_hashes": {
+    "research/s04_next/primary_sources.json": "84451394bb5753aae911767af3e33efe0a93bfe9123d5eb1b6292adfae6c7891",
+    "research/s04_next/settlement_cases.csv": "7519b94adc789629341e850e0c62ead136f66c25967dc461abf5b45f75335f6a",
+    "data/release_v1/market_inputs/sessions.csv": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "research/stage_close/s04_causal/coverage_by_signal.csv": "38fe071b2ed71c92f1b253bc4c9e1e092780131ccbd4a98a8bf472ed4652856e",
+    "research/experiment_template.json": "0f813f292e02633b11855534b5f131d54765c363d3dee18649640ed3b720d3cc"
+  },
+  "data_period": [
+    "2010-07-01",
+    "2022-01-10"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "last_trade_date": "2022-01-03",
+    "calendar": "XNYS, dated notices and inferred holidays",
+    "opening_cash_release": "first XNYS open strictly after ordinary settlement date",
+    "ledger_prices_and_orders": "synthetic arithmetic fixtures on actual calendar dates"
+  },
+  "seed": null,
+  "started_at": "2026-11-18T15:05:48.081311+00:00",
+  "ended_at": "2026-11-18T15:05:48.868127+00:00",
+  "outputs": {
+    "daily_calendar.csv": "ac418f9cb54e62f3a564afd55d7103c262cd6fbeb1862c35b2d7304f6420cdf4",
+    "trade_dates.csv": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+    "month_end_application.csv": "fedae96ed7ad0e65e964cc0e29630865a55d000732085b11d0a7f694a056a1cd",
+    "source_case_checks.csv": "548e5f25fc380a74591fd2b3512ee6a2d9294ecddb91b3f9d8c27d82c6b72d9f",
+    "ledger_checks.json": "6c134a015d838ed440d303bb47b9d522d150ac96b89a5aa73a39b19c6f39839e"
+  },
+  "metrics": {
+    "calendar_days": 4212,
+    "calculated_trade_dates": 2898,
+    "dated_notice_days": 29,
+    "added_settlement_only_days": 3,
+    "removed_clearing_on_market_days": {
+      "inferred_bank_holiday_convention": 9,
+      "dated_primary_notice": 14
+    },
+    "published_dates_matched": 40,
+    "published_dates_missed_by_xnys_only": 18,
+    "daily_settlement_dates_changed": 65,
+    "changed_daily_dates_with_inferred_holidays": 27,
+    "daily_open_dates_changed": 65,
+    "monthly_signal_days": 138,
+    "monthly_conditional_nominal_marks": 31672,
+    "monthly_settlement_dates_changed": 1,
+    "monthly_open_dates_changed": 1,
+    "monthly_nominal_rows_on_changed_dates": 256,
+    "ledger_independent_field_checks": 65
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "published settlement dates transcribed independently of code",
+      "independent day-by-day traversal of every calculated release",
+      "fixed Decimal ledger state and budget checks",
+      "138 frozen monthly signal dates"
+    ],
+    "evidence": [
+      "primary_sources.json",
+      "source_case_checks.csv",
+      "ledger_checks.json"
+    ],
+    "unresolved": [
+      "full historical primary calendar",
+      "actual broker posting",
+      "individual execution statuses and terminal outcomes"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

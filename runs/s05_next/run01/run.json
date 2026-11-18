@@ -1,0 +1,194 @@
+{
+  "run_id": "run01",
+  "status": "complete",
+  "question_id": "S05-v1-ranked-inputs-r1",
+  "reason_for_run": "Улучшает ли Ridge на рыночных рангах и CFO/Assets порядок акций по месячной доходности относительно исторического среднего и фиксированной смеси сигналов на выпуске v1?",
+  "stage": "development",
+  "protocol_id": "S05-v1-ranked-inputs-r1",
+  "code_version_or_hash": {
+    "tools/s05_next/screen.py": "c79da81b67ad8b08041d26fb0bf2557146596817f336b71593ff7c32ae09d0bd",
+    "tools/s05_next/verify.py": "6e5069f779d4890ec15c17643513a5de7020b4400b029fef35d2142ba2783db6",
+    "tools/model_v1/common.py": "922f7fafb7a64cf7a5fd09f5f81bbf938567519cb28dcd9ce5f5777118bc06bd",
+    "research/model_v1/protocol.json": "b53f43d6ffa49b800067f30078b802d6225d9edb5a6cb43b6f5507f7e2857e98"
+  },
+  "input_hashes": {
+    "data/release_v1/manifest.json": "4fd41157115a49bea81a7df4392ba0e410b1663d4cade17f5f0406b81be3fcf2",
+    "data/release_v1/integration/features.parquet": "43e984f5c6afef4a37ea4a88c43fb0a6fe1050c006bdbd8f2af515e4c914b73e",
+    "data/release_v1/integration/labels.parquet": "6bb025c31d03859ff60342bcbd2a96a1ecb02943fa129691bc051613ec58523f",
+    "research/data_release_v1/integration/field_contract.json": "accdbdfc7870e3154b0704684caa6560558b687ad8bf25eac4fb9cc36c6b8047",
+    "data/release_v1/market_inputs/monthly_signals.csv": "70135b4292a59b7bf30add84275a1d9740f9e4928a36e74085566f0ec9cd34e0"
+  },
+  "data_period": [
+    2007,
+    2021
+  ],
+  "fit_label_cutoff": "signal_at, label_end and label_available strictly before the annual fit",
+  "configuration": {
+    "id": "S05-v1-ranked-inputs-r1",
+    "question": "Улучшает ли Ridge на рыночных рангах и CFO/Assets порядок акций по месячной доходности относительно исторического среднего и фиксированной смеси сигналов на выпуске v1?",
+    "scope": "Повторная разработочная проверка на аналитическом выпуске v1, 2007-2021. Состав условный ретроспективный. Результат ограничен этим составом и аналитической доходностью adjusted close.",
+    "seed": 20261118,
+    "calendar": {
+      "training_first_year": 2007,
+      "evaluation_first_year": 2014,
+      "last_year": 2021,
+      "fit_time_utc": "22:30:00",
+      "fit_frequency": "Раз в год в первый месячный сигнал, с расширением истории; signal_at, label_end и label_available строго раньше fit_at.",
+      "prediction_time": "Опубликованное время сигнала v1 после закрытия. Все допущенные бумаги одной даты прогнозируются одновременно.",
+      "max_observed_label_end": "2021-12-31",
+      "expected_signal_rows": 38383,
+      "expected_signal_months": 96,
+      "expected_observed_rows": 37919,
+      "expected_observed_months": 95,
+      "stability_blocks": [
+        [
+          2014,
+          2017
+        ],
+        [
+          2018,
+          2021
+        ]
+      ]
+    },
+    "target": "Ранг next_month_return_adjusted среди наблюдаемых завершенных исходов одного месяца, (midrank - 0.5) / n - 0.5. Цель оптимизации - взвешенная квадратичная ошибка по этому рангу.",
+    "predictors": {
+      "market": [
+        "momentum_21",
+        "momentum_63",
+        "momentum_126",
+        "momentum_252",
+        "volatility_21_annualized",
+        "volatility_63_annualized",
+        "drawdown_252"
+      ],
+      "fundamental": "operating_cashflow_total_to_assets_end",
+      "transform": "По каждой дате и полю (midrank - 0.5) / n - 0.5 среди наблюдаемых признаков. Используются все допущенные бумаги сигнала, без фильтра исходов. Отсутствующий CFO/Assets получает нейтральный ноль. Рыночные поля полны. Индикатор пропуска и диагностические поля исключены."
+    },
+    "controls": {
+      "historical": "Простой порядок по средней сырой доходности бумаги среди последних 60 завершенных месяцев на момент годового обучения. При отсутствии ее истории используется среднее месячных средних.",
+      "historical_window": 60,
+      "fixed_blend": "Среднее обратного ранга momentum_21 и ранга CFO/Assets с равными весами. То же простое правило, что в исследовании общего уровня и отбора.",
+      "reversal_diagnostic": "Обратный ранг momentum_21 без CFO/Assets.",
+      "zero": "Нулевая гипотеза Rank IC = 0. Для постоянного прогноза корреляция не вычисляется."
+    },
+    "models": {
+      "ridge_market": "Ridge на семи рыночных рангах.",
+      "ridge_market_cfo": "Тот же Ridge с одним дополнительным рангом CFO/Assets. Единственный кандидат для передачи.",
+      "ridge": {
+        "solver": "cholesky",
+        "fit_intercept": true,
+        "alpha_per_training_row": 0.01
+      },
+      "fit_weights": "Каждый завершенный месяц получает одинаковый суммарный вес. Средний вес обучающей строки равен 1.",
+      "ensemble_scope": "Фиксированная смесь двух ручных сигналов входит как сильный контроль. Для обучаемого стекинга сохраняется отдельный уже выполненный опыт S05-v1-ranking-stacking-neural-r1."
+    },
+    "budget": {
+      "annual_fits_per_model": 8,
+      "total_fits": 16,
+      "tuning_attempts": 0,
+      "technical_retry": "Сохранить неудачный запуск и повторить только при неизменном исследовательском протоколе."
+    },
+    "evaluation": {
+      "primary_metric": "Средний по датам Rank IC: коэффициент Спирмена между счетом и будущей доходностью среди одних и тех же наблюдаемых исходов.",
+      "primary_contrasts": [
+        [
+          "ridge_market_cfo",
+          "historical"
+        ],
+        [
+          "ridge_market_cfo",
+          "fixed_blend"
+        ],
+        [
+          "ridge_market_cfo",
+          "ridge_market"
+        ]
+      ],
+      "matched_cfo": "Диагностика повторяет Rank IC всех методов на общих строках с наблюдаемым CFO/Assets и исходом. Прогнозы и веса повторно не обучаются, ранги признаков не пересчитываются.",
+      "top_bottom": "В каждом сигнале верхняя и нижняя пятые части (floor(n/5)) выбираются по прогнозам по всем допущенным строкам. Равенства разрешаются фиксированным порядком security_id, source_symbol. Разность средних исходов в группах считается по имеющимся исходам с раскрытием покрытия групп.",
+      "bootstrap": {
+        "block_months": 6,
+        "replicates": 5000,
+        "family_alpha": 0.05,
+        "method": "Круговой блочный bootstrap парных месячных разностей. Интервалы с поправкой Бонферрони на три основных сравнения."
+      },
+      "main_candidate_gate": "Обе нижние границы парных интервалов против historical и fixed_blend строго положительны и средние разности Rank IC в обоих временных блоках положительны против обоих контролей.",
+      "exploratory_candidate_gate": "Если главный критерий не выполнен, разрешена только отдельная разработочная парная проверка порядка при положительных общих точечных разностях против обоих контролей. Иначе результат не дает кандидата.",
+      "fundamental_gate": "Добавочный эффект CFO/Assets подтверждается только при положительной нижней границе основного контраста с ridge_market и положительной точечной разности на общей поддержке наблюдаемого CFO/Assets."
+    },
+    "export": "Счета порядка по всем доступным на дату ключам с fit_at и signal_at, без будущих меток. Численного прогноза средних, вероятностей, масштаба спреда или весов этот опыт не задает."
+  },
+  "seed": 20261118,
+  "started_at": "2026-11-18T15:00:58.150953+00:00",
+  "ended_at": "2026-11-18T15:00:59.362661+00:00",
+  "outputs": [
+    {
+      "path": "attempts.json",
+      "sha256": "c32b15447a7821f5c736d4e3f39866e4d17f16d3fd120ef24b1276149aaf4acf",
+      "bytes": 24518
+    },
+    {
+      "path": "contrasts.csv",
+      "sha256": "0ce0a60207120ad02d73ad22eeed56d3e4e98d1582bd95ee993f5aca7e1f2f57",
+      "bytes": 610
+    },
+    {
+      "path": "coverage.json",
+      "sha256": "7af6042725667cf60005969ba67212f289142b9f2f3b05f22b9fa4544ba548f8",
+      "bytes": 208
+    },
+    {
+      "path": "decision.json",
+      "sha256": "ecae6c57d9b2126844bc6eadc8042a93c3081400db605059c8314076f0d84e0f",
+      "bytes": 217
+    },
+    {
+      "path": "monthly.csv",
+      "sha256": "ec79c43a7ef15a901f246b831ad20f536daaa409a300854391aa9820ce5fbeb7",
+      "bytes": 51424
+    },
+    {
+      "path": "scores.parquet",
+      "sha256": "410f5cc1e6e1a90a485a98f0388f8d98c04745fe5fbdde5f9e8edae3492e391b",
+      "bytes": 1604320
+    },
+    {
+      "path": "summary.csv",
+      "sha256": "4ce5870025246287fe36090d561efa675918b79c9a8e6ce0912142d9609ceb5b",
+      "bytes": 1719
+    }
+  ],
+  "metrics": {
+    "signal_rows": 38383,
+    "signal_months": 96,
+    "observed_rows": 37919,
+    "observed_months": 95,
+    "missing_outcomes": 464,
+    "matched_cfo_rows": 31442,
+    "observed_label_end_max": "2021-12-31",
+    "transfer": "no_candidate",
+    "candidate_score": "ridge_market_cfo",
+    "primary_portfolio_control": "historical",
+    "strong_simple_rank_control": "fixed_blend",
+    "confirmed_fundamental_increment": false
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.7.2",
+    "pyarrow": "21.0.0"
+  },
+  "prefit_sha256": "71508a972360cc043bc3e89187fd8646b6b47612de90d9ca13fc99655f9e83d6"
+}

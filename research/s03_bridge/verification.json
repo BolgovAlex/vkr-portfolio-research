@@ -1,0 +1,66 @@
+{
+  "status": "passed_conditional_issuer_scope",
+  "cutoff": "2021-12-31",
+  "price_rows": 54903,
+  "dates": 195,
+  "linked_rows": 36874,
+  "exact_cfo_rows": 27424,
+  "exact_cfo_securities": 413,
+  "independent_ratio_checks": 27424,
+  "first_observed_date": "2009-10-28",
+  "first_observed_signal": "2009-12-31",
+  "coverage_by_status": {
+    "no_conditional_issuer_link": 18029,
+    "no_exact_report_observed_asof": 5961,
+    "observed_asof_in_saved_snapshot": 27424,
+    "stale_reporting_period_over_550_days": 3489
+  },
+  "prefix_tests": [
+    "2010-12-31",
+    "2014-06-30",
+    "2017-12-29",
+    "2020-03-31",
+    "2021-12-31"
+  ],
+  "inputs": [
+    {
+      "path": "research/stage_close/s02/local/conditional_v1_cik_bridge.parquet",
+      "sha256": "6624c93151acf3eb4a22978c2e500b27b68a5d66d60c9de9d4d75d712c808ac0",
+      "bytes": 95522
+    },
+    {
+      "path": "research/stage_close/s02/local/price_features.parquet",
+      "sha256": "b16f1abb96c39ea6f3580f018a8713b0c0483f559d841dde8fbba7b47d377b74",
+      "bytes": 4646665
+    },
+    {
+      "path": "data/long_history/fundamentals/companyfacts_cfo_versions.parquet",
+      "sha256": "8e1be64c6842b4243c97617fd0e4f269c78b6d8872fa81aa201593582e6c946e",
+      "bytes": 400040
+    }
+  ],
+  "code": {
+    "path": "tools/s03_bridge.py",
+    "sha256": "e479ef8773e434212b54d6d2c55170cc1749d2a1185f76a9c060dd34aacdc289",
+    "bytes": 7593
+  },
+  "outputs": [
+    {
+      "path": "research/s03_bridge/coverage_development.csv",
+      "sha256": "33b5a0c464abe28b03db90947140e070a89bff3492dfe691a4b8f0a0d40bce16",
+      "bytes": 4584
+    },
+    {
+      "path": "research/s03_bridge/features_development.parquet",
+      "sha256": "6467281cafd5b73b684586e5407069b08cc8d65287e2d35d8d56e4980a03fbdf",
+      "bytes": 3917023
+    },
+    {
+      "path": "research/s03_bridge/provenance_development.parquet",
+      "sha256": "2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9",
+      "bytes": 435756
+    }
+  ],
+  "targets_read": false,
+  "models_fitted": 0
+}

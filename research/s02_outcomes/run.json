@@ -1,0 +1,101 @@
+{
+  "run_id": "s02-development-outcomes-v1",
+  "status": "executed",
+  "question_id": "S02.2/S02.3",
+  "reason_for_run": "Audit analytical outcomes without subsequent signal eligibility",
+  "stage": "development",
+  "protocol_id": "s02-development-outcomes-v1",
+  "code_version_or_hash": "358b38112a3aa5de57c8ab3eef01766948958856b60598505a25798a97374eb9",
+  "input_hashes": {
+    "research/stage_close/s02/local/eligibility.parquet": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+    "research/stage_close/s02_early/local/gap_eligibility.parquet": "cfca2080b4d8f9387dc385a5163f3dcd2bdbae4ddf731361114122a6a408bd19",
+    "research/stage_close/s02/local/outcome_diagnostics.parquet": "401d7b16295e7d62a22e4f82c0c18dd6567b253875e48463a417bd7850a3fd29",
+    "research/stage_close/s02/local/primary_schedule_holdings.parquet": "4afa13c41839c805048fc4d332ad91d04d849d27b5f6349ad52201e88e6a6ac5",
+    "research/stage_close/s02/local/primary_ticker_observations.parquet": "79f38d87deb3829591db8ee4dc9f39e4ecb20fdcbe1233b4c306b40d860fdd74",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+    ".research_work/long_history/universe/source/johnbrick_series_end.csv": "3f62c3ecb434243883ffdf4749308258fa08c2a2a106f4615835a03d3c1a967b",
+    "research/s02_outcomes/protocol.json": "5e8770bcc295eecc33862b160366d9d69a99fac6661d6d7596dd9e869d9114d5",
+    "research/stage_close/s02/build_manifest.json": "51e6991ab70ed3d62bd16263e7d062ed56e6efd4d8cd783ae88483544ed019e7",
+    "research/stage_close/s02_early/verification.json": "3e5782471795e7f5fa0e0acb3de27ee672e15d9544e1d814528901435e5b8b95",
+    "research/stage_close/s02/coverage_by_signal.csv": "56609fb55bf3ea8f386daa3d94c352fd3b94d5b26e71469414b39eb9ed4c66e0",
+    "research/stage_close/s02_early/early_disclosed_coverage.csv": "4a213ecba2d22f840dec0fd6001575259278c6e37bb96ff117cd165d1dfe675f"
+  },
+  "data_period": [
+    "2000-01-31",
+    "2021-12-31"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s02-development-outcomes-v1",
+    "first_signal": "2000-01-01",
+    "last_development_session": "2021-12-31",
+    "last_development_publication_utc": "2022-01-01T05:00:00Z",
+    "signal_rows": "Union of frozen S02 analytical admissions and the accepted twelve-date early supplement. No fresh eligibility decision.",
+    "outcome": "Ratio of archive adjusted closes on exact consecutive monthly decision sessions minus one. All intervening exchange sessions must have valid non-carried closes of the same archived source. Never stitch series or outcomes.",
+    "proofs": {
+      "vanguard_exact_cusip_ticker": "Same exact CUSIP and literal historical ticker observed at a meeting on or after the outcome endpoint, within 370 days. Preserve archive provider and price-source continuity from the signal to the dated observation.",
+      "spy_exact_cusip_valuation": "A USD SPY valuation with exact CUSIP on or after the endpoint, within 200 days. Compare archival raw close / published USD value per share against the signal's most recent disclosed holding valuation. Preserve archive provider and source continuity from the signal to the dated observation.",
+      "spy_legacy_name_valuation": "The same valuation check for legacy documents, using a unique exact normalized name. Both reports must contain the unique identical name or an exact CUSIP for the issue. The baseline identity was first linked to a unique dated Vanguard CUSIP and ticker at the signal. Track this separately from exact CUSIP evidence."
+    },
+    "matching_tolerance": 0.0005,
+    "max_days_to_vanguard_observation": 370,
+    "max_days_to_spy_valuation": 200,
+    "conflict_rule": "Reject proof if a competing CUSIP for ticker or competing ticker for CUSIP is publicly observed from the signal's original ticker observation to the terminal proof date, excluding obsolete observations strictly earlier than the signal's ticker snapshot when they are already superseded. Compare only publications available by the time of the proof.",
+    "terminal_rule": "Missing or disputed prices and provider-declared series endings remain unresolved. Never infer cash or successor value. Known archive retirement dated within the return window quarantines the row. No borrowed cross-issue ticker return.",
+    "label_information_timestamp": "Maximum of ending session decision timestamp and corroborating document public timestamp. This is the lower bound implied by saved sources: archive vendor first-vintage is unverified.",
+    "financial_use": "Coverage and analytical price-path diagnostic only. No earnings labels or portfolio applications admitted by this protocol.",
+    "seed": null
+  },
+  "seed": null,
+  "started_at": "2026-11-18T15:04:35.452056+00:00",
+  "ended_at": "2026-11-18T15:04:44.069099+00:00",
+  "outputs": {
+    "research/s02_outcomes/coverage_by_signal.csv": "0b3a0561b2c3aff397600f560a4a4ab23108ce5a6047d316082f29afff2187b0",
+    "research/s02_outcomes/dispositions.csv": "c972230f26d6dda28a6346f2080dcc5cdfbb8d36ad18ab9d8bc2f3f325612ecc",
+    "research/s02_outcomes/corroboration_examples.csv": "0f92fadd2722d848595b7a44aa0be16ee2eb00cc86105c3afb4915a985b01393",
+    ".research_work/long_history/s02_outcomes/comparison.parquet": "c7ab7f527dc05365fed03486a5ab541a3b7bff2baff6034395bddfa4d0cc648f"
+  },
+  "metrics": {
+    "calendar_month_ends": 264,
+    "eligible_rows": 57249,
+    "signals_with_any_admission": 207,
+    "corroborated_rows": 53794,
+    "frozen_comparator_observed": 52645,
+    "retained_exact_return_parity": 50263,
+    "newly_corroborated_by_frozen_comparator": 1358,
+    "frozen_only_no_new_corroboration": 2382,
+    "early_supplement_corroborated": 2173,
+    "unresolved_mature": 3037,
+    "right_censored": 418,
+    "corroboration_by_kind": {
+      "spy_legacy_name_valuation": 34694,
+      "vanguard_exact_cusip_ticker": 10169,
+      "spy_exact_cusip_valuation": 8931
+    },
+    "delay_days_quantiles_0_50_90_100": [
+      49.25,
+      121.25,
+      215.20833333333334,
+      758.2083333333334
+    ],
+    "known_at_outcome_end": 0,
+    "known_before_second_month_end": 0,
+    "models_fit": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": [
+      "historical_first_vintage",
+      "cash and successor rights for terminal events",
+      "early admissions coverage before 2004",
+      "timely quote labels for S05"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

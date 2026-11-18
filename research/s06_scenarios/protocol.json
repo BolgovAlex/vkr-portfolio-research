@@ -1,0 +1,23 @@
+{
+  "id": "s06-s02-joint-blocks-development-r1",
+  "frozen_before_first_experiment": "2026-11-18",
+  "purpose": "Compare the empirical joint return scenarios with the same historical blocks reweighted by recency, on the same roster, inputs and lookahead limit.",
+  "signals_start": "2010-07-30",
+  "development_end": "2021-12-31",
+  "price_archive_read_from": "2009-07-01",
+  "historical_sessions": 253,
+  "horizon_sessions": 21,
+  "alternatives": ["uniform_blocks", "recency_blocks"],
+  "recency_half_life_sessions": 63,
+  "common_mean_shrinkage": 0.5,
+  "training_roster": "Frozen S02 dated analytical security keys and provider tickers at the signal. Require all 253 past closes for the same roster, no imputation. Price inputs are retrospective vendor snapshots. Future closes do not select securities or scenarios.",
+  "outcome_scope": "Same-origin roster over the next 21 sessions on the analytical archive. Unknown paths invalidate that date for scoring both variants and are counted. Admission at the next signal is unused. These outcomes are diagnostics, not proven terminal payouts or execution.",
+  "primary_selection": "Minimum equally weighted across completed dates mean CRPS of the equal-weight fixed-roster return. A tie to 1e-10 favors uniform.",
+  "secondary": "The joint event is at least 25% of securities falling 5% or more over 21 sessions. Compare Brier loss, effective scenario count and realized event frequency. No secondary selection.",
+  "release_example": "2020-03-31",
+  "price_convention": "Adjusted price ratios as analytical total-return proxy; no additional dividend or execution price.",
+  "covariance_convention": "Probability-weighted population covariance. Zero eigenvalues permitted. No matrix inverse in this component.",
+  "dynamic_policy_scope": "One-step paths only, analytically compounding joint daily paths over 21 historical sessions. Active policy events, terminal outcomes, re-estimation and trading belong to later integration.",
+  "model_fits": 0,
+  "reserved_outcomes_read": false
+}

@@ -1,0 +1,84 @@
+{
+  "status": "passed_one_step_development_scenarios",
+  "scope": "One-step paths only, analytically compounding joint daily paths over 21 historical sessions. Active policy events, terminal outcomes, re-estimation and trading belong to later integration.",
+  "first_signal": "2010-07-30",
+  "last_signal": "2021-12-31",
+  "dates_by_status": {
+    "observed_archive_proxy": 70,
+    "unknown_realization_for_at_least_one_constituent": 67,
+    "censored_at_development_end": 1
+  },
+  "models": {
+    "recency_blocks": {
+      "dates": 70,
+      "mean_crps": 0.0286766764065596,
+      "mean_joint_brier": 0.19754710200430808,
+      "realized_joint_rate": 0.22857142857142856,
+      "mean_effective_scenarios": 155.51185130094598
+    },
+    "uniform_blocks": {
+      "dates": 70,
+      "mean_crps": 0.028375285342642765,
+      "mean_joint_brier": 0.19149025394938,
+      "realized_joint_rate": 0.22857142857142856,
+      "mean_effective_scenarios": 232.00000000000006
+    }
+  },
+  "recency_minus_uniform_mean_crps": 0.0003013910639168352,
+  "selected": "uniform_blocks",
+  "example_constituents": 322,
+  "example_scenarios": 232,
+  "future_price_tests": [
+    "2010-07-30",
+    "2014-12-31",
+    "2020-03-31",
+    "2021-11-30"
+  ],
+  "tests_on_hand_examples": 4,
+  "model_fits": 0,
+  "reserved_outcomes_read": false,
+  "inputs": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    }
+  ],
+  "code": {
+    "path": "tools/s06_scenarios.py",
+    "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+    "bytes": 11594
+  },
+  "outputs": [
+    {
+      "path": "research/s06_scenarios/development_scores.csv",
+      "sha256": "3b50a62136dfaaa614a9b729c4fab67ae48fbcc005cdc373a0b0028012260d87",
+      "bytes": 29453
+    },
+    {
+      "path": "research/s06_scenarios/example_joint_scenarios.npz",
+      "sha256": "e28cc6fa8810ecbac0fc172069c9836689faa17ce62b13293139ed1d4a1d2ea6",
+      "bytes": 2666403
+    }
+  ]
+}
