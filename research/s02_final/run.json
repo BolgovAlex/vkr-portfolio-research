@@ -1,0 +1,216 @@
+{
+  "run_id": "s02-frozen-snapshot-label-audit-v1",
+  "status": "executed",
+  "question_id": "S02.1-S02.3",
+  "reason_for_run": "Reconcile the full admission grid and quantify analytical label availability under an explicit archive-snapshot assumption",
+  "stage": "development",
+  "protocol_id": "s02-frozen-snapshot-label-audit-v1",
+  "code_version_or_hash": "286bd3f36db5098703066bfc2172f83e4ff3d61baf9e18332852f45049cf2a1f",
+  "input_hashes": {
+    "research/stage_close/s02/local/eligibility.parquet": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+    "research/stage_close/s02_early/local/gap_eligibility.parquet": "cfca2080b4d8f9387dc385a5163f3dcd2bdbae4ddf731361114122a6a408bd19",
+    "research/stage_close/s02/local/outcome_diagnostics.parquet": "401d7b16295e7d62a22e4f82c0c18dd6567b253875e48463a417bd7850a3fd29",
+    "research/stage_close/s02/local/primary_schedule_holdings.parquet": "4afa13c41839c805048fc4d332ad91d04d849d27b5f6349ad52201e88e6a6ac5",
+    "research/stage_close/s02/local/primary_ticker_observations.parquet": "79f38d87deb3829591db8ee4dc9f39e4ecb20fdcbe1233b4c306b40d860fdd74",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+    ".research_work/long_history/universe/source/johnbrick_series_end.csv": "3f62c3ecb434243883ffdf4749308258fa08c2a2a106f4615835a03d3c1a967b",
+    "research/s02_outcomes/protocol.json": "5e8770bcc295eecc33862b160366d9d69a99fac6661d6d7596dd9e869d9114d5",
+    "research/stage_close/s02/build_manifest.json": "51e6991ab70ed3d62bd16263e7d062ed56e6efd4d8cd783ae88483544ed019e7",
+    "research/stage_close/s02_early/verification.json": "3e5782471795e7f5fa0e0acb3de27ee672e15d9544e1d814528901435e5b8b95",
+    "research/stage_close/s02/coverage_by_signal.csv": "56609fb55bf3ea8f386daa3d94c352fd3b94d5b26e71469414b39eb9ed4c66e0",
+    "research/stage_close/s02_early/early_disclosed_coverage.csv": "4a213ecba2d22f840dec0fd6001575259278c6e37bb96ff117cd165d1dfe675f",
+    ".research_work/long_history/s02_outcomes/comparison.parquet": "c7ab7f527dc05365fed03486a5ab541a3b7bff2baff6034395bddfa4d0cc648f",
+    "research/s02_outcomes/run.json": "1c4127cd2af9a56aba3345ecfbabccc00c7a646cf2c3827f747d5cf1ca1a519a",
+    "research/s02_outcomes/terminal_cases.csv": "47ffb7ff4e1e938b5c3194895f03cd9b6fff650c59f413fb0ceb7df14374f3db",
+    "research/s02_final/terminal_evidence_additions.csv": "9b9e2fcc09e12788d1c0985c61cadb5ce4f8a525f0344fa9b3c344538d45dce1",
+    "research/stage_close/s02_recent/coverage_by_signal.csv": "e4be82b3c9252201b690897996eb068b541e1bc196317e36956b4e4c934c5a9f",
+    "research/stage_close/s02_recent/local/eligibility.parquet": "5161762c2556ff8c1e8221cc6f76f81c4ba8dcecf4f847b2a773d7ac9d413335",
+    "research/stage_close/s02_recent/build_manifest.json": "6a60bc708862c62888c50a928a1078f85bb9f235d0a240c52ba4a1b6575e0031",
+    "research/experiment_template.json": "0f813f292e02633b11855534b5f131d54765c363d3dee18649640ed3b720d3cc",
+    "research/s02_final/protocol.json": "aeb21664b3311989c62b311070bf56b0ff4114dd044bcb714bb61b0be9937540",
+    "tools/s02_outcomes/build.py": "358b38112a3aa5de57c8ab3eef01766948958856b60598505a25798a97374eb9"
+  },
+  "data_period": [
+    "2000-01-01",
+    "2021-12-31"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s02-frozen-snapshot-label-audit-v1",
+    "target_start": "2000-01-01",
+    "target_end": "2025-12-31",
+    "development_end": "2021-12-31",
+    "development_publication_limit_utc": "2022-01-01T05:00:00Z",
+    "minimum_admitted_issues_per_month": 200,
+    "diagnostic_maturity_coverage_floor": 0.95,
+    "candidate_price_sources": [
+      "yahoo",
+      "tiingo",
+      "crsp",
+      "kaggle",
+      "wiki"
+    ],
+    "signal_universe": "Frozen S02 admissions supplemented with the twelve early dates and the fifteen late coverage dates. All admitted rows are retained whether or not a label is observed.",
+    "proxy_definition": "The ratio of the same provider-adjusted close series from the signal session to the exact next monthly closing session minus one. A single archive source must have positive raw and adjusted closes at every calendar trading session, with no carried/nontrade dates. Nothing is filled and no successor series is attached.",
+    "identity_rule": "Carry the dated signal identity to the endpoint as an explicit assumption. At the assumed label timestamp check any conflicting dated Vanguard observations effective between the identity observation used at the signal and the endpoint. Require observation date not after endpoint and publication not after the assumed timestamp. Report subsequently disclosed endpoint identity conflicts separately, and never treat such retrospective audit as information seen then.",
+    "assumed_time_utc": "The stored market calendar daily-bar timestamp, one hour after the endpoint close. All following comparisons, if approved, must require this convention timestamp strictly earlier than training cutoff. This is a saved-snapshot convention and never evidence of the data vendor's historical delivery or the first printed close.",
+    "late_corroboration": "Preserve prior independently dated S02 corroboration status and timestamp. Positive proof disclosed later does not change the assumed historical availability. Keep ticker or price scale contradictions as separate ex post data-quality flags.",
+    "terminal_rule": "Known retirement and gaps in the saved snapshot are screening inputs for quote paths, not dated market facts. For separately evidenced SEC or exchange events record the rights and leave quote returns empty. Never convert rights to cash, splice successor quotes, or set missing returns to zero.",
+    "scope": "Development price ratios through 2021, full-grid admission and quote coverage without reading 2022-2025 price values or outcomes. No model fitting, portfolio policies, S05 input approval or S10 final-period evaluation.",
+    "seed": null
+  },
+  "seed": null,
+  "started_at": "2026-11-18T15:23:22.431471+00:00",
+  "ended_at": "2026-11-18T15:23:28.080081+00:00",
+  "outputs": {
+    "research/s02_final/coverage_2000_2025.csv": "f4c9ee142d0dbebc814aac09bf233b90bfbda6b3909b08d52433185795826481",
+    "research/s02_final/development_dispositions.csv": "69ae7baa81a293e1cc9c8226a1f0bb73c5784e798c65467e46743d89037e823e",
+    "research/s02_final/terminal_screen.csv": "14f6c8ae3058c1b7033de26e8f657f6f1c0e0698432083131d33905f30f55421",
+    "research/s02_final/admission_dispositions_2000_2025.csv": "6f093639eb17ebc4dabee5281c52a9d54eb36c6286f7b54aaa2e4289243f5594",
+    "research/s02_final/local/development_proxies.parquet": "7a5f3bf5780333fdc5e53411acf1f5b8b33b85d02082465f869b52d8d15f7ddb",
+    "research/s02_final/local/admission_keys.parquet": "4440ac35b42029728508737ec5e42cedb6bb798d96decba6de1e4ae10da34734"
+  },
+  "metrics": {
+    "target_month_ends": 312,
+    "target_admitted": 77918,
+    "distinct_issues": 855,
+    "dates_with_no_disclosed_schedule": 1,
+    "dates_with_zero_analytical_admission": 57,
+    "dates_with_at_least_200_admissions": 232,
+    "analytical_coverage_blocks": [
+      {
+        "first": "2005-12-30",
+        "last": "2006-08-31",
+        "months": 9,
+        "minimum": 200,
+        "maximum": 216,
+        "rows": 1896
+      },
+      {
+        "first": "2006-11-30",
+        "last": "2007-04-30",
+        "months": 6,
+        "minimum": 200,
+        "maximum": 205,
+        "rows": 1215
+      },
+      {
+        "first": "2007-06-29",
+        "last": "2009-06-30",
+        "months": 25,
+        "minimum": 200,
+        "maximum": 231,
+        "rows": 5365
+      },
+      {
+        "first": "2009-12-31",
+        "last": "2010-05-28",
+        "months": 6,
+        "minimum": 202,
+        "maximum": 213,
+        "rows": 1246
+      },
+      {
+        "first": "2010-07-30",
+        "last": "2025-12-31",
+        "months": 186,
+        "minimum": 207,
+        "maximum": 446,
+        "rows": 64086
+      }
+    ],
+    "development_mature": 56831,
+    "development_proxies": 56478,
+    "development_unknown": 353,
+    "development_censored": 418,
+    "exact_prior_corrob_parity": 53794,
+    "development_additional_assumption_dependent": 2684,
+    "prior_corrob_excluded": 0,
+    "later_disclosed_endpoint_identity_conflicts": 101,
+    "later_dated_broader_identity_conflicts": 71,
+    "later_price_scale_conflicts": 48,
+    "distinct_retrospectively_disputed_proxies": 167,
+    "development_combined_floor_months": 179,
+    "development_proxy_blocks": [
+      {
+        "first": "2005-12-30",
+        "last": "2006-04-28",
+        "months": 5,
+        "minimum": 208,
+        "maximum": 216,
+        "rows": 1063
+      },
+      {
+        "first": "2006-06-30",
+        "last": "2006-08-31",
+        "months": 3,
+        "minimum": 200,
+        "maximum": 203,
+        "rows": 603
+      },
+      {
+        "first": "2006-11-30",
+        "last": "2007-04-30",
+        "months": 6,
+        "minimum": 199,
+        "maximum": 204,
+        "rows": 1207
+      },
+      {
+        "first": "2007-06-29",
+        "last": "2009-01-30",
+        "months": 20,
+        "minimum": 199,
+        "maximum": 231,
+        "rows": 4245
+      },
+      {
+        "first": "2009-03-31",
+        "last": "2009-05-29",
+        "months": 3,
+        "minimum": 216,
+        "maximum": 216,
+        "rows": 648
+      },
+      {
+        "first": "2009-12-31",
+        "last": "2010-05-28",
+        "months": 6,
+        "minimum": 201,
+        "maximum": 213,
+        "rows": 1244
+      },
+      {
+        "first": "2010-07-30",
+        "last": "2011-08-31",
+        "months": 14,
+        "minimum": 206,
+        "maximum": 304,
+        "rows": 3504
+      },
+      {
+        "first": "2011-10-31",
+        "last": "2021-11-30",
+        "months": 122,
+        "minimum": 260,
+        "maximum": 420,
+        "rows": 39018
+      }
+    ],
+    "prior_corroborated_available_by_endpoint_signal": 0,
+    "terminal_cases_separately_evidenced": 6,
+    "models_fit": 0,
+    "final_period_outcomes_computed": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}

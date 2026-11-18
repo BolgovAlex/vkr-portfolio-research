@@ -1,0 +1,4162 @@
+{
+  "terminal": [
+    {
+      "event": "0000950123-05-013901:documented_terms",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0000950123-05-013901:documented_terms",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2005-11-22",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/732717/000095012305013901/y14984e8vk.htm",
+            "available_at": {
+              "day": "2005-11-22",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0000950123-05-013901:documented_terms",
+            "when": {
+              "day": "2005-11-22",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/732717/000095012305013901/y14984e8vk.htm",
+              "available_at": {
+                "day": "2005-11-22",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.001957505",
+            "effective_date": "2005-11-18",
+            "successor_id": "CUSIP.00206R102",
+            "successor_ratio": "0.77942",
+            "cash_per_old_share": "0",
+            "dividend_per_eligible_share": "1.30",
+            "dividend_eligible_quantity": "100",
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.001957505",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "position",
+              "key": "CUSIP.00206R102",
+              "before": null,
+              "after": "77",
+              "delta": "77"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.001957505",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.001957505",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2005-11-18",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2005-11-18",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0000950123-05-013901:documented_terms:cash_in_lieu",
+              "before": null,
+              "after": {
+                "claim_id": "0000950123-05-013901:documented_terms:cash_in_lieu",
+                "kind": "cash_in_lieu",
+                "amount": null,
+                "pay_date": null,
+                "underlying_id": "CUSIP.00206R102",
+                "underlying_quantity": "0.94200",
+                "source_event_id": "0000950123-05-013901:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/732717/000095012305013901/y14984e8vk.htm",
+                  "available_at": {
+                    "day": "2005-11-22",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0000950123-05-013901:documented_terms:special_dividend",
+              "before": null,
+              "after": {
+                "claim_id": "0000950123-05-013901:documented_terms:special_dividend",
+                "kind": "special_dividend",
+                "amount": "130.00",
+                "pay_date": null,
+                "underlying_id": "CUSIP.001957505",
+                "underlying_quantity": "100",
+                "source_event_id": "0000950123-05-013901:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/732717/000095012305013901/y14984e8vk.htm",
+                  "available_at": {
+                    "day": "2005-11-22",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "130.00"
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.001957505",
+              "before": null,
+              "after": {
+                "day": "2005-11-22",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.001957505",
+              "before": null,
+              "after": "{'terminal:0000950123-05-013901:documented_terms'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.001957505'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": null,
+            "known_subtotal": "230.00",
+            "unknown_components": [
+              "mark:CUSIP.00206R102",
+              "claim:0000950123-05-013901:documented_terms:cash_in_lieu"
+            ]
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2005-11-18",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.001957505": "100"
+          },
+          "sellable": {
+            "CUSIP.001957505": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2005-11-21",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.001957505": "100"
+          },
+          "sellable": {
+            "CUSIP.001957505": "100"
+          },
+          "nav": null,
+          "unknown": [
+            "missing_fresh_mark:CUSIP.001957505"
+          ]
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2005-11-22",
+          "id": "0000950123-05-013901:documented_terms"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2005-11-22",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0000950123-05-013901:documented_terms:cash_in_lieu": null,
+            "0000950123-05-013901:documented_terms:special_dividend": "130.00"
+          },
+          "positions": {
+            "CUSIP.00206R102": "77"
+          },
+          "sellable": {},
+          "nav": null,
+          "unknown": [
+            "claim:0000950123-05-013901:documented_terms:cash_in_lieu",
+            "mark:CUSIP.00206R102",
+            "missing_fresh_mark:CUSIP.00206R102"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "0001193125-13-416110:documented_terms",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0001193125-13-416110:documented_terms",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2013-10-30",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+            "available_at": {
+              "day": "2013-10-30",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0001193125-13-416110:documented_terms",
+            "when": {
+              "day": "2013-10-30",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+              "available_at": {
+                "day": "2013-10-30",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.24702R101",
+            "effective_date": "2013-10-29",
+            "successor_id": null,
+            "successor_ratio": "0",
+            "cash_per_old_share": "13.75",
+            "dividend_per_eligible_share": "0.13",
+            "dividend_eligible_quantity": "100",
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.24702R101",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.24702R101",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.24702R101",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2013-10-29",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2013-10-29",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001193125-13-416110:documented_terms:merger_cash",
+              "before": null,
+              "after": {
+                "claim_id": "0001193125-13-416110:documented_terms:merger_cash",
+                "kind": "merger_cash",
+                "amount": "1375.00",
+                "pay_date": null,
+                "underlying_id": "CUSIP.24702R101",
+                "underlying_quantity": "100",
+                "source_event_id": "0001193125-13-416110:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+                  "available_at": {
+                    "day": "2013-10-30",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "1375.00"
+            },
+            {
+              "account": "receivable",
+              "key": "0001193125-13-416110:documented_terms:special_dividend",
+              "before": null,
+              "after": {
+                "claim_id": "0001193125-13-416110:documented_terms:special_dividend",
+                "kind": "special_dividend",
+                "amount": "13.00",
+                "pay_date": null,
+                "underlying_id": "CUSIP.24702R101",
+                "underlying_quantity": "100",
+                "source_event_id": "0001193125-13-416110:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+                  "available_at": {
+                    "day": "2013-10-30",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "13.00"
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.24702R101",
+              "before": null,
+              "after": {
+                "day": "2013-10-30",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.24702R101",
+              "before": null,
+              "after": "{'terminal:0001193125-13-416110:documented_terms'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.24702R101'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": "1488.00",
+            "known_subtotal": "1488.00",
+            "unknown_components": []
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2013-10-29",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.24702R101": "100"
+          },
+          "sellable": {
+            "CUSIP.24702R101": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2013-10-29",
+          "at": "2013-10-29 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.24702R101"
+          ],
+          "close_marks": {
+            "CUSIP.24702R101": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2013-10-29",
+          "execution_day": "2013-10-30",
+          "submitted_at": "2013-10-29 22:00:00+00:00",
+          "instrument_id": "CUSIP.24702R101",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2013-10-30",
+          "id": "0001193125-13-416110:documented_terms"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2013-10-30",
+          "instrument_id": "CUSIP.24702R101",
+          "scheduled_open_at": "2013-10-30 13:30:00+00:00",
+          "open_status": "canceled_security",
+          "quote_source": null,
+          "reason": "canceled_security",
+          "requested_quantity": "-1",
+          "listing_mic": "XNAS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2013-10-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0001193125-13-416110:documented_terms:merger_cash": "1375.00",
+            "0001193125-13-416110:documented_terms:special_dividend": "13.00"
+          },
+          "positions": {},
+          "sellable": {},
+          "nav": "1488.00",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "event": "0001193125-13-416110:filing_and_different_record_quantity",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0001193125-13-416110:filing_and_different_record_quantity",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2013-10-30",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+            "available_at": {
+              "day": "2013-10-30",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0001193125-13-416110:filing_and_different_record_quantity",
+            "when": {
+              "day": "2013-10-30",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+              "available_at": {
+                "day": "2013-10-30",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.24702R101",
+            "effective_date": "2013-10-29",
+            "successor_id": null,
+            "successor_ratio": "0",
+            "cash_per_old_share": "13.75",
+            "dividend_per_eligible_share": "0.13",
+            "dividend_eligible_quantity": "80",
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.24702R101",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.24702R101",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.24702R101",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2013-10-29",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2013-10-29",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001193125-13-416110:filing_and_different_record_quantity:merger_cash",
+              "before": null,
+              "after": {
+                "claim_id": "0001193125-13-416110:filing_and_different_record_quantity:merger_cash",
+                "kind": "merger_cash",
+                "amount": "1375.00",
+                "pay_date": null,
+                "underlying_id": "CUSIP.24702R101",
+                "underlying_quantity": "100",
+                "source_event_id": "0001193125-13-416110:filing_and_different_record_quantity",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+                  "available_at": {
+                    "day": "2013-10-30",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "1375.00"
+            },
+            {
+              "account": "receivable",
+              "key": "0001193125-13-416110:filing_and_different_record_quantity:special_dividend",
+              "before": null,
+              "after": {
+                "claim_id": "0001193125-13-416110:filing_and_different_record_quantity:special_dividend",
+                "kind": "special_dividend",
+                "amount": "10.40",
+                "pay_date": null,
+                "underlying_id": "CUSIP.24702R101",
+                "underlying_quantity": "80",
+                "source_event_id": "0001193125-13-416110:filing_and_different_record_quantity",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+                  "available_at": {
+                    "day": "2013-10-30",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "10.40"
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.24702R101",
+              "before": null,
+              "after": {
+                "day": "2013-10-30",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.24702R101",
+              "before": null,
+              "after": "{'terminal:0001193125-13-416110:filing_and_different_record_quantity'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.24702R101'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": "1485.40",
+            "known_subtotal": "1485.40",
+            "unknown_components": []
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2013-10-29",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.24702R101": "100"
+          },
+          "sellable": {
+            "CUSIP.24702R101": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2013-10-29",
+          "at": "2013-10-29 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.24702R101"
+          ],
+          "close_marks": {
+            "CUSIP.24702R101": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2013-10-29",
+          "execution_day": "2013-10-30",
+          "submitted_at": "2013-10-29 22:00:00+00:00",
+          "instrument_id": "CUSIP.24702R101",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2013-10-30",
+          "id": "0001193125-13-416110:filing_and_different_record_quantity"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2013-10-30",
+          "instrument_id": "CUSIP.24702R101",
+          "scheduled_open_at": "2013-10-30 13:30:00+00:00",
+          "open_status": "canceled_security",
+          "quote_source": null,
+          "reason": "canceled_security",
+          "requested_quantity": "-1",
+          "listing_mic": "XNAS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2013-10-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0001193125-13-416110:filing_and_different_record_quantity:merger_cash": "1375.00",
+            "0001193125-13-416110:filing_and_different_record_quantity:special_dividend": "10.40"
+          },
+          "positions": {},
+          "sellable": {},
+          "nav": "1485.40",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "event": "0001193125-13-416110:record_quantity_unknown",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0001193125-13-416110:record_quantity_unknown",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2013-10-30",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+            "available_at": {
+              "day": "2013-10-30",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0001193125-13-416110:record_quantity_unknown",
+            "when": {
+              "day": "2013-10-30",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+              "available_at": {
+                "day": "2013-10-30",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.24702R101",
+            "effective_date": "2013-10-29",
+            "successor_id": null,
+            "successor_ratio": "0",
+            "cash_per_old_share": "13.75",
+            "dividend_per_eligible_share": "0.13",
+            "dividend_eligible_quantity": null,
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.24702R101",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.24702R101",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.24702R101",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2013-10-29",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2013-10-29",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001193125-13-416110:record_quantity_unknown:merger_cash",
+              "before": null,
+              "after": {
+                "claim_id": "0001193125-13-416110:record_quantity_unknown:merger_cash",
+                "kind": "merger_cash",
+                "amount": "1375.00",
+                "pay_date": null,
+                "underlying_id": "CUSIP.24702R101",
+                "underlying_quantity": "100",
+                "source_event_id": "0001193125-13-416110:record_quantity_unknown",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+                  "available_at": {
+                    "day": "2013-10-30",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "1375.00"
+            },
+            {
+              "account": "receivable",
+              "key": "0001193125-13-416110:record_quantity_unknown:special_dividend",
+              "before": null,
+              "after": {
+                "claim_id": "0001193125-13-416110:record_quantity_unknown:special_dividend",
+                "kind": "special_dividend",
+                "amount": null,
+                "pay_date": null,
+                "underlying_id": "CUSIP.24702R101",
+                "underlying_quantity": null,
+                "source_event_id": "0001193125-13-416110:record_quantity_unknown",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/826083/000119312513416110/d619138d8k.htm",
+                  "available_at": {
+                    "day": "2013-10-30",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": null
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.24702R101",
+              "before": null,
+              "after": {
+                "day": "2013-10-30",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.24702R101",
+              "before": null,
+              "after": "{'terminal:0001193125-13-416110:record_quantity_unknown'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.24702R101'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": null,
+            "known_subtotal": "1475.00",
+            "unknown_components": [
+              "claim:0001193125-13-416110:record_quantity_unknown:special_dividend"
+            ]
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2013-10-29",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.24702R101": "100"
+          },
+          "sellable": {
+            "CUSIP.24702R101": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2013-10-29",
+          "at": "2013-10-29 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.24702R101"
+          ],
+          "close_marks": {
+            "CUSIP.24702R101": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2013-10-29",
+          "execution_day": "2013-10-30",
+          "submitted_at": "2013-10-29 22:00:00+00:00",
+          "instrument_id": "CUSIP.24702R101",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2013-10-30",
+          "id": "0001193125-13-416110:record_quantity_unknown"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2013-10-30",
+          "instrument_id": "CUSIP.24702R101",
+          "scheduled_open_at": "2013-10-30 13:30:00+00:00",
+          "open_status": "canceled_security",
+          "quote_source": null,
+          "reason": "canceled_security",
+          "requested_quantity": "-1",
+          "listing_mic": "XNAS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2013-10-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0001193125-13-416110:record_quantity_unknown:merger_cash": "1375.00",
+            "0001193125-13-416110:record_quantity_unknown:special_dividend": null
+          },
+          "positions": {},
+          "sellable": {},
+          "nav": null,
+          "unknown": [
+            "claim:0001193125-13-416110:record_quantity_unknown:special_dividend"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "0001193125-16-610069:documented_terms",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0001193125-16-610069:documented_terms",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2016-06-01",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/1491675/000119312516610069/d201852d8k.htm",
+            "available_at": {
+              "day": "2016-06-01",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0001193125-16-610069:documented_terms",
+            "when": {
+              "day": "2016-06-01",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/1491675/000119312516610069/d201852d8k.htm",
+              "available_at": {
+                "day": "2016-06-01",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.19122T109",
+            "effective_date": "2016-05-28",
+            "successor_id": "CUSIP.G25839104",
+            "successor_ratio": "1",
+            "cash_per_old_share": "14.50",
+            "dividend_per_eligible_share": "0",
+            "dividend_eligible_quantity": "100",
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.19122T109",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "position",
+              "key": "CUSIP.G25839104",
+              "before": null,
+              "after": "100",
+              "delta": "100"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.19122T109",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.19122T109",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2016-05-27",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2016-05-27",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001193125-16-610069:documented_terms:merger_cash",
+              "before": null,
+              "after": {
+                "claim_id": "0001193125-16-610069:documented_terms:merger_cash",
+                "kind": "merger_cash",
+                "amount": "1450.00",
+                "pay_date": null,
+                "underlying_id": "CUSIP.19122T109",
+                "underlying_quantity": "100",
+                "source_event_id": "0001193125-16-610069:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/1491675/000119312516610069/d201852d8k.htm",
+                  "available_at": {
+                    "day": "2016-06-01",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "1450.00"
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.19122T109",
+              "before": null,
+              "after": {
+                "day": "2016-06-01",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.19122T109",
+              "before": null,
+              "after": "{'terminal:0001193125-16-610069:documented_terms'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.19122T109'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": null,
+            "known_subtotal": "1550.00",
+            "unknown_components": [
+              "mark:CUSIP.G25839104"
+            ]
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2016-05-27",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.19122T109": "100"
+          },
+          "sellable": {
+            "CUSIP.19122T109": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2016-05-27",
+          "at": "2016-05-27 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.19122T109"
+          ],
+          "close_marks": {
+            "CUSIP.19122T109": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2016-05-27",
+          "execution_day": "2016-05-31",
+          "submitted_at": "2016-05-27 22:00:00+00:00",
+          "instrument_id": "CUSIP.19122T109",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2016-05-31",
+          "instrument_id": "CUSIP.19122T109",
+          "scheduled_open_at": "2016-05-31 13:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-05-31",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.19122T109": "100"
+          },
+          "sellable": {
+            "CUSIP.19122T109": "100"
+          },
+          "nav": null,
+          "unknown": [
+            "missing_fresh_mark:CUSIP.19122T109"
+          ]
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2016-06-01",
+          "id": "0001193125-16-610069:documented_terms"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-06-01",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0001193125-16-610069:documented_terms:merger_cash": "1450.00"
+          },
+          "positions": {
+            "CUSIP.G25839104": "100"
+          },
+          "sellable": {},
+          "nav": null,
+          "unknown": [
+            "mark:CUSIP.G25839104",
+            "missing_fresh_mark:CUSIP.G25839104"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "0001104659-16-143072:documented_terms",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0001104659-16-143072:documented_terms",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2016-09-07",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+            "available_at": {
+              "day": "2016-09-07",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0001104659-16-143072:documented_terms",
+            "when": {
+              "day": "2016-09-07",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+              "available_at": {
+                "day": "2016-09-07",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.478366107",
+            "effective_date": "2016-09-02",
+            "successor_id": "CUSIP.G51502105",
+            "successor_ratio": "0.8357",
+            "cash_per_old_share": "5.7293",
+            "dividend_per_eligible_share": "0",
+            "dividend_eligible_quantity": "100",
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.478366107",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "position",
+              "key": "CUSIP.G51502105",
+              "before": null,
+              "after": "83",
+              "delta": "83"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.478366107",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.478366107",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2016-09-02",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2016-09-02",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001104659-16-143072:documented_terms:cash_in_lieu",
+              "before": null,
+              "after": {
+                "claim_id": "0001104659-16-143072:documented_terms:cash_in_lieu",
+                "kind": "cash_in_lieu",
+                "amount": null,
+                "pay_date": null,
+                "underlying_id": "CUSIP.G51502105",
+                "underlying_quantity": "0.5700",
+                "source_event_id": "0001104659-16-143072:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+                  "available_at": {
+                    "day": "2016-09-07",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001104659-16-143072:documented_terms:merger_cash",
+              "before": null,
+              "after": {
+                "claim_id": "0001104659-16-143072:documented_terms:merger_cash",
+                "kind": "merger_cash",
+                "amount": "572.9300",
+                "pay_date": null,
+                "underlying_id": "CUSIP.478366107",
+                "underlying_quantity": "100",
+                "source_event_id": "0001104659-16-143072:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+                  "available_at": {
+                    "day": "2016-09-07",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "572.9300"
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.478366107",
+              "before": null,
+              "after": {
+                "day": "2016-09-07",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.478366107",
+              "before": null,
+              "after": "{'terminal:0001104659-16-143072:documented_terms'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.478366107'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": null,
+            "known_subtotal": "672.9300",
+            "unknown_components": [
+              "mark:CUSIP.G51502105",
+              "claim:0001104659-16-143072:documented_terms:cash_in_lieu"
+            ]
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-02",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.478366107": "100"
+          },
+          "sellable": {
+            "CUSIP.478366107": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2016-09-02",
+          "at": "2016-09-02 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.478366107"
+          ],
+          "close_marks": {
+            "CUSIP.478366107": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2016-09-02",
+          "execution_day": "2016-09-06",
+          "submitted_at": "2016-09-02 22:00:00+00:00",
+          "instrument_id": "CUSIP.478366107",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2016-09-06",
+          "instrument_id": "CUSIP.478366107",
+          "scheduled_open_at": "2016-09-06 13:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.478366107": "100"
+          },
+          "sellable": {
+            "CUSIP.478366107": "100"
+          },
+          "nav": null,
+          "unknown": [
+            "missing_fresh_mark:CUSIP.478366107"
+          ]
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2016-09-07",
+          "id": "0001104659-16-143072:documented_terms"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0001104659-16-143072:documented_terms:merger_cash": "572.9300",
+            "0001104659-16-143072:documented_terms:cash_in_lieu": null
+          },
+          "positions": {
+            "CUSIP.G51502105": "83"
+          },
+          "sellable": {},
+          "nav": null,
+          "unknown": [
+            "claim:0001104659-16-143072:documented_terms:cash_in_lieu",
+            "mark:CUSIP.G51502105",
+            "missing_fresh_mark:CUSIP.G51502105"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "0001104659-16-143072:cash_election",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0001104659-16-143072:cash_election",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2016-09-07",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+            "available_at": {
+              "day": "2016-09-07",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0001104659-16-143072:cash_election",
+            "when": {
+              "day": "2016-09-07",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+              "available_at": {
+                "day": "2016-09-07",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.478366107",
+            "effective_date": "2016-09-02",
+            "successor_id": null,
+            "successor_ratio": "0",
+            "cash_per_old_share": "34.88",
+            "dividend_per_eligible_share": "0",
+            "dividend_eligible_quantity": null,
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.478366107",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.478366107",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.478366107",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2016-09-02",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2016-09-02",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001104659-16-143072:cash_election:merger_cash",
+              "before": null,
+              "after": {
+                "claim_id": "0001104659-16-143072:cash_election:merger_cash",
+                "kind": "merger_cash",
+                "amount": "3488.00",
+                "pay_date": null,
+                "underlying_id": "CUSIP.478366107",
+                "underlying_quantity": "100",
+                "source_event_id": "0001104659-16-143072:cash_election",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+                  "available_at": {
+                    "day": "2016-09-07",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": "3488.00"
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.478366107",
+              "before": null,
+              "after": {
+                "day": "2016-09-07",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.478366107",
+              "before": null,
+              "after": "{'terminal:0001104659-16-143072:cash_election'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.478366107'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": "3588.00",
+            "known_subtotal": "3588.00",
+            "unknown_components": []
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-02",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.478366107": "100"
+          },
+          "sellable": {
+            "CUSIP.478366107": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2016-09-02",
+          "at": "2016-09-02 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.478366107"
+          ],
+          "close_marks": {
+            "CUSIP.478366107": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2016-09-02",
+          "execution_day": "2016-09-06",
+          "submitted_at": "2016-09-02 22:00:00+00:00",
+          "instrument_id": "CUSIP.478366107",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2016-09-06",
+          "instrument_id": "CUSIP.478366107",
+          "scheduled_open_at": "2016-09-06 13:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.478366107": "100"
+          },
+          "sellable": {
+            "CUSIP.478366107": "100"
+          },
+          "nav": null,
+          "unknown": [
+            "missing_fresh_mark:CUSIP.478366107"
+          ]
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2016-09-07",
+          "id": "0001104659-16-143072:cash_election"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0001104659-16-143072:cash_election:merger_cash": "3488.00"
+          },
+          "positions": {},
+          "sellable": {},
+          "nav": "3588.00",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "event": "0001104659-16-143072:election_unknown",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0001104659-16-143072:election_unknown",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2016-09-07",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+            "available_at": {
+              "day": "2016-09-07",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0001104659-16-143072:election_unknown",
+            "when": {
+              "day": "2016-09-07",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+              "available_at": {
+                "day": "2016-09-07",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.478366107",
+            "effective_date": "2016-09-02",
+            "successor_id": null,
+            "successor_ratio": "0",
+            "cash_per_old_share": "0",
+            "dividend_per_eligible_share": "0",
+            "dividend_eligible_quantity": null,
+            "unresolved_election": true
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.478366107",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.478366107",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.478366107",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2016-09-02",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2016-09-02",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0001104659-16-143072:election_unknown:unknown_election",
+              "before": null,
+              "after": {
+                "claim_id": "0001104659-16-143072:election_unknown:unknown_election",
+                "kind": "unknown_election",
+                "amount": null,
+                "pay_date": null,
+                "underlying_id": "CUSIP.478366107",
+                "underlying_quantity": "100",
+                "source_event_id": "0001104659-16-143072:election_unknown",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm",
+                  "available_at": {
+                    "day": "2016-09-07",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": null
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.478366107",
+              "before": null,
+              "after": {
+                "day": "2016-09-07",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.478366107",
+              "before": null,
+              "after": "{'terminal:0001104659-16-143072:election_unknown'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.478366107'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": null,
+            "known_subtotal": "100",
+            "unknown_components": [
+              "claim:0001104659-16-143072:election_unknown:unknown_election"
+            ]
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-02",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.478366107": "100"
+          },
+          "sellable": {
+            "CUSIP.478366107": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2016-09-02",
+          "at": "2016-09-02 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.478366107"
+          ],
+          "close_marks": {
+            "CUSIP.478366107": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2016-09-02",
+          "execution_day": "2016-09-06",
+          "submitted_at": "2016-09-02 22:00:00+00:00",
+          "instrument_id": "CUSIP.478366107",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2016-09-06",
+          "instrument_id": "CUSIP.478366107",
+          "scheduled_open_at": "2016-09-06 13:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.478366107": "100"
+          },
+          "sellable": {
+            "CUSIP.478366107": "100"
+          },
+          "nav": null,
+          "unknown": [
+            "missing_fresh_mark:CUSIP.478366107"
+          ]
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2016-09-07",
+          "id": "0001104659-16-143072:election_unknown"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2016-09-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0001104659-16-143072:election_unknown:unknown_election": null
+          },
+          "positions": {},
+          "sellable": {},
+          "nav": null,
+          "unknown": [
+            "claim:0001104659-16-143072:election_unknown:unknown_election"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "0000876661-17-000089:documented_terms",
+      "initial_prices_and_holdings": "fixture",
+      "journal": [
+        {
+          "event_id": "0000876661-17-000089:documented_terms",
+          "stage": "terminal_conversion",
+          "when": {
+            "day": "2017-02-28",
+            "phase": 10,
+            "sequence": 0
+          },
+          "evidence": {
+            "status": "verified",
+            "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666117000089/ruleprovisionnotice.htm",
+            "available_at": {
+              "day": "2017-02-28",
+              "phase": 10,
+              "sequence": 0
+            }
+          },
+          "action": {
+            "event_id": "0000876661-17-000089:documented_terms",
+            "when": {
+              "day": "2017-02-28",
+              "phase": 10,
+              "sequence": 0
+            },
+            "evidence": {
+              "status": "verified",
+              "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666117000089/ruleprovisionnotice.htm",
+              "available_at": {
+                "day": "2017-02-28",
+                "phase": 10,
+                "sequence": 0
+              }
+            },
+            "old_id": "CUSIP.847560109",
+            "effective_date": "2017-02-27",
+            "successor_id": "CUSIP.29250N105",
+            "successor_ratio": "0.984",
+            "cash_per_old_share": "0",
+            "dividend_per_eligible_share": "0",
+            "dividend_eligible_quantity": "100",
+            "unresolved_election": false
+          },
+          "postings": [
+            {
+              "account": "position",
+              "key": "CUSIP.29250N105",
+              "before": null,
+              "after": "98",
+              "delta": "98"
+            },
+            {
+              "account": "position",
+              "key": "CUSIP.847560109",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "sellable",
+              "key": "CUSIP.847560109",
+              "before": "100",
+              "after": null,
+              "delta": "-100"
+            },
+            {
+              "account": "mark",
+              "key": "CUSIP.847560109",
+              "before": {
+                "value": "50",
+                "basis": "nominal",
+                "evidence": {
+                  "status": "synthetic",
+                  "source": "opening test predecessor close fixture",
+                  "available_at": {
+                    "day": "2017-02-24",
+                    "phase": 35,
+                    "sequence": 0
+                  }
+                },
+                "includes_rights": false,
+                "executable": false,
+                "observed_at": {
+                  "day": "2017-02-24",
+                  "phase": 35,
+                  "sequence": 0
+                },
+                "included_event_ids": "frozenset()"
+              },
+              "after": null,
+              "delta": null
+            },
+            {
+              "account": "receivable",
+              "key": "0000876661-17-000089:documented_terms:cash_in_lieu",
+              "before": null,
+              "after": {
+                "claim_id": "0000876661-17-000089:documented_terms:cash_in_lieu",
+                "kind": "cash_in_lieu",
+                "amount": null,
+                "pay_date": null,
+                "underlying_id": "CUSIP.29250N105",
+                "underlying_quantity": "0.400",
+                "source_event_id": "0000876661-17-000089:documented_terms",
+                "evidence": {
+                  "status": "verified",
+                  "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666117000089/ruleprovisionnotice.htm",
+                  "available_at": {
+                    "day": "2017-02-28",
+                    "phase": 10,
+                    "sequence": 0
+                  }
+                }
+              },
+              "delta": null
+            },
+            {
+              "account": "price_valid_from",
+              "key": "CUSIP.847560109",
+              "before": null,
+              "after": {
+                "day": "2017-02-28",
+                "phase": 10,
+                "sequence": 0
+              },
+              "delta": null
+            },
+            {
+              "account": "detached_event_ids",
+              "key": "CUSIP.847560109",
+              "before": null,
+              "after": "{'terminal:0000876661-17-000089:documented_terms'}",
+              "delta": null
+            },
+            {
+              "account": "detached_rights",
+              "key": "parents",
+              "before": "frozenset()",
+              "after": "frozenset({'CUSIP.847560109'})",
+              "delta": null
+            }
+          ],
+          "cash_delta": "0",
+          "nav_before": {
+            "total": "5100",
+            "known_subtotal": "5100",
+            "unknown_components": []
+          },
+          "nav_after": {
+            "total": null,
+            "known_subtotal": "100",
+            "unknown_components": [
+              "mark:CUSIP.29250N105",
+              "claim:0000876661-17-000089:documented_terms:cash_in_lieu"
+            ]
+          }
+        }
+      ],
+      "execution": [
+        {
+          "kind": "closing_audit",
+          "day": "2017-02-24",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.847560109": "100"
+          },
+          "sellable": {
+            "CUSIP.847560109": "100"
+          },
+          "nav": "5100",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2017-02-24",
+          "at": "2017-02-24 22:00:00+00:00",
+          "eligible": [
+            "CUSIP.847560109"
+          ],
+          "close_marks": {
+            "CUSIP.847560109": "50"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2017-02-24",
+          "execution_day": "2017-02-27",
+          "submitted_at": "2017-02-24 22:00:00+00:00",
+          "instrument_id": "CUSIP.847560109",
+          "quantity": "-1",
+          "reason": "fixed request before terminal session"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2017-02-27",
+          "instrument_id": "CUSIP.847560109",
+          "scheduled_open_at": "2017-02-27 14:30:00+00:00",
+          "open_status": "opening_suspended",
+          "quote_source": null,
+          "reason": "opening_suspended",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "https://www.enbridge.com/media-center/news/details?id=122511"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2017-02-27",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "CUSIP.847560109": "100"
+          },
+          "sellable": {
+            "CUSIP.847560109": "100"
+          },
+          "nav": null,
+          "unknown": [
+            "missing_fresh_mark:CUSIP.847560109"
+          ]
+        },
+        {
+          "kind": "TerminalConversion",
+          "day": "2017-02-28",
+          "id": "0000876661-17-000089:documented_terms"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2017-02-28",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {
+            "0000876661-17-000089:documented_terms:cash_in_lieu": null
+          },
+          "positions": {
+            "CUSIP.29250N105": "98"
+          },
+          "sellable": {},
+          "nav": null,
+          "unknown": [
+            "claim:0000876661-17-000089:documented_terms:cash_in_lieu",
+            "mark:CUSIP.29250N105",
+            "missing_fresh_mark:CUSIP.29250N105"
+          ]
+        }
+      ]
+    }
+  ],
+  "opening_gate": [
+    {
+      "name": "verified_open_and_venue",
+      "result": {
+        "kind": "fill",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "quoted_regular_way",
+        "quote_source": "fixed reconciler opening fixture",
+        "quantity": "-1",
+        "nominal_price": "100",
+        "fee": "1.00",
+        "settlement_date": "2018-12-05",
+        "first_open_with_proceeds": "2018-12-06",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "fill",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "quoted_regular_way",
+          "quote_source": "fixed reconciler opening fixture",
+          "quantity": "-1",
+          "nominal_price": "100",
+          "fee": "1.00",
+          "settlement_date": "2018-12-05",
+          "first_open_with_proceeds": "2018-12-06",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "99.00",
+          "settled_cash": "100.00",
+          "receivables": {},
+          "positions": {},
+          "sellable": {},
+          "nav": "199.00",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "99.00",
+          "settled_cash": "100.00",
+          "receivables": {},
+          "positions": {},
+          "sellable": {},
+          "nav": "199.00",
+          "unknown": []
+        },
+        {
+          "kind": "sale_cash_available_at_open",
+          "day": "2018-12-06",
+          "net_proceeds": "99.00"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "169.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "199.00",
+          "receivables": {},
+          "positions": {},
+          "sellable": {},
+          "nav": "199.00",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "169.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "199.00",
+          "receivables": {},
+          "positions": {},
+          "sellable": {},
+          "nav": "199.00",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "missing_venue",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "unknown",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": null
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "missing_open",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "quoted_regular_way",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "quoted_regular_way",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "venue_wrong_mic",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "unknown",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": null
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "venue_late",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "unknown",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": null
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "venue_wrong_security_id",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "unknown",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": null
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "unknown",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": null
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "opening_price_wrong_security_id",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "quoted_regular_way",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "quoted_regular_way",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "opening_price_wrong_mic",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "quoted_regular_way",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "quoted_regular_way",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "adjusted_open",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "quoted_regular_way",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "quoted_regular_way",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "stale_open",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "quoted_regular_way",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "quoted_regular_way",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "indicative_open",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "quoted_regular_way",
+        "quote_source": null,
+        "reason": "unconfirmed_open",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "quoted_regular_way",
+          "quote_source": null,
+          "reason": "unconfirmed_open",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    },
+    {
+      "name": "opening_suspended",
+      "result": {
+        "kind": "order_refused",
+        "day": "2018-12-03",
+        "instrument_id": "FIXTURE.A",
+        "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+        "open_status": "opening_suspended",
+        "quote_source": null,
+        "reason": "opening_suspended",
+        "requested_quantity": "-1",
+        "listing_mic": "XNYS",
+        "venue_status_source": "fixed reconciler venue fixture"
+      },
+      "replay": [
+        {
+          "kind": "closing_audit",
+          "day": "2018-11-30",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "decision",
+          "day": "2018-11-30",
+          "at": "2018-11-30 23:00:00+00:00",
+          "eligible": [
+            "FIXTURE.A"
+          ],
+          "close_marks": {
+            "FIXTURE.A": "100"
+          }
+        },
+        {
+          "kind": "order_submitted",
+          "signal_day": "2018-11-30",
+          "execution_day": "2018-12-03",
+          "submitted_at": "2018-11-30 23:00:00+00:00",
+          "instrument_id": "FIXTURE.A",
+          "quantity": "-1",
+          "reason": "fixed sale"
+        },
+        {
+          "kind": "order_refused",
+          "day": "2018-12-03",
+          "instrument_id": "FIXTURE.A",
+          "scheduled_open_at": "2018-12-03 14:30:00+00:00",
+          "open_status": "opening_suspended",
+          "quote_source": null,
+          "reason": "opening_suspended",
+          "requested_quantity": "-1",
+          "listing_mic": "XNYS",
+          "venue_status_source": "fixed reconciler venue fixture"
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-03",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-04",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-06",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        },
+        {
+          "kind": "closing_audit",
+          "day": "2018-12-07",
+          "phase": "CLOSE",
+          "active_cash": "70.00",
+          "reserve": "30.00",
+          "occupied_sale_proceeds": "0",
+          "settled_cash": "100",
+          "receivables": {},
+          "positions": {
+            "FIXTURE.A": "1"
+          },
+          "sellable": {
+            "FIXTURE.A": "1"
+          },
+          "nav": "200",
+          "unknown": []
+        }
+      ]
+    }
+  ],
+  "receipt_fixture": [
+    {
+      "kind": "TerminalConversion",
+      "day": "2013-10-30",
+      "id": "dell_fixed_receipt_control"
+    },
+    {
+      "kind": "closing_audit",
+      "day": "2013-10-30",
+      "phase": "CLOSE",
+      "active_cash": "70.00",
+      "reserve": "30.00",
+      "occupied_sale_proceeds": "0",
+      "settled_cash": "100",
+      "receivables": {
+        "dell_fixed_receipt_control:merger_cash": "1375.00",
+        "dell_fixed_receipt_control:special_dividend": "13.00"
+      },
+      "positions": {},
+      "sellable": {},
+      "nav": "1488.00",
+      "unknown": []
+    },
+    {
+      "kind": "decision",
+      "day": "2013-10-30",
+      "at": "2013-10-30 22:00:00+00:00",
+      "eligible": [
+        "FIXTURE.A"
+      ],
+      "close_marks": {
+        "FIXTURE.A": "100"
+      }
+    },
+    {
+      "kind": "order_submitted",
+      "signal_day": "2013-10-30",
+      "execution_day": "2013-10-31",
+      "submitted_at": "2013-10-30 22:00:00+00:00",
+      "instrument_id": "FIXTURE.A",
+      "quantity": "1",
+      "reason": "fixed buy requires available cash"
+    },
+    {
+      "kind": "order_refused",
+      "day": "2013-10-31",
+      "instrument_id": "FIXTURE.A",
+      "scheduled_open_at": "2013-10-31 13:30:00+00:00",
+      "open_status": "quoted_regular_way",
+      "quote_source": "fixed reconciler opening fixture",
+      "reason": "insufficient_available_cash",
+      "requested_quantity": "1",
+      "listing_mic": "XNYS",
+      "venue_status_source": "fixed reconciler venue fixture"
+    },
+    {
+      "kind": "closing_audit",
+      "day": "2013-10-31",
+      "phase": "CLOSE",
+      "active_cash": "70.00",
+      "reserve": "30.00",
+      "occupied_sale_proceeds": "0",
+      "settled_cash": "100",
+      "receivables": {
+        "dell_fixed_receipt_control:merger_cash": "1375.00",
+        "dell_fixed_receipt_control:special_dividend": "13.00"
+      },
+      "positions": {},
+      "sellable": {},
+      "nav": "1488.00",
+      "unknown": []
+    },
+    {
+      "kind": "decision",
+      "day": "2013-10-31",
+      "at": "2013-10-31 23:00:00+00:00",
+      "eligible": [
+        "FIXTURE.A"
+      ],
+      "close_marks": {
+        "FIXTURE.A": "100"
+      }
+    },
+    {
+      "kind": "order_submitted",
+      "signal_day": "2013-10-31",
+      "execution_day": "2013-11-01",
+      "submitted_at": "2013-10-31 23:00:00+00:00",
+      "instrument_id": "FIXTURE.A",
+      "quantity": "1",
+      "reason": "fixed buy requires available cash"
+    },
+    {
+      "kind": "TerminalCashConfirmation",
+      "day": "2013-11-01",
+      "id": "fixed_credit"
+    },
+    {
+      "kind": "order_refused",
+      "day": "2013-11-01",
+      "instrument_id": "FIXTURE.A",
+      "scheduled_open_at": "2013-11-01 13:30:00+00:00",
+      "open_status": "quoted_regular_way",
+      "quote_source": "fixed reconciler opening fixture",
+      "reason": "insufficient_available_cash",
+      "requested_quantity": "1",
+      "listing_mic": "XNYS",
+      "venue_status_source": "fixed reconciler venue fixture"
+    },
+    {
+      "kind": "PayClaim",
+      "day": "2013-11-01",
+      "id": "fixed_payment",
+      "received": "1375.00"
+    },
+    {
+      "kind": "closing_audit",
+      "day": "2013-11-01",
+      "phase": "CLOSE",
+      "active_cash": "1032.5000",
+      "reserve": "442.5000",
+      "occupied_sale_proceeds": "0",
+      "settled_cash": "1475.00",
+      "receivables": {
+        "dell_fixed_receipt_control:special_dividend": "13.00"
+      },
+      "positions": {},
+      "sellable": {},
+      "nav": "1488.00",
+      "unknown": []
+    },
+    {
+      "kind": "decision",
+      "day": "2013-11-01",
+      "at": "2013-11-01 22:00:00+00:00",
+      "eligible": [
+        "FIXTURE.A"
+      ],
+      "close_marks": {
+        "FIXTURE.A": "100"
+      }
+    },
+    {
+      "kind": "order_submitted",
+      "signal_day": "2013-11-01",
+      "execution_day": "2013-11-04",
+      "submitted_at": "2013-11-01 22:00:00+00:00",
+      "instrument_id": "FIXTURE.A",
+      "quantity": "1",
+      "reason": "fixed buy requires available cash"
+    },
+    {
+      "kind": "fill",
+      "day": "2013-11-04",
+      "instrument_id": "FIXTURE.A",
+      "scheduled_open_at": "2013-11-04 14:30:00+00:00",
+      "open_status": "quoted_regular_way",
+      "quote_source": "fixed reconciler opening fixture",
+      "quantity": "1",
+      "nominal_price": "100",
+      "fee": "1.00",
+      "listing_mic": "XNYS",
+      "venue_status_source": "fixed reconciler venue fixture"
+    },
+    {
+      "kind": "closing_audit",
+      "day": "2013-11-04",
+      "phase": "CLOSE",
+      "active_cash": "931.5000",
+      "reserve": "442.5000",
+      "occupied_sale_proceeds": "0",
+      "settled_cash": "1374.00",
+      "receivables": {
+        "dell_fixed_receipt_control:special_dividend": "13.00"
+      },
+      "positions": {
+        "FIXTURE.A": "1"
+      },
+      "sellable": {
+        "FIXTURE.A": "1"
+      },
+      "nav": "1487.00",
+      "unknown": []
+    }
+  ]
+}

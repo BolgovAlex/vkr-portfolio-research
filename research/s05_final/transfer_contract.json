@@ -1,0 +1,59 @@
+{
+  "version": "s05_relative_return_ablation_v1",
+  "source_run": "runs/s05_final/run01",
+  "source_run_sha256": "fece736122f3c2d620dea8be599e65e7d7f8f51bb2fe57f944801e590a718a40",
+  "transfer_file": "runs/s05_final/run01/transfer.parquet",
+  "transfer_sha256": "81b073136b51a8fcdb24cb403bf84ee6422d4c0b50deaf6ada557f6748a4eb3a",
+  "restricted_analytical_forecast_only": true,
+  "scope": "v1 retrospective price panel; no nominal execution or delisting claim",
+  "source_data_first_vintage_proven": false,
+  "candidate": "ml_joint",
+  "role": "single_separate_s09_sensitivity",
+  "main_gate_passed": false,
+  "incremental_cfo_effect_confirmed": false,
+  "keys": [
+    "security_id",
+    "source_symbol",
+    "signal_date"
+  ],
+  "horizon": "current_monthly_close_to_next_calendar_monthly_close",
+  "units": "fractional_simple_return",
+  "candidate_relative_column": "relative_ml_joint",
+  "paired_control_relative_column": "relative_fixed_blend",
+  "paired_rule": "S09 requires a common admitted horizon and portfolio input scope. Use the same scenario base, common level, events, probabilities and every other policy choice. Center each relative column across one common eligible asset vector and add that column to the same scenario base. Check positive gross price outcomes and validate any scope or horizon difference first.",
+  "probabilities_provided": false,
+  "transfer_rows": 38383,
+  "rank_ic_comparisons": {
+    "raw_fixed_order_all_observed_months": {
+      "months": 95,
+      "ml_joint": 0.028473179680513022,
+      "fixed_blend_rank": 0.03269109589733288
+    },
+    "numeric_fixed_blend_common_nonconstant_months": {
+      "months": 83,
+      "ml_joint": 0.029953500187090438,
+      "fixed_blend_numeric": 0.03025419785220246
+    },
+    "months_with_constant_numeric_fixed_blend": [
+      "2017-01-31",
+      "2017-02-28",
+      "2017-03-31",
+      "2017-04-28",
+      "2017-05-31",
+      "2017-06-30",
+      "2017-07-31",
+      "2017-08-31",
+      "2017-09-29",
+      "2017-10-31",
+      "2017-11-30",
+      "2017-12-29"
+    ]
+  },
+  "calibration_independently_rechecked": {
+    "quintile_calibration_rows": 31,
+    "calibration_slope_rows": 28
+  },
+  "original_decision_type_note": "The original run serialized one NumPy Boolean as text. This verified contract uses a JSON Boolean. Original files, estimates and decision stay intact.",
+  "verification_sha256": "1b3b2fada290ce7a23bafa82a7e91e6b383186a09dc07499643a63b64e352ef8",
+  "handoff_verifier_sha256": "9b46fd92ac145703a0f90829b9bf16ce37542c6eca6345074227e63565e4a444"
+}

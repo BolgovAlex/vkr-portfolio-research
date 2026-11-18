@@ -1,0 +1,18 @@
+{
+  "id": "s02-frozen-snapshot-label-audit-v1",
+  "target_start": "2000-01-01",
+  "target_end": "2025-12-31",
+  "development_end": "2021-12-31",
+  "development_publication_limit_utc": "2022-01-01T05:00:00Z",
+  "minimum_admitted_issues_per_month": 200,
+  "diagnostic_maturity_coverage_floor": 0.95,
+  "candidate_price_sources": ["yahoo", "tiingo", "crsp", "kaggle", "wiki"],
+  "signal_universe": "Frozen S02 admissions supplemented with the twelve early dates and the fifteen late coverage dates. All admitted rows are retained whether or not a label is observed.",
+  "proxy_definition": "The ratio of the same provider-adjusted close series from the signal session to the exact next monthly closing session minus one. A single archive source must have positive raw and adjusted closes at every calendar trading session, with no carried/nontrade dates. Nothing is filled and no successor series is attached.",
+  "identity_rule": "Carry the dated signal identity to the endpoint as an explicit assumption. At the assumed label timestamp check any conflicting dated Vanguard observations effective between the identity observation used at the signal and the endpoint. Require observation date not after endpoint and publication not after the assumed timestamp. Report subsequently disclosed endpoint identity conflicts separately, and never treat such retrospective audit as information seen then.",
+  "assumed_time_utc": "The stored market calendar daily-bar timestamp, one hour after the endpoint close. All following comparisons, if approved, must require this convention timestamp strictly earlier than training cutoff. This is a saved-snapshot convention and never evidence of the data vendor's historical delivery or the first printed close.",
+  "late_corroboration": "Preserve prior independently dated S02 corroboration status and timestamp. Positive proof disclosed later does not change the assumed historical availability. Keep ticker or price scale contradictions as separate ex post data-quality flags.",
+  "terminal_rule": "Known retirement and gaps in the saved snapshot are screening inputs for quote paths, not dated market facts. For separately evidenced SEC or exchange events record the rights and leave quote returns empty. Never convert rights to cash, splice successor quotes, or set missing returns to zero.",
+  "scope": "Development price ratios through 2021, full-grid admission and quote coverage without reading 2022-2025 price values or outcomes. No model fitting, portfolio policies, S05 input approval or S10 final-period evaluation.",
+  "seed": null
+}

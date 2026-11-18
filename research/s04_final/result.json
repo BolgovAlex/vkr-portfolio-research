@@ -1,0 +1,115 @@
+{
+  "run_id": "s04_terminal_rights_v1",
+  "status": "passed_restricted_control_checks",
+  "question_id": "S04.1/S04.2/S04.3",
+  "reason_for_run": "Reconcile published merger rights and test whether opening and cash evidence gate accounting",
+  "stage": "development",
+  "protocol_id": "s04_terminal_rights_and_venue_gate_v1",
+  "code_version_or_hash": {
+    "tools/s04_final/build.py": "be56ecb8cf2630016bedb01331170a9096995ecd30c78ce65dc70c4116ab9dd2",
+    "tools/s04_final/terminal.py": "26e4e9bf35a8d5113a4365b6db8be890e9b11d77d667b6b71c3dd72832fd8a46",
+    "tools/s04_final/execution.py": "1d7900c1d6d14d2294d1d4f5587713a0429409edaedb0e88d8e640e2f8036ce9",
+    "tools/s04_next/calendar.py": "5af715bf671d2b468e10705a2629537a02d04197636d051eaeaa129a57d4b03c",
+    "tools/stage_close/s04_check.py": "aaa5e48109bd77bc0737f5665c79fe1464917c8fa79c88fac2218004cc2850ba",
+    "tools/stage_close/s04_execution.py": "e133a0df115a532b286ae9a9bcf2058555205d35c3abf33201d5eb41e76f8d8c",
+    "integration/corporate_events_i1.py": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3"
+  },
+  "input_hashes": {
+    "research/s02_outcomes/terminal_cases.csv": "47ffb7ff4e1e938b5c3194895f03cd9b6fff650c59f413fb0ceb7df14374f3db",
+    "research/stage_close/s04_causal/next_open_diagnostics.parquet": "08c5a52bd87a92896aedaead63ea51a5f34f71f2a8e54c0ad8faa1d72a74501b",
+    "research/stage_close/s04_causal/build_result.json": "a6f96130334a35c8ddfb326528e063aa3c67530a8d1881a43535101e5cd5e095",
+    "research/s04_next/trade_dates.csv": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "data/release_v1/market_inputs/sessions.csv": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+    "research/s04_final/case_terms.json": "1f22e0fcb007e7a71b749839e7a1c521a1be8e71daa348c74c4cda410bf8fb9f",
+    "research/s04_final/protocol.json": "8cbc710e3a9487456ab957f1872aa3e56f429fbeea3e6c25c21d5e6552d9e308",
+    "research/experiment_template.json": "0f813f292e02633b11855534b5f131d54765c363d3dee18649640ed3b720d3cc"
+  },
+  "data_period": [
+    "2005-11-18",
+    "2021-12-31"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s04_terminal_rights_and_venue_gate_v1",
+    "stage": "S04.1/S04.2/S04.3",
+    "period": [
+      "2005-11-18",
+      "2021-12-31"
+    ],
+    "case_selection": "All five published terminal cases in S02 plus Johnson Controls election variants. Opening and confirmed credit tests use fixed test data.",
+    "opening_gate": [
+      "Dated primary listing MIC matched by permanent security ID",
+      "Dated regular-way opening status for the same permanent ID, MIC and session",
+      "Positive nominal USD opening print for the same permanent ID, MIC and session with explicit opening availability",
+      "Canceled or quarantined units cannot fill. Missing inputs leave the request refused. The gate is applied after submission."
+    ],
+    "terminal_accounting": [
+      "Effective date, first inactive opening and date of sufficiently documented terms are independent fields.",
+      "Use a long-only USD whole-share research account, no tax or margin. Ordinary dividend and execution regressions are inherited from S04.",
+      "Convert at the first listed replay boundary after source review; use a missing fresh mark until the replay has enough evidence.",
+      "Recognize whole shares as economic exposure and lock their trading availability until evidence of delivery. The holder-level fractional amount remains an unresolved claim absent sufficiently dated evidence.",
+      "Known gross contractual cash due counts at face in a marked NAV and stays outside buying power. An unknown amount or missing current successor price means unknown NAV. Receipt confirmation and payment are distinct accounting steps.",
+      "Separate terminal cash consideration, special dividend and fraction by unique claims. Record-date holding and terminal holding are allowed to differ.",
+      "Quantity, synthetic test price and commission are fixed; no model, ranking, strategy return or final-period outcome is used."
+    ],
+    "acceptance": [
+      "Hand-entered expected share counts, fractional rights and cash amounts agree for all five cases, two additional JCI elections and adverse data tests.",
+      "Missing or mismatched exact-ID venue/Open, invalid price basis or stale observation never produces a fill. Removing future evidence preserves the source order.",
+      "Dated sale settlement uses the S04 Next calendar. A known cash claim cannot fund purchase before documented availability. Missing payment date or CIL does not create cash.",
+      "Tabulate broad source availability separately from manually checked terminal cases and from portfolio results."
+    ]
+  },
+  "seed": null,
+  "started_at": "2026-11-18T15:29:56.562493+00:00",
+  "ended_at": "2026-11-18T15:29:56.718379+00:00",
+  "outputs": {
+    "case_reconciliation.csv": "e6fb994315979c092596909de8ae190395f5849f86dabb76b8305291505fcc4b",
+    "opening_coverage.csv": "997a7d5c0d7a6f22e63d0cff0e283c143c948f3ae0df1adeee55c32a1bb4b2ed",
+    "ledger_checks.json": "4f33de486b2947b0c2d02e7835ffe1953a97af6a365ca68d2c26e39af97fd7f4"
+  },
+  "metrics": {
+    "verified_primary_events": 5,
+    "reconciled_account_paths": 9,
+    "actual_account_payment_dates_confirmed": 0,
+    "actual_successor_delivery_dates_confirmed": 0,
+    "opening_gate_control_paths": 12,
+    "opening_gate_fixture_fills": 1,
+    "opening_gate_fixture_refusals": 11,
+    "receipt_fixture_sessions": 4,
+    "gross_case_nav_available_paths": 3,
+    "monthly_signal_dates": 138,
+    "candidates": 31672,
+    "conditional_open_without_independent_status": 31046,
+    "open_missing_or_invalid": 0,
+    "event_needing_review": 290,
+    "next_session_outside_snapshot": 336,
+    "strict_evidence_admitted": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "independent absolute quantity and cash oracles",
+      "future opening substitutions preserve previous order",
+      "exact Decimal settlement and purchasing power",
+      "future source and premature payment reject without postings"
+    ],
+    "evidence": [
+      "case_reconciliation.csv",
+      "opening_coverage.csv",
+      "ledger_checks.json"
+    ],
+    "unresolved": [
+      "broad venue and first opening prices",
+      "historical broker confirmations",
+      "full terminal outcomes and independent primary cash calendar"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "environment": {
+    "python": "3.13.2",
+    "pandas": "2.3.3"
+  }
+}

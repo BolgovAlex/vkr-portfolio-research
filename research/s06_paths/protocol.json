@@ -1,0 +1,17 @@
+{
+  "id": "s06-fixed-roster-252-session-paths-r1",
+  "frozen_before_run": "2026-11-18",
+  "purpose": "Accept a reproducible multi-step analytical scenario generator and feature-update contract, before any optimizer or annual risk constraint is attached.",
+  "origins": ["2011-08-31", "2019-12-31", "2020-03-31"],
+  "block_sessions": 21,
+  "blocks_per_path": 12,
+  "paths_per_seed": 128,
+  "sampling_seeds": [20261118, 20261119],
+  "block_law": "Uniform block indices from the accepted S06 one-step sample with replacement. All constituents share each index. Within a block preserve original joint daily increments and spread the accepted per-asset multiplicative mean correction across all 21 days.",
+  "state_updates": "Recompute the seven S02 market fields from the trailing 253 simulated and pre-origin prices at each checkpoint. Carry the actually available S03 exact CFO/Assets, without simulating new filings, expiring it after 550 days. Each 21-session checkpoint is placed at a 30-day proxy age increment for that feature only.",
+  "event_scope": "Analytical total-return proxy with fixed constituent identity. Future listings, suspension, dividends, settlement, terminal rights, trades, cash and real future publications have no scenario values in this release. Numeric outputs cannot be read as tradable Open, total strategy NAV, or adaptive annual VaR.",
+  "first_block_acceptance": "Across every available sampled block, the end factor matches the existing one-step scenario. Compare stock/date offsets, as-of features, cumulative factors, future perturbation and repeat with the same seed.",
+  "calibration": "Separate seed comparisons are Monte Carlo stability diagnostics for an equal-weight fixed basket's analytical terminal factor, not a method selection or a calibrated annual tail estimate.",
+  "forecast_fits": 0,
+  "reserved_outcomes_read": false
+}
