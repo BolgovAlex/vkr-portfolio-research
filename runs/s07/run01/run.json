@@ -1,0 +1,231 @@
+{
+  "run_id": "run01",
+  "status": "complete",
+  "question_id": "S07",
+  "reason_for_run": "Проверка методов и учета на одних сценариях S06 до итогового денежного бэктеста. Проигрываемые цены синтетические; пригодность исторических сделок и уровень годового риска здесь не оцениваются.",
+  "stage": "synthetic_control",
+  "protocol_id": "s07-common-scenarios-and-execution-r1",
+  "code_version_or_hash": [
+    {
+      "path": "research/s07/protocol.json",
+      "sha256": "80d1e3e8f96f6c7254944b11c9a962263ebf0d47bd861b8fee199458c7330929",
+      "bytes": 5217
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "integration/ledger_adapter.py",
+      "sha256": "036347840557e0681c8f7ce1240069e870382c79b08e026441be8f981d85f8ad",
+      "bytes": 10748
+    },
+    {
+      "path": "integration/corporate_events_i1.py",
+      "sha256": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+      "bytes": 36345
+    },
+    {
+      "path": "tools/s07/run.py",
+      "sha256": "7f8ab379e2e98c1cbf88edc7d172b60205ad1c96010821776460e30899aa0294",
+      "bytes": 18279
+    },
+    {
+      "path": "tools/s07/execution.py",
+      "sha256": "9ff48cd2c37d651078dc4319a47aaf3be9f5eba71a837b97b344ae39a0c2795b",
+      "bytes": 5742
+    },
+    {
+      "path": "tools/s07/allocation.py",
+      "sha256": "250e59afb3df0cf0342e3c62bf92f9f6e6cc477166aab17aae77eb1c36ddfa1d",
+      "bytes": 13371
+    },
+    {
+      "path": "tools/s07/verify.py",
+      "sha256": "04e53b748b8818156290c3143f5bfb2289db9568af3938f547486696e9f57c40",
+      "bytes": 10587
+    }
+  ],
+  "input_hashes": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    }
+  ],
+  "data_period": [
+    "2009-07-31",
+    "2021-12-31"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s07-common-scenarios-and-execution-r1",
+    "date": "2026-11-18",
+    "scope": "Проверка методов и учета на одних сценариях S06 до итогового денежного бэктеста. Проигрываемые цены синтетические; пригодность исторических сделок и уровень годового риска здесь не оцениваются.",
+    "origins": [
+      "2011-08-31",
+      "2019-12-31",
+      "2020-03-31"
+    ],
+    "development_end": "2021-12-31",
+    "forecast": {
+      "past_monthly_returns": 24,
+      "shrinkage_to_cross_section": 0.5,
+      "rule": "Версии цен из сохраненного аналитического снимка. Последние 25 месячных закрытий строго до сигнала для 24 завершенных доходностей. Сохранить выпуски с положительными прошлым рядом и 253 дневными закрытиями. Отдельный аудит известных событий и конфликтов идентичностей. Перемасштабировать одинаковые 21-сессионные блоки S06 к сжатому прогнозу, общей оценки для обеих целей. Сценарное распределение для решений фиксируется на старте пути."
+    },
+    "methods": [
+      "kelly",
+      "markowitz",
+      "equal",
+      "cash"
+    ],
+    "markowitz_gamma_for_controls": 3,
+    "markowitz_gamma_grid_for_s09": [
+      1,
+      3,
+      10
+    ],
+    "cash_return_per_step": 0.0,
+    "equity_cap": 0.1,
+    "regular_risky_cap": 0.8,
+    "stress_risky_cap": 0.35,
+    "stress_steps": [
+      3,
+      4
+    ],
+    "cash_start": 100000,
+    "initial_fixture_price": 100,
+    "controlled_names": 16,
+    "controlled_names_rule": "16 равномерно расположенных позиций в списке постоянных ID после допуска по прошлому; число и выбор одинаковы для всех правил внутри даты.",
+    "path_seed": 20261120,
+    "paths_per_origin": 2,
+    "steps_per_path": 6,
+    "path_rule": "Выбор общих номеров блоков с возвращением из исходных 21-сессионных блоков S06. Тестовый ток цен синтетический. На каждом шаге Open равен предыдущему Close; сделки с взаимозачетом в открытие, продажи перед покупками. Закрытие открытию недоступно. S06 adjusted return переносится в множитель синтетической цены, отдельные дивиденды к нему не прибавляются. Контроль событий в отдельном ручном примере.",
+    "rule_grid": {
+      "calendar": {
+        "kind": "calendar",
+        "threshold": 0.0
+      },
+      "band_02": {
+        "kind": "band",
+        "threshold": 0.02
+      },
+      "band_05": {
+        "kind": "band",
+        "threshold": 0.05
+      },
+      "utility_0": {
+        "kind": "utility",
+        "threshold": 0.0
+      },
+      "utility_5bp": {
+        "kind": "utility",
+        "threshold": 0.0005
+      },
+      "utility_10bp": {
+        "kind": "utility",
+        "threshold": 0.001
+      }
+    },
+    "rule": "Calendar исполняет цель каждый шаг. Band проверяет наибольший абсолютный разрыв между текущими весами и достижимыми весами после издержек, включая деньги. Utility сравнивает ожидаемый логарифм капитала предлагаемой достижимой сделкой за вычетом ее издержек с удержанием. Начальный вход и восстановление нарушенного лимита имеют приоритет над обычным порогом. При нулевых дельтах сделок нет.",
+    "base_fee_bps": 10,
+    "base_grid": "Все четыре календарные политики при 0, 10, 50 б.п. Все шесть правил Келли при 10 б.п. Band 2 п.п. и Utility 5 б.п. дополнительно при 0, 50 б.п. Календарный Келли дополнительно при 5, 25 б.п. Всего 23 комбинации. Настройки Марковица 1 и 10 остаются сравнением S09.",
+    "final_valuation": "Рыночная оценка на последнем синтетическом закрытии. Отдельно дополнительная продажа на следующем модельном открытии по той же цене с комиссией.",
+    "working_rules": "Календарный режим сохраняется для точного контроля S01. Для контрольной адаптивной политики S08 заранее выбран Келли с utility 5 б.п. и принудительным восстановлением. Оптимальный порог для основной стратегии по синтетическим путям не выбирается.",
+    "reserved_outcomes_read": false
+  },
+  "seed": 20261120,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    {
+      "path": "runs/s07/run01/broad.csv",
+      "sha256": "0733297390fdcbf383c4006f9efa181f3fae16a0d8f6b59783afc6bb8a9eb71d",
+      "bytes": 2925
+    },
+    {
+      "path": "runs/s07/run01/broad_positions.csv",
+      "sha256": "4c6ad11da7f6a5d2494ed803b58c178c7a9bb1ade1af76a3483b82f4b63868e0",
+      "bytes": 178312
+    },
+    {
+      "path": "runs/s07/run01/decisions.csv",
+      "sha256": "a4a87d54aa8195dec0ab76aa91f2301f34772d611f71c086be0ec0812fb1b821",
+      "bytes": 353880
+    },
+    {
+      "path": "runs/s07/run01/paths.csv",
+      "sha256": "a9deac22beac16fbb0cda9fe990ff89a17b4d7e82d0aa334780de410d43b5135",
+      "bytes": 32441
+    },
+    {
+      "path": "runs/s07/run01/positions.csv",
+      "sha256": "86239eed8b7d977fe979b262c86f938e64848031963e021dd308b140dec47b52",
+      "bytes": 2002875
+    },
+    {
+      "path": "runs/s07/run01/summary.csv",
+      "sha256": "f803ac9c95c905cecdbd5a499287efbf498fc3719d09ad924e113a41d21a4249",
+      "bytes": 2764
+    },
+    {
+      "path": "runs/s07/run01/trades.csv",
+      "sha256": "8d3afde1accb99b06af9b2e14fcce1620a98d6a9faacd2d40390383882d5fca9",
+      "bytes": 1439580
+    }
+  ],
+  "metrics": {
+    "broad_joint_allocations": 12,
+    "policy_paths": 138,
+    "decisions": 828,
+    "fills_including_liquidation": 6922,
+    "positions_checked": 13248,
+    "overrides": 569,
+    "reserved_outcomes_read": false
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0"
+  }
+}
