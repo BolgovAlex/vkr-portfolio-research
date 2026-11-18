@@ -1,0 +1,185 @@
+{
+  "run_id": "depth-s04-next-session-close-feasibility-r1",
+  "status": "executed",
+  "stage": "development",
+  "question_id": "S04",
+  "fit_label_cutoff": null,
+  "seed": null,
+  "reason_for_run": "Measure next-session close reference availability and compare independent publications.",
+  "data_period": [
+    "2010-07-30",
+    "2021-12-31"
+  ],
+  "code_version_or_hash": "a9102d5309a94fb71a8a9237fa9f2f395b54054a16c48db65354599a2b3bed1b",
+  "configuration": {
+    "monthly_reference_width": 200,
+    "monthly_reference_fraction": 0.98,
+    "monthly_exploratory_reference_fractions": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+    ],
+    "comparison_tolerance_usd": 0.01,
+    "provider": "Yahoo 1d, signal-date scale",
+    "event_day_policy": "Flag every known provider event for separate review"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0",
+    "numpy": "2.3.5"
+  },
+  "input_hashes": {
+    "research/stage_close/s04_causal/nominal_signal_marks.parquet": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+    "research/stage_close/s04_causal/next_open_diagnostics.parquet": "08c5a52bd87a92896aedaead63ea51a5f34f71f2a8e54c0ad8faa1d72a74501b",
+    "data/release_v1/prices/daily_panel.parquet": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+    "data/release_v1/prices/events.csv.gz": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+    "data/release_v1/market_inputs/sessions.csv": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+    "research/s04_followup/quote_matches.csv": "7a56d610cfef6cccbcd25e158116400bbe958b33c44ed501902498e9007bfd57"
+  },
+  "outputs": {
+    "execution_close_months.csv": "bf65819cf569053bab0edd0ea2721ffe79700aea3518478e67b49911412e14ea",
+    "execution_close_bvl.csv": "0abcd36f4b1dc0262c9ba59d05ab7a18c201feba9a8b38460ceeac7b40213e1c"
+  },
+  "metrics": {
+    "keys": 31672,
+    "scheduled_by_cutoff": 31336,
+    "scheduled_after_cutoff": 336,
+    "proxy_close_keys": 31046,
+    "event_day_review": 290,
+    "event_day_types": {
+      "dividends": 268,
+      "splits": 22
+    },
+    "extra_close_only": 0,
+    "missing_close_or_volume": 0,
+    "whole_window_reference_fraction": 0.9907454684707685,
+    "mechanical_threshold_range": {
+      "dates_at_threshold": 86,
+      "signal_months": 21,
+      "first_signal": "2018-03-29",
+      "last_signal": "2019-11-29",
+      "first_reference": "2018-04-02",
+      "last_reference": "2019-12-02",
+      "min_and_max_width": [
+        242,
+        272
+      ],
+      "minimum_unresolved_row_coverage": 0.9819494584837545
+    },
+    "exploratory_coverage_sensitivities": {
+      "0.95": {
+        "dates_at_threshold": 95,
+        "signal_months": 93,
+        "first_signal": "2014-03-31",
+        "last_signal": "2021-11-30",
+        "first_reference": "2014-04-01",
+        "last_reference": "2021-12-01",
+        "min_and_max_width": [
+          200,
+          340
+        ],
+        "minimum_unresolved_row_coverage": 0.9671361502347418
+      },
+      "0.97": {
+        "dates_at_threshold": 93,
+        "signal_months": 57,
+        "first_signal": "2017-03-31",
+        "last_signal": "2021-11-30",
+        "first_reference": "2017-04-03",
+        "last_reference": "2021-12-01",
+        "min_and_max_width": [
+          234,
+          340
+        ],
+        "minimum_unresolved_row_coverage": 0.9754098360655737
+      },
+      "0.98": {
+        "dates_at_threshold": 86,
+        "signal_months": 21,
+        "first_signal": "2018-03-29",
+        "last_signal": "2019-11-29",
+        "first_reference": "2018-04-02",
+        "last_reference": "2019-12-02",
+        "min_and_max_width": [
+          242,
+          272
+        ],
+        "minimum_unresolved_row_coverage": 0.9819494584837545
+      },
+      "0.99": {
+        "dates_at_threshold": 57,
+        "signal_months": 7,
+        "first_signal": "2018-06-29",
+        "last_signal": "2018-12-31",
+        "first_reference": "2018-07-02",
+        "last_reference": "2019-01-02",
+        "min_and_max_width": [
+          243,
+          256
+        ],
+        "minimum_unresolved_row_coverage": 0.9918367346938776
+      },
+      "1.0": {
+        "dates_at_threshold": 14,
+        "signal_months": 2,
+        "first_signal": "2015-07-31",
+        "last_signal": "2015-08-31",
+        "first_reference": "2015-08-03",
+        "last_reference": "2015-09-01",
+        "min_and_max_width": [
+          204,
+          206
+        ],
+        "minimum_unresolved_row_coverage": 1.0
+      }
+    },
+    "projection_if_all_event_days_pass": {
+      "dates_at_threshold": 95,
+      "signal_months": 93,
+      "first_signal": "2014-03-31",
+      "last_signal": "2021-11-30",
+      "first_reference": "2014-04-01",
+      "last_reference": "2021-12-01",
+      "min_and_max_width": [
+        204,
+        341
+      ],
+      "minimum_unresolved_row_coverage": 0.9671361502347418
+    },
+    "close_check": {
+      "comparable_bvl_keys": 1359,
+      "issues": 70,
+      "sessions": 102,
+      "close_matches": 1270,
+      "open_matches_on_same_keys": 1242,
+      "both_match": 1242,
+      "close_matches_open_disagrees": 28,
+      "open_matches_close_disagrees": 0,
+      "close_differences_above_one_dollar": 54,
+      "close_differences_above_one_dollar_by_session": {
+        "2020-12-01": 27,
+        "2021-01-04": 27
+      }
+    }
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "unique join",
+      "strict next exchange session",
+      "development data cutoff",
+      "same full-bar availability as open candidates",
+      "dated CUSIP and adjacent BVL date"
+    ],
+    "unresolved": [
+      "first-vintage daily prices",
+      "venue closing trade/status and size",
+      "coverage of held positions, events and settlements",
+      "source disagreements"
+    ]
+  }
+}
