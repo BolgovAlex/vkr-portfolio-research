@@ -1,0 +1,77 @@
+{
+  "run_id": "s04-causal-nominal-candidates-v1",
+  "stage": "S04",
+  "status": "executed",
+  "reason_for_run": "Test date-local nominal price units on S02 without the V1 retrospective suffix",
+  "code_version_or_hash": "73de545efdf3f58269eae5a05fbe5f9ea4de5232e703b78240541149508aed82",
+  "data_period": [
+    "2010-07-01",
+    "2021-12-31"
+  ],
+  "fit_label_cutoff": null,
+  "seed": null,
+  "configuration": {
+    "max_anchor_age_days": 440,
+    "max_anchor_relative_error": 0.0005,
+    "required_anchors": 2
+  },
+  "input_hashes": {
+    "data/release_v1/market_inputs/sessions.csv": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "research/stage_close/s02/local/primary_schedule_holdings.parquet": "4afa13c41839c805048fc4d332ad91d04d849d27b5f6349ad52201e88e6a6ac5",
+    "research/stage_close/s02/local/eligibility.parquet": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+    "research/stage_close/s02/local/conditional_v1_cik_bridge.parquet": "6624c93151acf3eb4a22978c2e500b27b68a5d66d60c9de9d4d75d712c808ac0",
+    "data/release_v1/prices/daily_panel.parquet": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+    "data/release_v1/prices/events.csv.gz": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+    "data/release_v1/execution_bridge/eligible_monthly_keys.parquet": "ee4f8e54745b60b69d2e08597cd9426458bbcf048eba5c12a7f4a4a1f763716e",
+    "research/stage_close/s02/build_manifest.json": "51e6991ab70ed3d62bd16263e7d062ed56e6efd4d8cd783ae88483544ed019e7",
+    "data/release_v1/prices/source_register.csv": "65a48e438dde94ac56df31bedbf453de81c7cca22c953ed6b2d5841d98362f4a"
+  },
+  "outputs": {
+    "nominal_signal_marks.parquet": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+    "next_open_diagnostics.parquet": "08c5a52bd87a92896aedaead63ea51a5f34f71f2a8e54c0ad8faa1d72a74501b",
+    "coverage_by_signal.csv": "38fe071b2ed71c92f1b253bc4c9e1e092780131ccbd4a98a8bf472ed4652856e"
+  },
+  "environment": {
+    "python": "3.10.11",
+    "pandas": "2.3.3",
+    "numpy": "1.22.4",
+    "pyarrow": "22.0.0"
+  },
+  "metrics": {
+    "signal_dates": 138,
+    "s02_analytical_rows": 43417,
+    "conditional_nominal_marks": 31672,
+    "conditional_nominal_issues": 424,
+    "min_median_max_counts": [
+      130,
+      223.0,
+      341
+    ],
+    "dates_with_at_least_200_candidates": 96,
+    "v1_mask_intersection_rows": 18279,
+    "nominal_candidates_absent_from_v1_mask": 13402,
+    "mark_status_counts": {
+      "conditional_nominal_close": 31672,
+      "missing_conditional_v1_identity_link": 11322,
+      "insufficient_published_nominal_anchors": 412,
+      "provider_to_nominal_scale_conflict": 11
+    },
+    "next_open_status_counts": {
+      "open_candidate_only_no_independent_status_or_fill": 31046,
+      "next_session_outside_snapshot": 336,
+      "event_at_execution_requires_separate_review": 290
+    },
+    "fdx_candidate_signals": 138,
+    "models_trained": 0,
+    "confirmed_fills_wide_panel": 0
+  },
+  "errors": [],
+  "review": {
+    "unresolved": [
+      "first provider revision",
+      "regular-way opening status",
+      "broad corporate actions and terminal cash outcomes"
+    ]
+  }
+}
