@@ -1,0 +1,207 @@
+{
+  "stage": "S04",
+  "stage_closed": false,
+  "case_status": "passed",
+  "broad_coverage_status": "retrospective_audit_only",
+  "case": {
+    "sessions": 117,
+    "compared_daily_fields": 1053,
+    "fills": 5,
+    "refusals": [
+      [
+        "2020-08-31",
+        "split_order_cancelled"
+      ],
+      [
+        "2020-11-17",
+        "policy_blackout"
+      ],
+      [
+        "2020-11-24",
+        "valuation_only"
+      ]
+    ],
+    "gross_traded_notional_usd": "94631.500425720213057600",
+    "costs_usd": "94.631500425720213057600",
+    "events": [
+      {
+        "id": "aapl_cash_aug2020",
+        "day": "2020-08-07",
+        "source_key": "apple",
+        "entitlement": "82.00",
+        "pay_day": "2020-08-13",
+        "clearing_amount": "82.000000000000000000000"
+      },
+      {
+        "id": "aapl_split2020",
+        "day": "2020-08-31",
+        "source_key": "apple",
+        "ratio": "4",
+        "old_quantity": "100",
+        "new_quantity": "400"
+      },
+      {
+        "id": "aapl_cash_nov2020",
+        "day": "2020-11-06",
+        "source_key": "apple",
+        "entitlement": "71.750",
+        "pay_day": "2020-11-12",
+        "clearing_amount": "71.750000000000000000000"
+      },
+      {
+        "id": "pfe_cash_aug2020",
+        "day": "2020-07-30",
+        "source_key": "pfe_dividends",
+        "entitlement": "38.00",
+        "pay_day": "2020-09-01",
+        "clearing_amount": "38.000000000000000000000"
+      },
+      {
+        "id": "pfe_cash_nov2020",
+        "day": "2020-11-05",
+        "source_key": "pfe_dividends",
+        "entitlement": "38.00",
+        "pay_day": "2020-12-01",
+        "clearing_amount": "38.000000000000000000000"
+      },
+      {
+        "id": "pfe_upjohn2020",
+        "day": "2020-11-17",
+        "source_key": "occ_ratio",
+        "parent_quantity": "100",
+        "child_quantity": "12.4078884900",
+        "exact_date": "2020-11-19",
+        "delivery_day": "2020-11-20"
+      }
+    ],
+    "terminal": {
+      "day": "2020-12-15",
+      "phase": "CLOSE",
+      "active_cash": "68805.69298230133172934240000",
+      "reserve": "24068.92500000000000000000000",
+      "occupied_sale_proceeds": "0",
+      "settled_cash": "92874.617982301331729342400",
+      "receivables": {},
+      "positions": {
+        "US92556V1061": "12.4078884900"
+      },
+      "sellable": {
+        "US92556V1061": "12.40788849"
+      },
+      "nav": "93094.609845229031729342400",
+      "unknown": []
+    },
+    "unliquidated_terminal": {
+      "day": "2020-12-15",
+      "phase": "CLOSE",
+      "active_cash": "21805.24025364837806484240000",
+      "reserve": "24068.92500000000000000000000",
+      "occupied_sale_proceeds": "0",
+      "settled_cash": "45874.165253648378064842400",
+      "receivables": {},
+      "positions": {
+        "US0378331005": "350",
+        "US7170811035": "100",
+        "US92556V1061": "12.4078884900"
+      },
+      "sellable": {
+        "US0378331005": "350",
+        "US7170811035": "100",
+        "US92556V1061": "12.40788849"
+      },
+      "nav": "94723.156063719633164842400",
+      "unknown": []
+    },
+    "future_order_invariance": [
+      "removed",
+      "changed"
+    ]
+  },
+  "edge_checks": [
+    "missing_open_with_close",
+    "other_session_open",
+    "same_day_close_cannot_fill_open",
+    "adjusted_open_cannot_fill",
+    "unverified_open_cannot_fill",
+    "future_evidence_cannot_fill",
+    "mark_only_open_cannot_fill",
+    "halt_preserves_held_security",
+    "unknown_terminal_nav_is_not_zero",
+    "fresh_marks_restore_nav",
+    "sell_after_index_exit_uses_trade_status",
+    "sale_proceeds_count_once_in_nav",
+    "sale_proceeds_cannot_fund_cash_purchase_until_t_plus_two",
+    "unresolved_event_does_not_silently_dispose_position_or_reenter",
+    "dividend_claim_counts_once_in_nav",
+    "dividend_payment_available_after_payment_phase",
+    "terminal_sale_retains_unsettled_claim",
+    "no_synthetic_fill_beyond_calendar",
+    "invalid_late_event_rolls_back_earlier_fill_and_allows_retry",
+    "whole_lot_rejection_preserves_cash"
+  ],
+  "coverage": {
+    "daily_rows": 940076,
+    "cohorts": 433,
+    "minimum_cohort_rows": 256,
+    "monthly_keys": 30011,
+    "monthly_securities": 413,
+    "signal_date_range": [
+      "2008-01-31",
+      "2021-12-31"
+    ],
+    "key_counts_by_signal_minmax": [
+      46,
+      382
+    ],
+    "next_open_quote_in_same_admitted_cohort": 29629,
+    "next_open_quote_missing_or_outside_cohort": 382,
+    "events_on_released_ex_dates": {
+      "dividends": 9524,
+      "splits": 2
+    },
+    "long_history_index_exit_rows": 610,
+    "missing_last_member_close": 88,
+    "asof_counterexample": {
+      "security": "FDX",
+      "released_price_window_end": "2021-12-31",
+      "blocker": "2026-06-01",
+      "analytical_rows": 3777,
+      "execution_rows": 0,
+      "cash_events_matched": 60
+    }
+  },
+  "sha256": {
+    "data/release_v1/manifest.json": "4fd41157115a49bea81a7df4392ba0e410b1663d4cade17f5f0406b81be3fcf2",
+    "data/release_v1/market_inputs/manifest.json": "0f74f145174803e721ef4863ea82616ef1eef5842d2fde09b55693dac605010c",
+    "data/release_v1/execution_bridge/component_manifest.json": "706dc378892a9242295a8afd250c87d598be7edec5e8c75b94b55d43a1bc5613",
+    "data/release_v1/prices/component_manifest.json": "cdd6dd3455dbec3fcc242d3a417c68c775d26d77640cd22be4d1305f629f17ee",
+    "data/release_v1/prices/admission.csv": "b5b9b43974d2956803eb06d02e965b2d96e722cc57f1acde89979ce474907d87",
+    "data/release_v1/prices/cost_inputs.json": "b99031eec85d2a505fd73d9e2daeefb14b8ae03aa4815a8fe7d3f4ad6e9c960a",
+    "data/release_v1/prices/events.csv.gz": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+    "data/release_v1/prices/execution_admitted_daily.parquet": "1658cfa9ccdc9a90fa42232eab1603454761242cbebbe94ddf8df5401b69efdb",
+    "data/release_v1/market_inputs/sessions.csv": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+    "data/release_v1/execution_bridge/eligible_monthly_keys.parquet": "ee4f8e54745b60b69d2e08597cd9426458bbcf048eba5c12a7f4a4a1f763716e",
+    "data/validated_pilot/manifest.json": "2efa1145f2a296182ed42b5fe19cd2068b8892e8c36091604e8185fce74bb278",
+    "data/validated_pilot/events.jsonl": "977113bf8084fe289e643e2cbdb76a655c9cd44720e14883b742347b637c23b0",
+    "data/validated_pilot/instruments.csv": "e4aacaac599b46da124c07587c756bca969b70ab7caa52c1ad5c4efe07fd8929",
+    "data/validated_pilot/prices_candidate.csv": "5693a2bf083436f7c0b6c9341db11699212773abe30fbd571e5aa01da9369c44",
+    "research/iterations/i2_resolution_20261117/research_contract.json": "095b8f98c53d17b5dbe324b830c201edd9779e3625b03468819951ae2867bd90",
+    "research/iterations/i2_resolution_20261117/nominal_anchor_checks.json": "820088a0702866159026c033317cfee94df2d0a3d1b0973d31829b97522b4e15",
+    "research/iterations/i2_data_20261117/source_register.json": "a4a6262aa11684fbbd7369631dd84c2f469a632e151ee8a562ba9351a8812c72",
+    "data/iterations/i2_resolution_20261117/nominal_2020_cases.csv": "9713f40d9886a1fd03bf29be68bb6c214c12d0e20245c1d06338b4f9594ea0a7",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "data/long_history/prices/member_price_exits.csv": "8f927ae11d8ae67b26171a90fd92edba81351febb9c4b72d26ee1e899ba4fd5a",
+    "integration/corporate_events_i1.py": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+    "integration/event_research_i2.py": "677848072b66610a81426a19b635a87b88015fc7bc10ce8c9797589e6d1554f3",
+    "tools/stage_close/s04_execution.py": "e133a0df115a532b286ae9a9bcf2058555205d35c3abf33201d5eb41e76f8d8c",
+    "tools/stage_close/s04_check.py": "aaa5e48109bd77bc0737f5665c79fe1464917c8fa79c88fac2218004cc2850ba",
+    "tools/stage_close/s04_edge_cases.py": "a8cc91c8cf0cdb8c27384391f6b973da639697902759d7d55d1dadc09ef68333"
+  },
+  "environment": {
+    "python": "3.10.11",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "seed": null,
+  "model_fits": 0
+}

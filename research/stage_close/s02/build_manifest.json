@@ -1,0 +1,80 @@
+{
+  "run_id": "s02-spy-disclosure-v1",
+  "status": "executed",
+  "fit_label_cutoff": null,
+  "seed": null,
+  "reason_for_run": "Static causal eligibility audit and data release, with no model fits",
+  "configuration": {
+    "id": "s02-spy-disclosure-v1",
+    "first_calendar_date": "2000-01-01",
+    "last_calendar_date": "2025-12-31",
+    "cohort": "USD common shares in the most recent SPY portfolio schedule publicly filed with SEC, subject to source age and quality",
+    "disclosure_delay": "later of SEC acceptance UTC and midnight ET following SEC filing date",
+    "legacy_schedule_max_age_days": 440,
+    "nport_schedule_max_age_days": 160,
+    "fresh_proxy_max_age_days_from_publication": 400,
+    "warmup_sessions_including_signal": 253,
+    "minimum_release_cross_section": 200,
+    "matching_relative_tolerance": 0.0005,
+    "min_price_anchors": 2,
+    "candidate_price_sources": [
+      "yahoo",
+      "tiingo",
+      "crsp",
+      "kaggle",
+      "wiki"
+    ],
+    "forecast_training_runs": 0
+  },
+  "data_period": [
+    "2000-01-31",
+    "2025-12-31"
+  ],
+  "input_hashes": {
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+    "data/release_v1/identity/issuer_links.csv": "886b2c33fff332874d20f4542031a232509d973ea19d0047468d53c8aed7825e",
+    "data/release_v1/identity/security_master.csv": "7cfe2eeaa2dffa074dc5fce142989646ccbd5c56013a91d21eb4406511a75b7f",
+    "research/stage_close/s02/protocol.json": "2cefcd30869b82da64128751c8c8976966236483fea7116523b4b13b8f9682c2",
+    "research/stage_close/s02/source_manifest.json": "8dd73d31982d65b3b49a0c3bbba105375f998320198d0c65986ac50161fc7ee0",
+    "research/stage_close/s02/historical_source_manifest.json": "32e45478528de3bce26a292bcc68fb0d4daf1a4cfd990b07241c6d6f6fe83e73",
+    "tools/stage_close/s02/build.py": "14b39ace24205f888c6da602a6ae6a67d5ecebcf9539cf9d716786bd20767ab0",
+    "tools/stage_close/s02/collect.py": "2f3c53fe3e21054d50f927eb85b101949fc8c01116e2fe37a83ce43c96ddfeae",
+    "tools/stage_close/s02/collect_history.py": "f322d6b78c305519f026a09f47100edfb5fca653f9c5250f51814f1919784e96",
+    "tools/stage_close/s02/parse_filings.py": "c036654ac22cf59ea341e40164152d92b51cee8a4c9a479ed5706f1119ee4e65",
+    "tools/stage_close/s02/verify.py": "a1d190d66f4ed3045dfb17b9010ae854363e468e3644ffea2b611a9fa0306ece"
+  },
+  "outputs": {
+    "research/stage_close/s02/coverage_by_signal.csv": "56609fb55bf3ea8f386daa3d94c352fd3b94d5b26e71469414b39eb9ed4c66e0",
+    "research/stage_close/s02/legacy_schedule_audit.csv": "4eeef62939e449d6037e9bde78ca5de711cea69545b46fd5a4611d9fa20d4fd8",
+    "research/stage_close/s02/proxy_sources.csv": "d42cf89931d03044be6d4d3d8bbcdd4f56002db6b0fd9f65d7e7bbb9bc65a8c5",
+    "research/stage_close/s02/disposition_counts.csv": "0d48d5e4c5249352ed06fc6404623be879ccabc1658a4c33b7188472acb48047",
+    "research/stage_close/s02/local/conditional_v1_cik_bridge.parquet": "6624c93151acf3eb4a22978c2e500b27b68a5d66d60c9de9d4d75d712c808ac0",
+    "research/stage_close/s02/local/eligibility.parquet": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+    "research/stage_close/s02/local/outcome_diagnostics.parquet": "401d7b16295e7d62a22e4f82c0c18dd6567b253875e48463a417bd7850a3fd29",
+    "research/stage_close/s02/local/price_features.parquet": "b16f1abb96c39ea6f3580f018a8713b0c0483f559d841dde8fbba7b47d377b74",
+    "research/stage_close/s02/local/primary_schedule_holdings.parquet": "4afa13c41839c805048fc4d332ad91d04d849d27b5f6349ad52201e88e6a6ac5",
+    "research/stage_close/s02/local/primary_ticker_observations.parquet": "79f38d87deb3829591db8ee4dc9f39e4ecb20fdcbe1233b4c306b40d860fdd74"
+  },
+  "metrics": {
+    "calendar_signals": 312,
+    "cohort_rows": 145106,
+    "admitted_rows": 68982,
+    "admitted_securities": 816,
+    "admitted_dates_nonempty": 228,
+    "minimum_cross_section_period": [
+      "2005-12-30",
+      "2024-09-30"
+    ],
+    "dates_pass_minimum_cross_section": 213,
+    "known_proxy_outcomes": 66641,
+    "unknown_proxy_outcomes": 2341,
+    "conditional_v1_cik_links": 36874,
+    "proxy_rows": 10372
+  },
+  "review": {
+    "checks": "see verification.json after verify.py",
+    "external_approval": null
+  }
+}
