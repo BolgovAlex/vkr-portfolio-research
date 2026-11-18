@@ -1,0 +1,82 @@
+{
+  "run_id": "s02-first-trust-ticker-bridge-pass1",
+  "status": "completed_analytical_audit",
+  "question_id": "S02",
+  "reason_for_run": "Recover early explicit tickers with published First Trust 487 holdings tables and match them to existing SPY membership and Mutual of America 13F CUSIPs.",
+  "stage": "development",
+  "protocol_id": "s02-first-trust-ticker-bridge-v1",
+  "code_version_or_hash": "a3b1a7fe64f37ffba46fde1669b5202771180b776b30e9f00c9a36d96a458532",
+  "input_hashes": {
+    "research/s02_secondpass/protocol.json": "1e59f1b5285f072639e6e1f56f90ef3bbbb91c7100ad3e08fcfee0bca1ae505a",
+    "research/s02_secondpass/source_manifest.json": "ed5bdca06e7e8d4d7d6c71d16004f5a975630a510a4d3e3cda2ac2e84db6bbcf",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+    "research/s02_followup/local/early_admissions.parquet": "fb6960668cda75cc108a138f3ae976f9650d4a990ebbe0715f38ad792251303e",
+    "research/s02_followup/source_manifest.json": "e4cc1fa3ce0aca69621e4a28559332fef8eb6bd38e084a8a10f058b4bd38b114",
+    "research/stage_close/s02/historical_source_manifest.json": "32e45478528de3bce26a292bcc68fb0d4daf1a4cfd990b07241c6d6f6fe83e73",
+    "research/stage_close/s02/protocol.json": "2cefcd30869b82da64128751c8c8976966236483fea7116523b4b13b8f9682c2",
+    "tools/s02_followup/audit_13f.py": "bec5eaee0e77dd1f802c79120d8cf06661fa31e3aa60540f33503dfd515a687b",
+    "tools/stage_close/s02/build.py": "14b39ace24205f888c6da602a6ae6a67d5ecebcf9539cf9d716786bd20767ab0",
+    "tools/stage_close/s02/parse_filings.py": "c036654ac22cf59ea341e40164152d92b51cee8a4c9a479ed5706f1119ee4e65",
+    "tools/stage_close/s02_early/audit.py": "a108dd000dc79b25caafe3742fe1996e43b6595c35333adc710957ea30acc405"
+  },
+  "data_period": {
+    "start": "2000-01-01",
+    "end": "2002-04-30"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s02-first-trust-ticker-bridge-v1",
+    "signal_start": "2000-01-01",
+    "signal_end": "2002-04-30",
+    "path_end": "2002-05-31",
+    "stage": "development",
+    "purpose": "Recover early explicit tickers with published First Trust 487 holdings tables and match them to existing SPY membership and Mutual of America 13F CUSIPs.",
+    "source_scope": "SEC quarterly master indexes Q4 1998 through Q2 2002, First Trust numbered series filing Form 487 through 2002-04-30, and two individually discovered contemporary Forms 487 for the same target gap. Record missing documents and files with no parsed rows.",
+    "publication_clock": "For the prospectus use the latest of next midnight ET after the SEC filing date, next midnight ET after the document envelope date, or explicit SEC acceptance time ET if present. An explicit deposit date must be on or before the filing date and no more than seven calendar days earlier.",
+    "ticker_alias": "Exact normalized issue name joining SPY and the published prospectus, preserving class tokens, omitting only corporate naming noise, leading THE, and terminal numeric footnotes. At most 400 days from publication. Allow a single historical symbol within the applicable lookup window. If a Form 13F explicitly reports a competing symbol for the same CUSIP or competing CUSIP for the same symbol during the observed period, reject it.",
+    "cusip_bridge": "Exact normalized issue name from known Mutual of America common-stock 13F rows, retaining class. Require one unique CUSIP among their last 400 days of observations and at least one observation within 120 calendar days of the selected explicit ticker observation date. No fuzzy aliases or present-day crosswalks. Reject symbols mapped to multiple concurrent known issuer names.",
+    "pass1": "Use the prospectus for symbol/name only; price anchors are unchanged, from SPY and the 13F by CUSIP. Require unique archive series at unchanged relative price anchor tolerance 0.0005, 253 consecutive warmup closes and two price anchor sessions including a session on or before warmup start.",
+    "warmup_and_scope": "Unchanged SPY membership based on the latest reconciled disclosure with a maximum age of 440 days. Save prior S02 admissions on the same dates and count additions once. Count outcomes separately as development-only conditional archive proxies through the exact next calendar month end.",
+    "budget": "Two passes. The second pass may add a prespecified dated valuation source to address remaining missing earliest anchor dates. No model fits and no changes to the frozen baseline.",
+    "forecast_training_runs": 0,
+    "seed": null
+  },
+  "seed": null,
+  "started_at": "2026-11-18T18:19:51.682442+00:00",
+  "ended_at": "2026-11-18T18:21:44.069631+00:00",
+  "outputs": {
+    "research/s02_secondpass/pass1/coverage.csv": "d4c3d536c453808b3c24ed65e6e92eb958f1a257afe3b2b14a07771f66130cff",
+    "research/s02_secondpass/pass1/prospectus_rows.csv": "3a48c440b1de4a3b4e0cee4b0312fad673c42d08044b55e3e1b3823253db17af",
+    "research/s02_secondpass/pass1/dispositions.csv": "41ce928ef842bb9c0460b4d5c0380d34283d6d4aa8c0f2e7c8ddb818a8fb4f62",
+    ".research_work/long_history/s02_secondpass/pass1_aliases.parquet": "3c593311277ca566c0fb6724557b09d517d5a05502c32d64e790f22116a08330",
+    ".research_work/long_history/s02_secondpass/pass1_admission.parquet": "54ee43ffba79aa7ab963f86b2dc76abeec14d47d877a05691138a38472243d7f",
+    ".research_work/long_history/s02_secondpass/pass1_outcomes.parquet": "725e9c677b9189d66ea6aa4f550ed64e1d62f007670d9a0c0a4c72ad67858773"
+  },
+  "metrics": {
+    "signal_dates": 28,
+    "prospectus_rows": 19977,
+    "prospectus_files_with_rows": 305,
+    "parsed_prospectus_files": 330,
+    "prefix_checks": 28,
+    "mutated_future_checks": 28,
+    "newly_nonempty_dates": 23,
+    "new_admissions": 1244,
+    "new_issues": 190,
+    "new_observed_proxies": 1226,
+    "new_unknown_proxies": 18,
+    "combined_passes_200": 0,
+    "maximum_combined_on_one_date": 124,
+    "model_fits": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}

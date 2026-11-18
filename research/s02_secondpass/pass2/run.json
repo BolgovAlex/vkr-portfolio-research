@@ -1,0 +1,73 @@
+{
+  "run_id": "s02-first-trust-ticker-bridge-pass2",
+  "status": "completed_analytical_audit",
+  "question_id": "S02",
+  "reason_for_run": "Repeat the same 28 early dates using one more contemporaneously filed SPY valuation date to address the earliest missing warmup anchors.",
+  "stage": "development",
+  "protocol_id": "s02-early-spy-valuation-anchor-v1",
+  "code_version_or_hash": "ee88cd9f652c3180739de0bccf7433e5d9adfaf1bb70a0dcdfdba9ff93260879",
+  "input_hashes": {
+    "research/s02_secondpass/pass1/run.json": "bd70c32e581558f3fefefab99e5d57add91c236e1266be1d3b3e25c18463c020",
+    "research/s02_secondpass/pass2_protocol.json": "7a7ccfafbbbec431d56cd51684ef2d15e174bf962e9118c6e8eea253a16f3177",
+    ".research_work/long_history/s02_secondpass/raw/1998_QTR4_master.idx": "fb243af3ea88b175702610eccee95efa04e7420432a31fc4e911cba3a3a93443",
+    ".research_work/long_history/s02_secondpass/raw/0000950135-98-006321.txt": "3f37faab316adc7498a1a28bd65ede796692d567e05a0169d11840b2118c6048",
+    ".research_work/long_history/s02_secondpass/raw/0000950130-99-000390.txt": "cb15d4cf98e3e71f7150a47aeea5d9b2e7436ec6dc82b81c833a627ca4358d4a"
+  },
+  "data_period": {
+    "start": "2000-01-01",
+    "end": "2002-04-30"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s02-early-spy-valuation-anchor-v1",
+    "parent_protocol": "s02-first-trust-ticker-bridge-v1",
+    "purpose": "Repeat the same 28 early dates using one more contemporaneously filed SPY valuation date to address the earliest missing warmup anchors.",
+    "change": "Add the exactly reconciled 1998-09-30 SPY holdings from accession 0000950135-98-006321 as price anchors. Its accession, date of report and filing date must agree with the original EDGAR submission and the quarterly master index. Add the single old valuation session to the date index, retain all previously observed dates and require the warmup to remain inside the original calendar. Do not use the annual report as new ticker evidence.",
+    "calendar_check": "Independently check 1998-09-30 and an unbroken 253-session warmup by the existing pinned exchange_calendars XNYS calendar. 1998-09-30 is included only as an anchor before the warmup calendar.",
+    "corroboration": "Compare quantities and valuation for every line between the 1998 N-30D and the reproduced financial statements in the January 1999 SPY 485APOS. These publications repeat the same fund valuations.",
+    "other_rules": "Keep the prior cutoff, one archive series, price tolerance, identity bridge and outcome method. Count only additions after merging with pass 1 and the parent frozen admissions. Keep the original counts and show the effect of the additional anchor. Keep unknown outcomes separate.",
+    "forecast_training_runs": 0,
+    "seed": null
+  },
+  "seed": null,
+  "started_at": "2026-11-18T18:25:12.841972+00:00",
+  "ended_at": "2026-11-18T18:26:59.155868+00:00",
+  "outputs": {
+    "research/s02_secondpass/pass2/coverage.csv": "6175f8479ce25fd1ed60340f2fa9c04eabfe6a80c906482ea2f4d723a1afc99b",
+    "research/s02_secondpass/pass2/dispositions.csv": "038b84c9d2276144ad861e0c69ce913673a5e62dbe05f869d0a7bd0571d915e2",
+    "research/s02_secondpass/pass2/anchor_sources.json": "7ddb38290cbc179ba1cee876d8ad312cc089d01bd762585dd6a4164749b369d9",
+    ".research_work/long_history/s02_secondpass/pass2_additions.parquet": "3ad02c46af8ad02105b5df5e3018bd8fe4d382be85e99732c83b79e5f8410aec",
+    ".research_work/long_history/s02_secondpass/pass2_outcomes.parquet": "96a476bc3b1870a0a76420fe24eb8c89f9471f041973119f773e3a3c603e580d"
+  },
+  "metrics": {
+    "signal_dates": 28,
+    "prefix_checks": 28,
+    "mutated_future_checks": 28,
+    "pass1_admissions_replayed_without_change": 1254,
+    "pass2_admissions_before_prior_deduplication": 116,
+    "pass2_additions": 116,
+    "pass2_observed_proxies": 113,
+    "pass2_unknown_proxies": 3,
+    "pass2_newly_nonempty_dates": 2,
+    "total_newly_nonempty_dates": 25,
+    "total_new_admissions": 1360,
+    "both_passes_observed_proxies": 1339,
+    "both_passes_unknown_proxies": 21,
+    "maximum_combined_admissions": 124,
+    "combined_passes_200": 0,
+    "first_nonempty_date": "2000-01-31",
+    "model_fits": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "runtime": {
+    "exchange_calendars": "4.13.3"
+  }
+}

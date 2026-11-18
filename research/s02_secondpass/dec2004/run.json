@@ -1,0 +1,79 @@
+{
+  "run_id": "s02-etrade-alternate-dec2004-run1",
+  "status": "completed_analytical_sensitivity",
+  "question_id": "S02",
+  "reason_for_run": "Measure analytical coverage at the remaining December 2004 gap using a contemporaneously available E*TRADE S&P 500 Index Fund schedule. Keep the canonical SPY coverage unchanged.",
+  "stage": "development",
+  "protocol_id": "s02-dec2004-etrade-alternate-fund-v1",
+  "code_version_or_hash": "1afd6c22dd832bebf1dbe28d3be8bb713aa1d9f6d793fa08443d54732fd251c9",
+  "input_hashes": {
+    "research/s02_followup/source_manifest.json": "e4cc1fa3ce0aca69621e4a28559332fef8eb6bd38e084a8a10f058b4bd38b114",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+    "research/s02_secondpass/dec2004_protocol.json": "56dd0877391eabe5078ab7c6b5d7aeca1244b0b8c9c74bf6e27a87dbd1715e28",
+    "research/stage_close/s02/historical_source_manifest.json": "32e45478528de3bce26a292bcc68fb0d4daf1a4cfd990b07241c6d6f6fe83e73",
+    "research/stage_close/s02/protocol.json": "2cefcd30869b82da64128751c8c8976966236483fea7116523b4b13b8f9682c2",
+    "tools/s02_secondpass/replay.py": "a3b1a7fe64f37ffba46fde1669b5202771180b776b30e9f00c9a36d96a458532",
+    "tools/s02_followup/audit_13f.py": "bec5eaee0e77dd1f802c79120d8cf06661fa31e3aa60540f33503dfd515a687b",
+    "research/stage_close/s02/raw/0000950135-99-005434-0000950135-99-005434.txt": "cddae3fa842a81aff08487709df56cfba2fee6a080275ec6edf03ec9a0e4af0f",
+    "research/stage_close/s02/raw/0000950135-00-005227-b37488ssn-30d.txt": "bbb97bbf909d3cb3dbce4246702048d3fbaaa9ad883acc49efc3bf9ab1e5c658",
+    "research/stage_close/s02/raw/0000950135-01-503664-b41052ssn-30d.txt": "ee407715ca30473476f2d7254b9e7f8ea7bf968448d0dc540417a55f25345cea",
+    "research/stage_close/s02/raw/0000950135-02-005195-b44645stnv30d.txt": "e609537f4595b789773ce95bb2528ef8fd655c99b8a36da8cc31f586e0c5c204",
+    "research/stage_close/s02/raw/0000950135-03-005842-b48308dfnv30d.txt": "48d122e4077166f075faf545a6283cfa842b65f0ed1fb26fe65f438afcb64498",
+    "research/stage_close/s02/raw/0000950135-05-000037-b52997scnv30d.txt": "6916218d05fab7c571bfd8fcbf18b52d5466799902d10018de89436a5ddda56b",
+    "research/stage_close/s02/raw/0000950135-05-000099-b52997nanv30dza.txt": "b7c447d986f0a58f0a6791dd70b2433cbea34d57b703438c43ac4e394b8dd4a0"
+  },
+  "data_period": {
+    "start": "2004-12-31",
+    "end": "2005-01-31"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s02-dec2004-etrade-alternate-fund-v1",
+    "purpose": "Measure analytical coverage at the remaining December 2004 gap using a contemporaneously available E*TRADE S&P 500 Index Fund schedule. Keep the canonical SPY coverage unchanged.",
+    "signal_date": "2004-12-31",
+    "path_end": "2005-01-31",
+    "cohort": "All U.S. common stock positions in the June 30, 2004 E*TRADE S&P 500 Index Fund statement published August 26, 2004, with exact reconciliation to the printed total. This is a different fund's historically disclosed cohort.",
+    "identity_and_anchors": "Apply the same three-way exact-name technique, excluding known conflicting identities. Use historically published Mutual of America 13F and the first Vanguard 500 N-PX as explicit ticker sources. Use the E*TRADE holding valuations, published older SPY holdings if matched by exact name, and published 13F valuations by CUSIP. Keep price tolerance 0.0005, two dates including one no later than warmup start, one archive series and 253 valid consecutive adjusted closes. Exclude SPY's September 2004 report filed in January 2005 from signal construction.",
+    "comparison": "Calculate two alternatives, 13F explicit ticker alone and adding the Vanguard N-PX, and retain both. No imputation of any unknown next-month outcome. Prefix deletion and future mutation must leave the signal unchanged.",
+    "forecast_training_runs": 0,
+    "seed": null
+  },
+  "seed": null,
+  "started_at": "2026-11-18T18:32:33.400360+00:00",
+  "ended_at": "2026-11-18T18:32:54.168851+00:00",
+  "outputs": {
+    "research/s02_secondpass/dec2004/13f_and_npx_admissions.csv": "ea9701c1349116946e7f7e8225e5ec75824e259578263efd065ebfa6afeee16c",
+    "research/s02_secondpass/dec2004/13f_and_npx_dispositions.csv": "b0810975547080b49c647f55ac0f1fb3ccd10b2b1814ae9c47ebb8732aa2c5f6",
+    "research/s02_secondpass/dec2004/13f_only_admissions.csv": "ea9701c1349116946e7f7e8225e5ec75824e259578263efd065ebfa6afeee16c",
+    "research/s02_secondpass/dec2004/13f_only_dispositions.csv": "b0810975547080b49c647f55ac0f1fb3ccd10b2b1814ae9c47ebb8732aa2c5f6",
+    "research/s02_secondpass/dec2004/fund_sources.json": "0f6649371fd60b3ffa62eb34f1ee43dcf5361a59a81aba25e75e274179f239ae"
+  },
+  "metrics": {
+    "13f_only": {
+      "admitted": 190,
+      "observed_conditional_proxies": 185,
+      "unknown_proxies": 5,
+      "prefix_and_future_mutation_replay": true,
+      "anchor_and_warmup_checks": 190
+    },
+    "13f_and_npx": {
+      "admitted": 190,
+      "observed_conditional_proxies": 185,
+      "unknown_proxies": 5,
+      "prefix_and_future_mutation_replay": true,
+      "anchor_and_warmup_checks": 190
+    },
+    "same_keys_series_and_outcomes": true
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}

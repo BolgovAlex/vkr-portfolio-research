@@ -1,0 +1,95 @@
+{
+  "status": "complete",
+  "results": [
+    {
+      "origin": "2011-08-31",
+      "seed": 80840,
+      "paths": 256,
+      "runtime_seconds": 5.478162400017027,
+      "common_historical_sessions_with_primary": 0,
+      "risk": {
+        "n_paths": 256,
+        "empirical_var": 16398.531969305535,
+        "expected_shortfall": 21176.186634019046,
+        "quantile_ci_low": 13759.768347930192,
+        "quantile_ci_high": 20403.21162427959,
+        "quantile_ci_width": 6643.443276349397,
+        "quantile_upper_one_sided": 20034.011655558876,
+        "terminal_exceedances": 3,
+        "terminal_exceedance_rate": 0.01171875,
+        "mean_max_drawdown": 0.12364290962179303,
+        "worst_max_drawdown": 0.31762706905720917,
+        "floor_touches": 6,
+        "floor_touch_rate": 0.0234375
+      }
+    },
+    {
+      "origin": "2019-12-31",
+      "seed": 80841,
+      "paths": 256,
+      "runtime_seconds": 5.503869600011967,
+      "common_historical_sessions_with_primary": 191,
+      "risk": {
+        "n_paths": 256,
+        "empirical_var": -8180.918257160898,
+        "expected_shortfall": -6167.924562303735,
+        "quantile_ci_low": -8654.22384059937,
+        "quantile_ci_high": -5512.514958457308,
+        "quantile_ci_width": 3141.708882142062,
+        "quantile_upper_one_sided": -6634.705168240369,
+        "terminal_exceedances": 0,
+        "terminal_exceedance_rate": 0.0,
+        "mean_max_drawdown": 0.026993082377439616,
+        "worst_max_drawdown": 0.05034817646036427,
+        "floor_touches": 0,
+        "floor_touch_rate": 0.0
+      }
+    }
+  ],
+  "input": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    }
+  ],
+  "method_files": [
+    {
+      "path": "research/s08/origin_sensitivity_protocol.json",
+      "sha256": "a2c584b7363b5a957861d7dd667141f5b3b9638f920789d249d968f1d1dd621c",
+      "bytes": 540
+    },
+    {
+      "path": "research/s08/protocol.json",
+      "sha256": "c219cd4d5aa36a78becdf93a898fb8ff672a618d87082928c86d12621eebe330",
+      "bytes": 4915
+    },
+    {
+      "path": "runs/s08/acceptance/grid.json",
+      "sha256": "1975385c55b446e628d89a517bc54377bd77091cb52360004dc033c50f3541df",
+      "bytes": 25020
+    },
+    {
+      "path": "tools/s08/origin_sensitivity.py",
+      "sha256": "54deaccb9246dbdf533eac2bb73eb9c80d645e53a2240dce7e91a8a82c4382f5",
+      "bytes": 2554
+    }
+  ],
+  "fraction": 0.75,
+  "reserved_outcomes_read": false
+}

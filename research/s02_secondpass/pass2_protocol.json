@@ -1,0 +1,11 @@
+{
+  "id": "s02-early-spy-valuation-anchor-v1",
+  "parent_protocol": "s02-first-trust-ticker-bridge-v1",
+  "purpose": "Repeat the same 28 early dates using one more contemporaneously filed SPY valuation date to address the earliest missing warmup anchors.",
+  "change": "Add the exactly reconciled 1998-09-30 SPY holdings from accession 0000950135-98-006321 as price anchors. Its accession, date of report and filing date must agree with the original EDGAR submission and the quarterly master index. Add the single old valuation session to the date index, retain all previously observed dates and require the warmup to remain inside the original calendar. Do not use the annual report as new ticker evidence.",
+  "calendar_check": "Independently check 1998-09-30 and an unbroken 253-session warmup by the existing pinned exchange_calendars XNYS calendar. 1998-09-30 is included only as an anchor before the warmup calendar.",
+  "corroboration": "Compare quantities and valuation for every line between the 1998 N-30D and the reproduced financial statements in the January 1999 SPY 485APOS. These publications repeat the same fund valuations.",
+  "other_rules": "Keep the prior cutoff, one archive series, price tolerance, identity bridge and outcome method. Count only additions after merging with pass 1 and the parent frozen admissions. Keep the original counts and show the effect of the additional anchor. Keep unknown outcomes separate.",
+  "forecast_training_runs": 0,
+  "seed": null
+}

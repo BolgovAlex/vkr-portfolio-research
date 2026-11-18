@@ -1,0 +1,8 @@
+{
+  "id": "s04_sec_nscc_prior_close_audit_v1",
+  "period_end": "2021-12-31",
+  "monthly_scope": "Admitted conditional nominal marks of the S04 causal release. Align each signal to its next scheduled session, before the period end, and join SEC fails-to-deliver on exact settlement date and CUSIP. Compare the published previous close with the candidate signal close at a tolerance of USD 0.01. Keep missing prices and dates in the denominator.",
+  "terminal_scope": "All five old securities of S04 Final plus the SBC window, exact-CUSIP successor comparison on first post-merger days, and OCC cash-in-lieu correction for Spectra derivatives. Include rows to identify stale prices and placeholder symbols. Compare contractually different cash claims without transferring valuation, delivery or account credit across instruments.",
+  "availability": "The SEC archive is retrospective. Never use a settlement file as evidence available at signal time. A stale or placeholder price never creates a mark or fill. Preserve the distinction between closing price, official opening, buying power, and economic entitlement.",
+  "acceptance": "Account for every conditional close key. Verify exact dates, distinctive CUSIPs and amounts against the source bytes. Retain source/archive checksums, observations and reasons. Preserve all opening gate and reserve period decisions."
+}

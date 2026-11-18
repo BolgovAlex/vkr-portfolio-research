@@ -1,0 +1,205 @@
+{
+  "run_id": "pilot",
+  "status": "complete",
+  "question_id": "S08",
+  "reason_for_run": "Годовой риск контрольной политики S07 на совместных моделируемых путях S06 до итогового исторического теста. Оценка условна на модели, происхождении и окне данных.",
+  "stage": "synthetic_control",
+  "protocol_id": "s08-annual-adaptive-kelly-control-r1",
+  "code_version_or_hash": [
+    {
+      "path": "research/s08/protocol.json",
+      "sha256": "c219cd4d5aa36a78becdf93a898fb8ff672a618d87082928c86d12621eebe330",
+      "bytes": 4915
+    },
+    {
+      "path": "tools/s08/run.py",
+      "sha256": "2a500a765db3ccf89fc09d961a6d4941f790dd28f794b6e26ef90ae6d92f03c0",
+      "bytes": 8010
+    },
+    {
+      "path": "tools/s08/simulation.py",
+      "sha256": "197a8b41965a60a062662c3f3cc60115596bfbd28e80e1026b632c8fe497b324",
+      "bytes": 8357
+    },
+    {
+      "path": "tools/s08/risk.py",
+      "sha256": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd",
+      "bytes": 14850
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "tools/s06_paths.py",
+      "sha256": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd",
+      "bytes": 9683
+    },
+    {
+      "path": "tools/s07/allocation.py",
+      "sha256": "250e59afb3df0cf0342e3c62bf92f9f6e6cc477166aab17aae77eb1c36ddfa1d",
+      "bytes": 13371
+    },
+    {
+      "path": "tools/s07/run.py",
+      "sha256": "0ce19fcbfbbb73e068e24554980be930ba24fab21f60e9f44e98d3b5f4d5630f",
+      "bytes": 18558
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/s07/protocol.json",
+      "sha256": "80d1e3e8f96f6c7254944b11c9a962263ebf0d47bd861b8fee199458c7330929",
+      "bytes": 5217
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    }
+  ],
+  "input_hashes": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    }
+  ],
+  "data_period": {
+    "as_of_origin": "2020-03-31"
+  },
+  "fit_label_cutoff": "24 completed price labels S07 before origin; model fixed afterwards",
+  "configuration": {
+    "id": "s08-annual-adaptive-kelly-control-r1",
+    "scope": "Годовой риск контрольной политики S07 на совместных моделируемых путях S06 до итогового исторического теста. Оценка условна на модели, происхождении и окне данных.",
+    "origin": "2020-03-31",
+    "development_end": "2021-12-31",
+    "capital": 100000,
+    "horizon_sessions": 252,
+    "decision_step_sessions": 21,
+    "alpha": 0.95,
+    "confidence": 0.95,
+    "loss_limit_fraction": 0.25,
+    "diagnostic_loss_limit_fractions": [
+      0.05,
+      0.1
+    ],
+    "fraction_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.65,
+      0.75,
+      0.9,
+      1.0
+    ],
+    "policy": "Келли S07 с ожидаемой полезностью 5 б.п., обязательным восстановлением и комиссией 10 б.п. Годовой раздел капитала фиксирован. Резерв (1−f)C остается в деньгах и не финансирует сделки, активная часть стартует с fC. Резерв и деньги облагаются нулевой ставкой контрольного режима. Текущий знаменатель весов и ограничений политики - NAV активной части. Даты 3 и 4 S07 снижают рискованный лимит по заранее заданной последовательности. Состав из 16 выпусков и прогнозное распределение сохраняются в течение пути. Сделки, доступные деньги и веса пересчитываются каждые 21 сессию.",
+    "law": "Моделировать 12 совместных блоков S06 с возвращением. Внутри блока сохраняются совместный порядок дневных относительных факторов и ценовая поправка, определенная S06. Вход для оптимизации использует целевую среднюю S07 из 24 завершенных месячных доходностей. Все параметры доступны на сигнале. Пути независимы условно на одном сохраненном распределении. Исторические исходы после сигнала не подставляются в путь.",
+    "cash_and_actions": "Главный путь использует множители полной доходности S06. Дополнительные выплаты к этим же множителям не прибавляются. На отдельном полном 252-сессионном контрольном пути с явным номинальным сценарием прогнать сплит, начисление и выплату дивиденда, а затем следующие решения в общем Decimal-учете. При внезапной неполной цене, неизвестном праве или невыполнимой обязательной сделке путь отклоняется с причиной.",
+    "terminal": "Первая оценка до начальной сделки. Затем оценка NAV на закрытии каждого дня, включая полный резерв и требования. Терминальная потеря C − NAV(T) без финальной ликвидации. Дневная просадка и касание C − L или ниже считаются отдельно.",
+    "pilot": {
+      "selection_seed": 80820,
+      "validation_seed": 80821,
+      "selection_paths": 96,
+      "validation_paths": 160,
+      "time_budget_seconds": 240
+    },
+    "acceptance": {
+      "selection_seed": 80830,
+      "validation_seed": 80831,
+      "selection_paths": 256,
+      "validation_paths": 512,
+      "time_budget_seconds": 480,
+      "max_two_sided_quantile_interval_fraction": 0.05
+    },
+    "selection": "На общей симуляции для сетки выбрать наибольшую долю с точечным VaR не выше лимита. Отдельный seed проверяет только заранее выбранную долю. Для подтверждения односторонняя верхняя граница VaR должна быть не выше лимита. При недостатке точности или нарушении лимита результат остается неподтвержденным. Фиксированный ориентир с покупкой и удержанием оценивается на совпадающих ценовых путях. После просмотра проверки доля на том же seed заново не выбирается.",
+    "reserved_outcomes_read": false,
+    "phase": "pilot",
+    "workers": 4
+  },
+  "seed": [
+    80820,
+    80821
+  ],
+  "started_at": "2026-11-18T18:21:17.455981+00:00",
+  "ended_at": "2026-11-18T18:21:24.740113+00:00",
+  "outputs": [
+    {
+      "path": "runs/s08/pilot/grid.json",
+      "sha256": "26c42ca0f3b986dbcbcfd79b72049089b32bbbf1120d8c02bcedaf8c038e5376",
+      "bytes": 25105
+    },
+    {
+      "path": "runs/s08/pilot/paths.csv",
+      "sha256": "18cdf67e500e53c911b91d8304397bf626b3005ff28500ac6ede3735b28870e1",
+      "bytes": 46377
+    },
+    {
+      "path": "runs/s08/pilot/paths_80820.npz",
+      "sha256": "1786f8b070c9059751bcf36b4b604b30a862ac324f1c506aea5c40cb67c4947b",
+      "bytes": 357384
+    },
+    {
+      "path": "runs/s08/pilot/paths_80821.npz",
+      "sha256": "d2d3d2353de91049cfd9eb9cd584e4b3e66ff3b2ba2f113a19359a99c326cc79",
+      "bytes": 593737
+    }
+  ],
+  "metrics": {
+    "simulations": [
+      {
+        "seed": 80820,
+        "paths": 96,
+        "failed": 0,
+        "elapsed_seconds": 3.154118300008122,
+        "path_archive_sha256": "1786f8b070c9059751bcf36b4b604b30a862ac324f1c506aea5c40cb67c4947b"
+      },
+      {
+        "seed": 80821,
+        "paths": 160,
+        "failed": 0,
+        "elapsed_seconds": 4.052761900005862,
+        "path_archive_sha256": "d2d3d2353de91049cfd9eb9cd584e4b3e66ff3b2ba2f113a19359a99c326cc79"
+      }
+    ],
+    "grid_statuses": [
+      "confirmed",
+      "confirmed",
+      "confirmed"
+    ],
+    "reserved_outcomes_read": false
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}

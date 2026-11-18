@@ -1,0 +1,17 @@
+{
+  "id": "s02-first-trust-ticker-bridge-v1",
+  "signal_start": "2000-01-01",
+  "signal_end": "2002-04-30",
+  "path_end": "2002-05-31",
+  "stage": "development",
+  "purpose": "Recover early explicit tickers with published First Trust 487 holdings tables and match them to existing SPY membership and Mutual of America 13F CUSIPs.",
+  "source_scope": "SEC quarterly master indexes Q4 1998 through Q2 2002, First Trust numbered series filing Form 487 through 2002-04-30, and two individually discovered contemporary Forms 487 for the same target gap. Record missing documents and files with no parsed rows.",
+  "publication_clock": "For the prospectus use the latest of next midnight ET after the SEC filing date, next midnight ET after the document envelope date, or explicit SEC acceptance time ET if present. An explicit deposit date must be on or before the filing date and no more than seven calendar days earlier.",
+  "ticker_alias": "Exact normalized issue name joining SPY and the published prospectus, preserving class tokens, omitting only corporate naming noise, leading THE, and terminal numeric footnotes. At most 400 days from publication. Allow a single historical symbol within the applicable lookup window. If a Form 13F explicitly reports a competing symbol for the same CUSIP or competing CUSIP for the same symbol during the observed period, reject it.",
+  "cusip_bridge": "Exact normalized issue name from known Mutual of America common-stock 13F rows, retaining class. Require one unique CUSIP among their last 400 days of observations and at least one observation within 120 calendar days of the selected explicit ticker observation date. No fuzzy aliases or present-day crosswalks. Reject symbols mapped to multiple concurrent known issuer names.",
+  "pass1": "Use the prospectus for symbol/name only; price anchors are unchanged, from SPY and the 13F by CUSIP. Require unique archive series at unchanged relative price anchor tolerance 0.0005, 253 consecutive warmup closes and two price anchor sessions including a session on or before warmup start.",
+  "warmup_and_scope": "Unchanged SPY membership based on the latest reconciled disclosure with a maximum age of 440 days. Save prior S02 admissions on the same dates and count additions once. Count outcomes separately as development-only conditional archive proxies through the exact next calendar month end.",
+  "budget": "Two passes. The second pass may add a prespecified dated valuation source to address remaining missing earliest anchor dates. No model fits and no changes to the frozen baseline.",
+  "forecast_training_runs": 0,
+  "seed": null
+}

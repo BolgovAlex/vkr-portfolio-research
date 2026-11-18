@@ -1,0 +1,11 @@
+{
+  "id": "s02-dec2004-etrade-alternate-fund-v1",
+  "purpose": "Measure analytical coverage at the remaining December 2004 gap using a contemporaneously available E*TRADE S&P 500 Index Fund schedule. Keep the canonical SPY coverage unchanged.",
+  "signal_date": "2004-12-31",
+  "path_end": "2005-01-31",
+  "cohort": "All U.S. common stock positions in the June 30, 2004 E*TRADE S&P 500 Index Fund statement published August 26, 2004, with exact reconciliation to the printed total. This is a different fund's historically disclosed cohort.",
+  "identity_and_anchors": "Apply the same three-way exact-name technique, excluding known conflicting identities. Use historically published Mutual of America 13F and the first Vanguard 500 N-PX as explicit ticker sources. Use the E*TRADE holding valuations, published older SPY holdings if matched by exact name, and published 13F valuations by CUSIP. Keep price tolerance 0.0005, two dates including one no later than warmup start, one archive series and 253 valid consecutive adjusted closes. Exclude SPY's September 2004 report filed in January 2005 from signal construction.",
+  "comparison": "Calculate two alternatives, 13F explicit ticker alone and adding the Vanguard N-PX, and retain both. No imputation of any unknown next-month outcome. Prefix deletion and future mutation must leave the signal unchanged.",
+  "forecast_training_runs": 0,
+  "seed": null
+}
