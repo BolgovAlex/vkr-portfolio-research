@@ -4,9 +4,7 @@ import argparse
 from collections import defaultdict
 import csv
 from datetime import date
-from decimal import Decimal, localcontext
-
-import numpy as np
+from decimal import localcontext
 
 from integration.ledger_adapter import B, D, LedgerAdapter
 from tools.s07.allocation import solve_allocation
@@ -93,7 +91,7 @@ def reconcile(out, config):
                 weight = units * open_prices[key] / (nav - costs)
                 assert abs(weight - D(item['achieved_weight_postfee'])) < D('1e-12')
                 weights.append(weight)
-            assert max(weights) <= D(config['equity_cap']) + D('2e-9')
+            assert max(weights) <= D(str(config['equity_cap'])) + D('2e-9')
             assert sum(weights) <= D(row['max_risky_cap']) + D('2e-9')
             states[path] = curr_qty, cash, close_prices
 
@@ -131,7 +129,7 @@ def control_fixtures():
     duplicate = solve_allocation('markowitz', [[.1, .1], [-.05, -.05]], [.5, .5], max_weight=.3,
                                  max_risky_weight=.4, current_weights=[.05, .2], fee_rate=.001)
     assert duplicate.success and duplicate.optimality_gap < 1e-7 and duplicate.weights.sum() <= .400000001
-    invalid = solve_allocation('kelly', [[-1.] ], [1.], max_risky_weight=0, current_weights=[1.], fee_rate=.5, min_gross=.8)
+    invalid = solve_allocation('kelly', [[-1.]], [1.], max_risky_weight=0, current_weights=[1.], fee_rate=.5, min_gross=.8)
     assert not invalid.success and invalid.status == 'infeasible'
     reports['singular_covariance_and_explicit_infeasibility'] = True
 
@@ -151,8 +149,9 @@ def control_fixtures():
     reports['whole_share_control'] = {'quantities': [6, 3], 'fee': '0.417', 'cash': '582.583'}
 
     def after_split(close):
+        previous_close = B.Moment(date(2030, 1, 1), B.Phase.CLOSE)
         ledger = LedgerAdapter([B.Instrument('A', 'A')], cash='500', positions={'A': '5'},
-                               marks=marks(('A',), (D(100),), date(2030, 1, 1), B.Phase.CLOSE))
+                               marks=marks(('A',), (D(100),), previous_close.day, previous_close.phase), as_of=previous_close)
         event = B.Split(event_id='split_2_for_1', when=B.Moment(day, B.Phase.BEFORE_OPEN), evidence=sample,
                         instrument_id='A', ratio=D(2), trading_effective_date=day)
         recorded = {}

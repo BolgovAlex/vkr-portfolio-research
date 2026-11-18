@@ -4,7 +4,6 @@ import argparse
 from datetime import date, timedelta
 from hashlib import sha256
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from traceback import format_exc
 
 import numpy as np
@@ -30,7 +29,8 @@ ACTIONS = ROOT / 'research/s02_final/corporate_action_adjudications.csv'
 def frozen_materials():
     return [file_info(path) for path in (PROTOCOL, S06, IDENTITY, ACTIONS, ROOT / 'tools/s06_scenarios.py',
             ROOT / 'integration/ledger_adapter.py', ROOT / 'integration/corporate_events_i1.py', Path(__file__),
-            ROOT / 'tools/s07/execution.py', ROOT / 'tools/s07/allocation.py', ROOT / 'tools/s07/verify.py')]
+            ROOT / 'tools/s07/execution.py', ROOT / 'tools/s07/allocation.py', ROOT / 'tools/s07/verify.py',
+            ROOT / 'tools/s07/test_allocation.py')]
 
 
 def inputs(config):
@@ -89,9 +89,9 @@ def grid(config):
             [('calendar', 'kelly', fee) for fee in (5, 25)])
 
 
-def allocate(method, scenarios, probabilities, before, fee, cap, config):
+def allocate(method, scenarios, probabilities, before, fee, cap, config, *, equity_cap=None):
     result = solve_allocation(method, scenarios, probabilities, cash_return=config['cash_return_per_step'],
-                              max_weight=config['equity_cap'], max_risky_weight=cap,
+                              max_weight=config['equity_cap'] if equity_cap is None else equity_cap, max_risky_weight=cap,
                               gamma=config['markowitz_gamma_for_controls'], current_weights=before, fee_rate=fee)
     if not result.success:
         raise RuntimeError(f'{method}: {result.status}: {result.message}: gap={result.optimality_gap}')
@@ -124,6 +124,7 @@ def simulate(case, path_index, rule_name, method, fee_bps, config):
     fee = fee_bps / 10000
     rule = config['rule_grid'][rule_name]
     equity_cap = config['equity_cap']
+    target_fraction = config.get('target_fraction_of_hard_limits', 1.0)
     rows, trades, positions = [], [], []
     ledger = LedgerAdapter([B.Instrument(key, key) for key in keys], cash=str(config['cash_start']), quantity_mode='fractional')
     opened = [D(config['initial_fixture_price'])] * len(keys)
@@ -147,7 +148,8 @@ def simulate(case, path_index, rule_name, method, fee_bps, config):
 
         def decide(snapshot):
             before = current_weights(snapshot, keys)
-            target = allocate(method, scenarios, probabilities, before, fee, cap, config)
+            target = allocate(method, scenarios, probabilities, before, fee, cap * target_fraction, config,
+                              equity_cap=equity_cap * target_fraction)
             feasible = executable_batch(snapshot, keys, target.weights, fee, equity_cap, cap)
             before_gross = portfolio_gross(scenarios, before, current_weights=before, fee_rate=fee)
             after_gross = portfolio_gross(scenarios, feasible.weights, current_weights=before, fee_rate=fee)
@@ -171,7 +173,7 @@ def simulate(case, path_index, rule_name, method, fee_bps, config):
             for i, key in enumerate(keys):
                 existing = snapshot.positions.get(key, D(0))
                 positions.append({**run_key, 'step': step, 'security_id': key, 'open': str(opened[i]),
-                                  'close': str(closed[i]), 'before_qty': str(existing),
+                                  'close': None, 'before_qty': str(existing),
                                   'target_weight_pretrade_nav': target.weights[i],
                                   'proposal_qty': str(feasible.quantities[i]),
                                   'expected_qty': str(existing if holding else feasible.quantities[i]),
@@ -180,7 +182,8 @@ def simulate(case, path_index, rule_name, method, fee_bps, config):
 
         snap = ledger.run_day(day, marks(keys, opened, day, B.Phase.OPEN), decide, marks(keys, closed, day, B.Phase.CLOSE))
         record_trades(day, step, info['fees'])
-        for item in positions[-len(keys):]:
+        for item, close in zip(positions[-len(keys):], closed):
+            item['close'] = str(close)
             assert snap.positions.get(item['security_id'], D(0)) == D(item['expected_qty'])
         rows.append({**run_key, 'step': step, 'sampled_block': int(case['draw'][path_index, step-1]), **info,
                      'close_cash': snap.active_cash, 'close_nav': snap.nav})

@@ -1,0 +1,15 @@
+{
+  "id": "s02-13f-early-disclosure-audit-v1",
+  "signal_start": "2000-01-01",
+  "signal_end": "2004-12-31",
+  "cohort": "Latest reconciled SPY portfolio holdings within 440 days, published by signal. Include previously reconciled 1999 and 2000 schedules. Retain all disclosed issues.",
+  "identity": "Match the unique normalized SPY issue name to a public Mutual of America Capital Management 13F ticker and CUSIP. Use the latest observed filing that included that name and an explicit ticker, with at most 400 days from public availability. Reject ambiguity, a later different CUSIP under the same normalized issuer name, or a later different CUSIP observed for that ticker. Retain the publication clock and accession.",
+  "clock": "The later of SEC acceptance or the following midnight in New York after the official filing date.",
+  "anchors": "For each issue use already published SPY valuations with the same normalized name and 13F quarter-end prices with the same CUSIP. Include observations back to the first identified close no later than the 253-session warmup start, and at least two distinct sessions. Among suitable archive series keyed by the observed ticker, require one unique positive series with a stable price multiplier (relative tolerance 0.0005) on all selected anchors, and all 253 warmup closes present and positive. Check disagreements between distinct primary attestations on a common date under the same relative tolerance.",
+  "13f_rows": "Parse only common/equity sections with valid CUSIP and positive shares and unit price. Amount and precision checks screen extraction errors. Ticker-free reports supply nominal valuation anchors only. Exclude nonunique prices for a CUSIP within a single disclosure.",
+  "outcomes": "Development-only snapshot ratios to the exact next closing session inside 2004. Require same archive series and source through all sessions, valid closes, and no marked nontrading dates. A filed conflicting CUSIP invalidates the conditional outcome. No filling or successor prices. The timestamp is the stored daily-bar convention, not publication proof.",
+  "combination": "Keep all existing rows. The audit measures added rows on dates with zero existing admission, as well as independent stand-alone coverage across early target sessions. It does not resolve overlap or supersede frozen admissions after the first available Vanguard N-PX.",
+  "minimum_release_cross_section": 200,
+  "forecast_training_runs": 0,
+  "seed": null
+}
