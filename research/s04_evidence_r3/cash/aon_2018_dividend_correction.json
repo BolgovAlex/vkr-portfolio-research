@@ -1,0 +1,65 @@
+{
+  "security_id": "CUSIP.G0408V102",
+  "symbol": "AON",
+  "issuer_security": "Aon plc Class A Ordinary Shares",
+  "status": "issuer_revised_cash_entitlement",
+  "correction_published_at": "2018-07-31T13:19:00-04:00",
+  "correction_published_at_utc": "2018-07-31T17:19:00Z",
+  "affected_monthly_signal_at_utc": "2018-07-31T23:00:00Z",
+  "superseded_record_date": "2018-08-01",
+  "superseded_archive_ex_date": "2018-07-31",
+  "superseded_cash_usd": "0.00",
+  "effective_record_date": "2018-08-10",
+  "effective_ex_date": "2018-08-09",
+  "effective_ex_date_basis": "record_date_and_finra_t2_agree_with_local_archived_event",
+  "pay_date": "2018-08-15",
+  "cash_usd_per_share": "0.40",
+  "currency": "USD",
+  "official_correction_url": "https://aon.mediaroom.com/2018-07-31-Aon-Revises-Quarterly-Dividend",
+  "timestamped_issuer_release_url": "https://www.prnewswire.com/news-releases/aon-revises-quarterly-dividend-300689425.html",
+  "issuer_history_url": "https://ir.aon.com/dividends?l=50",
+  "settlement_rule_url": "https://www.finra.org/sites/default/files/notice_doc_file_ref/Regulatory-Notice-17-19.pdf",
+  "local_cash_events": [
+    {
+      "date": "2018-07-31",
+      "provider_amount_usd": "0.40",
+      "cash_match": false,
+      "cash_failure": true,
+      "basis_failure": false,
+      "conditional_close_usd": "143.55"
+    },
+    {
+      "date": "2018-08-09",
+      "provider_amount_usd": "0.40",
+      "cash_match": true,
+      "cash_failure": false,
+      "basis_failure": false,
+      "conditional_close_usd": "142.98",
+      "previous_evidence_grade": "two_secondary_vendors_agree_not_primary_certification"
+    }
+  ],
+  "local_point_changes_of_adjusted_close_over_provider_close": [
+    {
+      "date": "2018-07-31",
+      "before": "0.930843",
+      "after": "0.933447",
+      "interpretation": "extra historical adjustment at superseded ex-date"
+    },
+    {
+      "date": "2018-08-09",
+      "before": "0.933447",
+      "after": "0.936059",
+      "interpretation": "adjustment at effective ex-date"
+    }
+  ],
+  "cash_replay_treatment": "suppress the superseded event and use one 0.40 cash entitlement on 2018-08-09 paid on 2018-08-15",
+  "analytical_row_treatment": "the archived adjusted series shows both adjustments; an isolated cash-ledger correction does not repair feature inputs or analytical returns",
+  "local_sources": [
+    "data/release_v1/prices/events.csv.gz",
+    "data/release_v1/prices/daily_panel.parquet",
+    "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+    "research/data_foundation/s04/development_path_events.parquet",
+    "research/data_foundation/s04/development_daily_paths.parquet",
+    "research/s04_next/daily_calendar.csv"
+  ]
+}
