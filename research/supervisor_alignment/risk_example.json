@@ -1,0 +1,133 @@
+{
+  "protocol": "s08-supervisor-risk-example-on-frozen-paths",
+  "rows": [
+    {
+      "fraction": 0.25,
+      "name": "original_s08_control",
+      "alpha": 0.95,
+      "loss_limit": 25000,
+      "n_paths": 512,
+      "empirical_var": 7313.3751749032235,
+      "expected_shortfall": 9051.957938147734,
+      "quantile_ci_low": 6707.45317934631,
+      "quantile_ci_high": 8172.419796870585,
+      "quantile_ci_width": 1464.9666175242746,
+      "quantile_upper_one_sided": 8009.7220582763985,
+      "terminal_exceedances": 0,
+      "terminal_exceedance_rate": 0.0,
+      "mean_max_drawdown": 0.045187441463893856,
+      "worst_max_drawdown": 0.14452316285286926,
+      "floor_touches": 0,
+      "floor_touch_rate": 0.0,
+      "empirical_rank": 487,
+      "max_drawdown_quantile_at_alpha": 0.09135216781218769,
+      "max_drawdowns_above_10pct": 15
+    },
+    {
+      "fraction": 0.25,
+      "name": "advisor_illustration",
+      "alpha": 0.99,
+      "loss_limit": 10000,
+      "n_paths": 512,
+      "empirical_var": 10320.423105877591,
+      "expected_shortfall": 11958.156681517401,
+      "quantile_ci_low": 8562.723686098368,
+      "quantile_ci_high": 13593.960544792848,
+      "quantile_ci_width": 5031.236858694479,
+      "quantile_upper_one_sided": 13156.733037878017,
+      "terminal_exceedances": 6,
+      "terminal_exceedance_rate": 0.01171875,
+      "mean_max_drawdown": 0.045187441463893856,
+      "worst_max_drawdown": 0.14452316285286926,
+      "floor_touches": 8,
+      "floor_touch_rate": 0.015625,
+      "empirical_rank": 507,
+      "max_drawdown_quantile_at_alpha": 0.11108032893567943,
+      "max_drawdowns_above_10pct": 15
+    },
+    {
+      "fraction": 0.75,
+      "name": "original_s08_control",
+      "alpha": 0.95,
+      "loss_limit": 25000,
+      "n_paths": 512,
+      "empirical_var": 21940.12552470967,
+      "expected_shortfall": 27155.8738144432,
+      "quantile_ci_low": 20122.35953803896,
+      "quantile_ci_high": 24517.25939061177,
+      "quantile_ci_width": 4394.899852572809,
+      "quantile_upper_one_sided": 24029.16617482921,
+      "terminal_exceedances": 14,
+      "terminal_exceedance_rate": 0.02734375,
+      "mean_max_drawdown": 0.1316088526855974,
+      "worst_max_drawdown": 0.4301655358682053,
+      "floor_touches": 24,
+      "floor_touch_rate": 0.046875,
+      "empirical_rank": 487,
+      "max_drawdown_quantile_at_alpha": 0.2668294987948989,
+      "max_drawdowns_above_10pct": 288
+    },
+    {
+      "fraction": 0.75,
+      "name": "advisor_illustration",
+      "alpha": 0.99,
+      "loss_limit": 10000,
+      "n_paths": 512,
+      "empirical_var": 30961.26931763279,
+      "expected_shortfall": 35874.47004455219,
+      "quantile_ci_low": 25688.17105829506,
+      "quantile_ci_high": 40781.88163437852,
+      "quantile_ci_width": 15093.71057608346,
+      "quantile_upper_one_sided": 39470.199113634044,
+      "terminal_exceedances": 139,
+      "terminal_exceedance_rate": 0.271484375,
+      "mean_max_drawdown": 0.1316088526855974,
+      "worst_max_drawdown": 0.4301655358682053,
+      "floor_touches": 226,
+      "floor_touch_rate": 0.44140625,
+      "empirical_rank": 507,
+      "max_drawdown_quantile_at_alpha": 0.3255691632660851,
+      "max_drawdowns_above_10pct": 288
+    }
+  ],
+  "reserved_outcomes_read": false,
+  "inputs": [
+    {
+      "path": "research/supervisor_alignment/risk_example_protocol.json",
+      "sha256": "9b606602e53697d4326e95f6378c55a279eb8a8fc6bf46dd6abb3d32b761bf81",
+      "bytes": 904
+    },
+    {
+      "path": "runs/s08/acceptance/run.json",
+      "sha256": "65fb769853e1da615501722ce59bf7f1360326c543bcc261069aa31175bac269",
+      "bytes": 10397
+    },
+    {
+      "path": "runs/s08/acceptance/grid.json",
+      "sha256": "1975385c55b446e628d89a517bc54377bd77091cb52360004dc033c50f3541df",
+      "bytes": 25020
+    },
+    {
+      "path": "runs/s08/acceptance/paths_80831.npz",
+      "sha256": "0f338c15373a1054c13f77c58fad009613f88892f8de5f4ef34eb03949ad2525",
+      "bytes": 1900734
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s08/advisor_risk_example.py",
+      "sha256": "0188770332fd2dc5a2b76f4545bb1e68e4a0e078f00afae6a4601f7f32ecb1fe",
+      "bytes": 3136
+    },
+    {
+      "path": "tools/s08/risk.py",
+      "sha256": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd",
+      "bytes": 14850
+    },
+    {
+      "path": "tools/s08/run.py",
+      "sha256": "2a500a765db3ccf89fc09d961a6d4941f790dd28f794b6e26ef90ae6d92f03c0",
+      "bytes": 8010
+    }
+  ]
+}

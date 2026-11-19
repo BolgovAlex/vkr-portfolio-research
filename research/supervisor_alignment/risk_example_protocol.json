@@ -1,0 +1,17 @@
+{
+  "id": "s08-supervisor-risk-example-on-frozen-paths",
+  "scope": "Replay risk summaries for the two already used exposure fractions on the fixed prior S08 validation paths. No portfolio fitting, exposure selection, threshold tuning or new data. This is sensitivity of the existing analytical control, not a nominal execution comparison or an approval of parameters.",
+  "source_run": "runs/s08/acceptance/run.json",
+  "source_grid": "runs/s08/acceptance/grid.json",
+  "source_paths": "runs/s08/acceptance/paths_80831.npz",
+  "initial_capital_usd": 100000,
+  "horizon_sessions": 252,
+  "fractions": [0.25, 0.75],
+  "profiles": [
+    {"name": "original_s08_control", "alpha": 0.95, "loss_limit": 25000},
+    {"name": "advisor_illustration", "alpha": 0.99, "loss_limit": 10000}
+  ],
+  "monte_carlo_confidence": 0.95,
+  "drawdown_probability_threshold_fraction": 0.10,
+  "reserved_outcomes_read": false
+}

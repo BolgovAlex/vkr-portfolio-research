@@ -1,0 +1,142 @@
+{
+  "status": "replayed_affected_case",
+  "target_edits": [
+    {
+      "date": "2011-08-31",
+      "policy": "equal_weight_20_low_volatility",
+      "removed": [
+        "CUSIP.67103H107"
+      ],
+      "replacements": [
+        "CUSIP.532457108"
+      ]
+    },
+    {
+      "date": "2015-12-31",
+      "policy": "equal_weight_20_low_volatility",
+      "removed": [
+        "CUSIP.585055106"
+      ],
+      "replacements": [
+        "CUSIP.02209S103"
+      ]
+    },
+    {
+      "date": "2016-05-31",
+      "policy": "equal_weight_20_low_volatility",
+      "removed": [
+        "CUSIP.585055106"
+      ],
+      "replacements": [
+        "CUSIP.053015103"
+      ]
+    }
+  ],
+  "after_2016_12_30_target_edits": 0,
+  "baseline_case": {
+    "start": "2015-12-31",
+    "last_completed_session": "2021-12-01",
+    "daily_marks": 1491,
+    "independent_nav_checks": 142,
+    "policy": "equal_weight_20_low_volatility",
+    "cost_bps": "3",
+    "cta_sensitivity": false,
+    "cta_fills": 0,
+    "decisions": 71,
+    "fills": 1567,
+    "refusals": {
+      "outside_presubmitted_limit": 16,
+      "unknown_price_or_event": 1
+    },
+    "unknown": null,
+    "total_fees_usd": "1302.518031",
+    "max_positions": 22,
+    "marks_used_for_nav": 29630,
+    "common_end": "2016-09-30",
+    "complete": true,
+    "common": {
+      "marks": 190,
+      "initial_nav_usd": "100000",
+      "terminal_nav_usd": "108852.156175",
+      "net_return": 0.08852156175,
+      "max_drawdown": 0.048276896410847196,
+      "fees_usd": "129.948825"
+    },
+    "aph_sales": []
+  },
+  "corrected_case": {
+    "start": "2015-12-31",
+    "last_completed_session": "2021-12-01",
+    "daily_marks": 1491,
+    "independent_nav_checks": 142,
+    "policy": "equal_weight_20_low_volatility",
+    "cost_bps": "3",
+    "cta_sensitivity": false,
+    "cta_fills": 0,
+    "decisions": 71,
+    "fills": 1576,
+    "refusals": {
+      "outside_presubmitted_limit": 16,
+      "unknown_price_or_event": 1
+    },
+    "unknown": null,
+    "total_fees_usd": "1302.369801",
+    "max_positions": 22,
+    "marks_used_for_nav": 29630,
+    "solo": {
+      "marks": 1491,
+      "initial_nav_usd": "100000",
+      "terminal_nav_usd": "179393.825199",
+      "net_return": 0.79393825199,
+      "max_drawdown": 0.15506074160831054
+    },
+    "paired": {
+      "marks": 190,
+      "initial_nav_usd": "100000",
+      "terminal_nav_usd": "108946.972547",
+      "net_return": 0.08946972547,
+      "max_drawdown": 0.04827037627993934
+    },
+    "aph_sales": []
+  },
+  "inputs": [
+    {
+      "path": "research/s02_mdt_identity/quarantine_keys.csv",
+      "sha256": "eaf60804a739cc3d66b2e11587aedbe654f19b61f9c5781cb43a2334207f794a",
+      "bytes": 3669
+    },
+    {
+      "path": "research/s02_identity_round2/admission_quarantine_keys.csv",
+      "sha256": "13aba49909c29c7f95979789fd2c8fc04710b06bcfaa08bea707889997d5a63c",
+      "bytes": 25375
+    },
+    {
+      "path": "research/s02_identity_round3/admission_quarantine_keys.csv",
+      "sha256": "9c16b33e8a0fe49b8a6760d030289d756d6bcc89bec981b0b05fc79ac312cd0a",
+      "bytes": 12028
+    },
+    {
+      "path": "research/s04_long_3bp/result.json",
+      "sha256": "2d04cd50a250e28a0b3119fc32351f33af1e34544b847145234d704bfafac645",
+      "bytes": 29037
+    }
+  ],
+  "trace": {
+    "path": "research/s04_long_3bp/identity_corrected_daily.csv",
+    "sha256": "4febe7322ca588beb162fb107c8dd024ebe46d0be42ecbe6a5419ef694da1d7f",
+    "bytes": 46291
+  },
+  "code": [
+    {
+      "path": "tools/data_foundation/s04_long_identity_check.py",
+      "sha256": "589f7006621fdc4347b9a5f8b18a9113920b3b73b00d1ff699a198a10f1c4abb",
+      "bytes": 4087
+    },
+    {
+      "path": "tools/data_foundation/s04_long_3bp.py",
+      "sha256": "1e0b17e49242746eaad4e0a0f52d2db89aabccc11da858a918ca22216ee59993",
+      "bytes": 5964
+    }
+  ],
+  "reserved_outcomes_read": false
+}

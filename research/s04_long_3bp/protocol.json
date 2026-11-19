@@ -1,0 +1,12 @@
+{
+  "id": "s04-r4-long-nominal-controls-3bp",
+  "scope": "Replay all eight old S04 restarts and both equal-weight policies at the current 3 bps per side, with approved ordinary cash and liquidation evidence. No policy tuning or inference about Kelly, Markowitz, or actual brokerage fills.",
+  "base_protocol": "research/s04_close_acceptance/protocol.json",
+  "base_engine": "tools/data_foundation/s04_close_replay.py",
+  "cost_bps": "3",
+  "risky_weight": "0.70",
+  "holdings": "Entire USD/stock portfolio with whole shares, prior-signal orders, 5% limit band and next-session conditional nominal close. Dividends are modeled on the issuer payable date; enforce settlement and retain unresolved rights. No end liquidation.",
+  "overlays": "Use the same three already validated APH exit dates and apply the five previous cash terms, nine BLK/APD terms, and verified MO and A cash terms. Keep unsupported spin-offs and unknown prices as stops. No distributions or child availability inferred from this replay.",
+  "comparison": "Pair by restart and exact trading calendar. Publish full results and stop states, and compare on the same valid date prefix only. Specify distinct restarts rather than joining them. Measure NAV, maximum drawdown, orders, fees and next-close reconciliation.",
+  "reserved_outcomes_read": false
+}
