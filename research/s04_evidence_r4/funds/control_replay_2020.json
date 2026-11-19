@@ -1,0 +1,125 @@
+{
+  "start": "2019-12-31",
+  "end": "2020-12-31",
+  "plan": {
+    "last_session": "2020-12-31",
+    "last_signal": "2020-11-30",
+    "initial_capital_usd": "100000",
+    "controls": {
+      "fund_only": 1
+    },
+    "limit_band": "0.05",
+    "risky_weight": "0.10"
+  },
+  "fee_bps_per_side": "3",
+  "evidence_scope": "Nasdaq Close/Last and volume; issuer payable-date cash simulation",
+  "strict_execution_certified": false,
+  "investor_taxes_and_cash_interest_modeled": false,
+  "price_mutation_left_first_orders_unchanged": true,
+  "runs": {
+    "SHY": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 17,
+        "policy": "fund_only",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 5,
+        "refusals": {},
+        "unknown": null,
+        "total_fees_usd": "3.100380",
+        "max_positions": 1,
+        "marks_used_for_nav": 253
+      },
+      "check": {
+        "ex_date_records": 12,
+        "paid_claims_for_held_units": 12,
+        "modeled_cash_distributions_usd": "94.201350",
+        "fees_usd": "3.100380",
+        "terminal_nav_usd": "100290.880970",
+        "independent_nav_marks": 254,
+        "maximum_nav_error_usd": "0",
+        "decision_batches": 12
+      }
+    },
+    "IEF": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 21,
+        "policy": "fund_only",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 9,
+        "refusals": {},
+        "unknown": null,
+        "total_fees_usd": "3.453078",
+        "max_positions": 1,
+        "marks_used_for_nav": 253
+      },
+      "check": {
+        "ex_date_records": 12,
+        "paid_claims_for_held_units": 12,
+        "modeled_cash_distributions_usd": "108.965364",
+        "fees_usd": "3.453078",
+        "terminal_nav_usd": "100915.822286",
+        "independent_nav_marks": 254,
+        "maximum_nav_error_usd": "0",
+        "decision_batches": 12
+      }
+    }
+  },
+  "close_conflict_sensitivity": {
+    "symbol": "IEF",
+    "date": "2020-07-09",
+    "change_to_only_daily_nav_usd": "1.640000",
+    "terminal_nav_change_usd": "0.00",
+    "orders_and_fills_unchanged": true
+  },
+  "inputs": [
+    {
+      "path": "research/s04_evidence_r4/funds/quotes_2020.csv",
+      "sha256": "108ea3b1132abe0a4b80c29ac1065b68c5e260755abad4de27154362b8134f6b",
+      "bytes": 122471
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/distributions.csv",
+      "sha256": "314cc700e6adc20701efb6cc2783495a91861007afe21c33db2cb5ee17ff5c1f",
+      "bytes": 18374
+    },
+    {
+      "path": "research/s04_next/trade_dates.csv",
+      "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+      "bytes": 183809
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/data_foundation/s04_r4_fund_controls.py",
+      "sha256": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be",
+      "bytes": 8549
+    },
+    {
+      "path": "tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+      "bytes": 20063
+    }
+  ],
+  "output": {
+    "path": "research/s04_evidence_r4/funds/control_account_2020.csv",
+    "sha256": "129ea5cc9011c0a5dbf3f3d4d6e089d5c10fb5a67889100d7003134faa8cdc30",
+    "bytes": 17296
+  }
+}

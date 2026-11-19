@@ -1,0 +1,179 @@
+{
+  "protocol": "s04-conditional-close-r4",
+  "status": "conditional_close_controls",
+  "aon_only": true,
+  "applied_overlays": {
+    "aon": {
+      "canceled_ex_date": "2018-07-31",
+      "actual_ex_date": "2018-08-09",
+      "held_example": {
+        "shares": 100,
+        "old_date_right_usd": "0.00",
+        "actual_date_right_usd": "40.00",
+        "cash_before_pay_usd": "5661.00",
+        "cash_after_pay_usd": "5701.00",
+        "modeled_pay_date": "2018-08-15"
+      },
+      "nominal_prices_changed": 0,
+      "input": {
+        "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+        "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+        "bytes": 2698
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "start": "2016-12-30",
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "r3_daily_marks": 397,
+      "r4_daily_marks": 1239,
+      "r3_last_good_session": "2018-07-30",
+      "r4_last_good_session": "2021-12-01"
+    },
+    {
+      "start": "2016-12-30",
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "r3_daily_marks": 397,
+      "r4_daily_marks": 1239,
+      "r3_last_good_session": "2018-07-30",
+      "r4_last_good_session": "2021-12-01"
+    },
+    {
+      "start": "2017-12-29",
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "r3_daily_marks": 146,
+      "r4_daily_marks": 988,
+      "r3_last_good_session": "2018-07-30",
+      "r4_last_good_session": "2021-12-01"
+    },
+    {
+      "start": "2017-12-29",
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "r3_daily_marks": 146,
+      "r4_daily_marks": 988,
+      "r3_last_good_session": "2018-07-30",
+      "r4_last_good_session": "2021-12-01"
+    }
+  ],
+  "runs": [
+    {
+      "start": "2016-12-30",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 1239,
+      "independent_nav_checks": 118,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 59,
+      "fills": 1292,
+      "refusals": {
+        "outside_presubmitted_limit": 15
+      },
+      "unknown": null,
+      "total_fees_usd": "3319.48433",
+      "max_positions": 22,
+      "marks_used_for_nav": 24611
+    },
+    {
+      "start": "2016-12-30",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 1239,
+      "independent_nav_checks": 118,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 59,
+      "fills": 1293,
+      "refusals": {
+        "outside_presubmitted_limit": 16
+      },
+      "unknown": null,
+      "total_fees_usd": "9696.94929",
+      "max_positions": 22,
+      "marks_used_for_nav": 24611
+    },
+    {
+      "start": "2017-12-29",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 988,
+      "independent_nav_checks": 94,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 47,
+      "fills": 1039,
+      "refusals": {
+        "outside_presubmitted_limit": 14
+      },
+      "unknown": null,
+      "total_fees_usd": "2530.26718",
+      "max_positions": 22,
+      "marks_used_for_nav": 19631
+    },
+    {
+      "start": "2017-12-29",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 988,
+      "independent_nav_checks": 94,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 47,
+      "fills": 1042,
+      "refusals": {
+        "outside_presubmitted_limit": 13
+      },
+      "unknown": null,
+      "total_fees_usd": "7391.52114",
+      "max_positions": 22,
+      "marks_used_for_nav": 19631
+    }
+  ],
+  "full_runs": 4,
+  "remaining_stops": {},
+  "unchanged_causal_prefix": {
+    "start": "2016-12-30",
+    "policy": "equal_weight_20_low_volatility",
+    "marks": 397,
+    "orders_batches": 19,
+    "fills": 410
+  },
+  "strict_execution_certified": false,
+  "reserved_outcomes_read": false,
+  "inputs": [
+    {
+      "path": "research/s04_evidence_r3/replay.json",
+      "sha256": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+      "bytes": 70903
+    },
+    {
+      "path": "research/s04_evidence_r4/protocol.json",
+      "sha256": "2a218467c35286c707be59a759223af09201108431b62349be8968d7cafef149",
+      "bytes": 1527
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+      "bytes": 7433
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/s04_replay_r4.py",
+    "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+    "bytes": 5360
+  }
+}

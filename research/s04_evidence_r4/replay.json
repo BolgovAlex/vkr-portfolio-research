@@ -1,0 +1,1863 @@
+{
+  "protocol": "s04-conditional-close-r4",
+  "status": "conditional_close_controls",
+  "aon_only": false,
+  "applied_overlays": {
+    "aon": {
+      "canceled_ex_date": "2018-07-31",
+      "actual_ex_date": "2018-08-09",
+      "held_example": {
+        "shares": 100,
+        "old_date_right_usd": "0.00",
+        "actual_date_right_usd": "40.00",
+        "cash_before_pay_usd": "5661.00",
+        "cash_after_pay_usd": "5701.00",
+        "modeled_pay_date": "2018-08-15"
+      },
+      "nominal_prices_changed": 0,
+      "input": {
+        "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+        "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+        "bytes": 2698
+      }
+    },
+    "aph": {
+      "restored_held_marks": 41,
+      "first_date": "2021-04-05",
+      "last_date": "2021-06-01",
+      "security_id": "CUSIP.032095101",
+      "anchor_signal": "2021-02-26",
+      "split_ratio": 2.0
+    }
+  },
+  "comparisons": [
+    {
+      "start": "2014-03-31",
+      "common_last_good_session": "2014-04-08",
+      "common_daily_marks": 7,
+      "r2_last_good_session": "2014-05-13",
+      "r2_common_daily_marks": 31,
+      "r3_common_daily_marks": 41,
+      "r3_last_good_session": "2014-05-28",
+      "r4_common_daily_marks": 41,
+      "r4_last_good_session": "2014-05-28"
+    },
+    {
+      "start": "2014-12-31",
+      "common_last_good_session": "2015-01-15",
+      "common_daily_marks": 11,
+      "r2_last_good_session": "2015-01-15",
+      "r2_common_daily_marks": 11,
+      "r3_common_daily_marks": 11,
+      "r3_last_good_session": "2015-01-15",
+      "r4_common_daily_marks": 11,
+      "r4_last_good_session": "2015-01-15"
+    },
+    {
+      "start": "2015-12-31",
+      "common_last_good_session": "2016-02-05",
+      "common_daily_marks": 25,
+      "r2_last_good_session": "2016-02-18",
+      "r2_common_daily_marks": 33,
+      "r3_common_daily_marks": 55,
+      "r3_last_good_session": "2016-03-21",
+      "r4_common_daily_marks": 55,
+      "r4_last_good_session": "2016-03-21"
+    },
+    {
+      "start": "2016-12-30",
+      "common_last_good_session": "2017-04-10",
+      "common_daily_marks": 69,
+      "r2_last_good_session": "2017-10-05",
+      "r2_common_daily_marks": 193,
+      "r3_common_daily_marks": 397,
+      "r3_last_good_session": "2018-07-30",
+      "r4_common_daily_marks": 1111,
+      "r4_last_good_session": "2021-06-01"
+    },
+    {
+      "start": "2017-12-29",
+      "common_last_good_session": "2018-03-15",
+      "common_daily_marks": 52,
+      "r2_last_good_session": "2018-06-07",
+      "r2_common_daily_marks": 110,
+      "r3_common_daily_marks": 146,
+      "r3_last_good_session": "2018-07-30",
+      "r4_common_daily_marks": 860,
+      "r4_last_good_session": "2021-06-01"
+    },
+    {
+      "start": "2018-12-31",
+      "common_last_good_session": "2019-01-08",
+      "common_daily_marks": 6,
+      "r2_last_good_session": "2019-01-08",
+      "r2_common_daily_marks": 6,
+      "r3_common_daily_marks": 568,
+      "r3_last_good_session": "2021-04-01",
+      "r4_common_daily_marks": 609,
+      "r4_last_good_session": "2021-06-01"
+    },
+    {
+      "start": "2019-12-31",
+      "common_last_good_session": "2020-04-01",
+      "common_daily_marks": 64,
+      "r2_last_good_session": "2020-06-17",
+      "r2_common_daily_marks": 117,
+      "r3_common_daily_marks": 316,
+      "r3_last_good_session": "2021-04-01",
+      "r4_common_daily_marks": 357,
+      "r4_last_good_session": "2021-06-01"
+    },
+    {
+      "start": "2020-12-31",
+      "common_last_good_session": "2021-03-04",
+      "common_daily_marks": 43,
+      "r2_last_good_session": "2021-03-19",
+      "r2_common_daily_marks": 54,
+      "r3_common_daily_marks": 63,
+      "r3_last_good_session": "2021-04-01",
+      "r4_common_daily_marks": 104,
+      "r4_last_good_session": "2021-06-01"
+    }
+  ],
+  "runs": [
+    {
+      "start": "2014-03-31",
+      "last_completed_session": "2014-05-28",
+      "daily_marks": 41,
+      "independent_nav_checks": 4,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 2,
+      "fills": 42,
+      "refusals": {},
+      "unknown": {
+        "day": "2014-05-29",
+        "key": "CUSIP.828806109",
+        "reason": "unresolved_basis_distribution_or_multiple_actions",
+        "pending_unknown_events": {
+          "CUSIP.828806109": "unresolved_basis_distribution_or_multiple_actions"
+        },
+        "held_units": "20",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "31489.97035",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2014-05-07": "33.0",
+            "CUSIP.29364G103:2014-05-13": "40.67",
+            "CUSIP.22160K105:2014-05-14": "10.650",
+            "CUSIP.26441C204:2014-05-14": "37.44",
+            "CUSIP.828806109:2014-05-14": "26.0",
+            "CUSIP.478160104:2014-05-22": "24.5"
+          },
+          "positions": {
+            "CUSIP.025537101": "66",
+            "CUSIP.233331107": "45",
+            "CUSIP.26441C204": "48",
+            "CUSIP.29364G103": "49",
+            "CUSIP.49446R109": "156",
+            "CUSIP.55261F104": "29",
+            "CUSIP.580135101": "35",
+            "CUSIP.65473P105": "98",
+            "CUSIP.69351T106": "107",
+            "CUSIP.742718109": "43",
+            "CUSIP.74460D109": "20",
+            "CUSIP.828806109": "20",
+            "CUSIP.871829107": "98",
+            "CUSIP.98389B100": "112",
+            "CUSIP.22160K105": "30",
+            "CUSIP.244199105": "38",
+            "CUSIP.370334104": "67",
+            "CUSIP.478160104": "35",
+            "CUSIP.713448108": "41",
+            "CUSIP.929042109": "34"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "112.39445",
+      "max_positions": 20,
+      "marks_used_for_nav": 800
+    },
+    {
+      "start": "2014-03-31",
+      "last_completed_session": "2014-05-28",
+      "daily_marks": 41,
+      "independent_nav_checks": 4,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 2,
+      "fills": 42,
+      "refusals": {},
+      "unknown": {
+        "day": "2014-05-29",
+        "key": "CUSIP.828806109",
+        "reason": "unresolved_basis_distribution_or_multiple_actions",
+        "pending_unknown_events": {
+          "CUSIP.828806109": "unresolved_basis_distribution_or_multiple_actions"
+        },
+        "held_units": "20",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "31362.47868",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2014-05-07": "33.0",
+            "CUSIP.29364G103:2014-05-13": "40.67",
+            "CUSIP.22160K105:2014-05-14": "10.650",
+            "CUSIP.26441C204:2014-05-14": "36.66",
+            "CUSIP.828806109:2014-05-14": "26.0",
+            "CUSIP.478160104:2014-05-22": "24.5"
+          },
+          "positions": {
+            "CUSIP.025537101": "66",
+            "CUSIP.233331107": "45",
+            "CUSIP.26441C204": "47",
+            "CUSIP.29364G103": "49",
+            "CUSIP.49446R109": "155",
+            "CUSIP.55261F104": "29",
+            "CUSIP.580135101": "35",
+            "CUSIP.65473P105": "98",
+            "CUSIP.69351T106": "107",
+            "CUSIP.742718109": "43",
+            "CUSIP.74460D109": "20",
+            "CUSIP.828806109": "20",
+            "CUSIP.871829107": "98",
+            "CUSIP.98389B100": "112",
+            "CUSIP.22160K105": "30",
+            "CUSIP.244199105": "38",
+            "CUSIP.370334104": "67",
+            "CUSIP.478160104": "35",
+            "CUSIP.713448108": "41",
+            "CUSIP.929042109": "34"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "337.47612",
+      "max_positions": 20,
+      "marks_used_for_nav": 800
+    },
+    {
+      "start": "2014-03-31",
+      "last_completed_session": "2014-06-26",
+      "daily_marks": 62,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 70,
+      "refusals": {},
+      "unknown": {
+        "day": "2014-06-27",
+        "key": "CUSIP.00846U101",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.00846U101": "unresolved_cash_amount_or_payment",
+          "CUSIP.009158106": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "41",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "32247.36135",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.020002101:2014-05-28": "11.20",
+            "CUSIP.071813109:2014-06-04": "16.12",
+            "CUSIP.075887109:2014-06-05": "10.900",
+            "CUSIP.023608102:2014-06-09": "24.0",
+            "CUSIP.086516101:2014-06-10": "14.45",
+            "CUSIP.053015103:2014-06-11": "13.92",
+            "CUSIP.02209S103:2014-06-12": "27.36",
+            "CUSIP.03027X100:2014-06-13": "8.84",
+            "CUSIP.060505104:2014-06-20": "1.56"
+          },
+          "positions": {
+            "CUSIP.00130H105": "168",
+            "CUSIP.00206R102": "66",
+            "CUSIP.002824100": "59",
+            "CUSIP.00287Y109": "43",
+            "CUSIP.00846U101": "41",
+            "CUSIP.009158106": "19",
+            "CUSIP.020002101": "40",
+            "CUSIP.02209S103": "57",
+            "CUSIP.023135106": "7",
+            "CUSIP.023608102": "60",
+            "CUSIP.025537101": "44",
+            "CUSIP.025816109": "25",
+            "CUSIP.026874784": "43",
+            "CUSIP.03027X100": "26",
+            "CUSIP.03076C106": "21",
+            "CUSIP.031162100": "20",
+            "CUSIP.032654105": "45",
+            "CUSIP.037411105": "25",
+            "CUSIP.037833100": "21.0",
+            "CUSIP.039483102": "52",
+            "CUSIP.04621X108": "34",
+            "CUSIP.052769106": "45",
+            "CUSIP.053015103": "29",
+            "CUSIP.05329W102": "41",
+            "CUSIP.053332102": "4",
+            "CUSIP.053611109": "46",
+            "CUSIP.060505104": "156",
+            "CUSIP.071813109": "31",
+            "CUSIP.075887109": "20",
+            "CUSIP.086516101": "85"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "73.32565",
+      "max_positions": 30,
+      "marks_used_for_nav": 1830
+    },
+    {
+      "start": "2014-03-31",
+      "last_completed_session": "2014-06-26",
+      "daily_marks": 62,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 71,
+      "refusals": {},
+      "unknown": {
+        "day": "2014-06-27",
+        "key": "CUSIP.00846U101",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.00846U101": "unresolved_cash_amount_or_payment",
+          "CUSIP.009158106": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "41",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "32154.06037",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.020002101:2014-05-28": "11.20",
+            "CUSIP.071813109:2014-06-04": "16.12",
+            "CUSIP.075887109:2014-06-05": "10.900",
+            "CUSIP.023608102:2014-06-09": "24.0",
+            "CUSIP.086516101:2014-06-10": "14.45",
+            "CUSIP.053015103:2014-06-11": "13.92",
+            "CUSIP.02209S103:2014-06-12": "26.88",
+            "CUSIP.03027X100:2014-06-13": "8.84",
+            "CUSIP.060505104:2014-06-20": "1.56"
+          },
+          "positions": {
+            "CUSIP.00130H105": "167",
+            "CUSIP.00206R102": "66",
+            "CUSIP.002824100": "59",
+            "CUSIP.00287Y109": "43",
+            "CUSIP.00846U101": "41",
+            "CUSIP.009158106": "19",
+            "CUSIP.020002101": "40",
+            "CUSIP.02209S103": "56",
+            "CUSIP.023135106": "7",
+            "CUSIP.023608102": "60",
+            "CUSIP.025537101": "44",
+            "CUSIP.025816109": "25",
+            "CUSIP.026874784": "43",
+            "CUSIP.03027X100": "26",
+            "CUSIP.03076C106": "21",
+            "CUSIP.031162100": "20",
+            "CUSIP.032654105": "45",
+            "CUSIP.037411105": "25",
+            "CUSIP.037833100": "21.0",
+            "CUSIP.039483102": "52",
+            "CUSIP.04621X108": "34",
+            "CUSIP.052769106": "45",
+            "CUSIP.053015103": "29",
+            "CUSIP.05329W102": "41",
+            "CUSIP.053332102": "4",
+            "CUSIP.053611109": "46",
+            "CUSIP.060505104": "156",
+            "CUSIP.071813109": "31",
+            "CUSIP.075887109": "20",
+            "CUSIP.086516101": "85"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "220.26663",
+      "max_positions": 30,
+      "marks_used_for_nav": 1830
+    },
+    {
+      "start": "2014-12-31",
+      "last_completed_session": "2015-01-15",
+      "daily_marks": 11,
+      "independent_nav_checks": 2,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 1,
+      "fills": 20,
+      "refusals": {},
+      "unknown": {
+        "day": "2015-01-16",
+        "key": "CUSIP.929042109",
+        "reason": "unresolved_basis_distribution_or_multiple_actions",
+        "pending_unknown_events": {
+          "CUSIP.929042109": "unresolved_basis_distribution_or_multiple_actions"
+        },
+        "held_units": "29",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "30532.18158",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.370334104:2015-01-08": "26.65"
+          },
+          "positions": {
+            "CUSIP.020002101": "49",
+            "CUSIP.02209S103": "71",
+            "CUSIP.172062101": "67",
+            "CUSIP.194162103": "50",
+            "CUSIP.370334104": "65",
+            "CUSIP.372460105": "32",
+            "CUSIP.49446R109": "139",
+            "CUSIP.704326107": "75",
+            "CUSIP.713448108": "37",
+            "CUSIP.718172109": "42",
+            "CUSIP.742718109": "38",
+            "CUSIP.743315103": "129",
+            "CUSIP.74340W103": "81",
+            "CUSIP.74460D109": "18",
+            "CUSIP.760759100": "86",
+            "CUSIP.871829107": "88",
+            "CUSIP.92276F100": "48",
+            "CUSIP.929042109": "29",
+            "CUSIP.94106L109": "68",
+            "CUSIP.962166104": "97"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "69.39842",
+      "max_positions": 20,
+      "marks_used_for_nav": 200
+    },
+    {
+      "start": "2014-12-31",
+      "last_completed_session": "2015-01-15",
+      "daily_marks": 11,
+      "independent_nav_checks": 2,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 1,
+      "fills": 20,
+      "refusals": {},
+      "unknown": {
+        "day": "2015-01-16",
+        "key": "CUSIP.929042109",
+        "reason": "unresolved_basis_distribution_or_multiple_actions",
+        "pending_unknown_events": {
+          "CUSIP.929042109": "unresolved_basis_distribution_or_multiple_actions"
+        },
+        "held_units": "29",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "30393.38474",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.370334104:2015-01-08": "26.65"
+          },
+          "positions": {
+            "CUSIP.020002101": "49",
+            "CUSIP.02209S103": "71",
+            "CUSIP.172062101": "67",
+            "CUSIP.194162103": "50",
+            "CUSIP.370334104": "65",
+            "CUSIP.372460105": "32",
+            "CUSIP.49446R109": "139",
+            "CUSIP.704326107": "75",
+            "CUSIP.713448108": "37",
+            "CUSIP.718172109": "42",
+            "CUSIP.742718109": "38",
+            "CUSIP.743315103": "129",
+            "CUSIP.74340W103": "81",
+            "CUSIP.74460D109": "18",
+            "CUSIP.760759100": "86",
+            "CUSIP.871829107": "88",
+            "CUSIP.92276F100": "48",
+            "CUSIP.929042109": "29",
+            "CUSIP.94106L109": "68",
+            "CUSIP.962166104": "97"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "208.19526",
+      "max_positions": 20,
+      "marks_used_for_nav": 200
+    },
+    {
+      "start": "2014-12-31",
+      "last_completed_session": "2015-03-27",
+      "daily_marks": 60,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 73,
+      "refusals": {},
+      "unknown": {
+        "day": "2015-03-30",
+        "key": "CUSIP.009158106",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.009158106": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "15",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "31783.30187",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.020002101:2015-02-26": "9.6",
+            "CUSIP.075887109:2015-03-06": "9.6",
+            "CUSIP.023608102:2015-03-09": "22.55",
+            "CUSIP.071813109:2015-03-09": "17.16",
+            "CUSIP.02209S103:2015-03-12": "21.32",
+            "CUSIP.031100100:2015-03-13": "3.96",
+            "CUSIP.086516101:2015-03-20": "45.14"
+          },
+          "positions": {
+            "CUSIP.00130H105": "181",
+            "CUSIP.00206R102": "67",
+            "CUSIP.002824100": "49",
+            "CUSIP.00287Y109": "38",
+            "CUSIP.009158106": "15",
+            "CUSIP.00971T101": "33",
+            "CUSIP.020002101": "33",
+            "CUSIP.02209S103": "41",
+            "CUSIP.023135106": "6",
+            "CUSIP.023608102": "55",
+            "CUSIP.025537101": "40",
+            "CUSIP.025816109": "28",
+            "CUSIP.026874784": "42",
+            "CUSIP.03027X100": "23",
+            "CUSIP.03076C106": "17",
+            "CUSIP.031100100": "44",
+            "CUSIP.031162100": "14",
+            "CUSIP.032654105": "40",
+            "CUSIP.037411105": "35",
+            "CUSIP.039483102": "49",
+            "CUSIP.04621X108": "38",
+            "CUSIP.052769106": "36",
+            "CUSIP.05329W102": "38",
+            "CUSIP.053332102": "3",
+            "CUSIP.053611109": "43",
+            "CUSIP.060505104": "148",
+            "CUSIP.071813109": "33",
+            "CUSIP.075887109": "16",
+            "CUSIP.086516101": "61",
+            "CUSIP.09247X101": "6"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "74.22813",
+      "max_positions": 30,
+      "marks_used_for_nav": 1770
+    },
+    {
+      "start": "2014-12-31",
+      "last_completed_session": "2015-03-27",
+      "daily_marks": 60,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 76,
+      "refusals": {},
+      "unknown": {
+        "day": "2015-03-30",
+        "key": "CUSIP.009158106",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.009158106": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "15",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "31842.37847",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.020002101:2015-02-26": "9.6",
+            "CUSIP.075887109:2015-03-06": "9.0",
+            "CUSIP.023608102:2015-03-09": "22.55",
+            "CUSIP.071813109:2015-03-09": "17.16",
+            "CUSIP.02209S103:2015-03-12": "21.32",
+            "CUSIP.031100100:2015-03-13": "3.96",
+            "CUSIP.086516101:2015-03-20": "45.14"
+          },
+          "positions": {
+            "CUSIP.00130H105": "180",
+            "CUSIP.00206R102": "67",
+            "CUSIP.002824100": "49",
+            "CUSIP.00287Y109": "38",
+            "CUSIP.009158106": "15",
+            "CUSIP.00971T101": "33",
+            "CUSIP.020002101": "33",
+            "CUSIP.02209S103": "41",
+            "CUSIP.023135106": "6",
+            "CUSIP.023608102": "55",
+            "CUSIP.025537101": "40",
+            "CUSIP.025816109": "28",
+            "CUSIP.026874784": "42",
+            "CUSIP.03027X100": "23",
+            "CUSIP.03076C106": "17",
+            "CUSIP.031100100": "44",
+            "CUSIP.031162100": "14",
+            "CUSIP.032654105": "40",
+            "CUSIP.037411105": "35",
+            "CUSIP.039483102": "48",
+            "CUSIP.04621X108": "38",
+            "CUSIP.052769106": "36",
+            "CUSIP.05329W102": "38",
+            "CUSIP.053332102": "3",
+            "CUSIP.053611109": "43",
+            "CUSIP.060505104": "148",
+            "CUSIP.071813109": "33",
+            "CUSIP.075887109": "15",
+            "CUSIP.086516101": "61",
+            "CUSIP.09247X101": "6"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "223.65153",
+      "max_positions": 30,
+      "marks_used_for_nav": 1770
+    },
+    {
+      "start": "2015-12-31",
+      "last_completed_session": "2016-03-21",
+      "daily_marks": 55,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 68,
+      "refusals": {
+        "outside_presubmitted_limit": 1
+      },
+      "unknown": {
+        "day": "2016-03-22",
+        "key": "CUSIP.718172109",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.718172109": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "39",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "32398.91046",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.539830109:2016-02-26": "26.40",
+            "CUSIP.713448108:2016-03-02": "25.2900",
+            "CUSIP.02209S103:2016-03-11": "32.770",
+            "CUSIP.98389B100:2016-03-11": "30.94",
+            "CUSIP.233331107:2016-03-17": "31.39"
+          },
+          "positions": {
+            "CUSIP.00206R102": "97",
+            "CUSIP.478160104": "34",
+            "CUSIP.539830109": "16",
+            "CUSIP.713448108": "36",
+            "CUSIP.718172109": "39",
+            "CUSIP.760759100": "79",
+            "CUSIP.92343V104": "71",
+            "CUSIP.94106L109": "64",
+            "CUSIP.98389B100": "91",
+            "CUSIP.281020107": "53",
+            "CUSIP.370334104": "61",
+            "CUSIP.580135101": "30",
+            "CUSIP.65339F101": "32",
+            "CUSIP.02209S103": "58",
+            "CUSIP.209115104": "51",
+            "CUSIP.233331107": "43",
+            "CUSIP.26441C204": "48",
+            "CUSIP.69331C108": "63",
+            "CUSIP.717081103": "121",
+            "CUSIP.723484101": "52"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "169.08454",
+      "max_positions": 20,
+      "marks_used_for_nav": 1080
+    },
+    {
+      "start": "2015-12-31",
+      "last_completed_session": "2016-03-21",
+      "daily_marks": 55,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 67,
+      "refusals": {
+        "outside_presubmitted_limit": 1
+      },
+      "unknown": {
+        "day": "2016-03-22",
+        "key": "CUSIP.718172109",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.718172109": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "39",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "32210.29586",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.539830109:2016-02-26": "26.40",
+            "CUSIP.713448108:2016-03-02": "25.2900",
+            "CUSIP.02209S103:2016-03-11": "32.770",
+            "CUSIP.98389B100:2016-03-11": "30.94",
+            "CUSIP.233331107:2016-03-17": "30.66"
+          },
+          "positions": {
+            "CUSIP.00206R102": "97",
+            "CUSIP.478160104": "34",
+            "CUSIP.539830109": "16",
+            "CUSIP.713448108": "36",
+            "CUSIP.718172109": "39",
+            "CUSIP.760759100": "79",
+            "CUSIP.92343V104": "71",
+            "CUSIP.94106L109": "64",
+            "CUSIP.98389B100": "91",
+            "CUSIP.281020107": "52",
+            "CUSIP.370334104": "61",
+            "CUSIP.580135101": "30",
+            "CUSIP.65339F101": "32",
+            "CUSIP.02209S103": "58",
+            "CUSIP.209115104": "51",
+            "CUSIP.233331107": "42",
+            "CUSIP.26441C204": "48",
+            "CUSIP.69331C108": "63",
+            "CUSIP.717081103": "121",
+            "CUSIP.723484101": "52"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "507.19914",
+      "max_positions": 20,
+      "marks_used_for_nav": 1080
+    },
+    {
+      "start": "2015-12-31",
+      "last_completed_session": "2016-03-29",
+      "daily_marks": 60,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 75,
+      "refusals": {
+        "outside_presubmitted_limit": 1
+      },
+      "unknown": {
+        "day": "2016-03-30",
+        "key": "CUSIP.009158106",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.009158106": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "17",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "31094.18278",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.023608102:2016-03-07": "20.400",
+            "CUSIP.075887109:2016-03-08": "9.90",
+            "CUSIP.02209S103:2016-03-11": "20.340",
+            "CUSIP.031100100:2016-03-15": "4.32",
+            "CUSIP.086516101:2016-03-15": "50.37"
+          },
+          "positions": {
+            "CUSIP.00206R102": "61",
+            "CUSIP.002824100": "58",
+            "CUSIP.00287Y109": "41",
+            "CUSIP.008252108": "16",
+            "CUSIP.009158106": "17",
+            "CUSIP.00971T101": "41",
+            "CUSIP.02209S103": "36",
+            "CUSIP.023135106": "4",
+            "CUSIP.023608102": "48",
+            "CUSIP.025537101": "36",
+            "CUSIP.025816109": "40",
+            "CUSIP.026874784": "44",
+            "CUSIP.03027X100": "24",
+            "CUSIP.03076C106": "26",
+            "CUSIP.031100100": "48",
+            "CUSIP.031162100": "15",
+            "CUSIP.032654105": "42",
+            "CUSIP.037411105": "59",
+            "CUSIP.037833100": "23",
+            "CUSIP.038222105": "119",
+            "CUSIP.039483102": "64",
+            "CUSIP.04621X108": "31",
+            "CUSIP.052769106": "43",
+            "CUSIP.05329W102": "43",
+            "CUSIP.053332102": "2",
+            "CUSIP.053611109": "34",
+            "CUSIP.060505104": "158",
+            "CUSIP.075887109": "15",
+            "CUSIP.086516101": "69",
+            "CUSIP.09247X101": "7"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "76.70722",
+      "max_positions": 30,
+      "marks_used_for_nav": 1770
+    },
+    {
+      "start": "2015-12-31",
+      "last_completed_session": "2016-03-29",
+      "daily_marks": 60,
+      "independent_nav_checks": 6,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 3,
+      "fills": 75,
+      "refusals": {
+        "outside_presubmitted_limit": 1
+      },
+      "unknown": {
+        "day": "2016-03-30",
+        "key": "CUSIP.009158106",
+        "reason": "unresolved_cash_amount_or_payment",
+        "pending_unknown_events": {
+          "CUSIP.009158106": "unresolved_cash_amount_or_payment"
+        },
+        "held_units": "17",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "30974.87190",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {
+            "CUSIP.023608102:2016-03-07": "20.400",
+            "CUSIP.075887109:2016-03-08": "9.90",
+            "CUSIP.02209S103:2016-03-11": "20.340",
+            "CUSIP.031100100:2016-03-15": "4.32",
+            "CUSIP.086516101:2016-03-15": "50.37"
+          },
+          "positions": {
+            "CUSIP.00206R102": "61",
+            "CUSIP.002824100": "58",
+            "CUSIP.00287Y109": "41",
+            "CUSIP.008252108": "16",
+            "CUSIP.009158106": "17",
+            "CUSIP.00971T101": "41",
+            "CUSIP.02209S103": "36",
+            "CUSIP.023135106": "4",
+            "CUSIP.023608102": "48",
+            "CUSIP.025537101": "36",
+            "CUSIP.025816109": "40",
+            "CUSIP.026874784": "44",
+            "CUSIP.03027X100": "24",
+            "CUSIP.03076C106": "26",
+            "CUSIP.031100100": "48",
+            "CUSIP.031162100": "15",
+            "CUSIP.032654105": "42",
+            "CUSIP.037411105": "58",
+            "CUSIP.037833100": "23",
+            "CUSIP.038222105": "119",
+            "CUSIP.039483102": "64",
+            "CUSIP.04621X108": "31",
+            "CUSIP.052769106": "43",
+            "CUSIP.05329W102": "43",
+            "CUSIP.053332102": "2",
+            "CUSIP.053611109": "34",
+            "CUSIP.060505104": "158",
+            "CUSIP.075887109": "15",
+            "CUSIP.086516101": "69",
+            "CUSIP.09247X101": "7"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "230.01810",
+      "max_positions": 30,
+      "marks_used_for_nav": 1770
+    },
+    {
+      "start": "2016-12-30",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 1239,
+      "independent_nav_checks": 118,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 59,
+      "fills": 1292,
+      "refusals": {
+        "outside_presubmitted_limit": 15
+      },
+      "unknown": null,
+      "total_fees_usd": "3319.48433",
+      "max_positions": 22,
+      "marks_used_for_nav": 24611
+    },
+    {
+      "start": "2016-12-30",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 1239,
+      "independent_nav_checks": 118,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 59,
+      "fills": 1293,
+      "refusals": {
+        "outside_presubmitted_limit": 16
+      },
+      "unknown": null,
+      "total_fees_usd": "9696.94929",
+      "max_positions": 22,
+      "marks_used_for_nav": 24611
+    },
+    {
+      "start": "2016-12-30",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 1111,
+      "independent_nav_checks": 108,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 54,
+      "fills": 1213,
+      "refusals": {
+        "outside_presubmitted_limit": 30,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "58.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "52193.949350",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1896.84126"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "32.56",
+            "CUSIP.031162100:2021-05-14": "28.16",
+            "CUSIP.032654105:2021-05-27": "17.25"
+          },
+          "positions": {
+            "CUSIP.00206R102": "135",
+            "CUSIP.002824100": "34",
+            "CUSIP.00287Y109": "35",
+            "CUSIP.00751Y106": "20",
+            "CUSIP.00846U101": "28",
+            "CUSIP.00971T101": "34",
+            "CUSIP.02209S103": "80",
+            "CUSIP.023135106": "1",
+            "CUSIP.023608102": "47",
+            "CUSIP.02376R102": "164",
+            "CUSIP.025537101": "46",
+            "CUSIP.025816109": "24",
+            "CUSIP.026874784": "75",
+            "CUSIP.03076C106": "15",
+            "CUSIP.031100100": "29",
+            "CUSIP.031162100": "16",
+            "CUSIP.032654105": "24",
+            "CUSIP.037411105": "191",
+            "CUSIP.030420103": "25",
+            "CUSIP.011659109": "57",
+            "CUSIP.012653101": "23",
+            "CUSIP.018802108": "69",
+            "CUSIP.009158106": "13",
+            "CUSIP.007903107": "49",
+            "CUSIP.016255101": "6",
+            "CUSIP.001055102": "70",
+            "CUSIP.00724F101": "7",
+            "CUSIP.015271109": "22",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "15",
+            "CUSIP.032095101": "58.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "434.477650",
+      "max_positions": 31,
+      "marks_used_for_nav": 33322
+    },
+    {
+      "start": "2016-12-30",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 1111,
+      "independent_nav_checks": 108,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 54,
+      "fills": 1184,
+      "refusals": {
+        "outside_presubmitted_limit": 30,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "56.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "51617.205690",
+          "unsettled_sales_usd": {
+            "2021-06-04": "2135.89304"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "32.56",
+            "CUSIP.031162100:2021-05-14": "28.16",
+            "CUSIP.032654105:2021-05-27": "17.25"
+          },
+          "positions": {
+            "CUSIP.00206R102": "134",
+            "CUSIP.002824100": "33",
+            "CUSIP.00287Y109": "34",
+            "CUSIP.00751Y106": "20",
+            "CUSIP.00846U101": "28",
+            "CUSIP.00971T101": "34",
+            "CUSIP.02209S103": "80",
+            "CUSIP.023135106": "1",
+            "CUSIP.023608102": "46",
+            "CUSIP.02376R102": "162",
+            "CUSIP.025537101": "45",
+            "CUSIP.025816109": "24",
+            "CUSIP.026874784": "74",
+            "CUSIP.03076C106": "15",
+            "CUSIP.031100100": "29",
+            "CUSIP.031162100": "16",
+            "CUSIP.032654105": "23",
+            "CUSIP.037411105": "189",
+            "CUSIP.030420103": "25",
+            "CUSIP.011659109": "57",
+            "CUSIP.012653101": "23",
+            "CUSIP.018802108": "69",
+            "CUSIP.009158106": "13",
+            "CUSIP.007903107": "49",
+            "CUSIP.016255101": "6",
+            "CUSIP.001055102": "69",
+            "CUSIP.00724F101": "7",
+            "CUSIP.015271109": "22",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "15",
+            "CUSIP.032095101": "56.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "1289.235810",
+      "max_positions": 31,
+      "marks_used_for_nav": 33322
+    },
+    {
+      "start": "2017-12-29",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 988,
+      "independent_nav_checks": 94,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 47,
+      "fills": 1039,
+      "refusals": {
+        "outside_presubmitted_limit": 14
+      },
+      "unknown": null,
+      "total_fees_usd": "2530.26718",
+      "max_positions": 22,
+      "marks_used_for_nav": 19631
+    },
+    {
+      "start": "2017-12-29",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 988,
+      "independent_nav_checks": 94,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 47,
+      "fills": 1042,
+      "refusals": {
+        "outside_presubmitted_limit": 13
+      },
+      "unknown": null,
+      "total_fees_usd": "7391.52114",
+      "max_positions": 22,
+      "marks_used_for_nav": 19631
+    },
+    {
+      "start": "2017-12-29",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 860,
+      "independent_nav_checks": 84,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 42,
+      "fills": 887,
+      "refusals": {
+        "outside_presubmitted_limit": 30,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "50.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "44185.614300",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1988.03997"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "28.12",
+            "CUSIP.031162100:2021-05-14": "24.64",
+            "CUSIP.032654105:2021-05-27": "15.18"
+          },
+          "positions": {
+            "CUSIP.00206R102": "116",
+            "CUSIP.002824100": "29",
+            "CUSIP.00287Y109": "30",
+            "CUSIP.00846U101": "24",
+            "CUSIP.00971T101": "29",
+            "CUSIP.011659109": "49",
+            "CUSIP.012653101": "20",
+            "CUSIP.018802108": "59",
+            "CUSIP.02209S103": "69",
+            "CUSIP.023135106": "1",
+            "CUSIP.023608102": "40",
+            "CUSIP.02376R102": "141",
+            "CUSIP.025537101": "39",
+            "CUSIP.025816109": "21",
+            "CUSIP.026874784": "64",
+            "CUSIP.030420103": "22",
+            "CUSIP.03076C106": "13",
+            "CUSIP.031100100": "25",
+            "CUSIP.031162100": "14",
+            "CUSIP.032654105": "20",
+            "CUSIP.037411105": "164",
+            "CUSIP.00751Y106": "18",
+            "CUSIP.009158106": "11",
+            "CUSIP.007903107": "42",
+            "CUSIP.016255101": "5",
+            "CUSIP.001055102": "60",
+            "CUSIP.00724F101": "6",
+            "CUSIP.015271109": "19",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "13",
+            "CUSIP.032095101": "50.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "326.109200",
+      "max_positions": 31,
+      "marks_used_for_nav": 25606
+    },
+    {
+      "start": "2017-12-29",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 860,
+      "independent_nav_checks": 84,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 42,
+      "fills": 887,
+      "refusals": {
+        "outside_presubmitted_limit": 31,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "48.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "43775.921030",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1824.42027"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "28.12",
+            "CUSIP.031162100:2021-05-14": "24.64",
+            "CUSIP.032654105:2021-05-27": "15.18"
+          },
+          "positions": {
+            "CUSIP.00206R102": "115",
+            "CUSIP.002824100": "29",
+            "CUSIP.00287Y109": "30",
+            "CUSIP.00846U101": "24",
+            "CUSIP.00971T101": "29",
+            "CUSIP.011659109": "49",
+            "CUSIP.012653101": "20",
+            "CUSIP.018802108": "59",
+            "CUSIP.02209S103": "69",
+            "CUSIP.023135106": "1",
+            "CUSIP.023608102": "40",
+            "CUSIP.02376R102": "140",
+            "CUSIP.025537101": "39",
+            "CUSIP.025816109": "21",
+            "CUSIP.026874784": "64",
+            "CUSIP.030420103": "21",
+            "CUSIP.03076C106": "13",
+            "CUSIP.031100100": "25",
+            "CUSIP.031162100": "14",
+            "CUSIP.032654105": "20",
+            "CUSIP.037411105": "163",
+            "CUSIP.00751Y106": "17",
+            "CUSIP.009158106": "11",
+            "CUSIP.007903107": "42",
+            "CUSIP.016255101": "5",
+            "CUSIP.001055102": "60",
+            "CUSIP.00724F101": "6",
+            "CUSIP.015271109": "19",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "13",
+            "CUSIP.032095101": "48.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "966.896970",
+      "max_positions": 31,
+      "marks_used_for_nav": 25606
+    },
+    {
+      "start": "2018-12-31",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 737,
+      "independent_nav_checks": 70,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 35,
+      "fills": 740,
+      "refusals": {
+        "outside_presubmitted_limit": 13
+      },
+      "unknown": null,
+      "total_fees_usd": "1844.93162",
+      "max_positions": 22,
+      "marks_used_for_nav": 14611
+    },
+    {
+      "start": "2018-12-31",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 737,
+      "independent_nav_checks": 70,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 35,
+      "fills": 728,
+      "refusals": {
+        "outside_presubmitted_limit": 12
+      },
+      "unknown": null,
+      "total_fees_usd": "5441.47611",
+      "max_positions": 22,
+      "marks_used_for_nav": 14611
+    },
+    {
+      "start": "2018-12-31",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 609,
+      "independent_nav_checks": 60,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 30,
+      "fills": 653,
+      "refusals": {
+        "outside_presubmitted_limit": 22,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "52.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "46574.086990",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1769.38884"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "29.60",
+            "CUSIP.031162100:2021-05-14": "26.40",
+            "CUSIP.032654105:2021-05-27": "15.87"
+          },
+          "positions": {
+            "CUSIP.00206R102": "123",
+            "CUSIP.002824100": "31",
+            "CUSIP.00287Y109": "32",
+            "CUSIP.00751Y106": "19",
+            "CUSIP.007903107": "45",
+            "CUSIP.00846U101": "26",
+            "CUSIP.009158106": "12",
+            "CUSIP.00971T101": "31",
+            "CUSIP.011659109": "52",
+            "CUSIP.012653101": "21",
+            "CUSIP.016255101": "6",
+            "CUSIP.018802108": "63",
+            "CUSIP.02209S103": "74",
+            "CUSIP.023135106": "1",
+            "CUSIP.02376R102": "150",
+            "CUSIP.025537101": "42",
+            "CUSIP.025816109": "22",
+            "CUSIP.026874784": "69",
+            "CUSIP.030420103": "23",
+            "CUSIP.03076C106": "14",
+            "CUSIP.031100100": "26",
+            "CUSIP.031162100": "15",
+            "CUSIP.032654105": "22",
+            "CUSIP.037411105": "175",
+            "CUSIP.023608102": "43",
+            "CUSIP.001055102": "64",
+            "CUSIP.00724F101": "7",
+            "CUSIP.015271109": "20",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "14",
+            "CUSIP.032095101": "52.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "275.252510",
+      "max_positions": 31,
+      "marks_used_for_nav": 18218
+    },
+    {
+      "start": "2018-12-31",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 609,
+      "independent_nav_checks": 60,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 30,
+      "fills": 658,
+      "refusals": {
+        "outside_presubmitted_limit": 21,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "52.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "46292.097600",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1756.25538"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "29.60",
+            "CUSIP.031162100:2021-05-14": "26.40",
+            "CUSIP.032654105:2021-05-27": "15.87"
+          },
+          "positions": {
+            "CUSIP.00206R102": "123",
+            "CUSIP.002824100": "31",
+            "CUSIP.00287Y109": "32",
+            "CUSIP.00751Y106": "19",
+            "CUSIP.007903107": "45",
+            "CUSIP.00846U101": "26",
+            "CUSIP.009158106": "12",
+            "CUSIP.00971T101": "31",
+            "CUSIP.011659109": "52",
+            "CUSIP.012653101": "21",
+            "CUSIP.016255101": "6",
+            "CUSIP.018802108": "63",
+            "CUSIP.02209S103": "73",
+            "CUSIP.023135106": "1",
+            "CUSIP.02376R102": "149",
+            "CUSIP.025537101": "42",
+            "CUSIP.025816109": "22",
+            "CUSIP.026874784": "68",
+            "CUSIP.030420103": "23",
+            "CUSIP.03076C106": "13",
+            "CUSIP.031100100": "26",
+            "CUSIP.031162100": "15",
+            "CUSIP.032654105": "22",
+            "CUSIP.037411105": "174",
+            "CUSIP.023608102": "43",
+            "CUSIP.001055102": "64",
+            "CUSIP.00724F101": "7",
+            "CUSIP.015271109": "20",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "14",
+            "CUSIP.032095101": "52.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "825.531900",
+      "max_positions": 31,
+      "marks_used_for_nav": 18218
+    },
+    {
+      "start": "2019-12-31",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 485,
+      "independent_nav_checks": 46,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 23,
+      "fills": 496,
+      "refusals": {
+        "outside_presubmitted_limit": 11
+      },
+      "unknown": null,
+      "total_fees_usd": "1171.80388",
+      "max_positions": 22,
+      "marks_used_for_nav": 9590
+    },
+    {
+      "start": "2019-12-31",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 485,
+      "independent_nav_checks": 46,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 23,
+      "fills": 495,
+      "refusals": {
+        "outside_presubmitted_limit": 11
+      },
+      "unknown": null,
+      "total_fees_usd": "3474.01326",
+      "max_positions": 22,
+      "marks_used_for_nav": 9590
+    },
+    {
+      "start": "2019-12-31",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 357,
+      "independent_nav_checks": 36,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 18,
+      "fills": 375,
+      "refusals": {
+        "outside_presubmitted_limit": 19,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "42.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "40529.535510",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1426.57200"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "23.68",
+            "CUSIP.031162100:2021-05-14": "21.12",
+            "CUSIP.032654105:2021-05-27": "12.42"
+          },
+          "positions": {
+            "CUSIP.001055102": "51",
+            "CUSIP.00206R102": "99",
+            "CUSIP.002824100": "24",
+            "CUSIP.00287Y109": "25",
+            "CUSIP.00751Y106": "15",
+            "CUSIP.00846U101": "21",
+            "CUSIP.009158106": "9",
+            "CUSIP.00971T101": "25",
+            "CUSIP.011659109": "42",
+            "CUSIP.012653101": "17",
+            "CUSIP.016255101": "4",
+            "CUSIP.018802108": "50",
+            "CUSIP.02209S103": "59",
+            "CUSIP.023608102": "34",
+            "CUSIP.02376R102": "120",
+            "CUSIP.025537101": "33",
+            "CUSIP.025816109": "18",
+            "CUSIP.026874784": "55",
+            "CUSIP.030420103": "18",
+            "CUSIP.03076C106": "11",
+            "CUSIP.031100100": "21",
+            "CUSIP.031162100": "12",
+            "CUSIP.032654105": "17",
+            "CUSIP.037411105": "140",
+            "CUSIP.007903107": "36",
+            "CUSIP.00724F101": "5",
+            "CUSIP.015271109": "16",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "11",
+            "CUSIP.032095101": "42.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "174.450490",
+      "max_positions": 30,
+      "marks_used_for_nav": 10427
+    },
+    {
+      "start": "2019-12-31",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 357,
+      "independent_nav_checks": 36,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 18,
+      "fills": 374,
+      "refusals": {
+        "outside_presubmitted_limit": 18,
+        "no_independent_positive_volume_on_session": 3
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "42.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "40388.309670",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1198.46379"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "23.68",
+            "CUSIP.031162100:2021-05-14": "21.12",
+            "CUSIP.032654105:2021-05-27": "12.42"
+          },
+          "positions": {
+            "CUSIP.001055102": "51",
+            "CUSIP.00206R102": "98",
+            "CUSIP.002824100": "24",
+            "CUSIP.00287Y109": "25",
+            "CUSIP.00751Y106": "15",
+            "CUSIP.00846U101": "21",
+            "CUSIP.009158106": "9",
+            "CUSIP.00971T101": "25",
+            "CUSIP.011659109": "41",
+            "CUSIP.012653101": "17",
+            "CUSIP.016255101": "4",
+            "CUSIP.018802108": "50",
+            "CUSIP.02209S103": "59",
+            "CUSIP.023608102": "34",
+            "CUSIP.02376R102": "119",
+            "CUSIP.025537101": "33",
+            "CUSIP.025816109": "18",
+            "CUSIP.026874784": "54",
+            "CUSIP.030420103": "18",
+            "CUSIP.03076C106": "11",
+            "CUSIP.031100100": "21",
+            "CUSIP.031162100": "12",
+            "CUSIP.032654105": "17",
+            "CUSIP.037411105": "139",
+            "CUSIP.007903107": "36",
+            "CUSIP.00724F101": "5",
+            "CUSIP.015271109": "16",
+            "CUSIP.02079K305": "1",
+            "CUSIP.03027X100": "11",
+            "CUSIP.032095101": "42.0"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "521.886330",
+      "max_positions": 30,
+      "marks_used_for_nav": 10427
+    },
+    {
+      "start": "2020-12-31",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 232,
+      "independent_nav_checks": 22,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 11,
+      "fills": 238,
+      "refusals": {},
+      "unknown": null,
+      "total_fees_usd": "594.20103",
+      "max_positions": 20,
+      "marks_used_for_nav": 4620
+    },
+    {
+      "start": "2020-12-31",
+      "last_completed_session": "2021-12-01",
+      "daily_marks": 232,
+      "independent_nav_checks": 22,
+      "policy": "equal_weight_20_low_volatility",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 11,
+      "fills": 240,
+      "refusals": {},
+      "unknown": null,
+      "total_fees_usd": "1770.92085",
+      "max_positions": 20,
+      "marks_used_for_nav": 4620
+    },
+    {
+      "start": "2020-12-31",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 104,
+      "independent_nav_checks": 12,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "10",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 6,
+      "fills": 119,
+      "refusals": {
+        "no_independent_positive_volume_on_session": 3,
+        "outside_presubmitted_limit": 1
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "38.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "35757.51352",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1291.91679"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "20.72",
+            "CUSIP.031162100:2021-05-14": "17.60",
+            "CUSIP.032654105:2021-05-27": "11.04"
+          },
+          "positions": {
+            "CUSIP.001055102": "45",
+            "CUSIP.00206R102": "88",
+            "CUSIP.002824100": "22",
+            "CUSIP.00287Y109": "22",
+            "CUSIP.00724F101": "5",
+            "CUSIP.00751Y106": "13",
+            "CUSIP.007903107": "32",
+            "CUSIP.00846U101": "18",
+            "CUSIP.009158106": "8",
+            "CUSIP.00971T101": "22",
+            "CUSIP.011659109": "37",
+            "CUSIP.012653101": "15",
+            "CUSIP.015271109": "14",
+            "CUSIP.016255101": "4",
+            "CUSIP.018802108": "45",
+            "CUSIP.02079K305": "1",
+            "CUSIP.02209S103": "52",
+            "CUSIP.023608102": "30",
+            "CUSIP.02376R102": "106",
+            "CUSIP.025537101": "30",
+            "CUSIP.025816109": "16",
+            "CUSIP.026874784": "49",
+            "CUSIP.03027X100": "10",
+            "CUSIP.030420103": "16",
+            "CUSIP.03076C106": "9",
+            "CUSIP.031100100": "19",
+            "CUSIP.031162100": "10",
+            "CUSIP.032095101": "38.0",
+            "CUSIP.032654105": "15",
+            "CUSIP.037411105": "124"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "83.05998",
+      "max_positions": 30,
+      "marks_used_for_nav": 3008
+    },
+    {
+      "start": "2020-12-31",
+      "last_completed_session": "2021-06-01",
+      "daily_marks": 104,
+      "independent_nav_checks": 12,
+      "policy": "equal_weight_30_identifier",
+      "cost_bps": "30",
+      "cta_sensitivity": false,
+      "cta_fills": 0,
+      "decisions": 6,
+      "fills": 121,
+      "refusals": {
+        "no_independent_positive_volume_on_session": 3,
+        "outside_presubmitted_limit": 1
+      },
+      "unknown": {
+        "day": "2021-06-02",
+        "key": "CUSIP.032095101",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.032095101"
+        ],
+        "held_units": "38.0",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "35661.07724",
+          "unsettled_sales_usd": {
+            "2021-06-04": "1289.33037"
+          },
+          "other_known_claims_usd": {
+            "CUSIP.025537101:2021-05-07": "20.72",
+            "CUSIP.031162100:2021-05-14": "17.60",
+            "CUSIP.032654105:2021-05-27": "11.04"
+          },
+          "positions": {
+            "CUSIP.001055102": "45",
+            "CUSIP.00206R102": "87",
+            "CUSIP.002824100": "22",
+            "CUSIP.00287Y109": "22",
+            "CUSIP.00724F101": "5",
+            "CUSIP.00751Y106": "13",
+            "CUSIP.007903107": "32",
+            "CUSIP.00846U101": "18",
+            "CUSIP.009158106": "8",
+            "CUSIP.00971T101": "22",
+            "CUSIP.011659109": "37",
+            "CUSIP.012653101": "15",
+            "CUSIP.015271109": "14",
+            "CUSIP.016255101": "4",
+            "CUSIP.018802108": "45",
+            "CUSIP.02079K305": "1",
+            "CUSIP.02209S103": "52",
+            "CUSIP.023608102": "30",
+            "CUSIP.02376R102": "106",
+            "CUSIP.025537101": "30",
+            "CUSIP.025816109": "16",
+            "CUSIP.026874784": "48",
+            "CUSIP.03027X100": "10",
+            "CUSIP.030420103": "16",
+            "CUSIP.03076C106": "9",
+            "CUSIP.031100100": "19",
+            "CUSIP.031162100": "10",
+            "CUSIP.032095101": "38.0",
+            "CUSIP.032654105": "15",
+            "CUSIP.037411105": "124"
+          },
+          "nav": null
+        }
+      },
+      "total_fees_usd": "249.94626",
+      "max_positions": 30,
+      "marks_used_for_nav": 3008
+    }
+  ],
+  "full_runs": 10,
+  "remaining_stops": {
+    "unresolved_basis_distribution_or_multiple_actions": 4,
+    "unresolved_cash_amount_or_payment": 8,
+    "missing_fresh_close": 10
+  },
+  "unchanged_causal_prefix": {
+    "start": "2016-12-30",
+    "policy": "equal_weight_20_low_volatility",
+    "marks": 397,
+    "orders_batches": 19,
+    "fills": 410
+  },
+  "strict_execution_certified": false,
+  "reserved_outcomes_read": false,
+  "inputs": [
+    {
+      "path": "research/s04_evidence_r3/replay.json",
+      "sha256": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+      "bytes": 70903
+    },
+    {
+      "path": "research/s04_evidence_r4/protocol.json",
+      "sha256": "2a218467c35286c707be59a759223af09201108431b62349be8968d7cafef149",
+      "bytes": 1527
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+      "bytes": 7433
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/s04_replay_r4.py",
+    "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+    "bytes": 5360
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "aon-canceled-ex-date-analytical-sensitivity",
+  "security_id": "CUSIP.G0408V102",
+  "only_apply_to_exact_archive_alias": "AON",
+  "canceled_ex_date": "2018-07-31",
+  "before_ex_multiply_price_level_by": 1.0027864854858677,
+  "original_return_bps": 39.05458292022157,
+  "implied_canceled_cash_usd": 0.3984438939903009,
+  "implied_actual_cash_usd": 0.4000000255413131,
+  "corrected_return_bps": 11.158634687944424,
+  "removed_effect_bps": 27.895948232277146,
+  "confirmed_ex_date_ratio_preserved": 1.0027975941526972,
+  "diagnostic_rows": [
+    {
+      "date": "2018-07-30",
+      "ticker": "AON",
+      "close": 143.38999938964844,
+      "adj_close": 132.88600712804663,
+      "source": "yahoo",
+      "dividends": 0.0,
+      "stock_splits": 0.0
+    },
+    {
+      "date": "2018-07-31",
+      "ticker": "AON",
+      "close": 143.5500030517578,
+      "adj_close": 133.40498788647858,
+      "source": "yahoo",
+      "dividends": 0.4,
+      "stock_splits": 0.0
+    },
+    {
+      "date": "2018-08-08",
+      "ticker": "AON",
+      "close": 143.3800048828125,
+      "adj_close": 133.24700388657092,
+      "source": "yahoo",
+      "dividends": 0.0,
+      "stock_splits": 0.0
+    },
+    {
+      "date": "2018-08-09",
+      "ticker": "AON",
+      "close": 142.97999572753906,
+      "adj_close": 133.24699537832214,
+      "source": "yahoo",
+      "dividends": 0.4,
+      "stock_splits": 0.0
+    }
+  ],
+  "requires_rebuild_of_overlapping_features": true,
+  "changes_to_frozen_release": 0,
+  "inputs": [
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/s04_r4_aon.py",
+    "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+    "bytes": 7433
+  }
+}
