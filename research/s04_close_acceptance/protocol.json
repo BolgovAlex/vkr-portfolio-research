@@ -1,0 +1,20 @@
+{
+  "id": "s04-next-close-conditional-ledger-r1",
+  "first_signal": "2014-03-31",
+  "last_signal": "2021-10-29",
+  "last_session": "2021-12-01",
+  "development_end": "2021-12-31",
+  "restart_first_signals": ["2014-03-31", "2014-12-31", "2015-12-31", "2016-12-30", "2017-12-29", "2018-12-31", "2019-12-31", "2020-12-31"],
+  "initial_capital_usd": "100000",
+  "fee_bps": ["10", "30"],
+  "limit_band": "0.05",
+  "risky_weight": "0.70",
+  "controls": {"equal_weight_20_low_volatility": 20, "equal_weight_30_identifier": 30},
+  "simulated_fill": "Quantity and whole-cent limit set at the preceding monthly signal. A fundable simulated fill requires independent positive regular-session volume and a fresh nominal closing reference within the limit. Reject known boundary halts, missing evidence and unresolvable basis changes. Use the independent CTA reference in a sensitivity when it exists and for the single documented CHD archive gap in both variants.",
+  "decision_boundary": "Only prices and features known up to the signal and current portfolio are supplied to the decision. A missing future outcome is never a filter on the set.",
+  "missing_mark": "Cannot silently value or delete a held instrument with unknown fresh price or corporate right. Stop and preserve the failed state, and report explicitly separate restarts from cash. No persistent proxy price on a gap.",
+  "settlement": "Reuse the S04 next-session cash release calendar. Gross dividends accrue before trades on ex-date and become modeled cash at the end of the first session on or after payable date. No immediate recycling of sales or future dividend funds.",
+  "position_units": "Whole shares, cash USD, no forced terminal liquidation, no interest. Unsupported fractions or asset distributions stop the replay unless explicitly accounted. No claims on dividends from purchases at the ex-date close.",
+  "independent_test": "Match the audit NAV to cash plus all pending amounts and marked shares. Mutate an execution-date quote and verify previously submitted quantities and limits. Both admission coverage and failures are recorded.",
+  "reserved_outcomes_read": false
+}
