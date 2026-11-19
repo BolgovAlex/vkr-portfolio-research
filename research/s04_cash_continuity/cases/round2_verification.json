@@ -1,0 +1,145 @@
+{
+  "development_cutoff": "2021-12-31",
+  "cash_terms": 14,
+  "cash_terms_matching_existing_path_event": 11,
+  "cash_path_events_cleared_by_existing_scale_checks": 10,
+  "distinct_initial_cash_blockers_mapped": 7,
+  "cash_path_event_rows": [
+    {
+      "source_symbol": "VNO",
+      "date": "2014-01-23",
+      "cash_usd_per_share": "0.730",
+      "provider_amount_scaled_usd": "0.72999949",
+      "issuer_pay_date": "2014-02-18",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "A",
+      "date": "2014-04-09",
+      "cash_usd_per_share": "0.132",
+      "provider_amount_scaled_usd": "0.13200055",
+      "issuer_pay_date": "2014-04-23",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "VNO",
+      "date": "2014-05-08",
+      "cash_usd_per_share": "0.730",
+      "provider_amount_scaled_usd": "0.72999949",
+      "issuer_pay_date": "2014-05-22",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "VNO",
+      "date": "2014-08-07",
+      "cash_usd_per_share": "0.730",
+      "provider_amount_scaled_usd": "0.72999950",
+      "issuer_pay_date": "2014-08-21",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "VNO",
+      "date": "2014-11-06",
+      "cash_usd_per_share": "0.730",
+      "provider_amount_scaled_usd": "0.72999950",
+      "issuer_pay_date": "2014-11-21",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "IBM",
+      "date": "2016-02-08",
+      "cash_usd_per_share": "1.300",
+      "provider_amount_scaled_usd": "1.30000017",
+      "issuer_pay_date": "2016-03-10",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "ADM",
+      "date": "2016-02-11",
+      "cash_usd_per_share": "0.300",
+      "provider_amount_scaled_usd": "0.29999999",
+      "issuer_pay_date": "2016-03-08",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "ABT",
+      "date": "2017-04-11",
+      "cash_usd_per_share": "0.265",
+      "provider_amount_scaled_usd": "0.26499999",
+      "issuer_pay_date": "2017-05-15",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "FIS",
+      "date": "2017-06-14",
+      "cash_usd_per_share": "0.290",
+      "provider_amount_scaled_usd": "0.28999999",
+      "issuer_pay_date": "2017-06-30",
+      "broker_credit_date": null
+    },
+    {
+      "source_symbol": "O",
+      "date": "2021-04-30",
+      "cash_usd_per_share": "0.235",
+      "provider_amount_scaled_usd": "0.23499981",
+      "issuer_pay_date": "2021-05-14",
+      "broker_credit_date": null
+    }
+  ],
+  "aph": {
+    "pre_split_cta_close_usd": [
+      "2021-03-01",
+      "129.96"
+    ],
+    "conditional_close_usd": {
+      "2021-03-01": "129.96",
+      "2021-03-04": "120.08",
+      "2021-03-05": "61.56",
+      "2021-03-08": "61.34"
+    },
+    "position_units_before": "19",
+    "position_units_after": "38"
+  },
+  "vno": {
+    "split_code_invalid_as_share_multiplier": true,
+    "post_action_price_scale_point_agrees_with_issuer_close": true,
+    "vno_units_before_and_after": 29,
+    "whole_ue_units": 14,
+    "ue_fraction_for_cash_in_lieu": "0.5",
+    "indicative_fraction_mark_usd": "11.990",
+    "actual_cash_in_lieu_usd": null,
+    "actual_broker_credit_date": null
+  },
+  "inputs": [
+    {
+      "path": "research/s04_cash_continuity/cases/cash_terms_round2.csv",
+      "sha256": "abb4fdaf437e00681e19f4e068acca76416193b733641bb550a0cfa5d16923b2",
+      "bytes": 5061
+    },
+    {
+      "path": "research/s04_cash_continuity/cases/share_actions_round2.json",
+      "sha256": "6e8d958bd0dbf79926cd5ef30a4b03050f8ae02f7ef2adf7c56e491863db2426",
+      "bytes": 3088
+    },
+    {
+      "path": "research/s04_close_acceptance/replay.json",
+      "sha256": "38925d6df45acd1160b5c59716c1bead6f4ba932e224ea9a71fae1e236c3b23f",
+      "bytes": 79167
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    },
+    {
+      "path": "research/data_foundation/sources/cta_summary_all_rows.csv.gz",
+      "sha256": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+      "bytes": 1133466
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/s04_cash_case_round2_verify.py",
+    "sha256": "d02841a878c2b528876bc28300b78f8be28e7f9f90a471fd238393f6bb85aab9",
+    "bytes": 7787
+  }
+}
