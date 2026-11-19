@@ -1,0 +1,164 @@
+{
+  "id": "s02-continuous-analytical-panel-r1-aon-v1",
+  "parent_release": "s02-continuous-analytical-panel-r1",
+  "stage": "development",
+  "development_end": "2021-12-31",
+  "seed": null,
+  "daily_relative_adjustment": {
+    "security_id": "CUSIP.G0408V102",
+    "provider_ticker": "AON",
+    "provider_source": "yahoo",
+    "previous_session": "2018-07-30",
+    "canceled_ex_date": "2018-07-31",
+    "retained_ex_date": "2018-08-09",
+    "published_at_utc": "2018-07-31T17:19:00+00:00",
+    "first_assumed_usable_at_utc": "2018-07-31T22:00:00+00:00",
+    "multiply_earlier_levels_by": 1.0027864854858677,
+    "affected_one_day_return_before": 0.003905458292022157,
+    "affected_one_day_return_after": 0.0011158634687944424,
+    "retained_august_factor": 1.0027975941526972
+  },
+  "checks": {
+    "features": {
+      "checked_alias_windows": 99,
+      "unaffected_alias_windows": 86,
+      "affected_signal_windows": 13,
+      "affected_window_signals": [
+        "2018-07-31",
+        "2018-08-31",
+        "2018-09-28",
+        "2018-10-31",
+        "2018-11-30",
+        "2018-12-31",
+        "2019-01-31",
+        "2019-02-28",
+        "2019-03-29",
+        "2019-04-30",
+        "2019-05-31",
+        "2019-06-28",
+        "2019-07-31"
+      ],
+      "changed_values_by_field": {
+        "momentum_21": 1,
+        "momentum_63": 3,
+        "momentum_126": 6,
+        "momentum_252": 13,
+        "volatility_21_annualized": 1,
+        "volatility_63_annualized": 3,
+        "drawdown_252": 2
+      },
+      "maximum_absolute_change_by_field": {
+        "momentum_21": 0.002916089562874591,
+        "momentum_63": 0.0031326421629280787,
+        "momentum_126": 0.00327164614885489,
+        "momentum_252": 0.004024960492215346,
+        "volatility_21_annualized": 5.838672974681214e-05,
+        "volatility_63_annualized": 0.0001816198304445127,
+        "drawdown_252": 0.002690225919068756
+      }
+    },
+    "label": {
+      "signal_date": "2018-06-29",
+      "label_end_date": "2018-07-31",
+      "unchanged_assumed_available_at_utc": "2018-07-31T22:00:00+00:00",
+      "return_before": 0.04942775368752228,
+      "return_after": 0.04651166412464769
+    },
+    "current_s02_scope": {
+      "S02.1": {
+        "dated_admission_rows": 85235,
+        "distinct_issue_keys": 920,
+        "archive_aliases_recorded_against_multiple_issue_keys": 53,
+        "same_date_alias_collisions": 0,
+        "distinct_issue_pairs_for_reused_aliases": 66,
+        "overlapping_observed_admission_ranges_for_reused_aliases": 0,
+        "consecutive_issue_transitions_in_development_windows": 53,
+        "warmup_windows_reaching_previous_issue_last_admitted_signal": 125,
+        "transitions_with_such_windows": 22,
+        "such_windows_by_alias": {
+          "ASH": 1,
+          "AVGO": 12,
+          "CBE-201211": 3,
+          "CCL": 12,
+          "CI": 10,
+          "DUK": 5,
+          "ESRX-201812": 1,
+          "FOSL": 3,
+          "HPQ": 2,
+          "LLL": 1,
+          "MDT": 12,
+          "MRO": 6,
+          "NE-202102": 2,
+          "ORLY": 11,
+          "PNR": 12,
+          "PRGO": 12,
+          "THC": 2,
+          "TPR": 12,
+          "WEC": 2,
+          "XRAY": 2,
+          "XRX": 2
+        },
+        "issue_title_equal_to_issuer_name": 85195,
+        "explicit_share_class_field": false
+      },
+      "S02.2": {
+        "monthly_dates": 312,
+        "spy_dates": 311,
+        "alternate_cohort_dates": 1,
+        "dates_with_at_least_200_admitted_issues": 248,
+        "minimum_early_admissions": 4,
+        "early_dates_with_at_least_200_admitted_issues": 8,
+        "development_outcomes": {
+          "observed_archive_proxy": 63627,
+          "unknown": 521,
+          "right_censored": 418
+        },
+        "unknown_outcomes_by_status": {
+          "invalid_quote_or_source": 167,
+          "missing_or_invalid_path_close": 162,
+          "missing_endpoint_quote": 120,
+          "dated_conflict_public_by_assumed_cutoff": 51,
+          "flagged_nontrade": 8,
+          "known_conflicting_13f_identity_at_horizon": 6,
+          "primary_terminal_rights_unvalued": 6,
+          "missing_interior_quote": 1
+        },
+        "reserved_admission_only_rows": 20669
+      },
+      "S02.3": {
+        "first_historical_bar_versions_verified": 0,
+        "development_quote_receipt_rows": 64566,
+        "signal_policy": "Retain every selected development key. Observe only an exact next monthly close inside development under the documented archive and event rules; missing is unknown and December 2021 is right-censored. Dates 2022-2025 have only admission coverage."
+      }
+    }
+  },
+  "scope": {
+    "admission_rows_replaced": 0,
+    "feature_rows_replaced": 13,
+    "label_rows_replaced": 1,
+    "nominal_prices_or_cash_events_replaced": 0,
+    "feature_rows_with_unchanged_values": 64553,
+    "label_rows_with_unchanged_values": 64565
+  },
+  "input_hashes": {
+    "research/data_foundation/s02/run.json": "c4eefc6c068028605bb978df22e7433fed63c770dd0f24e7586a5fbb19e42815",
+    "research/data_foundation/s02_daily/manifest.json": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+    "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+    "research/s04_evidence_r4/aon/analytical_check.json": "64f7ea62ef34c7a2ff1a95e9a913605452ef1991fca99ed31ee097d9649dded9",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    "research/s02_aon_overlay/protocol.json": "28b6e7fa317911d1f3d643f19642f37c0a7fd31201c99c07b9e3c124966d86c9",
+    "research/data_foundation/s02/admissions.parquet": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+    "research/data_foundation/s02/price_features.parquet": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+    "research/data_foundation/s02/development_outcomes.parquet": "9a15666bc49496c456cfdc9f9a80290817f9273096fad1f185dcde26a82ff7da",
+    "research/data_foundation/s02/coverage_by_month.csv": "8f49d0a5b3d19ca406beef4b25864d6228066cc38796d8670a05125129733190",
+    "research/data_foundation/s02/development_quote_receipts.parquet": "fe245ee762f0196e30c1b6ea22cd4254a02b8701bd0fb9035463e209af8a8748",
+    "research/data_foundation/s02_daily/development_warmup_closes.parquet": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+    "research/data_foundation/s02_daily/development_signal_windows.parquet": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4"
+  },
+  "code_version_or_hash": "5da70a0dd16c51459b1b4d15fc5a727039ab271a65eb7b16ee71db173d08647e",
+  "outputs": {
+    "research/s02_aon_overlay/price_features_overlay.parquet": "0d16627f05cd7d44a64d83991f37fa0ba7c22986d053f029c6995903ab79572f",
+    "research/s02_aon_overlay/development_outcomes_overlay.parquet": "5890e8abc7a0a98b90ce3463b6ab160ab3a8f062cccd70eb239218360b0b1968"
+  }
+}

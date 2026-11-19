@@ -1,0 +1,732 @@
+{
+  "run_id": "s04-joint-2020-conditional-close-r5",
+  "stage": "development",
+  "protocol_id": "s04-joint-2020-conditional-close-r5",
+  "reason_for_run": "Check one joint nominal ledger for stocks, SHY and IEF at 3 bp per trade, with exact independent reconciliation across the 2020 common calendar.",
+  "configuration": {
+    "id": "s04-joint-2020-conditional-close-r5",
+    "reason_for_run": "Check one joint nominal ledger for stocks, SHY and IEF at 3 bp per trade, with exact independent reconciliation across the 2020 common calendar.",
+    "first_session": "2019-12-31",
+    "last_session": "2020-12-31",
+    "last_signal": "2020-11-30",
+    "development_end": "2021-12-31",
+    "initial_capital_usd": "100000",
+    "commission_bps_per_side": "3",
+    "limit_band": "0.05",
+    "cash_interest_rate": "0",
+    "stock_controls": {
+      "equal_weight_20_low_volatility": 20,
+      "equal_weight_30_identifier": 30
+    },
+    "stock_target": "0.30",
+    "fund_target": "0.10",
+    "fund_controls": [
+      "cash",
+      "SHY",
+      "IEF"
+    ],
+    "standalone_controls": [
+      "cash",
+      "SHY",
+      "IEF"
+    ],
+    "variants": "Nine fixed cases: both S04 r4 stock rules crossed with cash alone, SHY or IEF as reserve; cash-only and each fund-only control at the same fund target.",
+    "decision": "Month-end orders using previous-close prices, current NAV and settled cash. Whole shares and cent-rounded directional limits. Equal stock allocations within the stock sleeve. Joint buy orders scale once against existing settled cash and worst-case limits. No proceeds from sales on the trade session, no pending distributions used for orders.",
+    "accounting": "Pinned r4 conditional stock replay and pinned 2020 fund evidence. Distributions accrue to pre-trade holdings on ex-date and are released after trading on the declared payable session. Record sale proceeds in NAV and withhold them from buying power until the modeled release. No taxes, cash accrual, fund-expense adjustment or terminal liquidation.",
+    "sensitivity": "Repeat all IEF cases with the alternate nominal mark on 2020-07-09. Repeat both joint cases for each fund with a 20% higher first execution quote, retaining the first submitted orders. Preserve original runs and all documented stops.",
+    "acceptance": "A full case reaches 2020-12-31 with all 254 calendar marks. Independently reconstruct dated eligibility ordering, orders, fills, fees, settled cash, dividends, shares, and daily NAV. Replay standalones against unchanged stock-only/fund-only entry points. Report any stopped cases and avoid treating a conditional fill as strict historical execution.",
+    "seed": null
+  },
+  "seed": null,
+  "data_period": [
+    "2019-12-31",
+    "2020-12-31"
+  ],
+  "fit_label_cutoff": null,
+  "inputs": [
+    {
+      "path": "research/s04_close_acceptance/protocol.json",
+      "sha256": "b6064277333d4844b2fbb44c68f90ec5c887c3ecd4af610562f74159a57fc94c",
+      "bytes": 2143
+    },
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/sources/cta_summary_all_rows.csv.gz",
+      "sha256": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+      "bytes": 1133466
+    },
+    {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    },
+    {
+      "path": "research/s04_next/trade_dates.csv",
+      "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+      "bytes": 183809
+    },
+    {
+      "path": "research/s04_close_acceptance/status/known_execution_halts.csv",
+      "sha256": "30b7487cad2e5d5a725108413afaa14edbe58a55293a8198820babaf28f4ed09",
+      "bytes": 42
+    },
+    {
+      "path": "research/s04_close_acceptance/status/daily_volume_matches.csv.gz",
+      "sha256": "f316ddafdbb583e61fe51a73094d5e33f929d644dfea6fc1faaf30e4ee9b1d9e",
+      "bytes": 455117
+    },
+    {
+      "path": "research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv",
+      "sha256": "5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12",
+      "bytes": 2418
+    },
+    {
+      "path": "research/s04_close_acceptance/dividend_corrections.parquet",
+      "sha256": "5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027",
+      "bytes": 11502
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/s04_evidence_r3/replay.json",
+      "sha256": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+      "bytes": 70903
+    },
+    {
+      "path": "research/s04_evidence_r4/protocol.json",
+      "sha256": "2a218467c35286c707be59a759223af09201108431b62349be8968d7cafef149",
+      "bytes": 1527
+    },
+    {
+      "path": "research/s04_evidence_r4/replay.json",
+      "sha256": "8df3106c2b9747e6955941eb653e14b599982d354d009dd13a6da81ce68f20a8",
+      "bytes": 62047
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    },
+    {
+      "path": "research/s04_evidence_r4/aph/carried_marks.csv",
+      "sha256": "bb6d59879fd158b4e72def68521758a6cfa6142e2bea5fefc0c7e167e522f2a2",
+      "bytes": 6721
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_marks.csv",
+      "sha256": "a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2",
+      "bytes": 1898948
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_events.csv",
+      "sha256": "0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e",
+      "bytes": 21079
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/exit_execution.csv",
+      "sha256": "0e0c10adff78f8b56653c254d948b3d2f26aab14a9155aa9bb807ab96171b085",
+      "bytes": 157065
+    },
+    {
+      "path": "research/s04_cash_continuity/split_terms.csv",
+      "sha256": "c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508",
+      "bytes": 956
+    },
+    {
+      "path": "research/s04_cash_continuity/cash_overlay.csv",
+      "sha256": "8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba",
+      "bytes": 60403
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/cash_overlay.csv",
+      "sha256": "9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6",
+      "bytes": 16078
+    },
+    {
+      "path": "research/s04_evidence_r3/market/xel_mark_overlay.csv",
+      "sha256": "9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5",
+      "bytes": 377
+    },
+    {
+      "path": "research/data_foundation/s04/protocol.json",
+      "sha256": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+      "bytes": 3029
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/data_foundation/s04/primary_event_terms.csv",
+      "sha256": "6fbab6b06f903fcd432443472d27be5d2226812d86f48ae460986dc951fa22c4",
+      "bytes": 3035
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/quotes_2020.csv",
+      "sha256": "108ea3b1132abe0a4b80c29ac1065b68c5e260755abad4de27154362b8134f6b",
+      "bytes": 122471
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/distributions.csv",
+      "sha256": "314cc700e6adc20701efb6cc2783495a91861007afe21c33db2cb5ee17ff5c1f",
+      "bytes": 18374
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/manifest.json",
+      "sha256": "93d6bd9b45b19fdc98df1ac80c230938e74f83db52efef5b46b07f181cf4cffa",
+      "bytes": 5838
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/control_replay_2020.json",
+      "sha256": "8309d0f9b60dc984434e8de7d2dff86ad86796289e2f38f894bb3800c874163a",
+      "bytes": 3855
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5.py",
+      "sha256": "29590f7e11b43286393fe8061c3562cef0b2fcff700e2967d7c646cd2020b40b",
+      "bytes": 14271
+    },
+    {
+      "path": "tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+      "bytes": 20063
+    },
+    {
+      "path": "integration/corporate_events_i1.py",
+      "sha256": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+      "bytes": 36345
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5_verify.py",
+      "sha256": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14",
+      "bytes": 8446
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r4.py",
+      "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+      "bytes": 5360
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_continuity.py",
+      "sha256": "97143a3503f69b2536faa2c4a88730b83fc531edb043395f10ff234e073cff76",
+      "bytes": 11698
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r3.py",
+      "sha256": "81facf036b5d6a9c547df3a39550fa17128de86bc795f71452e95bfd8b6daf48",
+      "bytes": 6224
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+      "bytes": 7433
+    },
+    {
+      "path": "tools/data_foundation/s04_close_paths.py",
+      "sha256": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142",
+      "bytes": 17783
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aph.py",
+      "sha256": "6f71b65dc7f464d5e6a6b414a8d110d737a7c41cd7947484b79768171c04684e",
+      "bytes": 11429
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_fund_controls.py",
+      "sha256": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be",
+      "bytes": 8549
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/s04_joint_2020_r5/daily.csv",
+      "sha256": "21c0b15b6b4559eb889c1b118ed6211216cbf79b0bca40d6778aa95a0dc8a51e",
+      "bytes": 284978
+    },
+    {
+      "path": "research/s04_joint_2020_r5/orders.csv",
+      "sha256": "8ab69eaed47503e6e2afda2d95481163c425ed6a4dd06067bf9feca32844c7ee",
+      "bytes": 103223
+    },
+    {
+      "path": "research/s04_joint_2020_r5/fills.csv",
+      "sha256": "cd1c09a51296ed78e82ce8043ecf115225ec8e97dc88aaf6f5144e44c495ec3c",
+      "bytes": 108692
+    }
+  ],
+  "environment": {
+    "python": "3.10.11",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "full_cases": 9,
+  "strict_execution_certified": false,
+  "reserved_outcomes_read": false,
+  "run_results": {
+    "standalone__cash": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 12,
+        "policy": "standalone__cash",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 0,
+        "refusals": {},
+        "unknown": null,
+        "total_fees_usd": "0",
+        "max_positions": 0,
+        "marks_used_for_nav": 0
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 0,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "100000",
+        "net_return": "0",
+        "maximum_drawdown": "0",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2019-12-31",
+        "traded_notional_usd": "0",
+        "fees_usd": "0",
+        "released_dividend_claims": 0,
+        "gross_distributions_usd": "0",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": false
+    },
+    "standalone__SHY": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 17,
+        "policy": "standalone__SHY",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 5,
+        "refusals": {},
+        "unknown": null,
+        "total_fees_usd": "3.100380",
+        "max_positions": 1,
+        "marks_used_for_nav": 253
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 5,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "100290.880970",
+        "net_return": "0.0029088097",
+        "maximum_drawdown": "0.0006479110474133917253935539880357907956",
+        "drawdown_peak_date": "2020-03-09",
+        "drawdown_trough_date": "2020-03-18",
+        "traded_notional_usd": "10334.60",
+        "fees_usd": "3.100380",
+        "released_dividend_claims": 12,
+        "gross_distributions_usd": "94.201350",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": true
+    },
+    "standalone__IEF": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 21,
+        "policy": "standalone__IEF",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 9,
+        "refusals": {},
+        "unknown": null,
+        "total_fees_usd": "3.453078",
+        "max_positions": 1,
+        "marks_used_for_nav": 253
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 9,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "100915.822286",
+        "net_return": "0.00915822286",
+        "maximum_drawdown": "0.0047821682220681124247999562558947272033",
+        "drawdown_peak_date": "2020-03-09",
+        "drawdown_trough_date": "2020-03-18",
+        "traded_notional_usd": "11510.26",
+        "fees_usd": "3.453078",
+        "released_dividend_claims": 12,
+        "gross_distributions_usd": "108.965364",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": true,
+      "ief_close_sensitivity": {
+        "changed_nav": [
+          [
+            "2020-07-09",
+            "-1.640000"
+          ]
+        ],
+        "orders_and_fills_unchanged": true,
+        "alternate_maximum_drawdown": "0.0047821682220681124247999562558947272033",
+        "terminal_nav_unchanged": true
+      }
+    },
+    "equal_weight_20_low_volatility__cash": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "equal_weight_20_low_volatility__cash",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 231,
+        "refusals": {
+          "outside_presubmitted_limit": 14
+        },
+        "unknown": null,
+        "total_fees_usd": "66.265812",
+        "max_positions": 21,
+        "marks_used_for_nav": 4907
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 231,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "104147.5391880000",
+        "net_return": "0.04147539188",
+        "maximum_drawdown": "0.0658237994924624230909777127647571199354",
+        "drawdown_peak_date": "2020-02-18",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "220886.040000",
+        "fees_usd": "66.2658120000",
+        "released_dividend_claims": 71,
+        "gross_distributions_usd": "723.00500000",
+        "ending_receivables_usd": "37.880000",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": true,
+      "paired_end_session": "2020-12-31",
+      "paired_nav_usd": "104147.5391880000"
+    },
+    "equal_weight_20_low_volatility__SHY": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "equal_weight_20_low_volatility__SHY",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 238,
+        "refusals": {
+          "outside_presubmitted_limit": 14
+        },
+        "unknown": null,
+        "total_fees_usd": "69.714531",
+        "max_positions": 22,
+        "marks_used_for_nav": 5160
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 238,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "104435.5571660000",
+        "net_return": "0.04435557166",
+        "maximum_drawdown": "0.0640958611204328845241210766382172569892",
+        "drawdown_peak_date": "2020-02-18",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "232381.770000",
+        "fees_usd": "69.7145310000",
+        "released_dividend_claims": 83,
+        "gross_distributions_usd": "818.76169700",
+        "ending_receivables_usd": "37.880000",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": false,
+      "first_fund_quote_mutation": {
+        "execution_date": "2020-01-02",
+        "first_decision_unchanged": true,
+        "original_fill_removed": true,
+        "affected_input": "CUSIP.464287457",
+        "price_multiplier": "1.20"
+      },
+      "paired_end_session": "2020-12-31",
+      "paired_nav_usd": "104435.5571660000"
+    },
+    "equal_weight_20_low_volatility__IEF": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "equal_weight_20_low_volatility__IEF",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 229,
+        "refusals": {
+          "outside_presubmitted_limit": 15
+        },
+        "unknown": null,
+        "total_fees_usd": "69.699630",
+        "max_positions": 22,
+        "marks_used_for_nav": 5160
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 229,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "105129.6729010000",
+        "net_return": "0.05129672901",
+        "maximum_drawdown": "0.0600807030655621708641199398858744259407",
+        "drawdown_peak_date": "2020-02-18",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "232332.100000",
+        "fees_usd": "69.6996300000",
+        "released_dividend_claims": 83,
+        "gross_distributions_usd": "840.55253100",
+        "ending_receivables_usd": "37.880000",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": false,
+      "ief_close_sensitivity": {
+        "changed_nav": [
+          [
+            "2020-07-09",
+            "-1.680000"
+          ]
+        ],
+        "orders_and_fills_unchanged": true,
+        "alternate_maximum_drawdown": "0.0600807030655621708641199398858744259407",
+        "terminal_nav_unchanged": true
+      },
+      "first_fund_quote_mutation": {
+        "execution_date": "2020-01-02",
+        "first_decision_unchanged": true,
+        "original_fill_removed": true,
+        "affected_input": "CUSIP.464287440",
+        "price_multiplier": "1.20"
+      },
+      "paired_end_session": "2020-12-31",
+      "paired_nav_usd": "105129.6729010000"
+    },
+    "equal_weight_30_identifier__cash": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "equal_weight_30_identifier__cash",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 210,
+        "refusals": {
+          "outside_presubmitted_limit": 17
+        },
+        "unknown": null,
+        "total_fees_usd": "18.9431790",
+        "max_positions": 30,
+        "marks_used_for_nav": 7293
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 210,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "106066.5668210000",
+        "net_return": "0.06066566821",
+        "maximum_drawdown": "0.1183649171550257409751932682787670849959",
+        "drawdown_peak_date": "2020-02-20",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "63143.930000",
+        "fees_usd": "18.9431790000",
+        "released_dividend_claims": 86,
+        "gross_distributions_usd": "561.9450000",
+        "ending_receivables_usd": "44.5250000",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": true,
+      "paired_end_session": "2020-12-31",
+      "paired_nav_usd": "106066.5668210000"
+    },
+    "equal_weight_30_identifier__SHY": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "equal_weight_30_identifier__SHY",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 225,
+        "refusals": {
+          "outside_presubmitted_limit": 17
+        },
+        "unknown": null,
+        "total_fees_usd": "22.8266910",
+        "max_positions": 31,
+        "marks_used_for_nav": 7546
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 225,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "106357.9258920000",
+        "net_return": "0.06357925892",
+        "maximum_drawdown": "0.1166558745920937372027813401404876908553",
+        "drawdown_peak_date": "2020-02-20",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "76088.970000",
+        "fees_usd": "22.8266910000",
+        "released_dividend_claims": 98,
+        "gross_distributions_usd": "656.3775830",
+        "ending_receivables_usd": "44.5250000",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": false,
+      "first_fund_quote_mutation": {
+        "execution_date": "2020-01-02",
+        "first_decision_unchanged": true,
+        "original_fill_removed": true,
+        "affected_input": "CUSIP.464287457",
+        "price_multiplier": "1.20"
+      },
+      "paired_end_session": "2020-12-31",
+      "paired_nav_usd": "106357.9258920000"
+    },
+    "equal_weight_30_identifier__IEF": {
+      "ledger": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "equal_weight_30_identifier__IEF",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 226,
+        "refusals": {
+          "outside_presubmitted_limit": 17
+        },
+        "unknown": null,
+        "total_fees_usd": "23.2932720",
+        "max_positions": 31,
+        "marks_used_for_nav": 7546
+      },
+      "reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 226,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "107153.5873020000",
+        "net_return": "0.07153587302",
+        "maximum_drawdown": "0.1125944517745429428049288096571750794218",
+        "drawdown_peak_date": "2020-02-20",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "77644.240000",
+        "fees_usd": "23.2932720000",
+        "released_dividend_claims": 98,
+        "gross_distributions_usd": "674.0055740",
+        "ending_receivables_usd": "44.5250000",
+        "ending_unsettled_sales_usd": "0"
+      },
+      "matches_pinned_entry_point": false,
+      "ief_close_sensitivity": {
+        "changed_nav": [
+          [
+            "2020-07-09",
+            "-1.640000"
+          ]
+        ],
+        "orders_and_fills_unchanged": true,
+        "alternate_maximum_drawdown": "0.1125944517745429428049288096571750794218",
+        "terminal_nav_unchanged": true
+      },
+      "first_fund_quote_mutation": {
+        "execution_date": "2020-01-02",
+        "first_decision_unchanged": true,
+        "original_fill_removed": true,
+        "affected_input": "CUSIP.464287440",
+        "price_multiplier": "1.20"
+      },
+      "paired_end_session": "2020-12-31",
+      "paired_nav_usd": "107153.5873020000"
+    }
+  },
+  "started_at": "2026-11-19T14:11:24.942390+00:00",
+  "ended_at": "2026-11-19T14:13:06.049927+00:00"
+}

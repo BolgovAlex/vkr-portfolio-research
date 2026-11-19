@@ -1,0 +1,15 @@
+{
+  "id": "s02-fixed-claim-holder-diagnostic-v1",
+  "development_end": "2021-12-31",
+  "question": "What is the conditional gross holding-period return for two fixed nominal cash claims after the last regular close?",
+  "keys": [
+    ["2019-06-28", "CUSIP.756577102", "RHT"],
+    ["2020-12-31", "CUSIP.886547108", "TIF"]
+  ],
+  "source": "tiingo",
+  "rule": "Verify the complete same-source adjusted path through the last regular trading day and match the official CTA last nominal Close. Multiply the archived gross return by the fixed cash claim divided by that Close. Keep the claim fixed through horizon end and exclude interest, reinvestment, taxes and costs.",
+  "require_no_interim_cash_or_splits": true,
+  "scope": "Diagnostic economic valuation only. Preserve every existing admission, label, mask and broker state. No model-training or execution input.",
+  "tolerance_absolute": 1e-12,
+  "seed": null
+}

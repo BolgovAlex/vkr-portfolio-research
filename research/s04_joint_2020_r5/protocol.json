@@ -1,0 +1,23 @@
+{
+  "id": "s04-joint-2020-conditional-close-r5",
+  "reason_for_run": "Check one joint nominal ledger for stocks, SHY and IEF at 3 bp per trade, with exact independent reconciliation across the 2020 common calendar.",
+  "first_session": "2019-12-31",
+  "last_session": "2020-12-31",
+  "last_signal": "2020-11-30",
+  "development_end": "2021-12-31",
+  "initial_capital_usd": "100000",
+  "commission_bps_per_side": "3",
+  "limit_band": "0.05",
+  "cash_interest_rate": "0",
+  "stock_controls": {"equal_weight_20_low_volatility": 20, "equal_weight_30_identifier": 30},
+  "stock_target": "0.30",
+  "fund_target": "0.10",
+  "fund_controls": ["cash", "SHY", "IEF"],
+  "standalone_controls": ["cash", "SHY", "IEF"],
+  "variants": "Nine fixed cases: both S04 r4 stock rules crossed with cash alone, SHY or IEF as reserve; cash-only and each fund-only control at the same fund target.",
+  "decision": "Month-end orders using previous-close prices, current NAV and settled cash. Whole shares and cent-rounded directional limits. Equal stock allocations within the stock sleeve. Joint buy orders scale once against existing settled cash and worst-case limits. No proceeds from sales on the trade session, no pending distributions used for orders.",
+  "accounting": "Pinned r4 conditional stock replay and pinned 2020 fund evidence. Distributions accrue to pre-trade holdings on ex-date and are released after trading on the declared payable session. Record sale proceeds in NAV and withhold them from buying power until the modeled release. No taxes, cash accrual, fund-expense adjustment or terminal liquidation.",
+  "sensitivity": "Repeat all IEF cases with the alternate nominal mark on 2020-07-09. Repeat both joint cases for each fund with a 20% higher first execution quote, retaining the first submitted orders. Preserve original runs and all documented stops.",
+  "acceptance": "A full case reaches 2020-12-31 with all 254 calendar marks. Independently reconstruct dated eligibility ordering, orders, fills, fees, settled cash, dividends, shares, and daily NAV. Replay standalones against unchanged stock-only/fund-only entry points. Report any stopped cases and avoid treating a conditional fill as strict historical execution.",
+  "seed": null
+}

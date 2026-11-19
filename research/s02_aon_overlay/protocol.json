@@ -1,0 +1,21 @@
+{
+  "id": "s02-continuous-analytical-panel-r1-aon-v1",
+  "parent_release": "s02-continuous-analytical-panel-r1",
+  "stage": "development",
+  "question": "Does removal of the superseded AON adjustment repair only the affected analytical inputs on the frozen S02 snapshot?",
+  "security_id": "CUSIP.G0408V102",
+  "provider_ticker": "AON",
+  "provider_source": "yahoo",
+  "development_end": "2021-12-31",
+  "warmup_sessions": 253,
+  "fixture_window_first_signal": "2018-07-31",
+  "fixture_window_last_signal": "2019-07-31",
+  "fixture_window_count": 13,
+  "fixture_label": ["2018-06-29", "2018-07-31"],
+  "relative_return_rule": "For a slice containing both adjacent sessions July 30 and July 31, 2018, multiply the earlier adjusted levels by the evidenced factor only when the information clock admits the issuer correction and the July 31 bar. Use the same issue, alias and source throughout. Preserve intervals on either side and the actual August adjustment.",
+  "signal_and_label_clocks": "Use signal_at_utc for the feature window, available_at_utc for the completed label. A repaired label retains its timestamp, and model training still requires the timestamp to precede the fit cutoff.",
+  "unchanged_data": "Admission, coverage, labels and metadata outside the exact rows, archived prices, nominal execution, corporate cash ledger, reserved 2022-2025.",
+  "budget": "One evidence-based factor on one issue; no tuning, model fit, portfolio replay or comparison by return.",
+  "tolerance_absolute": 1e-12,
+  "seed": null
+}

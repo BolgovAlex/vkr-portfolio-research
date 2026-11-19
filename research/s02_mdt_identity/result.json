@@ -1,0 +1,91 @@
+{
+  "ticker": "MDT",
+  "old": "CUSIP.585055106",
+  "successor": "CUSIP.G5960L103",
+  "successor_listing": "2015-01-27",
+  "old_listing_ended_before_this_signal_clock": "2015-01-28T00:00:00+00:00",
+  "conversion_ratio": "1:1",
+  "quarantined_old_admission_rows": 19,
+  "first_quarantine_date": "2015-01-30",
+  "last_quarantine_date": "2016-07-29",
+  "reviewed_successor_windows": [
+    {
+      "signal": "2016-08-31",
+      "first_session": "2015-09-01"
+    },
+    {
+      "signal": "2016-09-30",
+      "first_session": "2015-10-01"
+    },
+    {
+      "signal": "2016-10-31",
+      "first_session": "2015-10-30"
+    },
+    {
+      "signal": "2016-11-30",
+      "first_session": "2015-12-01"
+    },
+    {
+      "signal": "2016-12-30",
+      "first_session": "2015-12-31"
+    },
+    {
+      "signal": "2017-01-31",
+      "first_session": "2016-02-01"
+    },
+    {
+      "signal": "2017-02-28",
+      "first_session": "2016-02-29"
+    },
+    {
+      "signal": "2017-03-31",
+      "first_session": "2016-04-01"
+    },
+    {
+      "signal": "2017-04-28",
+      "first_session": "2016-04-28"
+    },
+    {
+      "signal": "2017-05-31",
+      "first_session": "2016-05-31"
+    },
+    {
+      "signal": "2017-06-30",
+      "first_session": "2016-06-30"
+    },
+    {
+      "signal": "2017-07-31",
+      "first_session": "2016-07-29"
+    }
+  ],
+  "release_rows_changed": 0,
+  "automatic_membership_rekey_admitted": false,
+  "sources": {
+    "completed_exchange": "https://www.sec.gov/Archives/edgar/data/64670/000119312515020704/d860001d8k.htm",
+    "filed_date_receipt": "https://www.sec.gov/Archives/edgar/data/64670/000119312515020704/0001193125-15-020704-index.htm",
+    "first_new_listing": "https://www.sec.gov/Archives/edgar/data/1613103/000119312515021837/d859367dex991.htm",
+    "successor_cusip": "https://www.sec.gov/Archives/edgar/data/902219/000090221916000911/SEC13G_Filing.htm"
+  },
+  "inputs": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_signal_windows.parquet",
+      "sha256": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "bytes": 89489
+    }
+  ],
+  "output": {
+    "path": "research/s02_mdt_identity/quarantine_keys.csv",
+    "sha256": "eaf60804a739cc3d66b2e11587aedbe654f19b61f9c5781cb43a2334207f794a",
+    "bytes": 3669
+  },
+  "code": {
+    "path": "tools/data_foundation/s02_mdt_identity.py",
+    "sha256": "8fb9008c17919bfe02ba6c5777c07cbb78fdba87724df23100fc62330b95055c",
+    "bytes": 3509
+  }
+}
