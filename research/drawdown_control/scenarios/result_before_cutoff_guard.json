@@ -1,0 +1,999 @@
+{
+  "run_id": "s08-drawdown-static-scenarios-r1",
+  "status": "completed",
+  "question_id": "S08",
+  "reason_for_run": "Measure simulated maximum drawdown and select a fixed equity and Treasury allocation under a prospective probability budget using only a single completed development anchor.",
+  "stage": "development",
+  "protocol_id": "s08-drawdown-static-scenarios-r1",
+  "data_period": {
+    "first_close": "2020-01-02",
+    "first_return": "2020-01-03",
+    "last_return": "2020-12-31",
+    "joint_returns": 252
+  },
+  "fit_label_cutoff": "2020-12-31",
+  "configuration": {
+    "id": "s08-drawdown-static-scenarios-r1",
+    "stage": "development",
+    "reason_for_run": "Measure simulated maximum drawdown and select a fixed equity and Treasury allocation under a prospective probability budget using only a single completed development anchor.",
+    "declared_before_results_at": "2026-11-19T16:21:12+03:00",
+    "signal_date": "2020-12-31",
+    "target_commit": "73bbf4048bcf7a166ff6104f082b924172bd04b6",
+    "equity_targets": "Read only the 2020-12-31 target and signal rows from the frozen S07 outputs and check both output hashes, 40 distinct issues, and strict forecast chronology. Replace numerical weights at or below 1e-12 by zero and renormalize each positive long-only equity sleeve. Preserve security ID and source ticker and verify exact S02 daily windows at the anchor. No later anchor and no additional optimization of within-equity weights.",
+    "methods": [
+      "kelly",
+      "markowitz"
+    ],
+    "equity_fractions": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "defensive_arms": [
+      "cash",
+      "SHY",
+      "IEF"
+    ],
+    "treasury_fraction": 0.1,
+    "cash_only_comparator": true,
+    "arm_account": "All start with 1 USD of cash. Each Treasury arm uses 10 percentage points from cash at unchanged equity exposure. French daily RF in fraction units accrues to cash held. Official iShares NAV including ex-date distributions supplies SHY and IEF analytical total-return proxies. Equities use the S02 archival total-return proxy. All named inputs must match the calendar on every modeled return date. Missing coverage fails the run.",
+    "daily_lookback_returns": 252,
+    "block_sessions": 21,
+    "path_sessions": 252,
+    "sampling": "Take all overlapping chronological 21-return blocks from the common 252-return window ending on the signal. Equal start probabilities with replacement for each of twelve blocks. Same chronological daily vectors and same sampled block indices per path across all arms of a sample. Use NumPy PCG64 with independent fixed seeds for the selection and validation draws.",
+    "draws_per_sample": 2048,
+    "selection_seed": 108081,
+    "validation_seed": 108082,
+    "fee_bps_per_side": 3,
+    "rebalancing": "Buy at the simulation origin and restore each fixed target every 21 returns, before the next block begins. Exact continuous target weights apply to post-fee NAV. Solve self-financing from actual drifted holdings with a proportional charge on both sides for every non-cash traded dollar. Fractional holdings, no spread, price lag, taxes, fund fee added separately, or terminal liquidation. Mark the initial capital, daily closes and each immediate post-charge NAV. No model refresh or simulated information-driven policy changes.",
+    "drawdown_limits": [
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "max_exceedance_probability": 0.1,
+    "confidence": 0.95,
+    "tail_probability": 0.05,
+    "metrics": "Strict exceedance for positive MDD magnitude max(1 - NAV/running peak). One-sided exact pointwise Clopper-Pearson upper bound for each count conditional on the empirical generator. MDD95 is the inverted empirical CDF. CED95 is the integral average of the worst 5% of MDD, using a fractional observation at the tail boundary. Terminal VaR95 equals 1 minus the inverted empirical 5th percentile of ending NAV and is allowed to be negative. Mean log growth uses log terminal NAV over 252 sessions. Pair differences of mean log growth and risk are on common paths.",
+    "selection": "For each limit, maximize the mean terminal log growth among all 19 arms including cash-only with selection CP upper bound at most 10%. Sort tied identifiers lexicographically. Simulate the distinct selected arms only on the validation sample. Approve each limit only if the selected arm's validation upper bound is at most 10%. No reselection or substitution after observing validation. A missing selection or failed validation leaves that limit without an approved policy. The bounds do not give simultaneous coverage across limits.",
+    "attempt_budget": "One frozen grid, one selection sample and one validation sample. Reproduction reuses the same seeds and records the same outcomes. Save candidate metrics, selected metrics, and checks on input provenance and bookkeeping.",
+    "limitations": "Single retrospective window centered on the 2020 regime, static weights and fixed 21-session rebalancing. Reused historical blocks and artificial block joins. Conditional Monte Carlo precision rather than historical generalization. Adjusted equity closes and fund NAV are analytical proxies. No claim on executions, tax, inflation, costs beyond commission, future protection or adaptive annual VaR.",
+    "reserved_outcomes_read": false
+  },
+  "seed": {
+    "selection": 108081,
+    "validation": 108082
+  },
+  "started_at": "2026-11-19T13:24:59.970822+00:00",
+  "ended_at": "2026-11-19T13:25:00.688869+00:00",
+  "outputs": [
+    "research/drawdown_control/scenarios/result.json"
+  ],
+  "errors": [],
+  "reserved_outcomes_read": false,
+  "source": {
+    "market_dates": {
+      "first_close": "2020-01-02",
+      "first_return": "2020-01-03",
+      "last_return": "2020-12-31",
+      "joint_returns": 252
+    },
+    "signal_at_utc": "2020-12-31T23:00:00+00:00",
+    "last_forecast_month_end": "2020-11-30",
+    "frozen_equity_candidate_count": 40,
+    "sleeves": {
+      "kelly": {
+        "original_equity_weight_sum_after_zero_cleanup": 0.7199999999999975,
+        "relative_weights": [
+          {
+            "security_id": "CUSIP.030420103",
+            "provider_ticker": "AWK",
+            "weight": 0.12500000000000017
+          },
+          {
+            "security_id": "CUSIP.22160K105",
+            "provider_ticker": "COST",
+            "weight": 0.12500000000000042
+          },
+          {
+            "security_id": "CUSIP.256677105",
+            "provider_ticker": "DG",
+            "weight": 0.12500000000000017
+          },
+          {
+            "security_id": "CUSIP.370334104",
+            "provider_ticker": "GIS",
+            "weight": 0.12499999999999917
+          },
+          {
+            "security_id": "CUSIP.65339F101",
+            "provider_ticker": "NEE",
+            "weight": 0.12499999999999986
+          },
+          {
+            "security_id": "CUSIP.87612E106",
+            "provider_ticker": "TGT",
+            "weight": 0.12500000000000003
+          },
+          {
+            "security_id": "CUSIP.886547108",
+            "provider_ticker": "TIF",
+            "weight": 0.12500000000000017
+          },
+          {
+            "security_id": "CUSIP.931142103",
+            "provider_ticker": "WMT",
+            "weight": 0.12500000000000003
+          }
+        ]
+      },
+      "markowitz": {
+        "original_equity_weight_sum_after_zero_cleanup": 0.7200000000000002,
+        "relative_weights": [
+          {
+            "security_id": "CUSIP.030420103",
+            "provider_ticker": "AWK",
+            "weight": 0.12499999999999996
+          },
+          {
+            "security_id": "CUSIP.22160K105",
+            "provider_ticker": "COST",
+            "weight": 0.12499999999999996
+          },
+          {
+            "security_id": "CUSIP.256677105",
+            "provider_ticker": "DG",
+            "weight": 0.12499999999999996
+          },
+          {
+            "security_id": "CUSIP.363576109",
+            "provider_ticker": "AJG",
+            "weight": 0.06643520481508235
+          },
+          {
+            "security_id": "CUSIP.370334104",
+            "provider_ticker": "GIS",
+            "weight": 0.12499999999999996
+          },
+          {
+            "security_id": "CUSIP.742718109",
+            "provider_ticker": "PG",
+            "weight": 0.058564795184917764
+          },
+          {
+            "security_id": "CUSIP.87612E106",
+            "provider_ticker": "TGT",
+            "weight": 0.12499999999999996
+          },
+          {
+            "security_id": "CUSIP.886547108",
+            "provider_ticker": "TIF",
+            "weight": 0.12499999999999996
+          },
+          {
+            "security_id": "CUSIP.931142103",
+            "provider_ticker": "WMT",
+            "weight": 0.12499999999999996
+          }
+        ]
+      }
+    }
+  },
+  "input_hashes": {
+    "research/partial_rebalance/result.json": "4cdcfc417abb844025e62bf5a60db842e6203e4631fb5344262d9658e1ea023e",
+    "research/partial_rebalance/targets.csv": "13cb7e4cc5fee2d3d213fefd4176291a525e2ea852f2d974207891f70047b016",
+    "research/partial_rebalance/signals.csv": "b4fe7d7fe93e6684521cdebe3695f04613fcf4dd489543ace56736fb8256f0eb",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "research/data_foundation/s02_daily/manifest.json": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+    "research/data_foundation/s02_daily/development_warmup_closes.parquet": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+    "research/data_foundation/s02_daily/development_signal_windows.parquet": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+    "research/drawdown_control/inputs/defensive_funds.csv": "21addd2769d61d268778cea0e1338e10b9c257a57b9263189467aa71b5c66c4a",
+    "research/drawdown_control/inputs/defensive_funds_manifest.json": "e348d56f9246d22c943c2d15807f4c5b0f901b2c3e5c8cd72d38dbc3bb6ebf28",
+    "research/drawdown_control/scenarios/protocol.json": "9bdd104d2a00d111f1c66341edfbf82b2adda09452cd42776e693fb25e22ee82"
+  },
+  "code_hashes": {
+    "tools/s08/drawdown_pilot.py": "8b84c8eb955b67ab83a51d1a80a3820b05a8431b3aa551a234285f7251409f1a",
+    "tools/s08/risk.py": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd"
+  },
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "pyarrow": "21.0.0"
+  },
+  "randomization": {
+    "possible_overlapping_block_starts": 232,
+    "blocks_per_path": 12,
+    "selection_int32_le_sha256": "8aca7eb3845b979defade4f9869328ac86be58d21442723c4c4b1653352ff7db",
+    "validation_int32_le_sha256": "26174bdcfe5c181ad0fc66f3c3c79c001320bab5cba4977e16a2a7f9e6b16cf6"
+  },
+  "metrics": {
+    "selection": {
+      "cash_only": {
+        "n_paths": 2048,
+        "mdd95": 0.0,
+        "ced95": 0.0,
+        "terminal_var95": -0.0011005501650327432,
+        "mean_log_growth": 0.005550699032172339,
+        "mean_annual_turnover": 0.0,
+        "mean_total_fees_per_initial_usd": 0.0,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "10%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "kelly_30%_cash": {
+        "n_paths": 2048,
+        "mdd95": 0.07938942974522545,
+        "ced95": 0.09190844103502854,
+        "terminal_var95": 0.007536250789258903,
+        "mean_log_growth": 0.08044497099599938,
+        "mean_annual_turnover": 0.45341820392747534,
+        "mean_total_fees_per_initial_usd": 0.00013801820234811933,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 687,
+            "p": 0.33544921875,
+            "cp_upper_95": 0.3530214513320708
+          },
+          "10%": {
+            "count": 21,
+            "p": 0.01025390625,
+            "cp_upper_95": 0.014732500823241377
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "kelly_30%_SHY": {
+        "n_paths": 2048,
+        "mdd95": 0.07713148921514845,
+        "ced95": 0.08878103636111496,
+        "terminal_var95": 0.0034516492628232642,
+        "mean_log_growth": 0.08290937145783255,
+        "mean_annual_turnover": 0.5681241689396264,
+        "mean_total_fees_per_initial_usd": 0.00017268424248267949,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 619,
+            "p": 0.30224609375,
+            "cp_upper_95": 0.31938469898097005
+          },
+          "10%": {
+            "count": 13,
+            "p": 0.00634765625,
+            "cp_upper_95": 0.010073176429977874
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "kelly_30%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.07175123428724228,
+        "ced95": 0.08349326319718858,
+        "terminal_var95": -0.003840191656449443,
+        "mean_log_growth": 0.08863329904903962,
+        "mean_annual_turnover": 0.5728991457597596,
+        "mean_total_fees_per_initial_usd": 0.00017431030811459574,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 524,
+            "p": 0.255859375,
+            "cp_upper_95": 0.2722164437063112
+          },
+          "10%": {
+            "count": 7,
+            "p": 0.00341796875,
+            "cp_upper_95": 0.006410343324056294
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "kelly_50%_cash": {
+        "n_paths": 2048,
+        "mdd95": 0.13290557124445257,
+        "ced95": 0.15309753608995272,
+        "terminal_var95": 0.019481893881652113,
+        "mean_log_growth": 0.12861115577916304,
+        "mean_annual_turnover": 0.7338593376827548,
+        "mean_total_fees_per_initial_usd": 0.00022507089954728352,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1654,
+            "p": 0.8076171875,
+            "cp_upper_95": 0.8218558842142487
+          },
+          "10%": {
+            "count": 339,
+            "p": 0.16552734375,
+            "cp_upper_95": 0.17963304857563173
+          },
+          "15%": {
+            "count": 50,
+            "p": 0.0244140625,
+            "cp_upper_95": 0.030801279124317255
+          },
+          "20%": {
+            "count": 2,
+            "p": 0.0009765625,
+            "cp_upper_95": 0.003070895501509805
+          }
+        }
+      },
+      "kelly_50%_SHY": {
+        "n_paths": 2048,
+        "mdd95": 0.1303111673222077,
+        "ced95": 0.15003788364224854,
+        "terminal_var95": 0.015171618024835909,
+        "mean_log_growth": 0.1310929465733091,
+        "mean_annual_turnover": 0.857354168465012,
+        "mean_total_fees_per_initial_usd": 0.0002627272405953223,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1644,
+            "p": 0.802734375,
+            "cp_upper_95": 0.8171149352895902
+          },
+          "10%": {
+            "count": 309,
+            "p": 0.15087890625,
+            "cp_upper_95": 0.16450228772248265
+          },
+          "15%": {
+            "count": 43,
+            "p": 0.02099609375,
+            "cp_upper_95": 0.02699217432762557
+          },
+          "20%": {
+            "count": 2,
+            "p": 0.0009765625,
+            "cp_upper_95": 0.003070895501509805
+          }
+        }
+      },
+      "kelly_50%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.12472821953770741,
+        "ced95": 0.1445384685503173,
+        "terminal_var95": 0.008610664196662787,
+        "mean_log_growth": 0.13683983536621602,
+        "mean_annual_turnover": 0.8610890036686403,
+        "mean_total_fees_per_initial_usd": 0.0002641127363793926,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1624,
+            "p": 0.79296875,
+            "cp_upper_95": 0.8076228155531102
+          },
+          "10%": {
+            "count": 267,
+            "p": 0.13037109375,
+            "cp_upper_95": 0.14324663596088907
+          },
+          "15%": {
+            "count": 32,
+            "p": 0.015625,
+            "cp_upper_95": 0.0209311462222368
+          },
+          "20%": {
+            "count": 1,
+            "p": 0.00048828125,
+            "cp_upper_95": 0.002314223971154448
+          }
+        }
+      },
+      "kelly_70%_cash": {
+        "n_paths": 2048,
+        "mdd95": 0.18488644955687938,
+        "ced95": 0.21164138813628497,
+        "terminal_var95": 0.03294152184426369,
+        "mean_log_growth": 0.17538313272678932,
+        "mean_annual_turnover": 1.0080756479390085,
+        "mean_total_fees_per_initial_usd": 0.00031138190367895416,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1885,
+            "p": 0.92041015625,
+            "cp_upper_95": 0.9300409515958628
+          },
+          "10%": {
+            "count": 1353,
+            "p": 0.66064453125,
+            "cp_upper_95": 0.6779203196230533
+          },
+          "15%": {
+            "count": 257,
+            "p": 0.12548828125,
+            "cp_upper_95": 0.1381717493659295
+          },
+          "20%": {
+            "count": 66,
+            "p": 0.0322265625,
+            "cp_upper_95": 0.03940889260503943
+          }
+        }
+      },
+      "kelly_70%_SHY": {
+        "n_paths": 2048,
+        "mdd95": 0.18196385249950497,
+        "ced95": 0.208650226682224,
+        "terminal_var95": 0.029721621525686248,
+        "mean_log_growth": 0.17788385831184222,
+        "mean_annual_turnover": 1.1402201480695398,
+        "mean_total_fees_per_initial_usd": 0.00035214244144408555,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1885,
+            "p": 0.92041015625,
+            "cp_upper_95": 0.9300409515958628
+          },
+          "10%": {
+            "count": 1290,
+            "p": 0.6298828125,
+            "cp_upper_95": 0.6475306351652619
+          },
+          "15%": {
+            "count": 243,
+            "p": 0.11865234375,
+            "cp_upper_95": 0.13105686813820544
+          },
+          "20%": {
+            "count": 59,
+            "p": 0.02880859375,
+            "cp_upper_95": 0.03565768691313635
+          }
+        }
+      },
+      "kelly_70%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.17619878035200542,
+        "ced95": 0.2032447003908144,
+        "terminal_var95": 0.021569670898137883,
+        "mean_log_growth": 0.18365711274097218,
+        "mean_annual_turnover": 1.1436621193381553,
+        "mean_total_fees_per_initial_usd": 0.0003535206440043317,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1883,
+            "p": 0.91943359375,
+            "cp_upper_95": 0.9291203444921692
+          },
+          "10%": {
+            "count": 1256,
+            "p": 0.61328125,
+            "cp_upper_95": 0.6310978507966167
+          },
+          "15%": {
+            "count": 215,
+            "p": 0.10498046875,
+            "cp_upper_95": 0.11678857403404504
+          },
+          "20%": {
+            "count": 47,
+            "p": 0.02294921875,
+            "cp_upper_95": 0.029172631439209118
+          }
+        }
+      },
+      "markowitz_30%_cash": {
+        "n_paths": 2048,
+        "mdd95": 0.07564101472175833,
+        "ced95": 0.0875446498081154,
+        "terminal_var95": 0.003856675756097272,
+        "mean_log_growth": 0.08056208979430024,
+        "mean_annual_turnover": 0.45330003493137105,
+        "mean_total_fees_per_initial_usd": 0.00013795707445322724,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 545,
+            "p": 0.26611328125,
+            "cp_upper_95": 0.28266202989558314
+          },
+          "10%": {
+            "count": 13,
+            "p": 0.00634765625,
+            "cp_upper_95": 0.010073176429977874
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "markowitz_30%_SHY": {
+        "n_paths": 2048,
+        "mdd95": 0.07255479637369922,
+        "ced95": 0.08431166611685031,
+        "terminal_var95": -0.0003682071642348017,
+        "mean_log_growth": 0.08302704040776693,
+        "mean_annual_turnover": 0.5675246065464723,
+        "mean_total_fees_per_initial_usd": 0.0001724692841029582,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 494,
+            "p": 0.2412109375,
+            "cp_upper_95": 0.25727414780828367
+          },
+          "10%": {
+            "count": 9,
+            "p": 0.00439453125,
+            "cp_upper_95": 0.007656010415170901
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "markowitz_30%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.06805534102659361,
+        "ced95": 0.07873674194637181,
+        "terminal_var95": -0.008222004564510499,
+        "mean_log_growth": 0.08875682421650685,
+        "mean_annual_turnover": 0.572693738537541,
+        "mean_total_fees_per_initial_usd": 0.00017421890314260483,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 402,
+            "p": 0.1962890625,
+            "cp_upper_95": 0.21128850496576748
+          },
+          "10%": {
+            "count": 4,
+            "p": 0.001953125,
+            "cp_upper_95": 0.004463870596815111
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "markowitz_50%_cash": {
+        "n_paths": 2048,
+        "mdd95": 0.1265276206471293,
+        "ced95": 0.14623859102093598,
+        "terminal_var95": 0.013169622480637688,
+        "mean_log_growth": 0.12895381450968385,
+        "mean_annual_turnover": 0.7346484578662225,
+        "mean_total_fees_per_initial_usd": 0.00022527849836476193,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1635,
+            "p": 0.79833984375,
+            "cp_upper_95": 0.8128451386739932
+          },
+          "10%": {
+            "count": 274,
+            "p": 0.1337890625,
+            "cp_upper_95": 0.14679567722598888
+          },
+          "15%": {
+            "count": 37,
+            "p": 0.01806640625,
+            "cp_upper_95": 0.023699417409767564
+          },
+          "20%": {
+            "count": 1,
+            "p": 0.00048828125,
+            "cp_upper_95": 0.002314223971154448
+          }
+        }
+      },
+      "markowitz_50%_SHY": {
+        "n_paths": 2048,
+        "mdd95": 0.12359473057882908,
+        "ced95": 0.1430849121756576,
+        "terminal_var95": 0.00938366940922275,
+        "mean_log_growth": 0.13143638863112958,
+        "mean_annual_turnover": 0.8573476065906145,
+        "mean_total_fees_per_initial_usd": 0.0002626711607806131,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1625,
+            "p": 0.79345703125,
+            "cp_upper_95": 0.8080977367674209
+          },
+          "10%": {
+            "count": 252,
+            "p": 0.123046875,
+            "cp_upper_95": 0.1356320990137444
+          },
+          "15%": {
+            "count": 30,
+            "p": 0.0146484375,
+            "cp_upper_95": 0.01981646694845753
+          },
+          "20%": {
+            "count": 1,
+            "p": 0.00048828125,
+            "cp_upper_95": 0.002314223971154448
+          }
+        }
+      },
+      "markowitz_50%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.11842050496108114,
+        "ced95": 0.1373866066674693,
+        "terminal_var95": 0.0005368408853961837,
+        "mean_log_growth": 0.13719267520197953,
+        "mean_annual_turnover": 0.8614672945645239,
+        "mean_total_fees_per_initial_usd": 0.0002641815185977825,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1603,
+            "p": 0.78271484375,
+            "cp_upper_95": 0.7976420743276316
+          },
+          "10%": {
+            "count": 223,
+            "p": 0.10888671875,
+            "cp_upper_95": 0.1208708092773718
+          },
+          "15%": {
+            "count": 19,
+            "p": 0.00927734375,
+            "cp_upper_95": 0.013583379321385038
+          },
+          "20%": {
+            "count": 1,
+            "p": 0.00048828125,
+            "cp_upper_95": 0.002314223971154448
+          }
+        }
+      },
+      "markowitz_70%_cash": {
+        "n_paths": 2048,
+        "mdd95": 0.17578080282873965,
+        "ced95": 0.202476316959859,
+        "terminal_var95": 0.02455099660794935,
+        "mean_log_growth": 0.17606440215279096,
+        "mean_annual_turnover": 1.0101400182256173,
+        "mean_total_fees_per_initial_usd": 0.0003119985822737541,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1860,
+            "p": 0.908203125,
+            "cp_upper_95": 0.9185040851158732
+          },
+          "10%": {
+            "count": 1171,
+            "p": 0.57177734375,
+            "cp_upper_95": 0.5899220600003866
+          },
+          "15%": {
+            "count": 206,
+            "p": 0.1005859375,
+            "cp_upper_95": 0.11219032115860782
+          },
+          "20%": {
+            "count": 46,
+            "p": 0.0224609375,
+            "cp_upper_95": 0.02862851337796689
+          }
+        }
+      },
+      "markowitz_70%_SHY": {
+        "n_paths": 2048,
+        "mdd95": 0.1731758207341454,
+        "ced95": 0.19943487637674753,
+        "terminal_var95": 0.019908861773408115,
+        "mean_log_growth": 0.17856602563963367,
+        "mean_annual_turnover": 1.1412003648586646,
+        "mean_total_fees_per_initial_usd": 0.00035238529496218525,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1859,
+            "p": 0.90771484375,
+            "cp_upper_95": 0.9180413658772856
+          },
+          "10%": {
+            "count": 1149,
+            "p": 0.56103515625,
+            "cp_upper_95": 0.5792435418680588
+          },
+          "15%": {
+            "count": 200,
+            "p": 0.09765625,
+            "cp_upper_95": 0.10912127772876962
+          },
+          "20%": {
+            "count": 40,
+            "p": 0.01953125,
+            "cp_upper_95": 0.025349379491099215
+          }
+        }
+      },
+      "markowitz_70%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.16842910696644386,
+        "ced95": 0.19378786177944435,
+        "terminal_var95": 0.010637337710651784,
+        "mean_log_growth": 0.18435190977240173,
+        "mean_annual_turnover": 1.1448749415384292,
+        "mean_total_fees_per_initial_usd": 0.00035384292659066947,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1859,
+            "p": 0.90771484375,
+            "cp_upper_95": 0.9180413658772856
+          },
+          "10%": {
+            "count": 1122,
+            "p": 0.5478515625,
+            "cp_upper_95": 0.566126376534575
+          },
+          "15%": {
+            "count": 178,
+            "p": 0.0869140625,
+            "cp_upper_95": 0.09784178037326698
+          },
+          "20%": {
+            "count": 34,
+            "p": 0.0166015625,
+            "cp_upper_95": 0.02204143259298836
+          }
+        }
+      }
+    },
+    "selection_paired_treasury": {
+      "kelly_30%_SHY": {
+        "control": "kelly_30%_cash",
+        "mean_paired_log_growth_difference": 0.002464400461833164,
+        "mean_paired_mdd_difference": -0.001102617141180019
+      },
+      "kelly_30%_IEF": {
+        "control": "kelly_30%_cash",
+        "mean_paired_log_growth_difference": 0.008188328053040237,
+        "mean_paired_mdd_difference": -0.0031820775085670003
+      },
+      "kelly_50%_SHY": {
+        "control": "kelly_50%_cash",
+        "mean_paired_log_growth_difference": 0.0024817907941460703,
+        "mean_paired_mdd_difference": -0.0011226032951847866
+      },
+      "kelly_50%_IEF": {
+        "control": "kelly_50%_cash",
+        "mean_paired_log_growth_difference": 0.008228679587052964,
+        "mean_paired_mdd_difference": -0.003375530990657694
+      },
+      "kelly_70%_SHY": {
+        "control": "kelly_70%_cash",
+        "mean_paired_log_growth_difference": 0.002500725585052883,
+        "mean_paired_mdd_difference": -0.0011172880480016978
+      },
+      "kelly_70%_IEF": {
+        "control": "kelly_70%_cash",
+        "mean_paired_log_growth_difference": 0.008273980014182863,
+        "mean_paired_mdd_difference": -0.003417034220480438
+      },
+      "markowitz_30%_SHY": {
+        "control": "markowitz_30%_cash",
+        "mean_paired_log_growth_difference": 0.002464950613466676,
+        "mean_paired_mdd_difference": -0.001131019354859025
+      },
+      "markowitz_30%_IEF": {
+        "control": "markowitz_30%_cash",
+        "mean_paired_log_growth_difference": 0.008194734422206609,
+        "mean_paired_mdd_difference": -0.003259133665662158
+      },
+      "markowitz_50%_SHY": {
+        "control": "markowitz_50%_cash",
+        "mean_paired_log_growth_difference": 0.002482574121445771,
+        "mean_paired_mdd_difference": -0.0011462353920792673
+      },
+      "markowitz_50%_IEF": {
+        "control": "markowitz_50%_cash",
+        "mean_paired_log_growth_difference": 0.008238860692295711,
+        "mean_paired_mdd_difference": -0.0034475599318596396
+      },
+      "markowitz_70%_SHY": {
+        "control": "markowitz_70%_cash",
+        "mean_paired_log_growth_difference": 0.002501623486842724,
+        "mean_paired_mdd_difference": -0.0011411648333625758
+      },
+      "markowitz_70%_IEF": {
+        "control": "markowitz_70%_cash",
+        "mean_paired_log_growth_difference": 0.008287507619610801,
+        "mean_paired_mdd_difference": -0.0035118352711656833
+      }
+    },
+    "validation": {
+      "cash_only": {
+        "n_paths": 2048,
+        "mdd95": 0.0,
+        "ced95": 0.0,
+        "terminal_var95": -0.0010004501200207017,
+        "mean_log_growth": 0.005578773800332318,
+        "mean_annual_turnover": 0.0,
+        "mean_total_fees_per_initial_usd": 0.0,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "10%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "markowitz_30%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.06741344759091339,
+        "ced95": 0.07807288474350231,
+        "terminal_var95": -0.013511972631776059,
+        "mean_log_growth": 0.08811774108177242,
+        "mean_annual_turnover": 0.5733117056526418,
+        "mean_total_fees_per_initial_usd": 0.00017436010468963934,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 439,
+            "p": 0.21435546875,
+            "cp_upper_95": 0.22981415851541895
+          },
+          "10%": {
+            "count": 3,
+            "p": 0.00146484375,
+            "cp_upper_95": 0.003781573274428294
+          },
+          "15%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          },
+          "20%": {
+            "count": 0,
+            "p": 0.0,
+            "cp_upper_95": 0.0014616905873806325
+          }
+        }
+      },
+      "markowitz_70%_IEF": {
+        "n_paths": 2048,
+        "mdd95": 0.16815939276063796,
+        "ced95": 0.19316623742018543,
+        "terminal_var95": -0.0004807768096755094,
+        "mean_log_growth": 0.18265155671339692,
+        "mean_annual_turnover": 1.1462156174317588,
+        "mean_total_fees_per_initial_usd": 0.00035400614014473525,
+        "drawdown_exceedances": {
+          "5%": {
+            "count": 1831,
+            "p": 0.89404296875,
+            "cp_upper_95": 0.9050510507850703
+          },
+          "10%": {
+            "count": 1113,
+            "p": 0.54345703125,
+            "cp_upper_95": 0.5617511384904024
+          },
+          "15%": {
+            "count": 184,
+            "p": 0.08984375,
+            "cp_upper_95": 0.10092232568945778
+          },
+          "20%": {
+            "count": 28,
+            "p": 0.013671875,
+            "cp_upper_95": 0.018696965643780036
+          }
+        }
+      }
+    },
+    "decisions": {
+      "5%": {
+        "preliminary_arm": "cash_only",
+        "status": "approved",
+        "validation_cp_upper_95": 0.0014616905873806325
+      },
+      "10%": {
+        "preliminary_arm": "markowitz_30%_IEF",
+        "status": "approved",
+        "validation_cp_upper_95": 0.003781573274428294
+      },
+      "15%": {
+        "preliminary_arm": "markowitz_70%_IEF",
+        "status": "validation_failed",
+        "validation_cp_upper_95": 0.10092232568945778
+      },
+      "20%": {
+        "preliminary_arm": "markowitz_70%_IEF",
+        "status": "approved",
+        "validation_cp_upper_95": 0.018696965643780036
+      }
+    }
+  },
+  "checks": [
+    "initial buy and no terminal liquidation",
+    "drawdown from previous peak",
+    "cash without fees",
+    "simultaneous sale and buy on drifted holdings",
+    "exact binomial upper limit including edge counts",
+    "fractional boundary for empirical CED",
+    "verified S07 commit, target and signal receipts",
+    "strict forecast date chronology",
+    "pinned S02 exact one-source windows",
+    "exact jointly aligned market dates",
+    "French RF units and ETF daily returns reconciled to index changes",
+    "self-financing and marked-to-market identities in every modeled batch",
+    "validation evaluated selected policies only"
+  ]
+}

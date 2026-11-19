@@ -66,7 +66,11 @@ def main() -> int:
 
     if args.snapshot:
         for entry in read_json(ROOT / "research/github_snapshot_manifest.json")["files"]:
-            check(ROOT / entry["path"], entry["bytes"], entry["sha256"], "snapshot/" + entry["path"])
+            path = ROOT / entry["path"]
+            if (not path.exists() and path.parent == ROOT
+                    and path.name.startswith("VKR_") and path.suffix == ".html"):
+                path = ROOT / "research/archive/html_20261112_13" / path.name
+            check(path, entry["bytes"], entry["sha256"], "snapshot/" + entry["path"])
 
     components = []
     if args.components:
