@@ -1,0 +1,35 @@
+{
+  "id": "s02-continuous-analytical-panel-r1",
+  "target_start": "2000-01-01",
+  "target_end": "2025-12-31",
+  "development_end": "2021-12-31",
+  "minimum_issue_count_for_wide_coverage": 200,
+  "minimum_development_proxy_fraction_for_diagnostics": 0.95,
+  "warmup_sessions": 253,
+  "archive_symbol_priority": [
+    "s02_final",
+    "13f",
+    "prospectus",
+    "prospectus_1998_anchor",
+    "sp_index_archive"
+  ],
+  "expected_cohort": "Most recent reconciled SPY common-equity schedule available by signal under the existing age rules; distinct E*TRADE index-fund fallback only on 2004-12-31",
+  "combined_selection": "Same filed portfolio in all retained candidate rows on a date. Preserve established S02 admission where independent passes overlap and store conflicts. An additional security or quote label must not collide with another selected security, and available evidence must predate signal.",
+  "outcome_policy": "Retain every selected development key. Observe only an exact next monthly close inside development under the documented archive and event rules; missing is unknown and December 2021 is right-censored. Dates 2022-2025 have only admission coverage.",
+  "price_vintage_policy": "Use archived S&P copies for ticker evidence only as of the dated Wayback capture, never from observation date alone. Johnbrick raw source labels and archive snapshots do not establish the first available day-bar vintage.",
+  "source_checkpoint": "bb542830336cd9bff6145256854dd2013ff820ac",
+  "sp_archive_files": [
+    "sp500_gics_20030308023927.xls",
+    "500_20030606_C.tsv",
+    "sp500_gics_20030805131151.xls",
+    "500_20031205_C.tsv",
+    "500_20040209_C.tsv",
+    "sp500_gics_20040214052110.xls",
+    "500_20040426_C.tsv",
+    "sp500_gics_20040611104413.xls",
+    "sp500_gics_20040810112112.xls"
+  ],
+  "sp_archive_replay_start": "2003-03-01",
+  "sp_archive_replay_end": "2004-12-31",
+  "seed": null
+}

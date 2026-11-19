@@ -1,0 +1,156 @@
+{
+  "signal_keys": 31672,
+  "planned_reference_keys": 31336,
+  "dates_with_events_on_reference": 110,
+  "reference_event_status": {
+    "cash_amount_and_payable_supported": 263,
+    "unresolved_basis_distribution_or_multiple_actions": 19,
+    "unresolved_cash_amount_or_payment": 5,
+    "quantity_split_with_document": 3
+  },
+  "reference_event_keys_ready": 266,
+  "reference_prices": 31317,
+  "event_ready_close_candidates": 31312,
+  "daily_path_rows": 688850,
+  "day_rows_with_candidate_close": 687609,
+  "holder_status": {
+    "complete_conditional_holder_path": 29513,
+    "holder_event_incomplete": 1388,
+    "censored_at_development_end": 671,
+    "daily_price_path_incomplete": 100
+  },
+  "median_move_rows_for_complete_outcome": 22.0,
+  "coverage_by_threshold": {
+    "0.95": {
+      "qualifying_dates": 95,
+      "longest_months": 93,
+      "from": "2014-03-31",
+      "to": "2021-11-30",
+      "width": [
+        204,
+        340
+      ]
+    },
+    "0.97": {
+      "qualifying_dates": 95,
+      "longest_months": 93,
+      "from": "2014-03-31",
+      "to": "2021-11-30",
+      "width": [
+        204,
+        340
+      ]
+    },
+    "0.98": {
+      "qualifying_dates": 95,
+      "longest_months": 93,
+      "from": "2014-03-31",
+      "to": "2021-11-30",
+      "width": [
+        204,
+        340
+      ]
+    },
+    "0.99": {
+      "qualifying_dates": 95,
+      "longest_months": 93,
+      "from": "2014-03-31",
+      "to": "2021-11-30",
+      "width": [
+        204,
+        340
+      ]
+    },
+    "1.0": {
+      "qualifying_dates": 84,
+      "longest_months": 32,
+      "from": "2018-10-31",
+      "to": "2021-05-28",
+      "width": [
+        253,
+        337
+      ]
+    }
+  },
+  "strict_open_added": 0,
+  "reserved_outcomes_read": false,
+  "inputs": [
+    {
+      "path": "research/data_foundation/s04/protocol.json",
+      "sha256": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+      "bytes": 3029
+    },
+    {
+      "path": "research/data_foundation/s04/primary_event_terms.csv",
+      "sha256": "6fbab6b06f903fcd432443472d27be5d2226812d86f48ae460986dc951fa22c4",
+      "bytes": 3035
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/s04_close_paths.py",
+    "sha256": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142",
+    "bytes": 17783
+  },
+  "outputs": [
+    {
+      "path": "research/data_foundation/s04/scheduled_close_candidates.parquet",
+      "sha256": "309be23cf42bf3e96797402a201eafc7935f6f10e4b6a4ccf08ebde57f31abc5",
+      "bytes": 201023
+    },
+    {
+      "path": "research/data_foundation/s04/development_holder_labels.parquet",
+      "sha256": "295afb01c2ca179f5945a98a846cf5eddee2e927595612d15f138cce89de4ba9",
+      "bytes": 617131
+    },
+    {
+      "path": "research/data_foundation/s04/coverage_by_signal.csv",
+      "sha256": "1eba3bc0efa120f590a700a2e60cb2f61ea530ab4310d13b68deb031710caa3b",
+      "bytes": 4827
+    },
+    {
+      "path": "research/data_foundation/s04/event_day_review.csv",
+      "sha256": "b022b25b496ef8d5f08d2916a20378017fcfdcd4cf32e40789a54246890b5dfa",
+      "bytes": 73525
+    },
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    }
+  ]
+}

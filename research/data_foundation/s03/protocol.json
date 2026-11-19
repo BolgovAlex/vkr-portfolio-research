@@ -1,0 +1,14 @@
+{
+  "id": "s03-original-annual-recovery-v1",
+  "scope": "Label-free inputs for the canonical S02 development price panel and a separate coverage check for the saved 2022-2025 S03 extension.",
+  "development_signals": ["2000-01-01", "2021-12-31"],
+  "annual_index_filing_years": [1998, 2021],
+  "form_types": ["10-K", "10-K405"],
+  "availability": "Filing date plus one calendar day. Filing versions and historical identity evidence must precede the signal. Use the largest fiscal period end and then the latest filing date. The maximum fiscal age is 550 calendar days inclusive.",
+  "identity": "Use the frozen conditional CUSIP to CIK bridge within its validity interval. An independent dated alternative requires the S02 fund-disclosed issuer name and the same normalized name for exactly one CIK in an original annual EDGAR index filing within the preceding 550 days. Historical name-based facts also require the same name on the filing of the value. Conflicts between identity paths and known successor errors are quarantined.",
+  "pair": "Consolidated net cash reported from operating activities divided by consolidated total assets at the end of the same fiscal period and in the same accession. Read both in USD. Keep the sign and require positive assets. The original document path admits an explicit annual form and unambiguous fiscal-year columns, consolidated statement headings and printed currency scales. A report may carry statements in its attached annual report (Exhibit 13).",
+  "structured_overlap": "Retain the frozen structured source for exact same accession and reporting date. Check printed amounts against structured values within half the printed currency scale, and disclose any disagreements.",
+  "missingness": "Retain every S02 price key. Leave unresolved, ambiguous, stale, conflicting or unavailable values null. Record reasons separately from economic features.",
+  "common_support": "Use the same dates and rows with observed CFO/Assets in the pricing control and the fundamental alternative. Only the fundamental alternative receives the ratio. Run no models in S03.",
+  "seed": null
+}

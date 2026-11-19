@@ -1,0 +1,65 @@
+{
+  "decimal_replay": {
+    "total": 29513,
+    "cash_cases": 7328,
+    "splits_during_holding": 4,
+    "entry_cash_excluded": 261,
+    "receivables_at_exit": 4772,
+    "largest_error": 3.608224830031759e-16
+  },
+  "prefix_checks": {
+    "2011-02-28": {
+      "signals": 134,
+      "daily_rows_reproduced": 536
+    },
+    "2014-03-31": {
+      "signals": 209,
+      "daily_rows_reproduced": 836
+    },
+    "2020-05-29": {
+      "signals": 273,
+      "daily_rows_reproduced": 1365
+    },
+    "2021-04-30": {
+      "signals": 337,
+      "daily_rows_reproduced": 1685
+    }
+  },
+  "independently_anchored_path_overlap": {
+    "same_security_and_session": 30751,
+    "differences_above_one_cent": 23,
+    "largest_difference_usd": 0.1,
+    "conflicts": {
+      "path": "research/data_foundation/s04/overlapping_paths_price_conflicts.csv",
+      "sha256": "eee0012d0cdce4e16204e82511a3470bba73be872991acab643bd6ae34af4169",
+      "bytes": 1164
+    }
+  },
+  "inputs": [
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    },
+    {
+      "path": "research/data_foundation/s04/development_holder_labels.parquet",
+      "sha256": "295afb01c2ca179f5945a98a846cf5eddee2e927595612d15f138cce89de4ba9",
+      "bytes": 617131
+    },
+    {
+      "path": "research/data_foundation/s04/scheduled_close_candidates.parquet",
+      "sha256": "309be23cf42bf3e96797402a201eafc7935f6f10e4b6a4ccf08ebde57f31abc5",
+      "bytes": 201023
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/s04_verify_close_paths.py",
+    "sha256": "b5c9485780431a68a4422c9a5f7dbda29f357d9897d6d34a36e9bbd818f2daea",
+    "bytes": 5935
+  }
+}

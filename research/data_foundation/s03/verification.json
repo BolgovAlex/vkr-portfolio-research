@@ -1,0 +1,276 @@
+{
+  "status": "checks_passed_development_coverage",
+  "seed": null,
+  "max_signal": "2021-12-31",
+  "targets_read": false,
+  "models_fitted": 0,
+  "price_rows": 64566,
+  "price_months": 264,
+  "observed_cfo_rows": 46736,
+  "observed_cfo_months": 257,
+  "observed_cfo_issues": 680,
+  "independent_decimal_checks": 46736,
+  "frozen_structured_original_overlaps": 39,
+  "manual_primary_examples": [
+    "0000898430-01-501801",
+    "0000912057-00-053623",
+    "0001193125-08-224958"
+  ],
+  "original_report_versions_accepted": 1965,
+  "original_reports_read": 4072,
+  "original_reports_unavailable_after_retry": 6,
+  "original_vs_structured_conflicts_excluded_from_original_input": 0,
+  "observed_cfo_from_original": 16780,
+  "baseline_observed": 27424,
+  "baseline_gains": 19312,
+  "baseline_observations_quarantined_or_lost": 0,
+  "baseline_values_changed": 145,
+  "reserved_fundamental_availability": {
+    "months": 48,
+    "s02_admitted": 20669,
+    "extension_keys": 20669,
+    "observed_cfo_rows": 14936,
+    "per_month_min_max": [
+      293,
+      326
+    ]
+  },
+  "cfo_source_kind": {
+    "sec_original_annual_statement": 16780,
+    "sec_companyfacts_exact_pair": 29956
+  },
+  "cfo_link_kind": {
+    "conditional_same_dated_edgar_issuer_name": 14870,
+    "frozen_conditional_v1_issue_link": 31866
+  },
+  "status_counts": {
+    "no_eligible_exact_report_in_saved_inputs_asof": 11242,
+    "no_dated_issuer_evidence": 1240,
+    "observed": 46736,
+    "ambiguous_dated_edgar_name": 99,
+    "latest_report_older_than_550_days": 4941,
+    "quarantined_inconsistent_issuer_link": 308
+  },
+  "prefix_spots": [
+    "2002-06-28",
+    "2003-12-31",
+    "2005-06-30",
+    "2008-09-30",
+    "2009-03-31",
+    "2010-12-31",
+    "2013-06-28",
+    "2017-12-29",
+    "2020-03-31",
+    "2021-12-31"
+  ],
+  "continuous_max": [
+    {
+      "threshold": 1,
+      "first_month": "2000-08-31",
+      "last_month": "2021-12-31",
+      "months": 257,
+      "minimum_exact": 1,
+      "maximum_exact": 395,
+      "exact_rows": 46736
+    },
+    {
+      "threshold": 25,
+      "first_month": "2001-09-28",
+      "last_month": "2021-12-31",
+      "months": 244,
+      "minimum_exact": 27,
+      "maximum_exact": 395,
+      "exact_rows": 46603
+    },
+    {
+      "threshold": 50,
+      "first_month": "2002-05-31",
+      "last_month": "2021-12-31",
+      "months": 236,
+      "minimum_exact": 71,
+      "maximum_exact": 395,
+      "exact_rows": 46350
+    },
+    {
+      "threshold": 100,
+      "first_month": "2008-02-29",
+      "last_month": "2021-12-31",
+      "months": 167,
+      "minimum_exact": 103,
+      "maximum_exact": 395,
+      "exact_rows": 39891
+    },
+    {
+      "threshold": 150,
+      "first_month": "2010-03-31",
+      "last_month": "2021-12-31",
+      "months": 142,
+      "minimum_exact": 150,
+      "maximum_exact": 395,
+      "exact_rows": 36965
+    },
+    {
+      "threshold": 200,
+      "first_month": "2011-03-31",
+      "last_month": "2021-12-31",
+      "months": 130,
+      "minimum_exact": 216,
+      "maximum_exact": 395,
+      "exact_rows": 34963
+    },
+    {
+      "threshold": 250,
+      "first_month": "2018-02-28",
+      "last_month": "2021-12-31",
+      "months": 47,
+      "minimum_exact": 256,
+      "maximum_exact": 395,
+      "exact_rows": 14946
+    },
+    {
+      "threshold": 300,
+      "first_month": "2020-03-31",
+      "last_month": "2021-12-31",
+      "months": 22,
+      "minimum_exact": 302,
+      "maximum_exact": 395,
+      "exact_rows": 8060
+    }
+  ],
+  "inputs": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/stage_close/s02/local/conditional_v1_cik_bridge.parquet",
+      "sha256": "6624c93151acf3eb4a22978c2e500b27b68a5d66d60c9de9d4d75d712c808ac0",
+      "bytes": 95522
+    },
+    {
+      "path": "data/long_history/fundamentals/companyfacts_cfo_versions.parquet",
+      "sha256": "8e1be64c6842b4243c97617fd0e4f269c78b6d8872fa81aa201593582e6c946e",
+      "bytes": 400040
+    },
+    {
+      "path": "data/long_history/market/monthly_signals.csv",
+      "sha256": "6ec54266d1817751262f9c6997c4d377ab21a5ce744db7183c5bbf382bf0ee8b",
+      "bytes": 43800
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/s03_bridge/features_development.parquet",
+      "sha256": "6467281cafd5b73b684586e5407069b08cc8d65287e2d35d8d56e4980a03fbdf",
+      "bytes": 3917023
+    },
+    {
+      "path": "research/s03_extension/reserved_provenance.parquet",
+      "sha256": "6766e7fd140850b2345f72b40ffbb67b2e8746f37ce2c935f4742fcb3f1fe273",
+      "bytes": 160918
+    },
+    {
+      "path": "research/data_foundation/s03/protocol.json",
+      "sha256": "1026afe854959746d7fc789e81449d1b29b87a7ab17f33101599a0ef60a115e6",
+      "bytes": 2121
+    },
+    {
+      "path": "research/data_foundation/s03/local/edgar_annual_index.parquet",
+      "sha256": "c9c47d0527201bf30e420cf307a15f65fd48e8e203949c6dc56ee416705c3458",
+      "bytes": 7061641
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/data_foundation/s03_edgar.py",
+      "sha256": "441a1449e40e40d34abf0d1ae85d3f99e7a09d5ef2968d40f378227fb8096151",
+      "bytes": 7440
+    },
+    {
+      "path": "tools/data_foundation/s03_panel.py",
+      "sha256": "c7b5ef0a8a547be6840f2e805179e5e01a31854a71b10bfc42c926d6d5605c09",
+      "bytes": 23426
+    },
+    {
+      "path": "tools/data_foundation/s03_panel_inputs.py",
+      "sha256": "e735528520b389e577d5db43eaf701ae5b234baa292be0846ac50fa38a4cec30",
+      "bytes": 6988
+    },
+    {
+      "path": "tools/data_foundation/s03_parse_annual.py",
+      "sha256": "edcef3ba664681da35c5a5f07a89bd253f556a54722cacfe47f46904337a716e",
+      "bytes": 12248
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/data_foundation/s03/features_development.parquet",
+      "sha256": "700c950d3ec5612382e3f3d9deccde48cf8a01ea7a295a47d82d4abd4b346133",
+      "bytes": 4660455
+    },
+    {
+      "path": "research/data_foundation/s03/coverage_by_month.csv",
+      "sha256": "0954d5e48687811a4eba5a8ac1f92384b1d5f946d3b0d2539f40838f0742427a",
+      "bytes": 13541
+    },
+    {
+      "path": "research/data_foundation/s03/coverage_by_year.csv",
+      "sha256": "3ba5d2ea3c7b6c848bd69568e7efba50f169ba464b0aa8352ff694833cc94da9",
+      "bytes": 1442
+    },
+    {
+      "path": "research/data_foundation/s03/continuous_blocks.csv",
+      "sha256": "af42c1f39de3e06c9650e0943806968e9f463d6cac29585e046796d75cd91ac0",
+      "bytes": 846
+    },
+    {
+      "path": "research/data_foundation/s03/extraction_by_year.csv",
+      "sha256": "86c1858441250b53aa05eaa5fb040b13b57694b555d8ab324bb3c712a88592b0",
+      "bytes": 4593
+    },
+    {
+      "path": "research/data_foundation/s03/structured_original_comparisons.csv",
+      "sha256": "b1f2b5674b145e21ebe50bba89ab128d1ae376a9f13280c84dbc488e795c9247",
+      "bytes": 4283
+    },
+    {
+      "path": "research/data_foundation/s03/reserved_fundamental_coverage.csv",
+      "sha256": "5fa718e12039ab8b09c733c67f9c6a2f0ba3389c5f0468d2f436995d22288bd0",
+      "bytes": 1401
+    },
+    {
+      "path": "research/data_foundation/s03/primary_examples.csv",
+      "sha256": "50020ecae6e0ee435330f84bd010b585445f6fa3fb60a4835ae18db42adeb81e",
+      "bytes": 559
+    },
+    {
+      "path": "research/data_foundation/s03/sources.json",
+      "sha256": "e4b9a2ed42d034d61d7943ca9137a256a8eb94578d8e5266b3cb94d43b5b47e7",
+      "bytes": 1305859
+    },
+    {
+      "path": "research/data_foundation/s03/provenance_development.parquet",
+      "sha256": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+      "bytes": 1919061
+    },
+    {
+      "path": "research/data_foundation/s03/original_report_status.parquet",
+      "sha256": "68fc9092369d4fae2f8632270f7307a1c05a760584fac1814ee7e01edff4bf3b",
+      "bytes": 177953
+    },
+    {
+      "path": "research/data_foundation/s03/original_report_versions.parquet",
+      "sha256": "bce9ff431f81672461eeb4d7debed2a4cef961cada76a2a2765764fa586f3550",
+      "bytes": 756615
+    }
+  ]
+}
