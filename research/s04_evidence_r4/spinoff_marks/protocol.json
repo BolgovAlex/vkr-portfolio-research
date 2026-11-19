@@ -1,0 +1,32 @@
+{
+  "id": "s04-r4-three-whole-share-spinoff-marks",
+  "scope": "Reproduce whole-share economic bundle marks at three actual nominal replay stops. Include the last cum-right close, ex-day close and the next session. Record child shares as unconfirmed for sale, preserve parent shares, add no cash or dividend. Do not advance the whole-portfolio replay or infer delivery from an exchange price.",
+  "events": [
+    {
+      "parent": "SPG", "child": "WPG", "parent_id": "CUSIP.828806109", "child_id": "CUSIP.939647103",
+      "quantity": 20, "ratio": "0.5", "record_date": "2014-05-16", "distribution": "2014-05-28",
+      "sessions": ["2014-05-28", "2014-05-29", "2014-05-30"], "baseline": "r4",
+      "terms": "https://www.sec.gov/Archives/edgar/data/1063761/000110465914042292/a14-13789_1ex99d2.htm",
+      "right_timing": "https://www.sec.gov/Archives/edgar/data/1594686/000104746914005075/a2220267zex-99_1.htm",
+      "child_identity": "https://www.miaxglobal.com/sites/default/files/alert-files/SPG_Distribution_34618.pdf"
+    },
+    {
+      "parent": "BAX", "child": "BXLT", "parent_id": "CUSIP.071813109", "child_id": "CUSIP.07177M103",
+      "quantity": 35, "ratio": "1", "record_date": "2015-06-17", "distribution": "2015-07-01",
+      "sessions": ["2015-06-30", "2015-07-01", "2015-07-02"], "baseline": "cash_series",
+      "terms": "https://www.sec.gov/Archives/edgar/data/10456/000119312515246136/d57625d8k.htm",
+      "right_timing": "https://www.sec.gov/Archives/edgar/data/1620546/000119312515214952/d829725dex991.htm",
+      "child_identity": "https://www.sec.gov/Archives/edgar/data/10456/000119312516462648/d130897dsc13g.htm",
+      "issuer_close_check": {"BAX": "38.86", "BXLT": "31.50"},
+      "issuer_close_source": "https://s22.q4cdn.com/911189824/files/doc_downloads/cost_basis/Baxter_Baxalta-Cost-Basis-Information.pdf"
+    },
+    {
+      "parent": "APD", "child": "VSM", "parent_id": "CUSIP.009158106", "child_id": "CUSIP.92532W103",
+      "quantity": 16, "ratio": "0.5", "record_date": "2016-09-21", "distribution": "2016-10-01",
+      "sessions": ["2016-09-30", "2016-10-03", "2016-10-04"], "baseline": "cash_series",
+      "terms": "https://www.sec.gov/Archives/edgar/data/2969/000119312516731580/d184846dex991.htm",
+      "right_timing": "https://www.sec.gov/Archives/edgar/data/2969/000119312516706126/d257177dex991.htm",
+      "child_identity": "https://www.sec.gov/Archives/edgar/data/313028/000031302817000069/sc13g.htm"
+    }
+  ]
+}

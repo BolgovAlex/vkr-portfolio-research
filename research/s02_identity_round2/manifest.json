@@ -1,0 +1,627 @@
+{
+  "id": "s02-continuous-analytical-panel-r1-identity-round2-v1",
+  "parent_release": "s02-continuous-analytical-panel-r1",
+  "rule": "Use exact keys. Exclude old issue after a published change and successor admission with a warmup across the event. No automatic replacement or cross-issue warmup. Separately flag outcomes crossing the event.",
+  "scoped_frozen_admissions": 1172,
+  "retained_scoped_admissions": 1062,
+  "stale_old_issue_admissions": 97,
+  "successor_warmups_excluded": 13,
+  "label_only_flags": 8,
+  "admission_prefix_checks": 312,
+  "by_event": {
+    "DUK-2006": {
+      "stale_old_issue_admissions": 16,
+      "successor_warmups_excluded": 0,
+      "successor_development_warmups_entirely_post_change_kept": 48,
+      "label_only_flags": 1
+    },
+    "ORLY-2010": {
+      "stale_old_issue_admissions": 5,
+      "successor_warmups_excluded": 4,
+      "successor_development_warmups_entirely_post_change_kept": 104,
+      "label_only_flags": 0
+    },
+    "DUK-2012": {
+      "stale_old_issue_admissions": 4,
+      "successor_warmups_excluded": 0,
+      "successor_development_warmups_entirely_post_change_kept": 99,
+      "label_only_flags": 1
+    },
+    "CI-2018": {
+      "stale_old_issue_admissions": 9,
+      "successor_warmups_excluded": 1,
+      "successor_development_warmups_entirely_post_change_kept": 25,
+      "label_only_flags": 1
+    },
+    "CCL-2003": {
+      "stale_old_issue_admissions": 4,
+      "successor_warmups_excluded": 8,
+      "successor_development_warmups_entirely_post_change_kept": 175,
+      "label_only_flags": 1
+    },
+    "PRGO-2013": {
+      "stale_old_issue_admissions": 20,
+      "successor_warmups_excluded": 0,
+      "successor_development_warmups_entirely_post_change_kept": 39,
+      "label_only_flags": 1
+    },
+    "PNR-2014": {
+      "stale_old_issue_admissions": 14,
+      "successor_warmups_excluded": 0,
+      "successor_development_warmups_entirely_post_change_kept": 40,
+      "label_only_flags": 1
+    },
+    "AVGO-2016": {
+      "stale_old_issue_admissions": 3,
+      "successor_warmups_excluded": 0,
+      "successor_development_warmups_entirely_post_change_kept": 8,
+      "label_only_flags": 1
+    },
+    "TPR-2017": {
+      "stale_old_issue_admissions": 5,
+      "successor_warmups_excluded": 0,
+      "successor_development_warmups_entirely_post_change_kept": 28,
+      "label_only_flags": 0
+    },
+    "AVGO-2018": {
+      "stale_old_issue_admissions": 17,
+      "successor_warmups_excluded": 0,
+      "successor_development_warmups_entirely_post_change_kept": 28,
+      "label_only_flags": 1
+    }
+  },
+  "historically_flagged_warmups": {
+    "warmup_after_confirmed_change": 85,
+    "awaiting_source": 27,
+    "warmup_crosses_confirmed_change": 13
+  },
+  "remaining_flagged_transition_count": 12,
+  "coverage_totals": {
+    "admitted_before": 85235,
+    "observed_archive_proxy_before": 63627,
+    "admitted_identity_round2": 85125,
+    "observed_proxy_identity_round2": 63517,
+    "admitted_identity_round2_and_mdt": 85106,
+    "observed_proxy_identity_round2_and_mdt": 63499
+  },
+  "months_with_200_or_more_admitted": {
+    "admitted_before": 248,
+    "admitted_identity_round2": 246,
+    "admitted_identity_round2_and_mdt": 246
+  },
+  "months_with_200_or_more_observed_proxies": {
+    "observed_archive_proxy_before": 192,
+    "observed_proxy_identity_round2": 188,
+    "observed_proxy_identity_round2_and_mdt": 188
+  },
+  "reference_frozen_cohort_overlap": {
+    "candidate_rows": 3840,
+    "signal_count": 96,
+    "positive_weight_threshold": 1e-10,
+    "candidate_matches": {
+      "admission_mdt": 7
+    },
+    "positive_kelly_matches": {
+      "admission_mdt": 1
+    },
+    "inputs": [
+      {
+        "path": "research/partial_rebalance/targets.csv",
+        "sha256": "13cb7e4cc5fee2d3d213fefd4176291a525e2ea852f2d974207891f70047b016",
+        "bytes": 308685
+      },
+      {
+        "path": "research/kelly_uncertainty/weights.csv",
+        "sha256": "603f1e9c4c730b0481fa9f1f8f245f6d2c4ae034caf0280da099a8f663b9c912",
+        "bytes": 369820
+      }
+    ]
+  },
+  "release_rows_changed": 0,
+  "reserved_admissions_excluded": 0,
+  "inputs": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_signal_windows.parquet",
+      "sha256": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "bytes": 89489
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/s02/development_outcomes.parquet",
+      "sha256": "9a15666bc49496c456cfdc9f9a80290817f9273096fad1f185dcde26a82ff7da",
+      "bytes": 755133
+    },
+    {
+      "path": "research/data_foundation/s02/coverage_by_month.csv",
+      "sha256": "8f49d0a5b3d19ca406beef4b25864d6228066cc38796d8670a05125129733190",
+      "bytes": 37300
+    },
+    {
+      "path": "research/s02_mdt_identity/quarantine_keys.csv",
+      "sha256": "eaf60804a739cc3d66b2e11587aedbe654f19b61f9c5781cb43a2334207f794a",
+      "bytes": 3669
+    },
+    {
+      "path": "research/data_foundation/manifest.json",
+      "sha256": "231c8d3d188c0b8cae79bb093be88beca7daf32b97f9c479c8bfd9e4d97ea921",
+      "bytes": 6447
+    },
+    {
+      "path": "research/s02_mdt_identity/result.json",
+      "sha256": "6c8ed5d85b8de7ec47e7c36dc5e2981fc71c2b226fcbb8efcfd531a49e217e84",
+      "bytes": 2739
+    },
+    {
+      "path": "research/s02_aon_overlay/manifest.json",
+      "sha256": "57e1fd01302c6a1154d24413a5139d8371ff8e6a90a4980f0f16051f9d6043e0",
+      "bytes": 7236
+    }
+  ],
+  "source_receipts": [
+    {
+      "id": "duk06_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000119312506072085/0001193125-06-072085-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/duk06_index.html",
+      "sha256": "ec659c5306f67ffb63f6a8c5e817b94b4341beee9158055699798a7448c98fcb",
+      "bytes": 11178
+    },
+    {
+      "id": "duk06_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000119312506072085/d8k12b.htm",
+      "format": "html",
+      "section": "Item 2.01, closing, one-for-one share conversion and first NYSE trading",
+      "path": "research/s02_identity_round2/raw/duk06_8k.html",
+      "sha256": "f13b29a4c7490df1507a037fc37e106093dee302f75f3c1880affed9d76c523c",
+      "bytes": 34261
+    },
+    {
+      "id": "duk06_release",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000119312506072085/dex991.htm",
+      "format": "html",
+      "section": "Exhibit 99.1, closing release",
+      "path": "research/s02_identity_round2/raw/duk06_release.html",
+      "sha256": "4ff358f3e23fbe0e78b803fd793097712f2b1426cfe30da7edf99028bc9df873",
+      "bytes": 12070
+    },
+    {
+      "id": "duk06_old_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/1170611/000116204405000323/queensnpx082005.htm",
+      "format": "html",
+      "section": "Form N-PX, Duke Energy common stock section, premerger CUSIP",
+      "path": "research/s02_identity_round2/raw/duk06_old_cusip.html",
+      "sha256": "ca2e8f2c3070726c18548a5b1905c165c714f01c192db26fcffd404af95b3bd2",
+      "bytes": 390466
+    },
+    {
+      "id": "duk06_new_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/73952/000007395206000048/a13f2q06.txt",
+      "format": "txt",
+      "section": "June 2006 Form 13F holding of Duke Energy common stock, successor CUSIP",
+      "path": "research/s02_identity_round2/raw/duk06_new_cusip.txt",
+      "sha256": "8fdd17a14779be3fb7ceb76cd4228631389df8d3064b373f71058c34c8a1b290",
+      "bytes": 7883
+    },
+    {
+      "id": "orly_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/898173/000119312510291269/0001193125-10-291269-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/orly_index.html",
+      "sha256": "5054a8ffcb5976652939ff54aa5d2ff71bf128376bf3351648bed32cf8a73474",
+      "bytes": 7306
+    },
+    {
+      "id": "orly_s8",
+      "url": "https://www.sec.gov/Archives/edgar/data/898173/000119312510291269/ds8pos.htm",
+      "format": "html",
+      "section": "Explanatory note, completed reorganization and successor CUSIP",
+      "path": "research/s02_identity_round2/raw/orly_s8.html",
+      "sha256": "449715bbecacafcd53a211962c64621294a4e09678e0b73deeae871f42ec8586",
+      "bytes": 73638
+    },
+    {
+      "id": "orly_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/898173/000119312510290309/d8k.htm",
+      "format": "html",
+      "section": "Explanatory note and Item 1.01, merger and share conversion",
+      "path": "research/s02_identity_round2/raw/orly_8k.html",
+      "sha256": "eb029242274b5fcc232c11fa1868ced25fb1ce805b4ded6b4366f1ce2eb5f499",
+      "bytes": 28283
+    },
+    {
+      "id": "orly_old_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/898173/000081413309000044/orly209.txt",
+      "format": "txt",
+      "section": "Schedule 13G title page, common stock old CUSIP",
+      "path": "research/s02_identity_round2/raw/orly_old_cusip.txt",
+      "sha256": "23ed508a82e64137d0ab1816324127a3345296e7d7944a3585a20f1be0a2d9a6",
+      "bytes": 2490
+    },
+    {
+      "id": "orly_s3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1166803/000119312511005574/ds3asr.htm",
+      "format": "html",
+      "section": "Summary, December 29 closing and replacement on Nasdaq; historical corroboration",
+      "path": "research/s02_identity_round2/raw/orly_s3.html",
+      "sha256": "4fa16112fdbb525f003c15eabda9b4acfdcd4e28219b88b7d8f5e5c1f8384759",
+      "bytes": 559645
+    },
+    {
+      "id": "duk12_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000119312512293901/0001193125-12-293901-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/duk12_index.html",
+      "sha256": "1ab79d74c13bcd2c0a3580c44b63a04e40e26b456b9e83843d192eb729102b5e",
+      "bytes": 10531
+    },
+    {
+      "id": "duk12_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000119312512293901/d376342d8k.htm",
+      "format": "html",
+      "section": "Items 2.01 and 3.03, merger and 1-for-3 reverse split",
+      "path": "research/s02_identity_round2/raw/duk12_8k.html",
+      "sha256": "b0318c6213ff4b6da379df041b2eca62cf357ff1b87996124dda2192fcada322",
+      "bytes": 61533
+    },
+    {
+      "id": "duk12_old_cusip",
+      "url": "https://www.sec.gov/files/divisions/corpfin/cf-noaction/14a-8/2013/johncheveddenlthree012813-14a8.pdf",
+      "format": "pdf",
+      "section": "Fidelity attachment dated December 10, 2012, Duke Energy old and new CUSIPs and July 3 split; corroboration",
+      "path": "research/s02_identity_round2/raw/duk12_old_cusip.pdf",
+      "sha256": "0e17d0410f508f1d191d84c7e6295e9d075bde10b3abd3361066c1565a2bb2db",
+      "bytes": 2053669
+    },
+    {
+      "id": "duk12_release",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000119312512293901/d376342dex992.htm",
+      "format": "html",
+      "section": "Exhibit 99.2, July 3 confirmation of merger and completed reverse split",
+      "path": "research/s02_identity_round2/raw/duk12_release.html",
+      "sha256": "04511aba65796a502d46a05685ed8fa2ea9e802e6215bc74ee6534f47ce17e56",
+      "bytes": 18315
+    },
+    {
+      "id": "ci_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1532063/000114036118045477/0001140361-18-045477-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/ci_index.html",
+      "sha256": "40fae8f5f1c971fcd5534552f8d8573307f8a994ca67c02c33a75c14b456b8b2",
+      "bytes": 10847
+    },
+    {
+      "id": "ci_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/1532063/000114036118045477/form8k.htm",
+      "format": "html",
+      "section": "Items 2.01 and 3.03, old listing ceases before December 21 open, successor listing and consideration",
+      "path": "research/s02_identity_round2/raw/ci_8k.html",
+      "sha256": "16a1113553b4fa70ba7ccd8c85870e421c7c5e50a9077e5dd7cfbab66dafaab0",
+      "bytes": 70552
+    },
+    {
+      "id": "ci_release",
+      "url": "https://www.sec.gov/Archives/edgar/data/1532063/000114036118045477/ex99_1.htm",
+      "format": "html",
+      "section": "Exhibit 99.1, closing and next day listing start",
+      "path": "research/s02_identity_round2/raw/ci_release.html",
+      "sha256": "4e1450e684d44ddb3323dd8f8388cc75a3d2f32c526570a20605cfb7dcc97db9",
+      "bytes": 27862
+    },
+    {
+      "id": "ci_old_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/701221/000093247118002916/cignacorp.htm",
+      "format": "html",
+      "section": "Schedule 13G title page, Cigna Corporation old common CUSIP",
+      "path": "research/s02_identity_round2/raw/ci_old_cusip.html",
+      "sha256": "ba02adc9a540b48fd29275c0b065f8c812e0034700e61ddb462f68e6b7f863db",
+      "bytes": 43777
+    },
+    {
+      "id": "ci_new_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/102909/000110465920018483/tv01733-cignacorp.htm",
+      "format": "html",
+      "section": "Schedule 13G title page, Cigna Corporation new common CUSIP; historical corroboration",
+      "path": "research/s02_identity_round2/raw/ci_new_cusip.html",
+      "sha256": "ad75ad397cc5e635743bd5b733f5f658732aa1d97b46d2998d512b7591e89e79",
+      "bytes": 12229
+    },
+    {
+      "id": "ccl_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/815097/000102140803006279/0001021408-03-006279-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/ccl_index.html",
+      "sha256": "988147a03a490debe7292e5951ecba4b77ceccf06de7c3757fdb790a0d3b5d65",
+      "bytes": 11949
+    },
+    {
+      "id": "ccl_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/815097/000102140803006279/d8k.txt",
+      "format": "txt",
+      "section": "Items 2 and 7, completion and accompanying agreements",
+      "path": "research/s02_identity_round2/raw/ccl_8k.txt",
+      "sha256": "bab1ca17ced21fc0269cac13002c0157f6d13abda90f8e95fb0e89e60c7a0fbd",
+      "bytes": 11786
+    },
+    {
+      "id": "ccl_pairing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1125259/000102140803006279/dex41.txt",
+      "format": "txt",
+      "section": "Pairing Agreement, recitals and paragraphs 1-2",
+      "path": "research/s02_identity_round2/raw/ccl_pairing.txt",
+      "sha256": "ad463803703a9584251382ada810a51323a492d64be8031fb2be6b848f4034b2",
+      "bytes": 32868
+    },
+    {
+      "id": "ccl_release",
+      "url": "https://www.sec.gov/Archives/edgar/data/815097/000102140803006279/dex991.txt",
+      "format": "txt",
+      "section": "17 April release, completion, CUK and LSE CCL distinction",
+      "path": "research/s02_identity_round2/raw/ccl_release.txt",
+      "sha256": "898780324e46c777bdac9a042284318daad7f78f00d74997384845a43cfe24f9",
+      "bytes": 9236
+    },
+    {
+      "id": "ccl_pre_13f",
+      "url": "https://www.sec.gov/Archives/edgar/data/922127/000089109203001055/e14843_13f-hr.txt",
+      "format": "txt",
+      "section": "Form 13F holding of Carnival Corporation, CCL and old CUSIP, March 31, 2003; historical corroboration",
+      "path": "research/s02_identity_round2/raw/ccl_pre_13f.txt",
+      "sha256": "33233b1bcae7cfedf470360b9e1afb9afeeabc92411dbacc6fa8491f6a7377b6",
+      "bytes": 112325
+    },
+    {
+      "id": "ccl_post_13f",
+      "url": "https://www.sec.gov/Archives/edgar/data/922127/000089109203002306/e15347_13fhr.txt",
+      "format": "txt",
+      "section": "Form 13F holding of Carnival Corporation, CCL and new CUSIP, June 30, 2003; historical corroboration",
+      "path": "research/s02_identity_round2/raw/ccl_post_13f.txt",
+      "sha256": "826a37b475c16f2750973dfb8f1d7bbb537bdc3551f3eeb08c2cf6213217daa6",
+      "bytes": 142377
+    },
+    {
+      "id": "prgo_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/820096/000119312513478672/0001193125-13-478672-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/prgo_index.html",
+      "sha256": "482f1eef1de28facaf1543cac64a7399e0fc5e0ecfd2cd4195a3eb9fbbf9dc9d",
+      "bytes": 8380
+    },
+    {
+      "id": "prgo_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/820096/000119312513478672/d635401d8k.htm",
+      "format": "html",
+      "section": "Items 2.01, 3.01, 3.03, cancellation, listing, consideration",
+      "path": "research/s02_identity_round2/raw/prgo_8k.html",
+      "sha256": "f1f66a6ed2c14d6ab6a2d7fe063b449cf66edb92aeeeb164254058f8b99ad295",
+      "bytes": 43908
+    },
+    {
+      "id": "prgo_first_session",
+      "url": "https://www.sec.gov/Archives/edgar/data/820096/000119312513472530/d644253dex991.htm",
+      "format": "html",
+      "section": "Exhibit 99.1, NYSE trading start December 19",
+      "path": "research/s02_identity_round2/raw/prgo_first_session.html",
+      "sha256": "48366da7c50e4923fd92c00e9303ae12398c73ebc39338d05ba3604fdea47370",
+      "bytes": 19586
+    },
+    {
+      "id": "prgo_old_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/1364615/000109544912000050/f13f2012-06a.pdf",
+      "format": "pdf",
+      "section": "13F table, Perrigo common 714290103",
+      "path": "research/s02_identity_round2/raw/prgo_old_cusip.pdf",
+      "sha256": "0349f6f17ae7fd2b5c512e937c70bc96e6f20179cada55a4aa1884787e4958ba",
+      "bytes": 61276
+    },
+    {
+      "id": "prgo_new_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/1585364/000093247114003496/perrigoco.htm",
+      "format": "html",
+      "section": "Schedule 13G, title of class and new CUSIP; corroboration",
+      "path": "research/s02_identity_round2/raw/prgo_new_cusip.html",
+      "sha256": "2c05b3210797f61f1aa6d1b882589466d03a082f8f2344bca30c9fd17bfe0324",
+      "bytes": 50514
+    },
+    {
+      "id": "pnr_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/77360/000119312514223285/0001193125-14-223285-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/pnr_index.html",
+      "sha256": "ec5812f9c8d720dccf805ba57f2cac174e85ca293f4fc54aff3a77451cd6844a",
+      "bytes": 23435
+    },
+    {
+      "id": "pnr_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/77360/000119312514223285/d738414d8k12b.htm",
+      "format": "html",
+      "section": "Explanatory note and Item 3.03, consummation and 1:1 exchange",
+      "path": "research/s02_identity_round2/raw/pnr_8k.html",
+      "sha256": "3282fe473877b552bbd7a61b2b8c18fa8ff50faa3862627322c3b7c88920f36b",
+      "bytes": 135541
+    },
+    {
+      "id": "pnr_nyse",
+      "url": "https://www.sec.gov/Archives/edgar/data/77360/000087666114000587/ruleprovisionnotice.htm",
+      "format": "html",
+      "section": "NYSE Form 25 Exhibit, effective before the June 3 open; corroboration",
+      "path": "research/s02_identity_round2/raw/pnr_nyse.html",
+      "sha256": "9641129b33762d3d1e00bda1421478f5c88939cb092d6364122586142484f2c6",
+      "bytes": 1517
+    },
+    {
+      "id": "pnr_old_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/77360/000093247113004369/pentairltd.htm",
+      "format": "html",
+      "section": "Schedule 13G title page, historical common share CUSIP",
+      "path": "research/s02_identity_round2/raw/pnr_old_cusip.html",
+      "sha256": "382f14aba1374111e4be1feed2fc1e4860cb57a39803b5407212b3e649279570",
+      "bytes": 50506
+    },
+    {
+      "id": "pnr_new_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/77360/000093247115005208/pentairltd.htm",
+      "format": "html",
+      "section": "Schedule 13G title page, successor common share CUSIP; corroboration",
+      "path": "research/s02_identity_round2/raw/pnr_new_cusip.html",
+      "sha256": "d428d6cd83b4997d793ed8b04ad3e7b2d244c7761c7ed365ca2e3cedc1fdd141",
+      "bytes": 38330
+    },
+    {
+      "id": "avgo16_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649345/000119312516446881/0001193125-16-446881-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/avgo16_index.html",
+      "sha256": "78c7291e6b9e511152d648e6debc63cbe273ab3d5b3ac90a2c6dbe0fe37020e0",
+      "bytes": 10702
+    },
+    {
+      "id": "avgo16_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649345/000119312516446881/d114853d8k.htm",
+      "format": "html",
+      "section": "Explanatory note and Items 2.01, 3.03, close and suspension timing",
+      "path": "research/s02_identity_round2/raw/avgo16_8k.html",
+      "sha256": "115386b821b49f22cb3173a6b0a9a3a67610e14fa5360cd534e2965283685e2e",
+      "bytes": 41038
+    },
+    {
+      "id": "avgo16_release",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649345/000119312516446881/d114853dex991.htm",
+      "format": "html",
+      "section": "Issuer exhibit, February 1, 2016, completion and opening of trade",
+      "path": "research/s02_identity_round2/raw/avgo16_release.html",
+      "sha256": "f4448fd59913735c1edc6e3ed423a7e3fb6684ff6f7b8c11bc33a1052a9ffdb4",
+      "bytes": 7489
+    },
+    {
+      "id": "avgo16_old_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/1441634/000119312516448106/d127817dsc13da.htm",
+      "format": "html",
+      "section": "Schedule 13D/A title page and Item 4; corroboration",
+      "path": "research/s02_identity_round2/raw/avgo16_old_cusip.html",
+      "sha256": "39acadba98227b16c28dde39ca70cb46731145d5671ce3da6af5f015fed703da",
+      "bytes": 95652
+    },
+    {
+      "id": "tpr_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1116132/000115752317002906/0001157523-17-002906-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/tpr_index.html",
+      "sha256": "aea0eeb318759f70c68ab652d5261ed9271383d751231aad34cfb5ddf0ea103f",
+      "bytes": 7794
+    },
+    {
+      "id": "tpr_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/1116132/000115752317002906/a51707847.htm",
+      "format": "html",
+      "section": "Item 5.03, same registrant, name and NYSE ticker change",
+      "path": "research/s02_identity_round2/raw/tpr_8k.html",
+      "sha256": "50c9ba929309e71ccfe980abac960f0faee68824a4fdf9a1057ba6025a5373ba",
+      "bytes": 23825
+    },
+    {
+      "id": "tpr_occ",
+      "url": "https://www.miaxglobal.com/sites/default/files/alert-files/COH_Symbol_Name___42042.pdf",
+      "format": "pdf",
+      "section": "OCC memo 42042 dated October 25, new name, symbol, CUSIP and effective date",
+      "path": "research/s02_identity_round2/raw/tpr_occ.pdf",
+      "sha256": "21a4b7a73266730430a8bd559375249061fa0ecd49e8d4270de7ac20746f0179",
+      "bytes": 73813
+    },
+    {
+      "id": "tpr_old_cusip",
+      "url": "https://www.sec.gov/Archives/edgar/data/102909/000093247117001329/coachinc.htm",
+      "format": "html",
+      "section": "Schedule 13G title page, Coach common CUSIP",
+      "path": "research/s02_identity_round2/raw/tpr_old_cusip.html",
+      "sha256": "8359116a9e735d0a0c9674ede70f947483c0abe8fe9fffeaf7b1192760104014",
+      "bytes": 35633
+    },
+    {
+      "id": "avgo18_index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649345/000119312518107587/0001193125-18-107587-index.htm",
+      "format": "html",
+      "section": "SEC EDGAR filing detail, Accepted",
+      "path": "research/s02_identity_round2/raw/avgo18_index.html",
+      "sha256": "aa0164f8541e823f6efe9dc75b1e03216440844c1ec8c71829f0a118dc4efde2",
+      "bytes": 8892
+    },
+    {
+      "id": "avgo18_8k",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649345/000119312518107587/d548692d8k.htm",
+      "format": "html",
+      "section": "Item 2.01, closing and new listed CUSIP",
+      "path": "research/s02_identity_round2/raw/avgo18_8k.html",
+      "sha256": "6e48c64424c85fca73fa089d9c2c720c02a37a23f9b34b54c97e68387cf60847",
+      "bytes": 49457
+    },
+    {
+      "id": "avgo18_exchange",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2018-59",
+      "format": "html",
+      "section": "Nasdaq alert ECA2018-59, current and new CUSIP and effective date",
+      "path": "research/s02_identity_round2/raw/avgo18_exchange.html",
+      "sha256": "baa9dcb9091fb1805ce4134b1398720934a1393ed46df9df9b19d72bd0dd8b7b",
+      "bytes": 63201
+    }
+  ],
+  "protocol": {
+    "path": "research/s02_identity_round2/protocol.json",
+    "sha256": "4d4bed76ec0ca19f0469c17c76373566f603077b0fc731f1b3b193086651a45a",
+    "bytes": 19513
+  },
+  "code": {
+    "path": "tools/data_foundation/s02_identity_round2.py",
+    "sha256": "502f1c15def43b6ad8d589d282d44f616ff8267920079e664639b447d8b07238",
+    "bytes": 16960
+  },
+  "outputs": [
+    {
+      "path": "research/s02_identity_round2/admission_quarantine_keys.csv",
+      "sha256": "13aba49909c29c7f95979789fd2c8fc04710b06bcfaa08bea707889997d5a63c",
+      "bytes": 25375
+    },
+    {
+      "path": "research/s02_identity_round2/retained_scoped_keys.csv",
+      "sha256": "659064bafdeeb7415de48cb418c903ae1d01527ad4c362a43708b51a726fd654",
+      "bytes": 114395
+    },
+    {
+      "path": "research/s02_identity_round2/label_quarantine_keys.csv",
+      "sha256": "5da46005b1d4be642a352e66ace2186c910545ec8e67ef2688f07d5b81244e6d",
+      "bytes": 1459
+    },
+    {
+      "path": "research/s02_identity_round2/warmup_review.csv",
+      "sha256": "557d7984bc494189959780eb962da40450408d28106bc2bd8e0607841af6a932",
+      "bytes": 14267
+    },
+    {
+      "path": "research/s02_identity_round2/coverage_by_month.csv",
+      "sha256": "f9d9ee840eb59b0f501042d0fb8fb8db724a6dfd40e2e0a3f26eb08d091843b3",
+      "bytes": 10509
+    },
+    {
+      "path": "research/s02_identity_round2/frozen_cohort_overlap.csv",
+      "sha256": "55af9333157c7ceadc4981b740004f59863ad7c732195b6ef92345f8f78fb665",
+      "bytes": 994
+    }
+  ]
+}

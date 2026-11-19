@@ -1,0 +1,196 @@
+{
+  "run_id": "s02-early-coverage-round2",
+  "status": "completed_analytical_audit",
+  "question_id": "S02",
+  "reason_for_run": "Проверить прирост раннего допуска от опубликованных ценовых оценок Dreyfus S&P 500 и Vanguard 500, сохранив состав раскрытия SPY и критерии прогрева.",
+  "stage": "development",
+  "protocol_id": "s02-early-coverage-round2",
+  "code_version_or_hash": "fc1249cd987ad4c944fd49dd733c7256711e2f09d2cd85554f712929c91ff073",
+  "input_hashes": {
+    "tools/data_foundation/s02_early_coverage_round2.py": "fc1249cd987ad4c944fd49dd733c7256711e2f09d2cd85554f712929c91ff073",
+    "research/s02_early_coverage_round2/protocol.json": "e3eac07a57431716e0767590252d73651809c01192286bae0478fe00746ca356",
+    "research/data_foundation/s02/admissions.parquet": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+    "research/s02_followup/source_manifest.json": "e4cc1fa3ce0aca69621e4a28559332fef8eb6bd38e084a8a10f058b4bd38b114",
+    ".research_work/long_history/s02_secondpass/raw/1999_QTR1_master.idx": "3b0476bcc78b9e8ed3f8efd7bc81de2b2821a068e5f10fdec665d914cb6c3fa4",
+    ".research_work/long_history/s02_secondpass/pass1_aliases.parquet": "3c593311277ca566c0fb6724557b09d517d5a05502c32d64e790f22116a08330",
+    ".research_work/data_audit/french_factors_daily_first_block.csv": "cac54390524f74fd096a55bc32d2152f5c21b6057cf6b75dc04b7075b57ad130",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+    "research/stage_close/s02/protocol.json": "2cefcd30869b82da64128751c8c8976966236483fea7116523b4b13b8f9682c2",
+    "tools/s02_secondpass/replay.py": "a3b1a7fe64f37ffba46fde1669b5202771180b776b30e9f00c9a36d96a458532",
+    "tools/s02_secondpass/replay_anchor.py": "ee88cd9f652c3180739de0bccf7433e5d9adfaf1bb70a0dcdfdba9ff93260879",
+    "tools/s02_followup/audit_13f.py": "bec5eaee0e77dd1f802c79120d8cf06661fa31e3aa60540f33503dfd515a687b",
+    "tools/stage_close/s02/build.py": "14b39ace24205f888c6da602a6ae6a67d5ecebcf9539cf9d716786bd20767ab0",
+    "research/stage_close/s02/raw/0000950135-99-005434-0000950135-99-005434.txt": "cddae3fa842a81aff08487709df56cfba2fee6a080275ec6edf03ec9a0e4af0f",
+    "research/stage_close/s02/raw/0000950135-00-005227-b37488ssn-30d.txt": "bbb97bbf909d3cb3dbce4246702048d3fbaaa9ad883acc49efc3bf9ab1e5c658",
+    "research/stage_close/s02/raw/0000950135-01-503664-b41052ssn-30d.txt": "ee407715ca30473476f2d7254b9e7f8ea7bf968448d0dc540417a55f25345cea"
+  },
+  "data_period": {
+    "start": "1998-09-30",
+    "end": "2002-04-30"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "id": "s02-early-coverage-round2",
+    "purpose": "Проверить прирост раннего допуска от опубликованных ценовых оценок Dreyfus S&P 500 и Vanguard 500, сохранив состав раскрытия SPY и критерии прогрева.",
+    "calendar_start": "1998-09-30",
+    "signal_start": "2000-01-01",
+    "signal_end": "2002-04-30",
+    "factor_end": "2002-12-31",
+    "membership": "Последнее сверенное раскрытие SPY, доступное на сигнале. Два новых фонда поставляют только оценки для сверки масштаба цены.",
+    "clock": "Для новых источников берем следующую полночь в Нью-Йорке после наиболее поздней из даты подачи и даты заголовка архива SEC. Котировки, раскрытия и идентификаторы после сигнала не участвуют в допуске.",
+    "warmup": "253 подлинные сессии XNYS, включая сигнал. Требуется хотя бы один ценовой якорь не позже начала прогрева. Условие непрерывности и допуск относительной ошибки 0,0005 взяты из действующего протокола S02.",
+    "comparison": "Четыре заданных прохода. Повтор 13F и исторических проспектов с прежними оценками SPY и повтор этих двух маршрутов с дополнительными оценками. Тикер и CUSIP связываются теми же правилами точного совпадения имени, свежести, класса и проверки известных противоречий, что в раннем протоколе. Прирост объединяется с базовым выпуском по дате и ключу. Конфликт ключа, тикера или архивного ряда исключается из прироста.",
+    "fund_valuation": "В поданных документах сверяются количество строк и общий объем оценок. Ценовой якорь требует количество акций, однозначное имя, относительную погрешность округления в действующем допуске. Для неторговой отчетной даты используется предшествующая сессия.",
+    "sources": [
+      {
+        "parser": "vanguard",
+        "accession": "0000893220-99-000267",
+        "url": "https://www.sec.gov/Archives/edgar/data/36405/0000893220-99-000267.txt",
+        "index_row": "36405|VANGUARD INDEX TRUST|N-30D|1999-03-01|edgar/data/36405/0000893220-99-000267.txt",
+        "report_date": "1998-12-31",
+        "filing_date": "1999-03-01",
+        "sha256": "4599ee18b923568fde2e0c7b188d7f695afc61a8c1e3d902dbc051a3faa5ed29",
+        "stock_rows": 513,
+        "reported_total_usd": 73813849000,
+        "parsed_total_usd": 73813849000,
+        "valuation_precision_usd": 1000
+      },
+      {
+        "parser": "dreyfus",
+        "accession": "0000857114-99-000001",
+        "url": "https://www.sec.gov/Archives/edgar/data/857114/0000857114-99-000001.txt",
+        "index_row": "857114|DREYFUS S&P 500 INDEX FUND|N-30D|1999-01-12|edgar/data/857114/0000857114-99-000001.txt",
+        "report_date": "1998-10-31",
+        "filing_date": "1999-01-12",
+        "sha256": "c77c17e8703f4a873362770a3910289be04635987479cae3ea43903e6a6dad8f",
+        "stock_rows": 500,
+        "reported_total_usd": 1813532599,
+        "parsed_total_usd": 1813532599,
+        "valuation_precision_usd": 1
+      }
+    ]
+  },
+  "seed": null,
+  "started_at": "2026-11-19T15:36:08.313756+00:00",
+  "ended_at": "2026-11-19T15:40:39.876518+00:00",
+  "outputs": {
+    "additional_admissions.csv": "77c1931f347eec0f83e35dabb308191bd4819c2c82eee630748a1ab7e5f06199",
+    "dispositions.csv": "106523753484ee1be8ed6494687c35b65115791fc071d930de9a2cb5b8cfcd3c",
+    "coverage.csv": "35aa6db05e34416e447a43df1613f459e7ab738abd9a961aa29ab7ff3ef99009",
+    "conflicts.csv": "af0b3ea2f0db25523bcb8bbf9aec1f884a21412ff2c7abc8ff6d608bf9dfd809",
+    "valuation_rows.csv": "d8dd8ae773fcaaec84abfae5ff0b733fd9e34997e13a9b157d4b9623b1b1c363"
+  },
+  "metrics": {
+    "additional_admissions": 24,
+    "prefix_and_mutation_checks": 112,
+    "conflicting_keys": 0,
+    "first_date": {
+      "baseline": 4,
+      "additional_13f_spy": 3,
+      "additional_with_new_anchors": 1,
+      "combined": 8
+    },
+    "factor_check": {
+      "sessions": 752,
+      "first_session": "2000-01-03",
+      "last_session": "2002-12-31",
+      "missing_or_sentinel_sessions": [],
+      "factor_source": ".research_work/data_audit/french_factors_daily_first_block.csv"
+    },
+    "models_fitted": 0,
+    "labels_calculated": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "new_source_receipts": [
+    {
+      "parser": "vanguard",
+      "accession": "0000893220-99-000267",
+      "url": "https://www.sec.gov/Archives/edgar/data/36405/0000893220-99-000267.txt",
+      "index_row": "36405|VANGUARD INDEX TRUST|N-30D|1999-03-01|edgar/data/36405/0000893220-99-000267.txt",
+      "report_date": "1998-12-31",
+      "filing_date": "1999-03-01",
+      "sha256": "4599ee18b923568fde2e0c7b188d7f695afc61a8c1e3d902dbc051a3faa5ed29",
+      "stock_rows": 513,
+      "reported_total_usd": 73813849000,
+      "parsed_total_usd": 73813849000,
+      "valuation_precision_usd": 1000,
+      "available_at_utc": "1999-03-03T05:00:00+00:00",
+      "bytes": 1258734,
+      "file": ".research_work/early_round2_raw/0000893220-99-000267.txt"
+    },
+    {
+      "parser": "dreyfus",
+      "accession": "0000857114-99-000001",
+      "url": "https://www.sec.gov/Archives/edgar/data/857114/0000857114-99-000001.txt",
+      "index_row": "857114|DREYFUS S&P 500 INDEX FUND|N-30D|1999-01-12|edgar/data/857114/0000857114-99-000001.txt",
+      "report_date": "1998-10-31",
+      "filing_date": "1999-01-12",
+      "sha256": "c77c17e8703f4a873362770a3910289be04635987479cae3ea43903e6a6dad8f",
+      "stock_rows": 500,
+      "reported_total_usd": 1813532599,
+      "parsed_total_usd": 1813532599,
+      "valuation_precision_usd": 1,
+      "available_at_utc": "1999-01-14T05:00:00+00:00",
+      "bytes": 403358,
+      "file": ".research_work/early_round2_raw/0000857114-99-000001.txt"
+    }
+  ],
+  "prior_anchor_receipts": {
+    "anchor": {
+      "accession": "0000950135-98-006321",
+      "report_date": "1998-09-30",
+      "form": "N-30D",
+      "filing_date": "1998-12-21",
+      "accepted_at_utc": "1998-12-21T18:31:00Z",
+      "sha256": "3f37faab316adc7498a1a28bd65ede796692d567e05a0169d11840b2118c6048",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/0000950135-98-006321.txt",
+      "file": ".research_work/long_history/s02_secondpass/raw/0000950135-98-006321.txt",
+      "bytes": 70500
+    },
+    "index": {
+      "url": "https://www.sec.gov/Archives/edgar/full-index/1998/QTR4/master.idx",
+      "file": ".research_work/long_history/s02_secondpass/raw/1998_QTR4_master.idx",
+      "bytes": 6130300,
+      "sha256": "fb243af3ea88b175702610eccee95efa04e7420432a31fc4e911cba3a3a93443"
+    },
+    "reprint": {
+      "accession": "0000950130-99-000390",
+      "sha256": "cb15d4cf98e3e71f7150a47aeea5d9b2e7436ec6dc82b81c833a627ca4358d4a",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/0000950130-99-000390.txt",
+      "file": ".research_work/long_history/s02_secondpass/raw/0000950130-99-000390.txt",
+      "bytes": 370457
+    },
+    "quality": {
+      "accession": "0000950135-98-006321",
+      "report_date": "1998-09-30",
+      "filing_date": "1998-12-21",
+      "file": ".research_work/long_history/s02_secondpass/raw/0000950135-98-006321.txt",
+      "url": "https://www.sec.gov/Archives/edgar/data/884394/0000950135-98-006321.txt",
+      "sha256": "3f37faab316adc7498a1a28bd65ede796692d567e05a0169d11840b2118c6048",
+      "available_at_utc": "1998-12-22 05:00:00+00:00",
+      "frozen_rows": 502,
+      "reconciled_rows": 502,
+      "recovered_rows": 0,
+      "wrapped_names": 1,
+      "frozen_value_usd": 8052798893,
+      "reconciled_value_usd": 8052798893
+    },
+    "matching_quantity_valuation_pairs_in_reprint": 502,
+    "reprint_unicom_raw_line": "Unicom Corp. ..........................................   206,185    7,706,1. 64"
+  },
+  "runtime": {
+    "exchange-calendars": "4.13.3",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  }
+}
