@@ -1,0 +1,26 @@
+{
+  "id": "s04-fixed-cash-terminal-continuation-01",
+  "purpose": "Continue the same conditional Next Close account after a source-confirmed fixed cash conversion.",
+  "development_end": "2021-12-31",
+  "account_start": "2015-12-31",
+  "plan_end": "2021-12-01",
+  "cost_bps_each_side": 3,
+  "payment_lags_sessions": [0, 2, 5, 10, null],
+  "reference_lag_sessions": 2,
+  "payment_convention": "Recognize a gross receivable on publicly confirmed conversion. In finite-lag scenarios only release cash in PAYMENT phase on the stated regular session. Overnight orders may spend it on subsequent sessions. Null leaves it pending. No payment lag is treated as observed broker credit.",
+  "locked_position_convention": "Convert a source-confirmed ordinary economic holding from a documented allocation only for a fixed cash merger. The prior lack of a proven saleable balance remains in the audit trail.",
+  "aph_reference": "Use the three previously verified APH conditional next-Close liquidation keys, for sales only and under the original presubmitted limit and volume checks.",
+  "cash_events": {
+    "2019-10-07": {
+      "CUSIP.92532W103": {
+        "ticker": "VSM",
+        "amount_per_share": "53.00",
+        "observed_at_et": "2019-10-07T08:27:00-04:00",
+        "terms": "https://www.sec.gov/Archives/edgar/data/1660690/000119312519263471/d814588d8k.htm",
+        "public_confirmation": "https://www.nasdaq.com/press-release/merck-kgaa-darmstadt-germany-completes-acquisition-of-versum-materials-2019-10-07",
+        "broker_credit": null,
+        "allow_locked_cash_only": true
+      }
+    }
+  }
+}

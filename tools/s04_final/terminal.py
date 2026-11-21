@@ -18,6 +18,7 @@ class TerminalConversion(B.Action):
     dividend_per_eligible_share: Decimal = Decimal(0)
     dividend_eligible_quantity: Decimal | None = None
     unresolved_election: bool = False
+    allow_locked_cash_only: bool = False
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -86,8 +87,10 @@ class TerminalLedger(B.Ledger):
             raise B.ValidationError('Unknown election cannot supply a specific consideration')
         if not (ratio or cash_rate or dividend_rate or action.unresolved_election):
             raise B.ValidationError('A terminal conversion requires confirmed or unresolved consideration')
+        if action.allow_locked_cash_only and (ratio or dividend_rate or not cash_rate):
+            raise B.UnsupportedConvention('Locked positions require a fixed cash-only conversion')
         quantity = state.positions.pop(action.old_id, Decimal(0))
-        if state.sellable.pop(action.old_id, Decimal(0)) != quantity:
+        if state.sellable.pop(action.old_id, Decimal(0)) != quantity and not action.allow_locked_cash_only:
             raise B.UnsupportedConvention('Conversion of an undelivered old position requires reconciliation')
         state.marks.pop(action.old_id, None)
         self._detach_right(state, action.old_id, 'terminal:' + action.event_id, action.when)

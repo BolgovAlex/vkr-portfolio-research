@@ -15,6 +15,7 @@ from tools.data_foundation import s04_r4_early_cash as early
 from tools.data_foundation import s04_r4_extended_exits as exits
 from tools.data_foundation import s04_replay_r3 as overlay
 from tools.data_foundation.s04_r5_quotes import OUT, PROTOCOL
+from tools.s04_final.terminal import TerminalCashConfirmation, TerminalConversion, TerminalLedger
 from tools.stage_close.s03 import file_info, load_json, save_json
 
 
@@ -46,6 +47,10 @@ class FractionMarkLedger(L.Ledger):
         return L.Valuation(None if residual else value, value, tuple(residual))
 
 
+class FractionTerminalLedger(FractionMarkLedger, TerminalLedger):
+    pass
+
+
 def fraction_terms(event, held):
     numerator, denominator = event['ratio']
     assert held == int(held)
@@ -67,7 +72,8 @@ def current_quotes(marks, day):
     return daily, {} if daily is None else daily.nominal_close_candidate_usd.dropna().to_dict()
 
 
-def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, mode):
+def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, mode,
+        terminal_rules=None, terminal_lag=None, sell_only_keys=frozenset()):
     marks, archived_events, decisions, clocks, releases, _, halts, day_trade_keys, universe, _ = inputs
     end, last_signal = (date.fromisoformat(plan[key]) for key in ('last_session', 'last_signal'))
     fee_rate = D(bps) / 10000
@@ -75,19 +81,25 @@ def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, m
     children = {event['child_id']: event for event in actions.values()}
     base_ids = {instrument.instrument_id for instrument in universe}
     extra = [L.Instrument(key, event['child']) for key, event in children.items() if key not in base_ids]
-    ledger_type = FractionMarkLedger if mode == 'locked_estimate' else L.Ledger
+    if terminal_rules:
+        ledger_type = FractionTerminalLedger if mode == 'locked_estimate' else TerminalLedger
+    else:
+        ledger_type = FractionMarkLedger if mode == 'locked_estimate' else L.Ledger
     book = ledger_type([*universe, *extra], selection_universe=base_ids - children.keys(),
                        cash=plan['initial_capital_usd'], data_mode=L.DataMode.SYNTHETIC)
     cash = D(plan['initial_capital_usd'])
     pending_sales, holdings = defaultdict(D), defaultdict(D)
     payments, payable_audit, claims, acquisitions = {}, {}, {}, []
     admitted_parent_basis, child_cash_log = set(), []
+    term_log, unpaid_terminal = [], {}
     decisions_log, daily_log, fills = [], [], []
     refusals = Counter()
     orders, scheduled_day, blocked = [], None, None
     nav_checks = 0
 
-    for day in (day for day in clocks if start <= day <= end):
+    sessions = [day for day in clocks if start <= day <= end]
+    assert sessions == sorted(sessions)
+    for day_index, day in enumerate(sessions):
         if orders:
             assert day == scheduled_day
         pending_sales.pop(day, None)
@@ -99,6 +111,9 @@ def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, m
             parent = event['parent_id']
             assert original[parent].basis_failure and original[parent].source_symbol == event['parent']
             posted = {key: row for key, row in original.items() if key != parent}
+        cash_events = terminal_rules.get(day, {}) if terminal_rules else {}
+        if cash_events:
+            posted = {key: row for key, row in posted.items() if key not in cash_events}
         blocked = prior.post_events(book, day, posted, payments, holdings, payable_audit)
         if blocked:
             blocked['held_units'] = str(holdings[blocked['key']])
@@ -131,7 +146,39 @@ def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, m
                     blocked = stop(day, child, 'cash_in_lieu_amount_and_availability_unconfirmed', book.state)
                     break
 
-        for index, (child, rule) in enumerate(sorted(child_rules.get(day, {}).items()), len(posted) + 1):
+        before_open_index = len(posted) + 1
+        for key, rule in sorted(cash_events.items()):
+            if not holdings[key]:
+                continue
+            when = L.Moment(day, L.Phase.BEFORE_OPEN, before_open_index)
+            before_open_index += 1
+            evidence = L.Evidence(L.EvidenceStatus.VERIFIED, rule['terms'], when)
+            event_id = f'{key}:{day}:fixed-cash-terminal'
+            quantity = holdings.pop(key)
+            rate = D(rule['amount_per_share'])
+            posting = book.apply(TerminalConversion(event_id=event_id, when=when, evidence=evidence,
+                                 old_id=key, effective_date=day, cash_per_old_share=rate,
+                                 allow_locked_cash_only=rule['allow_locked_cash_only']))
+            assert posting.cash_delta == 0 and key not in book.state.positions
+            claim_id = event_id + ':merger_cash'
+            payable_audit[claim_id] = quantity * rate
+            due_index = day_index + terminal_lag if terminal_lag is not None else len(sessions)
+            due = sessions[due_index] if due_index < len(sessions) else None
+            unpaid_terminal[claim_id] = due
+            term_log.append({'claim': claim_id, 'date': str(day), 'quantity': str(quantity),
+                             'amount_usd': str(payable_audit[claim_id]), 'curve_cash_before': str(cash),
+                             'modeled_credit': str(due) if due else None,
+                             'observed_credit': rule['broker_credit'], 'source': rule['terms']})
+        for claim_id, due in sorted(unpaid_terminal.items()):
+            if due != day:
+                continue
+            when = L.Moment(day, L.Phase.BEFORE_OPEN, before_open_index)
+            before_open_index += 1
+            evidence = L.Evidence(L.EvidenceStatus.SYNTHETIC, 'scenario cash credit after modeled lag', when)
+            book.apply(TerminalCashConfirmation(event_id=claim_id, when=when, evidence=evidence,
+                       claim_id=claim_id, credited_amount=payable_audit[claim_id], credit_date=day))
+            payments[claim_id] = day
+        for index, (child, rule) in enumerate(sorted(child_rules.get(day, {}).items()), before_open_index):
             if not holdings[child]:
                 continue
             if not rule['pay_date']:
@@ -182,7 +229,7 @@ def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, m
 
         is_signal = day in decisions and day <= last_signal
         marks_needed = required | (prices.keys() & {key for key, _, _ in orders})
-        book_marked = bool(orders or is_signal or event_applies)
+        book_marked = bool(orders or is_signal or event_applies or cash_events)
         if book_marked:
             phase = L.Phase.OPEN if orders else L.Phase.CLOSE
             for index, key in enumerate(sorted(marks_needed)):
@@ -191,9 +238,15 @@ def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, m
                            evidence=price.evidence, instrument_id=key, price=price))
         for sequence, (key, amount, limit) in enumerate(orders, start=len(marks_needed)):
             assert key not in children
+            if terminal_rules and book.canceled(key):
+                refusals['terminal_security_inactive'] += 1
+                continue
             item = original.get(key)
             if (day, key) in halts:
                 refusals['source_halt_at_close'] += 1
+                continue
+            if amount > 0 and (day, key) in sell_only_keys:
+                refusals['reference_only_admitted_for_sale'] += 1
                 continue
             if (day, key) not in day_trade_keys:
                 refusals['no_independent_positive_volume_on_session'] += 1
@@ -223,6 +276,7 @@ def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, m
             book.apply(L.PayClaim(event_id=f'pay:{claim_id}', when=moment, evidence=evidence, claim_id=claim_id))
             cash += payable_audit.pop(claim_id)
             del payments[claim_id]
+            unpaid_terminal.pop(claim_id, None)
             for row in child_cash_log:
                 if row['claim'] == claim_id:
                     row['modeled_pay_date'] = str(day)
@@ -263,6 +317,9 @@ def run(plan, inputs, actions, references, child_rules, *, start, policy, bps, m
               'daily_marks': len(daily_log), 'independent_nav_checks': nav_checks, 'decisions': len(decisions_log),
               'fills': len(fills), 'refusals': dict(refusals), 'total_fees_usd': str(sum(row[-1] for row in fills)),
               'unknown': blocked, 'acquisitions': acquisitions, 'new_child_cash_claims': child_cash_log}
+    if terminal_rules:
+        result['terminal_claims'] = term_log
+        result['pending_terminal_claims'] = {claim: str(payable_audit[claim]) for claim in unpaid_terminal}
     return result, decisions_log, fills, daily_log
 
 
