@@ -1,0 +1,10 @@
+{
+  "id": "S07-S08-drawdown-feedback-r1",
+  "source_protocol": "S07-S08-scenario-path-allocation-r1",
+  "profile": "conservative",
+  "horizon_years": 1,
+  "basket": "Normalized one-block Kelly on the common 232 pre-origin joint blocks with S07 constraints. The same basket is held in every policy.",
+  "feedback": "At each 21-session decision choose the largest share allowed by sufficient linear inequalities after reserving current trade costs and enough for potential liquidation. Respect inherited and within-block peaks and the annual capital floor on the original block support.",
+  "constant_grid": "17 evenly spaced stock fractions from zero to the maximum feasible pretrade share under the single-name, equity, commission and ex ante volatility limits. Select largest expected log return among candidates passing empirical annual VaR and daily drawdown breach budgets on the design sample.",
+  "support_and_test": "See source_protocol for the past-data generator, dates, fees, design/evaluation seeds and path counts. The exact guarantees are conditional on the modeled daily blocks and instantaneous execution at the monthly decision mark."
+}

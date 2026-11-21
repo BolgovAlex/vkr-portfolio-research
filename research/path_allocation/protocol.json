@@ -1,0 +1,28 @@
+{
+  "id": "S07-S08-scenario-path-allocation-r1",
+  "purpose": "Compare joint stock allocation under separate annual loss, path drawdown and volatility limits against simply reducing the size of Kelly or Markowitz.",
+  "origins": ["2011-08-31", "2019-12-31", "2020-03-31"],
+  "horizons_years": [1, 3],
+  "sessions_per_year": 252,
+  "block_sessions": 21,
+  "selection_paths": 768,
+  "evaluation_paths": 4096,
+  "selection_seed": 81173,
+  "evaluation_seed": 21169,
+  "paired_bootstrap_repeats": 2000,
+  "paired_bootstrap_seed": 67139,
+  "fee_bps_per_trade_side": 3,
+  "cash_return": 0,
+  "ranked_names_source": "Existing S07 narrow roster per origin, identical for all methods; full demonstrated roster size 16",
+  "max_name_fraction": 0.10,
+  "max_equity_fraction": 0.80,
+  "markowitz_gamma": 3,
+  "profiles": {
+    "conservative": {"var_confidence": 0.99, "annual_loss_limit": 0.10, "drawdown_limit": 0.15, "drawdown_breach_budget": 0.05, "annual_volatility_limit": 0.15},
+    "moderate": {"var_confidence": 0.95, "annual_loss_limit": 0.25, "drawdown_limit": 0.25, "drawdown_breach_budget": 0.05, "annual_volatility_limit": 0.20}
+  },
+  "methods": ["kelly", "scaled_kelly", "markowitz", "scaled_markowitz", "equal", "cash", "path_log", "path_mean"],
+  "shared_path_risks": "Upper expected shortfall of the annual loss over limit and of the largest peak-to-trough limit violation. Annual slices are disjoint within a path; the first starts with pre-trade capital. Realized max drawdown uses daily marks. Ex ante volatility is historical block volatility annualized by sqrt(12).",
+  "evaluation": "Every policy faces identical drawn paths. Evaluation draws are separate from optimization draws but from the same past-data law. Conservative scenario acceptance uses one-sided 95% limits on each annual VaR and drawdown breach probability; no simultaneous confidence across profiles is claimed. Compare paired annualized geometric growth against the admissible scaled Kelly ray, threshold 0.5 percentage point plus positive lower descriptive paired interval.",
+  "scope": "Stationary buy-and-hold allocation after initial transaction, no terminal sale, leverage, rates, fixed transaction costs, future data, or historical out-of-sample claim. Portfolio feedback as a separate mathematical witness, not included in the model comparison."
+}

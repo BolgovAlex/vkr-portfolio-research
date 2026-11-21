@@ -1,0 +1,528 @@
+{
+  "files": [
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "research/path_allocation/stress_protocol.json",
+      "sha256": "1a9d08830989b0449f3a8176fa8d08132141d0ac8771e7a960676be7f29156b2",
+      "bytes": 591
+    },
+    {
+      "path": "research/path_allocation/weights.csv",
+      "sha256": "72147452cc34f32e3599a5d1dead4e8f474521861b1b747b20985eb703d4097d",
+      "bytes": 92573
+    },
+    {
+      "path": "research/path_allocation/feedback_result.json",
+      "sha256": "8285f7a0ac13041c6313b4689b541cb5b3bb08526417bac78fe80bfa0ce62198",
+      "bytes": 5339
+    },
+    {
+      "path": "tools/s07/path_stress.py",
+      "sha256": "c61b6e203f35ae4a30af0127a777dc9ef2fbbe04ecbf1473f6ba7044f8d94fa3",
+      "bytes": 4229
+    }
+  ],
+  "origins": [
+    {
+      "origin": "2011-08-31",
+      "inputs": [
+        {
+          "path": "data/long_history/market/sessions.csv",
+          "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+          "bytes": 1209536
+        },
+        {
+          "path": "research/stage_close/s02/local/eligibility.parquet",
+          "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+          "bytes": 827320
+        },
+        {
+          "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+          "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+          "bytes": 235889476
+        },
+        {
+          "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+          "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+          "bytes": 203145
+        }
+      ]
+    },
+    {
+      "origin": "2019-12-31",
+      "inputs": [
+        {
+          "path": "data/long_history/market/sessions.csv",
+          "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+          "bytes": 1209536
+        },
+        {
+          "path": "research/stage_close/s02/local/eligibility.parquet",
+          "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+          "bytes": 827320
+        },
+        {
+          "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+          "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+          "bytes": 235889476
+        },
+        {
+          "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+          "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+          "bytes": 203145
+        }
+      ]
+    },
+    {
+      "origin": "2020-03-31",
+      "inputs": [
+        {
+          "path": "data/long_history/market/sessions.csv",
+          "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+          "bytes": 1209536
+        },
+        {
+          "path": "research/stage_close/s02/local/eligibility.parquet",
+          "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+          "bytes": 827320
+        },
+        {
+          "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+          "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+          "bytes": 235889476
+        },
+        {
+          "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+          "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+          "bytes": 203145
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "origin": "2011-08-31",
+      "market_case": "same_law",
+      "method": "scaled_kelly",
+      "geometric_growth": 0.03484066347217158,
+      "var": 0.0866414718547357,
+      "var_upper95": 0.09155908767288712,
+      "worst_terminal_loss": 0.14450049592275294,
+      "maximum_drawdown": 0.16221654972871813,
+      "drawdown_breach_rate": 0.0009765625,
+      "drawdown_rate_upper95": 0.002233340286775398
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "same_law",
+      "method": "path_log",
+      "geometric_growth": 0.06667337479857306,
+      "var": 0.084269735606884,
+      "var_upper95": 0.08862263019621774,
+      "worst_terminal_loss": 0.15821937437681166,
+      "maximum_drawdown": 0.19674586079935386,
+      "drawdown_breach_rate": 0.003662109375,
+      "drawdown_rate_upper95": 0.0056333730369380105
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "same_law",
+      "method": "path_mean",
+      "geometric_growth": 0.06667337479857309,
+      "var": 0.08426973560688378,
+      "var_upper95": 0.08862263019621741,
+      "worst_terminal_loss": 0.15821937437681133,
+      "maximum_drawdown": 0.19674586079935352,
+      "drawdown_breach_rate": 0.003662109375,
+      "drawdown_rate_upper95": 0.0056333730369380105
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "same_law",
+      "method": "constant_monthly",
+      "average_exposure": 0.22766177719932768,
+      "minimum_exposure": 0.22766177719932762,
+      "mean_fees": 0.00011181665498222155,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.030863513922778873,
+      "var": 0.0913024485374273,
+      "var_upper95": 0.1000141265981459,
+      "worst_terminal_loss": 0.18743303729385685,
+      "maximum_drawdown": 0.20737861988009454,
+      "drawdown_breach_rate": 0.003662109375,
+      "drawdown_rate_upper95": 0.0056333730369380105
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "same_law",
+      "method": "feedback",
+      "average_exposure": 0.4510973494485639,
+      "minimum_exposure": 1.713823367751084e-08,
+      "mean_fees": 0.00038259321624817255,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.059503854365166406,
+      "var": 0.09994063775352036,
+      "var_upper95": 0.09995792413427096,
+      "worst_terminal_loss": 0.0999999855119944,
+      "maximum_drawdown": 0.14999999893823235,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "common_gap",
+      "method": "scaled_kelly",
+      "geometric_growth": 0.0333886860301243,
+      "var": 0.08966964214254558,
+      "var_upper95": 0.09542835409733996,
+      "worst_terminal_loss": 0.14450049592275294,
+      "maximum_drawdown": 0.16221654972871813,
+      "drawdown_breach_rate": 0.0009765625,
+      "drawdown_rate_upper95": 0.002233340286775398
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "common_gap",
+      "method": "path_log",
+      "geometric_growth": 0.06447862513153439,
+      "var": 0.08854918809744217,
+      "var_upper95": 0.098973262848006,
+      "worst_terminal_loss": 0.15821937437681166,
+      "maximum_drawdown": 0.19674586079935386,
+      "drawdown_breach_rate": 0.00439453125,
+      "drawdown_rate_upper95": 0.006509629253710521
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "common_gap",
+      "method": "path_mean",
+      "geometric_growth": 0.06447862513153445,
+      "var": 0.08854918809744183,
+      "var_upper95": 0.09897326284800567,
+      "worst_terminal_loss": 0.15821937437681133,
+      "maximum_drawdown": 0.19674586079935352,
+      "drawdown_breach_rate": 0.00439453125,
+      "drawdown_rate_upper95": 0.006509629253710521
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "common_gap",
+      "method": "constant_monthly",
+      "average_exposure": 0.22766177719932768,
+      "minimum_exposure": 0.22766177719932762,
+      "mean_fees": 0.00011194242336580663,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.02963276875608501,
+      "var": 0.09455506273565828,
+      "var_upper95": 0.10370352643180603,
+      "worst_terminal_loss": 0.18743303729385685,
+      "maximum_drawdown": 0.20737861988009454,
+      "drawdown_breach_rate": 0.004150390625,
+      "drawdown_rate_upper95": 0.0062189373805841735
+    },
+    {
+      "origin": "2011-08-31",
+      "market_case": "common_gap",
+      "method": "feedback",
+      "average_exposure": 0.442421060165095,
+      "minimum_exposure": 0.0,
+      "mean_fees": 0.0003797998177931989,
+      "liquidation_infeasible_decisions": 704,
+      "largest_liquidation_floor_gap": 0.07870866204347826,
+      "geometric_growth": 0.055705498868478476,
+      "var": 0.10747882744227533,
+      "var_upper95": 0.11123527159182156,
+      "worst_terminal_loss": 0.17870866204347824,
+      "maximum_drawdown": 0.17870866204347824,
+      "drawdown_breach_rate": 0.000732421875,
+      "drawdown_rate_upper95": 0.0018918843421637794
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "same_law",
+      "method": "scaled_kelly",
+      "geometric_growth": 0.2587344737895164,
+      "var": -0.09895527091335943,
+      "var_upper95": -0.09363717605018018,
+      "worst_terminal_loss": -0.018157745806808068,
+      "maximum_drawdown": 0.07569736870572863,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "same_law",
+      "method": "path_log",
+      "geometric_growth": 0.25873447378951636,
+      "var": -0.0989552709133592,
+      "var_upper95": -0.09363717605018018,
+      "worst_terminal_loss": -0.01815774580680829,
+      "maximum_drawdown": 0.07569736870572863,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "same_law",
+      "method": "path_mean",
+      "geometric_growth": 0.25873447378951636,
+      "var": -0.0989552709133592,
+      "var_upper95": -0.09363717605018018,
+      "worst_terminal_loss": -0.01815774580680829,
+      "maximum_drawdown": 0.07569736870572863,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "same_law",
+      "method": "constant_monthly",
+      "average_exposure": 0.7995681036551178,
+      "minimum_exposure": 0.7995681036551178,
+      "mean_fees": 0.00033151822706474444,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.25111081186310297,
+      "var": -0.09923949389134834,
+      "var_upper95": -0.09043693630788097,
+      "worst_terminal_loss": -0.026382368451404625,
+      "maximum_drawdown": 0.07951971524757906,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "same_law",
+      "method": "feedback",
+      "average_exposure": 0.7996313539095489,
+      "minimum_exposure": 0.7996129387813868,
+      "mean_fees": 0.0003316026622411344,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.25113241706922784,
+      "var": -0.09924300065947933,
+      "var_upper95": -0.09044176878608012,
+      "worst_terminal_loss": -0.02638380597151091,
+      "maximum_drawdown": 0.0795243631824365,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "common_gap",
+      "method": "scaled_kelly",
+      "geometric_growth": 0.25279188662703306,
+      "var": 0.001983875617532216,
+      "var_upper95": 0.024678171387740866,
+      "worst_terminal_loss": 0.0958445946610843,
+      "maximum_drawdown": 0.23714026677284805,
+      "drawdown_breach_rate": 0.02001953125,
+      "drawdown_rate_upper95": 0.024006937149801608
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "common_gap",
+      "method": "path_log",
+      "geometric_growth": 0.25279188662703295,
+      "var": 0.001983875617532216,
+      "var_upper95": 0.024678171387740866,
+      "worst_terminal_loss": 0.0958445946610843,
+      "maximum_drawdown": 0.23714026677284783,
+      "drawdown_breach_rate": 0.02001953125,
+      "drawdown_rate_upper95": 0.024006937149801608
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "common_gap",
+      "method": "path_mean",
+      "geometric_growth": 0.252791886627033,
+      "var": 0.001983875617532105,
+      "var_upper95": 0.024678171387740866,
+      "worst_terminal_loss": 0.09584459466108419,
+      "maximum_drawdown": 0.23714026677284772,
+      "drawdown_breach_rate": 0.02001953125,
+      "drawdown_rate_upper95": 0.024006937149801608
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "common_gap",
+      "method": "constant_monthly",
+      "average_exposure": 0.7995681036551178,
+      "minimum_exposure": 0.7995681036551178,
+      "mean_fees": 0.00033124881100970733,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.245506084649951,
+      "var": -0.0026226238228928,
+      "var_upper95": 0.024391950446963295,
+      "worst_terminal_loss": 0.0884299371051378,
+      "maximum_drawdown": 0.23859512762565527,
+      "drawdown_breach_rate": 0.02001953125,
+      "drawdown_rate_upper95": 0.024006937149801608
+    },
+    {
+      "origin": "2019-12-31",
+      "market_case": "common_gap",
+      "method": "feedback",
+      "average_exposure": 0.7849574249476472,
+      "minimum_exposure": 0.0,
+      "mean_fees": 0.00033342605994163814,
+      "liquidation_infeasible_decisions": 902,
+      "largest_liquidation_floor_gap": 0.11290370262524119,
+      "geometric_growth": 0.24023924183835554,
+      "var": 0.1866047765386557,
+      "var_upper95": 0.18972882147715775,
+      "worst_terminal_loss": 0.21290370262524105,
+      "maximum_drawdown": 0.21990042276564803,
+      "drawdown_breach_rate": 0.02001953125,
+      "drawdown_rate_upper95": 0.024006937149801608
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "same_law",
+      "method": "scaled_kelly",
+      "geometric_growth": 0.007965848317815752,
+      "var": 0.07777786647660334,
+      "var_upper95": 0.08323028309771896,
+      "worst_terminal_loss": 0.10920564066450522,
+      "maximum_drawdown": 0.13316076532517962,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "same_law",
+      "method": "path_log",
+      "geometric_growth": 0.007965837523483286,
+      "var": 0.07777871179418772,
+      "var_upper95": 0.08323106862740892,
+      "worst_terminal_loss": 0.10920667527341266,
+      "maximum_drawdown": 0.1331619378383464,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "same_law",
+      "method": "path_mean",
+      "geometric_growth": 0.007646197417550702,
+      "var": 0.09483313829018458,
+      "var_upper95": 0.09883056150997283,
+      "worst_terminal_loss": 0.13497264977914347,
+      "maximum_drawdown": 0.16215434701605402,
+      "drawdown_breach_rate": 0.001220703125,
+      "drawdown_rate_upper95": 0.0025649319199707783
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "same_law",
+      "method": "constant_monthly",
+      "average_exposure": 0.19992800431974225,
+      "minimum_exposure": 0.19992800431974225,
+      "mean_fees": 8.60247656773036e-05,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.007845295048524863,
+      "var": 0.08804725839573568,
+      "var_upper95": 0.09376219028863764,
+      "worst_terminal_loss": 0.14820387046396422,
+      "maximum_drawdown": 0.1656731222995309,
+      "drawdown_breach_rate": 0.0009765625,
+      "drawdown_rate_upper95": 0.002233340286775398
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "same_law",
+      "method": "feedback",
+      "average_exposure": 0.1983088236269314,
+      "minimum_exposure": 0.0002002772681466264,
+      "mean_fees": 8.666967935460993e-05,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.007784295028130208,
+      "var": 0.08729455911727291,
+      "var_upper95": 0.09156041334293286,
+      "worst_terminal_loss": 0.09998138502292575,
+      "maximum_drawdown": 0.13716051426990894,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "common_gap",
+      "method": "scaled_kelly",
+      "geometric_growth": 0.006873931363685156,
+      "var": 0.08073694232288553,
+      "var_upper95": 0.08494852736001934,
+      "worst_terminal_loss": 0.10920564066450522,
+      "maximum_drawdown": 0.13316076532517962,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "common_gap",
+      "method": "path_log",
+      "geometric_growth": 0.006873913348671524,
+      "var": 0.08073750831988125,
+      "var_upper95": 0.08494876603783952,
+      "worst_terminal_loss": 0.10920667527341266,
+      "maximum_drawdown": 0.1331619378383464,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "common_gap",
+      "method": "path_mean",
+      "geometric_growth": 0.006374123416437758,
+      "var": 0.09743630668354542,
+      "var_upper95": 0.10204731869409156,
+      "worst_terminal_loss": 0.13497264977914347,
+      "maximum_drawdown": 0.16215434701605402,
+      "drawdown_breach_rate": 0.001220703125,
+      "drawdown_rate_upper95": 0.0025649319199707783
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "common_gap",
+      "method": "constant_monthly",
+      "average_exposure": 0.19992800431974225,
+      "minimum_exposure": 0.19992800431974225,
+      "mean_fees": 8.61891156876213e-05,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.006804825683745128,
+      "var": 0.0913153580043573,
+      "var_upper95": 0.09507599465350647,
+      "worst_terminal_loss": 0.14820387046396422,
+      "maximum_drawdown": 0.1656731222995309,
+      "drawdown_breach_rate": 0.00146484375,
+      "drawdown_rate_upper95": 0.002889148225341976
+    },
+    {
+      "origin": "2020-03-31",
+      "market_case": "common_gap",
+      "method": "feedback",
+      "average_exposure": 0.1980126247023313,
+      "minimum_exposure": 0.0002002772681466264,
+      "mean_fees": 8.693511034130376e-05,
+      "liquidation_infeasible_decisions": 0,
+      "largest_liquidation_floor_gap": 0.0,
+      "geometric_growth": 0.006742320569962812,
+      "var": 0.08927783158872171,
+      "var_upper95": 0.092414900867687,
+      "worst_terminal_loss": 0.09998138502292575,
+      "maximum_drawdown": 0.13716051426990894,
+      "drawdown_breach_rate": 0.0,
+      "drawdown_rate_upper95": 0.0007311125564754341
+    }
+  ]
+}
