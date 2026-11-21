@@ -17,13 +17,15 @@ OUT_RUN = ROOT / 'research/s09_wide_1990'
 PROTOCOL = OUT_RUN / 'protocol.json'
 EVENTS = OUT_RUN / 'events.csv'
 EVENT_SUPPLEMENTS = tuple(OUT_RUN / name for name in ('additional_events.csv', 'large_exit_events.csv',
-                                                     'early_large_exits.csv'))
+                                                     'early_large_exits.csv', 'verified_early_exits.csv',
+                                                     'verified_exit_round2.csv'))
 BLOCKS = OUT / 'inactive_keys.csv'
 TERMINAL = OUT / 'terminal_gap_events.csv'
 OTC = OUT / 'otc_transition_marks.csv'
 DISPOSITIONS = OUT / 'missing_close_dispositions.csv'
 CBE = OUT / 'cbe_fund_marks.csv'
-PRICE_SUPPLEMENTS = (OUT_RUN / 'extra_prices.csv', OUT_RUN / 'large_exit_prices.csv')
+PRICE_SUPPLEMENTS = tuple(OUT_RUN / name for name in ('extra_prices.csv', 'large_exit_prices.csv',
+                                                     'verified_exit_prices.csv'))
 EPS = 1e-7
 
 

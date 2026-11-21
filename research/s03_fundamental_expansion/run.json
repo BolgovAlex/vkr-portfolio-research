@@ -1,0 +1,160 @@
+{
+  "feature_schema": {
+    "net_income_parent_to_assets": [
+      "NetIncomeLoss"
+    ],
+    "cash_to_assets": [
+      "CashAndCashEquivalentsAtCarryingValue"
+    ],
+    "liabilities_to_assets": [
+      "Liabilities"
+    ],
+    "equity_parent_to_assets": [
+      "StockholdersEquity"
+    ],
+    "revenue_contracts_ex_tax_to_assets": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+    ],
+    "sales_revenue_net_to_assets": [
+      "SalesRevenueNet"
+    ],
+    "capex_to_assets": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+    ],
+    "free_cash_flow_to_assets": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+    ],
+    "asset_growth_same_filing": [
+      "Assets",
+      "Assets"
+    ]
+  },
+  "last_signal": "2021-12-31",
+  "max_fact_age_days": 550,
+  "availability_lag_calendar_days": 1,
+  "process": "Deterministic offline data overlay; no models, outcome data, or random choices",
+  "command": "python -m tools.data_foundation.s03_fundamental_expansion",
+  "python": "3.10.11",
+  "pandas": "2.3.3",
+  "numpy": "1.22.4",
+  "versions": 64751,
+  "ciks_on_roster": 783,
+  "ciks_with_snapshots": 459,
+  "ciks_with_versions": 459,
+  "monthly_dates": 264,
+  "primary_apple_2020_features_checked": 8,
+  "future_mutation_checked_signals": [
+    "2001-06-29",
+    "2008-12-31",
+    "2009-12-31",
+    "2011-03-31",
+    "2016-09-30",
+    "2020-03-31",
+    "2021-06-30"
+  ],
+  "fact_diagnostics": {
+    "metadata_mismatch_facts": 391
+  },
+  "coverage": {
+    "s02_rows": 64566,
+    "cfo_rows": 46736,
+    "net_income_parent_to_assets": 30891,
+    "cash_to_assets": 31993,
+    "liabilities_to_assets": 21668,
+    "equity_parent_to_assets": 32180,
+    "revenue_contracts_ex_tax_to_assets": 6452,
+    "sales_revenue_net_to_assets": 11202,
+    "capex_to_assets": 24239,
+    "free_cash_flow_to_assets": 20613,
+    "asset_growth_same_filing": 35040,
+    "net_income_parent_to_assets_and_cfo": 28641,
+    "cash_to_assets_and_cfo": 29909,
+    "liabilities_to_assets_and_cfo": 20139,
+    "equity_parent_to_assets_and_cfo": 29808,
+    "revenue_contracts_ex_tax_to_assets_and_cfo": 6303,
+    "sales_revenue_net_to_assets_and_cfo": 10164,
+    "capex_to_assets_and_cfo": 22311,
+    "free_cash_flow_to_assets_and_cfo": 20587,
+    "asset_growth_same_filing_and_cfo": 32475,
+    "one_or_more_new": 35063,
+    "all_new": 83,
+    "core_4_and_cfo": 14938
+  },
+  "inputs": [
+    {
+      "path": "research/data_foundation/s03/provenance_development.parquet",
+      "sha256": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+      "bytes": 1919061
+    },
+    {
+      "path": "research/data_foundation/s03/local/edgar_annual_index.parquet",
+      "sha256": "c9c47d0527201bf30e420cf307a15f65fd48e8e203949c6dc56ee416705c3458",
+      "bytes": 7061641
+    },
+    {
+      "path": "research/data_release_v1/fundamentals/issuer_layer_v5/source_register.json",
+      "sha256": "002dd70f662d4bbf40c594b9dbc3574db059ad88649ce4e79573d35f00bf1466",
+      "bytes": 272917
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/s03_fundamental_expansion.py",
+    "sha256": "e5dc7f171a65b328fb082689b0f59e3e10e0e1a238ba7726c5cbca191702b3f1",
+    "bytes": 25107
+  },
+  "code_dependencies": [
+    {
+      "path": "tools/data_foundation/s03_panel_inputs.py",
+      "sha256": "e735528520b389e577d5db43eaf701ae5b234baa292be0846ac50fa38a4cec30",
+      "bytes": 6988
+    },
+    {
+      "path": "tools/data_release/fundamentals/build.py",
+      "sha256": "8f2bd44f7112fa0cd902cb5edf8c90ba99c71ecd07a87af41252908555359196",
+      "bytes": 19092
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/s03_fundamental_expansion/features_development.parquet",
+      "sha256": "7f94daf9ac000d4868a553c4f3e4543fff33628b548531dbd32daa267bb93f19",
+      "bytes": 360802
+    },
+    {
+      "path": "research/s03_fundamental_expansion/annual_versions.parquet",
+      "sha256": "2185654e62869bf643e0eb803d6b947feee902e59cf4599b6d43e6748ace9ade",
+      "bytes": 3414353
+    },
+    {
+      "path": "research/s03_fundamental_expansion/provenance_development.parquet",
+      "sha256": "fff2b73cbdc461f7e23874adad2a24b910cdd1d9e81ae40c47e285493b729910",
+      "bytes": 1375662
+    },
+    {
+      "path": "research/s03_fundamental_expansion/sources.json",
+      "sha256": "a89a487eb297ec02e7b23e8cfcf323e64c215ca5f2350863b53dae2b1666e839",
+      "bytes": 160745
+    },
+    {
+      "path": "research/s03_fundamental_expansion/absence_counts.csv",
+      "sha256": "9d10c86951fb7cbf7c321e4b1d1c0deb6299d46559fa3d9980df6acd8b539012",
+      "bytes": 3648
+    },
+    {
+      "path": "research/s03_fundamental_expansion/coverage_by_month.csv",
+      "sha256": "bf5e4ba9f6aeb71d23f81ed9b9025e5980c70275c5c44799ffa36ebc04b5bb92",
+      "bytes": 21732
+    },
+    {
+      "path": "research/s03_fundamental_expansion/coverage_by_year.csv",
+      "sha256": "5f782b463a65f77455e1499277d2d1d560017efff3edc880c59dfeaca930ff4c",
+      "bytes": 2496
+    },
+    {
+      "path": "research/s03_fundamental_expansion/primary_checks.csv",
+      "sha256": "99768144eca3ade4464acddc8526361e672e8b4e52e0630f0b18fa9fed6436ec",
+      "bytes": 2037
+    }
+  ]
+}

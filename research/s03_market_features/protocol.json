@@ -1,0 +1,18 @@
+{
+  "id": "s03-market-features-r1",
+  "purpose": "Construct monthly development predictors and measure availability, without fitting or ranking models",
+  "calendar": "XNYS",
+  "first_signal_month": "1990-01",
+  "last_signal": "2021-12-31",
+  "warmup_first_date": "1988-12-01",
+  "legacy_universe": "S02 exact daily windows, minus the union of admission quarantines, with the published AON price correction",
+  "broad_universe": "Johnbrick dated intervals [start, end), archive issue tickers; all represented candidates are kept, including rows without quotes",
+  "close_windows": "Consecutive XNYS sessions through the signal close. Broad features require one uninterrupted source within each feature window. S02 follows the accepted price window.",
+  "complete_bars": "Finite, positive ordered OHLC, positive volume and adjusted close, homogeneous Yahoo, Tiingo or WIKI source. Exclude archived carry, nontrade flags and ordinary-bar prohibitions. For S02 the source must agree and the adjusted path rebased to the signal close must agree within 1e-6 relative on each included session.",
+  "volume": "Separate same-source window of 21 complete bars with the vendor's no-split marker on each date; raw share volume is used for relative measures inside each window",
+  "date_policy": "Signals after month-end close. No input outcome or price observation after signal; quote first vintage and original release timestamps are not verified.",
+  "compatibility_absolute_tolerance": 1e-12,
+  "prefix_check_dates": ["2008-09-30", "2018-06-29", "2020-03-31"],
+  "seed": null,
+  "model_fit_budget": 0
+}

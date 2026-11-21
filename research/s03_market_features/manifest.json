@@ -1,0 +1,187 @@
+{
+  "id": "s03-market-features-r1",
+  "development_end": "2021-12-31",
+  "checks": {
+    "s02_reference_feature_values": 450702,
+    "s02_reference_max_absolute_error": 5.551115123125783e-17,
+    "feature_gate_checks": "passed",
+    "prefix_checks": {
+      "2008-09-30": {
+        "broad_rows": 112499,
+        "s02_rows": 16704,
+        "maximum_absolute_difference": 1.4654943925052066e-14
+      },
+      "2018-06-29": {
+        "broad_rows": 171196,
+        "s02_rows": 49440,
+        "maximum_absolute_difference": 9.103828801926284e-15
+      },
+      "2020-03-31": {
+        "broad_rows": 181801,
+        "s02_rows": 56089,
+        "maximum_absolute_difference": 1.1102230246251565e-15
+      }
+    }
+  },
+  "broad": {
+    "rows": 192406,
+    "months": 384,
+    "coverage": {
+      "momentum_21": 187759,
+      "momentum_63": 182579,
+      "momentum_126": 176428,
+      "momentum_252": 166422,
+      "volatility_21_annualized": 187759,
+      "volatility_63_annualized": 182579,
+      "drawdown_252": 166928,
+      "sma_gap_20": 188583,
+      "sma_gap_50": 184261,
+      "sma_gap_200": 170678,
+      "rsi_14": 179373,
+      "macd_12_26_pct": 179473,
+      "macd_12_26_9_hist_pct": 179473,
+      "bollinger_z_20": 188583,
+      "volatility_252_annualized": 166422,
+      "intraday_range_21_mean": 128139,
+      "parkinson_21_annualized": 128139,
+      "atr_14_pct": 123173,
+      "relative_volume_20": 127560,
+      "log_volume_z_20": 127560
+    }
+  },
+  "s02": {
+    "rows": 64386,
+    "months": 264,
+    "coverage": {
+      "momentum_21": 64386,
+      "momentum_63": 64386,
+      "momentum_126": 64386,
+      "momentum_252": 64386,
+      "volatility_21_annualized": 64386,
+      "volatility_63_annualized": 64386,
+      "drawdown_252": 64386,
+      "sma_gap_20": 64386,
+      "sma_gap_50": 64386,
+      "sma_gap_200": 64386,
+      "rsi_14": 64386,
+      "macd_12_26_pct": 64386,
+      "macd_12_26_9_hist_pct": 64386,
+      "bollinger_z_20": 64386,
+      "volatility_252_annualized": 64386,
+      "intraday_range_21_mean": 58328,
+      "parkinson_21_annualized": 58328,
+      "atr_14_pct": 58326,
+      "relative_volume_20": 58179,
+      "log_volume_z_20": 58179
+    }
+  },
+  "inputs": [
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_membership_intervals.parquet",
+      "sha256": "83141f0c7d9eb69793db60694432426ea94eaa8c92e7e50c741bb5f605c48d54",
+      "bytes": 36155
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_exit_gaps.csv",
+      "sha256": "7fd978df63316793d0b9c7497ba13aa48789f71c02b2db919e884fb0f215364a",
+      "bytes": 691
+    },
+    {
+      "path": "research/data_coverage_1990/inactive_keys.csv",
+      "sha256": "7df1df1ebd2629c792fcbcf3de401424d61d86ba9392abd6bf3a39b43a767664",
+      "bytes": 18831
+    },
+    {
+      "path": "research/s02_mdt_identity/quarantine_keys.csv",
+      "sha256": "eaf60804a739cc3d66b2e11587aedbe654f19b61f9c5781cb43a2334207f794a",
+      "bytes": 3669
+    },
+    {
+      "path": "research/s02_identity_round2/admission_quarantine_keys.csv",
+      "sha256": "13aba49909c29c7f95979789fd2c8fc04710b06bcfaa08bea707889997d5a63c",
+      "bytes": 25375
+    },
+    {
+      "path": "research/s02_identity_round3/admission_quarantine_keys.csv",
+      "sha256": "9c16b33e8a0fe49b8a6760d030289d756d6bcc89bec981b0b05fc79ac312cd0a",
+      "bytes": 12028
+    },
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_signal_windows.parquet",
+      "sha256": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "bytes": 89489
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "sha256": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+      "bytes": 12929595
+    },
+    {
+      "path": "research/s02_aon_overlay/price_features_overlay.parquet",
+      "sha256": "0d16627f05cd7d44a64d83991f37fa0ba7c22986d053f029c6995903ab79572f",
+      "bytes": 7081
+    },
+    {
+      "path": "research/s02_aon_overlay/manifest.json",
+      "sha256": "57e1fd01302c6a1154d24413a5139d8371ff8e6a90a4980f0f16051f9d6043e0",
+      "bytes": 7236
+    },
+    {
+      "path": "research/s03_market_features/protocol.json",
+      "sha256": "ea5a9bdc8695e424cf0cefb7849cdf9694c1720c0d53abc6a1a9d6d90a8bee9b",
+      "bytes": 1595
+    },
+    {
+      "path": "requirements-long-history.txt",
+      "sha256": "f4200f8ec8491822331dc59a0fd9dbe6404dae2a7b868ad9c63819fdd1300a9a",
+      "bytes": 54
+    },
+    {
+      "path": "tools/data_foundation/market_features.py",
+      "sha256": "6c2f983a92ca8843435c015187992122031be4441921335fdf4f969607d60514",
+      "bytes": 19415
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/s03_market_features/broad_development_features.parquet",
+      "sha256": "33256e83d10caf38d21442fb6e542b834b71d8f3fdc7fb04a11a78a342100cd5",
+      "bytes": 30733611
+    },
+    {
+      "path": "research/s03_market_features/development_features.parquet",
+      "sha256": "1dd318a500aad79c239e1c62b520f569ea95014b9b9bd61cec027f8ed2b2f6ec",
+      "bytes": 12079231
+    },
+    {
+      "path": "research/s03_market_features/broad_coverage_by_month.csv",
+      "sha256": "e7f5a1878560fb8072734fa1a9de46103489b360052d9772b263801768b93742",
+      "bytes": 37676
+    },
+    {
+      "path": "research/s03_market_features/s02_coverage_by_month.csv",
+      "sha256": "99fe88c06429fe9e92b00f923b6041b0771f1a716d52490bced07a39ad9988d8",
+      "bytes": 24750
+    }
+  ]
+}

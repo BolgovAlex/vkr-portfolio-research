@@ -1,0 +1,147 @@
+{
+  "period": [
+    "2000-01-31",
+    "2021-12-31"
+  ],
+  "signal_count": 264,
+  "security_count": 835,
+  "excluded_identity_keys": 180,
+  "support_totals": {
+    "base_keys": 64386,
+    "new_market": 64386,
+    "any_new_fundamental": 44179,
+    "relative_volume": 58179,
+    "atr": 58326,
+    "three_new_fundamentals": 36153,
+    "joint_new_market_and_three_fundamentals": 36153,
+    "joint_with_archive_label": 35711,
+    "joint_with_conditional_holder_path": 28933,
+    "three_fundamentals_with_volume_and_label": 35137,
+    "archive_labels": 63447,
+    "conditional_holder_paths": 29455
+  },
+  "feature_columns": {
+    "market": [
+      "sma_gap_20",
+      "sma_gap_50",
+      "sma_gap_200",
+      "rsi_14",
+      "macd_12_26_pct",
+      "macd_12_26_9_hist_pct",
+      "bollinger_z_20",
+      "volatility_252_annualized",
+      "intraday_range_21_mean",
+      "parkinson_21_annualized",
+      "atr_14_pct",
+      "relative_volume_20",
+      "log_volume_z_20"
+    ],
+    "fundamental": [
+      "reported_operating_cashflow_total_to_assets_end",
+      "net_income_parent_to_assets",
+      "cash_to_assets",
+      "liabilities_to_assets",
+      "equity_parent_to_assets",
+      "revenue_contracts_ex_tax_to_assets",
+      "sales_revenue_net_to_assets",
+      "capex_to_assets",
+      "free_cash_flow_to_assets",
+      "asset_growth_same_filing"
+    ]
+  },
+  "notes": "Joint support counts are diagnostics. Features do not depend on future label availability.",
+  "inputs": [
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/s03/features_development.parquet",
+      "sha256": "700c950d3ec5612382e3f3d9deccde48cf8a01ea7a295a47d82d4abd4b346133",
+      "bytes": 4660455
+    },
+    {
+      "path": "research/data_foundation/s02/development_outcomes.parquet",
+      "sha256": "9a15666bc49496c456cfdc9f9a80290817f9273096fad1f185dcde26a82ff7da",
+      "bytes": 755133
+    },
+    {
+      "path": "research/s02_aon_overlay/price_features_overlay.parquet",
+      "sha256": "0d16627f05cd7d44a64d83991f37fa0ba7c22986d053f029c6995903ab79572f",
+      "bytes": 7081
+    },
+    {
+      "path": "research/s02_aon_overlay/development_outcomes_overlay.parquet",
+      "sha256": "5890e8abc7a0a98b90ce3463b6ab160ab3a8f062cccd70eb239218360b0b1968",
+      "bytes": 8324
+    },
+    {
+      "path": "research/s03_market_features/development_features.parquet",
+      "sha256": "1dd318a500aad79c239e1c62b520f569ea95014b9b9bd61cec027f8ed2b2f6ec",
+      "bytes": 12079231
+    },
+    {
+      "path": "research/s03_fundamental_expansion_early/features_development.parquet",
+      "sha256": "f6c4344866406fe4be60d7361909534ed0aca1ca0873400fc7db3c3e3fd4902e",
+      "bytes": 383668
+    },
+    {
+      "path": "research/data_foundation/s04/development_holder_labels.parquet",
+      "sha256": "295afb01c2ca179f5945a98a846cf5eddee2e927595612d15f138cce89de4ba9",
+      "bytes": 617131
+    },
+    {
+      "path": "research/s02_mdt_identity/quarantine_keys.csv",
+      "sha256": "eaf60804a739cc3d66b2e11587aedbe654f19b61f9c5781cb43a2334207f794a",
+      "bytes": 3669
+    },
+    {
+      "path": "research/s02_identity_round2/admission_quarantine_keys.csv",
+      "sha256": "13aba49909c29c7f95979789fd2c8fc04710b06bcfaa08bea707889997d5a63c",
+      "bytes": 25375
+    },
+    {
+      "path": "research/s02_identity_round3/admission_quarantine_keys.csv",
+      "sha256": "9c16b33e8a0fe49b8a6760d030289d756d6bcc89bec981b0b05fc79ac312cd0a",
+      "bytes": 12028
+    },
+    {
+      "path": "research/s02_identity_round2/label_quarantine_keys.csv",
+      "sha256": "5da46005b1d4be642a352e66ace2186c910545ec8e67ef2688f07d5b81244e6d",
+      "bytes": 1459
+    },
+    {
+      "path": "research/s02_identity_round3/label_quarantine_keys.csv",
+      "sha256": "856eb49bd05fb934dbf69fc7ea1644ea4e2513f491b32c2cd6574fff0ad31c40",
+      "bytes": 1475
+    },
+    {
+      "path": "tools/data_foundation/feature_release.py",
+      "sha256": "a2cc403ecba6673bc35652fb1bdbd7c2c41fc44a3fc27cb0f530421f48a6f7b2",
+      "bytes": 8275
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/s03_feature_release/development_features.parquet",
+      "sha256": "f5dd6b7a54cd9a19d5a898c0f2cd4a5988a8d988433350893c3cae549947ed67",
+      "bytes": 13220449
+    },
+    {
+      "path": "research/s03_feature_release/development_labels.parquet",
+      "sha256": "856de6a06b8754e8c4c2fe4fbabde91840867d9b7b61a83adcc00d71d8e97d9e",
+      "bytes": 692923
+    },
+    {
+      "path": "research/s03_feature_release/feature_coverage_by_year.csv",
+      "sha256": "fde741a58f2bc1b6bbf5250aadf2cb985387ed440f4224a39c4b1b5167f09f42",
+      "bytes": 22586
+    },
+    {
+      "path": "research/s03_feature_release/joint_support_by_month.csv",
+      "sha256": "68efca46426498be3066c762f21684f99a75430bef6ec1dc53d0516425b23e11",
+      "bytes": 14308
+    }
+  ]
+}
