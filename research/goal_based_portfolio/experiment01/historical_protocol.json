@@ -1,0 +1,15 @@
+{
+  "id": "goal-based-portfolio-historical-inputs-r1",
+  "development_end": "2021-12-31",
+  "name_count": 16,
+  "history_sessions": 253,
+  "stock_selection": "Fix the common basket as of the origin from the S04 signal admission and the S02 analytical identity (excluding admission quarantines). Require 253 valid past closes ending at origin, rank by the published 63-session annualized volatility and security identifier, then select 16. Never replace a selected name using later coverage.",
+  "nominal_window": {"origin": "2019-12-31", "end": "2020-12-30", "sessions_after_origin": 252},
+  "longer_diagnostics": [
+    {"origin": "2018-12-31", "end": "2021-12-31", "years": 3},
+    {"origin": "2016-12-30", "end": "2021-12-31", "years": 5}
+  ],
+  "nominal_convention": "Use S04 with its r4 overlays and FINRA/NYSE daily extension for 2020. Date-index sale availability using S04 candidate_first_open_with_proceeds and dividend availability at the first session after pay-date credit. This is a technical timing clarification from the post-trade credit used by S04. Stop all compared policies before a missing mark or unresolved event in the common basket. No forward fill, no terminal liquidation.",
+  "longer_convention": "Report nominal coverage and a separate adjusted archive coverage diagnostic for the 3- and 5-year fixed baskets ending on the development cutoff. Archive adjusted prices proxy total return; they give no security-level execution, dividends payable as cash or terminal corporate action. Read only development rows. Future-path coverage is reported after membership is locked.",
+  "signal_convention": "S06 adjusted past prices are common to all policies and are used solely as analytical scenario inputs. Use 253 consecutive primary-exchange session closes including origin. Freeze the weights computed from the origin history. Use the same 21-session signal and payment grid as the scenario experiment for the 252-session replay, independently of coverage or prices. Dated origin bar availability must precede the next assumed close."
+}

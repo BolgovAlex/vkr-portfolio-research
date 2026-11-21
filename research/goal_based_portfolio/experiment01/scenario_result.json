@@ -1,0 +1,510 @@
+{
+  "run_id": "goals-reserve-paired-v1-development",
+  "protocol_id": "goals-reserve-paired-v1-development",
+  "stage": "development",
+  "status": "complete",
+  "started_at": "2026-11-21T20:30:46.748841+00:00",
+  "configuration": {
+    "id": "goals-reserve-paired-v1-development",
+    "origins": [
+      "2011-08-31",
+      "2019-12-31",
+      "2020-03-31"
+    ],
+    "development_end": "2021-12-31",
+    "scenario_batches": [
+      {
+        "seed": 2026112101,
+        "paths": 2048
+      },
+      {
+        "seed": 2026112102,
+        "paths": 2048
+      }
+    ],
+    "bootstrap_seed": 2026112103,
+    "bootstrap_repetitions": 1000,
+    "risk_levels": [
+      0.95,
+      0.99
+    ],
+    "risk_demo_percent": {
+      "95": 0.25,
+      "99": 0.1
+    },
+    "horizon_sessions": 252,
+    "block_sessions": 21,
+    "capital_usd": 100000,
+    "terminal_goal_usd": 100000,
+    "var_confidence": 0.95
+  },
+  "checks": [
+    "empirical_loss_tail",
+    "joint_daily_block",
+    "fixed_seed_repeat",
+    "independent_seed",
+    "every_block_endpoint",
+    "no_cash_benchmark_timing_gap",
+    "scheduled_equals_paid_plus_arrears",
+    "terminal_shortfall_recomputed",
+    "wealth_loss_recomputed"
+  ],
+  "scope": "Conditional synthetic total-return paths with joint daily blocks. No reserved historical outcomes.",
+  "simulation_dependency": "Replicate seeds are independent at each origin. Origins share random block indices and may share historical closes. Counts are reported by origin and seed.",
+  "cash_benchmark": "No-interest cash account after all scheduled withdrawals. Principal loss is (initial cash minus scheduled payments) minus (terminal NAV minus arrears).",
+  "fit_label_cutoff": "Every origin uses 253 closes ending at that origin and membership known then.",
+  "origins": [
+    {
+      "origin": "2011-08-31",
+      "securities": [
+        "CUSIP.00130H105",
+        "CUSIP.03076C106",
+        "CUSIP.086516101",
+        "CUSIP.15189T107",
+        "CUSIP.242370104",
+        "CUSIP.29364G103",
+        "CUSIP.354613101",
+        "CUSIP.444859102",
+        "CUSIP.500255104",
+        "CUSIP.585055106",
+        "CUSIP.670008101",
+        "CUSIP.724479100",
+        "CUSIP.783549108",
+        "CUSIP.85590A401",
+        "CUSIP.907818108",
+        "CUSIP.G6359F103"
+      ],
+      "history_sha256": "01896df88de18bf54b4e78fcfa341286d4f3426f824b831c3c7b899c9df3d706",
+      "joint_historical_blocks": 232,
+      "target_weights": {
+        "kelly": [
+          1.4930032290719655e-17,
+          1.3224809028550315e-17,
+          9.406000508444224e-18,
+          0.1499554632274214,
+          0.0,
+          0.0,
+          0.14995546322742134,
+          0.14995546322742143,
+          0.0,
+          4.8398455536001134e-17,
+          0.14995546322742134,
+          9.319729972935161e-17,
+          0.1499554632274215,
+          4.411787329168281e-18,
+          0.14995546322742137,
+          0.08997327793645309
+        ],
+        "markowitz": [
+          5.4143043387832585e-18,
+          5.180443619674871e-18,
+          3.6136441870173524e-18,
+          0.14996324597789615,
+          0.0,
+          6.673531477562427e-18,
+          0.1313990630415434,
+          0.14996324597789615,
+          0.0,
+          0.0,
+          0.14996324597789615,
+          0.0,
+          0.08550399979767731,
+          0.0,
+          0.14996324597789623,
+          0.0
+        ],
+        "hybrid": [
+          6.149866236627066e-17,
+          1.3068639893513793e-16,
+          0.0,
+          0.1499583181893912,
+          0.0,
+          5.887974039585174e-17,
+          0.14995831818939115,
+          0.1499583181893912,
+          1.203329888939334e-16,
+          0.0,
+          0.14995831818939118,
+          2.224998036069384e-17,
+          0.1499583181893912,
+          0.0,
+          0.14995831818939118,
+          0.02651254883650701
+        ]
+      },
+      "sampling": [
+        {
+          "seed": 2026112101,
+          "path_count": 2048,
+          "draws_sha256": "ac768e059802966378aa8db5fc0f1bf8caa08e4808e8fcd2f3b366afd23ac11d"
+        },
+        {
+          "seed": 2026112102,
+          "path_count": 2048,
+          "draws_sha256": "aa3fe622c4f52eb6715763ae5e21cba57e09e24038a980356ac130e234927a2b"
+        }
+      ],
+      "terminal_paths": {
+        "path": "research/goal_based_portfolio/experiment01/scenario_paths_2011-08-31.npz",
+        "sha256": "c31b8d2ec1de982a669f56e5a6b3f049e01aed4e5886515851c77d43cc75dc5f",
+        "bytes": 3812919
+      },
+      "source_closes": {
+        "first_close": "2010-09-01",
+        "last_close": "2011-08-31",
+        "shared_close_count": {
+          "2011-08-31": 253,
+          "2019-12-31": 0,
+          "2020-03-31": 0
+        }
+      }
+    },
+    {
+      "origin": "2019-12-31",
+      "securities": [
+        "CUSIP.001055102",
+        "CUSIP.025537101",
+        "CUSIP.071813109",
+        "CUSIP.14040H105",
+        "CUSIP.209115104",
+        "CUSIP.269246401",
+        "CUSIP.337932107",
+        "CUSIP.423452101",
+        "CUSIP.46625H100",
+        "CUSIP.573284106",
+        "CUSIP.651229106",
+        "CUSIP.704326107",
+        "CUSIP.75886F107",
+        "CUSIP.863667101",
+        "CUSIP.91529Y106",
+        "CUSIP.98978V103"
+      ],
+      "history_sha256": "2542f7afe505dbb513d11aa703167a153606072e1fb38aa1570ca9bc75ac6815",
+      "joint_historical_blocks": 232,
+      "target_weights": {
+        "kelly": [
+          2.571192789896586e-16,
+          0.0,
+          1.7312028029683755e-16,
+          0.14995546322742165,
+          1.3445352602656245e-16,
+          8.508474049615274e-17,
+          0.14995546322742154,
+          0.0,
+          0.14995546322742187,
+          0.14995546322742193,
+          0.0,
+          0.1499554632274222,
+          4.694142855411776e-18,
+          0.08997327793645306,
+          1.0215951366158773e-17,
+          0.14995546322742193
+        ],
+        "markowitz": [
+          2.6616368196665425e-16,
+          0.036358733685697406,
+          8.619290504245687e-17,
+          0.14995546322742137,
+          1.3171976692423127e-16,
+          1.05198457822551e-16,
+          0.1499554632274211,
+          0.0,
+          0.14995546322742115,
+          0.14995546322742112,
+          7.920272446334292e-17,
+          0.14995546322742123,
+          0.0,
+          0.05361454425075608,
+          3.291821667085468e-17,
+          0.1499554632274213
+        ],
+        "hybrid": [
+          2.862207674705657e-18,
+          1.9949319973733282e-17,
+          1.0236326718109049e-17,
+          0.14995546322742145,
+          6.2414404116989894e-18,
+          1.8762303187005346e-18,
+          0.14995546322742143,
+          0.0,
+          0.14995546322742143,
+          0.14995546322742145,
+          8.224996812561183e-19,
+          0.14995546322742143,
+          0.0,
+          0.08997327793645293,
+          5.204170427930431e-18,
+          0.14995546322742145
+        ]
+      },
+      "sampling": [
+        {
+          "seed": 2026112101,
+          "path_count": 2048,
+          "draws_sha256": "ac768e059802966378aa8db5fc0f1bf8caa08e4808e8fcd2f3b366afd23ac11d"
+        },
+        {
+          "seed": 2026112102,
+          "path_count": 2048,
+          "draws_sha256": "aa3fe622c4f52eb6715763ae5e21cba57e09e24038a980356ac130e234927a2b"
+        }
+      ],
+      "terminal_paths": {
+        "path": "research/goal_based_portfolio/experiment01/scenario_paths_2019-12-31.npz",
+        "sha256": "9807e91ddff645c2c838e8434c155075af2982412221eb98df9696de813bad1c",
+        "bytes": 3632278
+      },
+      "source_closes": {
+        "first_close": "2018-12-31",
+        "last_close": "2019-12-31",
+        "shared_close_count": {
+          "2011-08-31": 0,
+          "2019-12-31": 253,
+          "2020-03-31": 191
+        }
+      }
+    },
+    {
+      "origin": "2020-03-31",
+      "securities": [
+        "CUSIP.001055102",
+        "CUSIP.025816109",
+        "CUSIP.086516101",
+        "CUSIP.149123101",
+        "CUSIP.22160K105",
+        "CUSIP.278865100",
+        "CUSIP.345370860",
+        "CUSIP.423452101",
+        "CUSIP.46266C105",
+        "CUSIP.55616P104",
+        "CUSIP.64110L106",
+        "CUSIP.701094104",
+        "CUSIP.755111507",
+        "CUSIP.857477103",
+        "CUSIP.91324P102",
+        "CUSIP.98978V103"
+      ],
+      "history_sha256": "d16346389319bfe320860b951c7fb97d13022f946f564f9a2ac430d8eb5ff4bc",
+      "joint_historical_blocks": 232,
+      "target_weights": {
+        "kelly": [
+          3.414431177248575e-17,
+          7.443484221753216e-17,
+          0.0,
+          0.0,
+          0.14998775208741844,
+          2.6001571722790794e-16,
+          4.2166626679579275e-18,
+          3.597828471139384e-17,
+          2.2874383931573657e-17,
+          1.7163467298132124e-17,
+          1.701032853821306e-17,
+          0.0,
+          3.255221011518015e-17,
+          0.0,
+          1.0726376001032545e-17,
+          0.12218808305898049
+        ],
+        "markowitz": [
+          0.0,
+          0.0,
+          1.1174730380437385e-16,
+          0.0,
+          0.14999255506629922,
+          0.0,
+          0.0,
+          2.7556940466604924e-17,
+          7.800506817391096e-18,
+          1.6237025186410303e-17,
+          4.930499811129782e-17,
+          0.0,
+          2.2112206605176414e-18,
+          0.0,
+          0.0,
+          0.015450416064576093
+        ],
+        "hybrid": [
+          2.597239091733652e-18,
+          0.0,
+          4.801345620373209e-17,
+          3.787990375604066e-17,
+          0.14999131954575576,
+          0.0,
+          0.0,
+          3.654809691599554e-18,
+          2.9536618120391714e-18,
+          0.0,
+          5.299857837383165e-18,
+          1.9107301404959609e-19,
+          1.4754623874415107e-17,
+          3.5031766957212e-17,
+          2.0167897763365337e-16,
+          0.04290766366034168
+        ]
+      },
+      "sampling": [
+        {
+          "seed": 2026112101,
+          "path_count": 2048,
+          "draws_sha256": "ac768e059802966378aa8db5fc0f1bf8caa08e4808e8fcd2f3b366afd23ac11d"
+        },
+        {
+          "seed": 2026112102,
+          "path_count": 2048,
+          "draws_sha256": "aa3fe622c4f52eb6715763ae5e21cba57e09e24038a980356ac130e234927a2b"
+        }
+      ],
+      "terminal_paths": {
+        "path": "research/goal_based_portfolio/experiment01/scenario_paths_2020-03-31.npz",
+        "sha256": "e91fe81162f6bab2e2df437b6e697a193067f997df449cf3c37cad8303b4033d",
+        "bytes": 3894873
+      },
+      "source_closes": {
+        "first_close": "2019-04-01",
+        "last_close": "2020-03-31",
+        "shared_close_count": {
+          "2011-08-31": 0,
+          "2019-12-31": 191,
+          "2020-03-31": 253
+        }
+      }
+    }
+  ],
+  "input_hashes": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    }
+  ],
+  "code_version_or_hash": [
+    {
+      "path": "tools/s09/goals_scenarios.py",
+      "sha256": "05130f0e8168d0aa68756538f8d77bffdae8cebaaec7c73a57b2b37c9e7f9fc0",
+      "bytes": 21411
+    },
+    {
+      "path": "tools/s09/goals_policy.py",
+      "sha256": "debfca0f145b32139ef573c1588bf6d3988e0319e5d878dbda055d3c24235348",
+      "bytes": 13482
+    },
+    {
+      "path": "research/goal_based_portfolio/experiment01/protocol.json",
+      "sha256": "69a4f6e4b95dc1ce03d31e99b2752ec1af5d3bd214cdd55e8a102e94be4aa335",
+      "bytes": 3779
+    },
+    {
+      "path": "tools/s08/risk.py",
+      "sha256": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd",
+      "bytes": 14850
+    },
+    {
+      "path": "tools/s08/simulation.py",
+      "sha256": "197a8b41965a60a062662c3f3cc60115596bfbd28e80e1026b632c8fe497b324",
+      "bytes": 8357
+    },
+    {
+      "path": "tools/s06_paths.py",
+      "sha256": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd",
+      "bytes": 9683
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "tools/s07/run.py",
+      "sha256": "0ce19fcbfbbb73e068e24554980be930ba24fab21f60e9f44e98d3b5f4d5630f",
+      "bytes": 18558
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/s07/protocol.json",
+      "sha256": "80d1e3e8f96f6c7254944b11c9a962263ebf0d47bd861b8fee199458c7330929",
+      "bytes": 5217
+    },
+    {
+      "path": "research/stage_close/s02/protocol.json",
+      "sha256": "2cefcd30869b82da64128751c8c8976966236483fea7116523b4b13b8f9682c2",
+      "bytes": 728
+    },
+    {
+      "path": "research/stage_close/s02/build_manifest.json",
+      "sha256": "51e6991ab70ed3d62bd16263e7d062ed56e6efd4d8cd783ae88483544ed019e7",
+      "bytes": 4586
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/goal_based_portfolio/experiment01/scenario_summary.csv",
+      "sha256": "36975b5282bab6d74c2c5d5cabd415a89ef650919171ac151cc1c146ed743550",
+      "bytes": 95349
+    },
+    {
+      "path": "research/goal_based_portfolio/experiment01/scenario_paired.csv",
+      "sha256": "7ed526d4159b102c6ec3dbaa70c9075fb5d1489b734234973465c565d662cb6d",
+      "bytes": 20068
+    },
+    {
+      "path": "research/goal_based_portfolio/experiment01/scenario_pooled.csv",
+      "sha256": "437a2f1e239a7d5d4ccaa3202d8afe51f6260a72cbc3fe30d9613768ee1df8f9",
+      "bytes": 48058
+    },
+    {
+      "path": "research/goal_based_portfolio/experiment01/scenario_pooled_pairs.csv",
+      "sha256": "e19e3618302161fd40b56695ead0b3183e6c83a15d11cdabf53b3ddfbb90bef5",
+      "bytes": 10140
+    },
+    {
+      "path": "research/goal_based_portfolio/experiment01/scenario_paths_2011-08-31.npz",
+      "sha256": "c31b8d2ec1de982a669f56e5a6b3f049e01aed4e5886515851c77d43cc75dc5f",
+      "bytes": 3812919
+    },
+    {
+      "path": "research/goal_based_portfolio/experiment01/scenario_paths_2019-12-31.npz",
+      "sha256": "9807e91ddff645c2c838e8434c155075af2982412221eb98df9696de813bad1c",
+      "bytes": 3632278
+    },
+    {
+      "path": "research/goal_based_portfolio/experiment01/scenario_paths_2020-03-31.npz",
+      "sha256": "e91fe81162f6bab2e2df437b6e697a193067f997df449cf3c37cad8303b4033d",
+      "bytes": 3894873
+    }
+  ],
+  "metrics": {
+    "comparison_cells": 108,
+    "paired_cells": 54,
+    "failed_paths": 0
+  },
+  "ended_at": "2026-11-21T20:31:33.986505+00:00"
+}
