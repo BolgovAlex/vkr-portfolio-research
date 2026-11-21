@@ -1,0 +1,103 @@
+{
+  "development_end": "2021-12-31",
+  "statuses": {
+    "observed": 70,
+    "future_prices_incomplete": 67,
+    "censored": 1
+  },
+  "prefix_checks": [
+    "2010-07-30",
+    "2020-03-31",
+    "2021-11-30"
+  ],
+  "means": {
+    "raw_qlike": -4.466876195013731,
+    "shrunk_qlike": -4.106566711823785,
+    "filtered_qlike": -4.661498667618746,
+    "raw_crps": 0.028339042551716865,
+    "raw_brier": 0.18611024652892535,
+    "filtered_crps": 0.02822584856573453,
+    "filtered_brier": 0.1968258959656278
+  },
+  "paired_vs_raw": {
+    "shrunk_qlike": {
+      "mean_delta": 0.36030948318994704,
+      "interval_95": [
+        0.08137310718179432,
+        0.6469678402339286
+      ]
+    },
+    "filtered_qlike": {
+      "mean_delta": -0.19462247260501572,
+      "interval_95": [
+        -0.5745578019865119,
+        0.07170575512483233
+      ]
+    },
+    "filtered_crps": {
+      "mean_delta": -0.00011319398598233954,
+      "interval_95": [
+        -0.000697839571300586,
+        0.0006718790870707383
+      ]
+    },
+    "filtered_brier": {
+      "mean_delta": 0.010715649436702427,
+      "interval_95": [
+        -0.005469353146348284,
+        0.029728322428901936
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/scenario_risk_comparison/protocol.json",
+      "sha256": "304288312f709cbf100c19875f830ce973ef3752f9f0c997847bd5d23207bd15",
+      "bytes": 1658
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s06_risk_comparison.py",
+      "sha256": "3066df2c46ed41aef30df581cb332c2501d9c189b13eed1dd6865da1b392d265",
+      "bytes": 6941
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/scenario_risk_comparison/scores.csv",
+      "sha256": "110f324af7b3e3074d3055fa7d03fe6ff88e4694b48ca85054e977322d71ed8f",
+      "bytes": 23093
+    }
+  ]
+}

@@ -5,7 +5,10 @@ matplotlib.use('Agg')
 from matplotlib import pyplot as plt, ticker
 import pandas as pd
 
-from tools.long_history.wide_backtest import OUT_RUN
+from tools.stage_close.s03 import ROOT
+
+
+OUT_RUN = ROOT / 'research/s09_wide_1990'
 
 
 def main():

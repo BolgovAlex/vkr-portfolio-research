@@ -1,0 +1,1513 @@
+{
+  "run_id": "s07-s09-conditional-close-path-2020-r1",
+  "status": "complete",
+  "question_id": "nearest-cycle-1",
+  "stage": "development",
+  "protocol_id": "s07-s09-conditional-close-path-2020-r1",
+  "reason_for_run": "Test the historical interaction of the existing path constraints and adaptive stock fraction with the S04 conditional closing-price ledger on its reconciled common 2020 calendar.",
+  "configuration": {
+    "id": "s07-s09-conditional-close-path-2020-r1",
+    "question_id": "nearest-cycle-1",
+    "reason_for_run": "Test the historical interaction of the existing path constraints and adaptive stock fraction with the S04 conditional closing-price ledger on its reconciled common 2020 calendar.",
+    "stage": "development",
+    "s04_protocol": "research/s04_joint_2020_r5/protocol.json",
+    "path_protocol": "research/path_allocation/protocol.json",
+    "s06_protocol": "research/s06_scenarios/protocol.json",
+    "first_session": "2019-12-31",
+    "last_session": "2020-12-31",
+    "last_signal": "2020-11-30",
+    "last_price_history_date": "2020-11-30",
+    "common_profile": "conservative",
+    "name_count": 16,
+    "constitution_base": "Rank the intersection of S04 r5 nominal signal admission, dated S02 analytical identity and complete 253 regular closes through the signal by historical 63-session annualized volatility then security identifier. Read no future return or execution success for admission.",
+    "constitution_alternative": "Sort that same causal intersection by security identifier and retain the same number of names.",
+    "fit_window": "253 sessions through each decision, with the S06 retrospective adjusted close series for scenarios only. Sample 768 joint 252-session design paths by drawing past 21-session blocks uniformly with replacement and common fixed dates and seeds. Recenter every block to the past uniform mean shrunk 50% toward its cross-sectional mean as in S06.",
+    "forecast_alternative": "Change only the estimated 21-session mean before recentering, using a half-life of 63 historical blocks and the same cross-sectional shrinkage. Same raw synchronous blocks, sampling indices, roster, covariance for annual volatility guard (base), allocation and execution. This is a historical forecast sensitivity.",
+    "scenarios_evaluation": "4096 independent uniform resamples of the base blocks for fixed target origin diagnostics only. Adaptive estimates are explicitly policy-support diagnostics, and a realized terminal outcome cannot estimate a VaR quantile.",
+    "seed": 81173,
+    "evaluation_seed": 21169,
+    "max_cases": 11,
+    "cases": [
+      {
+        "name": "cash",
+        "allocation": "cash",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "markowitz",
+        "allocation": "markowitz",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "kelly",
+        "allocation": "kelly",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "scaled_markowitz",
+        "allocation": "scaled_markowitz",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "scaled_kelly",
+        "allocation": "scaled_kelly",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "path_log",
+        "allocation": "path_log",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "path_mean",
+        "allocation": "path_mean",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "adaptive_kelly",
+        "allocation": "adaptive_kelly",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "path_log_identifier",
+        "allocation": "path_log",
+        "constitution": "identifier",
+        "frequency": "monthly",
+        "forecast": "historical"
+      },
+      {
+        "name": "path_log_quarterly",
+        "allocation": "path_log",
+        "constitution": "low_volatility",
+        "frequency": "quarterly",
+        "forecast": "historical"
+      },
+      {
+        "name": "path_log_recent_mean",
+        "allocation": "path_log",
+        "constitution": "low_volatility",
+        "frequency": "monthly",
+        "forecast": "recent_mean"
+      }
+    ],
+    "adaptive_policy": "Use the same daily-path Kelly direction as scaled Kelly at each monthly signal. After normalizing it, apply the existing sufficient linear block formulas at signal NAV, highest daily NAV observed through the signal and pre-trade holdings, with the start-of-year capital as annual reference and reserve for both sides' costs. Zero Kelly direction implies a cash goal. Track any floor shortfall and report realized drawdown. This is a policy transfer with changing monthly baskets, variable calendar gaps and next-close execution.",
+    "execution": "Same S04 r5 stocks-only conditional replay and common calendar. Initial USD 100000 at 0%, 3 bps per side, next close, 5% presubmitted limits, whole shares, dated halts and independent volume requirement, settlements and dividend dates, no liquidation. Quarterly trades only at the December, March, June and September month ends. No other entry or disabling of refusals.",
+    "evaluation": "Compare full-period simple return, pairwise terminal log ratio, maximum daily peak drawdown, daily standard deviation times square root of 252, traded notional divided by initial capital, cost and refusals. Keep one shared valuation prefix if any case stops and state the common boundary. No confidence inference from one year.",
+    "acceptance": "Retain all cases, interventions one at a time, monthly targets, orders, fills, and daily marks. Recompute orders and NAV independently. A future execution-close shock must preserve earlier marks and first orders. Bind inputs, code and environment. Do not infer strict historical fills or VaR of the active strategy."
+  },
+  "seed": 81173,
+  "evaluation_seed": 21169,
+  "data_period": [
+    "2019-12-31",
+    "2020-12-31"
+  ],
+  "fit_label_cutoff": null,
+  "inputs": [
+    {
+      "path": "research/s04_close_acceptance/protocol.json",
+      "sha256": "b6064277333d4844b2fbb44c68f90ec5c887c3ecd4af610562f74159a57fc94c",
+      "bytes": 2143
+    },
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/sources/cta_summary_all_rows.csv.gz",
+      "sha256": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+      "bytes": 1133466
+    },
+    {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    },
+    {
+      "path": "research/s04_next/trade_dates.csv",
+      "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+      "bytes": 183809
+    },
+    {
+      "path": "research/s04_close_acceptance/status/known_execution_halts.csv",
+      "sha256": "30b7487cad2e5d5a725108413afaa14edbe58a55293a8198820babaf28f4ed09",
+      "bytes": 42
+    },
+    {
+      "path": "research/s04_close_acceptance/status/daily_volume_matches.csv.gz",
+      "sha256": "f316ddafdbb583e61fe51a73094d5e33f929d644dfea6fc1faaf30e4ee9b1d9e",
+      "bytes": 455117
+    },
+    {
+      "path": "research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv",
+      "sha256": "5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12",
+      "bytes": 2418
+    },
+    {
+      "path": "research/s04_close_acceptance/dividend_corrections.parquet",
+      "sha256": "5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027",
+      "bytes": 11502
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/s04_evidence_r3/replay.json",
+      "sha256": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+      "bytes": 70903
+    },
+    {
+      "path": "research/s04_evidence_r4/protocol.json",
+      "sha256": "2a218467c35286c707be59a759223af09201108431b62349be8968d7cafef149",
+      "bytes": 1527
+    },
+    {
+      "path": "research/s04_evidence_r4/replay.json",
+      "sha256": "8df3106c2b9747e6955941eb653e14b599982d354d009dd13a6da81ce68f20a8",
+      "bytes": 62047
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    },
+    {
+      "path": "research/s04_evidence_r4/aph/carried_marks.csv",
+      "sha256": "bb6d59879fd158b4e72def68521758a6cfa6142e2bea5fefc0c7e167e522f2a2",
+      "bytes": 6721
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_marks.csv",
+      "sha256": "a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2",
+      "bytes": 1898948
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_events.csv",
+      "sha256": "0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e",
+      "bytes": 21079
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/exit_execution.csv",
+      "sha256": "0e0c10adff78f8b56653c254d948b3d2f26aab14a9155aa9bb807ab96171b085",
+      "bytes": 157065
+    },
+    {
+      "path": "research/s04_cash_continuity/split_terms.csv",
+      "sha256": "c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508",
+      "bytes": 956
+    },
+    {
+      "path": "research/s04_cash_continuity/cash_overlay.csv",
+      "sha256": "8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba",
+      "bytes": 60403
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/cash_overlay.csv",
+      "sha256": "9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6",
+      "bytes": 16078
+    },
+    {
+      "path": "research/s04_evidence_r3/market/xel_mark_overlay.csv",
+      "sha256": "9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5",
+      "bytes": 377
+    },
+    {
+      "path": "research/data_foundation/s04/protocol.json",
+      "sha256": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+      "bytes": 3029
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/data_foundation/s04/primary_event_terms.csv",
+      "sha256": "6fbab6b06f903fcd432443472d27be5d2226812d86f48ae460986dc951fa22c4",
+      "bytes": 3035
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/quotes_2020.csv",
+      "sha256": "108ea3b1132abe0a4b80c29ac1065b68c5e260755abad4de27154362b8134f6b",
+      "bytes": 122471
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/distributions.csv",
+      "sha256": "314cc700e6adc20701efb6cc2783495a91861007afe21c33db2cb5ee17ff5c1f",
+      "bytes": 18374
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/manifest.json",
+      "sha256": "93d6bd9b45b19fdc98df1ac80c230938e74f83db52efef5b46b07f181cf4cffa",
+      "bytes": 5838
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/control_replay_2020.json",
+      "sha256": "8309d0f9b60dc984434e8de7d2dff86ad86796289e2f38f894bb3800c874163a",
+      "bytes": 3855
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/stage_close/s02/build_manifest.json",
+      "sha256": "51e6991ab70ed3d62bd16263e7d062ed56e6efd4d8cd783ae88483544ed019e7",
+      "bytes": 4586
+    },
+    {
+      "path": "research/stage_close/s02/protocol.json",
+      "sha256": "2cefcd30869b82da64128751c8c8976966236483fea7116523b4b13b8f9682c2",
+      "bytes": 728
+    },
+    {
+      "path": "research/s09_conditional_path_2020/protocol.json",
+      "sha256": "79965760b2fb1f137444c966306ca5b6f22fdc7b08f8af394a339bb4356013d0",
+      "bytes": 5332
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5.py",
+      "sha256": "29590f7e11b43286393fe8061c3562cef0b2fcff700e2967d7c646cd2020b40b",
+      "bytes": 14271
+    },
+    {
+      "path": "tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+      "bytes": 20063
+    },
+    {
+      "path": "integration/corporate_events_i1.py",
+      "sha256": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+      "bytes": 36345
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5_verify.py",
+      "sha256": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14",
+      "bytes": 8446
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r4.py",
+      "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+      "bytes": 5360
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_continuity.py",
+      "sha256": "97143a3503f69b2536faa2c4a88730b83fc531edb043395f10ff234e073cff76",
+      "bytes": 11698
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r3.py",
+      "sha256": "81facf036b5d6a9c547df3a39550fa17128de86bc795f71452e95bfd8b6daf48",
+      "bytes": 6224
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+      "bytes": 7433
+    },
+    {
+      "path": "tools/data_foundation/s04_close_paths.py",
+      "sha256": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142",
+      "bytes": 17783
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aph.py",
+      "sha256": "6f71b65dc7f464d5e6a6b414a8d110d737a7c41cd7947484b79768171c04684e",
+      "bytes": 11429
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_fund_controls.py",
+      "sha256": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be",
+      "bytes": 8549
+    },
+    {
+      "path": "tools/s09/conditional_path_2020.py",
+      "sha256": "6302a7fed09fe32522ba7ca6ac9105dc8c7628c441ac0c0f69a9f4a5458cb931",
+      "bytes": 24580
+    },
+    {
+      "path": "tools/s06_paths.py",
+      "sha256": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd",
+      "bytes": 9683
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "tools/s07/path_allocation.py",
+      "sha256": "d700b7a0f488d96bbacd5855d081e97ae611df5734f9fd43b785a4a5522afc73",
+      "bytes": 18028
+    },
+    {
+      "path": "tools/s07/allocation.py",
+      "sha256": "250e59afb3df0cf0342e3c62bf92f9f6e6cc477166aab17aae77eb1c36ddfa1d",
+      "bytes": 13371
+    },
+    {
+      "path": "tools/s07/path_feedback.py",
+      "sha256": "1b074a4df91a4fae127a1be42f163ff79a2c9c3af84fca873f501264da6a3700",
+      "bytes": 9270
+    },
+    {
+      "path": "tools/s08/risk.py",
+      "sha256": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd",
+      "bytes": 14850
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/s09_conditional_path_2020/summary.csv",
+      "sha256": "4e92516a0ae2576f24173b59139df7f5ae7243cdd2ee3e811561f78c2e312298",
+      "bytes": 1604
+    },
+    {
+      "path": "research/s09_conditional_path_2020/pairs.csv",
+      "sha256": "7677e26ed1e736c474018d3f241190df02ef72771dc65579dfcc999d38b2c093",
+      "bytes": 1591
+    },
+    {
+      "path": "research/s09_conditional_path_2020/daily.csv",
+      "sha256": "15eaac3991b89f7cbfec4ba15b140e3e3f906b143b1bd7dad258249b4400aee1",
+      "bytes": 313328
+    },
+    {
+      "path": "research/s09_conditional_path_2020/orders.csv",
+      "sha256": "957de148f1ad028c0dd0bc197550ef688d3543ea0c892fc213252426e7967dd2",
+      "bytes": 50958
+    },
+    {
+      "path": "research/s09_conditional_path_2020/fills.csv",
+      "sha256": "4e37d3cbae738d2f00a9632a4e5122cdb5bf94f399e09617bb586cd0a0ca65cd",
+      "bytes": 56423
+    },
+    {
+      "path": "research/s09_conditional_path_2020/weights.csv",
+      "sha256": "287d752b7763cf732d630cc0c3be7ebafdab5e911d3ef20f6e370c58a56bcf16",
+      "bytes": 107529
+    },
+    {
+      "path": "research/s09_conditional_path_2020/scenario_diagnostics.csv",
+      "sha256": "7fb4b557b8563d0f93a2d1aed7e9d81fc0e0560be88fa397b1166ce7443764d5",
+      "bytes": 25391
+    }
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "metrics": {
+    "cases": 11,
+    "common_daily_marks": 254,
+    "full_period_cases": 11
+  },
+  "reserved_outcomes_read": false,
+  "strict_execution_certified": false,
+  "runs": {
+    "cash": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 12,
+        "policy": "cash",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 0,
+        "refusals": {},
+        "unknown": null,
+        "total_fees_usd": "0",
+        "max_positions": 0,
+        "marks_used_for_nav": 0
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 0,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "100000",
+        "net_return": "0",
+        "maximum_drawdown": "0",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2019-12-31",
+        "traded_notional_usd": "0",
+        "fees_usd": "0",
+        "released_dividend_claims": 0,
+        "gross_distributions_usd": "0",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "markowitz": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "markowitz",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 118,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "186.816861",
+        "max_positions": 10,
+        "marks_used_for_nav": 2001
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 118,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "111600.485639000",
+        "net_return": "0.11600485639",
+        "maximum_drawdown": "0.1192928906731403000185823499515316287816",
+        "drawdown_peak_date": "2020-02-14",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "622722.87000",
+        "fees_usd": "186.816861000",
+        "released_dividend_claims": 34,
+        "gross_distributions_usd": "2060.8725000",
+        "ending_receivables_usd": "47.6000",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "kelly": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "kelly",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 114,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "190.809102",
+        "max_positions": 9,
+        "marks_used_for_nav": 2001
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 114,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "111917.263398000",
+        "net_return": "0.11917263398",
+        "maximum_drawdown": "0.1296321415070898208865154892351002962928",
+        "drawdown_peak_date": "2020-02-14",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "636030.34000",
+        "fees_usd": "190.809102000",
+        "released_dividend_claims": 35,
+        "gross_distributions_usd": "1879.537500",
+        "ending_receivables_usd": "102.17500",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "scaled_markowitz": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "scaled_markowitz",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 116,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "120.279897",
+        "max_positions": 10,
+        "marks_used_for_nav": 2001
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 116,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "102714.415103000",
+        "net_return": "0.02714415103",
+        "maximum_drawdown": "0.1192928906731403000185823499515316287816",
+        "drawdown_peak_date": "2020-02-14",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "400932.99000",
+        "fees_usd": "120.279897000",
+        "released_dividend_claims": 34,
+        "gross_distributions_usd": "1084.3550000",
+        "ending_receivables_usd": "17.0000",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "scaled_kelly": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "scaled_kelly",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 117,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "120.445863",
+        "max_positions": 9,
+        "marks_used_for_nav": 2001
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 117,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "101947.256637000",
+        "net_return": "0.01947256637",
+        "maximum_drawdown": "0.1296321415070898208865154892351002962928",
+        "drawdown_peak_date": "2020-02-14",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "401486.21000",
+        "fees_usd": "120.445863000",
+        "released_dividend_claims": 35,
+        "gross_distributions_usd": "998.650000",
+        "ending_receivables_usd": "28.44250",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "path_log": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "path_log",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 89,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "134.161824",
+        "max_positions": 8,
+        "marks_used_for_nav": 1533
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 89,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "104312.683176000",
+        "net_return": "0.04312683176",
+        "maximum_drawdown": "0.1296321415070898208865154892351002962928",
+        "drawdown_peak_date": "2020-02-14",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "447206.08000",
+        "fees_usd": "134.161824000",
+        "released_dividend_claims": 29,
+        "gross_distributions_usd": "1409.1050000",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "path_mean": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "path_mean",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 90,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "133.290081",
+        "max_positions": 8,
+        "marks_used_for_nav": 1511
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 90,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "104226.974919000",
+        "net_return": "0.04226974919",
+        "maximum_drawdown": "0.1296321415070898208865154892351002962928",
+        "drawdown_peak_date": "2020-02-14",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "444300.27000",
+        "fees_usd": "133.290081000",
+        "released_dividend_claims": 29,
+        "gross_distributions_usd": "1407.2550000",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "adaptive_kelly": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "adaptive_kelly",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 119,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "134.125953",
+        "max_positions": 9,
+        "marks_used_for_nav": 2001
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 119,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "100998.724047000",
+        "net_return": "0.00998724047",
+        "maximum_drawdown": "0.1296321415070898208865154892351002962928",
+        "drawdown_peak_date": "2020-02-14",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "447086.51000",
+        "fees_usd": "134.125953000",
+        "released_dividend_claims": 35,
+        "gross_distributions_usd": "1123.455000",
+        "ending_receivables_usd": "54.66500",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "path_log_identifier": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "path_log_identifier",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 64,
+        "refusals": {
+          "outside_presubmitted_limit": 6
+        },
+        "unknown": null,
+        "total_fees_usd": "82.123833",
+        "max_positions": 9,
+        "marks_used_for_nav": 1238
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 64,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "97318.74116700",
+        "net_return": "-0.02681258833",
+        "maximum_drawdown": "0.2456971222701572759075578773565128447498",
+        "drawdown_peak_date": "2020-02-19",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "273746.1100",
+        "fees_usd": "82.12383300",
+        "released_dividend_claims": 7,
+        "gross_distributions_usd": "429.4600",
+        "ending_receivables_usd": "1.9250",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "path_log_quarterly": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 16,
+        "policy": "path_log_quarterly",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 37,
+        "refusals": {
+          "outside_presubmitted_limit": 2
+        },
+        "unknown": null,
+        "total_fees_usd": "69.125577",
+        "max_positions": 8,
+        "marks_used_for_nav": 1768
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 37,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "96584.206923000",
+        "net_return": "-0.03415793077",
+        "maximum_drawdown": "0.2503123775065644117597508649913980853693",
+        "drawdown_peak_date": "2020-02-18",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "230418.59000",
+        "fees_usd": "69.125577000",
+        "released_dividend_claims": 29,
+        "gross_distributions_usd": "1332.1825000",
+        "ending_receivables_usd": "31.030",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "path_log_recent_mean": {
+      "engine": {
+        "start": "2019-12-31",
+        "last_completed_session": "2020-12-31",
+        "daily_marks": 254,
+        "independent_nav_checks": 24,
+        "policy": "path_log_recent_mean",
+        "cost_bps": "3",
+        "cta_sensitivity": false,
+        "cta_fills": 0,
+        "decisions": 12,
+        "fills": 92,
+        "refusals": {
+          "outside_presubmitted_limit": 7
+        },
+        "unknown": null,
+        "total_fees_usd": "157.346553",
+        "max_positions": 8,
+        "marks_used_for_nav": 1407
+      },
+      "independent_reconciliation": {
+        "independent_daily_nav_marks": 254,
+        "independent_signal_batches": 12,
+        "independent_fills": 92,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "107660.20094700",
+        "net_return": "0.07660200947",
+        "maximum_drawdown": "0.0941355217126418526639896922364417166531",
+        "drawdown_peak_date": "2020-01-30",
+        "drawdown_trough_date": "2020-03-23",
+        "traded_notional_usd": "524488.5100",
+        "fees_usd": "157.34655300",
+        "released_dividend_claims": 21,
+        "gross_distributions_usd": "1227.667500",
+        "ending_receivables_usd": "2.5500",
+        "ending_unsettled_sales_usd": "0"
+      }
+    }
+  },
+  "decision_diagnostics": {
+    "cash": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.0
+      }
+    },
+    "markowitz": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689513
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689507
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689487
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7207975767036454
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689436
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689437
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "103301.931473",
+        "stock_fraction_on_signal": 0.7998080460689437
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "107464.282810",
+        "stock_fraction_on_signal": 0.7998080460689436
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "110954.405392",
+        "stock_fraction_on_signal": 0.7998080460689436
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "110954.405392",
+        "stock_fraction_on_signal": 0.7998080460689438
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "110954.405392",
+        "stock_fraction_on_signal": 0.6998530308635187
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "111228.662240",
+        "stock_fraction_on_signal": 0.7440340089603816
+      }
+    },
+    "kelly": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689414
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689433
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689425
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689436
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689434
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689438
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689438
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "106284.165922",
+        "stock_fraction_on_signal": 0.7998080460689443
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "109859.847832",
+        "stock_fraction_on_signal": 0.7998080460689433
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "109859.847832",
+        "stock_fraction_on_signal": 0.7998080460689432
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "109859.847832",
+        "stock_fraction_on_signal": 0.7998080460689435
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "110659.314687",
+        "stock_fraction_on_signal": 0.7998080460689442
+      }
+    },
+    "scaled_markowitz": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689513
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689507
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689487
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.38513522828156244
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5022257985387593
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.433192536224449
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.419553723937241
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.3445687755441989
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.3009789831319776
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.26529259688737683
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.2434579426126623
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.2814506534661002
+      }
+    },
+    "scaled_kelly": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689414
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689433
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689425
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.37898855994049147
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.45737001494284263
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.3931925527394785
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.36994063256482834
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.3449305384806124
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.29213403269913923
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.23329028318002037
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.23482249426103372
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.20321538921697865
+      }
+    },
+    "path_log": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689416
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689443
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689435
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.4368972381817783
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5722538632671874
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5561454049365734
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5004903488991668
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.533967316564351
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.4222816143948912
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.34656054722213114
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.3536689709038653
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "104030.140601",
+        "stock_fraction_on_signal": 0.39670833472261313
+      }
+    },
+    "path_mean": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689437
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689437
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689438
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.4268818629273551
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.57502165974176
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5542374371241457
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5004903488991047
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5339673165643513
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.42228161439486533
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.352998489188045
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.36097990754791837
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "103880.723490",
+        "stock_fraction_on_signal": 0.3967083347226133
+      }
+    },
+    "adaptive_kelly": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689432,
+        "prior_equity_fraction": 0.0,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.09999999999999998
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "104087.366679",
+        "stock_fraction_on_signal": 0.7996170484977718,
+        "prior_equity_fraction": 0.7960142107798176,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.12667458535843792
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.7996511710633376,
+        "prior_equity_fraction": 0.6538027316639756,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.06068728693116927
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.24778947679607505,
+        "prior_equity_fraction": 0.3090338734834379,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.038869503060972484
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.36827535161963454,
+        "prior_equity_fraction": 0.25475240629441015,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.057429396434524875
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.4199431574020495,
+        "prior_equity_fraction": 0.3527820508428995,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.06725968036132574
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.38192424775115197,
+        "prior_equity_fraction": 0.4151141466324319,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.07002599282650634
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.4926309430225174,
+        "prior_equity_fraction": 0.3855048821247895,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.08628436540808448
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.4911089475232798,
+        "prior_equity_fraction": 0.4948347399202856,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.10417262561999907
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.41005381922443146,
+        "prior_equity_fraction": 0.47562725806210565,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.09834067080547199
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.3641351731901781,
+        "prior_equity_fraction": 0.39573995654597455,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.0886268994000942
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "104228.817953",
+        "stock_fraction_on_signal": 0.37959697284300054,
+        "prior_equity_fraction": 0.3692612131238858,
+        "guarded_floor_usd": 90000.0,
+        "floor_slack_fraction": 0.1041065786541486
+      }
+    },
+    "path_log_identifier": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.799808046068943
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.7998080460689454
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.799808046068945
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.23027439005374195
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.21859069416610724
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.24988224931890662
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.2715336349919567
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.2883467980043727
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.25147426059967737
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.2170187373983629
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.22116248236766034
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "100618.497808",
+        "stock_fraction_on_signal": 0.20786600559026855
+      }
+    },
+    "path_log_quarterly": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689416
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689443
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.7998080460689435
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.4368972381817783
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5722538632671874
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5561454049365734
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.5004903488991668
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.533967316564351
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.4222816143948912
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.34656054722213114
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.3536689709038653
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "103082.556679",
+        "stock_fraction_on_signal": 0.39670833472261313
+      }
+    },
+    "path_log_recent_mean": {
+      "2019-12-31": {
+        "measured_signal_peak_usd": "100000",
+        "stock_fraction_on_signal": 0.7998080460689436
+      },
+      "2020-01-31": {
+        "measured_signal_peak_usd": "102558.986752",
+        "stock_fraction_on_signal": 0.799808046068945
+      },
+      "2020-02-28": {
+        "measured_signal_peak_usd": "102558.986752",
+        "stock_fraction_on_signal": 0.7998080460689434
+      },
+      "2020-03-31": {
+        "measured_signal_peak_usd": "102558.986752",
+        "stock_fraction_on_signal": 0.0
+      },
+      "2020-04-30": {
+        "measured_signal_peak_usd": "102558.986752",
+        "stock_fraction_on_signal": 0.5971780577564612
+      },
+      "2020-05-29": {
+        "measured_signal_peak_usd": "102558.986752",
+        "stock_fraction_on_signal": 0.6081716523594505
+      },
+      "2020-06-30": {
+        "measured_signal_peak_usd": "102558.986752",
+        "stock_fraction_on_signal": 0.5580402563097603
+      },
+      "2020-07-31": {
+        "measured_signal_peak_usd": "103365.847752",
+        "stock_fraction_on_signal": 0.5859252416654024
+      },
+      "2020-08-31": {
+        "measured_signal_peak_usd": "105666.502975",
+        "stock_fraction_on_signal": 0.5082957760146061
+      },
+      "2020-09-30": {
+        "measured_signal_peak_usd": "105819.450136",
+        "stock_fraction_on_signal": 0.3821534294069738
+      },
+      "2020-10-30": {
+        "measured_signal_peak_usd": "105819.450136",
+        "stock_fraction_on_signal": 0.36548758914050783
+      },
+      "2020-11-30": {
+        "measured_signal_peak_usd": "107209.979022",
+        "stock_fraction_on_signal": 0.33298566751231207
+      }
+    }
+  },
+  "verification": {
+    "price_history_prefix_checks": [
+      "low_volatility",
+      "identifier"
+    ],
+    "future_quote_mutation": {
+      "date": "2020-01-02",
+      "security_id": "CUSIP.018802108",
+      "first_orders_match": true,
+      "prior_marks_match": true,
+      "original_fill_removed": true
+    },
+    "independent_daily_nav_marks": 2794
+  },
+  "started_at": "2026-11-21T19:43:04.646435+00:00",
+  "ended_at": "2026-11-21T19:43:45.162231+00:00"
+}

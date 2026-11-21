@@ -1,0 +1,22 @@
+{
+  "question": "Do covariance shrinkage and volatility-filtered joint blocks improve 21-session risk forecasts on the fixed S06 development support?",
+  "input_protocol": "research/s06_scenarios/protocol.json",
+  "forecast_period": ["2010-07-30", "2021-12-31"],
+  "historical_closes": 253,
+  "horizon_sessions": 21,
+  "initial_scale_sessions": 21,
+  "ewma_daily_decay": 0.94,
+  "volatility_ratio_bounds": [0.25, 4.0],
+  "diagonal_shrinkage": 0.25,
+  "common_mean_shrinkage": 0.5,
+  "methods": {
+    "raw_joint": "Equal-weight common set of overlapping joint blocks, raw covariance",
+    "diagonal_shrinkage": "Same blocks and mean, shrink 25% of their covariance toward its diagonal",
+    "filtered_joint": "Same block starts with synchronous log-return rescaling by signal EWMA volatility / lagged historical EWMA volatility, bounded to the fixed ratio, then recenter to the raw forecast mean"
+  },
+  "primary_metric": "QLIKE on squared error of the fixed equal-weight basket return",
+  "distribution_metrics": ["CRPS of equal-weight return", "Brier for at least a quarter of names down 5% or more"],
+  "observed_support_rule": "Forecast every eligible origin; score jointly only when all constituents have archived prices for all 21 subsequent sessions within development.",
+  "uncertainty": "Moving-block bootstrap of paired mean loss differences, blocks of six consecutive score dates, 4000 draws, seed 5182; diagnostic with incomplete support and shared asset dependence",
+  "limits": "One-step diagnostic on research adjusted-close proxies. No historical money trades, final outcomes, parameter selection or historical model portfolio comparison."
+}

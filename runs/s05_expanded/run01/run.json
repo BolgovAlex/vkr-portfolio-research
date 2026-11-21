@@ -1,0 +1,308 @@
+{
+  "run_id": "run01",
+  "status": "complete",
+  "question_id": "S05-H01-H05-H08",
+  "reason_for_run": "ROADMAP, ближайший цикл 3. Проверка прогнозов на расширенной панели S03 перед сценарием H17.",
+  "stage": "development",
+  "protocol_id": "s05-expanded-s03-development-v1",
+  "code_version_or_hash": {
+    "tools/s05_expanded/run.py": "99952474c07eb6ac3e0f459fbca716e9294854e22a0d500b6c7e22b2b39472c5",
+    "tools/s05_expanded/metrics.py": "336107fe769f7fa11fb66569de84b11a69f4f01ce1f3ea26692d647e8a4e1498",
+    "tools/data_foundation/s02_aon_overlay.py": "5da70a0dd16c51459b1b4d15fc5a727039ab271a65eb7b16ee71db173d08647e",
+    "tools/model_v1/common.py": "922f7fafb7a64cf7a5fd09f5f81bbf938567519cb28dcd9ce5f5777118bc06bd",
+    "tools/model_v1/stacking.py": "c87901444c59baaa588d0e23a29ba3c72f2a7e21c783b57385bc267ea27b5f0a",
+    "tools/s05_final/run.py": "ff7d2791e7356c92b82311d47c37ab9f390940463fe0ba3eec44a49cada354e0"
+  },
+  "input_hashes": {
+    "research/s03_feature_release/manifest.json": "382f83e6c9e07fb048b536d8d8fdaee88008ea16c2205d6152f5bdd43a6e8621",
+    "research/s03_feature_release/development_features.parquet": "f5dd6b7a54cd9a19d5a898c0f2cd4a5988a8d988433350893c3cae549947ed67",
+    "research/s03_feature_release/development_labels.parquet": "856de6a06b8754e8c4c2fe4fbabde91840867d9b7b61a83adcc00d71d8e97d9e",
+    "research/data_foundation/s03/provenance_development.parquet": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+    "research/data_foundation/s03/verification.json": "6fd1c52e572b2377bd799eb56aad4c291097342308a8a044923fddd131d0c0da",
+    "research/data_foundation/s02_daily/manifest.json": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+    "research/data_foundation/s02_daily/development_signal_windows.parquet": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+    "research/data_foundation/s02_daily/development_warmup_closes.parquet": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+    "research/s02_aon_overlay/manifest.json": "57e1fd01302c6a1154d24413a5139d8371ff8e6a90a4980f0f16051f9d6043e0",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838"
+  },
+  "data_period": [
+    "2000-01-31T00:00:00",
+    "2021-12-31T00:00:00"
+  ],
+  "fit_label_cutoff": "2021-12-31",
+  "configuration": {
+    "id": "s05-expanded-s03-development-v1",
+    "reason": "ROADMAP, ближайший цикл 3. Проверка прогнозов на расширенной панели S03 перед сценарием H17.",
+    "hypotheses": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H08"
+    ],
+    "target": "Аналитическая простая доходность от архивного скорректированного месячного закрытия до следующего месячного закрытия. Остаток относительно среднего наблюдаемых бумаг выбранной поддержки. Падение: доходность <= -0.05.",
+    "development_end": "2021-12-31",
+    "oof_first_year": 2011,
+    "evaluation_first_year": 2014,
+    "last_year": 2021,
+    "window_signal_dates": 60,
+    "calibration_min_dates": 24,
+    "date_rule": "Годовое обучение 1 января в 00:00 UTC. Берутся последние 60 дат сигналов, для которых конец горизонта и доступность меток строго предшествуют обучению, все строки даты в одной части. Оценка на месяцах 2014-2021 с наблюдаемыми исходами. Прогноз на неизвестные исходы сохраняется.",
+    "market_fields": [
+      "momentum_21",
+      "momentum_63",
+      "momentum_126",
+      "momentum_252",
+      "volatility_21_annualized",
+      "volatility_63_annualized",
+      "drawdown_252",
+      "rsi_14",
+      "relative_volume_20",
+      "parkinson_21_annualized"
+    ],
+    "cfo_field": "reported_operating_cashflow_total_to_assets_end",
+    "cfo_clock": "Давность конца отчетного периода на сигнал делится на 550. Дата доступности и дата подачи сверяются с сигналом. Пропуск давности и ранга CFO получает нейтральный ноль, наличие моделируется отдельно.",
+    "transforms": "Рынок и CFO получают ранги по причинно допущенному сечению даты, с центром в нуле. Для пропущенного рыночного поля ранг нулевой. История бумаги - средний прошлый остаток на обучающих датах, ноль без истории. Сжатие истории умножает остаток на 0.25. Смесь рангов равно взвешивает обратный моментум и CFO.",
+    "ridge_alpha_mean_loss": 0.01,
+    "tree_settings": {
+      "n_estimators": 60,
+      "num_leaves": 7,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "min_child_samples": 100,
+      "reg_lambda": 10.0,
+      "n_jobs": 1,
+      "verbosity": -1,
+      "deterministic": true,
+      "force_col_wise": true
+    },
+    "rank_label_grades": 5,
+    "rank_eval_at": [
+      20
+    ],
+    "rank_truncation_level": 23,
+    "downside_features": {
+      "prob_vol": [
+        "log_volatility"
+      ],
+      "prob_signals": [
+        "log_volatility",
+        "reversal",
+        "cfo_rank",
+        "cfo_present"
+      ]
+    },
+    "logistic": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 1e-08
+    },
+    "calibrator": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 1e-08
+    },
+    "probability_clip": 1e-06,
+    "downside_threshold": -0.05,
+    "quintile_fraction": 0.2,
+    "calibration_bin_edges": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "era_split_year": 2018,
+    "seed": 21112026,
+    "bootstrap": {
+      "block_months": 6,
+      "replicates": 5000,
+      "alpha": 0.05
+    },
+    "fit_specification_budget": 12,
+    "fitted_specifications": [
+      "ridge_market",
+      "ridge_presence",
+      "ridge_age",
+      "ridge_cfo",
+      "ridge_age_common",
+      "ridge_cfo_common",
+      "tree_return",
+      "tree_grade",
+      "tree_group",
+      "prob_vol",
+      "prob_signals",
+      "prob_oof"
+    ],
+    "primary_contrasts": {
+      "levels": [
+        [
+          "mse_absolute",
+          "historical",
+          "zero"
+        ],
+        [
+          "mse_residual",
+          "history_shrunk",
+          "zero"
+        ],
+        [
+          "mse_residual",
+          "tree_return",
+          "zero"
+        ],
+        [
+          "mse_residual",
+          "tree_return",
+          "ridge_cfo"
+        ]
+      ],
+      "cfo": [
+        [
+          "mse_residual",
+          "ridge_presence",
+          "ridge_market"
+        ],
+        [
+          "mse_residual",
+          "ridge_age",
+          "ridge_presence"
+        ],
+        [
+          "mse_residual",
+          "ridge_cfo",
+          "ridge_age"
+        ],
+        [
+          "mse_residual",
+          "ridge_cfo_common",
+          "ridge_age_common"
+        ],
+        [
+          "rank_ic",
+          "ridge_cfo_common",
+          "ridge_age_common"
+        ]
+      ],
+      "ranking": [
+        [
+          "rank_ic",
+          "reversal_shifted",
+          "reversal"
+        ],
+        [
+          "rank_ic",
+          "tree_group",
+          "tree_grade"
+        ],
+        [
+          "rank_ic",
+          "tree_group",
+          "reversal"
+        ],
+        [
+          "rank_ic",
+          "tree_group",
+          "fixed_mix"
+        ],
+        [
+          "rank_ic",
+          "tree_group",
+          "historical"
+        ]
+      ],
+      "downside_gate": [
+        [
+          "brier",
+          "prob_oof",
+          "prob_history"
+        ],
+        [
+          "brier",
+          "prob_oof",
+          "prob_vol"
+        ],
+        [
+          "share_sq_error",
+          "prob_oof",
+          "prob_history"
+        ],
+        [
+          "share_sq_error",
+          "prob_oof",
+          "prob_vol"
+        ]
+      ],
+      "calibration": [
+        [
+          "brier",
+          "prob_oof",
+          "prob_signals"
+        ],
+        [
+          "share_sq_error",
+          "prob_oof",
+          "prob_signals"
+        ]
+      ]
+    },
+    "handoff_rule": {
+      "H17": "Кандидат prob_oof проходит статистический фильтр при положительной нижней границе во всех четырех downside_gate после семейной поправки Бонферрони. Для применения число и состав бумаг, горизонт и отдельная проверка корзин должны совпадать с денежным тестом.",
+      "group_rank": "Общее преимущество требует положительной нижней границы против той же MSE-модели, обратного моментума, фиксированной смеси и исторического счета. Квинтили используются как диагностика. Основной следующий опыт портфеля проверяет вероятности.",
+      "H11_H13": "Стекинг вероятностей и компактная GRU запускаются отдельным протоколом после статистического допуска H08. Калибратор этого опыта учится на прошлых OOF и имеет отдельную спецификацию."
+    }
+  },
+  "seed": 21112026,
+  "started_at": "2026-11-21T19:43:12.028960+00:00",
+  "ended_at": "2026-11-21T19:43:22.412391+00:00",
+  "outputs": {
+    "attempts.jsonl": "7f0d916d56761d4bd413af80c19d3b494ef7e4511341344cb3a7013aed1b5c6f",
+    "calibration.csv": "e62bceaf8bf4b0e3e4dab9e98aa85ec97727219b33601ab8d7eb9cc181aa753c",
+    "contrasts.csv": "073f7472cb5007c100c6d42040d8227a2a8771e062f15e8a5ff741fb4caf0022",
+    "coverage.json": "b3d23d2a2d07787167e035a18c112dfb2cdf21721bb2c05cc2437468ccb486ad",
+    "decision.json": "ad190e2144fd7c1ef97e356791526d353a378c8c38eda39d3c86bd1f8f5bf1b7",
+    "downside_oof.parquet": "9927e857dfa10c8119050c0c439301770bc30857beda2603c092d4a7c4a57331",
+    "monthly.csv": "f0e788330fad73e3ff7b0dbbf34e3820776c100f839c5e09eec5aa560335165b",
+    "predictions.parquet": "9ca71e31fc6621498a32b39e15e700e2616df7b173bb68aba943d304ad5324df",
+    "summary.csv": "6d7c43bca75ec206585fe11427b0256c439091c207a34ed4c62250e8e60aaa67"
+  },
+  "metrics": {
+    "probability_statistical_gate_pass": false,
+    "probability_gate_tests_passed": 0,
+    "probability_gate_tests": 4,
+    "group_rank_statistical_gate_pass": false,
+    "group_rank_gate_tests_passed": 0,
+    "group_rank_gate_tests": 4,
+    "nominal_horizon_eligible": false
+  },
+  "errors": [],
+  "review": {
+    "checks": [
+      "S03 and S02 daily release hashes",
+      "CFO values and filing clocks",
+      "reconstruction of canonical one-month momentum from prior daily closes",
+      "fit/OOF label clocks and same forecast keys"
+    ],
+    "unresolved": [
+      "nominal next-close target and execution",
+      "actual first historical price vintage"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0",
+    "scikit_learn": "1.7.2",
+    "lightgbm": "4.6.0"
+  }
+}

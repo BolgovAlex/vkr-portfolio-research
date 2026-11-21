@@ -16,16 +16,17 @@ from tools.stage_close.s03 import file_info
 OUT_RUN = ROOT / 'research/s09_wide_1990'
 PROTOCOL = OUT_RUN / 'protocol.json'
 EVENTS = OUT_RUN / 'events.csv'
+VERIFIED_ROUND3 = OUT_RUN / 'verified_exit_round3.csv'
 EVENT_SUPPLEMENTS = tuple(OUT_RUN / name for name in ('additional_events.csv', 'large_exit_events.csv',
                                                      'early_large_exits.csv', 'verified_early_exits.csv',
-                                                     'verified_exit_round2.csv'))
+                                                     'verified_exit_round2.csv')) + (VERIFIED_ROUND3,)
 BLOCKS = OUT / 'inactive_keys.csv'
 TERMINAL = OUT / 'terminal_gap_events.csv'
 OTC = OUT / 'otc_transition_marks.csv'
 DISPOSITIONS = OUT / 'missing_close_dispositions.csv'
 CBE = OUT / 'cbe_fund_marks.csv'
 PRICE_SUPPLEMENTS = tuple(OUT_RUN / name for name in ('extra_prices.csv', 'large_exit_prices.csv',
-                                                     'verified_exit_prices.csv'))
+                                                     'verified_exit_prices.csv', 'verified_exit_prices_round3.csv'))
 EPS = 1e-7
 
 
@@ -339,6 +340,35 @@ def stats(frame, name, base, stress_base):
             'max_target_count': int(frame.target_count.max())}
 
 
+def check_added_events(path, postings, calendar, lag):
+    """Check rights and spendability for the documented overlay on the primary replay."""
+    terms = pd.read_csv(path, dtype=str, keep_default_na=False)
+    trace = postings.loc[postings.event_id.isin(terms.event_id)]
+    assert set(trace.event_id) == set(terms.event_id)
+    assert not trace.duplicated(['event_id', 'posting']).any()
+    for event in terms.itertuples():
+        rows = trace.loc[trace.event_id.eq(event.event_id)].set_index('posting')
+        effective_session_index = calendar.searchsorted(pd.Timestamp(event.effective_date))
+        risk_date = calendar[effective_session_index]
+        first_credit_date = calendar[effective_session_index + lag]
+        assert 'anchor_unavailable' not in rows.index
+        for leg, floor in [('cash', event.cash_credit_not_before), ('stock', event.stock_delivery_not_before)]:
+            right, credit = leg + '_right', leg + '_credit_after_trades'
+            exists = float(event.cash_per_share or 0) > 0 if leg == 'cash' else bool(event.successor_ticker)
+            assert (right in rows.index) == (credit in rows.index) == exists
+            if exists:
+                assert rows.at[right, 'date'] == risk_date and rows.at[credit, 'date'] >= first_credit_date
+                if floor:
+                    assert rows.at[credit, 'date'] >= pd.Timestamp(floor)
+                if leg == 'cash':
+                    assert np.isclose(rows.at[right, 'usd'],
+                                      rows.at[right, 'shares'] * float(event.cash_per_share))
+                    assert rows.at[credit, 'usd'] == rows.at[right, 'usd']
+                else:
+                    assert rows.at[credit, 'shares'] == rows.at[right, 'shares']
+    return {'events': len(terms), 'primary_lag': lag, 'posting_counts': trace.posting.value_counts().to_dict()}
+
+
 def main():
     args = ArgumentParser(description=__doc__)
     args.add_argument('--check', action='store_true')
@@ -371,6 +401,9 @@ def main():
     inputs.extend(path for path in (*PRICE_SUPPLEMENTS, *EVENT_SUPPLEMENTS) if path.exists())
     result = {'protocol': protocol['id'], 'calendar_sessions': len(market[0]), 'prefix_sessions': cut,
               'input_hashes': [file_info(path) for path in inputs], 'metrics': results}
+    if VERIFIED_ROUND3.exists():
+        result['verified_round3_postings'] = check_added_events(VERIFIED_ROUND3, primary_posting, dates,
+                                                               protocol['primary_lag'])
     tables = {'daily.csv': pd.concat(daily, ignore_index=True), 'postings.csv': pd.concat(posting, ignore_index=True),
               'stale_positions.csv': pd.concat(stale, ignore_index=True)}
     artifacts = {name: frame.to_csv(index=False, float_format='%.10f', lineterminator='\n')

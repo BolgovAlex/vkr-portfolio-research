@@ -1,0 +1,90 @@
+{
+  "development_end": "2021-12-31",
+  "prediction_rows": 31695,
+  "matched_rows": 31695,
+  "skipped_dates": {
+    "at_development_end": 1,
+    "too_few_securities": 0
+  },
+  "forecast_dates": 95,
+  "bounded_score_dates": 95,
+  "complete_outcome_dates": 37,
+  "score_bounds_ml_minus_control": {
+    "history_tilt": [
+      0.002599791578496698,
+      0.002925289202228155
+    ],
+    "equal_joint": [
+      0.0008237522239508402,
+      0.0010814314389787048
+    ]
+  },
+  "passed": false,
+  "average_ess": {
+    "equal_joint_ess": 232.01052631578955,
+    "history_tilt_ess": 203.11257614803515,
+    "ml_tilt_ess": 216.5526487360694
+  },
+  "complete_mean_crps": {
+    "equal_joint_breadth_crps": 0.1038645592161154,
+    "equal_joint_return_crps": 0.029796063030387978,
+    "history_tilt_breadth_crps": 0.10283283885439988,
+    "history_tilt_return_crps": 0.029523296460254967,
+    "ml_tilt_breadth_crps": 0.10505302722084563,
+    "ml_tilt_return_crps": 0.030113916308996718
+  },
+  "future_label_checks": [
+    "2014-01-31",
+    "2020-03-31",
+    "2021-11-30"
+  ],
+  "inputs": [
+    {
+      "path": "research/data_foundation/s02_daily/development_signal_windows.parquet",
+      "sha256": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "bytes": 89489
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "sha256": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+      "bytes": 12929595
+    },
+    {
+      "path": "research/data_foundation/s02_daily/manifest.json",
+      "sha256": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+      "bytes": 2087
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "runs/s05_expanded/run01/downside_oof.parquet",
+      "sha256": "9927e857dfa10c8119050c0c439301770bc30857beda2603c092d4a7c4a57331",
+      "bytes": 1613822
+    },
+    {
+      "path": "research/s06_breadth_tilt/protocol.json",
+      "sha256": "a397c3b7e4a0af69f40e1381cf96000e0248462c13a38cce0af6f0484a54c36b",
+      "bytes": 1709
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    }
+  ],
+  "code": {
+    "path": "tools/s06_breadth_tilt.py",
+    "sha256": "758c71c8e1291599fea7ca6d307c32dae75067a7b0de7cdd6aec0662f561d0fa",
+    "bytes": 8529
+  },
+  "outputs": [
+    {
+      "path": "research/s06_breadth_tilt/scores.csv",
+      "sha256": "7ffbe9c7ab91d8a0a8141bf1357b3207dfd0606a5ad5aef3954dd9b1abc42832",
+      "bytes": 28627
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "s05-expanded-s03-development-v1",
+  "reason": "ROADMAP, ближайший цикл 3. Проверка прогнозов на расширенной панели S03 перед сценарием H17.",
+  "hypotheses": ["H01", "H02", "H03", "H04", "H05", "H08"],
+  "target": "Аналитическая простая доходность от архивного скорректированного месячного закрытия до следующего месячного закрытия. Остаток относительно среднего наблюдаемых бумаг выбранной поддержки. Падение: доходность <= -0.05.",
+  "development_end": "2021-12-31",
+  "oof_first_year": 2011,
+  "evaluation_first_year": 2014,
+  "last_year": 2021,
+  "window_signal_dates": 60,
+  "calibration_min_dates": 24,
+  "date_rule": "Годовое обучение 1 января в 00:00 UTC. Берутся последние 60 дат сигналов, для которых конец горизонта и доступность меток строго предшествуют обучению, все строки даты в одной части. Оценка на месяцах 2014-2021 с наблюдаемыми исходами. Прогноз на неизвестные исходы сохраняется.",
+  "market_fields": [
+    "momentum_21", "momentum_63", "momentum_126", "momentum_252",
+    "volatility_21_annualized", "volatility_63_annualized", "drawdown_252",
+    "rsi_14", "relative_volume_20", "parkinson_21_annualized"
+  ],
+  "cfo_field": "reported_operating_cashflow_total_to_assets_end",
+  "cfo_clock": "Давность конца отчетного периода на сигнал делится на 550. Дата доступности и дата подачи сверяются с сигналом. Пропуск давности и ранга CFO получает нейтральный ноль, наличие моделируется отдельно.",
+  "transforms": "Рынок и CFO получают ранги по причинно допущенному сечению даты, с центром в нуле. Для пропущенного рыночного поля ранг нулевой. История бумаги - средний прошлый остаток на обучающих датах, ноль без истории. Сжатие истории умножает остаток на 0.25. Смесь рангов равно взвешивает обратный моментум и CFO.",
+  "ridge_alpha_mean_loss": 0.01,
+  "tree_settings": {
+    "n_estimators": 60,
+    "num_leaves": 7,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "min_child_samples": 100,
+    "reg_lambda": 10.0,
+    "n_jobs": 1,
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "rank_label_grades": 5,
+  "rank_eval_at": [20],
+  "rank_truncation_level": 23,
+  "downside_features": {
+    "prob_vol": ["log_volatility"],
+    "prob_signals": ["log_volatility", "reversal", "cfo_rank", "cfo_present"]
+  },
+  "logistic": {"C": 1.0, "solver": "lbfgs", "max_iter": 1000, "tol": 1e-8},
+  "calibrator": {"C": 1.0, "solver": "lbfgs", "max_iter": 1000, "tol": 1e-8},
+  "probability_clip": 0.000001,
+  "downside_threshold": -0.05,
+  "quintile_fraction": 0.2,
+  "calibration_bin_edges": [0.0, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0],
+  "era_split_year": 2018,
+  "seed": 21112026,
+  "bootstrap": {"block_months": 6, "replicates": 5000, "alpha": 0.05},
+  "fit_specification_budget": 12,
+  "fitted_specifications": [
+    "ridge_market", "ridge_presence", "ridge_age", "ridge_cfo",
+    "ridge_age_common", "ridge_cfo_common", "tree_return",
+    "tree_grade", "tree_group", "prob_vol", "prob_signals", "prob_oof"
+  ],
+  "primary_contrasts": {
+    "levels": [
+      ["mse_absolute", "historical", "zero"],
+      ["mse_residual", "history_shrunk", "zero"],
+      ["mse_residual", "tree_return", "zero"],
+      ["mse_residual", "tree_return", "ridge_cfo"]
+    ],
+    "cfo": [
+      ["mse_residual", "ridge_presence", "ridge_market"],
+      ["mse_residual", "ridge_age", "ridge_presence"],
+      ["mse_residual", "ridge_cfo", "ridge_age"],
+      ["mse_residual", "ridge_cfo_common", "ridge_age_common"],
+      ["rank_ic", "ridge_cfo_common", "ridge_age_common"]
+    ],
+    "ranking": [
+      ["rank_ic", "reversal_shifted", "reversal"],
+      ["rank_ic", "tree_group", "tree_grade"],
+      ["rank_ic", "tree_group", "reversal"],
+      ["rank_ic", "tree_group", "fixed_mix"],
+      ["rank_ic", "tree_group", "historical"]
+    ],
+    "downside_gate": [
+      ["brier", "prob_oof", "prob_history"],
+      ["brier", "prob_oof", "prob_vol"],
+      ["share_sq_error", "prob_oof", "prob_history"],
+      ["share_sq_error", "prob_oof", "prob_vol"]
+    ],
+    "calibration": [
+      ["brier", "prob_oof", "prob_signals"],
+      ["share_sq_error", "prob_oof", "prob_signals"]
+    ]
+  },
+  "handoff_rule": {
+    "H17": "Кандидат prob_oof проходит статистический фильтр при положительной нижней границе во всех четырех downside_gate после семейной поправки Бонферрони. Для применения число и состав бумаг, горизонт и отдельная проверка корзин должны совпадать с денежным тестом.",
+    "group_rank": "Общее преимущество требует положительной нижней границы против той же MSE-модели, обратного моментума, фиксированной смеси и исторического счета. Квинтили используются как диагностика. Основной следующий опыт портфеля проверяет вероятности.",
+    "H11_H13": "Стекинг вероятностей и компактная GRU запускаются отдельным протоколом после статистического допуска H08. Калибратор этого опыта учится на прошлых OOF и имеет отдельную спецификацию."
+  }
+}

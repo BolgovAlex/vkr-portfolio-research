@@ -1,0 +1,21 @@
+{
+  "question": "Does the calibrated S05 downside score improve the implied distribution of next-month market breadth when it only changes joint-block probabilities?",
+  "first_signal": "2014-01-01",
+  "development_end": "2021-12-31",
+  "prediction_artifact": "runs/s05_expanded/run01/downside_oof.parquet",
+  "s02_daily_release": "research/data_foundation/s02_daily",
+  "minimum_securities": 100,
+  "minimum_outcome_fraction_for_bounds": 0.90,
+  "scenarios": "Synchronous simple gross returns on all overlapping blocks in the admitted 253 closes. Block length is the calendar session distance to the next month end.",
+  "risk": "Mean share of issues with a total return of -5% or lower on the fixed signal roster, matching the S05 event.",
+  "downside_threshold": -0.05,
+  "methods": {
+    "equal_joint": "Each block is equally likely",
+    "history_tilt": "Exponential tilt toward mean of historical-frequency probabilities",
+    "ml_tilt": "Same exponential tilt toward mean of calibrated OOF probabilities"
+  },
+  "tilt_lambda_limit": 8.0,
+  "primary_comparison": "Paired difference in squared prediction loss for market breadth, ML tilt minus historical tilt. Unknown constituent outcomes retained with exact lower and upper paired loss bounds.",
+  "secondary_metrics": ["ESS", "breadth CRPS on complete dates", "equal-weight portfolio return CRPS on complete dates"],
+  "promotion_rule": "An improvement in this diagnostic requires a mean upper bound of paired loss differences below zero. Advancement to a portfolio test additionally requires the prespecified S05 H17 gate. Any use in portfolio selection also requires incremental net results and risk tests on a separately frozen execution study."
+}
