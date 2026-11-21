@@ -1,0 +1,20 @@
+{
+  "id": "S09-wide-archive-1990-r1",
+  "purpose": "Continuous retrospective control of the full dated constituent universe, corporate-action overlays and sensitivity to unavailable prices. No tuning or ML.",
+  "calendar": "XNYS",
+  "start": "1990-01-02",
+  "end": "2026-11-13",
+  "initial_cash": 100000,
+  "commission_per_side": 0.0003,
+  "cash_yield": 0,
+  "policy": "Equal weights across all members with an observed adjusted quote on the signal session. Signal after each month-end close and at the start on 1990-01-02. Execute on the next XNYS close. Close sells of departing constituents also attempted from the recorded removal date, and on each later session with a valid quote. No final liquidation.",
+  "return_convention": "Adjusted price ratios from the pinned archive for valuation and simulated fractional-dollar positions. Ordinary dividends are implicitly reinvested, gross of personal tax. Use original nominal anchors for selected terminal events and skip the old adjusted return on conversion day. Archive close is a conditional eligibility proxy without fill or liquidity guarantees.",
+  "missing_price": "Hold the last marked principal at base and exclude it from buying and selling until a valid price returns. Use dated external observations as marks only, then continue stale if needed. Stress discounts stale or unpriced holdings/stock claims to zero for reported NAV; keep units and trade decisions unchanged.",
+  "settlement_after_trades": true,
+  "settlement_lags": [0, 2, 5, 10, -1],
+  "indefinitely_locked_code": -1,
+  "primary_lag": 2,
+  "temporal_split": "Through 2021-12-31 development chronology; from 2022-01-01 retrospective separate slice with the same fixed rule. No protected test or strategy selection.",
+  "results": ["daily and period NAV", "CAGR", "max drawdown", "annualized volatility", "empirical 252-session 99% loss quantile", "trade counts", "fees", "turnover", "missing-price sensitivity", "dated corporate postings"],
+  "checks": ["exact calendar coverage", "no executions with missing or blocked quotes", "no use of future observations in orders, claims or execution", "nonnegative spendable cash", "balance reconciliation", "identical prefix under truncated inputs"]
+}

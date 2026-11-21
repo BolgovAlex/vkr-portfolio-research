@@ -3,9 +3,15 @@
 from copy import deepcopy
 from dataclasses import dataclass, replace
 from datetime import date
-from decimal import ROUND_FLOOR, Decimal, localcontext
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
+from enum import Enum
 
 from integration import corporate_events_i1 as B
+
+
+class FractionRounding(str, Enum):
+    NEAREST_CENT = 'nearest_cent'
+    DOWN_CENT = 'down_cent'
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -19,6 +25,18 @@ class TerminalConversion(B.Action):
     dividend_eligible_quantity: Decimal | None = None
     unresolved_election: bool = False
     allow_locked_cash_only: bool = False
+    fraction_cash_per_share: Decimal | None = None
+    fraction_rounding: FractionRounding | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class TerminalFractionValuation(B.Action):
+    """Set the amount of a fractional right without making cash spendable."""
+
+    claim_id: str
+    cash_per_share: Decimal | None = None
+    rounding: FractionRounding | None = None
+    amount: Decimal | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -35,6 +53,9 @@ class TerminalLedger(B.Ledger):
         if type(action) is TerminalConversion:
             stage = 'terminal_conversion'
             proceed = self._convert
+        elif type(action) is TerminalFractionValuation:
+            stage = 'terminal_fraction_valuation'
+            proceed = self._value_fraction
         elif type(action) is TerminalCashConfirmation:
             stage = 'terminal_cash_confirmation'
             proceed = self._confirm_cash
@@ -78,6 +99,8 @@ class TerminalLedger(B.Ledger):
             self._require_instrument(action.successor_id)
             if action.successor_id == action.old_id:
                 raise B.ValidationError('Successor requires a distinct permanent ID')
+            if self._canceled(state, action.successor_id):
+                raise B.ValidationError('Successor instrument was already canceled')
         ratio = B.D(action.successor_ratio)
         cash_rate = B.D(action.cash_per_old_share)
         dividend_rate = B.D(action.dividend_per_eligible_share)
@@ -89,6 +112,12 @@ class TerminalLedger(B.Ledger):
             raise B.ValidationError('A terminal conversion requires confirmed or unresolved consideration')
         if action.allow_locked_cash_only and (ratio or dividend_rate or not cash_rate):
             raise B.UnsupportedConvention('Locked positions require a fixed cash-only conversion')
+        if action.fraction_cash_per_share is not None:
+            if not ratio:
+                raise B.ValidationError('Fractional cash terms require a share conversion')
+            self._fraction_amount(Decimal(0), action.fraction_cash_per_share, action.fraction_rounding)
+        elif action.fraction_rounding is not None:
+            raise B.ValidationError('Fractional rounding requires a cash rate')
         quantity = state.positions.pop(action.old_id, Decimal(0))
         if state.sellable.pop(action.old_id, Decimal(0)) != quantity and not action.allow_locked_cash_only:
             raise B.UnsupportedConvention('Conversion of an undelivered old position requires reconciliation')
@@ -107,7 +136,12 @@ class TerminalLedger(B.Ledger):
                     new_id = action.successor_id
                     state.positions[new_id] = state.positions.get(new_id, Decimal(0)) + whole
                 if total != whole:
-                    self._claim(state, action, 'cash_in_lieu', None, action.successor_id, total - whole)
+                    fraction = total - whole
+                    amount = None
+                    if action.fraction_cash_per_share is not None:
+                        amount = self._fraction_amount(fraction, action.fraction_cash_per_share,
+                                                       action.fraction_rounding)
+                    self._claim(state, action, 'cash_in_lieu', amount, action.successor_id, fraction)
 
         if dividend_rate and action.dividend_eligible_quantity != 0:
             eligible = action.dividend_eligible_quantity
@@ -126,6 +160,32 @@ class TerminalLedger(B.Ledger):
         B.Ledger._new_claim_id(state, claim_id)
         state.receivables[claim_id] = B.Claim(claim_id, kind, amount, None, instrument, quantity,
                                              action.event_id, action.evidence)
+
+    @staticmethod
+    def _fraction_amount(quantity, cash_per_share, rounding):
+        rate = B.D(cash_per_share)
+        try:
+            rule = FractionRounding(rounding)
+        except ValueError as exc:
+            raise B.ValidationError('Fractional cash rate requires an explicit cent rounding rule') from exc
+        if rate < 0:
+            raise B.ValidationError('Fractional cash rate must be nonnegative')
+        mode = ROUND_FLOOR if rule is FractionRounding.DOWN_CENT else ROUND_HALF_UP
+        return (quantity * rate).quantize(Decimal('0.01'), rounding=mode)
+
+    def _value_fraction(self, state, action):
+        claim = self._get_claim(state, action.claim_id)
+        if claim.kind != 'cash_in_lieu' or claim.amount is not None or claim.pay_date is not None:
+            raise B.ValidationError('Valuation requires an unresolved fraction claim')
+        if action.amount is None:
+            amount = self._fraction_amount(claim.underlying_quantity, action.cash_per_share, action.rounding)
+        else:
+            if action.cash_per_share is not None or action.rounding is not None:
+                raise B.ValidationError('Specify the fraction amount or the rate and rounding')
+            amount = B.D(action.amount)
+            if amount < 0:
+                raise B.ValidationError('Fraction amount must be nonnegative')
+        state.receivables[action.claim_id] = replace(claim, amount=amount, evidence=action.evidence)
 
     def _confirm_cash(self, state, action):
         claim = self._get_claim(state, action.claim_id)
