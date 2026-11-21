@@ -1,0 +1,10 @@
+{
+  "id": "s09-intramonth-guard-2015-gis-r1",
+  "status": "frozen_before_event_replay",
+  "base_protocol": "research/s09_intramonth_guard/protocol.json",
+  "reason_for_run": "Independently resolve the single observed common stop on 2015-10-07 using the General Mills corporate dividend history and declaration. Re-run the same six pre-existing policies on the same planned interval and original S04 execution evidence, changing only the recorded right and due date for one GIS dividend.",
+  "windows": [{"name": "2015_2016", "first_session": "2015-07-31", "last_session": "2016-03-31"}],
+  "event_file": "research/s09_intramonth_guard_gis/dividend.csv",
+  "expected_supported_records": 1,
+  "verification": "All dated 2015-07-31 through 2015-10-06 NAV and attempts must match the original experiment. Apply only the identified cash event to holders and keep reporting later unknowns if present. No changed signal, universe, commission, trade eligibility or policy parameter."
+}

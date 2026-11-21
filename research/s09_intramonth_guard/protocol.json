@@ -1,0 +1,37 @@
+{
+  "id": "s09-intramonth-guard-conditional-close-r1",
+  "status": "frozen_before_first_comparative_run",
+  "stage": "development",
+  "question_id": "nearest-cycle-1",
+  "reason_for_run": "Test if between-rebalance drawdown monitoring changes realized drawdown, net terminal growth and turnover of Kelly and Markowitz and how much is lost between a trigger and a feasible sale.",
+  "windows": [
+    {"name": "2015_2016", "first_session": "2015-07-31", "last_session": "2016-03-31"},
+    {"name": "2018_2019", "first_session": "2018-06-29", "last_session": "2019-03-29"},
+    {"name": "2020", "first_session": "2019-12-31", "last_session": "2020-12-31"}
+  ],
+  "development_end": "2021-12-31",
+  "scenario_protocol": "research/s06_scenarios/protocol.json",
+  "allocation_protocol": "research/path_allocation/protocol.json",
+  "initial_capital_usd": "100000",
+  "commission_bps_per_side": "3",
+  "limit_band": "0.05",
+  "name_count": 16,
+  "methods": ["markowitz", "kelly"],
+  "monitoring": ["calendar", "weekly", "daily"],
+  "max_cases_per_window": 6,
+  "seed": 81173,
+  "portfolio_rule": "At each month-end use the same causal intersection of S04 nominal admission, S02 analytical identity and all 253 historical regular closes. Rank by annualized 63-session historical volatility and security identifier and take 16. Use the common S06 historical block distribution and S07 settings, identical draws, same Kelly and Markowitz objectives and nominal execution; no intramonth model fit. Cash earns zero.",
+  "path_fit": "252-session scenario terminal returns from 12 independent draws of uniform historical joint 21-session blocks, with constituent means shrunk by 50% toward their cross-sectional mean. 768 draws and the same window-relative seed for both methods on a date. At the 2020 origins this is the S09 r1 allocation setup. The same base target is used by all three monitoring frequencies for each method.",
+  "risk": {
+    "soft_drawdown": "0.075",
+    "hard_drawdown": "0.10",
+    "soft_release_drawdown": "0.0375",
+    "soft_equity_ceiling": "0.40",
+    "hard_minimum_sessions": 10,
+    "calibration": "Fix soft threshold at one-half and hard threshold at two-thirds of the earlier S07 15% drawdown reference. Soft release halves the soft threshold and reduces the common 80% stock ceiling by half. The fixed hard pause spans at least two ordinary weeks. These thresholds are an exploratory rule, with no adjustment based on this set of runs."
+  },
+  "risk_policy": "Calendar control has no overlay. Weekly observes risk on the last scheduled session of the Monday-Friday trading week and daily on every session. Both observe portfolio high-water NAV every session. Following the close, compute realized account drawdown from the high observed since the start or last hard release. Enter soft at >=7.5%; leave it at <=3.75%. Soft caps total equity at 40%; at a normal month-end scale down the base target when necessary and otherwise sell proportionally from actual holdings, with no risk-layer purchases. Enter hard at >=10%, nullify normal purchases and target zero shares. Review and retry nonzero residual sales every next scheduled close with fresh five-percent limits, even in weekly monitoring. Hard state lasts until the first monthly signal at least ten sessions after entry with zero remaining stock holdings. Then reset the risk high-water anchor to the current NAV and allow the monthly base allocation. Portfolio drawdown in the report always uses the full historical peak, without a reset.",
+  "execution": "Use the S04 conditional nominal Close ledger and verified AON, APH and ordinary dividend overlays. Compute signals after daily-bar availability and submit whole shares and 5% price limits for the next scheduled close. Each attempt requires a valid independent-volume key, no recorded halt, a fresh nominal mark and an eligible event state. No sales proceeds used before their settlement and no future dividend financing. Fees 3 bps per side. Scheduled batches are one-session; hard residual exits and renewed soft overages can be resubmitted by their respective risk rules. Stop on unresolved held marks/events, record residual state, keep the common prefix for metrics. No terminal liquidation.",
+  "primary_comparisons": "Daily minus calendar within Kelly and within Markowitz, reported per window, with net simple and log return, maximum actual drawdown, fees, gross notional divided by starting capital, real daily volatility, and days below the 15% full-window reference; weekly minus calendar and daily minus weekly as frequency comparisons. Compare guarded Kelly to the calendar Markowitz control on the same windows as a descriptive benchmark. Retain planned, available and complete windows and avoid pooling dependent daily samples as independent replications.",
+  "verification": "Record the nominal cash, pending sales and rights, marked holdings, monthly targets, actual drawdown and risk actions, order times, attempted eligibility, quantities, limits, fills and 3 bps costs. Recalculate with independent verifier. Stress a first execution price and an execution following an actual risk reduction without permitting a change in prior orders or NAV. Test hard exit with refusals/retry, release cooldown, hard anchor reset, soft sale-only path and full-window peak. Do not infer adaptive-policy annual VaR or actual exchange fills."
+}

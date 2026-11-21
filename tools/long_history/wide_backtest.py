@@ -17,17 +17,33 @@ OUT_RUN = ROOT / 'research/s09_wide_1990'
 PROTOCOL = OUT_RUN / 'protocol.json'
 EVENTS = OUT_RUN / 'events.csv'
 VERIFIED_ROUND3 = OUT_RUN / 'verified_exit_round3.csv'
+VERIFIED_ROUND4 = OUT_RUN / 'verified_exit_round4.csv'
+VERIFIED_DWDP = OUT_RUN / 'verified_exit_dwdp.csv'
+VERIFIED_GGP = OUT_RUN / 'verified_exit_ggp.csv'
 EVENT_SUPPLEMENTS = tuple(OUT_RUN / name for name in ('additional_events.csv', 'large_exit_events.csv',
                                                      'early_large_exits.csv', 'verified_early_exits.csv',
-                                                     'verified_exit_round2.csv')) + (VERIFIED_ROUND3,)
+                                                     'verified_exit_round2.csv')) + (VERIFIED_ROUND3, VERIFIED_ROUND4,
+                                                                                     VERIFIED_DWDP, VERIFIED_GGP)
 BLOCKS = OUT / 'inactive_keys.csv'
 TERMINAL = OUT / 'terminal_gap_events.csv'
 OTC = OUT / 'otc_transition_marks.csv'
 DISPOSITIONS = OUT / 'missing_close_dispositions.csv'
 CBE = OUT / 'cbe_fund_marks.csv'
 PRICE_SUPPLEMENTS = tuple(OUT_RUN / name for name in ('extra_prices.csv', 'large_exit_prices.csv',
-                                                     'verified_exit_prices.csv', 'verified_exit_prices_round3.csv'))
+                                                     'verified_exit_prices.csv', 'verified_exit_prices_round3.csv',
+                                                     'verified_exit_prices_round4.csv', 'verified_successor_marks.csv',
+                                                     'verified_exit_prices_ggp.csv'))
 EPS = 1e-7
+
+
+@dataclass(frozen=True)
+class StockLeg:
+    label: str
+    child: int
+    ratio: float
+    anchor: int
+    price: float
+    not_before: int
 
 
 @dataclass(frozen=True)
@@ -38,14 +54,12 @@ class Event:
     anchor: int
     price: float
     cash: float
-    child: int | None
-    ratio: float
-    child_anchor: int
-    child_price: float
-    stock_not_before: int
     cash_not_before: int
+    stock_legs: tuple[StockLeg, ...]
     contingent_cash: bool
     cash_after_stock: bool = False
+    dividend: float = 0
+    dividend_not_before: int = -1
 
 
 @dataclass
@@ -57,6 +71,7 @@ class StockRight:
     anchor: int
     nominal: float
     release_at: int
+    label: str
     scale: float = 0
     current: bool = False
 
@@ -67,9 +82,10 @@ def load_market(end):
     spans = pd.read_parquet(MEMBERS)
     spans = spans.loc[spans.start.le(sessions[-1]) & (spans.end.isna() | spans.end.gt(sessions[0]))]
     event_files = [EVENTS, *(path for path in EVENT_SUPPLEMENTS if path.exists())]
-    terms = pd.concat([pd.read_csv(path, dtype=str, keep_default_na=False) for path in event_files])
+    terms = pd.concat([pd.read_csv(path, dtype=str, keep_default_na=False) for path in event_files]).fillna('')
     assert terms.event_id.is_unique
-    tickers = pd.Index(sorted(set(spans.ticker) | set(terms.old_ticker) | (set(terms.successor_ticker) - {''})))
+    successors = set(terms.successor_ticker) | set(terms.get('secondary_successor_ticker', ()))
+    tickers = pd.Index(sorted(set(spans.ticker) | set(terms.old_ticker) | (successors - {''})))
     dates = pd.Index(sessions)
     rows = pd.read_parquet(PRICES, columns=['date', 'ticker', 'adj_close', 'source'],
                            filters=[('ticker', 'in', tickers.tolist()), ('date', '>=', START), ('date', '<=', end)])
@@ -146,16 +162,25 @@ def load_market(end):
         if loc >= len(dates):
             continue
         old = tickers.get_loc(row.old_ticker)
-        child = tickers.get_loc(row.successor_ticker) if row.successor_ticker else None
+        legs = []
+        for prefix in ('', 'secondary_'):
+            symbol = getattr(row, prefix + 'successor_ticker', '')
+            if symbol:
+                leg = StockLeg(prefix + 'stock', tickers.get_loc(symbol),
+                               float(getattr(row, prefix + 'successor_ratio')),
+                               idx(getattr(row, prefix + 'successor_anchor_date')),
+                               float(getattr(row, prefix + 'successor_price')),
+                               idx(getattr(row, prefix + 'stock_delivery_not_before')))
+                assert leg.child != old and leg.ratio > 0 and leg.price > 0 and leg.anchor >= 0
+                legs.append(leg)
         event = Event(row.event_id, loc, old, idx(row.old_anchor_date), float(row.old_price),
-                      float(row.cash_per_share or 0), child, float(row.successor_ratio or 0),
-                      idx(row.successor_anchor_date), float(row.successor_price or 0),
-                      idx(row.stock_delivery_not_before), idx(getattr(row, 'cash_credit_not_before', '')),
-                      row.key_kind == 'cash_and_cvr', getattr(row, 'cash_after_stock', '') == 'true')
+                      float(row.cash_per_share or 0), idx(getattr(row, 'cash_credit_not_before', '')),
+                      tuple(legs), row.key_kind == 'cash_and_cvr', getattr(row, 'cash_after_stock', '') == 'true',
+                      float(getattr(row, 'deferred_dividend', '') or 0),
+                      idx(getattr(row, 'dividend_credit_not_before', '')))
         assert event.anchor < event.date and event.price > 0
-        assert (event.child is not None) == bool(event.ratio)
-        if event.child is not None:
-            assert event.child != old and event.child_price > 0 and event.child_anchor >= 0
+        assert len(legs) <= 1 or (not event.cash_after_stock and all(leg.anchor <= loc for leg in legs))
+        assert not event.dividend or event.dividend_not_before >= 0
         events[loc].append(event)
         quote[loc:, old] = np.nan
 
@@ -229,16 +254,23 @@ def simulate(market, protocol, lag):
             amount = shares * event.cash
             if amount:
                 cash_rights.append((max(settlement_day, event.cash_not_before), event.event_id, amount,
-                                    event.cash_after_stock))
+                                    event.cash_after_stock, 'cash'))
                 posted.append((date, event.event_id, 'cash_right', amount, shares))
+            if event.dividend:
+                dividend = shares * event.dividend
+                cash_rights.append((max(settlement_day, event.dividend_not_before), event.event_id, dividend,
+                                    False, 'dividend'))
+                posted.append((date, event.event_id, 'dividend_right', dividend, shares))
             if event.contingent_cash:
                 posted.append((date, event.event_id, 'unvalued_contingent_right', 0, shares))
-            if event.child is not None:
-                qty = shares * event.ratio
-                stock_rights.append(StockRight(event.event_id, event.child, qty, max(old_value - amount, 0),
-                                               event.child_anchor, event.child_price,
-                                               max(settlement_day, event.stock_not_before)))
-                posted.append((date, event.event_id, 'stock_right', 0, qty))
+            if event.stock_legs:
+                value_per_share = sum(leg.ratio * leg.price for leg in event.stock_legs)
+                for leg in event.stock_legs:
+                    qty = shares * leg.ratio
+                    unmarked = max(old_value - amount, 0) * (leg.ratio * leg.price / value_per_share)
+                    stock_rights.append(StockRight(event.event_id, leg.child, qty, unmarked, leg.anchor, leg.price,
+                                                   max(settlement_day, leg.not_before), leg.label))
+                    posted.append((date, event.event_id, leg.label + '_right', 0, qty))
 
         for right in stock_rights:
             if right.anchor <= day and not right.scale and np.isfinite(quotes[right.anchor, right.child]):
@@ -279,25 +311,25 @@ def simulate(market, protocol, lag):
                 stock_delivery_day[right.event_id] = day
                 if not members[day, right.child]:
                     sells_requested[right.child] = True
-                posted.append((date, right.event_id, 'stock_credit_after_trades', right.amount, right.shares))
+                posted.append((date, right.event_id, right.label + '_credit_after_trades', right.amount, right.shares))
             else:
                 remaining_stock.append(right)
         stock_rights = remaining_stock
         remaining_cash = []
-        for due, event_id, amount, after_stock in cash_rights:
+        for due, event_id, amount, after_stock, label in cash_rights:
             delivered_earlier = stock_delivery_day.get(event_id, day) < day
             if due <= day and (not after_stock or delivered_earlier):
                 cash += amount
-                posted.append((date, event_id, 'cash_credit_after_trades', amount, 0))
+                posted.append((date, event_id, label + '_credit_after_trades', amount, 0))
             else:
-                remaining_cash.append((due, event_id, amount, after_stock))
+                remaining_cash.append((due, event_id, amount, after_stock, label))
         cash_rights = remaining_cash
         stale_held = (value > EPS) & ~economic
         peak_stale[stale_held] = np.maximum(peak_stale[stale_held], value[stale_held])
         first_unpriced[stale_held & (first_unpriced < 0)] = day
         stale_days[stale_held] += 1
         stale = value[~economic].sum() + sum(right.amount for right in stock_rights if not right.current)
-        locked = sum(amount for _, _, amount, _ in cash_rights) + sum(right.amount for right in stock_rights)
+        locked = sum(amount for _, _, amount, _, _ in cash_rights) + sum(right.amount for right in stock_rights)
         nav = cash + value.sum() + locked
         assert nav > 0 and 0 <= stale <= nav + EPS
         daily.append((date, lag, nav, nav - stale, cash, locked, stale, int((value > EPS).sum()),
@@ -340,33 +372,63 @@ def stats(frame, name, base, stress_base):
             'max_target_count': int(frame.target_count.max())}
 
 
-def check_added_events(path, postings, calendar, lag):
+def check_added_events(path, postings, calendar, lag, other_lags=()):
     """Check rights and spendability for the documented overlay on the primary replay."""
     terms = pd.read_csv(path, dtype=str, keep_default_na=False)
     trace = postings.loc[postings.event_id.isin(terms.event_id)]
-    assert set(trace.event_id) == set(terms.event_id)
+    dormant = set(terms.event_id) - set(trace.event_id)
+    if dormant:
+        other = pd.concat(other_lags, ignore_index=True) if other_lags else postings.iloc[:0]
+        inactive = terms.loc[terms.event_id.isin(dormant)]
+        assert inactive.old_ticker.isin(terms.successor_ticker).all(), dormant
+        conversions = other.loc[other.event_id.isin(dormant) & other.posting.eq('prior_stock_right_converted')]
+        assert set(conversions.event_id) == dormant
+        assert conversions.shares.gt(0).all()
     assert not trace.duplicated(['event_id', 'posting']).any()
     for event in terms.itertuples():
+        if event.event_id in dormant:
+            continue
         rows = trace.loc[trace.event_id.eq(event.event_id)].set_index('posting')
         effective_session_index = calendar.searchsorted(pd.Timestamp(event.effective_date))
         risk_date = calendar[effective_session_index]
         first_credit_date = calendar[effective_session_index + lag]
         assert 'anchor_unavailable' not in rows.index
-        for leg, floor in [('cash', event.cash_credit_not_before), ('stock', event.stock_delivery_not_before)]:
+        legs = [('cash', event.cash_credit_not_before, event.cash_per_share, ''),
+                ('stock', event.stock_delivery_not_before, '', event.successor_ticker),
+                ('dividend', getattr(event, 'dividend_credit_not_before', ''),
+                 getattr(event, 'deferred_dividend', ''), ''),
+                ('secondary_stock', getattr(event, 'secondary_stock_delivery_not_before', ''), '',
+                 getattr(event, 'secondary_successor_ticker', ''))]
+        for leg, floor, amount, symbol in legs:
             right, credit = leg + '_right', leg + '_credit_after_trades'
-            exists = float(event.cash_per_share or 0) > 0 if leg == 'cash' else bool(event.successor_ticker)
-            assert (right in rows.index) == (credit in rows.index) == exists
+            exists = bool(symbol) or float(amount or 0) > 0
+            assert (right in rows.index) == exists
+            if symbol and terms.old_ticker.eq(symbol).any() and credit not in rows.index:
+                conversion = terms.loc[terms.old_ticker.eq(symbol)].event_id.item()
+                carried = postings.loc[postings.event_id.eq(conversion)
+                                         & postings.posting.eq('prior_stock_right_converted')]
+                assert len(carried) == 1 and carried.shares.item() == rows.at[right, 'shares']
+                assert rows.at[right, 'date'] == risk_date < carried.date.item()
+                continue
+            assert (credit in rows.index) == exists
             if exists:
                 assert rows.at[right, 'date'] == risk_date and rows.at[credit, 'date'] >= first_credit_date
                 if floor:
                     assert rows.at[credit, 'date'] >= pd.Timestamp(floor)
-                if leg == 'cash':
+                if amount:
                     assert np.isclose(rows.at[right, 'usd'],
-                                      rows.at[right, 'shares'] * float(event.cash_per_share))
+                                      rows.at[right, 'shares'] * float(amount))
                     assert rows.at[credit, 'usd'] == rows.at[right, 'usd']
                 else:
                     assert rows.at[credit, 'shares'] == rows.at[right, 'shares']
-    return {'events': len(terms), 'primary_lag': lag, 'posting_counts': trace.posting.value_counts().to_dict()}
+        if getattr(event, 'secondary_successor_ticker', ''):
+            primary_shares = rows.at['stock_right', 'shares'] / float(event.successor_ratio)
+            secondary_shares = rows.at['secondary_stock_right', 'shares'] / float(event.secondary_successor_ratio)
+            assert np.isclose(primary_shares, secondary_shares, rtol=1e-12)
+    audit = {'events': len(terms), 'primary_lag': lag, 'posting_counts': trace.posting.value_counts().to_dict()}
+    if dormant:
+        audit['successor_conversions_exercised_in_other_lags'] = sorted(dormant)
+    return audit
 
 
 def main():
@@ -404,6 +466,10 @@ def main():
     if VERIFIED_ROUND3.exists():
         result['verified_round3_postings'] = check_added_events(VERIFIED_ROUND3, primary_posting, dates,
                                                                protocol['primary_lag'])
+    for key, path in [('verified_round4_postings', VERIFIED_ROUND4), ('verified_dwdp_postings', VERIFIED_DWDP),
+                      ('verified_ggp_postings', VERIFIED_GGP)]:
+        if path.exists():
+            result[key] = check_added_events(path, primary_posting, dates, protocol['primary_lag'], posting)
     tables = {'daily.csv': pd.concat(daily, ignore_index=True), 'postings.csv': pd.concat(posting, ignore_index=True),
               'stale_positions.csv': pd.concat(stale, ignore_index=True)}
     artifacts = {name: frame.to_csv(index=False, float_format='%.10f', lineterminator='\n')

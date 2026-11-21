@@ -1,0 +1,1348 @@
+{
+  "run_id": "s09-intramonth-guard-conditional-close-r1",
+  "status": "complete_with_shared_prefixes",
+  "stage": "development",
+  "question_id": "nearest-cycle-1",
+  "reason_for_run": "Test if between-rebalance drawdown monitoring changes realized drawdown, net terminal growth and turnover of Kelly and Markowitz and how much is lost between a trigger and a feasible sale.",
+  "protocol_id": "s09-intramonth-guard-conditional-close-r1",
+  "configuration": {
+    "id": "s09-intramonth-guard-conditional-close-r1",
+    "status": "frozen_before_first_comparative_run",
+    "stage": "development",
+    "question_id": "nearest-cycle-1",
+    "reason_for_run": "Test if between-rebalance drawdown monitoring changes realized drawdown, net terminal growth and turnover of Kelly and Markowitz and how much is lost between a trigger and a feasible sale.",
+    "windows": [
+      {
+        "name": "2015_2016",
+        "first_session": "2015-07-31",
+        "last_session": "2016-03-31"
+      },
+      {
+        "name": "2018_2019",
+        "first_session": "2018-06-29",
+        "last_session": "2019-03-29"
+      },
+      {
+        "name": "2020",
+        "first_session": "2019-12-31",
+        "last_session": "2020-12-31"
+      }
+    ],
+    "development_end": "2021-12-31",
+    "scenario_protocol": "research/s06_scenarios/protocol.json",
+    "allocation_protocol": "research/path_allocation/protocol.json",
+    "initial_capital_usd": "100000",
+    "commission_bps_per_side": "3",
+    "limit_band": "0.05",
+    "name_count": 16,
+    "methods": [
+      "markowitz",
+      "kelly"
+    ],
+    "monitoring": [
+      "calendar",
+      "weekly",
+      "daily"
+    ],
+    "max_cases_per_window": 6,
+    "seed": 81173,
+    "portfolio_rule": "At each month-end use the same causal intersection of S04 nominal admission, S02 analytical identity and all 253 historical regular closes. Rank by annualized 63-session historical volatility and security identifier and take 16. Use the common S06 historical block distribution and S07 settings, identical draws, same Kelly and Markowitz objectives and nominal execution; no intramonth model fit. Cash earns zero.",
+    "path_fit": "252-session scenario terminal returns from 12 independent draws of uniform historical joint 21-session blocks, with constituent means shrunk by 50% toward their cross-sectional mean. 768 draws and the same window-relative seed for both methods on a date. At the 2020 origins this is the S09 r1 allocation setup. The same base target is used by all three monitoring frequencies for each method.",
+    "risk": {
+      "soft_drawdown": "0.075",
+      "hard_drawdown": "0.10",
+      "soft_release_drawdown": "0.0375",
+      "soft_equity_ceiling": "0.40",
+      "hard_minimum_sessions": 10,
+      "calibration": "Fix soft threshold at one-half and hard threshold at two-thirds of the earlier S07 15% drawdown reference. Soft release halves the soft threshold and reduces the common 80% stock ceiling by half. The fixed hard pause spans at least two ordinary weeks. These thresholds are an exploratory rule, with no adjustment based on this set of runs."
+    },
+    "risk_policy": "Calendar control has no overlay. Weekly observes risk on the last scheduled session of the Monday-Friday trading week and daily on every session. Both observe portfolio high-water NAV every session. Following the close, compute realized account drawdown from the high observed since the start or last hard release. Enter soft at >=7.5%; leave it at <=3.75%. Soft caps total equity at 40%; at a normal month-end scale down the base target when necessary and otherwise sell proportionally from actual holdings, with no risk-layer purchases. Enter hard at >=10%, nullify normal purchases and target zero shares. Review and retry nonzero residual sales every next scheduled close with fresh five-percent limits, even in weekly monitoring. Hard state lasts until the first monthly signal at least ten sessions after entry with zero remaining stock holdings. Then reset the risk high-water anchor to the current NAV and allow the monthly base allocation. Portfolio drawdown in the report always uses the full historical peak, without a reset.",
+    "execution": "Use the S04 conditional nominal Close ledger and verified AON, APH and ordinary dividend overlays. Compute signals after daily-bar availability and submit whole shares and 5% price limits for the next scheduled close. Each attempt requires a valid independent-volume key, no recorded halt, a fresh nominal mark and an eligible event state. No sales proceeds used before their settlement and no future dividend financing. Fees 3 bps per side. Scheduled batches are one-session; hard residual exits and renewed soft overages can be resubmitted by their respective risk rules. Stop on unresolved held marks/events, record residual state, keep the common prefix for metrics. No terminal liquidation.",
+    "primary_comparisons": "Daily minus calendar within Kelly and within Markowitz, reported per window, with net simple and log return, maximum actual drawdown, fees, gross notional divided by starting capital, real daily volatility, and days below the 15% full-window reference; weekly minus calendar and daily minus weekly as frequency comparisons. Compare guarded Kelly to the calendar Markowitz control on the same windows as a descriptive benchmark. Retain planned, available and complete windows and avoid pooling dependent daily samples as independent replications.",
+    "verification": "Record the nominal cash, pending sales and rights, marked holdings, monthly targets, actual drawdown and risk actions, order times, attempted eligibility, quantities, limits, fills and 3 bps costs. Recalculate with independent verifier. Stress a first execution price and an execution following an actual risk reduction without permitting a change in prior orders or NAV. Test hard exit with refusals/retry, release cooldown, hard anchor reset, soft sale-only path and full-window peak. Do not infer adaptive-policy annual VaR or actual exchange fills."
+  },
+  "seed": 81173,
+  "data_period": [
+    "2015-07-31",
+    "2020-12-31"
+  ],
+  "latest_candidate_training_price": "2020-12-31",
+  "fit_label_cutoff": null,
+  "inputs": [
+    {
+      "path": "research/s04_close_acceptance/protocol.json",
+      "sha256": "b6064277333d4844b2fbb44c68f90ec5c887c3ecd4af610562f74159a57fc94c",
+      "bytes": 2143
+    },
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/sources/cta_summary_all_rows.csv.gz",
+      "sha256": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+      "bytes": 1133466
+    },
+    {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    },
+    {
+      "path": "research/s04_next/trade_dates.csv",
+      "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+      "bytes": 183809
+    },
+    {
+      "path": "research/s04_close_acceptance/status/known_execution_halts.csv",
+      "sha256": "30b7487cad2e5d5a725108413afaa14edbe58a55293a8198820babaf28f4ed09",
+      "bytes": 42
+    },
+    {
+      "path": "research/s04_close_acceptance/status/daily_volume_matches.csv.gz",
+      "sha256": "f316ddafdbb583e61fe51a73094d5e33f929d644dfea6fc1faaf30e4ee9b1d9e",
+      "bytes": 455117
+    },
+    {
+      "path": "research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv",
+      "sha256": "5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12",
+      "bytes": 2418
+    },
+    {
+      "path": "research/s04_close_acceptance/dividend_corrections.parquet",
+      "sha256": "5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027",
+      "bytes": 11502
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/s04_evidence_r3/replay.json",
+      "sha256": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+      "bytes": 70903
+    },
+    {
+      "path": "research/s04_evidence_r4/protocol.json",
+      "sha256": "2a218467c35286c707be59a759223af09201108431b62349be8968d7cafef149",
+      "bytes": 1527
+    },
+    {
+      "path": "research/s04_evidence_r4/replay.json",
+      "sha256": "8df3106c2b9747e6955941eb653e14b599982d354d009dd13a6da81ce68f20a8",
+      "bytes": 62047
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    },
+    {
+      "path": "research/s04_evidence_r4/aph/carried_marks.csv",
+      "sha256": "bb6d59879fd158b4e72def68521758a6cfa6142e2bea5fefc0c7e167e522f2a2",
+      "bytes": 6721
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_marks.csv",
+      "sha256": "a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2",
+      "bytes": 1898948
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_events.csv",
+      "sha256": "0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e",
+      "bytes": 21079
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/exit_execution.csv",
+      "sha256": "0e0c10adff78f8b56653c254d948b3d2f26aab14a9155aa9bb807ab96171b085",
+      "bytes": 157065
+    },
+    {
+      "path": "research/s04_cash_continuity/split_terms.csv",
+      "sha256": "c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508",
+      "bytes": 956
+    },
+    {
+      "path": "research/s04_cash_continuity/cash_overlay.csv",
+      "sha256": "8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba",
+      "bytes": 60403
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/cash_overlay.csv",
+      "sha256": "9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6",
+      "bytes": 16078
+    },
+    {
+      "path": "research/s04_evidence_r3/market/xel_mark_overlay.csv",
+      "sha256": "9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5",
+      "bytes": 377
+    },
+    {
+      "path": "research/data_foundation/s04/protocol.json",
+      "sha256": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+      "bytes": 3029
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/data_foundation/s04/primary_event_terms.csv",
+      "sha256": "6fbab6b06f903fcd432443472d27be5d2226812d86f48ae460986dc951fa22c4",
+      "bytes": 3035
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/quotes_2020.csv",
+      "sha256": "108ea3b1132abe0a4b80c29ac1065b68c5e260755abad4de27154362b8134f6b",
+      "bytes": 122471
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/distributions.csv",
+      "sha256": "314cc700e6adc20701efb6cc2783495a91861007afe21c33db2cb5ee17ff5c1f",
+      "bytes": 18374
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/manifest.json",
+      "sha256": "93d6bd9b45b19fdc98df1ac80c230938e74f83db52efef5b46b07f181cf4cffa",
+      "bytes": 5838
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/control_replay_2020.json",
+      "sha256": "8309d0f9b60dc984434e8de7d2dff86ad86796289e2f38f894bb3800c874163a",
+      "bytes": 3855
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": "research/s09_intramonth_guard/protocol.json",
+      "sha256": "59861ddcf3910c83a2b54b983a62b82c112eb92618ccbc6169d8994c750302a1",
+      "bytes": 5380
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "research/stage_close/s02/build_manifest.json",
+      "sha256": "51e6991ab70ed3d62bd16263e7d062ed56e6efd4d8cd783ae88483544ed019e7",
+      "bytes": 4586
+    },
+    {
+      "path": "research/stage_close/s02/protocol.json",
+      "sha256": "2cefcd30869b82da64128751c8c8976966236483fea7116523b4b13b8f9682c2",
+      "bytes": 728
+    },
+    {
+      "path": "research/s04_evidence_r4/aph/exit_sensitivity_replay.json",
+      "sha256": "040ab7d767e25685b10d775f03a5d9d58605e9ced53d897e1ebd428c07153378",
+      "bytes": 14790
+    },
+    {
+      "path": "research/s04_evidence_r4/early_cash/replay.json",
+      "sha256": "e7c63f7a5c14566f23ae85584a603a57b33175a892e8ac2998961ec3a0406d2a",
+      "bytes": 42248
+    },
+    {
+      "path": "research/s04_evidence_r4/early_cash/terms.csv",
+      "sha256": "c45e8108600fc728f44af04a74ba770bb4b0c142192f7efd181af37fe4d624c2",
+      "bytes": 1276
+    },
+    {
+      "path": "research/s04_evidence_r4/cash_series/terms.csv",
+      "sha256": "c93bb29d638f88cd245a20581966207b50c92e41fb9190cd503ef56c8585b7d9",
+      "bytes": 1692
+    },
+    {
+      "path": "research/s04_evidence_r4/cash_series/altria_terms.csv",
+      "sha256": "1791971a84f9a14cd5527a79faaffb33cfa7f0c65619ac23dd746afdcb153b2d",
+      "bytes": 262
+    },
+    {
+      "path": "research/s04_evidence_r4/cash_series/agilent_terms.csv",
+      "sha256": "9d3cd56189e86819794b0c25682525d3d6e4ece1e03405f73c6e628438cbfceb",
+      "bytes": 273
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5.py",
+      "sha256": "29590f7e11b43286393fe8061c3562cef0b2fcff700e2967d7c646cd2020b40b",
+      "bytes": 14271
+    },
+    {
+      "path": "tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+      "bytes": 20063
+    },
+    {
+      "path": "integration/corporate_events_i1.py",
+      "sha256": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+      "bytes": 36345
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5_verify.py",
+      "sha256": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14",
+      "bytes": 8446
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r4.py",
+      "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+      "bytes": 5360
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_continuity.py",
+      "sha256": "97143a3503f69b2536faa2c4a88730b83fc531edb043395f10ff234e073cff76",
+      "bytes": 11698
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r3.py",
+      "sha256": "81facf036b5d6a9c547df3a39550fa17128de86bc795f71452e95bfd8b6daf48",
+      "bytes": 6224
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+      "bytes": 7433
+    },
+    {
+      "path": "tools/data_foundation/s04_close_paths.py",
+      "sha256": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142",
+      "bytes": 17783
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aph.py",
+      "sha256": "6f71b65dc7f464d5e6a6b414a8d110d737a7c41cd7947484b79768171c04684e",
+      "bytes": 11429
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_fund_controls.py",
+      "sha256": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be",
+      "bytes": 8549
+    },
+    {
+      "path": "tools/s09/intramonth_guard.py",
+      "sha256": "f09448526efc5dc576fcde7cfa279438f6dbe3e8c48b68098f8fb8e33a86db55",
+      "bytes": 28148
+    },
+    {
+      "path": "tools/s09/conditional_path_2020.py",
+      "sha256": "6302a7fed09fe32522ba7ca6ac9105dc8c7628c441ac0c0f69a9f4a5458cb931",
+      "bytes": 24580
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_cash_series.py",
+      "sha256": "2f51ea5830ab2da71b87491e64d035d68efa7cffbf9084afb880d8112bd14ef8",
+      "bytes": 12098
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_extended_exits.py",
+      "sha256": "bd51ceb706b8f763f560f35da9974993c42cc2d85a98c95804091debde4326b5",
+      "bytes": 8937
+    },
+    {
+      "path": "tools/s06_paths.py",
+      "sha256": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd",
+      "bytes": 9683
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "tools/s07/allocation.py",
+      "sha256": "250e59afb3df0cf0342e3c62bf92f9f6e6cc477166aab17aae77eb1c36ddfa1d",
+      "bytes": 13371
+    }
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0"
+  },
+  "outputs": [
+    {
+      "path": "research/s09_intramonth_guard/summary.csv",
+      "sha256": "de092cf47b93884cb1f2ba61ebfeb0635da2fd0c0aef5d9383a3c63e0121417c",
+      "bytes": 4238
+    },
+    {
+      "path": "research/s09_intramonth_guard/pairs.csv",
+      "sha256": "27208ce5b09ffd9462b2b00761cc113d6db0f5826fc48107d7ebbefd1a09cfef",
+      "bytes": 3383
+    },
+    {
+      "path": "research/s09_intramonth_guard/daily.csv",
+      "sha256": "2041bce00a79b655ab7ab7ddb72715748ef0d338474b36d94bf55144d8cad194",
+      "bytes": 380976
+    },
+    {
+      "path": "research/s09_intramonth_guard/decisions.csv",
+      "sha256": "21afa1b7a916b7091d94c69ab8edde13452e5340c821ef0248ca189a09721501",
+      "bytes": 466517
+    },
+    {
+      "path": "research/s09_intramonth_guard/orders.csv",
+      "sha256": "0a3aeb6faa1843a4f0dfd85acab1d1534367210a67e2db99be74841cf23b6220",
+      "bytes": 226921
+    },
+    {
+      "path": "research/s09_intramonth_guard/monthly_weights.csv",
+      "sha256": "9b7f7b1ca6deb6a01d12e4da483fdeb476855b56baa72b556f8475d1636aba3a",
+      "bytes": 121106
+    }
+  ],
+  "metrics": {
+    "windows": 3,
+    "runs": 18,
+    "complete_windows": 2,
+    "independently_reconciled_daily_marks": 2934
+  },
+  "runs": {
+    "2015_2016": {
+      "common_end": "2015-10-06",
+      "planned_end": "2016-03-31",
+      "planned_sessions": 168,
+      "common_sessions": 47,
+      "cases": {
+        "markowitz_calendar": {
+          "engine": {
+            "start": "2015-07-31",
+            "last_completed_session": "2015-10-06",
+            "daily_marks": 47,
+            "independent_nav_checks": 47,
+            "policy": "markowitz_calendar",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 47,
+            "fills": 32,
+            "refusals": {},
+            "unknown": {
+              "day": "2015-10-07",
+              "key": "CUSIP.370334104",
+              "reason": "unresolved_cash_amount_or_payment",
+              "pending_unknown_events": {
+                "CUSIP.370334104": "unresolved_cash_amount_or_payment"
+              },
+              "held_units": "170",
+              "state_at_stop": {
+                "cash_including_unsettled_usd": "23820.836304",
+                "unsettled_sales_usd": {},
+                "other_known_claims_usd": {
+                  "CUSIP.760759100:2015-09-29": "47.1"
+                },
+                "positions": {
+                  "CUSIP.370334104": "170",
+                  "CUSIP.539830109": "46",
+                  "CUSIP.760759100": "225",
+                  "CUSIP.209115104": "136",
+                  "CUSIP.94106L109": "182",
+                  "CUSIP.172062101": "160",
+                  "CUSIP.22160K105": "59",
+                  "CUSIP.98389B100": "243"
+                },
+                "nav": null
+              }
+            },
+            "total_fees_usd": "58.248696",
+            "max_positions": 9,
+            "marks_used_for_nav": 389
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 47,
+            "independent_signal_batches": 47,
+            "independent_fills": 32,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "96700.4563040",
+            "net_return": "-0.03299543696",
+            "maximum_drawdown": "0.0743980487172296622500478276801993455312",
+            "drawdown_peak_date": "2015-08-17",
+            "drawdown_trough_date": "2015-08-25",
+            "traded_notional_usd": "194162.320",
+            "fees_usd": "58.2486960",
+            "released_dividend_claims": 5,
+            "gross_distributions_usd": "284.74500",
+            "ending_receivables_usd": "47.10",
+            "ending_unsettled_sales_usd": "21593.6499610"
+          }
+        },
+        "markowitz_weekly": {
+          "engine": {
+            "start": "2015-07-31",
+            "last_completed_session": "2015-10-06",
+            "daily_marks": 47,
+            "independent_nav_checks": 47,
+            "policy": "markowitz_weekly",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 47,
+            "fills": 32,
+            "refusals": {},
+            "unknown": {
+              "day": "2015-10-07",
+              "key": "CUSIP.370334104",
+              "reason": "unresolved_cash_amount_or_payment",
+              "pending_unknown_events": {
+                "CUSIP.370334104": "unresolved_cash_amount_or_payment"
+              },
+              "held_units": "170",
+              "state_at_stop": {
+                "cash_including_unsettled_usd": "23820.836304",
+                "unsettled_sales_usd": {},
+                "other_known_claims_usd": {
+                  "CUSIP.760759100:2015-09-29": "47.1"
+                },
+                "positions": {
+                  "CUSIP.370334104": "170",
+                  "CUSIP.539830109": "46",
+                  "CUSIP.760759100": "225",
+                  "CUSIP.209115104": "136",
+                  "CUSIP.94106L109": "182",
+                  "CUSIP.172062101": "160",
+                  "CUSIP.22160K105": "59",
+                  "CUSIP.98389B100": "243"
+                },
+                "nav": null
+              }
+            },
+            "total_fees_usd": "58.248696",
+            "max_positions": 9,
+            "marks_used_for_nav": 389
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 47,
+            "independent_signal_batches": 47,
+            "independent_fills": 32,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "96700.4563040",
+            "net_return": "-0.03299543696",
+            "maximum_drawdown": "0.0743980487172296622500478276801993455312",
+            "drawdown_peak_date": "2015-08-17",
+            "drawdown_trough_date": "2015-08-25",
+            "traded_notional_usd": "194162.320",
+            "fees_usd": "58.2486960",
+            "released_dividend_claims": 5,
+            "gross_distributions_usd": "284.74500",
+            "ending_receivables_usd": "47.10",
+            "ending_unsettled_sales_usd": "21593.6499610"
+          }
+        },
+        "markowitz_daily": {
+          "engine": {
+            "start": "2015-07-31",
+            "last_completed_session": "2015-10-06",
+            "daily_marks": 47,
+            "independent_nav_checks": 47,
+            "policy": "markowitz_daily",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 47,
+            "fills": 32,
+            "refusals": {},
+            "unknown": {
+              "day": "2015-10-07",
+              "key": "CUSIP.370334104",
+              "reason": "unresolved_cash_amount_or_payment",
+              "pending_unknown_events": {
+                "CUSIP.370334104": "unresolved_cash_amount_or_payment"
+              },
+              "held_units": "170",
+              "state_at_stop": {
+                "cash_including_unsettled_usd": "23820.836304",
+                "unsettled_sales_usd": {},
+                "other_known_claims_usd": {
+                  "CUSIP.760759100:2015-09-29": "47.1"
+                },
+                "positions": {
+                  "CUSIP.370334104": "170",
+                  "CUSIP.539830109": "46",
+                  "CUSIP.760759100": "225",
+                  "CUSIP.209115104": "136",
+                  "CUSIP.94106L109": "182",
+                  "CUSIP.172062101": "160",
+                  "CUSIP.22160K105": "59",
+                  "CUSIP.98389B100": "243"
+                },
+                "nav": null
+              }
+            },
+            "total_fees_usd": "58.248696",
+            "max_positions": 9,
+            "marks_used_for_nav": 389
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 47,
+            "independent_signal_batches": 47,
+            "independent_fills": 32,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "96700.4563040",
+            "net_return": "-0.03299543696",
+            "maximum_drawdown": "0.0743980487172296622500478276801993455312",
+            "drawdown_peak_date": "2015-08-17",
+            "drawdown_trough_date": "2015-08-25",
+            "traded_notional_usd": "194162.320",
+            "fees_usd": "58.2486960",
+            "released_dividend_claims": 5,
+            "gross_distributions_usd": "284.74500",
+            "ending_receivables_usd": "47.10",
+            "ending_unsettled_sales_usd": "21593.6499610"
+          }
+        },
+        "kelly_calendar": {
+          "engine": {
+            "start": "2015-07-31",
+            "last_completed_session": "2015-10-06",
+            "daily_marks": 47,
+            "independent_nav_checks": 47,
+            "policy": "kelly_calendar",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 47,
+            "fills": 31,
+            "refusals": {},
+            "unknown": {
+              "day": "2015-10-07",
+              "key": "CUSIP.370334104",
+              "reason": "unresolved_cash_amount_or_payment",
+              "pending_unknown_events": {
+                "CUSIP.370334104": "unresolved_cash_amount_or_payment"
+              },
+              "held_units": "170",
+              "state_at_stop": {
+                "cash_including_unsettled_usd": "25652.345430",
+                "unsettled_sales_usd": {},
+                "other_known_claims_usd": {
+                  "CUSIP.760759100:2015-09-29": "34.8"
+                },
+                "positions": {
+                  "CUSIP.370334104": "170",
+                  "CUSIP.539830109": "46",
+                  "CUSIP.94106L109": "192",
+                  "CUSIP.209115104": "134",
+                  "CUSIP.172062101": "154",
+                  "CUSIP.22160K105": "57",
+                  "CUSIP.723484101": "130",
+                  "CUSIP.98389B100": "235"
+                },
+                "nav": null
+              }
+            },
+            "total_fees_usd": "58.802070",
+            "max_positions": 8,
+            "marks_used_for_nav": 368
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 47,
+            "independent_signal_batches": 47,
+            "independent_fills": 31,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "96793.8954300",
+            "net_return": "-0.0320610457",
+            "maximum_drawdown": "0.0713400063162454801352109817063346773177",
+            "drawdown_peak_date": "2015-08-17",
+            "drawdown_trough_date": "2015-08-25",
+            "traded_notional_usd": "196006.900",
+            "fees_usd": "58.8020700",
+            "released_dividend_claims": 5,
+            "gross_distributions_usd": "298.90750",
+            "ending_receivables_usd": "34.80",
+            "ending_unsettled_sales_usd": "23276.4549680"
+          }
+        },
+        "kelly_weekly": {
+          "engine": {
+            "start": "2015-07-31",
+            "last_completed_session": "2015-10-06",
+            "daily_marks": 47,
+            "independent_nav_checks": 47,
+            "policy": "kelly_weekly",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 47,
+            "fills": 31,
+            "refusals": {},
+            "unknown": {
+              "day": "2015-10-07",
+              "key": "CUSIP.370334104",
+              "reason": "unresolved_cash_amount_or_payment",
+              "pending_unknown_events": {
+                "CUSIP.370334104": "unresolved_cash_amount_or_payment"
+              },
+              "held_units": "170",
+              "state_at_stop": {
+                "cash_including_unsettled_usd": "25652.345430",
+                "unsettled_sales_usd": {},
+                "other_known_claims_usd": {
+                  "CUSIP.760759100:2015-09-29": "34.8"
+                },
+                "positions": {
+                  "CUSIP.370334104": "170",
+                  "CUSIP.539830109": "46",
+                  "CUSIP.94106L109": "192",
+                  "CUSIP.209115104": "134",
+                  "CUSIP.172062101": "154",
+                  "CUSIP.22160K105": "57",
+                  "CUSIP.723484101": "130",
+                  "CUSIP.98389B100": "235"
+                },
+                "nav": null
+              }
+            },
+            "total_fees_usd": "58.802070",
+            "max_positions": 8,
+            "marks_used_for_nav": 368
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 47,
+            "independent_signal_batches": 47,
+            "independent_fills": 31,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "96793.8954300",
+            "net_return": "-0.0320610457",
+            "maximum_drawdown": "0.0713400063162454801352109817063346773177",
+            "drawdown_peak_date": "2015-08-17",
+            "drawdown_trough_date": "2015-08-25",
+            "traded_notional_usd": "196006.900",
+            "fees_usd": "58.8020700",
+            "released_dividend_claims": 5,
+            "gross_distributions_usd": "298.90750",
+            "ending_receivables_usd": "34.80",
+            "ending_unsettled_sales_usd": "23276.4549680"
+          }
+        },
+        "kelly_daily": {
+          "engine": {
+            "start": "2015-07-31",
+            "last_completed_session": "2015-10-06",
+            "daily_marks": 47,
+            "independent_nav_checks": 47,
+            "policy": "kelly_daily",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 47,
+            "fills": 31,
+            "refusals": {},
+            "unknown": {
+              "day": "2015-10-07",
+              "key": "CUSIP.370334104",
+              "reason": "unresolved_cash_amount_or_payment",
+              "pending_unknown_events": {
+                "CUSIP.370334104": "unresolved_cash_amount_or_payment"
+              },
+              "held_units": "170",
+              "state_at_stop": {
+                "cash_including_unsettled_usd": "25652.345430",
+                "unsettled_sales_usd": {},
+                "other_known_claims_usd": {
+                  "CUSIP.760759100:2015-09-29": "34.8"
+                },
+                "positions": {
+                  "CUSIP.370334104": "170",
+                  "CUSIP.539830109": "46",
+                  "CUSIP.94106L109": "192",
+                  "CUSIP.209115104": "134",
+                  "CUSIP.172062101": "154",
+                  "CUSIP.22160K105": "57",
+                  "CUSIP.723484101": "130",
+                  "CUSIP.98389B100": "235"
+                },
+                "nav": null
+              }
+            },
+            "total_fees_usd": "58.802070",
+            "max_positions": 8,
+            "marks_used_for_nav": 368
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 47,
+            "independent_signal_batches": 47,
+            "independent_fills": 31,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "96793.8954300",
+            "net_return": "-0.0320610457",
+            "maximum_drawdown": "0.0713400063162454801352109817063346773177",
+            "drawdown_peak_date": "2015-08-17",
+            "drawdown_trough_date": "2015-08-25",
+            "traded_notional_usd": "196006.900",
+            "fees_usd": "58.8020700",
+            "released_dividend_claims": 5,
+            "gross_distributions_usd": "298.90750",
+            "ending_receivables_usd": "34.80",
+            "ending_unsettled_sales_usd": "23276.4549680"
+          }
+        }
+      }
+    },
+    "2018_2019": {
+      "common_end": "2019-03-29",
+      "planned_end": "2019-03-29",
+      "planned_sessions": 188,
+      "common_sessions": 188,
+      "cases": {
+        "markowitz_calendar": {
+          "engine": {
+            "start": "2018-06-29",
+            "last_completed_session": "2019-03-29",
+            "daily_marks": 188,
+            "independent_nav_checks": 187,
+            "policy": "markowitz_calendar",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 187,
+            "fills": 102,
+            "refusals": {},
+            "unknown": null,
+            "total_fees_usd": "170.028135",
+            "max_positions": 9,
+            "marks_used_for_nav": 1603
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 188,
+            "independent_signal_batches": 187,
+            "independent_fills": 102,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "109752.13436500",
+            "net_return": "0.09752134365",
+            "maximum_drawdown": "0.0726931423746825962833819818347876976733",
+            "drawdown_peak_date": "2018-12-03",
+            "drawdown_trough_date": "2018-12-24",
+            "traded_notional_usd": "566760.4500",
+            "fees_usd": "170.02813500",
+            "released_dividend_claims": 27,
+            "gross_distributions_usd": "1478.270000",
+            "ending_receivables_usd": "43.46250",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "markowitz_weekly": {
+          "engine": {
+            "start": "2018-06-29",
+            "last_completed_session": "2019-03-29",
+            "daily_marks": 188,
+            "independent_nav_checks": 187,
+            "policy": "markowitz_weekly",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 187,
+            "fills": 102,
+            "refusals": {},
+            "unknown": null,
+            "total_fees_usd": "170.028135",
+            "max_positions": 9,
+            "marks_used_for_nav": 1603
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 188,
+            "independent_signal_batches": 187,
+            "independent_fills": 102,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "109752.13436500",
+            "net_return": "0.09752134365",
+            "maximum_drawdown": "0.0726931423746825962833819818347876976733",
+            "drawdown_peak_date": "2018-12-03",
+            "drawdown_trough_date": "2018-12-24",
+            "traded_notional_usd": "566760.4500",
+            "fees_usd": "170.02813500",
+            "released_dividend_claims": 27,
+            "gross_distributions_usd": "1478.270000",
+            "ending_receivables_usd": "43.46250",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "markowitz_daily": {
+          "engine": {
+            "start": "2018-06-29",
+            "last_completed_session": "2019-03-29",
+            "daily_marks": 188,
+            "independent_nav_checks": 187,
+            "policy": "markowitz_daily",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 187,
+            "fills": 102,
+            "refusals": {},
+            "unknown": null,
+            "total_fees_usd": "170.028135",
+            "max_positions": 9,
+            "marks_used_for_nav": 1603
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 188,
+            "independent_signal_batches": 187,
+            "independent_fills": 102,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "109752.13436500",
+            "net_return": "0.09752134365",
+            "maximum_drawdown": "0.0726931423746825962833819818347876976733",
+            "drawdown_peak_date": "2018-12-03",
+            "drawdown_trough_date": "2018-12-24",
+            "traded_notional_usd": "566760.4500",
+            "fees_usd": "170.02813500",
+            "released_dividend_claims": 27,
+            "gross_distributions_usd": "1478.270000",
+            "ending_receivables_usd": "43.46250",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "kelly_calendar": {
+          "engine": {
+            "start": "2018-06-29",
+            "last_completed_session": "2019-03-29",
+            "daily_marks": 188,
+            "independent_nav_checks": 187,
+            "policy": "kelly_calendar",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 187,
+            "fills": 98,
+            "refusals": {},
+            "unknown": null,
+            "total_fees_usd": "166.075542",
+            "max_positions": 9,
+            "marks_used_for_nav": 1519
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 188,
+            "independent_signal_batches": 187,
+            "independent_fills": 98,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "108581.93695800",
+            "net_return": "0.08581936958",
+            "maximum_drawdown": "0.0736875136036586937391511676965051686119",
+            "drawdown_peak_date": "2018-10-02",
+            "drawdown_trough_date": "2018-12-24",
+            "traded_notional_usd": "553585.1400",
+            "fees_usd": "166.07554200",
+            "released_dividend_claims": 24,
+            "gross_distributions_usd": "1385.852500",
+            "ending_receivables_usd": "81.2700",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "kelly_weekly": {
+          "engine": {
+            "start": "2018-06-29",
+            "last_completed_session": "2019-03-29",
+            "daily_marks": 188,
+            "independent_nav_checks": 187,
+            "policy": "kelly_weekly",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 187,
+            "fills": 98,
+            "refusals": {},
+            "unknown": null,
+            "total_fees_usd": "166.075542",
+            "max_positions": 9,
+            "marks_used_for_nav": 1519
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 188,
+            "independent_signal_batches": 187,
+            "independent_fills": 98,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "108581.93695800",
+            "net_return": "0.08581936958",
+            "maximum_drawdown": "0.0736875136036586937391511676965051686119",
+            "drawdown_peak_date": "2018-10-02",
+            "drawdown_trough_date": "2018-12-24",
+            "traded_notional_usd": "553585.1400",
+            "fees_usd": "166.07554200",
+            "released_dividend_claims": 24,
+            "gross_distributions_usd": "1385.852500",
+            "ending_receivables_usd": "81.2700",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "kelly_daily": {
+          "engine": {
+            "start": "2018-06-29",
+            "last_completed_session": "2019-03-29",
+            "daily_marks": 188,
+            "independent_nav_checks": 187,
+            "policy": "kelly_daily",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 187,
+            "fills": 98,
+            "refusals": {},
+            "unknown": null,
+            "total_fees_usd": "166.075542",
+            "max_positions": 9,
+            "marks_used_for_nav": 1519
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 188,
+            "independent_signal_batches": 187,
+            "independent_fills": 98,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "108581.93695800",
+            "net_return": "0.08581936958",
+            "maximum_drawdown": "0.0736875136036586937391511676965051686119",
+            "drawdown_peak_date": "2018-10-02",
+            "drawdown_trough_date": "2018-12-24",
+            "traded_notional_usd": "553585.1400",
+            "fees_usd": "166.07554200",
+            "released_dividend_claims": 24,
+            "gross_distributions_usd": "1385.852500",
+            "ending_receivables_usd": "81.2700",
+            "ending_unsettled_sales_usd": "0"
+          }
+        }
+      }
+    },
+    "2020": {
+      "common_end": "2020-12-31",
+      "planned_end": "2020-12-31",
+      "planned_sessions": 254,
+      "common_sessions": 254,
+      "cases": {
+        "markowitz_calendar": {
+          "engine": {
+            "start": "2019-12-31",
+            "last_completed_session": "2020-12-31",
+            "daily_marks": 254,
+            "independent_nav_checks": 253,
+            "policy": "markowitz_calendar",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 253,
+            "fills": 118,
+            "refusals": {
+              "outside_presubmitted_limit": 6
+            },
+            "unknown": null,
+            "total_fees_usd": "186.816861",
+            "max_positions": 10,
+            "marks_used_for_nav": 2001
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 254,
+            "independent_signal_batches": 253,
+            "independent_fills": 118,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "111600.485639000",
+            "net_return": "0.11600485639",
+            "maximum_drawdown": "0.1192928906731403000185823499515316287816",
+            "drawdown_peak_date": "2020-02-14",
+            "drawdown_trough_date": "2020-03-23",
+            "traded_notional_usd": "622722.87000",
+            "fees_usd": "186.816861000",
+            "released_dividend_claims": 34,
+            "gross_distributions_usd": "2060.8725000",
+            "ending_receivables_usd": "47.6000",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "markowitz_weekly": {
+          "engine": {
+            "start": "2019-12-31",
+            "last_completed_session": "2020-12-31",
+            "daily_marks": 254,
+            "independent_nav_checks": 253,
+            "policy": "markowitz_weekly",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 253,
+            "fills": 121,
+            "refusals": {
+              "outside_presubmitted_limit": 4
+            },
+            "unknown": null,
+            "total_fees_usd": "182.745888",
+            "max_positions": 10,
+            "marks_used_for_nav": 2001
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 254,
+            "independent_signal_batches": 253,
+            "independent_fills": 121,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "110762.284112000",
+            "net_return": "0.10762284112",
+            "maximum_drawdown": "0.0945251821540902578291197788464666394904",
+            "drawdown_peak_date": "2020-02-14",
+            "drawdown_trough_date": "2020-03-23",
+            "traded_notional_usd": "609152.96000",
+            "fees_usd": "182.745888000",
+            "released_dividend_claims": 34,
+            "gross_distributions_usd": "1880.6200000",
+            "ending_receivables_usd": "47.6000",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "markowitz_daily": {
+          "engine": {
+            "start": "2019-12-31",
+            "last_completed_session": "2020-12-31",
+            "daily_marks": 254,
+            "independent_nav_checks": 253,
+            "policy": "markowitz_daily",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 253,
+            "fills": 121,
+            "refusals": {
+              "outside_presubmitted_limit": 4,
+              "no_independent_positive_volume_on_session": 28
+            },
+            "unknown": null,
+            "total_fees_usd": "182.745888",
+            "max_positions": 10,
+            "marks_used_for_nav": 2001
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 254,
+            "independent_signal_batches": 253,
+            "independent_fills": 121,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "110762.284112000",
+            "net_return": "0.10762284112",
+            "maximum_drawdown": "0.0945251821540902578291197788464666394904",
+            "drawdown_peak_date": "2020-02-14",
+            "drawdown_trough_date": "2020-03-23",
+            "traded_notional_usd": "609152.96000",
+            "fees_usd": "182.745888000",
+            "released_dividend_claims": 34,
+            "gross_distributions_usd": "1880.6200000",
+            "ending_receivables_usd": "47.6000",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "kelly_calendar": {
+          "engine": {
+            "start": "2019-12-31",
+            "last_completed_session": "2020-12-31",
+            "daily_marks": 254,
+            "independent_nav_checks": 253,
+            "policy": "kelly_calendar",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 253,
+            "fills": 114,
+            "refusals": {
+              "outside_presubmitted_limit": 6
+            },
+            "unknown": null,
+            "total_fees_usd": "190.809102",
+            "max_positions": 9,
+            "marks_used_for_nav": 2001
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 254,
+            "independent_signal_batches": 253,
+            "independent_fills": 114,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "111917.263398000",
+            "net_return": "0.11917263398",
+            "maximum_drawdown": "0.1296321415070898208865154892351002962928",
+            "drawdown_peak_date": "2020-02-14",
+            "drawdown_trough_date": "2020-03-23",
+            "traded_notional_usd": "636030.34000",
+            "fees_usd": "190.809102000",
+            "released_dividend_claims": 35,
+            "gross_distributions_usd": "1879.537500",
+            "ending_receivables_usd": "102.17500",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "kelly_weekly": {
+          "engine": {
+            "start": "2019-12-31",
+            "last_completed_session": "2020-12-31",
+            "daily_marks": 254,
+            "independent_nav_checks": 253,
+            "policy": "kelly_weekly",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 253,
+            "fills": 116,
+            "refusals": {
+              "outside_presubmitted_limit": 3,
+              "no_independent_positive_volume_on_session": 32
+            },
+            "unknown": null,
+            "total_fees_usd": "169.666239",
+            "max_positions": 9,
+            "marks_used_for_nav": 2001
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 254,
+            "independent_signal_batches": 253,
+            "independent_fills": 116,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "107406.651261000",
+            "net_return": "0.07406651261",
+            "maximum_drawdown": "0.1053067141752429310503781953985871276381",
+            "drawdown_peak_date": "2020-02-14",
+            "drawdown_trough_date": "2020-03-23",
+            "traded_notional_usd": "565554.13000",
+            "fees_usd": "169.666239000",
+            "released_dividend_claims": 35,
+            "gross_distributions_usd": "1541.625000",
+            "ending_receivables_usd": "98.30250",
+            "ending_unsettled_sales_usd": "0"
+          }
+        },
+        "kelly_daily": {
+          "engine": {
+            "start": "2019-12-31",
+            "last_completed_session": "2020-12-31",
+            "daily_marks": 254,
+            "independent_nav_checks": 253,
+            "policy": "kelly_daily",
+            "cost_bps": "3",
+            "cta_sensitivity": false,
+            "cta_fills": 0,
+            "decisions": 253,
+            "fills": 108,
+            "refusals": {
+              "outside_presubmitted_limit": 3,
+              "no_independent_positive_volume_on_session": 30
+            },
+            "unknown": null,
+            "total_fees_usd": "181.352664",
+            "max_positions": 9,
+            "marks_used_for_nav": 1833
+          },
+          "reconciliation": {
+            "independent_daily_nav_marks": 254,
+            "independent_signal_batches": 253,
+            "independent_fills": 108,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "106972.72733600",
+            "net_return": "0.06972727336",
+            "maximum_drawdown": "0.1053067141752429310503781953985871276381",
+            "drawdown_peak_date": "2020-02-14",
+            "drawdown_trough_date": "2020-03-23",
+            "traded_notional_usd": "604508.8800",
+            "fees_usd": "181.35266400",
+            "released_dividend_claims": 30,
+            "gross_distributions_usd": "1557.237500",
+            "ending_receivables_usd": "97.56250",
+            "ending_unsettled_sales_usd": "0"
+          }
+        }
+      }
+    }
+  },
+  "verification": {
+    "risk_state_tests": [
+      "soft_sell_only",
+      "hard_exit_then_retry",
+      "hard_wait_minimum_and_zero_residual",
+      "hard_release_resets_risk_peak",
+      "weekly_check_and_hard_retry_are_separate"
+    ],
+    "windows": {
+      "2015_2016": {
+        "first_buy_test": {
+          "date": "2015-08-03",
+          "security_id": "CUSIP.053332102",
+          "prior_orders_and_nav_unchanged": true,
+          "fill_refused": true
+        },
+        "historical_price_prefix_checks": 1
+      },
+      "2018_2019": {
+        "first_buy_test": {
+          "date": "2018-07-02",
+          "security_id": "CUSIP.039483102",
+          "prior_orders_and_nav_unchanged": true,
+          "fill_refused": true
+        },
+        "historical_price_prefix_checks": 1
+      },
+      "2020": {
+        "first_buy_test": {
+          "date": "2020-01-02",
+          "security_id": "CUSIP.018802108",
+          "prior_orders_and_nav_unchanged": true,
+          "fill_refused": true
+        },
+        "historical_price_prefix_checks": 1
+      }
+    }
+  },
+  "strict_exchange_fills_certified": false,
+  "reserved_outcomes_read": false,
+  "errors": [],
+  "started_at": "2026-11-21T19:58:35.685105+00:00",
+  "ended_at": "2026-11-21T20:00:49.462669+00:00"
+}

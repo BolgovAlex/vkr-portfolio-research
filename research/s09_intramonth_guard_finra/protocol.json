@@ -1,0 +1,11 @@
+{
+  "id": "s09-intramonth-guard-2020-finra-r1",
+  "status": "frozen_before_expanded_execution_run",
+  "stage": "development",
+  "base_protocol": "research/s09_intramonth_guard/protocol.json",
+  "reason_for_run": "Measure the effect of independently observed regular-hours trading on dates with absent S04 evidence. The initial frozen run found no intramonth fills because the recorded evidence was available mainly for scheduled monthly sessions. Preserve equity targets and risk thresholds and change market evidence only.",
+  "windows": [{"name": "2020", "first_session": "2019-12-31", "last_session": "2020-12-31"}],
+  "execution_volume": "Keep original S04 evidence on all scheduled monthly fill dates. On all other sessions allow only if a dated S04 nominal mark and an unambiguous anchored security-to-ticker match have positive TotalVolume in the corresponding FINRA Consolidated NMS regular-hours report. Download all 2020 sessions irrespective of model, positions, realized outcomes or orders. An unavailable report produces no new eligible keys. Keep the original S04 nominal mark, dated historical identity, unresolved event handling, limits and commission.",
+  "execution_halts": "Screen the same supplemental dates against NYSE Group LULD reports at the actual time of Close in New York. A recorded halt which intersects that boundary blocks the order. Record which reports are unavailable and skip supplementary fills on those dates. This is a conditional Close with sampled public status evidence and gives neither a consolidated halt certificate nor historical auction priority or executable size.",
+  "evaluation": "Preserve all six policies and all accounting on their original common 2020 calendar. Verify the two calendar controls reproduce the original daily NAV and fills exactly. Pair on the same enriched execution evidence. Extract intramonth fills, timings, fees, max drawdown, terminal return and known refusals. Separately compare each policy across the original and expanded market evidence. No new rule or parameter is selected from the output."
+}
