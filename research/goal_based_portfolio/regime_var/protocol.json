@@ -1,0 +1,21 @@
+{
+  "id": "goal-var-regime-origin-2019-12-31",
+  "origin": "2019-12-31",
+  "conditions": "Retrospective origin-only replay of a previously viewed 2020. Only price and eligibility observations through origin may build scenarios, fit coefficients, choose exposure or pick funds. Historical 2020 can supply marks and rights to sequential replay after selection only.",
+  "base_policy": "../experiment01/protocol.json",
+  "profiles": ["none", "monthly", "last"],
+  "design_profile": "monthly",
+  "laws": ["long", "crisis"],
+  "market_laws": "Use contiguous completed 252-session SPY windows observable at origin from the common chronological support since the defensive asset exists. Long includes any eligible start; crisis requires SPY maximum drawdown at least 20%. Map synchronous market shocks into the frozen 16 names with 253-session origin betas and common sampled 21-session residual blocks. Scale joint residuals by the lagged trailing 21-session SPY volatility divided by 2019 daily volatility, clipped to [.75,2]. SHY moves on the same source dates. Preserve independent frozen 2019 joint blocks as a separate reference.",
+  "execution": "Keep the same 5% presubmitted price limits, 3 bp both sides, no sale financing before settlement and no liquidation. Use the same 2019 S04 settlement timing in both modes. Restricted execution uses a 2019 stock eligibility template and a 2014 SHY verified quote template mapped by session position. Missing status is a conservative inability to verify execution, not an inferred real halt. Compare with quote-only eligibility on the same monthly paths.",
+  "design": {"seed": 2026112201, "paths": 2048},
+  "evaluation": {"seed": 2026112202, "paths": 4096},
+  "risk_level": 0.99,
+  "confidence": 0.95,
+  "maximum_var_usd": 10000,
+  "maximum_late_probability": 0.01,
+  "equity_multipliers": [0, 0.25, 0.5, 0.75, 1],
+  "treasury_weights": [0, 0.10],
+  "new_policy": "For the adaptive-reserve hybrid and each small index-fund weight independently, choose one equity multiplier before historical replay and evaluation. Both long and crisis laws and both quote-only and restrictive execution modes must satisfy the one-sided 95% upper VaR99 ≤ USD 10,000 and on-time-payment failure probability upper bound ≤ 1% on design draws. Among admissible multipliers minimize average goal shortfall in the long law under the worse of the two execution modes, then choose lower equity. Keep USD residual and do not count invested SHY as immediately spendable. Trim the equity scaling if needed to preserve gross current asset budget. If an arm has no feasible candidate, report it.",
+  "reports": "Evaluations use independent draws with common prices within each law. Report VaR95/99, ES99, bound, goal shortfall, late frequency and costs. Replay six original historical policies sequentially and only design-selected candidates on 2020. No claim of independent final 2020 test, no holdout 2022+."
+}
