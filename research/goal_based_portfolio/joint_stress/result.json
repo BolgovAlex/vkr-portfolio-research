@@ -1,0 +1,131 @@
+{
+  "run_id": "goal-cushion-joint-stress-v1",
+  "status": "completed",
+  "question_id": "How does the dynamic equity cushion change annual USD loss, drawdown and payments when SPY and SHY fall together, including a second gap before a protective sale can execute?",
+  "reason_for_run": "Test positive stock-bond downside dependence and close-to-close gap risk.",
+  "stage": "S09 development sensitivity",
+  "protocol_id": "goal-cushion-joint-stress-v1",
+  "code_version_or_hash": "6a311162e8028673ced70a11312db7faca0a3c3c0c7d1a81ce5aad69e2c10d96",
+  "data_period": [
+    "2016-12-29",
+    "2017-12-29"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "protocol_sha256": "fb3197c4c037df470ca05297253ebd9e41c6fa72cb3d74f363577bf31b2cd246",
+    "base_policy_sha256": "62fa95499c3ee2c78eb1df5cb8687cc07351bcb679556c8bba2d74566980b538",
+    "volatility_per_session": 0.004249524226505516,
+    "python": "3.13.2",
+    "numpy": "2.1.1",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2"
+  },
+  "seed": null,
+  "started_at": "2026-11-22T10:02:58.733712+00:00",
+  "ended_at": "2026-11-22T10:03:00.041528+00:00",
+  "input_hashes": {
+    "research/goal_based_portfolio/joint_stress/protocol.json": "fb3197c4c037df470ca05297253ebd9e41c6fa72cb3d74f363577bf31b2cd246",
+    "research/goal_based_portfolio/dynamic_cushion/protocol.json": "62fa95499c3ee2c78eb1df5cb8687cc07351bcb679556c8bba2d74566980b538",
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "data/long_history/market/manifest.json": "4ece62c136f8008a89678a2f8f16682f513e00fd9a154c3f34a770b90886f4bb",
+    "tools/s09/joint_stress.py": "6a311162e8028673ced70a11312db7faca0a3c3c0c7d1a81ce5aad69e2c10d96",
+    "tools/s09/dynamic_cushion.py": "92becd877a8503161210e2e34e181aa082a2e1cdd501dab6f654e8a62fbdf606",
+    "tools/s09/goals_cushion_paths.py": "ea67370a2d457132bece3a78203f73638a4ec6d83738dd78c9d4f59b863c405b",
+    "tools/s09/goals_policy.py": "debfca0f145b32139ef573c1588bf6d3988e0319e5d878dbda055d3c24235348",
+    "tools/stage_close/s03.py": "ba07bd2c4b448c815e8d9ba4c622e0520f115cb9cb157894906417fbde5c7c36"
+  },
+  "inputs": [
+    {
+      "path": "research/goal_based_portfolio/joint_stress/protocol.json",
+      "sha256": "fb3197c4c037df470ca05297253ebd9e41c6fa72cb3d74f363577bf31b2cd246",
+      "bytes": 3549
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion/protocol.json",
+      "sha256": "62fa95499c3ee2c78eb1df5cb8687cc07351bcb679556c8bba2d74566980b538",
+      "bytes": 2600
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "data/long_history/market/manifest.json",
+      "sha256": "4ece62c136f8008a89678a2f8f16682f513e00fd9a154c3f34a770b90886f4bb",
+      "bytes": 3000
+    },
+    {
+      "path": "tools/s09/joint_stress.py",
+      "sha256": "6a311162e8028673ced70a11312db7faca0a3c3c0c7d1a81ce5aad69e2c10d96",
+      "bytes": 9192
+    },
+    {
+      "path": "tools/s09/dynamic_cushion.py",
+      "sha256": "92becd877a8503161210e2e34e181aa082a2e1cdd501dab6f654e8a62fbdf606",
+      "bytes": 14459
+    },
+    {
+      "path": "tools/s09/goals_cushion_paths.py",
+      "sha256": "ea67370a2d457132bece3a78203f73638a4ec6d83738dd78c9d4f59b863c405b",
+      "bytes": 7016
+    },
+    {
+      "path": "tools/s09/goals_policy.py",
+      "sha256": "debfca0f145b32139ef573c1588bf6d3988e0319e5d878dbda055d3c24235348",
+      "bytes": 13482
+    },
+    {
+      "path": "tools/stage_close/s03.py",
+      "sha256": "ba07bd2c4b448c815e8d9ba4c622e0520f115cb9cb157894906417fbde5c7c36",
+      "bytes": 19524
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/goal_based_portfolio/joint_stress/reference_spy.csv",
+      "sha256": "6f66f02373d53afe5519a5672877ebba0965b2e15cdaa5f186111b900db9964d",
+      "bytes": 6299
+    },
+    {
+      "path": "research/goal_based_portfolio/joint_stress/summary.csv",
+      "sha256": "4612dccdea598a1dda4eca13b384271fd9903596ee13ba16c813c1a5102edebc",
+      "bytes": 3399
+    },
+    {
+      "path": "research/goal_based_portfolio/joint_stress/pairs.csv",
+      "sha256": "e008c427168760863b7f204cae17ed969c23180193ea3d61d9e24bbe4aae6433",
+      "bytes": 1516
+    },
+    {
+      "path": "research/goal_based_portfolio/joint_stress/daily.csv",
+      "sha256": "29e83aa676c6bbab900bf597f3f260b6f15a85cfde1eaada473d1f61b2dfc6e0",
+      "bytes": 1073519
+    }
+  ],
+  "metrics": {
+    "scenarios": 6,
+    "replays": 24,
+    "daily_rows": 6072
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Executable consistency checks",
+    "checks": [
+      "16 exact shared-prefix comparisons",
+      "day 65 delayed equity sell rejected",
+      "accounting, payout, fees and drawdown checks for all replays"
+    ],
+    "evidence": [
+      "summary.csv",
+      "daily.csv",
+      "pairs.csv",
+      "reference_spy.csv"
+    ],
+    "unresolved": [
+      "Deterministic proxy stress; no tail probability or nominal fill validation."
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

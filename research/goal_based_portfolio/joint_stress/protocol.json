@@ -1,0 +1,25 @@
+{
+  "id": "goal-cushion-joint-stress-v1",
+  "status": "frozen_before_results",
+  "stage": "S09 development sensitivity",
+  "question": "How does the dynamic equity cushion change annual USD loss, drawdown and payments when SPY and SHY fall together, including a second gap before a protective sale can execute?",
+  "base_policy": "research/goal_based_portfolio/dynamic_cushion/protocol.json",
+  "input_cutoff": "2017-12-29",
+  "volatility_input": "Use only the last 253 SPY adjusted closing levels through the last pre-registered crisis origin; compute sample standard deviation of 252 log returns inside the original replay.",
+  "policy_comparison": "Fixed 19.794% of available NAV to SPY vs original dynamic_cushion equity_fraction. Both target 10% SHY at scheduled trades, hold remaining cash at zero yield and use the original adaptive payment reserve. All financial parameters and fill logic come from the unchanged base policy. Terminal positions are marked, with no forced liquidation.",
+  "settlement": 3,
+  "execution_delays": [1, 3],
+  "scenarios": [
+    {"id": "flat", "knots": [[0, 1.00, 1.00], [252, 1.00, 1.00]]},
+    {"id": "equity_only_ramp", "knots": [[0, 1.00, 1.00], [42, 1.00, 1.00], [64, 0.65, 1.00], [252, 0.65, 1.00]]},
+    {"id": "joint_ramp", "knots": [[0, 1.00, 1.00], [42, 1.00, 1.00], [64, 0.65, 0.90], [252, 0.65, 0.90]]},
+    {"id": "joint_ramp_recovery", "knots": [[0, 1.00, 1.00], [42, 1.00, 1.00], [64, 0.65, 0.90], [127, 0.95, 0.98], [252, 0.95, 0.98]]},
+    {"id": "joint_gap", "knots": [[0, 1.00, 1.00], [63, 1.00, 1.00], [64, 0.65, 0.90], [252, 0.65, 0.90]]},
+    {"id": "joint_two_gaps", "knots": [[0, 1.00, 1.00], [63, 1.00, 1.00], [64, 0.65, 0.90], [65, 0.50, 0.85], [252, 0.50, 0.85]]}
+  ],
+  "path_construction": "Knots give [close, SPY index, SHY index]. Interpolate log indices linearly between knots. A jump between adjacent closes is instantaneous at the next mark. Fall begins after two scheduled payments in ramps and immediately after scheduled day 63 in gaps. Equity-only and joint ramps match SPY exactly. Recovery and falling joint ramps coincide through the bottom. Shocks are hypothetical design choices, not estimates from valuation or return fitting.",
+  "primary_outcome": "Paired dynamic minus fixed annual loss in USD, defined as initial capital minus final NAV minus actual payouts. Also flag strict loss over the original USD 10000 limit and compare joint vs equity-only ramp at each policy and delay.",
+  "secondary_outcomes": ["maximum payout-adjusted drawdown", "terminal shortfall", "timely payouts and arrears", "fees and turnover", "days below cushion floor", "first executed equity reduction after the first gap"],
+  "causality_checks": ["Compare complete decision and accounting traces on shared close prefixes for both policies and delays: flat vs joint ramp through 42, flat vs joint gap through 63, joint ramp vs recovery through 64, joint gap vs two gaps through 64.", "Use the known pending next-close sell after the day-64 shock to verify zero fill when it arrives after the larger day-65 gap. No fill can happen at the signal close."],
+  "scope": "24 deterministic policy replays on six common paths and two execution delays. No seed, stochastic law, scenario probabilities, VaR, conventional historical backtest or parameter selection. An individual terminal loss crossing the limit is a stress outcome. SPY and SHY are total-return price proxies with stylized close fills and settlement. No data from 2022 onward contribute to features, fitting or scenario selection."
+}

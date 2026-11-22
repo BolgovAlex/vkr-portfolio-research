@@ -1,0 +1,18 @@
+{
+  "id": "goal-cushion-s04-stocks-2020-fortive-v1",
+  "status": "frozen_before_corporate_evidence_replay",
+  "base_protocol": "research/goal_based_portfolio/dynamic_cushion_stocks/protocol.json",
+  "reason_for_run": "Replay the same cohorts and policies using a single evidence correction for FTV on the first stop of the wide cohort. Trace the next unresolved position without excluding FTV or any other security on the basis of future events.",
+  "terms": {
+    "security_id": "CUSIP.34959J108",
+    "ticker": "FTV",
+    "announcement_date": "2020-01-28",
+    "ex_date": "2020-02-27",
+    "record_date": "2020-02-28",
+    "pay_date": "2020-03-27",
+    "amount_usd": 0.07,
+    "issuer_notice": "https://investors.fortive.com/news-events/press-releases/detail/130/fortive-declares-regular-quarterly-dividend-on-its-common-stock-and-its-preferred-stock",
+    "other_evidence": "The existing S04 row and both existing source captures agree on ex date. Digrin adjusted amount is discarded in favor of the issuer's nominal cash amount. Under the existing S04 model spendable cash credit is the first exchange session following the announced payable day."
+  },
+  "validation": "Require matching local source records and verify the issuer announcement supports the nominal common dividend, declaration date, record date and payment date. Verify the full order and fill history strictly earlier than ex-date equals the base run. Verify daily rows through the preceding session are identical in all arms. Reconstruct every daily NAV independently and save all next stops. No other correction or selection change."
+}

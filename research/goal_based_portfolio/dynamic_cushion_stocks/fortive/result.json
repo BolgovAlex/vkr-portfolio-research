@@ -1,0 +1,1362 @@
+{
+  "run_id": "goal-cushion-s04-stocks-2020-fortive-v1",
+  "configuration": {
+    "id": "goal-cushion-s04-stocks-2020-fortive-v1",
+    "status": "frozen_before_corporate_evidence_replay",
+    "stage": "development",
+    "parent_protocol": "research/goal_based_portfolio/dynamic_cushion/protocol.json",
+    "reason_for_run": "Replay the same cohorts and policies using a single evidence correction for FTV on the first stop of the wide cohort. Trace the next unresolved position without excluding FTV or any other security on the basis of future events.",
+    "origin": "2019-12-31",
+    "end": "2020-12-30",
+    "development_end": "2021-12-31",
+    "sessions": 252,
+    "initial_usd": 100000,
+    "annual_loss_limit_usd": 10000,
+    "terminal_goal_usd": 100000,
+    "equity_reference_weight": 0.19794,
+    "defense_weight": 0.1,
+    "equity_max_multiplier": 1.5,
+    "monthly_payment_usd": 800,
+    "trade_spacing": 21,
+    "volatility_window": 21,
+    "reference_volatility_sessions": 252,
+    "fee": 0.0003,
+    "price_limit": 0.05,
+    "cash_interest": 0,
+    "delay_sessions": [
+      1,
+      3
+    ],
+    "baskets": {
+      "all_fractional": {
+        "limit": null,
+        "order": [
+          "security_id"
+        ],
+        "whole_shares": false
+      },
+      "identifier_30": {
+        "limit": 30,
+        "order": [
+          "security_id"
+        ],
+        "whole_shares": true
+      },
+      "low_volatility_20": {
+        "limit": 20,
+        "order": [
+          "volatility_63_annualized",
+          "security_id"
+        ],
+        "whole_shares": true
+      }
+    },
+    "selection": "At each 21-session signal, select from the most recent observed month-end intersection of S02 admissions and S04 nominal signal marks, applying only identity/admission quarantines at that key. Require a positive current S04 nominal close and a resolved contemporaneous event. Never use later price, trade status, events, continuity or labels. Order the current candidates by the frozen common basket rule, weight equally. Retain the intended universe and report attempted and actual breadth. Whole-share controls come from the earlier S04 joint experiment. The whole-pool sensitivity models fractional amounts, including SHY, to avoid a $100000 portfolio budget turning the candidate universe into a low-price filter.",
+    "decision": "Same reserve, formula, 21-session additions and daily sell-only logic as the SPY prototype. Use SPY total-return proxy only for the common exogenous volatility factor, never for trading or valuation. Use 252 log returns through origin and the latest 21 through decision; at origin force a ratio of one. On regular signals target 10 percent SHY and the policy-specific stock budget times NAV net of payout reserve and arrears. Between signals trim excess equities pro rata, then sell both invested parts pro rata if more funding for the reserve is needed. Only one batch may be pending. Last signal on which an order can be executed is determined by the preset lag and end date.",
+    "execution": "Orders are fixed at signal close for one or three sessions later. Apply 5 percent adverse limits (cent-rounded inward for whole-share controls), with 3 bp commission per side. Cap buys at signal against settled cash and worst-case aggregate limits and at execution after the payout and reserve. Independent volume evidence is S04 plus the preserved 2020 FINRA/LULD expansion; known halts and unavailable evidence block fills. In the quiet sensitivity, permit stock fills on positive archive marks and no known halt, still respecting limits, event gates and stock availability. Both use the Nasdaq SHY nominal quote, recorded volume and issuer cash distribution terms. Whole-share orders round toward zero after calculating the target and when scaled, with stock trims allowed to round up to reach the whole-share target. Premature execution is prohibited. Split-date orders are canceled. No price impact, auction capacity or assumed partial auction execution.",
+    "execution_modes": [
+      "confirmed_volume",
+      "archive_close"
+    ],
+    "accounting": "Use nominal shares and prices. Before trading, absorb observed splits and ex-date dividends on held shares, and make rights available only after the payable date (first following exchange session). Credit sales only at the S04 available-proceeds session. Pay external liabilities before trades from available cash, oldest first. Unpaid sale and issuer cash rights enter NAV. There is no interest, tax, additional expense ratio, synthetic settlement, final liquidation or forward fill. Stop before the first unresolved status of a held position or missing held mark. The paired endpoint is the shorter observed path, and partial results are labeled as such.",
+    "validation": "Require matching local source records and verify the issuer announcement supports the nominal common dividend, declaration date, record date and payment date. Verify the full order and fill history strictly earlier than ex-date equals the base run. Verify daily rows through the preceding session are identical in all arms. Reconstruct every daily NAV independently and save all next stops. No other correction or selection change.",
+    "seed": null,
+    "base_protocol": "research/goal_based_portfolio/dynamic_cushion_stocks/protocol.json",
+    "terms": {
+      "security_id": "CUSIP.34959J108",
+      "ticker": "FTV",
+      "announcement_date": "2020-01-28",
+      "ex_date": "2020-02-27",
+      "record_date": "2020-02-28",
+      "pay_date": "2020-03-27",
+      "amount_usd": 0.07,
+      "issuer_notice": "https://investors.fortive.com/news-events/press-releases/detail/130/fortive-declares-regular-quarterly-dividend-on-its-common-stock-and-its-preferred-stock",
+      "other_evidence": "The existing S04 row and both existing source captures agree on ex date. Digrin adjusted amount is discarded in favor of the issuer's nominal cash amount. Under the existing S04 model spendable cash credit is the first exchange session following the announced payable day."
+    }
+  },
+  "data_period": [
+    "2019-12-31",
+    "2020-12-30"
+  ],
+  "planned_marks": 253,
+  "closed_positions_at_end": false,
+  "reserved_outcomes_read": false,
+  "inputs": [
+    {
+      "path": "research/s04_close_acceptance/protocol.json",
+      "sha256": "b6064277333d4844b2fbb44c68f90ec5c887c3ecd4af610562f74159a57fc94c",
+      "bytes": 2143
+    },
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/sources/cta_summary_all_rows.csv.gz",
+      "sha256": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+      "bytes": 1133466
+    },
+    {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    },
+    {
+      "path": "research/s04_next/trade_dates.csv",
+      "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+      "bytes": 183809
+    },
+    {
+      "path": "research/s04_close_acceptance/status/known_execution_halts.csv",
+      "sha256": "30b7487cad2e5d5a725108413afaa14edbe58a55293a8198820babaf28f4ed09",
+      "bytes": 42
+    },
+    {
+      "path": "research/s04_close_acceptance/status/daily_volume_matches.csv.gz",
+      "sha256": "f316ddafdbb583e61fe51a73094d5e33f929d644dfea6fc1faaf30e4ee9b1d9e",
+      "bytes": 455117
+    },
+    {
+      "path": "research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv",
+      "sha256": "5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12",
+      "bytes": 2418
+    },
+    {
+      "path": "research/s04_close_acceptance/dividend_corrections.parquet",
+      "sha256": "5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027",
+      "bytes": 11502
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/s04_evidence_r3/replay.json",
+      "sha256": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+      "bytes": 70903
+    },
+    {
+      "path": "research/s04_evidence_r4/protocol.json",
+      "sha256": "2a218467c35286c707be59a759223af09201108431b62349be8968d7cafef149",
+      "bytes": 1527
+    },
+    {
+      "path": "research/s04_evidence_r4/replay.json",
+      "sha256": "8df3106c2b9747e6955941eb653e14b599982d354d009dd13a6da81ce68f20a8",
+      "bytes": 62047
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    },
+    {
+      "path": "research/s04_evidence_r4/aph/carried_marks.csv",
+      "sha256": "bb6d59879fd158b4e72def68521758a6cfa6142e2bea5fefc0c7e167e522f2a2",
+      "bytes": 6721
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_marks.csv",
+      "sha256": "a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2",
+      "bytes": 1898948
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_events.csv",
+      "sha256": "0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e",
+      "bytes": 21079
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/exit_execution.csv",
+      "sha256": "0e0c10adff78f8b56653c254d948b3d2f26aab14a9155aa9bb807ab96171b085",
+      "bytes": 157065
+    },
+    {
+      "path": "research/s04_cash_continuity/split_terms.csv",
+      "sha256": "c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508",
+      "bytes": 956
+    },
+    {
+      "path": "research/s04_cash_continuity/cash_overlay.csv",
+      "sha256": "8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba",
+      "bytes": 60403
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/cash_overlay.csv",
+      "sha256": "9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6",
+      "bytes": 16078
+    },
+    {
+      "path": "research/s04_evidence_r3/market/xel_mark_overlay.csv",
+      "sha256": "9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5",
+      "bytes": 377
+    },
+    {
+      "path": "research/data_foundation/s04/protocol.json",
+      "sha256": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+      "bytes": 3029
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/data_foundation/s04/primary_event_terms.csv",
+      "sha256": "6fbab6b06f903fcd432443472d27be5d2226812d86f48ae460986dc951fa22c4",
+      "bytes": 3035
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/quotes_2020.csv",
+      "sha256": "108ea3b1132abe0a4b80c29ac1065b68c5e260755abad4de27154362b8134f6b",
+      "bytes": 122471
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/distributions.csv",
+      "sha256": "314cc700e6adc20701efb6cc2783495a91861007afe21c33db2cb5ee17ff5c1f",
+      "bytes": 18374
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/manifest.json",
+      "sha256": "93d6bd9b45b19fdc98df1ac80c230938e74f83db52efef5b46b07f181cf4cffa",
+      "bytes": 5838
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/control_replay_2020.json",
+      "sha256": "8309d0f9b60dc984434e8de7d2dff86ad86796289e2f38f894bb3800c874163a",
+      "bytes": 3855
+    },
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/s02_mdt_identity/quarantine_keys.csv",
+      "sha256": "eaf60804a739cc3d66b2e11587aedbe654f19b61f9c5781cb43a2334207f794a",
+      "bytes": 3669
+    },
+    {
+      "path": "research/s02_identity_round2/admission_quarantine_keys.csv",
+      "sha256": "13aba49909c29c7f95979789fd2c8fc04710b06bcfaa08bea707889997d5a63c",
+      "bytes": 25375
+    },
+    {
+      "path": "research/s02_identity_round3/admission_quarantine_keys.csv",
+      "sha256": "9c16b33e8a0fe49b8a6760d030289d756d6bcc89bec981b0b05fc79ac312cd0a",
+      "bytes": 12028
+    },
+    {
+      "path": "research/s04_evidence_r4/aph/exit_sensitivity_replay.json",
+      "sha256": "040ab7d767e25685b10d775f03a5d9d58605e9ced53d897e1ebd428c07153378",
+      "bytes": 14790
+    },
+    {
+      "path": "research/s04_evidence_r4/early_cash/replay.json",
+      "sha256": "e7c63f7a5c14566f23ae85584a603a57b33175a892e8ac2998961ec3a0406d2a",
+      "bytes": 42248
+    },
+    {
+      "path": "research/s04_evidence_r4/early_cash/terms.csv",
+      "sha256": "c45e8108600fc728f44af04a74ba770bb4b0c142192f7efd181af37fe4d624c2",
+      "bytes": 1276
+    },
+    {
+      "path": "research/s04_evidence_r4/cash_series/terms.csv",
+      "sha256": "c93bb29d638f88cd245a20581966207b50c92e41fb9190cd503ef56c8585b7d9",
+      "bytes": 1692
+    },
+    {
+      "path": "research/s04_evidence_r4/cash_series/altria_terms.csv",
+      "sha256": "1791971a84f9a14cd5527a79faaffb33cfa7f0c65619ac23dd746afdcb153b2d",
+      "bytes": 262
+    },
+    {
+      "path": "research/s04_evidence_r4/cash_series/agilent_terms.csv",
+      "sha256": "9d3cd56189e86819794b0c25682525d3d6e4ece1e03405f73c6e628438cbfceb",
+      "bytes": 273
+    },
+    {
+      "path": "research/s09_intramonth_guard_finra/matches.csv.gz",
+      "sha256": "89c1e231f0f61d2f7981ef84b94fa86219cc6bc994ecfb9a087310685ae91d4d",
+      "bytes": 352410
+    },
+    {
+      "path": "research/s09_intramonth_guard_finra/source_receipt.json",
+      "sha256": "9a4b4ff77de14317fd218bfad69094da9150ffbb4a3f7e3f1e9221be12b39ac3",
+      "bytes": 195355
+    },
+    {
+      "path": "research/s09_intramonth_guard/protocol.json",
+      "sha256": "59861ddcf3910c83a2b54b983a62b82c112eb92618ccbc6169d8994c750302a1",
+      "bytes": 5380
+    },
+    {
+      "path": "research/s09_intramonth_guard/summary.csv",
+      "sha256": "de092cf47b93884cb1f2ba61ebfeb0635da2fd0c0aef5d9383a3c63e0121417c",
+      "bytes": 4238
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/protocol.json",
+      "sha256": "41bc4748e5d2b73255181514c3b82da24f8ad2556152cd805a7d8ecc8235146e",
+      "bytes": 1609
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion/protocol.json",
+      "sha256": "62fa95499c3ee2c78eb1df5cb8687cc07351bcb679556c8bba2d74566980b538",
+      "bytes": 2600
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/protocol.json",
+      "sha256": "bf15005c57d8e7df930fff1b1dc5988054cba7577f820fdee928ad8b8b789703",
+      "bytes": 5034
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/issuer_notice.html",
+      "sha256": "b57309e20f4cd07ba123e6d5dba663d968a101581d0ec6e05f3d70bafb34d7d8",
+      "bytes": 29228
+    },
+    {
+      "path": "data/release_v1/dividends/paydates_consensus.csv",
+      "sha256": "a1034c2508bd6f115daaaf60980eea757a07c887202c63021c0fd02cefecc676",
+      "bytes": 6273735
+    },
+    {
+      "path": "data/release_v1/dividends/raw/digrin_FTV.html",
+      "sha256": "ccadb5f90ecaf4d026f20ce3e64ae79f85dfb0515ed67ece8ce7ac535f4a125b",
+      "bytes": 52009
+    },
+    {
+      "path": "data/release_v1/dividends/raw/dividendhistory_FTV.html",
+      "sha256": "2432de18295483bb3e97ef578e88878870252974d121798803aee6023068a736",
+      "bytes": 39417
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s09/dynamic_cushion_stocks.py",
+      "sha256": "5f63ac04eb5ce224e2ef133a8276ab97f7b9de21c4d151b0ad88c065639d264d",
+      "bytes": 26935
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5.py",
+      "sha256": "29590f7e11b43286393fe8061c3562cef0b2fcff700e2967d7c646cd2020b40b",
+      "bytes": 14271
+    },
+    {
+      "path": "tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+      "bytes": 20063
+    },
+    {
+      "path": "integration/corporate_events_i1.py",
+      "sha256": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+      "bytes": 36345
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5_verify.py",
+      "sha256": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14",
+      "bytes": 8446
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r4.py",
+      "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+      "bytes": 5360
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_continuity.py",
+      "sha256": "97143a3503f69b2536faa2c4a88730b83fc531edb043395f10ff234e073cff76",
+      "bytes": 11698
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r3.py",
+      "sha256": "81facf036b5d6a9c547df3a39550fa17128de86bc795f71452e95bfd8b6daf48",
+      "bytes": 6224
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+      "bytes": 7433
+    },
+    {
+      "path": "tools/data_foundation/s04_close_paths.py",
+      "sha256": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142",
+      "bytes": 17783
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aph.py",
+      "sha256": "6f71b65dc7f464d5e6a6b414a8d110d737a7c41cd7947484b79768171c04684e",
+      "bytes": 11429
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_fund_controls.py",
+      "sha256": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be",
+      "bytes": 8549
+    },
+    {
+      "path": "tools/s09/dynamic_cushion.py",
+      "sha256": "92becd877a8503161210e2e34e181aa082a2e1cdd501dab6f654e8a62fbdf606",
+      "bytes": 14459
+    },
+    {
+      "path": "tools/s09/intramonth_guard.py",
+      "sha256": "f09448526efc5dc576fcde7cfa279438f6dbe3e8c48b68098f8fb8e33a86db55",
+      "bytes": 28148
+    },
+    {
+      "path": "tools/s09/intramonth_guard_finra.py",
+      "sha256": "b82328adcaa71572bf3ee32bf13c9dd71d5ed82026e6f2d3cceae2eee39eb4f9",
+      "bytes": 9392
+    },
+    {
+      "path": "tools/s09/dynamic_cushion_stocks_fortive.py",
+      "sha256": "cc41cfdd4586367b45c9d91692f22c77056c148e067271ad04bce7fe557b62fa",
+      "bytes": 3475
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/summary.csv",
+      "sha256": "a1aac4afeca926c20666afc5c5f30be744572d203ba7a7aa1d4d83a14f81c3ca",
+      "bytes": 8045
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/daily.csv",
+      "sha256": "e4a6597abb8e96ef3f28dfb2d33fd69e754853d96ed58d3ac342958892862d52",
+      "bytes": 1521544
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/coverage.csv",
+      "sha256": "6d7b451fe09599174f16a03643e855424f2cec22aa3d10032da5fe981b2712a6",
+      "bytes": 66410
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/orders.csv",
+      "sha256": "5b20c4904f84a1611c2396bfcac15fba3c8a5a73b7e52a5119e849e6f0115249",
+      "bytes": 2918559
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/fills.csv",
+      "sha256": "8df1d032845b0d20443c341c2a7644613e3ef7760ab4d4979d05c8a2753a1508",
+      "bytes": 2408803
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion_stocks/fortive/refused.csv",
+      "sha256": "d55dee582f7302e3efe1fc44e6d6e32d7839f45183df6aa113984ea0f41a0fd6",
+      "bytes": 575998
+    }
+  ],
+  "future_execution_price_mutation": {
+    "basket": "identifier_30",
+    "lag": 1,
+    "signal": "2019-12-31",
+    "execution": "2020-01-02",
+    "changed_key": "CUSIP.464287457",
+    "earlier_orders_identical": true,
+    "original_fill_canceled": true
+  },
+  "reference_daily_volatility": 0.007892452544804059,
+  "coverage": {
+    "signal_min": 267,
+    "signal_max": 333,
+    "stock_executability_days_with_volume": 168
+  },
+  "environment": {
+    "python": "3.13.2",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5",
+    "pyarrow": "21.0.0"
+  },
+  "summary": [
+    {
+      "basket": "all_fractional",
+      "execution": "confirmed_volume",
+      "lag": 1,
+      "policy": "fixed",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 91750.62127021232,
+      "goal_shortfall_usd": 8249.378729787684,
+      "net_of_paid_loss_usd": 6649.378729787684,
+      "max_flow_adjusted_drawdown_pct": 7.221994133480713,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 9.725393161786007,
+      "turnover_usd": 32417.977205953357,
+      "buy_or_sell_fills": 741,
+      "stock_keys_filled": 268,
+      "max_equity_names_held": 268,
+      "mean_nav_in_equity_pct": 18.797475972392768,
+      "max_nav_in_equity_pct": 20.343846577490936,
+      "refused": 65,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 65,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 34.479268532960496,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 2.0372681319713593e-10
+    },
+    {
+      "basket": "all_fractional",
+      "execution": "confirmed_volume",
+      "lag": 1,
+      "policy": "dynamic",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 95842.14741294028,
+      "goal_shortfall_usd": 4157.852587059722,
+      "net_of_paid_loss_usd": 2557.8525870597223,
+      "max_flow_adjusted_drawdown_pct": 3.058319365268014,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 13.696430413929495,
+      "turnover_usd": 45654.76804643165,
+      "buy_or_sell_fills": 4776,
+      "stock_keys_filled": 268,
+      "max_equity_names_held": 268,
+      "mean_nav_in_equity_pct": 14.847846195858665,
+      "max_nav_in_equity_pct": 19.76469062619499,
+      "refused": 1922,
+      "missing_volume_refusals": 804,
+      "limit_refusals": 1118,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 644.1409024177569,
+      "unpaid_dividend_rights_usd": 11.590113323999416,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 1.1641532182693481e-10
+    },
+    {
+      "basket": "all_fractional",
+      "execution": "confirmed_volume",
+      "lag": 3,
+      "policy": "fixed",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 92001.18821392092,
+      "goal_shortfall_usd": 7998.811786079081,
+      "net_of_paid_loss_usd": 6398.811786079081,
+      "max_flow_adjusted_drawdown_pct": 7.0559022082580025,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 9.650347931221964,
+      "turnover_usd": 32167.82643740652,
+      "buy_or_sell_fills": 715,
+      "stock_keys_filled": 268,
+      "max_equity_names_held": 268,
+      "mean_nav_in_equity_pct": 17.64950313385547,
+      "max_nav_in_equity_pct": 19.756973715909666,
+      "refused": 91,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 91,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 34.17314794204149,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 1.3096723705530167e-10
+    },
+    {
+      "basket": "all_fractional",
+      "execution": "confirmed_volume",
+      "lag": 3,
+      "policy": "dynamic",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 95103.5804623849,
+      "goal_shortfall_usd": 4896.419537615104,
+      "net_of_paid_loss_usd": 3296.4195376151038,
+      "max_flow_adjusted_drawdown_pct": 3.9209451739813272,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 12.484674163042651,
+      "turnover_usd": 41615.58054347547,
+      "buy_or_sell_fills": 1511,
+      "stock_keys_filled": 265,
+      "max_equity_names_held": 265,
+      "mean_nav_in_equity_pct": 15.063291927008365,
+      "max_nav_in_equity_pct": 19.313465619838244,
+      "refused": 881,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 881,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 598.9090716508645,
+      "unpaid_dividend_rights_usd": 17.23485575775762,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 5.820766091346741e-11
+    },
+    {
+      "basket": "all_fractional",
+      "execution": "archive_close",
+      "lag": 1,
+      "policy": "fixed",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 91750.62127021232,
+      "goal_shortfall_usd": 8249.378729787684,
+      "net_of_paid_loss_usd": 6649.378729787684,
+      "max_flow_adjusted_drawdown_pct": 7.221994133480713,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 9.725393161786007,
+      "turnover_usd": 32417.977205953357,
+      "buy_or_sell_fills": 741,
+      "stock_keys_filled": 268,
+      "max_equity_names_held": 268,
+      "mean_nav_in_equity_pct": 18.797475972392768,
+      "max_nav_in_equity_pct": 20.343846577490936,
+      "refused": 65,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 65,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 34.479268532960496,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 2.0372681319713593e-10
+    },
+    {
+      "basket": "all_fractional",
+      "execution": "archive_close",
+      "lag": 1,
+      "policy": "dynamic",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 95842.62900878953,
+      "goal_shortfall_usd": 4157.370991210468,
+      "net_of_paid_loss_usd": 2557.3709912104678,
+      "max_flow_adjusted_drawdown_pct": 3.055040631877426,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 13.695571642152144,
+      "turnover_usd": 45651.905473840474,
+      "buy_or_sell_fills": 5043,
+      "stock_keys_filled": 268,
+      "max_equity_names_held": 268,
+      "mean_nav_in_equity_pct": 14.813152269261549,
+      "max_nav_in_equity_pct": 19.76469062619499,
+      "refused": 1119,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 1119,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 644.205234210149,
+      "unpaid_dividend_rights_usd": 11.588056912788737,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 1.1641532182693481e-10
+    },
+    {
+      "basket": "all_fractional",
+      "execution": "archive_close",
+      "lag": 3,
+      "policy": "fixed",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 92001.18821392092,
+      "goal_shortfall_usd": 7998.811786079081,
+      "net_of_paid_loss_usd": 6398.811786079081,
+      "max_flow_adjusted_drawdown_pct": 7.0559022082580025,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 9.650347931221964,
+      "turnover_usd": 32167.82643740652,
+      "buy_or_sell_fills": 715,
+      "stock_keys_filled": 268,
+      "max_equity_names_held": 268,
+      "mean_nav_in_equity_pct": 17.64950313385547,
+      "max_nav_in_equity_pct": 19.756973715909666,
+      "refused": 91,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 91,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 34.17314794204149,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 1.3096723705530167e-10
+    },
+    {
+      "basket": "all_fractional",
+      "execution": "archive_close",
+      "lag": 3,
+      "policy": "dynamic",
+      "verified_marks": 54,
+      "paired_marks": 54,
+      "paired_end": "2020-03-18",
+      "paired_full_year": false,
+      "last_nav_usd": 95103.5804623849,
+      "goal_shortfall_usd": 4896.419537615104,
+      "net_of_paid_loss_usd": 3296.4195376151038,
+      "max_flow_adjusted_drawdown_pct": 3.9209451739813272,
+      "scheduled_usd": 1600.0,
+      "paid_usd": 1600.0,
+      "paid_on_time_usd": 1600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 12.484674163042651,
+      "turnover_usd": 41615.58054347547,
+      "buy_or_sell_fills": 1511,
+      "stock_keys_filled": 265,
+      "max_equity_names_held": 265,
+      "mean_nav_in_equity_pct": 15.063291927008365,
+      "max_nav_in_equity_pct": 19.313465619838244,
+      "refused": 881,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 881,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 598.9090716508645,
+      "unpaid_dividend_rights_usd": 17.23485575775762,
+      "stop": {
+        "date": "2020-03-19",
+        "unknown_events": {
+          "CUSIP.693656100": "unresolved_cash_amount_or_payment"
+        },
+        "missing_marks": []
+      },
+      "independent_max_accounting_error_usd": 5.820766091346741e-11
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "confirmed_volume",
+      "lag": 1,
+      "policy": "fixed",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 93160.2106619999,
+      "goal_shortfall_usd": 6839.789338000104,
+      "net_of_paid_loss_usd": -2760.210661999896,
+      "max_flow_adjusted_drawdown_pct": 7.432745145555519,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 15.052193999999997,
+      "turnover_usd": 50173.979999999996,
+      "buy_or_sell_fills": 172,
+      "stock_keys_filled": 35,
+      "max_equity_names_held": 29,
+      "mean_nav_in_equity_pct": 17.570101737399327,
+      "max_nav_in_equity_pct": 20.804574055323997,
+      "refused": 56,
+      "missing_volume_refusals": 48,
+      "limit_refusals": 8,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 25.895,
+      "stop": null,
+      "independent_max_accounting_error_usd": 1.3096723705530167e-10
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "confirmed_volume",
+      "lag": 1,
+      "policy": "dynamic",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 89881.65312799995,
+      "goal_shortfall_usd": 10118.346872000053,
+      "net_of_paid_loss_usd": 518.3468720000528,
+      "max_flow_adjusted_drawdown_pct": 3.3642782978176133,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 21.103121999999995,
+      "turnover_usd": 70343.73999999999,
+      "buy_or_sell_fills": 412,
+      "stock_keys_filled": 34,
+      "max_equity_names_held": 29,
+      "mean_nav_in_equity_pct": 8.063386979474348,
+      "max_nav_in_equity_pct": 17.766929733940728,
+      "refused": 150,
+      "missing_volume_refusals": 116,
+      "limit_refusals": 34,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 17.09,
+      "stop": null,
+      "independent_max_accounting_error_usd": 1.0186340659856796e-10
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "confirmed_volume",
+      "lag": 3,
+      "policy": "fixed",
+      "verified_marks": 213,
+      "paired_marks": 213,
+      "paired_end": "2020-11-02",
+      "paired_full_year": false,
+      "last_nav_usd": 92724.94102399999,
+      "goal_shortfall_usd": 7275.058976000015,
+      "net_of_paid_loss_usd": -724.9410239999852,
+      "max_flow_adjusted_drawdown_pct": 7.271233618659901,
+      "scheduled_usd": 8000.0,
+      "paid_usd": 8000.0,
+      "paid_on_time_usd": 8000.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 11.54661,
+      "turnover_usd": 38488.700000000004,
+      "buy_or_sell_fills": 122,
+      "stock_keys_filled": 30,
+      "max_equity_names_held": 29,
+      "mean_nav_in_equity_pct": 17.021014699899425,
+      "max_nav_in_equity_pct": 19.848109276452284,
+      "refused": 64,
+      "missing_volume_refusals": 34,
+      "limit_refusals": 30,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 34.17213,
+      "stop": {
+        "date": "2020-11-03",
+        "unknown_events": {},
+        "missing_marks": [
+          "CUSIP.037833100"
+        ]
+      },
+      "independent_max_accounting_error_usd": 5.820766091346741e-11
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "confirmed_volume",
+      "lag": 3,
+      "policy": "dynamic",
+      "verified_marks": 213,
+      "paired_marks": 213,
+      "paired_end": "2020-11-02",
+      "paired_full_year": false,
+      "last_nav_usd": 90889.73574799999,
+      "goal_shortfall_usd": 9110.264252000008,
+      "net_of_paid_loss_usd": 1110.2642520000081,
+      "max_flow_adjusted_drawdown_pct": 3.9168366978642233,
+      "scheduled_usd": 8000.0,
+      "paid_usd": 8000.0,
+      "paid_on_time_usd": 8000.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 16.444677,
+      "turnover_usd": 54815.59,
+      "buy_or_sell_fills": 225,
+      "stock_keys_filled": 30,
+      "max_equity_names_held": 29,
+      "mean_nav_in_equity_pct": 9.183667921434099,
+      "max_nav_in_equity_pct": 17.172336955611154,
+      "refused": 167,
+      "missing_volume_refusals": 92,
+      "limit_refusals": 75,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 74.47765,
+      "unpaid_dividend_rights_usd": 23.13213,
+      "stop": {
+        "date": "2020-11-03",
+        "unknown_events": {},
+        "missing_marks": [
+          "CUSIP.037833100"
+        ]
+      },
+      "independent_max_accounting_error_usd": 4.3655745685100555e-11
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "archive_close",
+      "lag": 1,
+      "policy": "fixed",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 93042.66145699991,
+      "goal_shortfall_usd": 6957.338543000093,
+      "net_of_paid_loss_usd": -2642.6614569999074,
+      "max_flow_adjusted_drawdown_pct": 7.432745145555519,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 15.584921999999999,
+      "turnover_usd": 51949.74,
+      "buy_or_sell_fills": 202,
+      "stock_keys_filled": 35,
+      "max_equity_names_held": 29,
+      "mean_nav_in_equity_pct": 17.223066768481594,
+      "max_nav_in_equity_pct": 20.041209715155514,
+      "refused": 9,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 9,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 25.895,
+      "stop": null,
+      "independent_max_accounting_error_usd": 1.1641532182693481e-10
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "archive_close",
+      "lag": 1,
+      "policy": "dynamic",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 90468.35876699993,
+      "goal_shortfall_usd": 9531.641233000075,
+      "net_of_paid_loss_usd": -68.35876699992514,
+      "max_flow_adjusted_drawdown_pct": 3.3642782978176133,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 23.745929999999998,
+      "turnover_usd": 79153.09999999999,
+      "buy_or_sell_fills": 513,
+      "stock_keys_filled": 34,
+      "max_equity_names_held": 29,
+      "mean_nav_in_equity_pct": 8.855919161791238,
+      "max_nav_in_equity_pct": 17.766929733940728,
+      "refused": 41,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 41,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 18.2,
+      "stop": null,
+      "independent_max_accounting_error_usd": 1.6007106751203537e-10
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "archive_close",
+      "lag": 3,
+      "policy": "fixed",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 93041.99711999997,
+      "goal_shortfall_usd": 6958.002880000029,
+      "net_of_paid_loss_usd": -2641.997119999971,
+      "max_flow_adjusted_drawdown_pct": 7.271233618659901,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 14.667864,
+      "turnover_usd": 48892.880000000005,
+      "buy_or_sell_fills": 178,
+      "stock_keys_filled": 35,
+      "max_equity_names_held": 30,
+      "mean_nav_in_equity_pct": 16.879113215768335,
+      "max_nav_in_equity_pct": 19.848109276452284,
+      "refused": 37,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 37,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 25.895,
+      "stop": null,
+      "independent_max_accounting_error_usd": 7.275957614183426e-11
+    },
+    {
+      "basket": "identifier_30",
+      "execution": "archive_close",
+      "lag": 3,
+      "policy": "dynamic",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 90098.53522300004,
+      "goal_shortfall_usd": 9901.464776999957,
+      "net_of_paid_loss_usd": 301.4647769999574,
+      "max_flow_adjusted_drawdown_pct": 3.9168366978642233,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 20.911559999999998,
+      "turnover_usd": 69705.20000000001,
+      "buy_or_sell_fills": 344,
+      "stock_keys_filled": 34,
+      "max_equity_names_held": 30,
+      "mean_nav_in_equity_pct": 8.736200888109751,
+      "max_nav_in_equity_pct": 17.172336955611154,
+      "refused": 90,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 90,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 17.09,
+      "stop": null,
+      "independent_max_accounting_error_usd": 5.820766091346741e-11
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "confirmed_volume",
+      "lag": 1,
+      "policy": "fixed",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 94063.92041799998,
+      "goal_shortfall_usd": 5936.07958200002,
+      "net_of_paid_loss_usd": -3663.9204179999797,
+      "max_flow_adjusted_drawdown_pct": 3.5876212577580113,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 39.050717999999996,
+      "turnover_usd": 130169.06,
+      "buy_or_sell_fills": 173,
+      "stock_keys_filled": 57,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 17.332764321797153,
+      "max_nav_in_equity_pct": 19.80000973120239,
+      "refused": 52,
+      "missing_volume_refusals": 41,
+      "limit_refusals": 11,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 34.19,
+      "stop": null,
+      "independent_max_accounting_error_usd": 7.275957614183426e-11
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "confirmed_volume",
+      "lag": 1,
+      "policy": "dynamic",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 91552.20024,
+      "goal_shortfall_usd": 8447.799759999994,
+      "net_of_paid_loss_usd": -1152.2002400000056,
+      "max_flow_adjusted_drawdown_pct": 1.9381007553726959,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 36.272684999999996,
+      "turnover_usd": 120908.94999999998,
+      "buy_or_sell_fills": 365,
+      "stock_keys_filled": 55,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 10.289636412320872,
+      "max_nav_in_equity_pct": 20.875889649621392,
+      "refused": 115,
+      "missing_volume_refusals": 100,
+      "limit_refusals": 15,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 27.8525,
+      "stop": null,
+      "independent_max_accounting_error_usd": 8.731149137020111e-11
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "confirmed_volume",
+      "lag": 3,
+      "policy": "fixed",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 91651.37062699995,
+      "goal_shortfall_usd": 8348.629373000047,
+      "net_of_paid_loss_usd": -1251.370626999953,
+      "max_flow_adjusted_drawdown_pct": 5.4733961608935955,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 38.54800499999999,
+      "turnover_usd": 128493.35,
+      "buy_or_sell_fills": 175,
+      "stock_keys_filled": 60,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 16.577356868295308,
+      "max_nav_in_equity_pct": 19.447423290700332,
+      "refused": 62,
+      "missing_volume_refusals": 41,
+      "limit_refusals": 21,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 39.615,
+      "stop": null,
+      "independent_max_accounting_error_usd": 8.731149137020111e-11
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "confirmed_volume",
+      "lag": 3,
+      "policy": "dynamic",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 91079.77872500004,
+      "goal_shortfall_usd": 8920.22127499996,
+      "net_of_paid_loss_usd": -679.7787250000401,
+      "max_flow_adjusted_drawdown_pct": 2.7038796529658238,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 32.479502999999994,
+      "turnover_usd": 108265.01000000001,
+      "buy_or_sell_fills": 306,
+      "stock_keys_filled": 55,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 11.00110040788678,
+      "max_nav_in_equity_pct": 20.697653482191676,
+      "refused": 87,
+      "missing_volume_refusals": 49,
+      "limit_refusals": 38,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 30.115000000000002,
+      "stop": null,
+      "independent_max_accounting_error_usd": 1.1641532182693481e-10
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "archive_close",
+      "lag": 1,
+      "policy": "fixed",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 93793.67304699997,
+      "goal_shortfall_usd": 6206.326953000025,
+      "net_of_paid_loss_usd": -3393.6730469999748,
+      "max_flow_adjusted_drawdown_pct": 3.5876212577580113,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 42.049932,
+      "turnover_usd": 140166.44,
+      "buy_or_sell_fills": 211,
+      "stock_keys_filled": 62,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 17.218534287737622,
+      "max_nav_in_equity_pct": 19.219275005283667,
+      "refused": 12,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 12,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 34.19,
+      "stop": null,
+      "independent_max_accounting_error_usd": 8.731149137020111e-11
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "archive_close",
+      "lag": 1,
+      "policy": "dynamic",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 91631.94274000004,
+      "goal_shortfall_usd": 8368.057259999958,
+      "net_of_paid_loss_usd": -1231.9427400000422,
+      "max_flow_adjusted_drawdown_pct": 1.9381007553726959,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 40.517685,
+      "turnover_usd": 135058.95,
+      "buy_or_sell_fills": 453,
+      "stock_keys_filled": 61,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 10.93353842514021,
+      "max_nav_in_equity_pct": 20.875889649621392,
+      "refused": 16,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 16,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 27.8525,
+      "stop": null,
+      "independent_max_accounting_error_usd": 1.1641532182693481e-10
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "archive_close",
+      "lag": 3,
+      "policy": "fixed",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 91562.72671799999,
+      "goal_shortfall_usd": 8437.27328200001,
+      "net_of_paid_loss_usd": -1162.7267179999908,
+      "max_flow_adjusted_drawdown_pct": 5.4733961608935955,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 42.14744399999999,
+      "turnover_usd": 140491.48,
+      "buy_or_sell_fills": 195,
+      "stock_keys_filled": 64,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 16.588871207901803,
+      "max_nav_in_equity_pct": 19.447423290700332,
+      "refused": 19,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 19,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 39.615,
+      "stop": null,
+      "independent_max_accounting_error_usd": 8.731149137020111e-11
+    },
+    {
+      "basket": "low_volatility_20",
+      "execution": "archive_close",
+      "lag": 3,
+      "policy": "dynamic",
+      "verified_marks": 253,
+      "paired_marks": 253,
+      "paired_end": "2020-12-30",
+      "paired_full_year": true,
+      "last_nav_usd": 90814.13428300006,
+      "goal_shortfall_usd": 9185.865716999935,
+      "net_of_paid_loss_usd": -414.1342830000649,
+      "max_flow_adjusted_drawdown_pct": 2.7038796529658238,
+      "scheduled_usd": 9600.0,
+      "paid_usd": 9600.0,
+      "paid_on_time_usd": 9600.0,
+      "max_arrears_usd": 0.0,
+      "fees_usd": 38.04076499999999,
+      "turnover_usd": 126802.55,
+      "buy_or_sell_fills": 373,
+      "stock_keys_filled": 63,
+      "max_equity_names_held": 20,
+      "mean_nav_in_equity_pct": 10.503486564617301,
+      "max_nav_in_equity_pct": 20.697653482191676,
+      "refused": 38,
+      "missing_volume_refusals": 0,
+      "limit_refusals": 38,
+      "negative_cushion_sessions": 0,
+      "current_unsettled_sales_usd": 0.0,
+      "unpaid_dividend_rights_usd": 28.442500000000003,
+      "stop": null,
+      "independent_max_accounting_error_usd": 1.1641532182693481e-10
+    }
+  ],
+  "started_at": "2026-11-22T10:09:18.814720+00:00",
+  "ended_at": "2026-11-22T10:09:23.935222+00:00"
+}

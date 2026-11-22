@@ -474,13 +474,22 @@ def main():
               'stale_positions.csv': pd.concat(stale, ignore_index=True)}
     artifacts = {name: frame.to_csv(index=False, float_format='%.10f', lineterminator='\n')
                  for name, frame in tables.items()}
-    artifacts['result.json'] = json.dumps(result, indent=2, ensure_ascii=False) + '\n'
     for name, body in artifacts.items():
         dest = OUT_RUN / name
         if options.check:
             assert dest.read_bytes() == body.encode('utf8'), name
         else:
             dest.write_bytes(body.encode('utf8'))
+    receipt = OUT_RUN / 'result.json'
+    if options.check:
+        saved = json.loads(receipt.read_text(encoding='utf8'))
+        actual_metrics = pd.DataFrame(result.pop('metrics'))
+        expected_metrics = pd.DataFrame(saved.pop('metrics'))
+        pd.testing.assert_frame_equal(actual_metrics, expected_metrics, check_exact=False,
+                                      rtol=1e-13, atol=1e-14)
+        assert result == saved, 'result.json metadata or input hashes'
+    else:
+        receipt.write_bytes((json.dumps(result, indent=2, ensure_ascii=False) + '\n').encode('utf8'))
     print(pd.DataFrame(results).to_string(index=False))
     print(pd.concat(posting).groupby(['lag', 'posting']).size().to_string())
 

@@ -1,10 +1,6 @@
 # Работа с проектом с другого устройства
 
-Репозиторий `BolgovAlex/vkr-portfolio-research` хранит планы, исходные пакеты A/B/C, код, проверки, обзоры, локальные снимки данных и материалы дополнительного исследования. Актуальный маршрут находится в `ROADMAP.md`, фактическая история - в `research/journal.jsonl`.
-
-Для текущей работы открой [длинную панель S02-S04](research/data_foundation/README.md). Там указаны манифесты, период разработки и границы денежного учета. [Инструкция v1](research/data_release_v1/REPRODUCE.md) нужна для воспроизведения прежнего выпуска и моделей.
-
-Для первых выполненных исследований акций используется отдельная [инструкция воспроизведения](research/first_research/REPRODUCE.md) и `requirements-first-research.txt`. Их входы, прогнозы и отчеты включены в Git; дополнительные снимки SEC/Yahoo лежат в [выпуске first-research-2026-11-17](https://github.com/BolgovAlex/vkr-portfolio-research/releases/tag/first-research-2026-11-17). Быстрая проверка новой поставки: `python tools/verify_first_research.py`.
+По результатам, состоянию и следующей задаче начни с [README](README.md) и [ближайшего цикла](ROADMAP.md#ближайший-цикл). Данные и код текущих расчетов распределены между закрытым Git, двумя архивами в GitHub Release и личной копией зафиксированного широкого снимка.
 
 ## Получить рабочую копию
 
@@ -18,6 +14,47 @@ cd vkr-portfolio-research
 Параметр `core.longpaths` нужен для длинных имен исходных пакетов на Windows. Обычная загрузка ZIP из GitHub годится для чтения, но для совместной разработки с разных устройств удобнее клон с историей Git.
 
 Если работаешь в облачной среде, подключи к ней этот закрытый репозиторий. Нужны Git и Python; старые пути `C:\Users\bolgo\...` из исходных отчетов не являются обязательными рабочими путями на новом устройстве. Платные облачные сервисы для проекта не включались.
+
+## Текущие расчеты S02-S09
+
+Из корня клона на Windows с Python 3.13:
+
+```powershell
+py -3.13 -m venv .venv
+$python = ".venv/Scripts/python.exe"
+& $python -m pip install -r requirements-research.txt
+& $python -m tools.data_foundation.verify_joint_coverage --check
+& $python -m tools.s09.joint_stress --check
+& $python -m tools.s09.dynamic_cushion_stocks --check
+```
+
+На Linux/macOS используй `python3.13 -m venv .venv` и `.venv/bin/python` вместо PowerShell-вызовов. Контрольная среда для этих результатов - Windows, Python 3.13.2.
+
+Для прежних денежных пилотов, широкого S09 и доступа к исходным снимкам сохрани файлы в `data/external_archives/`:
+
+| Где взять | Что скачать | Что восстанавливается |
+| --- | --- | --- |
+| [Закрытый GitHub Release](https://github.com/BolgovAlex/vkr-portfolio-research/releases/tag/repro-data-2026-11-22) | `VKR_S02_admission_20261122.zip` и `VKR_US_public_input_snapshots_20261122.zip` | Датированный допуск S02 и исходные снимки iShares, State Street, FRED, FINRA и NYSE |
+| [Личный Google Диск](https://drive.google.com/drive/folders/1TE7JBQWZHRkbJdD5qbUD6uqM27wVoEH0) | Три файла `VKR_personal_wide_1990_2026.zip.part01` … `.part03` по отдельности | Точная версия 235 889 476 байт цен Johnbrick и три сопровождающих файла. Доступ через личный аккаунт владельца |
+
+Восстановление проверяет SHA-256 архивов и частей. Три части берутся в заданном порядке. Файлы с отличающимися байтами защищены от перезаписи. [Реестр загрузок и хешей](research/portable_inputs.json).
+
+```powershell
+& $python tools/portable_inputs.py --restore
+& $python tools/portable_inputs.py --long-history --restore
+& $python -m tools.long_history.wide_backtest --check
+```
+
+Дополнительная сверка Fortive читает две оригинальные страницы из прежнего архива. Скачай [data_release_v1_raw_20261117.zip](https://github.com/BolgovAlex/vkr-portfolio-research/releases/download/data-release-v1-2026-11-17/data_release_v1_raw_20261117.zip) в `data/external_archives/` и выполни:
+
+```powershell
+& $python -S tools/data_release/restore_raw_sources.py data/external_archives/data_release_v1_raw_20261117.zip
+& $python -m tools.s09.dynamic_cushion_stocks_fortive --check
+```
+
+Для прежнего сравнения на SPY достаточно выпущенных входов в Git. `python -m tools.s09.dynamic_cushion` пересчитывает файлы CSV. Следующий запуск с `--check` проверяет хеши входов и результатов. Для повторной сборки номинального допуска FINRA из исходных ответов см. [режим offline](research/s09_intramonth_guard_finra/README.md). Проверку прежних снимков и полный аудит из оригинальных источников см. в [длинной панели](research/data_foundation/README.md), [инструкции v1](research/data_release_v1/REPRODUCE.md) и [первых исследованиях](research/first_research/REPRODUCE.md).
+
+Большие оригиналы SEC для пересборки фундаментальной панели и сырье сверки ранних свечей имеют отдельные инструкции. Для использования выпущенной панели признаков, текущего теста на акциях и широкого денежного ретроспективного счета этот кэш не требуется. Публичный текущий файл `prices.parquet` Johnbrick обновляется. Точное воспроизведение длинного счета требует сохраненного снимка из личного архива. [Сверка ранних свечей](research/s02_extension_1990/daily_price_sources.md).
 
 ## Проверить перенос без установки библиотек
 
