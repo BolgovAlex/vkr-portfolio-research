@@ -1,0 +1,138 @@
+{
+  "ticker": "BIL",
+  "first_nav": "2007-05-30",
+  "end": "2019-01-02",
+  "marks": 2920,
+  "calibration_end": "2018-12-31",
+  "evaluation_tail_only": "2019-01-02",
+  "extra_nonexchange_nav_dates": [
+    "2012-10-29",
+    "2012-10-30",
+    "2014-04-18"
+  ],
+  "issuer_aum_identity_discrepancy": {
+    "date": "2014-10-07",
+    "relative_gap": 0.009090713694150272,
+    "action": "Keep the directly published NAV. Shares and total net assets are ignored in the return series."
+  },
+  "distributions": {
+    "all_issuer_rows": 139,
+    "positive_rows": 57,
+    "pay_date_conflict_ex_date": "2008-03-03",
+    "conflict_source_row": 227,
+    "conflict_action": "Keep issuer ex-date and amount for NAV proxy. Do not admit cash spendability for this entitlement."
+  },
+  "reverse_split": {
+    "date": "2017-11-30",
+    "new_per_old": 0.5,
+    "split_source": "https://www.streetinsider.com/Press%2BReleases/State%2BStreet%2BGlobal%2BAdvisors%2BAnnounces%2BETF%2BShare%2BSplits/13511071.html"
+  },
+  "sources": {
+    "nav": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-bil.xlsx",
+    "distribution_terms": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx",
+    "annual_returns_2008_through_2017": "https://www.sec.gov/Archives/edgar/data/1064642/000119312518331964/R313.htm",
+    "annual_return_2018": "https://www.sec.gov/Archives/edgar/data/1064642/000119312519278074/d798439d497k.htm"
+  },
+  "source_files": [
+    {
+      "path": ".research_work/long_history/goals_bil/navhist-us-en-bil.xlsx",
+      "sha256": "14b3448596972532085cc77e701ace8a6b3e25d4c775240a68aacaaeaac9c8aa",
+      "bytes": 224435
+    },
+    {
+      "path": ".research_work/long_history/goals_bil/spdr-etf-historical-distributions.xlsx",
+      "sha256": "0008b3cc16472d89944e1cf36dced2ec5df5430e07c8731fcf1e38f3dd67774c",
+      "bytes": 584303
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    }
+  ],
+  "code": {
+    "path": "tools/s09/goals_bil_history.py",
+    "sha256": "144fc874091fc6cde25e80bc418cb2e625062a5819d68ccc746c50817d84fabf",
+    "bytes": 9760
+  },
+  "annual_return_checks": {
+    "2008": {
+      "calculated_percent": 1.7511682261351753,
+      "published_percent": 1.77,
+      "absolute_difference_pp": 0.018831773864824652
+    },
+    "2009": {
+      "calculated_percent": 0.09015220279625433,
+      "published_percent": 0.07,
+      "absolute_difference_pp": 0.020152202796254327
+    },
+    "2010": {
+      "calculated_percent": 0.0025559612671548727,
+      "published_percent": 0.01,
+      "absolute_difference_pp": 0.0074440387328451275
+    },
+    "2011": {
+      "calculated_percent": -0.05002102646352299,
+      "published_percent": -0.05,
+      "absolute_difference_pp": 2.1026463522988436e-05
+    },
+    "2012": {
+      "calculated_percent": -0.03994332786703676,
+      "published_percent": -0.04,
+      "absolute_difference_pp": 5.6672132963234595e-05
+    },
+    "2013": {
+      "calculated_percent": -0.07075933083012596,
+      "published_percent": -0.07,
+      "absolute_difference_pp": 0.0007593308301259597
+    },
+    "2014": {
+      "calculated_percent": -0.09886583888188546,
+      "published_percent": -0.1,
+      "absolute_difference_pp": 0.0011341611181145328
+    },
+    "2015": {
+      "calculated_percent": -0.10995332788880033,
+      "published_percent": -0.11,
+      "absolute_difference_pp": 4.667211119966677e-05
+    },
+    "2016": {
+      "calculated_percent": 0.12430858796960853,
+      "published_percent": 0.12,
+      "absolute_difference_pp": 0.004308587969608528
+    },
+    "2017": {
+      "calculated_percent": 0.687438983163359,
+      "published_percent": 0.69,
+      "absolute_difference_pp": 0.002561016836640967
+    },
+    "2018": {
+      "calculated_percent": 1.6970059393320152,
+      "published_percent": 1.7,
+      "absolute_difference_pp": 0.002994060667984748
+    }
+  },
+  "historic_replay_coverage": {
+    "2007-12-31": {
+      "origin_and_forward_marks": 253,
+      "end_after_252_returns": "2008-12-30",
+      "available_marks_through_origin": 150
+    },
+    "2011-06-30": {
+      "origin_and_forward_marks": 253,
+      "end_after_252_returns": "2012-06-29",
+      "available_marks_through_origin": 1032
+    },
+    "2017-12-29": {
+      "origin_and_forward_marks": 253,
+      "end_after_252_returns": "2019-01-02",
+      "available_marks_through_origin": 2668
+    }
+  },
+  "scope": "Retrospective total return proxy from issuer NAV, including documented split and distributions reinvested at ex-date. NAV is a valuation, not a firm trading price or cash account. No market quote, funding, spread, or auction evidence is supplied.",
+  "output": {
+    "path": "research/goal_based_portfolio/dynamic_cushion/bil_nav.csv",
+    "sha256": "8d758b0efc8bb29a53cd38cc3f4fb5ac5de8048b55f6c1be082e458d12d898ff",
+    "bytes": 275066
+  }
+}
