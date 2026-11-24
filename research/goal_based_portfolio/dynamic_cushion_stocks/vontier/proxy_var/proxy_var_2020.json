@@ -1,0 +1,361 @@
+{
+  "id": "s09-spy-shy-proxy-2019-12-31-diagnostic",
+  "scope": "Model-based proxy with SPY and SHY only. Does not estimate broad nominal stock basket risk.",
+  "basis": "Existing dynamic_cushion policy and goals_cushion_paths generator at additional presample cutoff.",
+  "origin": "2019-12-31",
+  "horizon_sessions": 252,
+  "sampling": "One intact synchronous 252-session historical window per draw, with replacement.",
+  "overlap_note": "Distinct source windows overlap. The model draws are iid conditional on the chosen window law.",
+  "source_coverage": {
+    "first_close": "2002-07-22",
+    "last_close": "2019-12-31",
+    "return_sessions_per_window": 252,
+    "overlapping_windows": 4141,
+    "crisis_windows": 1973,
+    "crisis_threshold": 0.1,
+    "crisis_windows_by_trough_year": {
+      "2002": 36,
+      "2003": 90,
+      "2008": 283,
+      "2009": 255,
+      "2010": 248,
+      "2011": 252,
+      "2015": 118,
+      "2016": 225,
+      "2018": 466
+    },
+    "distinct_crisis_trough_dates": 58,
+    "max_spy_drawdown": 0.5148146704055714
+  },
+  "simulation_draw_seed_by_law": {
+    "all": 2026112209,
+    "crisis": 2026112209
+  },
+  "simulation_draws_per_law": 4096,
+  "volatility_reference_closes": 253,
+  "volatility_reference_first_close": "2018-12-31",
+  "paired_control": "Same immutable paths, limits, settlement, fees and withdrawals. Change only the equity-budget rule.",
+  "policy_selection_or_tuning": false,
+  "prices": "SPY adjusted close and SHY NAV total return. No additional dividend credit or observed volume gate.",
+  "cash_interest": 0,
+  "sale_settlement_sessions": 3,
+  "initial_usd": 100000,
+  "configured_terminal_loss_limit_usd": 10000,
+  "observed_loss_in_simulation": "Initial capital minus final NAV minus actual withdrawals.",
+  "loss_limit_breach": "Terminal loss strictly greater than the USD loss limit.",
+  "cushion_breach": "At least one modeled close strictly below the withdrawal-adjusted floor.",
+  "crisis_filter": "Historical SPY peak-to-trough drawdown at least 10%; unrelated to the USD portfolio loss limit.",
+  "separate_joint_stress": "Deterministic double-gap stress has no probability assignment or contribution to modeled VaR.",
+  "interval_scope": "Order-statistic confidence bounds concern Monte Carlo sampling under the specified law only.",
+  "quantile_probability": 0.99,
+  "quantile_confidence": 0.95,
+  "law_results": {
+    "all": {
+      "latest_sampled_close": "2019-12-31",
+      "distinct_sampled_window_starts": 2601,
+      "paired_results": [
+        {
+          "execution_lag_sessions": 1,
+          "fixed": {
+            "paths": 4096,
+            "var95": 4532.630734961553,
+            "var99": 7915.277636880608,
+            "var99_upper": 8033.102303149353,
+            "es99": 8495.581909631916,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 7516.787067187313,
+            "mean_drawdown": 0.027095916186131302,
+            "mean_fees": 10.893593513829572,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.0263671875,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 108,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              8033.102303149353
+            ],
+            "var99_two_sided_95_interval_usd": [
+              7743.50502623475,
+              8059.6500947467575
+            ]
+          },
+          "dynamic": {
+            "paths": 4096,
+            "var95": 1853.8657407495193,
+            "var99": 2803.2397389726975,
+            "var99_upper": 2850.426477373214,
+            "es99": 2978.9642715394352,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 7775.942066511419,
+            "mean_drawdown": 0.019428422913676996,
+            "mean_fees": 20.480474942752764,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.0,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 0,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              2850.426477373214
+            ],
+            "var99_two_sided_95_interval_usd": [
+              2640.883677720136,
+              2873.7417737048527
+            ]
+          }
+        },
+        {
+          "execution_lag_sessions": 3,
+          "fixed": {
+            "paths": 4096,
+            "var95": 4480.304768797345,
+            "var99": 7763.285182101157,
+            "var99_upper": 7921.235445186612,
+            "es99": 8387.84440287401,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 7541.298317822178,
+            "mean_drawdown": 0.026900779287058803,
+            "mean_fees": 10.864948628810916,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.023193359375,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 95,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              7921.235445186612
+            ],
+            "var99_two_sided_95_interval_usd": [
+              7641.092551305977,
+              7921.235445186612
+            ]
+          },
+          "dynamic": {
+            "paths": 4096,
+            "var95": 1899.6388732447522,
+            "var99": 2753.4006830734434,
+            "var99_upper": 2890.6998140185024,
+            "es99": 3009.901117754274,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 7744.4940024471525,
+            "mean_drawdown": 0.019872227365717608,
+            "mean_fees": 19.897602515633306,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.0,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 0,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              2890.6998140185024
+            ],
+            "var99_two_sided_95_interval_usd": [
+              2659.14845957933,
+              2936.470786353777
+            ]
+          }
+        }
+      ]
+    },
+    "crisis": {
+      "latest_sampled_close": "2019-12-13",
+      "distinct_sampled_window_starts": 1717,
+      "paired_results": [
+        {
+          "execution_lag_sessions": 1,
+          "fixed": {
+            "paths": 4096,
+            "var95": 7038.99191452768,
+            "var99": 8553.964390742534,
+            "var99_upper": 8746.918588004919,
+            "es99": 9066.454938999344,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 8736.048134509727,
+            "mean_drawdown": 0.0410855338260748,
+            "mean_fees": 11.254570232864925,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.05029296875,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 206,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              8746.918588004919
+            ],
+            "var99_two_sided_95_interval_usd": [
+              8187.351051687321,
+              8771.910368380137
+            ]
+          },
+          "dynamic": {
+            "paths": 4096,
+            "var95": 2457.700012078829,
+            "var99": 2950.5836519867735,
+            "var99_upper": 3011.7809319988883,
+            "es99": 3079.9560471843947,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 8945.932747376415,
+            "mean_drawdown": 0.0244483842432966,
+            "mean_fees": 22.5301714310881,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.0,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 0,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              3011.7809319988883
+            ],
+            "var99_two_sided_95_interval_usd": [
+              2887.2187431165803,
+              3011.7809319988883
+            ]
+          }
+        },
+        {
+          "execution_lag_sessions": 3,
+          "fixed": {
+            "paths": 4096,
+            "var95": 6967.3579640911485,
+            "var99": 8496.57887424127,
+            "var99_upper": 8657.318545337694,
+            "es99": 8981.26531322727,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 8726.389472944615,
+            "mean_drawdown": 0.040759226102423496,
+            "mean_fees": 11.186616908808288,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.04443359375,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 182,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              8657.318545337694
+            ],
+            "var99_two_sided_95_interval_usd": [
+              8343.213753927674,
+              8715.653532345823
+            ]
+          },
+          "dynamic": {
+            "paths": 4096,
+            "var95": 2453.442773337316,
+            "var99": 3047.9546393091587,
+            "var99_upper": 3062.761723925505,
+            "es99": 3170.7463039796235,
+            "meets_var_limit": true,
+            "loss_limit_exceedance_rate": 0.0,
+            "mean_shortfall": 8862.172778838496,
+            "mean_drawdown": 0.02516461905271168,
+            "mean_fees": 21.935913458580966,
+            "mean_interest": 0.0,
+            "late_probability": 0.0,
+            "late_upper": 0.0007311125564754341,
+            "probability_cushion_breach": 0.0,
+            "terminal_limit_exceedance_count": 0,
+            "cushion_breach_path_count": 0,
+            "var99_one_sided_95_interval_usd": [
+              null,
+              3062.761723925505
+            ],
+            "var99_two_sided_95_interval_usd": [
+              2949.36100727717,
+              3083.925672767815
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "input_hashes": [
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion/protocol.json",
+      "sha256": "62fa95499c3ee2c78eb1df5cb8687cc07351bcb679556c8bba2d74566980b538",
+      "bytes": 2600
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion/ief_nav.csv",
+      "sha256": "d3bf4804eb2cf4eb5ca63220f250c851b456a5f4edb93f7576cccaf388557a43",
+      "bytes": 123030
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion/cash_rate.csv",
+      "sha256": "268d33825eef1d16df7b6dc10c2698d753439f77b782a3e37b3c3905a2577180",
+      "bytes": 114235
+    },
+    {
+      "path": "data/long_history/market/manifest.json",
+      "sha256": "4ece62c136f8008a89678a2f8f16682f513e00fd9a154c3f34a770b90886f4bb",
+      "bytes": 3000
+    },
+    {
+      "path": "research/goal_based_portfolio/regime_var/shy_nav_pre2020.csv",
+      "sha256": "97aeec9d1c0d3670858260d0fbace595cc413b3f17af3b4bd4b9732182df4fbf",
+      "bytes": 123032
+    },
+    {
+      "path": "research/goal_based_portfolio/regime_var/shy_nav_receipt.json",
+      "sha256": "7070cfe3929b68a42e5579754e41b093528c3da99870ffdb8638d55d3f83661b",
+      "bytes": 1364
+    },
+    {
+      "path": "research/goal_based_portfolio/dynamic_cushion/asset_receipt.json",
+      "sha256": "ba39ed6fa433b337f0a267ba43215396e5503ea43f8f7c1f7c062ee196673da1",
+      "bytes": 1630
+    }
+  ],
+  "code_hashes": [
+    {
+      "path": "tools/s09/goals_cushion_paths.py",
+      "sha256": "ea67370a2d457132bece3a78203f73638a4ec6d83738dd78c9d4f59b863c405b",
+      "bytes": 7016
+    },
+    {
+      "path": "tools/s09/dynamic_cushion.py",
+      "sha256": "92becd877a8503161210e2e34e181aa082a2e1cdd501dab6f654e8a62fbdf606",
+      "bytes": 14459
+    },
+    {
+      "path": "tools/s09/goals_policy.py",
+      "sha256": "debfca0f145b32139ef573c1588bf6d3988e0319e5d878dbda055d3c24235348",
+      "bytes": 13482
+    },
+    {
+      "path": "tools/s08/risk.py",
+      "sha256": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd",
+      "bytes": 14850
+    },
+    {
+      "path": "proxy_var_2020.py",
+      "bytes": 6412,
+      "sha256": "b1c3702163b89035b78f5f5495c4c79b92cd41534b863b5fbfb97fb07e7759bb"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  }
+}
