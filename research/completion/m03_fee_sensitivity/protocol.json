@@ -1,0 +1,101 @@
+{
+  "id": "M03-M07-development-fee-10bps-r1",
+  "recorded_on": "2026-11-24",
+  "role": "Separate post-freeze development sensitivity at S01 nominal trading commission, with no candidate selection and no reserved period payoff.",
+  "control": "markowitz",
+  "comparison": "kelly",
+  "first_signal": "2017-03-31",
+  "first_execution": "2017-04-03",
+  "last_execution": "2019-04-01",
+  "completed_intervals": 24,
+  "common_closes": 503,
+  "reference_bps_per_side": 3,
+  "rerun_bps_per_side": 10,
+  "starting_capital_usd": 100000,
+  "treatment": "Set fee to 10 basis points in both the historical target optimizer and the actual conditional order/risk/accounting loop. Reuse holding-edition corporate action, retained rights, valuation only gate and legally dated AVGO identity inputs. Preserve cohort, source prices, model, scenario seeds, gamma, bounds, cost timing, settlement and risk gates.",
+  "methods_scope": "Run only the two same-calendar monthly methods. Run each to the planned endpoint or its first unsupported actual holding event. Record both stops and their common independently reconciled prefix. Do not remove names or reparameterize in response to a stop.",
+  "evaluation": "Compare the full cash-to-terminal net wealth and 24 same post-execution months as in M07. Keep first execution fees in the terminal comparison and separate from monthly endpoints. Use already fixed S01 descriptive blocks (6 main; 3,12 sensitivity) only with complete common support. Cross-check positive fill population, cost and notional, close limits, segregated cash and independently reconciled NAV. Do not use data after the selected development tape.",
+  "fee_variants_not_run": [
+    0,
+    5,
+    25,
+    50
+  ],
+  "inputs": [
+    {
+      "path": "research/completion/m03_long_common/protocol.json",
+      "sha256": "f210355a7d2eeae09ca55a879553472f8a782d73a5f127f4c177e12b613944f4",
+      "bytes": 1352
+    },
+    {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+      "bytes": 355902
+    },
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "research/completion/wide_2020_risk_gate_protocol.json",
+      "sha256": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373",
+      "bytes": 1905
+    },
+    {
+      "path": "research/completion/m06_freeze/protocol.json",
+      "sha256": "d89580ffec2e4b1ca14bb8895ef416572f74290a778158fb6db3db74fdfa4f3f",
+      "bytes": 10984
+    },
+    {
+      "path": "research/stage_close/s01/README.md",
+      "sha256": "259ccd1624e017f33b7498c416342624db9c197d3ade53b53c29e5eba6c5181d",
+      "bytes": 14996
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "tools/s09/m03_long_common.py",
+      "sha256": "1741956cc9112a8dcb1f7bf620b3239e0322dd2b7f5dc90e7d4055c6c7d8b78e",
+      "bytes": 10500
+    },
+    {
+      "path": "tools/s09/m03_long_all_events.py",
+      "sha256": "c174a464e029fc97695d1602103324fb036156b9538dce1ae4218dd813abfd28",
+      "bytes": 9073
+    },
+    {
+      "path": "tools/s09/m03_long_holding_edition.py",
+      "sha256": "5475f82bd71cdeb41ab82f378428fc6a4e081a4de507200a92ee881cc10b0e26",
+      "bytes": 3686
+    },
+    {
+      "path": "tools/s09/m03_retained_met.py",
+      "sha256": "9d34654b0d39d1673619871ac0b0e633a1315cae8e413834e52e33316321063b",
+      "bytes": 3568
+    },
+    {
+      "path": "tools/s09/wide_2020_risk_gate.py",
+      "sha256": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198",
+      "bytes": 24008
+    },
+    {
+      "path": "tools/s09/s04_economic_rights.py",
+      "sha256": "7a2dbe9f8f3145e8c9dc59ce8fe098a83137ea8f1c1f733f324599d003a9c95d",
+      "bytes": 18071
+    },
+    {
+      "path": "tools/s09/m03_wide_development.py",
+      "sha256": "1039b4695969eaddb4d74ee092fa0c8c230a8eda61f80ef9996528d9b31c6af7",
+      "bytes": 12907
+    },
+    {
+      "path": "tools/s09/m07_development.py",
+      "sha256": "5edc973cbe5155dbcb73c828fdfb51a6fcb3d139333c73218ff689c9ef9678ac",
+      "bytes": 22856
+    }
+  ]
+}

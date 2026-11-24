@@ -1,0 +1,132 @@
+{
+  "id": "s01-monthly-control-development-replay-r1",
+  "gamma": 3,
+  "scope": "Development replay with 21-session approximation, retrospective quotes and conditional S04 execution. Compare all gamma variants if complete, without promoting a final candidate. Keep prior M06 freeze and reserved outcomes outside this experiment.",
+  "final_candidate_selected": false,
+  "reserved_outcomes_read": false,
+  "fixed_position_path_risk_only": true,
+  "selection_draws_match_baseline": {
+    "markowitz": 10,
+    "kelly": 25
+  },
+  "execution_fee_bps": 10,
+  "methods": {
+    "markowitz": {
+      "stop": {
+        "day": "2018-01-03",
+        "key": "CUSIP.46120E602",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.46120E602"
+        ],
+        "held_units": "9",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "108096.03928",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {},
+          "positions": {
+            "CUSIP.46120E602": "9"
+          },
+          "nav": null
+        }
+      },
+      "last_mark": "2018-01-02",
+      "terminal_nav_usd_on_common_close": "111473.2892800",
+      "fills": 81,
+      "fees_usd": "393.73572",
+      "unaccepted_target_signals": 0,
+      "retried_target_signals": 0,
+      "nominal_reconciliation": {
+        "independent_daily_nav_marks": 191,
+        "independent_signal_batches": 10,
+        "independent_fills": 81,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "111473.2892800",
+        "net_return": "0.1147328928",
+        "maximum_drawdown": "0.05352858040698786560293785434000642700110064616543",
+        "drawdown_peak_date": "2017-06-08",
+        "drawdown_trough_date": "2017-07-03",
+        "traded_notional_usd": "393735.7200",
+        "fees_usd": "393.7357200",
+        "released_dividend_claims": 10,
+        "gross_distributions_usd": "308.7150",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "kelly": {
+      "stop": null,
+      "last_mark": "2019-04-01",
+      "terminal_nav_usd_on_common_close": "113114.86916000",
+      "fills": 96,
+      "fees_usd": "434.20584",
+      "unaccepted_target_signals": 0,
+      "retried_target_signals": 0,
+      "nominal_reconciliation": {
+        "independent_daily_nav_marks": 503,
+        "independent_signal_batches": 25,
+        "independent_fills": 236,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "117799.74042000",
+        "net_return": "0.1779974042",
+        "maximum_drawdown": "0.15279545519333811839040847983036638940804756226683",
+        "drawdown_peak_date": "2018-09-04",
+        "drawdown_trough_date": "2018-11-23",
+        "traded_notional_usd": "1432464.58000",
+        "fees_usd": "1432.46458000",
+        "released_dividend_claims": 37,
+        "gross_distributions_usd": "911.06500",
+        "ending_receivables_usd": "41.040",
+        "ending_unsettled_sales_usd": "85156.268490"
+      }
+    }
+  },
+  "common_marks": 191,
+  "last_common_mark": "2018-01-02",
+  "completed_common_months": 9,
+  "inputs": [
+    {
+      "path": "research/completion/m03_s01_monthly_replay/protocol.json",
+      "sha256": "1b5465851a96bee0a0ce249c9b75150dd08c24bf983bda4525a910eba6f9115f",
+      "bytes": 1442
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/forecast_coverage.csv",
+      "sha256": "8a87f56d0f2c6e99d363ffda907c292725650b3aaa65365204235f112a00ca15",
+      "bytes": 288047
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/summary.json",
+      "sha256": "16b5d49fa95f075220c69939e1a154322509a3c770f9f64cb7ed82529ffea843",
+      "bytes": 308321
+    },
+    {
+      "path": "research/completion/m03_fee_sensitivity/protocol.json",
+      "sha256": "fe2f3e1bcd4a61cb58009e1ac265184f8337f09e8ca9d62b37e5664f2cfec8db",
+      "bytes": 4332
+    },
+    {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+      "bytes": 355902
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s09/m03_s01_monthly_replay.py",
+      "sha256": "750c0210d5ae7f79713cecfb8e29d0b57cc8cea5919be6320f0ae62ed590e58c",
+      "bytes": 7815
+    },
+    {
+      "path": "tools/s09/m03_fee_sensitivity.py",
+      "sha256": "8403f3377b0d04817525c8fcf68bea229149706800c53f529d7471fa2ae6c265",
+      "bytes": 8754
+    },
+    {
+      "path": "tools/s09/m01_s01_control_bridge.py",
+      "sha256": "f12ddd3fe176871b878f7c13e5257d197a696ebaf1493dce1bf4680be6d31050",
+      "bytes": 10148
+    }
+  ],
+  "archive_sha256_uncompressed": "cbcc161ff4856e90bdfce7d280ce62bcd56806d20717ad186efcc9f3ab041023"
+}

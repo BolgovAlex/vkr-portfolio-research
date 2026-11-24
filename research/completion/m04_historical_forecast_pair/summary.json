@@ -1,0 +1,277 @@
+{
+  "protocol": {
+    "id": "M04-2020-historical-mean-forecast-pair-v1",
+    "reference": "research/completion/m04_forecast_pair",
+    "role": "Exploratory development check on the existing 2020 M04 forecast roster and adjusted-close targets",
+    "candidate_first_signal": "2017-01-01",
+    "calendar_cohorts": 24,
+    "minimum_observed_cohorts_per_security": 24,
+    "shrinkage_to_current_roster": 0.5,
+    "frozen_arm": "ml_joint",
+    "history_arm": "historical_mean",
+    "history": "Each signal uses the latest 24 prior calendar month-end cohorts with cohort availability strictly before decision time. Use an equal average of exactly 24 observed returns per permanent issue ID, one from each fixed calendar cohort, each with label-ready timestamp strictly before decision time. Issue histories with any missing or late cohort receive no forecast. Do not substitute older observations. A rolling baseline may use previously matured 2020 labels.",
+    "shrinkage": "Shrink each available issue mean halfway to the equally weighted cross-sectional mean of available historical means on the original decision roster, without consulting current evaluation labels.",
+    "target": "Use the existing M04 calendar and label loaders: entry is the first close after signal, exit is 21 sessions after entry, with required source continuity and issue confirmation. Keep the original forecast universe and score its intersection with available historical means and observed targets.",
+    "metrics": "Within each signal date demean target and both forecasts on the common intersection. Report mean squared error and Pearson correlation of average ranks (Spearman rank IC). Subtract ML MSE from historical MSE and historical rank IC from ML rank IC on the same dates; average dates equally, and omit undefined rank IC pairs from the paired IC average.",
+    "scope_flags": {
+      "no_model_refit": true,
+      "no_hyperparameter_selection": true,
+      "no_portfolio_execution": true,
+      "no_reserved_outcomes": true
+    }
+  },
+  "frozen_forecast_sha256": "92cd79066e65732ae4320fc3dbcfb19532ee96ce197a08e538e4a314283bc0d0",
+  "existing_target_panel_sha256": "0e86af5a76235b34b2f67cf370e2c2d28b02477c2505cc4e689ca3bafc0a6ba4",
+  "evaluation_months": 12,
+  "rank_ic_paired_months": 12,
+  "horizon_sessions_after_next_close": 21,
+  "coverage": {
+    "eligible_roster": 3448,
+    "historical_forecasts": 2552,
+    "observed_targets": 3434,
+    "common_labels": 2543,
+    "missing_history_only": 891,
+    "missing_target_only": 9,
+    "missing_both": 5
+  },
+  "full_history_counts_by_month": {
+    "2019-12-31": {
+      "0": 13,
+      "1": 4,
+      "4": 1,
+      "5": 1,
+      "6": 7,
+      "9": 4,
+      "11": 4,
+      "12": 12,
+      "14": 4,
+      "18": 6,
+      "24": 212
+    },
+    "2020-01-31": {
+      "0": 7,
+      "1": 6,
+      "2": 4,
+      "5": 2,
+      "7": 7,
+      "9": 4,
+      "11": 4,
+      "12": 1,
+      "13": 11,
+      "15": 4,
+      "19": 6,
+      "24": 212
+    },
+    "2020-02-28": {
+      "1": 7,
+      "2": 6,
+      "3": 4,
+      "5": 1,
+      "6": 1,
+      "8": 7,
+      "9": 4,
+      "11": 4,
+      "12": 1,
+      "14": 11,
+      "16": 4,
+      "20": 6,
+      "24": 212
+    },
+    "2020-03-31": {
+      "0": 5,
+      "2": 7,
+      "3": 6,
+      "4": 4,
+      "5": 2,
+      "7": 1,
+      "9": 9,
+      "11": 5,
+      "12": 1,
+      "14": 2,
+      "15": 11,
+      "17": 4,
+      "21": 6,
+      "24": 210
+    },
+    "2020-04-30": {
+      "0": 5,
+      "4": 7,
+      "5": 8,
+      "6": 4,
+      "9": 4,
+      "11": 11,
+      "12": 3,
+      "17": 11,
+      "19": 4,
+      "23": 6,
+      "24": 210
+    },
+    "2020-05-29": {
+      "0": 5,
+      "4": 7,
+      "5": 8,
+      "6": 4,
+      "9": 4,
+      "11": 11,
+      "12": 3,
+      "17": 11,
+      "19": 4,
+      "23": 6,
+      "24": 210
+    },
+    "2020-06-30": {
+      "0": 1,
+      "1": 5,
+      "5": 7,
+      "6": 8,
+      "7": 4,
+      "9": 3,
+      "10": 1,
+      "11": 1,
+      "12": 13,
+      "15": 1,
+      "18": 11,
+      "20": 4,
+      "24": 215
+    },
+    "2020-07-31": {
+      "0": 1,
+      "3": 5,
+      "7": 7,
+      "8": 8,
+      "9": 7,
+      "12": 6,
+      "13": 1,
+      "14": 9,
+      "20": 11,
+      "22": 4,
+      "24": 215
+    },
+    "2020-08-31": {
+      "0": 8,
+      "1": 1,
+      "4": 6,
+      "8": 7,
+      "9": 8,
+      "10": 7,
+      "12": 5,
+      "13": 3,
+      "15": 10,
+      "21": 11,
+      "23": 4,
+      "24": 211
+    },
+    "2020-09-30": {
+      "0": 56,
+      "1": 1,
+      "4": 6,
+      "8": 9,
+      "9": 8,
+      "10": 7,
+      "12": 6,
+      "13": 3,
+      "15": 12,
+      "21": 11,
+      "23": 4,
+      "24": 211
+    },
+    "2020-10-30": {
+      "0": 56,
+      "2": 1,
+      "4": 1,
+      "5": 5,
+      "8": 2,
+      "9": 7,
+      "10": 8,
+      "11": 9,
+      "12": 4,
+      "13": 1,
+      "14": 5,
+      "15": 1,
+      "16": 9,
+      "22": 11,
+      "24": 213
+    },
+    "2020-11-30": {
+      "1": 47,
+      "2": 8,
+      "4": 1,
+      "6": 1,
+      "7": 5,
+      "9": 2,
+      "10": 1,
+      "11": 8,
+      "12": 12,
+      "13": 10,
+      "14": 1,
+      "15": 1,
+      "16": 2,
+      "18": 9,
+      "24": 221
+    }
+  },
+  "equal_month_centered_mse": {
+    "historical_mean": 0.009856657921048414,
+    "ml_joint": 0.009754268307225113
+  },
+  "equal_month_rank_ic": {
+    "historical_mean": -0.000974693122851783,
+    "ml_joint": -0.08741506870343967
+  },
+  "ml_minus_history_rank_ic": -0.08644037558058788,
+  "historical_minus_ml_centered_mse": 0.0001023896138233039,
+  "months_ml_lower_mse": 7,
+  "months_ml_higher_rank_ic": 6,
+  "late_at_boundary_later_and_outside_window_label_mutations_preserved_predictions": true,
+  "metrics_csv_sha256": "3b436e17ed457d31311e8c16ee55f9311a864a2c780743d5f4a58714805df807",
+  "panel_csv_sha256": "bba60b0d9fd7b59f358eaad4fba6d5bd1b9512368b8c91d02823ca496d16a380",
+  "inputs": [
+    {
+      "path": "research/completion/m04_forecast_pair/forecasts.csv",
+      "sha256": "92cd79066e65732ae4320fc3dbcfb19532ee96ce197a08e538e4a314283bc0d0",
+      "bytes": 248397
+    },
+    {
+      "path": "research/completion/m04_forecast_pair/summary.json",
+      "sha256": "0239d84e85e103cbabb4ac8070d4bcf38496f03e199ec66d161c6a638ea58a2a",
+      "bytes": 26040
+    },
+    {
+      "path": "research/completion/m04_forecast_pair/forecast_evaluation.json",
+      "sha256": "c9406d5321cf93fce82a2a6c7216e0facb05e9ca385ed4b07fcd15563cca9bcd",
+      "bytes": 1549
+    },
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "sha256": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+      "bytes": 12929595
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/completion/m04_historical_forecast_pair/protocol.json",
+      "sha256": "184ce10d2e606f1a693bc7514590a9108c3f17dc2de3ec90342ba41e8dd63510",
+      "bytes": 1968
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s09/m04_historical_forecast_pair.py",
+      "sha256": "aebe07332194004773fde25b6358b1193a78cc71a02054c0a3371b493f0c7ae1",
+      "bytes": 11438
+    },
+    {
+      "path": "tools/s09/m04_forecast_pair.py",
+      "sha256": "f721aace8a4661bf8dad6076d31e03088a618a06255800bf2ef202ab251517d3",
+      "bytes": 16108
+    }
+  ]
+}

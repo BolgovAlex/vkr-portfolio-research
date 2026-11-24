@@ -1,0 +1,10 @@
+{
+  "id": "M05-dated-moving-roster-limit-gap-conservative-r1",
+  "frozen_shock_protocol": "research/completion/m05_moving_roster_stress/protocol.json",
+  "profile": "conservative",
+  "pvh_branch": "2020-03-19",
+  "pvh_branch_rule": "Use the first published PVH case without inspecting either conservative replay.",
+  "treatment": "Rerun control and stress in the 99% confidence, 10% terminal-loss demonstration profile, using the exact same shock as the 95%/25% experiment. Preserve source eligibility, clock, event overlays and settlement, and use the same policy search and validation seeds. Apply the shock only to the frozen nominal close and to matching later adjusted-price observations if admitted.",
+  "stop_rule": "Preserve every first unresolved holding and mark. Report the common reached dates for each pair. Report annual loss only for a path completing the scheduled 252 sessions. No stop repair.",
+  "interpretation": "Record the fixed-target gate and realized path separately. This is a paired counterfactual on one historical tape, with no predictive annual VaR, ES or probability estimate."
+}

@@ -1,0 +1,199 @@
+{
+  "id": "s01-monthly-control-development-replay-isrg-r2",
+  "gamma": 1,
+  "scope": "Development replay with 21-session approximation, retrospective quotes and conditional S04 execution. Compare all gamma variants if complete, without promoting a final candidate. Keep prior M06 freeze and reserved outcomes outside this experiment.",
+  "final_candidate_selected": false,
+  "reserved_outcomes_read": false,
+  "fixed_position_path_risk_only": true,
+  "selection_draws_match_baseline": {
+    "markowitz": 25
+  },
+  "execution_fee_bps": 10,
+  "methods": {
+    "markowitz": {
+      "stop": null,
+      "last_mark": "2019-04-01",
+      "terminal_nav_usd_on_common_close": "117850.91764000",
+      "fills": 233,
+      "fees_usd": "1432.50736",
+      "unaccepted_target_signals": 0,
+      "retried_target_signals": 0,
+      "nominal_reconciliation": {
+        "independent_daily_nav_marks": 503,
+        "independent_signal_batches": 25,
+        "independent_fills": 233,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "117850.91764000",
+        "net_return": "0.1785091764",
+        "maximum_drawdown": "0.15453074037835463900325557980920934401678846253056",
+        "drawdown_peak_date": "2018-09-04",
+        "drawdown_trough_date": "2018-11-23",
+        "traded_notional_usd": "1432507.36000",
+        "fees_usd": "1432.50736000",
+        "released_dividend_claims": 37,
+        "gross_distributions_usd": "914.84500",
+        "ending_receivables_usd": "41.040",
+        "ending_unsettled_sales_usd": "85215.499200"
+      }
+    }
+  },
+  "common_marks": 503,
+  "last_common_mark": "2019-04-01",
+  "completed_common_months": 24,
+  "inputs": [
+    {
+      "path": "research/completion/m03_s01_monthly_replay/protocol.json",
+      "sha256": "1b5465851a96bee0a0ce249c9b75150dd08c24bf983bda4525a910eba6f9115f",
+      "bytes": 1442
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/forecast_coverage.csv",
+      "sha256": "8a87f56d0f2c6e99d363ffda907c292725650b3aaa65365204235f112a00ca15",
+      "bytes": 288047
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/summary.json",
+      "sha256": "16b5d49fa95f075220c69939e1a154322509a3c770f9f64cb7ed82529ffea843",
+      "bytes": 308321
+    },
+    {
+      "path": "research/completion/m03_fee_sensitivity/protocol.json",
+      "sha256": "fe2f3e1bcd4a61cb58009e1ac265184f8337f09e8ca9d62b37e5664f2cfec8db",
+      "bytes": 4332
+    },
+    {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+      "bytes": 355902
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s09/m03_s01_monthly_replay.py",
+      "sha256": "750c0210d5ae7f79713cecfb8e29d0b57cc8cea5919be6320f0ae62ed590e58c",
+      "bytes": 7815
+    },
+    {
+      "path": "tools/s09/m03_fee_sensitivity.py",
+      "sha256": "8403f3377b0d04817525c8fcf68bea229149706800c53f529d7471fa2ae6c265",
+      "bytes": 8754
+    },
+    {
+      "path": "tools/s09/m01_s01_control_bridge.py",
+      "sha256": "f12ddd3fe176871b878f7c13e5257d197a696ebaf1493dce1bf4680be6d31050",
+      "bytes": 10148
+    }
+  ],
+  "previous_archive": {
+    "path": "research/completion/m03_s01_monthly_replay/gamma_1.json.gz",
+    "sha256": "acc0eb20347a8de259b9e36506b7621f01de1311ae49770ebd4604ac9f14e5a8",
+    "bytes": 89730
+  },
+  "revision_protocol": {
+    "path": "research/completion/m03_s01_monthly_replay_r2/protocol.json",
+    "sha256": "4903267c0c2be6b2dcfb6587194da7e35546cc05b73ebc1cf47453d2175327bf",
+    "bytes": 1225
+  },
+  "retained_isrg_evidence": {
+    "security_id": "CUSIP.46120E602",
+    "ticker": "ISRG",
+    "provider_security_id": "US.CIK0001035267.COMMON",
+    "last_existing_mark": "2018-01-02",
+    "first_missing_close": "2018-01-03",
+    "last_added_close": "2019-04-01",
+    "last_existing_close_usd": "375.25",
+    "first_added_close_usd": "383.82",
+    "last_added_close_usd": "575.54",
+    "valuation_only_marks": 312,
+    "cash_events_added": 0,
+    "trade_keys_added": 0,
+    "existing_trade_keys_suppressed": 0,
+    "issuer_split_effective": "2017-10-06",
+    "issuer_split_new_for_old": 3,
+    "issuer_split_source": "https://www.sec.gov/Archives/edgar/data/1035267/000103526717000139/a20170930ex-991.htm",
+    "clearing_split_source": "https://infomemo.theocc.com/infomemos?number=41919",
+    "2018_year_end_same_cusip_source": "https://www.sec.gov/Archives/edgar/data/102909/000093247119006087/intuitivesurgicalinc.htm",
+    "s02_same_symbol_admissions": 8,
+    "new_provider_to_nominal_scale": "3",
+    "s04_scale_after_issuer_ratio": 3.000000054990643,
+    "nasdaq_cent_agreement_sessions": 372,
+    "nasdaq_original_archive_url": "https://github.com/dieperdev/nasdaq-stock-data/blob/0352380b59129a878249aedbb1723696c893f920/data/ISRG.csv",
+    "nasdaq_git_blob_sha1": "fec1546e37404d5bce80e17be53dee5df3091140",
+    "nasdaq_full_blob_sha256_verified_at_extraction": "ec96d800d365069cc57e1380ab0cf409c1ac6fc994fbeb9e3edd7c7cd295da29",
+    "nasdaq_scoped_uncompressed_sha256": "8601a9dd56cb0cbb83db4f214f19aeac7053aefb6cb70d7052198da10648338b",
+    "nasdaq_scoped_dates": [
+      "2017-10-06",
+      "2019-04-01"
+    ],
+    "provider_action_events_in_scope": 0,
+    "scope": "Incumbent NAV marks only, no roster change or order execution.",
+    "inputs": [
+      {
+        "path": "research/completion/m03_s01_monthly_replay_r2/nasdaq_isrg_frozen.csv.gz",
+        "sha256": "ee290f97c84d395b95a60e649e17008cd4e0eeed23d3f3d289165812a7fe124b",
+        "bytes": 8000
+      },
+      {
+        "path": "data/release_v1/prices/raw/events_ISRG.json",
+        "sha256": "716b09739c712436ed2821daaf382355d347d44614a4dad776f7375cfd9cb36c",
+        "bytes": 10360
+      },
+      {
+        "path": "research/data_foundation/s02/admissions.parquet",
+        "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+        "bytes": 500744
+      },
+      {
+        "path": "data/release_v1/prices/daily_panel.parquet",
+        "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+        "bytes": 80167410
+      },
+      {
+        "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+        "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+        "bytes": 410518
+      },
+      {
+        "path": "tools/s09/m03_early_basis.py",
+        "sha256": "1b6c2a4e65cde2f47e31d8a9cf7e57f47c8690a47caf9a3b7ae27fdf15f85457",
+        "bytes": 12285
+      },
+      {
+        "path": "tools/s09/m03_long_all_events.py",
+        "sha256": "c174a464e029fc97695d1602103324fb036156b9538dce1ae4218dd813abfd28",
+        "bytes": 9073
+      },
+      {
+        "path": "tools/s09/m03_retained_isrg.py",
+        "sha256": "ce5e6d5b99cd99d750205e00425e3f2ab350264e45031cb8912f2bff6b6c3568",
+        "bytes": 7801
+      }
+    ]
+  },
+  "retained_isrg_fixture": {
+    "path": "research/completion/m03_s01_monthly_replay_r2/isrg_basis.json",
+    "sha256": "fc79bca156b0865a6e04ac088a89d5de543c299661a93f4a5e6daf8b907bcd18",
+    "bytes": 3114
+  },
+  "original_prefix_verified": {
+    "markowitz": {
+      "last_verified_common_close": "2019-04-01",
+      "daily_marks_verified": 503,
+      "orders_fills_unchanged": true,
+      "entire_initial_decisions_unchanged": true
+    }
+  },
+  "revision_code": [
+    {
+      "path": "tools/s09/m03_s01_monthly_replay_r2.py",
+      "sha256": "d4c45dbefd773f1ed22757a8c66e715b90745dfafed8dd065720ba53558ae38f",
+      "bytes": 3468
+    },
+    {
+      "path": "tools/s09/m03_retained_isrg.py",
+      "sha256": "ce5e6d5b99cd99d750205e00425e3f2ab350264e45031cb8912f2bff6b6c3568",
+      "bytes": 7801
+    }
+  ],
+  "archive_sha256_uncompressed": "62ed8ccee91a7543e1347ddb5cb8cbd0d7733fc617bc3fb772282712a711da4c"
+}

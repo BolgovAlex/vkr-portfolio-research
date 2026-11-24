@@ -1,0 +1,40 @@
+{
+  "id": "M03-M07-development-s01-fee-grid-r1",
+  "recorded_on": "2026-11-24",
+  "reference_bps_per_side": 3,
+  "fee_grid_bps_per_side": [
+    0,
+    5,
+    25,
+    50
+  ],
+  "control": "markowitz",
+  "comparison": "kelly",
+  "study_classification": "conditional_development_sensitivity",
+  "scope": "Same 24 complete paired development months as the published M03 holding edition. The rate grid is prescribed by S01 and separate from the previously rerun 10-bp nominal commission.",
+  "treatment": "Apply each rate in the allocation objective and the nominal S04 execution, with the same scenario seeds, risk gate, holdings rights, close-execution controls and settlement rules.",
+  "stops": "Retain all four rates. Keep both arms and their independently reconciled common prefix at every rate. Report any stopping reason and omit full-window effects for an incomplete rate.",
+  "estimation": "Use the same S01 paired circular block inference as the 10-bp sensitivity. Report terminal net NAV, fees, turnover and drawdown on full support. Rates do not contribute to candidate selection. Reserved periods and forced terminal liquidation are outside this protocol.",
+  "inputs": [
+    {
+      "path": "research/completion/m03_fee_sensitivity/protocol.json",
+      "sha256": "fe2f3e1bcd4a61cb58009e1ac265184f8337f09e8ca9d62b37e5664f2cfec8db",
+      "bytes": 4332
+    },
+    {
+      "path": "research/completion/m03_fee_sensitivity/result.json.gz",
+      "sha256": "bbb2544891f2753286155ea3d497c66dc07ba79eb982c3fe9f0940a2b75e584f",
+      "bytes": 238890
+    },
+    {
+      "path": "tools/s09/m03_fee_sensitivity.py",
+      "sha256": "8403f3377b0d04817525c8fcf68bea229149706800c53f529d7471fa2ae6c265",
+      "bytes": 8754
+    },
+    {
+      "path": "research/stage_close/s01/README.md",
+      "sha256": "259ccd1624e017f33b7498c416342624db9c197d3ade53b53c29e5eba6c5181d",
+      "bytes": 14996
+    }
+  ]
+}

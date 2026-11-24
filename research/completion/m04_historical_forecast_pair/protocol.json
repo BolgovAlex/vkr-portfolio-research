@@ -1,0 +1,21 @@
+{
+  "id": "M04-2020-historical-mean-forecast-pair-v1",
+  "reference": "research/completion/m04_forecast_pair",
+  "role": "Exploratory development check on the existing 2020 M04 forecast roster and adjusted-close targets",
+  "candidate_first_signal": "2017-01-01",
+  "calendar_cohorts": 24,
+  "minimum_observed_cohorts_per_security": 24,
+  "shrinkage_to_current_roster": 0.5,
+  "frozen_arm": "ml_joint",
+  "history_arm": "historical_mean",
+  "history": "Each signal uses the latest 24 prior calendar month-end cohorts with cohort availability strictly before decision time. Use an equal average of exactly 24 observed returns per permanent issue ID, one from each fixed calendar cohort, each with label-ready timestamp strictly before decision time. Issue histories with any missing or late cohort receive no forecast. Do not substitute older observations. A rolling baseline may use previously matured 2020 labels.",
+  "shrinkage": "Shrink each available issue mean halfway to the equally weighted cross-sectional mean of available historical means on the original decision roster, without consulting current evaluation labels.",
+  "target": "Use the existing M04 calendar and label loaders: entry is the first close after signal, exit is 21 sessions after entry, with required source continuity and issue confirmation. Keep the original forecast universe and score its intersection with available historical means and observed targets.",
+  "metrics": "Within each signal date demean target and both forecasts on the common intersection. Report mean squared error and Pearson correlation of average ranks (Spearman rank IC). Subtract ML MSE from historical MSE and historical rank IC from ML rank IC on the same dates; average dates equally, and omit undefined rank IC pairs from the paired IC average.",
+  "scope_flags": {
+    "no_model_refit": true,
+    "no_hyperparameter_selection": true,
+    "no_portfolio_execution": true,
+    "no_reserved_outcomes": true
+  }
+}

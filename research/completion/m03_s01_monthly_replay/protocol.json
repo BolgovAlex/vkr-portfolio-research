@@ -1,0 +1,16 @@
+{
+  "id": "s01-monthly-control-development-replay-r1",
+  "recorded_on": "2026-11-24",
+  "base_revision": "4381bb4af6652124125b0c6e7c027a8bfd9cb6f7",
+  "start_signal": "2017-03-31",
+  "expected_last_execution": "2019-04-01",
+  "fallback_roster_width": 150,
+  "primary_roster_width": 200,
+  "fee_bps_per_side": 10,
+  "control_gamma_grid": [1, 3, 10],
+  "kelly_repeated_only_at": 3,
+  "forecast_source": "Use only the causal fixed 24-month expected-return forecasts in the S01 control bridge. Complete support at 200 names fails on the full window, all dates pass the previously specified 150 fallback.",
+  "target": "Uniform synchronized historical S06 21-session return law with unchanged covariance and recentered mean per issue. Monthly Markowitz and Kelly optimize the same law from actual held weights. Positions without all 24 known labels have target cap zero. Keep each outgoing holding in the fee transition using its actual marked incoming weight.",
+  "orders": "Retain the existing shared M03 scenario risk gate, full/no-sales/no-purchases tests, independent evaluation and causal conditional S04 close execution. No forced liquidation on an unaudited later date.",
+  "admission": "Development replay with 21-session approximation, retrospective quotes and conditional S04 execution. Compare all gamma variants if complete, without promoting a final candidate. Keep prior M06 freeze and reserved outcomes outside this experiment."
+}

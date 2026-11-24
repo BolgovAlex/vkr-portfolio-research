@@ -1,0 +1,132 @@
+{
+  "scope": "Two M03 full-width signal dates. Rerun native S02/S04 nominations, 253-session windows, S06 law and all M03 target weights. The distinct prior next-Close mutation covers actual submitted orders and refusals.",
+  "checks": [
+    {
+      "signal_date": "2017-03-31",
+      "decision_at_utc": "2017-03-31T23:00:00+00:00",
+      "eligible": 241,
+      "selection_seed": 81173,
+      "future_rows_perturbed": {
+        "admissions.parquet": 7510,
+        "development_signal_windows.parquet": 7510,
+        "development_warmup_closes.parquet": 175062
+      },
+      "same_window_and_target_receipts": {
+        "roster_sha256": "384ef373736fe9f175b2184ef1b003b35742823c400fbf354c8dd952c0c1cb7f",
+        "warmup_sha256": "3025ef492beaf9244f39f1906fde3312838332fd2c59365fdbbc009e5dd1dee6",
+        "block_law_sha256": "b04975361bf024a02b20017d9f38853cc497f6d8c6ef3157d71bbc580483a530",
+        "covariance_sha256": "c4879d2ca65d745c70f342ee56d393db0dc584cf1bfbaf9f0df6179208a29183",
+        "targets_sha256": {
+          "equal": "ef816c621d5b9aa8fa66ad2cbc78ce27584ac262902e50d119578f6682350d74",
+          "cash": "59f4c13183ac051510c1eea1127c45540085a860875b07d4987d64ddbf46acbe",
+          "markowitz": "009b0543a81ff158ebb2c055b8619258a0f2b511c95175f59d30ef6cfcaf2eb7",
+          "kelly": "478da297a64973722e2481bcaffe6a206fe18c855d08a149a652aeccfdf64e03"
+        },
+        "draws_sha256": "40c4b2781e86384a1fc891a5a1aaeb41b32307a09f2276fc3709f82800a7e0a0"
+      },
+      "current_bar_positive_control": true
+    },
+    {
+      "signal_date": "2018-05-31",
+      "decision_at_utc": "2018-05-31T23:00:00+00:00",
+      "eligible": 246,
+      "selection_seed": 81187,
+      "future_rows_perturbed": {
+        "admissions.parquet": 3135,
+        "development_signal_windows.parquet": 3135,
+        "development_warmup_closes.parquet": 74331
+      },
+      "same_window_and_target_receipts": {
+        "roster_sha256": "79477d17bd715b6c50bde32655d5009146be0a5721c5100b1852e50ffb63bd26",
+        "warmup_sha256": "8b61ca3917a4a721239144cb6791e043b00737f592a219b1192be8a77791c8fd",
+        "block_law_sha256": "bca76b355e009d85f5b44e364a00e414b59292b7f4015f5c097cbfdc9ba0d742",
+        "covariance_sha256": "c3798db5ae30327388df1b8b82e682eff8b738800d497cce8e19bcb138ee1ec7",
+        "targets_sha256": {
+          "equal": "c07a7f6b74323de85e2f464d97e24dab991f09c958abbe028a05ce6f9999f400",
+          "cash": "ad03396ba1f4627e67e662a75714170df3466d9aca8a4c3a8485f906fa8ebfe6",
+          "markowitz": "75decc91372950c88caef9997632e72bd6e2fbd7137b562ab25deb6511f508d0",
+          "kelly": "1f817d7a63167700ff89d24fff28d6db940d6af49b6315eb242ac45b2637063c"
+        },
+        "draws_sha256": "2fd742beb0ae9c8d702c63a411635c8762d0c65b56e8ea0bdc010181e7d41771"
+      },
+      "current_bar_positive_control": true
+    }
+  ],
+  "inputs_and_code": [
+    {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "sha256": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+      "bytes": 12929595
+    },
+    {
+      "path": "research/data_foundation/s02_daily/manifest.json",
+      "sha256": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+      "bytes": 2087
+    },
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_signal_windows.parquet",
+      "sha256": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "bytes": 89489
+    },
+    {
+      "path": "research/data_foundation/s03/provenance_development.parquet",
+      "sha256": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+      "bytes": 1919061
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "research/completion/wide_2020_risk_gate_protocol.json",
+      "sha256": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373",
+      "bytes": 1905
+    },
+    {
+      "path": "research/completion/m03_long_common/holding_edition_summary.json",
+      "sha256": "cecce4a19a72ed61982239857d7d2d8f251bda3758b4086596c7cb2a070e4420",
+      "bytes": 81902
+    },
+    {
+      "path": "research/completion/m03_wide_development/causality.json",
+      "sha256": "a7c8b52e74459536124698d3632071a622e9186e7f12a07bc824a17ab16d9a86",
+      "bytes": 13054
+    },
+    {
+      "path": "tools/s09/m03_long_common.py",
+      "sha256": "1741956cc9112a8dcb1f7bf620b3239e0322dd2b7f5dc90e7d4055c6c7d8b78e",
+      "bytes": 10500
+    },
+    {
+      "path": "tools/s09/m03_long_entry_probe.py",
+      "sha256": "3b0d82fe88b8d091da387270a5dde01d2a3d2e330417070351a325dac139105b",
+      "bytes": 14864
+    },
+    {
+      "path": "tools/s09/wide_2020_risk_gate.py",
+      "sha256": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198",
+      "bytes": 24008
+    },
+    {
+      "path": "tools/s09/m03_raw_causality.py",
+      "sha256": "50c752ba8691728edf8ebcee2c0937809132dc7e88cee8087dc82132f16e8d82",
+      "bytes": 6345
+    }
+  ]
+}

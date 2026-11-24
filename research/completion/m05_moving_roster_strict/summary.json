@@ -1,0 +1,1230 @@
+{
+  "protocol": {
+    "id": "M05-dated-moving-roster-limit-gap-conservative-r1",
+    "frozen_shock_protocol": "research/completion/m05_moving_roster_stress/protocol.json",
+    "profile": "conservative",
+    "pvh_branch": "2020-03-19",
+    "pvh_branch_rule": "Use the first published PVH case without inspecting either conservative replay.",
+    "treatment": "Rerun control and stress in the 99% confidence, 10% terminal-loss demonstration profile, using the exact same shock as the 95%/25% experiment. Preserve source eligibility, clock, event overlays and settlement, and use the same policy search and validation seeds. Apply the shock only to the frozen nominal close and to matching later adjusted-price observations if admitted.",
+    "stop_rule": "Preserve every first unresolved holding and mark. Report the common reached dates for each pair. Report annual loss only for a path completing the scheduled 252 sessions. No stop repair.",
+    "interpretation": "Record the fixed-target gate and realized path separately. This is a paired counterfactual on one historical tape, with no predictive annual VaR, ES or probability estimate."
+  },
+  "frozen_shock": {
+    "signal": "2020-08-31",
+    "execution": "2020-09-01",
+    "security_id": "CUSIP.037833100",
+    "multiplier": "0.90",
+    "rounding": "ROUND_HALF_UP to USD cent",
+    "split_issuer": "https://www.sec.gov/Archives/edgar/data/320193/000119312520213158/d49399d8k.htm"
+  },
+  "profile": {
+    "var_confidence": 0.99,
+    "annual_loss_limit": 0.1,
+    "drawdown_limit": 0.15,
+    "drawdown_breach_budget": 0.05,
+    "annual_volatility_limit": 0.15
+  },
+  "initial_capital_usd": "100000",
+  "target_last_mark": "2020-12-30",
+  "opening_to_terminal_expected_marks": 253,
+  "nominal_closes_usd": {
+    "control": "134.18",
+    "stress": "120.76"
+  },
+  "adjusted_signal_windows_affected": [],
+  "roster_sizes_by_signal": {
+    "2019-12-31": 268,
+    "2020-01-31": 268,
+    "2020-02-28": 268,
+    "2020-03-31": 273,
+    "2020-04-30": 273,
+    "2020-05-29": 273,
+    "2020-06-30": 274,
+    "2020-07-31": 274,
+    "2020-08-31": 281,
+    "2020-09-30": 334,
+    "2020-10-30": 333,
+    "2020-11-30": 329
+  },
+  "methods": {
+    "kelly": {
+      "control": {
+        "last_mark": "2020-12-30",
+        "marks": 253,
+        "terminal_nav_usd": "94300.12093400",
+        "terminal_loss_usd": "5699.87906600",
+        "maximum_drawdown": "0.2012201262007568668880232985438969429615",
+        "fills": 100,
+        "fees_usd": "78.5340660",
+        "roster_trades": {
+          "2020-03-31": {
+            "execution": "2020-04-01",
+            "eligible": 273,
+            "entered": 9,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": false
+          },
+          "2020-06-30": {
+            "execution": "2020-07-01",
+            "eligible": 274,
+            "entered": 2,
+            "left": 1,
+            "risk_status": "independent_check_failed_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-08-31": {
+            "execution": "2020-09-01",
+            "eligible": 281,
+            "entered": 11,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {
+              "CUSIP.037833100": {
+                "signal_units": "24.0",
+                "submitted": [
+                  "-24.0",
+                  "122.59"
+                ],
+                "fill": [
+                  "-24.0",
+                  "134.18",
+                  "0.9660960"
+                ],
+                "closing_units": "0"
+              }
+            },
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-09-30": {
+            "execution": "2020-10-01",
+            "eligible": 334,
+            "entered": 53,
+            "left": 0,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {
+              "CUSIP.00724F101": [
+                "5",
+                "499.51",
+                "0.749265"
+              ],
+              "CUSIP.651639106": [
+                "5",
+                "62.83",
+                "0.094245"
+              ]
+            },
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-10-30": {
+            "execution": "2020-11-02",
+            "eligible": 333,
+            "entered": 1,
+            "left": 2,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-11-30": {
+            "execution": "2020-12-01",
+            "eligible": 329,
+            "entered": 0,
+            "left": 4,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          }
+        },
+        "complete": true,
+        "stop": null,
+        "refusals": {
+          "outside_presubmitted_limit": 10
+        },
+        "reconciled": {
+          "independent_daily_nav_marks": 253,
+          "independent_signal_batches": 12,
+          "independent_fills": 100,
+          "maximum_nav_error_usd": "0",
+          "terminal_nav_usd": "94300.12093400",
+          "net_return": "-0.05699879066",
+          "maximum_drawdown": "0.2012201262007568668880232985438969429615",
+          "drawdown_peak_date": "2020-02-19",
+          "drawdown_trough_date": "2020-03-20",
+          "traded_notional_usd": "261780.2200",
+          "fees_usd": "78.53406600",
+          "released_dividend_claims": 14,
+          "gross_distributions_usd": "154.430",
+          "ending_receivables_usd": "3.8500",
+          "ending_unsettled_sales_usd": "0"
+        },
+        "signal_gate_statuses": {
+          "independent_check_failed_reduce_only": 1,
+          "no_supported_order_batch_reduce_only": 3,
+          "passed_design_and_independent_checks": 8
+        },
+        "after_trade_fixed_target_failed_dates": [
+          "2020-03-31"
+        ]
+      },
+      "stress": {
+        "last_mark": "2020-12-30",
+        "marks": 253,
+        "terminal_nav_usd": "94850.17453500",
+        "terminal_loss_usd": "5149.82546500",
+        "maximum_drawdown": "0.2012201262007568668880232985438969429615",
+        "fills": 92,
+        "fees_usd": "76.9504650",
+        "roster_trades": {
+          "2020-03-31": {
+            "execution": "2020-04-01",
+            "eligible": 273,
+            "entered": 9,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": false
+          },
+          "2020-06-30": {
+            "execution": "2020-07-01",
+            "eligible": 274,
+            "entered": 2,
+            "left": 1,
+            "risk_status": "independent_check_failed_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-08-31": {
+            "execution": "2020-09-01",
+            "eligible": 281,
+            "entered": 11,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {
+              "CUSIP.037833100": {
+                "signal_units": "24.0",
+                "submitted": [
+                  "-24.0",
+                  "122.59"
+                ],
+                "fill": null,
+                "closing_units": "24.00"
+              }
+            },
+            "off_roster_closing_positions": {
+              "CUSIP.037833100": "24.00"
+            },
+            "fixed_target_passed": false
+          },
+          "2020-09-30": {
+            "execution": "2020-10-01",
+            "eligible": 334,
+            "entered": 53,
+            "left": 0,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-10-30": {
+            "execution": "2020-11-02",
+            "eligible": 333,
+            "entered": 1,
+            "left": 2,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-11-30": {
+            "execution": "2020-12-01",
+            "eligible": 329,
+            "entered": 0,
+            "left": 4,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          }
+        },
+        "complete": true,
+        "stop": null,
+        "refusals": {
+          "outside_presubmitted_limit": 10
+        },
+        "reconciled": {
+          "independent_daily_nav_marks": 253,
+          "independent_signal_batches": 12,
+          "independent_fills": 92,
+          "maximum_nav_error_usd": "0",
+          "terminal_nav_usd": "94850.17453500",
+          "net_return": "-0.05149825465",
+          "maximum_drawdown": "0.2012201262007568668880232985438969429615",
+          "drawdown_peak_date": "2020-02-19",
+          "drawdown_trough_date": "2020-03-20",
+          "traded_notional_usd": "256501.5500",
+          "fees_usd": "76.95046500",
+          "released_dividend_claims": 14,
+          "gross_distributions_usd": "154.430",
+          "ending_receivables_usd": "3.8500",
+          "ending_unsettled_sales_usd": "0"
+        },
+        "signal_gate_statuses": {
+          "independent_check_failed_reduce_only": 1,
+          "no_supported_order_batch_reduce_only": 4,
+          "passed_design_and_independent_checks": 7
+        },
+        "after_trade_fixed_target_failed_dates": [
+          "2020-03-31",
+          "2020-08-31"
+        ]
+      },
+      "identical_pre_shock_marks_orders_fills_and_signal_decisions": true,
+      "common_marks": 253,
+      "common_last_mark": "2020-12-30",
+      "shock_day": {
+        "control": {
+          "signal_position": "24.0",
+          "submitted_order": [
+            "-24.0",
+            "122.59"
+          ],
+          "fill": [
+            "-24.0",
+            "134.18",
+            "0.9660960"
+          ],
+          "closing_position": "0",
+          "closing_nav_usd": "93970.84514600"
+        },
+        "stress": {
+          "signal_position": "24.0",
+          "submitted_order": [
+            "-24.0",
+            "122.59"
+          ],
+          "fill": null,
+          "closing_position": "24.00",
+          "closing_nav_usd": "93649.7312420"
+        }
+      },
+      "terminal_loss_delta_usd": "-550.05360100"
+    },
+    "markowitz": {
+      "control": {
+        "last_mark": "2020-12-30",
+        "marks": 253,
+        "terminal_nav_usd": "91404.0133000",
+        "terminal_loss_usd": "8595.9867000",
+        "maximum_drawdown": "0.2244455440466908020847887459913528293166",
+        "fills": 102,
+        "fees_usd": "103.361700",
+        "roster_trades": {
+          "2020-03-31": {
+            "execution": "2020-04-01",
+            "eligible": 273,
+            "entered": 9,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": false
+          },
+          "2020-06-30": {
+            "execution": "2020-07-01",
+            "eligible": 274,
+            "entered": 2,
+            "left": 1,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-08-31": {
+            "execution": "2020-09-01",
+            "eligible": 281,
+            "entered": 11,
+            "left": 4,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-09-30": {
+            "execution": "2020-10-01",
+            "eligible": 334,
+            "entered": 53,
+            "left": 0,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {
+              "CUSIP.00724F101": [
+                "3",
+                "499.51",
+                "0.449559"
+              ],
+              "CUSIP.651639106": [
+                "20",
+                "62.83",
+                "0.376980"
+              ],
+              "CUSIP.911312106": [
+                "4",
+                "167.65",
+                "0.201180"
+              ]
+            },
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-10-30": {
+            "execution": "2020-11-02",
+            "eligible": 333,
+            "entered": 1,
+            "left": 2,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-11-30": {
+            "execution": "2020-12-01",
+            "eligible": 329,
+            "entered": 0,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          }
+        },
+        "complete": true,
+        "stop": null,
+        "refusals": {
+          "outside_presubmitted_limit": 12
+        },
+        "reconciled": {
+          "independent_daily_nav_marks": 253,
+          "independent_signal_batches": 12,
+          "independent_fills": 102,
+          "maximum_nav_error_usd": "0",
+          "terminal_nav_usd": "91404.0133000",
+          "net_return": "-0.085959867",
+          "maximum_drawdown": "0.2244455440466908020847887459913528293166",
+          "drawdown_peak_date": "2020-02-19",
+          "drawdown_trough_date": "2020-03-23",
+          "traded_notional_usd": "344539.000",
+          "fees_usd": "103.3617000",
+          "released_dividend_claims": 9,
+          "gross_distributions_usd": "147.89500",
+          "ending_receivables_usd": "0",
+          "ending_unsettled_sales_usd": "0"
+        },
+        "signal_gate_statuses": {
+          "independent_check_failed_reduce_only": 1,
+          "no_supported_order_batch_reduce_only": 3,
+          "passed_design_and_independent_checks": 8
+        },
+        "after_trade_fixed_target_failed_dates": [
+          "2020-03-31"
+        ]
+      },
+      "stress": {
+        "last_mark": "2020-12-30",
+        "marks": 253,
+        "terminal_nav_usd": "91404.0133000",
+        "terminal_loss_usd": "8595.9867000",
+        "maximum_drawdown": "0.2244455440466908020847887459913528293166",
+        "fills": 102,
+        "fees_usd": "103.361700",
+        "roster_trades": {
+          "2020-03-31": {
+            "execution": "2020-04-01",
+            "eligible": 273,
+            "entered": 9,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": false
+          },
+          "2020-06-30": {
+            "execution": "2020-07-01",
+            "eligible": 274,
+            "entered": 2,
+            "left": 1,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-08-31": {
+            "execution": "2020-09-01",
+            "eligible": 281,
+            "entered": 11,
+            "left": 4,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-09-30": {
+            "execution": "2020-10-01",
+            "eligible": 334,
+            "entered": 53,
+            "left": 0,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {
+              "CUSIP.00724F101": [
+                "3",
+                "499.51",
+                "0.449559"
+              ],
+              "CUSIP.651639106": [
+                "20",
+                "62.83",
+                "0.376980"
+              ],
+              "CUSIP.911312106": [
+                "4",
+                "167.65",
+                "0.201180"
+              ]
+            },
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-10-30": {
+            "execution": "2020-11-02",
+            "eligible": 333,
+            "entered": 1,
+            "left": 2,
+            "risk_status": "passed_design_and_independent_checks",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          },
+          "2020-11-30": {
+            "execution": "2020-12-01",
+            "eligible": 329,
+            "entered": 0,
+            "left": 4,
+            "risk_status": "no_supported_order_batch_reduce_only",
+            "entry_fills": {},
+            "exits": {},
+            "off_roster_closing_positions": {},
+            "fixed_target_passed": true
+          }
+        },
+        "complete": true,
+        "stop": null,
+        "refusals": {
+          "outside_presubmitted_limit": 12
+        },
+        "reconciled": {
+          "independent_daily_nav_marks": 253,
+          "independent_signal_batches": 12,
+          "independent_fills": 102,
+          "maximum_nav_error_usd": "0",
+          "terminal_nav_usd": "91404.0133000",
+          "net_return": "-0.085959867",
+          "maximum_drawdown": "0.2244455440466908020847887459913528293166",
+          "drawdown_peak_date": "2020-02-19",
+          "drawdown_trough_date": "2020-03-23",
+          "traded_notional_usd": "344539.000",
+          "fees_usd": "103.3617000",
+          "released_dividend_claims": 9,
+          "gross_distributions_usd": "147.89500",
+          "ending_receivables_usd": "0",
+          "ending_unsettled_sales_usd": "0"
+        },
+        "signal_gate_statuses": {
+          "independent_check_failed_reduce_only": 1,
+          "no_supported_order_batch_reduce_only": 3,
+          "passed_design_and_independent_checks": 8
+        },
+        "after_trade_fixed_target_failed_dates": [
+          "2020-03-31"
+        ]
+      },
+      "identical_pre_shock_marks_orders_fills_and_signal_decisions": true,
+      "common_marks": 253,
+      "common_last_mark": "2020-12-30",
+      "shock_day": {
+        "control": {
+          "signal_position": "0",
+          "submitted_order": null,
+          "fill": null,
+          "closing_position": "0",
+          "closing_nav_usd": "92092.8710150"
+        },
+        "stress": {
+          "signal_position": "0",
+          "submitted_order": null,
+          "fill": null,
+          "closing_position": "0",
+          "closing_nav_usd": "92092.8710150"
+        }
+      },
+      "terminal_loss_delta_usd": "0E-7"
+    }
+  },
+  "cash_corrections": [
+    {
+      "security_id": "CUSIP.34959J108",
+      "ticker": "FTV",
+      "announcement_date": "2020-01-28",
+      "ex_date": "2020-02-27",
+      "record_date": "2020-02-28",
+      "pay_date": "2020-03-27",
+      "amount_usd": 0.07,
+      "issuer_notice": "https://investors.fortive.com/news-events/press-releases/detail/130/fortive-declares-regular-quarterly-dividend-on-its-common-stock-and-its-preferred-stock",
+      "other_evidence": "The existing S04 row and both existing source captures agree on ex date. Digrin adjusted amount is discarded in favor of the issuer's nominal cash amount. Under the existing S04 model spendable cash credit is the first exchange session following the announced payable day.",
+      "support_files": [
+        "data/release_v1/dividends/raw/digrin_FTV.html",
+        "data/release_v1/dividends/raw/dividendhistory_FTV.html"
+      ]
+    },
+    {
+      "pvh_ex_date": "2020-03-19",
+      "include_may_fortive": true,
+      "actions": [
+        {
+          "ticker": "PVH",
+          "security_id": "CUSIP.693656100",
+          "archive_ex_date": "2020-03-19",
+          "ex_date": "2020-03-19",
+          "amount_usd": 0.0375,
+          "payable": "2020-03-31",
+          "record_date": "2020-03-04",
+          "issuer": "https://www.sec.gov/Archives/edgar/data/78239/000007823920000061/pvh-20200503.htm",
+          "date_basis": "data/release_v1/dividends/raw/digrin_PVH.html",
+          "status": "pvh_ex_date_sensitivity"
+        },
+        {
+          "ticker": "ZBH",
+          "security_id": "CUSIP.98956P102",
+          "ex_date": "2020-03-26",
+          "amount_usd": 0.24,
+          "record_date": "2020-03-27",
+          "payable": "2020-04-30",
+          "issuer": "https://investor.zimmerbiomet.com/tools/viewpdf.aspx?page=%7BA8FBEB92-30F7-49DF-870E-A8043238D767%7D",
+          "archive_ex_date": "2020-03-26",
+          "status": "zbh_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "RJF",
+          "security_id": "CUSIP.754730109",
+          "ex_date": "2020-03-31",
+          "amount_usd": 0.37,
+          "record_date": "2020-04-01",
+          "payable": "2020-04-15",
+          "issuer": "https://www.sec.gov/Archives/edgar/data/720005/000072000520000017/rjf8-kshareholdermeeti.htm",
+          "archive_ex_date": "2020-03-31",
+          "status": "rjf_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "FTV",
+          "security_id": "CUSIP.34959J108",
+          "ex_date": "2020-05-28",
+          "amount_usd": 0.07,
+          "record_date": "2020-05-29",
+          "payable": "2020-06-26",
+          "issuer": "https://investors.fortive.com/news-events/press-releases/detail/126/fortive-declares-regular-quarterly-dividend-on-its-common-stock-and-its-preferred-stock",
+          "archive_ex_date": "2020-05-28",
+          "status": "ftv_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "ZBH",
+          "security_id": "CUSIP.98956P102",
+          "ex_date": "2020-06-26",
+          "amount_usd": 0.24,
+          "record_date": "2020-06-29",
+          "payable": "2020-07-31",
+          "issuer": "https://investor.zimmerbiomet.com/tools/viewpdf.aspx?page=%7B520B37B3-F004-4E90-841F-3B1B42B827E3%7D",
+          "archive_ex_date": "2020-06-26",
+          "status": "zbh_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "RJF",
+          "security_id": "CUSIP.754730109",
+          "ex_date": "2020-06-30",
+          "amount_usd": 0.37,
+          "record_date": "2020-07-01",
+          "payable": "2020-07-15",
+          "issuer": "https://www.sec.gov/Archives/edgar/data/720005/000072000520000032/exhibit992rjfreleasema.htm",
+          "archive_ex_date": "2020-06-30",
+          "status": "rjf_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "ROL",
+          "security_id": "CUSIP.775711104",
+          "ex_date": "2020-08-07",
+          "amount_usd": 0.08,
+          "record_date": "2020-08-10",
+          "payable": "2020-09-10",
+          "issuer": "https://www.rollins.com/investors/financial-information/sec-filings/content/0001171200-20-000501/i20440_rol-10q.htm",
+          "archive_ex_date": "2020-08-07",
+          "status": "rol_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "FTV",
+          "security_id": "CUSIP.34959J108",
+          "ex_date": "2020-08-27",
+          "amount_usd": 0.07,
+          "record_date": "2020-08-28",
+          "payable": "2020-09-25",
+          "issuer": "https://investors.fortive.com/news-events/press-releases/detail/115/fortive-declares-regular-quarterly-dividend-on-its-common-stock-and-its-preferred-stock",
+          "archive_ex_date": "2020-08-27",
+          "status": "ftv_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "ZBH",
+          "security_id": "CUSIP.98956P102",
+          "ex_date": "2020-09-29",
+          "amount_usd": 0.24,
+          "record_date": "2020-09-30",
+          "payable": "2020-10-30",
+          "issuer": "https://investor.zimmerbiomet.com/news-and-events/news/archive/09-10-2020-213022249",
+          "archive_ex_date": "2020-09-29",
+          "status": "zbh_confirmed_issuer_dividend"
+        },
+        {
+          "ticker": "RJF",
+          "security_id": "CUSIP.754730109",
+          "ex_date": "2020-09-30",
+          "amount_usd": 0.37,
+          "record_date": "2020-10-01",
+          "payable": "2020-10-15",
+          "issuer": "https://www.sec.gov/Archives/edgar/data/720005/000072000520000048/ex991rjfrelease2020aug.htm",
+          "archive_ex_date": "2020-09-30",
+          "status": "rjf_confirmed_issuer_dividend"
+        }
+      ],
+      "cash_timing": "The S04 engine posts on the payable session after orders. Spendable cash is available for the next session.",
+      "inputs": [
+        {
+          "path": "research/goal_based_portfolio/dynamic_cushion_stocks/pvh_date_sensitivity.json",
+          "sha256": "d583f88682fd2c0feb3459acb75afc5aaf113226f5133f648559f37f077133de",
+          "bytes": 432289
+        },
+        {
+          "path": "tools/s09/pvh_date_sensitivity.py",
+          "sha256": "4352575a640a40973a92077f773c1f08213081237b7cba85947ee29dae3faaa4",
+          "bytes": 20313
+        },
+        {
+          "path": "data/release_v1/dividends/paydate_quarantine.csv",
+          "sha256": "a6aacb4454476df812ffc3240aa80d41ef49e7bd55fd555f94bd7bfe0fbf95d8",
+          "bytes": 626455
+        },
+        {
+          "path": "data/release_v1/dividends/raw/digrin_PVH.html",
+          "sha256": "6c57a6adfee7ffb6962c5f2a07456cd7e8103ce0c3f56ab8ace3515a8320e382",
+          "bytes": 129833
+        },
+        {
+          "path": "data/release_v1/dividends/paydates_consensus.csv",
+          "sha256": "a1034c2508bd6f115daaaf60980eea757a07c887202c63021c0fd02cefecc676",
+          "bytes": 6273735
+        },
+        {
+          "path": "data/release_v1/dividends/raw/digrin_ZBH.html",
+          "sha256": "22bb9db72bf2fc8f9649e0670c6b1e81eb1620c61f408b29e19253384e9806b1",
+          "bytes": 61772
+        },
+        {
+          "path": "data/release_v1/dividends/raw/dividendhistory_ZBH.html",
+          "sha256": "7de97c573d7806643b5a0a3ff9f8f8507f9cbe7cdccd9e7f1b7107adc3b7584e",
+          "bytes": 41134
+        },
+        {
+          "path": "data/release_v1/dividends/raw/digrin_RJF.html",
+          "sha256": "1d7a23c7d4c29eaa0020a9f63e43c4c37544f945e7bf456da15bf29a768d90a3",
+          "bytes": 138647
+        },
+        {
+          "path": "data/release_v1/dividends/raw/dividendhistory_RJF.html",
+          "sha256": "ff5779bd3d991576853eb43e37a611dd3ded85efd1d7008ea492a17947646beb",
+          "bytes": 57739
+        },
+        {
+          "path": "data/release_v1/dividends/raw/digrin_FTV.html",
+          "sha256": "ccadb5f90ecaf4d026f20ce3e64ae79f85dfb0515ed67ece8ce7ac535f4a125b",
+          "bytes": 52009
+        },
+        {
+          "path": "data/release_v1/dividends/raw/dividendhistory_FTV.html",
+          "sha256": "2432de18295483bb3e97ef578e88878870252974d121798803aee6023068a736",
+          "bytes": 39417
+        },
+        {
+          "path": "data/release_v1/dividends/raw/digrin_ROL.html",
+          "sha256": "10a9ae29dcbe6d70466ab89a9dbd69c86a9746f3c928aae3007222a31e554e22",
+          "bytes": 147301
+        },
+        {
+          "path": "data/release_v1/dividends/raw/dividendhistory_ROL.html",
+          "sha256": "d6b9121f066f5a765d0cc43d09ab3f8ae8f99969abb1017bf4675f3afbd33d5a",
+          "bytes": 57691
+        }
+      ],
+      "code": {
+        "path": "tools/s09/wide_2020_q1_actions.py",
+        "sha256": "246e469c5f910c52f28e2a706ca933d987f2d434c26bf5f8f5456b308932c3e5",
+        "bytes": 6200
+      },
+      "rollins_november": {
+        "key": "CUSIP.775711104",
+        "ex_date": "2020-11-09",
+        "record_date": "2020-11-10",
+        "payable": "2020-12-10",
+        "regular_usd_per_pre_split_share": "0.08",
+        "special_usd_per_pre_split_share": "0.13",
+        "cash_usd_per_pre_split_share": "0.21",
+        "issuer": "https://www.rollins.com/investors/press-releases/detail/25/rollins-inc-announces-three-for-two-stock-split-regular-quarterly-and-special-cash-dividend",
+        "inputs": [
+          {
+            "path": "research/goal_based_portfolio/dynamic_cushion_stocks/vontier/replay.json",
+            "sha256": "062aa34f79afc1dbaba08fcd38dd05ae7d0e16c288e3dc10e0fdfb3bc3b2b1dd",
+            "bytes": 31640
+          },
+          {
+            "path": "data/release_v1/dividends/paydate_quarantine.csv",
+            "sha256": "a6aacb4454476df812ffc3240aa80d41ef49e7bd55fd555f94bd7bfe0fbf95d8",
+            "bytes": 626455
+          },
+          {
+            "path": "data/release_v1/dividends/raw/digrin_ROL.html",
+            "sha256": "10a9ae29dcbe6d70466ab89a9dbd69c86a9746f3c928aae3007222a31e554e22",
+            "bytes": 147301
+          },
+          {
+            "path": "data/release_v1/dividends/raw/dividendhistory_ROL.html",
+            "sha256": "d6b9121f066f5a765d0cc43d09ab3f8ae8f99969abb1017bf4675f3afbd33d5a",
+            "bytes": 57691
+          }
+        ]
+      }
+    }
+  ],
+  "rights": {
+    "sources": [
+      {
+        "path": "research/goal_based_portfolio/dynamic_cushion_stocks/vontier/replay.json",
+        "sha256": "062aa34f79afc1dbaba08fcd38dd05ae7d0e16c288e3dc10e0fdfb3bc3b2b1dd",
+        "bytes": 31640
+      },
+      {
+        "path": "data/validated_pilot/manifest.json",
+        "sha256": "2efa1145f2a296182ed42b5fe19cd2068b8892e8c36091604e8185fce74bb278",
+        "bytes": 2499
+      },
+      {
+        "path": "data/validated_pilot/raw/PFE_nasdaq_full.json",
+        "sha256": "6dfb4c1e6cb29cd5668c98872a7211d09afdae7769f59c8f31f01ed042ae29b1",
+        "bytes": 256139
+      },
+      {
+        "path": "data/validated_pilot/raw/VTRS_nasdaq_full.json",
+        "sha256": "4061fac237ad9fb8eb9f96351f731496bc0c60cbd5db3607625a29d06bcb6052",
+        "bytes": 138015
+      },
+      {
+        "path": "data/release_v1/prices/daily_panel.parquet",
+        "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+        "bytes": 80167410
+      },
+      {
+        "path": "data/release_v1/dividends/paydates_consensus.csv",
+        "sha256": "a1034c2508bd6f115daaaf60980eea757a07c887202c63021c0fd02cefecc676",
+        "bytes": 6273735
+      },
+      {
+        "path": "tools/s09/fortive_vontier_replay.py",
+        "sha256": "f8fa55d9ba20c780d889301cf51b800b34b082e4dd8546a6ab92871ed1a72789",
+        "bytes": 25107
+      }
+    ],
+    "PFE_VTRS": {
+      "effective_for_regular_way": "2020-11-17",
+      "parent": "CUSIP.717081103",
+      "child": "CUSIP.92556V106",
+      "published_approximate_ratio": 0.124079,
+      "later_exact_ratio": 0.1240788849,
+      "sources": [
+        "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-completes-transaction-combine-its-upjohn-business",
+        "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-announces-details-when-issued-and-ex-distribution",
+        "https://infomemo.theocc.com/infomemos?number=47861"
+      ],
+      "cash_in_lieu_amount": null,
+      "cash_in_lieu_credit_date": null,
+      "parent_retained": true,
+      "entitlement_at": "after regular-way Close on 2020-11-16",
+      "initial_parent_close_usd": 36.04,
+      "initial_child_close_usd": 16.34,
+      "delivery_and_cash_in_lieu_credit": "unobserved; units retained as blocked valuation rights"
+    },
+    "ROL_split": {
+      "effective_for_trading": "2020-12-11",
+      "ratio": [
+        3,
+        2
+      ],
+      "issuer": "https://www.rollins.com/investors/press-releases/detail/25/rollins-inc-announces-three-for-two-stock-split-regular-quarterly-and-special-cash-dividend",
+      "occ": "https://infomemo.theocc.com/infomemos?number=47856",
+      "fractional_units": "blocked cash-in-lieu right marked against the stock Close",
+      "cash_in_lieu_amount": null,
+      "cash_in_lieu_credit_date": null,
+      "initial_close_usd": 36.67
+    },
+    "cash": [
+      {
+        "ticker": "DD",
+        "ex_date": "2020-11-27",
+        "payable": "2020-12-15",
+        "nominal_usd": 0.3,
+        "issuer": "https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1666700%2F000166670020000053%2Fdd-20200930.htm",
+        "date_receipts": [
+          {
+            "path": "data/release_v1/dividends/raw/digrin_DD.html",
+            "sha256": "18d13b36e74f2c5ede159ae53be757e91879b9f60cbe57820da0a93c47ebbdac",
+            "bytes": 384623
+          },
+          {
+            "path": "data/release_v1/dividends/raw/dividendhistory_DD.html",
+            "sha256": "0b9670feeeb819ba78682c9a6df05de2b1d8151febede7af193c2c0da34536d8",
+            "bytes": 62068
+          }
+        ],
+        "issuer_contemporaneous_release": "https://www.prnewswire.com/news-releases/dupont-declare-regular-quarterly-dividend-on-common-stock-301151728.html"
+      },
+      {
+        "ticker": "ZBH",
+        "ex_date": "2020-12-24",
+        "payable": "2021-01-29",
+        "nominal_usd": 0.24,
+        "issuer": "https://investor.zimmerbiomet.com/news-and-events/news/archive/12-16-2020-120133630",
+        "date_receipts": [
+          {
+            "path": "data/release_v1/dividends/raw/digrin_ZBH.html",
+            "sha256": "22bb9db72bf2fc8f9649e0670c6b1e81eb1620c61f408b29e19253384e9806b1",
+            "bytes": 61772
+          },
+          {
+            "path": "data/release_v1/dividends/raw/dividendhistory_ZBH.html",
+            "sha256": "7de97c573d7806643b5a0a3ff9f8f8507f9cbe7cdccd9e7f1b7107adc3b7584e",
+            "bytes": 41134
+          }
+        ]
+      }
+    ],
+    "HCA_unconfirmed_vendor_cash_removed": {
+      "issuer_suspension": "https://www.sec.gov/Archives/edgar/data/860730/000119312520112965/d921064d8k.htm"
+    },
+    "valuation_only": {
+      "CUSIP.717081103": 30,
+      "CUSIP.92556V106": 30,
+      "CUSIP.775711104": 13
+    }
+  },
+  "inputs": [
+    {
+      "path": "research/s04_close_acceptance/protocol.json",
+      "sha256": "b6064277333d4844b2fbb44c68f90ec5c887c3ecd4af610562f74159a57fc94c",
+      "bytes": 2143
+    },
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    },
+    {
+      "path": "research/data_foundation/s04/development_path_events.parquet",
+      "sha256": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+      "bytes": 137509
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/sources/cta_summary_all_rows.csv.gz",
+      "sha256": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+      "bytes": 1133466
+    },
+    {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    },
+    {
+      "path": "research/s04_next/trade_dates.csv",
+      "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+      "bytes": 183809
+    },
+    {
+      "path": "research/s04_close_acceptance/status/known_execution_halts.csv",
+      "sha256": "30b7487cad2e5d5a725108413afaa14edbe58a55293a8198820babaf28f4ed09",
+      "bytes": 42
+    },
+    {
+      "path": "research/s04_close_acceptance/status/daily_volume_matches.csv.gz",
+      "sha256": "f316ddafdbb583e61fe51a73094d5e33f929d644dfea6fc1faaf30e4ee9b1d9e",
+      "bytes": 455117
+    },
+    {
+      "path": "research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv",
+      "sha256": "5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12",
+      "bytes": 2418
+    },
+    {
+      "path": "research/s04_close_acceptance/dividend_corrections.parquet",
+      "sha256": "5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027",
+      "bytes": 11502
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/s04_evidence_r3/replay.json",
+      "sha256": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+      "bytes": 70903
+    },
+    {
+      "path": "research/s04_evidence_r4/protocol.json",
+      "sha256": "2a218467c35286c707be59a759223af09201108431b62349be8968d7cafef149",
+      "bytes": 1527
+    },
+    {
+      "path": "research/s04_evidence_r4/replay.json",
+      "sha256": "8df3106c2b9747e6955941eb653e14b599982d354d009dd13a6da81ce68f20a8",
+      "bytes": 62047
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/aon_2018_dividend_correction.json",
+      "sha256": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+      "bytes": 2698
+    },
+    {
+      "path": "research/s04_evidence_r4/aph/carried_marks.csv",
+      "sha256": "bb6d59879fd158b4e72def68521758a6cfa6142e2bea5fefc0c7e167e522f2a2",
+      "bytes": 6721
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_marks.csv",
+      "sha256": "a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2",
+      "bytes": 1898948
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/continuation_events.csv",
+      "sha256": "0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e",
+      "bytes": 21079
+    },
+    {
+      "path": "research/s04_cash_continuity/exits/exit_execution.csv",
+      "sha256": "0e0c10adff78f8b56653c254d948b3d2f26aab14a9155aa9bb807ab96171b085",
+      "bytes": 157065
+    },
+    {
+      "path": "research/s04_cash_continuity/split_terms.csv",
+      "sha256": "c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508",
+      "bytes": 956
+    },
+    {
+      "path": "research/s04_cash_continuity/cash_overlay.csv",
+      "sha256": "8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba",
+      "bytes": 60403
+    },
+    {
+      "path": "research/s04_evidence_r3/cash/cash_overlay.csv",
+      "sha256": "9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6",
+      "bytes": 16078
+    },
+    {
+      "path": "research/s04_evidence_r3/market/xel_mark_overlay.csv",
+      "sha256": "9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5",
+      "bytes": 377
+    },
+    {
+      "path": "research/data_foundation/s04/protocol.json",
+      "sha256": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+      "bytes": 3029
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    {
+      "path": "research/s02_final/corporate_action_adjudications.csv",
+      "sha256": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+      "bytes": 486
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    },
+    {
+      "path": "research/data_foundation/s04/primary_event_terms.csv",
+      "sha256": "6fbab6b06f903fcd432443472d27be5d2226812d86f48ae460986dc951fa22c4",
+      "bytes": 3035
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/quotes_2020.csv",
+      "sha256": "108ea3b1132abe0a4b80c29ac1065b68c5e260755abad4de27154362b8134f6b",
+      "bytes": 122471
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/distributions.csv",
+      "sha256": "314cc700e6adc20701efb6cc2783495a91861007afe21c33db2cb5ee17ff5c1f",
+      "bytes": 18374
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/manifest.json",
+      "sha256": "93d6bd9b45b19fdc98df1ac80c230938e74f83db52efef5b46b07f181cf4cffa",
+      "bytes": 5838
+    },
+    {
+      "path": "research/s04_evidence_r4/funds/control_replay_2020.json",
+      "sha256": "8309d0f9b60dc984434e8de7d2dff86ad86796289e2f38f894bb3800c874163a",
+      "bytes": 3855
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5.py",
+      "sha256": "29590f7e11b43286393fe8061c3562cef0b2fcff700e2967d7c646cd2020b40b",
+      "bytes": 14271
+    },
+    {
+      "path": "tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+      "bytes": 20063
+    },
+    {
+      "path": "integration/corporate_events_i1.py",
+      "sha256": "ad6380801c638e57a2dd4ecb667e7bbe52cdfe3e22761cc0213f8aced61020f3",
+      "bytes": 36345
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5_verify.py",
+      "sha256": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14",
+      "bytes": 8446
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r4.py",
+      "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+      "bytes": 5360
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_continuity.py",
+      "sha256": "97143a3503f69b2536faa2c4a88730b83fc531edb043395f10ff234e073cff76",
+      "bytes": 11698
+    },
+    {
+      "path": "tools/data_foundation/s04_replay_r3.py",
+      "sha256": "81facf036b5d6a9c547df3a39550fa17128de86bc795f71452e95bfd8b6daf48",
+      "bytes": 6224
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+      "bytes": 7433
+    },
+    {
+      "path": "tools/data_foundation/s04_close_paths.py",
+      "sha256": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142",
+      "bytes": 17783
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_aph.py",
+      "sha256": "6f71b65dc7f464d5e6a6b414a8d110d737a7c41cd7947484b79768171c04684e",
+      "bytes": 11429
+    },
+    {
+      "path": "tools/data_foundation/s04_r4_fund_controls.py",
+      "sha256": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be",
+      "bytes": 8549
+    },
+    {
+      "path": "research/completion/m05_moving_roster_strict/protocol.json",
+      "sha256": "3f1ea15c25f242a479c71d726908ce20c7fda73547e5a747c9be1e9e2c24623e",
+      "bytes": 1111
+    },
+    {
+      "path": "research/completion/m05_moving_roster_stress/protocol.json",
+      "sha256": "112813bcb10dcc5b2915fd774f1ae49a4a0f3b75d2ebe7474dd233f7534cc418",
+      "bytes": 1897
+    },
+    {
+      "path": "tools/s09/m05_moving_roster_stress.py",
+      "sha256": "dbbacd42e4b8a3ee6e4f98f655cdc83d2d3176d726646fca2b980f2e2f3707a1",
+      "bytes": 15058
+    },
+    {
+      "path": "tools/s09/m05_moving_roster_strict.py",
+      "sha256": "264ef8804768d9755b3d6e6c6bd533a2dc5195d37e11c2778213a02787ca7237",
+      "bytes": 9833
+    }
+  ],
+  "trace_hashes": {
+    "control": {
+      "kelly": "d438ab3aa979a99cf42b2404be335e362b264a8dd2ba25d07708efae92f1c3d2",
+      "markowitz": "65d10fbf5be7c0ba22f7860729cde00599c99853a4660ee1a3503ad98965d171"
+    },
+    "stress": {
+      "kelly": "6e44fd845fa02284b9df601e07e67f99807bcb320ce15ff1e9a1445df1f5734d",
+      "markowitz": "65d10fbf5be7c0ba22f7860729cde00599c99853a4660ee1a3503ad98965d171"
+    }
+  },
+  "full_result": "result.json.gz"
+}

@@ -1,0 +1,93 @@
+{
+  "status": "calendar_candidate_only_no_trade_or_portfolio_admission",
+  "input_mode": "exchange calendar, S02 issue keys and dated event metadata, no price or portfolio outcomes",
+  "start_trade_date": "2022-01-03",
+  "end_trade_date": "2026-01-02",
+  "trade_date_rows": 1004,
+  "trade_date_rows_by_year": {
+    "2022": 251,
+    "2023": 250,
+    "2024": 252,
+    "2025": 250,
+    "2026": 1
+  },
+  "frozen_signal_rows": 48,
+  "published_next_session_agreements": 47,
+  "settlement_dates_differ_from_trading_calendar": 11,
+  "spendable_open_dates_differ_from_trading_calendar": 11,
+  "one_session_rights_pilot": {
+    "signal_date": "2022-09-30",
+    "scheduled_entry": "2022-10-03",
+    "s02_keys": 421,
+    "matched_ordinary_cash_events": 3,
+    "whole_month_keys_with_provider_or_known_event_flag": 58,
+    "ex_day_purchase_settles_after_record_date": true
+  },
+  "strict_executable_cash_months_admitted": 0,
+  "inputs": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/completion/m06_admission/by_month.csv",
+      "sha256": "c49314d3700fb6cd735e0787473df90c1652998a8c9d5cb3807816c768cc6aba",
+      "bytes": 4423
+    },
+    {
+      "path": "research/completion/m06_settlement_extension/sources.json",
+      "sha256": "12e11720c43209ce3fa1449143b0170fae408068c4bcc0d6611d7994aa86e1c7",
+      "bytes": 2044
+    },
+    {
+      "path": "tools/s09/m06_reserved_settlement.py",
+      "sha256": "0da49356f5b4ce869e2693b0109d12138343dca0d3ebb9fe7e99075da7117ba9",
+      "bytes": 8646
+    },
+    {
+      "path": "tools/s04_next/calendar.py",
+      "sha256": "5af715bf671d2b468e10705a2629537a02d04197636d051eaeaa129a57d4b03c",
+      "bytes": 3441
+    },
+    {
+      "path": "tools/stage_close/s04_settlement.py",
+      "sha256": "ef50f88e62711a60ef0c855c00cdefed9a1bf295bf46c2e2d9f51da087def712",
+      "bytes": 2337
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/signal_coverage.parquet",
+      "sha256": "1dfb71a961d358a0d0e80e66efe4f52b58f91894baac7dae322c240f58a7f60d",
+      "bytes": 73006
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/execution_coverage.parquet",
+      "sha256": "695760a6339b2b199feea2bf668cb5117e7c43deeb76b05c8bf2420d577db72a",
+      "bytes": 28043
+    },
+    {
+      "path": "research/completion/m06_settlement_extension/october_entry_dividends.csv",
+      "sha256": "9381a91e8827f56f74caea844ab20071dedef17d60481a66e9d0e11529c85e4e",
+      "bytes": 679
+    },
+    {
+      "path": "data/release_v1/prices/raw/future_A.json",
+      "sha256": "2780e6f64f7ca07f1dc22037476173f7019a8fc0c346cfd528bea32d7c6ac355",
+      "bytes": 135562
+    },
+    {
+      "path": "data/release_v1/prices/raw/future_DG.json",
+      "sha256": "b9ede37663c0d5333a9260cf8b877c1296c89df387824bf0a1125d4c8037c478",
+      "bytes": 134086
+    },
+    {
+      "path": "data/release_v1/prices/raw/future_DGX.json",
+      "sha256": "241679fb56c3eb0bbe5c08a73ac0aa57921d94bd043646fe97f81ff5fdf416a9",
+      "bytes": 135080
+    }
+  ],
+  "output_sha256": {
+    "trade_dates.csv": "dc7d8422de8f5fa43dfc61824d2218f67954477ba4b850c10f552ed4ff7fd14c",
+    "scheduled_months.csv": "c86e2ef06ce908808761756c456baf8a748da2c9d4e03d6a3a5acb3af8a7b616"
+  }
+}

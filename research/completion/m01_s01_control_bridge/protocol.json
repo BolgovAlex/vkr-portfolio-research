@@ -1,0 +1,17 @@
+{
+  "id": "s01-monthly-control-bridge-m03-r1",
+  "recorded_on": "2026-11-24",
+  "base_revision": "4381bb4af6652124125b0c6e7c027a8bfd9cb6f7",
+  "first_signal": "2017-03-31",
+  "last_signal": "2019-03-29",
+  "completed_cohorts": 24,
+  "mean_shrinkage": 0.5,
+  "commission_bps_per_side": 10,
+  "markowitz_gamma": [1, 3, 10],
+  "price_width_reference": 200,
+  "common_roster": "Start from the exact M03 price nominations. Require the same CUSIP and one known return for each of the latest 24 consecutive completed monthly cohorts. At each signal every label must be available strictly before its decision. No imputation or replacement with earlier cohorts for any name.",
+  "label": "Released S02 monthly adjusted-close return proxy, chosen through the S03 development-label table. Cohorts defined on the archived trading calendar and mature only after the published convention for the endpoint daily bar.",
+  "scenario": "Use the uniform joint 21-session S06 windows available at each signal. Recenter the entire column by the difference of its 24-month shrunk mean and its scenario mean. Retain the probabilities, common draw dates and covariance. Also score a separately constructed set of 24 synchronized calendar-month historical scenarios on the same complete-support roster.",
+  "objective": "From a fresh cash state per signal solve monthly Markowitz with all three declared gamma values and Kelly. Score net of financing one whole initial portfolio transition in continuous weights. Keep positive terminal gross multipliers and the S07 target caps. No gamma is chosen using these target snapshots.",
+  "scope": "Development input and optimization bridge. No gain estimate, execution ledger, held positions, reserved-period outcomes, or adaptive risk certification."
+}

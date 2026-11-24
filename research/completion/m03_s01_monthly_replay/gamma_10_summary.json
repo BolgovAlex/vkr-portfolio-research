@@ -1,0 +1,105 @@
+{
+  "id": "s01-monthly-control-development-replay-r1",
+  "gamma": 10,
+  "scope": "Development replay with 21-session approximation, retrospective quotes and conditional S04 execution. Compare all gamma variants if complete, without promoting a final candidate. Keep prior M06 freeze and reserved outcomes outside this experiment.",
+  "final_candidate_selected": false,
+  "reserved_outcomes_read": false,
+  "fixed_position_path_risk_only": true,
+  "selection_draws_match_baseline": {
+    "markowitz": 10
+  },
+  "execution_fee_bps": 10,
+  "methods": {
+    "markowitz": {
+      "stop": {
+        "day": "2018-01-03",
+        "key": "CUSIP.46120E602",
+        "reason": "missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.46120E602"
+        ],
+        "held_units": "24",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "107447.82766",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {},
+          "positions": {
+            "CUSIP.46120E602": "24"
+          },
+          "nav": null
+        }
+      },
+      "last_mark": "2018-01-02",
+      "terminal_nav_usd_on_common_close": "116453.8276600",
+      "fills": 100,
+      "fees_usd": "304.13234",
+      "unaccepted_target_signals": 0,
+      "retried_target_signals": 0,
+      "nominal_reconciliation": {
+        "independent_daily_nav_marks": 191,
+        "independent_signal_batches": 10,
+        "independent_fills": 100,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "116453.8276600",
+        "net_return": "0.1645382766",
+        "maximum_drawdown": "0.04737712834054158087764515484818518202647558687740",
+        "drawdown_peak_date": "2017-06-08",
+        "drawdown_trough_date": "2017-07-03",
+        "traded_notional_usd": "304132.3400",
+        "fees_usd": "304.1323400",
+        "released_dividend_claims": 18,
+        "gross_distributions_usd": "453.98000",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    }
+  },
+  "common_marks": 191,
+  "last_common_mark": "2018-01-02",
+  "completed_common_months": 9,
+  "inputs": [
+    {
+      "path": "research/completion/m03_s01_monthly_replay/protocol.json",
+      "sha256": "1b5465851a96bee0a0ce249c9b75150dd08c24bf983bda4525a910eba6f9115f",
+      "bytes": 1442
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/forecast_coverage.csv",
+      "sha256": "8a87f56d0f2c6e99d363ffda907c292725650b3aaa65365204235f112a00ca15",
+      "bytes": 288047
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/summary.json",
+      "sha256": "16b5d49fa95f075220c69939e1a154322509a3c770f9f64cb7ed82529ffea843",
+      "bytes": 308321
+    },
+    {
+      "path": "research/completion/m03_fee_sensitivity/protocol.json",
+      "sha256": "fe2f3e1bcd4a61cb58009e1ac265184f8337f09e8ca9d62b37e5664f2cfec8db",
+      "bytes": 4332
+    },
+    {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+      "bytes": 355902
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s09/m03_s01_monthly_replay.py",
+      "sha256": "750c0210d5ae7f79713cecfb8e29d0b57cc8cea5919be6320f0ae62ed590e58c",
+      "bytes": 7815
+    },
+    {
+      "path": "tools/s09/m03_fee_sensitivity.py",
+      "sha256": "8403f3377b0d04817525c8fcf68bea229149706800c53f529d7471fa2ae6c265",
+      "bytes": 8754
+    },
+    {
+      "path": "tools/s09/m01_s01_control_bridge.py",
+      "sha256": "f12ddd3fe176871b878f7c13e5257d197a696ebaf1493dce1bf4680be6d31050",
+      "bytes": 10148
+    }
+  ],
+  "archive_sha256_uncompressed": "5a67074f2d8d358dcd224a1f80cbd1bf1d85c2e7be16a9c8d780d5175aa6a6fe"
+}

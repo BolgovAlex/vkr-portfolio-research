@@ -1,0 +1,569 @@
+{
+  "horizon_return_sessions": 252,
+  "actual_book_profile": "moderate",
+  "terminal_thresholds": {
+    "conservative": "0.1",
+    "moderate": "0.25"
+  },
+  "window_metric": "1 - terminal NAV / inherited origin NAV, at daily closes, after actual modeled fees",
+  "unique_historical_date_windows": 253,
+  "maximum_calendar_disjoint_windows": 2,
+  "conditional_iid_sample_size_for_finite_95pct_upper_var_bound": {
+    "conservative": 299,
+    "moderate": 59
+  },
+  "iid_assumption_used_for_these_books": false,
+  "var_or_es_estimate_produced": false,
+  "cross_gap_windows_allowed": false,
+  "cash_event_variants_count_twice_in_date_support": false,
+  "checks": {
+    "prior_handpicked_policy_windows_exact": 15,
+    "rational_terminal_loss_and_threshold_rows": 1275,
+    "calendar_no_missing_marks_and_independent_disjoint_count": true,
+    "all_cash_and_nav_identity_checks_passed": true
+  },
+  "tapes": [
+    {
+      "tape": "2017_to_2019",
+      "cash_event_convention": "long_archive",
+      "origin_close": "2017-03-31",
+      "last_close": "2019-04-01",
+      "valuation_closes": 503,
+      "return_sessions": 502,
+      "rolling_windows_per_policy": 251,
+      "maximum_disjoint_return_windows": 1,
+      "earliest_disjoint_windows": [
+        {
+          "origin": "2017-03-31",
+          "terminal": "2018-04-03"
+        }
+      ],
+      "dated_signal_widths": {
+        "2017-03-31": 241,
+        "2017-04-28": 240,
+        "2017-05-31": 239,
+        "2017-06-30": 239,
+        "2017-07-31": 239,
+        "2017-08-31": 240,
+        "2017-09-29": 239,
+        "2017-10-31": 251,
+        "2017-11-30": 245,
+        "2017-12-29": 244,
+        "2018-01-31": 244,
+        "2018-02-28": 244,
+        "2018-03-29": 243,
+        "2018-04-30": 250,
+        "2018-05-31": 246,
+        "2018-06-29": 245,
+        "2018-07-31": 245,
+        "2018-08-31": 245,
+        "2018-09-28": 245,
+        "2018-10-31": 257,
+        "2018-11-30": 256,
+        "2018-12-31": 256,
+        "2019-01-31": 256,
+        "2019-02-28": 254,
+        "2019-03-29": 253
+      },
+      "minimum_width": 239,
+      "maximum_width": 257,
+      "policies": {
+        "cash": {
+          "windows": 251,
+          "maximum_realized_terminal_loss": {
+            "origin": "2017-03-31",
+            "terminal": "2018-04-03",
+            "fraction": "0"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2017-03-31",
+            "terminal": "2018-04-03",
+            "fraction": "0"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2017-03-31",
+            "terminal": "2018-04-03",
+            "fraction": "0"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 0,
+            "moderate": 0
+          }
+        },
+        "equal": {
+          "windows": 251,
+          "maximum_realized_terminal_loss": {
+            "origin": "2017-07-25",
+            "terminal": "2018-07-25",
+            "fraction": "0.00334731795973347660033389212336251051060453555630"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2017-07-25",
+            "terminal": "2018-07-25",
+            "fraction": "0.01970360359811604973155867089477453272657597580675"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2017-03-31",
+            "terminal": "2018-04-03",
+            "fraction": "0.01970360359811604973155867089477453272657597580675"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 0,
+            "moderate": 0
+          }
+        },
+        "kelly": {
+          "windows": 251,
+          "maximum_realized_terminal_loss": {
+            "origin": "2017-12-21",
+            "terminal": "2018-12-24",
+            "fraction": "0.10917710902259757922601491442397428000534406167729"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2018-03-14",
+            "terminal": "2019-03-15",
+            "fraction": "0.14823954282364653179746808473401054049922787377042"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2017-12-21",
+            "terminal": "2018-12-24",
+            "fraction": "0.19285003013789567079316754067478982123759617560519"
+          },
+          "terminal_exceedances": {
+            "conservative": 2,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 63,
+            "moderate": 0
+          }
+        },
+        "markowitz": {
+          "windows": 251,
+          "maximum_realized_terminal_loss": {
+            "origin": "2017-11-22",
+            "terminal": "2018-11-23",
+            "fraction": "0.03830875397006899354300673571862970990241427153509"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2018-01-23",
+            "terminal": "2019-01-24",
+            "fraction": "0.07190022784622669010218117191576831594232092472847"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2017-12-21",
+            "terminal": "2018-12-24",
+            "fraction": "0.08964091302759675542558870433639311933331207011093"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 0,
+            "moderate": 0
+          }
+        },
+        "markowitz_quarterly": {
+          "windows": 251,
+          "maximum_realized_terminal_loss": {
+            "origin": "2017-12-21",
+            "terminal": "2018-12-24",
+            "fraction": "0.10884983372996116653073172149203049506956651494227"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2018-03-16",
+            "terminal": "2019-03-19",
+            "fraction": "0.12672971721146828582195642962234001594934787065627"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2017-12-21",
+            "terminal": "2018-12-24",
+            "fraction": "0.21029983518942924132485046928639034478196438987328"
+          },
+          "terminal_exceedances": {
+            "conservative": 2,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 68,
+            "moderate": 0
+          }
+        }
+      }
+    },
+    {
+      "tape": "2020",
+      "cash_event_convention": "2020-03-03",
+      "origin_close": "2019-12-31",
+      "last_close": "2020-12-31",
+      "valuation_closes": 254,
+      "return_sessions": 253,
+      "rolling_windows_per_policy": 2,
+      "maximum_disjoint_return_windows": 1,
+      "earliest_disjoint_windows": [
+        {
+          "origin": "2019-12-31",
+          "terminal": "2020-12-30"
+        }
+      ],
+      "dated_signal_widths": {
+        "2019-12-31": 268,
+        "2020-01-31": 268,
+        "2020-02-28": 268,
+        "2020-03-31": 273,
+        "2020-04-30": 273,
+        "2020-05-29": 273,
+        "2020-06-30": 274,
+        "2020-07-31": 274,
+        "2020-08-31": 281,
+        "2020-09-30": 334,
+        "2020-10-30": 333,
+        "2020-11-30": 329
+      },
+      "minimum_width": 268,
+      "maximum_width": 334,
+      "policies": {
+        "cash": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 0,
+            "moderate": 0
+          }
+        },
+        "equal": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.1163907090019"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.25629241096"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.26726070881648788543046995922735062650678098420131"
+          },
+          "terminal_exceedances": {
+            "conservative": 2,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 2
+          }
+        },
+        "kelly": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.00851200753"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.15495732512"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.17869527229462175342892214335457796132829639184332"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 0
+          }
+        },
+        "markowitz": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.08416636308"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.2065983869"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.24074035704546485772660217439405378018319320182894"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 0
+          }
+        },
+        "markowitz_quarterly": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.08056619006"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.20740202649"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.23612007214261895157356774770870102188569728049202"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 0
+          }
+        }
+      }
+    },
+    {
+      "tape": "2020",
+      "cash_event_convention": "2020-03-19",
+      "origin_close": "2019-12-31",
+      "last_close": "2020-12-31",
+      "valuation_closes": 254,
+      "return_sessions": 253,
+      "rolling_windows_per_policy": 2,
+      "maximum_disjoint_return_windows": 1,
+      "earliest_disjoint_windows": [
+        {
+          "origin": "2019-12-31",
+          "terminal": "2020-12-30"
+        }
+      ],
+      "dated_signal_widths": {
+        "2019-12-31": 268,
+        "2020-01-31": 268,
+        "2020-02-28": 268,
+        "2020-03-31": 273,
+        "2020-04-30": 273,
+        "2020-05-29": 273,
+        "2020-06-30": 274,
+        "2020-07-31": 274,
+        "2020-08-31": 281,
+        "2020-09-30": 334,
+        "2020-10-30": 333,
+        "2020-11-30": 329
+      },
+      "minimum_width": 268,
+      "maximum_width": 334,
+      "policies": {
+        "cash": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 0,
+            "moderate": 0
+          }
+        },
+        "equal": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.1163907090019"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.25629241096"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.26726070881648788543046995922735062650678098420131"
+          },
+          "terminal_exceedances": {
+            "conservative": 2,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 2
+          }
+        },
+        "kelly": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.00851200753"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.15495732512"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.17869527229462175342892214335457796132829639184332"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 0
+          }
+        },
+        "markowitz": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.08416636308"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.2065983869"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.24074035704546485772660217439405378018319320182894"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 0
+          }
+        },
+        "markowitz_quarterly": {
+          "windows": 2,
+          "maximum_realized_terminal_loss": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.08056619006"
+          },
+          "maximum_realized_loss_from_origin": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.20740202649"
+          },
+          "maximum_realized_drawdown": {
+            "origin": "2019-12-31",
+            "terminal": "2020-12-30",
+            "fraction": "0.23612007214261895157356774770870102188569728049202"
+          },
+          "terminal_exceedances": {
+            "conservative": 0,
+            "moderate": 0
+          },
+          "floor_touches": {
+            "conservative": 2,
+            "moderate": 0
+          }
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "bytes": 355902,
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd"
+    },
+    {
+      "path": "research/completion/m03_long_common/protocol.json",
+      "bytes": 1352,
+      "sha256": "f210355a7d2eeae09ca55a879553472f8a782d73a5f127f4c177e12b613944f4"
+    },
+    {
+      "path": "research/completion/m03_wide_development/year_end.json.gz",
+      "bytes": 414803,
+      "sha256": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab"
+    },
+    {
+      "path": "research/completion/m05_feedback_pilot/realized_windows.json",
+      "bytes": 12237,
+      "sha256": "615e5a9572de4029c13dbf1acc649343a610579b604cc6dee566fc19de677940"
+    },
+    {
+      "path": "research/path_allocation/protocol.json",
+      "bytes": 2334,
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91"
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "bytes": 1209536,
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838"
+    }
+  ],
+  "code": {
+    "path": "tools/s09/m05_rolling_realized_audit.py",
+    "bytes": 12228,
+    "sha256": "de2fefedcffec3c5d209e859b4eca15fa632c25bb7a6eabb536f0d378d60cdc8"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "M05-dated-moving-roster-limit-gap",
+  "origin": "2019-12-31",
+  "horizon": 252,
+  "profiles": ["moderate"],
+  "methods": ["kelly", "markowitz"],
+  "pvh_branches": ["2020-03-19", "2020-03-03"],
+  "archived_control_sha256": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab",
+  "shock_selection": "In the primary dated M03 control, chronologically select the first full Kelly sale, ordered by signal date and permanent ID, where the held issue is removed from the signal's eligible set and has a documented share split effective on that signal. Require an independently tradable execution close. Freeze the CUSIP and date for both PVH branches.",
+  "shock": {
+    "signal": "2020-08-31",
+    "execution": "2020-09-01",
+    "security_id": "CUSIP.037833100",
+    "multiplier": "0.90",
+    "rounding": "ROUND_HALF_UP to USD cent",
+    "split_issuer": "https://www.sec.gov/Archives/edgar/data/320193/000119312520213158/d49399d8k.htm"
+  },
+  "tape": "Actual archived release and analytical eligibility at their original timestamps, actual contractual rights, trading and settlement rules. Replace just one nominal archived execution/valuation close for one session. Scale only that session's corresponding archived adjusted level at later signal windows when it is visible to the admitted issue. All other closes resume their actual values.",
+  "diagnostics": "Native execution and separate Decimal reconciliation, exact archived orders through the signal, exact archived prior fills and accounts, before/after roster and marked quantities, all later observed entries and exits, independent risk status, annual terminal loss and maximum drawdown.",
+  "scope": "Counterfactual on one fully dated development tape, conditional on its observed eligibility, corporate actions and market availability. No occurrence frequency, annual VaR estimate, or imputed sale or settlement."
+}
