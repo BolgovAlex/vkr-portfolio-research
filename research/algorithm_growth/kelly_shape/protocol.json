@@ -1,0 +1,17 @@
+{
+  "id": "AG-K01-cost-matched-log-curvature-r1",
+  "recorded_on": "2026-11-24",
+  "base_commit": "f30d625424768f8d1f2ad50a5060eb2bf8f61627",
+  "question": "When scenario moments, fees and actual holdings agree, what can higher moments of log utility add, and can neutralizing the sign of skewness produce more stable decisions?",
+  "scope": "Development only. All 25 S01 signal dates from 2017-03-31 through 2019-03-29. Conditional accounting through 2019-04-01. Use only published 24-mature-label forecasts, S06 historical 21-session co-moving blocks, width-150 fallback, 10 bps per side and the shared S01 moderate risk gate. No reserved outcomes or candidate selection.",
+  "methods": {
+    "log": "Native exact net log utility, on the original joint law.",
+    "taylor2": "Exact second-order expansion at one, E[(G-1)-(G-1)^2/2] under the same post-fee gross multipliers G and feasible set.",
+    "markowitz1": "Native mean minus one half variance of the same net one-period return; diagnostic snapshot and locked existing full-ledger reference.",
+    "sym_log": "Exact log on the equal mixture of the original and the joint reflection around its per-issue mean. This sign-of-skewness sensitivity retains the original means and covariance. On dates with an invalid reflected single-share return, use the original law and record that the intervention was inactive. Risk gate, eligibility, execution and metrics stay on the original tape."
+  },
+  "moment_test": "From cash on every dated signal, compare original and joint reflection. If the reflection falls below minus 100 percent for any issue, take the largest common residual scale in [0,1] putting both laws weakly above minus 99 percent as a separate paired diagnostic; never use this scaling in the base or sym_log cash ledger. Require equal means and covariance, report change in weights and objective regret. Include an independent equal-moment exact finite enumeration with admissible returns and opposite skewness.",
+  "optimization_support": "Certify portfolio gross at most two using cash plus a long-only weight-and-concentration bound before running Taylor2. Use native feasible set, exact proportional turnover and same gradient certificate tolerance. Keep incomplete ledgers and numerical failures visible.",
+  "budget": "25 cash-state diagnostics on both shapes and on the original law, exactly three full paired-ledger arms (exact log, Taylor2, sym_log), and one deterministic 1-asset enumeration. No post-result parameter search.",
+  "decisions": "Primary mechanistic outcomes are target L1 distance, log-utility regret after exact costs, and certified Taylor remainder bounds. Primary historical comparison uses paired post-execution periods, six-month block bootstrap, draws and seed from the frozen development protocol. Report all predeclared arms, instability under reflection, after-fee NAV, turnover, drawdown, refusals and interval. Do not infer adaptive VaR or empirical superiority beyond this development window."
+}

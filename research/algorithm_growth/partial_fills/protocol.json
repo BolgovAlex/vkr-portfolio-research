@@ -1,0 +1,19 @@
+{
+  "id": "growth-s09-partial-fill-envelope-r1",
+  "date": "2026-11-24",
+  "question": "Do the group fill corners bound fixed-position terminal risk for arbitrary order subsets, and how conservative is a scenario-dependent upper envelope on one published order batch?",
+  "archived_case": {
+    "archive": "research/completion/m03_wide_development/year_end.json.gz",
+    "pvh_branch": "2020-03-03",
+    "policy": "equal",
+    "signal": "2019-12-31",
+    "execution": "2020-01-02",
+    "selection_rule": "First nonempty dated equal-weight order batch in the primary archived 2020 run, selected from order metadata. A cash-start, buy-only batch isolates partial filling without finance from sales.",
+    "profile": "moderate",
+    "evaluation_chunk_paths": 256,
+    "witness_selection": "Evaluate fixed subsets that maximize individual scenario loss for the four highest design-envelope scenarios. Ties ordered by path number. Choose the largest ES95 on design paths, with first candidate winning ties. Evaluate that same subset on independent paths. Also evaluate the observed fill fractions under the submitted limit and signal-mark convention, as an ex-post diagnostic only."
+  },
+  "construction": "Use the existing S09 signal marks, limits, whole lots, fee at submitted limit, settled cash, and S06 fixed-position terminal paths. Each fill fraction is in [0,1] with positive post-cost marked NAV. The rowwise adversary may pick a different worst subset on each price trajectory. Compute empirical VaR95 and fractional-tail ES95 of group corners, synthetic subsets, the rowwise envelope, and the fixed design witness.",
+  "synthetic": "Counterexample: 2 independent buy permits of 30% marked capital each, no fees, current book in cash, 20 equal paths: two (-50%,+50%), two (+50%,-50%) and 16 zeros. 10% risk cap. Separately test 24 seeded cases with 1–6 orders, random positive affine transition costs and signed changes in marked positions against all Boolean subsets. Include explicit fractional fills for an independent dominance check. Use seed 20261124.",
+  "scope": "The envelope bounds VaR and ES for any fill rule under these fixed terminal scenarios (including a common subset or non-anticipating random fills) because terminal losses are bounded pointwise. It is scenario-dependent and may be unattainable by a single subset or a real-time rule. It neither models how often fills occur nor certifies book risk after future rebalancing, actual available liquidity, drawdown, or the true distribution of returns. Neither reserved outcomes nor post-2021 forecast inputs are used."
+}

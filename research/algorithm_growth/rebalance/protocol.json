@@ -1,0 +1,15 @@
+{
+  "id": "H22-s07-past-turnover-band-r1",
+  "date": "2026-11-24",
+  "scope": "Exploratory same-S07 adjusted-total-return proxy replay with historical targets and common 3 bps cost. Preserve source overlays and stops. This does not admit nominal execution or provide an independent evaluation period.",
+  "input_protocol": "research/rebalance_uncertainty/protocol.json",
+  "years": [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021],
+  "band_grid": [0.0, 0.4, 0.8, 1.2, 1.6],
+  "band_rule": "Apply the original expected-gain greater than fee condition. Trade the optional basket only when its gross weight change also exceeds the band. All original mandatory exits, issue/risky cap restores, and initial entry bypass this band. Incomplete information retains the original defer rule.",
+  "candidate": "Original fee plus one forecast-error-margin S07 gate.",
+  "calibration": "Before each calendar-year rewind choose the band minimizing absolute turnover difference to the candidate over all prior, completed month intervals supported by every arm. Count realized gross notional/pre-trade NAV, exclude first purchase of each rewind, include actual mandatory and discretionary transactions thereafter. Use at least six fully completed months and break ties by smaller band. No fallback band when the requirement is unmet.",
+  "pair": "A pair always has the same first signal, full initial entry, last eligible signal, initial wealth, targets, valuation and terminal conventions. Compare only the common completed daily prefix of the selected band and candidate. Publish all stops and all common dates. A complete calendar year is primary, shorter common prefixes are diagnostics.",
+  "primary_outcome": "Candidate minus selected band's net simple return for each full calendar year at realized ex-entry turnover within 10 percent relative to the candidate. If candidate turnover is zero, matching requires zero control turnover. Always report exact turnover and results; any mismatch is explicitly a different turnover conditional contrast.",
+  "selection_budget": "One candidate, five prespecified control bands, independent calendar-year starts. Score all bands for prior-year calibration only; do not search across held out outcomes, select on outcomes, or treat short prefixes as full years.",
+  "reserved_outcomes_read": false
+}

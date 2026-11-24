@@ -1,0 +1,129 @@
+{
+  "protocol": {
+    "path": "research/algorithm_growth/partial_fills/strict_sensitivity_protocol.json",
+    "sha256": "eaaeba8a4b2f21c508c82ff63a1d684a74ccd54762e742820ff158f007f63ffb",
+    "bytes": 1328
+  },
+  "case_protocol": {
+    "path": "research/algorithm_growth/partial_fills/protocol.json",
+    "sha256": "77219f0513bcc569877177aca980654289b356645a91d0fcad5c3015f5d257ea",
+    "bytes": 2595
+  },
+  "data": {
+    "path": "research/completion/m03_wide_development/year_end.json.gz",
+    "sha256": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab",
+    "bytes": 414803
+  },
+  "code": {
+    "path": "tools/s09/partial_fill_sensitivity.py",
+    "sha256": "0ce381e4a234384d5642f5e3fdc2dae56d33e66fffd49aabd7e135fd8db491a7",
+    "bytes": 4087
+  },
+  "risk_code": {
+    "path": "tools/s09/partial_fill_envelope.py",
+    "sha256": "0bf0810b7377ec489d3e2aa4c032fefbd6109d6dc476432af2ca1de9efa364c0",
+    "bytes": 11231
+  },
+  "profile": "conservative",
+  "tail_probability": 0.99,
+  "model_terminal_loss_limit": 0.1,
+  "path_counts": {
+    "design": 768,
+    "independent": 4096
+  },
+  "results_by_quantity_cap": {
+    "1.00": {
+      "nonzero_orders": 249,
+      "marked_risky_nav_fraction_before_fees": 0.6248706,
+      "design": {
+        "all_fills": {
+          "var": 0.02638914738857937,
+          "es": 0.04866571881329708,
+          "paths_strictly_above_budget": 1
+        },
+        "envelope": {
+          "var": 0.0924368685652311,
+          "es": 0.11208323593893718,
+          "paths_strictly_above_budget": 7,
+          "var_upper_one_sided95": 0.10847624172289014
+        }
+      },
+      "independent": {
+        "all_fills": {
+          "var": 0.0342785907987136,
+          "es": 0.048216992488271014,
+          "paths_strictly_above_budget": 1
+        },
+        "envelope": {
+          "var": 0.10093899178802562,
+          "es": 0.11419981324297619,
+          "paths_strictly_above_budget": 44,
+          "var_upper_one_sided95": 0.10684303906511922
+        }
+      },
+      "passes_conditional_terminal_criterion": false
+    },
+    "0.75": {
+      "nonzero_orders": 195,
+      "marked_risky_nav_fraction_before_fees": 0.32300320000000005,
+      "design": {
+        "all_fills": {
+          "var": 0.020849969212582555,
+          "es": 0.031174080035645813,
+          "paths_strictly_above_budget": 0
+        },
+        "envelope": {
+          "var": 0.05336438605453216,
+          "es": 0.06228843979084146,
+          "paths_strictly_above_budget": 0,
+          "var_upper_one_sided95": 0.06233755139267308
+        }
+      },
+      "independent": {
+        "all_fills": {
+          "var": 0.026062753103222314,
+          "es": 0.03312727483013528,
+          "paths_strictly_above_budget": 0
+        },
+        "envelope": {
+          "var": 0.0563681600854037,
+          "es": 0.06368121238622076,
+          "paths_strictly_above_budget": 0,
+          "var_upper_one_sided95": 0.0591904451833844
+        }
+      },
+      "passes_conditional_terminal_criterion": true
+    },
+    "0.50": {
+      "nonzero_orders": 195,
+      "marked_risky_nav_fraction_before_fees": 0.2278869,
+      "design": {
+        "all_fills": {
+          "var": 0.01293202356659157,
+          "es": 0.02065158345490221,
+          "paths_strictly_above_budget": 0
+        },
+        "envelope": {
+          "var": 0.03677097119321899,
+          "es": 0.04316685606123024,
+          "paths_strictly_above_budget": 0,
+          "var_upper_one_sided95": 0.04331536176159677
+        }
+      },
+      "independent": {
+        "all_fills": {
+          "var": 0.01646557177667705,
+          "es": 0.021855555461224366,
+          "paths_strictly_above_budget": 0
+        },
+        "envelope": {
+          "var": 0.038980629489102754,
+          "es": 0.044029266292684964,
+          "paths_strictly_above_budget": 0,
+          "var_upper_one_sided95": 0.04095314323824725
+        }
+      },
+      "passes_conditional_terminal_criterion": true
+    }
+  }
+}

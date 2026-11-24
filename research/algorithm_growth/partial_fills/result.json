@@ -1,0 +1,164 @@
+{
+  "protocol": {
+    "path": "research/algorithm_growth/partial_fills/protocol.json",
+    "sha256": "77219f0513bcc569877177aca980654289b356645a91d0fcad5c3015f5d257ea",
+    "bytes": 2595
+  },
+  "code": {
+    "path": "tools/s09/partial_fill_envelope.py",
+    "sha256": "0bf0810b7377ec489d3e2aa4c032fefbd6109d6dc476432af2ca1de9efa364c0",
+    "bytes": 11231
+  },
+  "reference_inputs": [
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "research/completion/wide_2020_risk_gate_protocol.json",
+      "sha256": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373",
+      "bytes": 1905
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/data_foundation/s02_daily/manifest.json",
+      "sha256": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+      "bytes": 2087
+    },
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    }
+  ],
+  "synthetic": {
+    "fixed_subsets": {
+      "00": {
+        "var": 0.0,
+        "es": 0.0,
+        "paths_strictly_above_budget": 0
+      },
+      "01": {
+        "var": 0.15,
+        "es": 0.15,
+        "paths_strictly_above_budget": 2
+      },
+      "10": {
+        "var": 0.15,
+        "es": 0.15,
+        "paths_strictly_above_budget": 2
+      },
+      "11": {
+        "var": 0.0,
+        "es": 0.0,
+        "paths_strictly_above_budget": 0
+      }
+    },
+    "rowwise_envelope": {
+      "var": 0.15,
+      "es": 0.15,
+      "paths_strictly_above_budget": 4
+    },
+    "group_states_pass": true,
+    "arbitrary_subset_passes": false
+  },
+  "exhaustive": {
+    "cases": 24,
+    "scenario_subset_pairs": 11592,
+    "largest_absolute_error": 5.551115123125783e-17,
+    "tested_fractional_fills_per_case": 12
+  },
+  "archived_case": {
+    "scenarios_design": 768,
+    "scenarios_independent": 4096,
+    "lot_orders": 249,
+    "dated_roster_size": 268,
+    "actual_fills": 248,
+    "matched_original_terminal_risk": true,
+    "original_rule_groups": "all buys from cash: all_fills=no_sales, no_fills=no_buys",
+    "adverse_cost_for_all_fills_nav_fraction": 0.03139382028,
+    "selection_paths_sha256": "40c4b2781e86384a1fc891a5a1aaeb41b32307a09f2276fc3709f82800a7e0a0",
+    "fixed_witness_design_path": 197,
+    "fixed_witness_count": 138,
+    "archived_source": {
+      "path": "research/completion/m03_wide_development/year_end.json.gz",
+      "sha256": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab",
+      "bytes": 414803
+    },
+    "design": {
+      "all_fills": {
+        "var": -0.023005236769448656,
+        "es": 0.007835730831816531,
+        "paths_strictly_above_budget": 0
+      },
+      "no_fills": {
+        "var": 0.0,
+        "es": 0.0,
+        "paths_strictly_above_budget": 0
+      },
+      "archived_fractions_as_if_at_limits": {
+        "var": -0.022996216386135623,
+        "es": 0.007998742633683577,
+        "paths_strictly_above_budget": 0
+      },
+      "fixed_design_witness": {
+        "var": 0.04197749086084087,
+        "es": 0.0676393904392267,
+        "paths_strictly_above_budget": 0
+      },
+      "rowwise_envelope": {
+        "var": 0.06565854428468955,
+        "es": 0.08334979603015179,
+        "paths_strictly_above_budget": 0
+      }
+    },
+    "independent": {
+      "all_fills": {
+        "var": -0.01903060412002394,
+        "es": 0.009728221219412667,
+        "paths_strictly_above_budget": 0
+      },
+      "no_fills": {
+        "var": 0.0,
+        "es": 0.0,
+        "paths_strictly_above_budget": 0
+      },
+      "archived_fractions_as_if_at_limits": {
+        "var": -0.01862284700478125,
+        "es": 0.009954610505935024,
+        "paths_strictly_above_budget": 0
+      },
+      "fixed_design_witness": {
+        "var": 0.04754552447944403,
+        "es": 0.0715289856822224,
+        "paths_strictly_above_budget": 0
+      },
+      "rowwise_envelope": {
+        "var": 0.06634514215476386,
+        "es": 0.0870270602755771,
+        "paths_strictly_above_budget": 0
+      }
+    },
+    "actual_achieved_risk_from_archived_execution": {
+      "var": -0.017619597528146288,
+      "var_upper_95": -0.013267665238102954,
+      "expected_shortfall": 0.010156660383773615,
+      "tail_drawdown_constraint_value": 0.09681854727819256,
+      "drawdown_breach_frequency": 0.0,
+      "annualized_volatility": 0.08073358255599965,
+      "risky_weight": 0.6242983026165635,
+      "largest_weight": 0.0030149645654410223
+    },
+    "reported_risk_limit_fraction": 0.25
+  }
+}

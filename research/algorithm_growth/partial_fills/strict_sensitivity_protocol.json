@@ -1,0 +1,10 @@
+{
+  "id": "growth-s09-partial-fills-strict-sensitivity-r1",
+  "order_batch_protocol": "protocol.json",
+  "recorded_after": "Original 95%/25% terminal analysis, before computation of this 99%/10% sensitivity",
+  "profile": "conservative",
+  "quantity_caps": ["1.00", "0.75", "0.50"],
+  "quantity_rule": "Keep the named original signal, prices, lot size, limit, commission and path draws. Cap each submitted buy at floor(original whole-share quantity times fraction). Let the adversary choose an arbitrary feasible fill within that reduced quantity. Report all-fills and no-fills risk and the rowwise envelope with the conservative profile's terminal confidence and loss cap.",
+  "criterion": "A quantity cap is a model-conditional terminal candidate only if both design and independent draw samples have envelope ES99 no greater than 10%, and the independent one-sided 95% empirical VaR99 upper limit is no greater than 10%. Report the complete prespecified grid. Do not change canonical guard or use the same draw as proof of live risk.",
+  "scope": "A retrospective sensitivity of one previously submitted moderate-profile buy batch sizes. No full conservative-profile screening, costs of missed purchases, cash-rights updates, claimed optimal order size, or true adaptive-policy annual VaR. No data after development used."
+}
