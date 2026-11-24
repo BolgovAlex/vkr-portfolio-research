@@ -244,7 +244,7 @@ def run(*, coverage_only=False, checkpoints=None):
                 samples_for_width.append(record)
                 print(width, number, flush=True)
             report.update(paths=samples_for_width,
-                          distinct_block_sequences=len({path['starts'] for path in samples_for_width}),
+                          distinct_block_sequences=len({tuple(path['starts']) for path in samples_for_width}),
                           stats=annual.report_sample(samples_for_width, protocol, config,
                                                      float(settings['initial_capital_usd'])))
         samples.append(report)

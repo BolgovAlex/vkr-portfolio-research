@@ -1,0 +1,95 @@
+{
+  "scope": "Numerical correction to the same four 63-session and four 21-session donor draws. No changes to donor population, order-generation rules, profiles, limits, random seeds, objective or the acceptance threshold.",
+  "original_code_commit": "1938e4a70f5f043757f5f03f01cc5828f4c220e8",
+  "original_experiment": "dc5461c308c3735529c8b7a384228aee4f9116339276f7b95d429a383014fc74",
+  "retry_code_commit": "98353671c3e7f7daf0f730243605fddec1768b63",
+  "retry_experiment": "c4fa4e5c95f946d5012889de128439704bca847b2cdcf9ad7bc1b034605f2bd3",
+  "revised_experiment": "4004fb3c2aeff89315a16c6ee457f8d45fc2ac09d305e34862741f72ac912000",
+  "packaging_fix": "Checkpoint JSON normalizes the start sequences to tuples for duplicate counting. This final edition changes no path selection, replay or solver behavior.",
+  "failure": "Frozen width-63 draw 4 stopped before publication when native SLSQP claimed success but the independent tangent certificate rejected the Markowitz result.",
+  "trigger": "Retry only on original solver_failed with finite reported gap greater than the original bound. Rerun the same optimization with tighter stopping and still require the original certificate and feasibility checks.",
+  "initial_solver": {
+    "algorithm": "SLSQP",
+    "ftol": 1e-12,
+    "maxiter": 300
+  },
+  "retry_solver": {
+    "algorithm": "SLSQP",
+    "ftol": 1e-14,
+    "maxiter": 900
+  },
+  "certificate_tolerance": 1e-07,
+  "reused_untouched_checkpoints": [
+    {
+      "task": "21-1",
+      "original_checkpoint_sha256": "29c1d832bb472d2ead14f2672f968ea9ec755d5c3af2e4a3991e1812eb4528dc",
+      "revised_checkpoint_sha256": "5451d3aaa6615438211aad1142ea242cd828ccb7efb09d006628cd31fd3090b2",
+      "complete_annual_accounts": 10,
+      "retry_required": false
+    },
+    {
+      "task": "21-2",
+      "original_checkpoint_sha256": "68a22ab6ae4b957e4108133deeae8bb0726ab231b1abf24afa2a1ad58ff28489",
+      "revised_checkpoint_sha256": "b61bc1bc7cc3e49b62d7e0c521dfaddd352a06530f06e3c58375b586a252f124",
+      "complete_annual_accounts": 10,
+      "retry_required": false
+    },
+    {
+      "task": "21-3",
+      "original_checkpoint_sha256": "85343a0c53580250b37a9f6001cc9f2a910a72b32ee053a10734a5609ffe8a80",
+      "revised_checkpoint_sha256": "024ca03d152e60c36b91f26b0838686769844a09fe135ff9cf9805c27d15ff56",
+      "complete_annual_accounts": 10,
+      "retry_required": false
+    },
+    {
+      "task": "21-4",
+      "original_checkpoint_sha256": "206cd47ab0513274088af9269182f02366f20036caada7e6c6fb8fd42b7d5c1d",
+      "revised_checkpoint_sha256": "730d40d125330113ee7e9f3ea07b01d1a463a9c8bdbc2caf6f4ad48c066a264d",
+      "complete_annual_accounts": 10,
+      "retry_required": false
+    },
+    {
+      "task": "63-1",
+      "original_checkpoint_sha256": "701d759e09c6e9bfdad8bfce11d06404228e0a6bccfb296ac04f316148cc561a",
+      "revised_checkpoint_sha256": "6e3772ea167eea4dc41b86ac8707f50539a75b079705c8952cd004740678b51d",
+      "complete_annual_accounts": 10,
+      "retry_required": false
+    },
+    {
+      "task": "63-2",
+      "original_checkpoint_sha256": "1ec54c6356a42feac6128424698c9a563acd329ad908953372580722a6963a0e",
+      "revised_checkpoint_sha256": "083f3901881832eb986ca81f2fe32d8435bba3f3e4c476ace3cdcb2269260d65",
+      "complete_annual_accounts": 10,
+      "retry_required": false
+    },
+    {
+      "task": "63-3",
+      "original_checkpoint_sha256": "c6eefb35d67124013ce17e73d6eb7ac63fbedbfade6377ed9259d9876da68a22",
+      "revised_checkpoint_sha256": "36e2dcf59a51ac2caa351d11e46d58cdead4dc9854680ef7921c45dee2a50c44",
+      "complete_annual_accounts": 10,
+      "retry_required": false
+    }
+  ],
+  "recovered_path": "63-4",
+  "recovered_path_sha256": "fadc62bc5b862abfefee66a5408a7ed9d8eb8b2ff9b8578ad13a8cc044bd03aa",
+  "new_certificate_results": [
+    {
+      "method": "markowitz",
+      "signal_date": "2020-05-29",
+      "design_seed": 81178,
+      "original_gap": 1.0824460221041388e-07,
+      "retried_gap": 5.157924365395417e-10,
+      "certificate_tolerance": 1e-07,
+      "retried_success": true
+    },
+    {
+      "method": "markowitz",
+      "signal_date": "2020-09-30",
+      "design_seed": 81182,
+      "original_gap": 1.1330279212073968e-07,
+      "retried_gap": 5.612960735090766e-09,
+      "certificate_tolerance": 1e-07,
+      "retried_success": true
+    }
+  ]
+}
