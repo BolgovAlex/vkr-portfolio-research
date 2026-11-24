@@ -1,0 +1,16 @@
+{
+  "id": "M05-M03-policy-feedback-pilot-r1",
+  "scope": "One-year conditional scenario pilot on twelve origin-eligible issues. Re-run the existing M03 policy and gate, whose stock list is held fixed for this experiment. Nominal cash dividends sampled only where source terms are resolved. Simulate liquid availability, close-limit failures, whole shares and cash settlement. Coverage does not identify the loss tail of the broad policy with changing universe, noncash rights, or uncertain execution.",
+  "origin": "2019-12-31",
+  "horizon": 252,
+  "settlement_sessions": 2,
+  "profiles": ["moderate", "conservative"],
+  "block_widths": [21, 63],
+  "outer_seeds": [2026112507, 2026112519],
+  "paths_per_seed": 4,
+  "bootstrap_seed": 22741,
+  "bootstrap_paths": 500,
+  "selection": "Preselect first 12 origin-eligible IDs by permanent identifier, before examining forward outcomes; source support uses only data dated at or before origin and requires an admissible nominal basis and fully resolved sampled events. Use the same sampled paths for all methods. Retain separate outer random samples and the original M03 independent design/evaluation random streams inside each signal.",
+  "cash_conventions": "Only original modeled broker-cash convention at the scheduled payment session, observed as a right on ex date, including any unpaid right in terminal NAV. Scale nominal dividend per share by the ratio of synthetic and source previous closes. Reconstruct adjusted daily factors for signal windows from realized synthetic proper cash terms. Never add the dividends to adjusted marks in the ledger.",
+  "validation": "Use actual nominal S04 engine, independent ledger and fixed gate, whole shares, 5% close limit, commission 3 bps per side and standard applicable T+2 calendar. For each independent outer sample report terminal loss, exact rank bounds and ES, and paired percentile bootstrap of ES difference. At this pilot size the upper VaR bound is infinite; no population limit can be confirmed. Require identical decisions under perturbation of a future execution quote. Report a two-gap deterministic scenario separately."
+}

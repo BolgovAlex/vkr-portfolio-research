@@ -1,0 +1,1383 @@
+{
+  "scope": "Native M03/S04 order and ledger controls on a deterministic target switch. Conditional simulated execution.",
+  "covered": [
+    "whole shares",
+    "three bps per side",
+    "five percent presubmitted limit",
+    "settlement",
+    "cash dividend entitlement and posting",
+    "market halt",
+    "unconfirmed volume",
+    "missing held mark"
+  ],
+  "gap": {
+    "initial_100_then_80_then_60": true,
+    "date": "2020-01-06",
+    "frozen_sale_limit_usd": "76.00",
+    "control_sale_net_usd": "71978.40000",
+    "orders_before_second_gap_identical": true
+  },
+  "inputs": [
+    {
+      "path": "research/completion/wide_2020_first_trade.json",
+      "sha256": "d2951e9717c330707e3dc39f9666e4a06c6fe81f4dfc31ea2f21a3b688d8e9e0",
+      "bytes": 21576
+    },
+    {
+      "path": "research/s09_conditional_path_2020/protocol.json",
+      "sha256": "79965760b2fb1f137444c966306ca5b6f22fdc7b08f8af394a339bb4356013d0",
+      "bytes": 5332
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s04_next/trade_dates.csv",
+      "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+      "bytes": 183809
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s09/m05_execution_controls.py",
+      "sha256": "eb863b5aadd1a21c732ad97eef601e8ae8332a8f12b727713c55cf2524ef95f9",
+      "bytes": 9342
+    },
+    {
+      "path": "tools/s09/conditional_path_2020.py",
+      "sha256": "6302a7fed09fe32522ba7ca6ac9105dc8c7628c441ac0c0f69a9f4a5458cb931",
+      "bytes": 24580
+    },
+    {
+      "path": "tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+      "bytes": 20063
+    },
+    {
+      "path": "tools/data_foundation/s04_joint_2020_r5_verify.py",
+      "sha256": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14",
+      "bytes": 8446
+    }
+  ],
+  "cases": {
+    "plain": {
+      "last_mark": "2020-01-10",
+      "stop": null,
+      "daily_marks": 8,
+      "refusals": {},
+      "orders": [
+        [
+          "2019-12-31",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "900",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-03",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "76.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "94",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-06",
+          2,
+          [
+            [
+              "CUSIP.00206R102",
+              "5",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-09",
+          2,
+          [
+            [
+              "CUSIP.00206R102",
+              "556",
+              "105.00"
+            ]
+          ]
+        ]
+      ],
+      "fills": [
+        [
+          "2020-01-02",
+          "CUSIP.001055102",
+          "900",
+          "100.0",
+          "27.00000"
+        ],
+        [
+          "2020-01-06",
+          "CUSIP.001055102",
+          "-900",
+          "80.0",
+          "21.60000"
+        ],
+        [
+          "2020-01-06",
+          "CUSIP.00206R102",
+          "94",
+          "100.0",
+          "2.82000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.00206R102",
+          "5",
+          "100.0",
+          "0.15000"
+        ],
+        [
+          "2020-01-10",
+          "CUSIP.00206R102",
+          "556",
+          "100.0",
+          "16.68000"
+        ]
+      ],
+      "daily": [
+        {
+          "date": "2019-12-31",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-02",
+          "nav_usd": "99973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "90000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.00027"
+        },
+        {
+          "date": "2020-01-03",
+          "nav_usd": "81973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "72000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.18027"
+        },
+        {
+          "date": "2020-01-06",
+          "nav_usd": "81948.58000",
+          "settled_cash_usd": "570.18000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9400.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1805142"
+        },
+        {
+          "date": "2020-01-07",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "70.03000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "23.50",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 1,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-08",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-09",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "72071.93000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-10",
+          "nav_usd": "81955.25000",
+          "settled_cash_usd": "16455.25000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "65500.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1804475"
+        }
+      ],
+      "independent": {
+        "independent_daily_nav_marks": 8,
+        "independent_signal_batches": 4,
+        "independent_fills": 5,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "81955.25000",
+        "net_return": "-0.1804475",
+        "maximum_drawdown": "0.1805142",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2020-01-06",
+        "traded_notional_usd": "227500.0",
+        "fees_usd": "68.25000",
+        "released_dividend_claims": 1,
+        "gross_distributions_usd": "23.50",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "double_gap": {
+      "last_mark": "2020-01-10",
+      "stop": null,
+      "daily_marks": 8,
+      "refusals": {
+        "outside_presubmitted_limit": 1
+      },
+      "orders": [
+        [
+          "2019-12-31",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "900",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-03",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "76.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "94",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-06",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "57.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "5",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-09",
+          2,
+          []
+        ]
+      ],
+      "fills": [
+        [
+          "2020-01-02",
+          "CUSIP.001055102",
+          "900",
+          "100.0",
+          "27.00000"
+        ],
+        [
+          "2020-01-06",
+          "CUSIP.00206R102",
+          "94",
+          "100.0",
+          "2.82000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.001055102",
+          "-900",
+          "60.0",
+          "16.20000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.00206R102",
+          "5",
+          "100.0",
+          "0.15000"
+        ]
+      ],
+      "daily": [
+        {
+          "date": "2019-12-31",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-02",
+          "nav_usd": "99973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "90000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.00027"
+        },
+        {
+          "date": "2020-01-03",
+          "nav_usd": "81973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "72000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.18027"
+        },
+        {
+          "date": "2020-01-06",
+          "nav_usd": "63970.18000",
+          "settled_cash_usd": "570.18000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "63400.0",
+          "position_count": 2,
+          "receivable_count": 0,
+          "drawdown": "0.3602982"
+        },
+        {
+          "date": "2020-01-07",
+          "nav_usd": "63977.33000",
+          "settled_cash_usd": "70.03000",
+          "unsettled_sales_usd": "53983.80000",
+          "dividend_receivables_usd": "23.50",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 1,
+          "drawdown": "0.3602267"
+        },
+        {
+          "date": "2020-01-08",
+          "nav_usd": "63977.33000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "53983.80000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.3602267"
+        },
+        {
+          "date": "2020-01-09",
+          "nav_usd": "63977.33000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "53983.80000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.3602267"
+        },
+        {
+          "date": "2020-01-10",
+          "nav_usd": "63977.33000",
+          "settled_cash_usd": "54077.33000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.3602267"
+        }
+      ],
+      "independent": {
+        "independent_daily_nav_marks": 8,
+        "independent_signal_batches": 4,
+        "independent_fills": 4,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "63977.33000",
+        "net_return": "-0.3602267",
+        "maximum_drawdown": "0.3602982",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2020-01-06",
+        "traded_notional_usd": "153900.0",
+        "fees_usd": "46.17000",
+        "released_dividend_claims": 1,
+        "gross_distributions_usd": "23.50",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "initial_buy_gap": {
+      "last_mark": "2020-01-10",
+      "stop": null,
+      "daily_marks": 8,
+      "refusals": {
+        "outside_presubmitted_limit": 1
+      },
+      "orders": [
+        [
+          "2019-12-31",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "900",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-03",
+          2,
+          [
+            [
+              "CUSIP.00206R102",
+              "800",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-06",
+          2,
+          [
+            [
+              "CUSIP.00206R102",
+              "-1",
+              "95.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-09",
+          2,
+          [
+            [
+              "CUSIP.00206R102",
+              "2",
+              "105.00"
+            ]
+          ]
+        ]
+      ],
+      "fills": [
+        [
+          "2020-01-06",
+          "CUSIP.00206R102",
+          "800",
+          "100.0",
+          "24.00000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.00206R102",
+          "-1",
+          "100.0",
+          "0.03000"
+        ],
+        [
+          "2020-01-10",
+          "CUSIP.00206R102",
+          "2",
+          "100.0",
+          "0.06000"
+        ]
+      ],
+      "daily": [
+        {
+          "date": "2019-12-31",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-02",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-03",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-06",
+          "nav_usd": "99976.00000",
+          "settled_cash_usd": "19976.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "80000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.00024"
+        },
+        {
+          "date": "2020-01-07",
+          "nav_usd": "100175.97000",
+          "settled_cash_usd": "19976.00000",
+          "unsettled_sales_usd": "99.97000",
+          "dividend_receivables_usd": "200.00",
+          "marked_positions_usd": "79900.0",
+          "position_count": 1,
+          "receivable_count": 1,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-08",
+          "nav_usd": "100175.97000",
+          "settled_cash_usd": "20176.00000",
+          "unsettled_sales_usd": "99.97000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "79900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-09",
+          "nav_usd": "100175.97000",
+          "settled_cash_usd": "20176.00000",
+          "unsettled_sales_usd": "99.97000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "79900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-10",
+          "nav_usd": "100175.91000",
+          "settled_cash_usd": "20075.91000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "80100.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "5.989460346628038640404480236128485E-7"
+        }
+      ],
+      "independent": {
+        "independent_daily_nav_marks": 8,
+        "independent_signal_batches": 4,
+        "independent_fills": 3,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "100175.91000",
+        "net_return": "0.0017591",
+        "maximum_drawdown": "0.00024",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2020-01-06",
+        "traded_notional_usd": "80300.0",
+        "fees_usd": "24.09000",
+        "released_dividend_claims": 1,
+        "gross_distributions_usd": "200.00",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "no_volume": {
+      "last_mark": "2020-01-10",
+      "stop": null,
+      "daily_marks": 8,
+      "refusals": {
+        "no_independent_positive_volume_on_session": 1
+      },
+      "orders": [
+        [
+          "2019-12-31",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "900",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-03",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "76.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "94",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-06",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "76.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "5",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-09",
+          2,
+          []
+        ]
+      ],
+      "fills": [
+        [
+          "2020-01-02",
+          "CUSIP.001055102",
+          "900",
+          "100.0",
+          "27.00000"
+        ],
+        [
+          "2020-01-06",
+          "CUSIP.00206R102",
+          "94",
+          "100.0",
+          "2.82000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.001055102",
+          "-900",
+          "80.0",
+          "21.60000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.00206R102",
+          "5",
+          "100.0",
+          "0.15000"
+        ]
+      ],
+      "daily": [
+        {
+          "date": "2019-12-31",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-02",
+          "nav_usd": "99973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "90000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.00027"
+        },
+        {
+          "date": "2020-01-03",
+          "nav_usd": "81973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "72000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.18027"
+        },
+        {
+          "date": "2020-01-06",
+          "nav_usd": "81970.18000",
+          "settled_cash_usd": "570.18000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "81400.0",
+          "position_count": 2,
+          "receivable_count": 0,
+          "drawdown": "0.1802982"
+        },
+        {
+          "date": "2020-01-07",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "70.03000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "23.50",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 1,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-08",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-09",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-10",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "72071.93000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        }
+      ],
+      "independent": {
+        "independent_daily_nav_marks": 8,
+        "independent_signal_batches": 4,
+        "independent_fills": 4,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "81971.93000",
+        "net_return": "-0.1802807",
+        "maximum_drawdown": "0.1802982",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2020-01-06",
+        "traded_notional_usd": "171900.0",
+        "fees_usd": "51.57000",
+        "released_dividend_claims": 1,
+        "gross_distributions_usd": "23.50",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "halt": {
+      "last_mark": "2020-01-10",
+      "stop": null,
+      "daily_marks": 8,
+      "refusals": {
+        "source_halt_at_close": 1
+      },
+      "orders": [
+        [
+          "2019-12-31",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "900",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-03",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "76.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "94",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-06",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "76.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "5",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-09",
+          2,
+          []
+        ]
+      ],
+      "fills": [
+        [
+          "2020-01-02",
+          "CUSIP.001055102",
+          "900",
+          "100.0",
+          "27.00000"
+        ],
+        [
+          "2020-01-06",
+          "CUSIP.00206R102",
+          "94",
+          "100.0",
+          "2.82000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.001055102",
+          "-900",
+          "80.0",
+          "21.60000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.00206R102",
+          "5",
+          "100.0",
+          "0.15000"
+        ]
+      ],
+      "daily": [
+        {
+          "date": "2019-12-31",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-02",
+          "nav_usd": "99973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "90000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.00027"
+        },
+        {
+          "date": "2020-01-03",
+          "nav_usd": "81973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "72000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.18027"
+        },
+        {
+          "date": "2020-01-06",
+          "nav_usd": "81970.18000",
+          "settled_cash_usd": "570.18000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "81400.0",
+          "position_count": 2,
+          "receivable_count": 0,
+          "drawdown": "0.1802982"
+        },
+        {
+          "date": "2020-01-07",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "70.03000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "23.50",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 1,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-08",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-09",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "71978.40000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        },
+        {
+          "date": "2020-01-10",
+          "nav_usd": "81971.93000",
+          "settled_cash_usd": "72071.93000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.1802807"
+        }
+      ],
+      "independent": {
+        "independent_daily_nav_marks": 8,
+        "independent_signal_batches": 4,
+        "independent_fills": 4,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "81971.93000",
+        "net_return": "-0.1802807",
+        "maximum_drawdown": "0.1802982",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2020-01-06",
+        "traded_notional_usd": "171900.0",
+        "fees_usd": "51.57000",
+        "released_dividend_claims": 1,
+        "gross_distributions_usd": "23.50",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    },
+    "missing_mark": {
+      "last_mark": "2020-01-09",
+      "stop": {
+        "day": "2020-01-10",
+        "key": "CUSIP.00206R102",
+        "reason": "fixture_missing_fresh_close",
+        "affected_positions": [
+          "CUSIP.00206R102"
+        ],
+        "held_units": "99",
+        "state_at_stop": {
+          "cash_including_unsettled_usd": "54077.33000",
+          "unsettled_sales_usd": {},
+          "other_known_claims_usd": {},
+          "positions": {
+            "CUSIP.00206R102": "99"
+          },
+          "nav": null
+        }
+      },
+      "daily_marks": 7,
+      "refusals": {
+        "outside_presubmitted_limit": 1
+      },
+      "orders": [
+        [
+          "2019-12-31",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "900",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-03",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "76.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "94",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-06",
+          2,
+          [
+            [
+              "CUSIP.001055102",
+              "-900",
+              "57.00"
+            ],
+            [
+              "CUSIP.00206R102",
+              "5",
+              "105.00"
+            ]
+          ]
+        ],
+        [
+          "2020-01-09",
+          2,
+          []
+        ]
+      ],
+      "fills": [
+        [
+          "2020-01-02",
+          "CUSIP.001055102",
+          "900",
+          "100.0",
+          "27.00000"
+        ],
+        [
+          "2020-01-06",
+          "CUSIP.00206R102",
+          "94",
+          "100.0",
+          "2.82000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.001055102",
+          "-900",
+          "60.0",
+          "16.20000"
+        ],
+        [
+          "2020-01-07",
+          "CUSIP.00206R102",
+          "5",
+          "100.0",
+          "0.15000"
+        ]
+      ],
+      "daily": [
+        {
+          "date": "2019-12-31",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-02",
+          "nav_usd": "99973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "90000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.00027"
+        },
+        {
+          "date": "2020-01-03",
+          "nav_usd": "81973.00000",
+          "settled_cash_usd": "9973.00000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "72000.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.18027"
+        },
+        {
+          "date": "2020-01-06",
+          "nav_usd": "63970.18000",
+          "settled_cash_usd": "570.18000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "63400.0",
+          "position_count": 2,
+          "receivable_count": 0,
+          "drawdown": "0.3602982"
+        },
+        {
+          "date": "2020-01-07",
+          "nav_usd": "63977.33000",
+          "settled_cash_usd": "70.03000",
+          "unsettled_sales_usd": "53983.80000",
+          "dividend_receivables_usd": "23.50",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 1,
+          "drawdown": "0.3602267"
+        },
+        {
+          "date": "2020-01-08",
+          "nav_usd": "63977.33000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "53983.80000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.3602267"
+        },
+        {
+          "date": "2020-01-09",
+          "nav_usd": "63977.33000",
+          "settled_cash_usd": "93.53000",
+          "unsettled_sales_usd": "53983.80000",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "9900.0",
+          "position_count": 1,
+          "receivable_count": 0,
+          "drawdown": "0.3602267"
+        }
+      ],
+      "independent": {
+        "independent_daily_nav_marks": 7,
+        "independent_signal_batches": 4,
+        "independent_fills": 4,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "63977.33000",
+        "net_return": "-0.3602267",
+        "maximum_drawdown": "0.3602982",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2020-01-06",
+        "traded_notional_usd": "153900.0",
+        "fees_usd": "46.17000",
+        "released_dividend_claims": 1,
+        "gross_distributions_usd": "23.50",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "53983.80000"
+      }
+    },
+    "cash": {
+      "last_mark": "2020-01-10",
+      "stop": null,
+      "daily_marks": 8,
+      "refusals": {},
+      "orders": [
+        [
+          "2019-12-31",
+          2,
+          []
+        ],
+        [
+          "2020-01-03",
+          2,
+          []
+        ],
+        [
+          "2020-01-06",
+          2,
+          []
+        ],
+        [
+          "2020-01-09",
+          2,
+          []
+        ]
+      ],
+      "fills": [],
+      "daily": [
+        {
+          "date": "2019-12-31",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-02",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-03",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-06",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-07",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-08",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-09",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        },
+        {
+          "date": "2020-01-10",
+          "nav_usd": "100000",
+          "settled_cash_usd": "100000",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0",
+          "marked_positions_usd": "0",
+          "position_count": 0,
+          "receivable_count": 0,
+          "drawdown": "0"
+        }
+      ],
+      "independent": {
+        "independent_daily_nav_marks": 8,
+        "independent_signal_batches": 4,
+        "independent_fills": 0,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "100000",
+        "net_return": "0",
+        "maximum_drawdown": "0",
+        "drawdown_peak_date": "2019-12-31",
+        "drawdown_trough_date": "2019-12-31",
+        "traded_notional_usd": "0",
+        "fees_usd": "0",
+        "released_dividend_claims": 0,
+        "gross_distributions_usd": "0",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "0"
+      }
+    }
+  }
+}
