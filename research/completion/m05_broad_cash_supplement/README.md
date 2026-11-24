@@ -1,24 +1,28 @@
-# M05 broad 268-issue cash source supplement
+# M05. Денежные события для корзины из 268 выпусков
 
-The frozen 2019-12-31 roster has 268 exact CUSIPs, 253 consecutive closes and 252 return sessions. The same-issue provider event census contains 905 common cash dividends and zero recorded in-window splits or other provider basis events. The nominal price basis comes from the existing pre-origin S04 scale for each exact issue. Later adjustments embedded in provider quotes are handled by that scale. Corporate rights, missing provider events and broker readiness require their own evidence.
+Состав корзины зафиксирован на 31 декабря 2019 года по 268 идентификаторам CUSIP. Для каждого выпуска в исходном ряду есть 253 последовательные цены закрытия и 252 сессии доходности. Реестр поставщика содержит 905 денежных дивидендов по обыкновенным акциям и 0 записей о сплитах и других изменениях ценовой базы внутри окна. Каждый ряд приведен к номинальным ценам по коэффициенту S04, доступному на 31 декабря. Коэффициент учитывает последующие корректировки, уже встроенные в архивные цены поставщика. Корпоративные права, возможные пропуски событий у поставщика и зачисление у брокера требуют отдельных подтверждений. [Аудит цен и событий](../m05_broad_source_audit/README.md)
 
-The cash supplement reconciles all 135 V1 unmatched dividends to per-share nominal USD and a documented payable date. It keeps the original V1 flag in each row. The recovery uses exact-issue S04 records, prior issuer overlays and newly reviewed issuer filings. TPR issuer terms use the later Tapestry CUSIP documented in the OCC notice. PVH contributes four sensitivity rows of $0.0375 each. Its issuer filings confirm the four amounts and the archived Digrin and StockScan rows agree on ex and payable dates. The exact declaration dates are omitted because published market histories disagree.
+Для всех 135 дивидендов без подтвержденной суммы по флагу V1 восстановлены номинальная выплата на акцию в долларах США и документированная дата выплаты. Исходный флаг V1 сохранен в каждой строке. Суммы и даты сверены с записями S04 по тому же выпуску, ранее собранными данными эмитентов и дополнительно проверенными публикациями. Для TPR использован CUSIP Tapestry после переименования, указанный в уведомлении OCC. [Уведомление OCC](https://www.miaxglobal.com/sites/default/files/alert-files/COH_Symbol_Name___42042.pdf) · [Проверенные условия выплат](reviewed_terms.csv)
 
-| Return block | Candidate starts | Archival supported | Sensitivity supported |
+Четыре выплаты PVH по 0,0375 доллара включены в проверку чувствительности. Отчет эмитента подтверждает суммы четырех выплат, а архивы Digrin и StockScan совпадают по экс-дивидендным датам (ex-date) и датам выплат. Точные даты объявления оставлены пустыми из-за расхождений между рыночными источниками. [Отчет PVH](https://www.pvh.com/-/media/Files/pvh/investor-relations/PVH-2020-Print-Annual-Report.pdf) · [Архив StockScan](https://stockscan.io/stocks/PVH/dividend-history)
+
+| Длина блока доходностей | Возможные начала | По архивным критериям | Для проверки чувствительности |
 |---|---:|---:|---:|
-| 21 sessions | 232 | 145 | 232 |
-| 63 sessions | 190 | 7 | 190 |
-| 252 sessions | 1 | 0 | 1 |
+| 21 сессия | 232 | 145 | 232 |
+| 63 сессии | 190 | 7 | 190 |
+| 252 сессии | 1 | 0 | 1 |
 
-The archival rule admits 845 cash events across grades that include issuer evidence, Nasdaq and reconciled two-source archives. It excludes the four PVH rows and 56 of the 60 payable dates beyond the origin. The four remaining January 2020 schedules were published in 2019 by DTE, RJF, RSG and ZBH. The sensitivity rule admits all 905 rows for synthetic calculations. It does not establish broker posting or settlement.
+Архивный критерий допускает 845 денежных событий на основании сведений эмитентов, архива Nasdaq или совпадения двух источников. Для проверки чувствительности добавлены 4 выплаты PVH и 56 из 60 событий, назначенных к выплате после 31 декабря. Для остальных четырех январских выплат графики опубликовали в 2019 году DTE, RJF, RSG и ZBH. В расчете чувствительности участвуют все 905 событий. Фактическое зачисление у брокера требует отдельного подтверждения. [Построчные источники](cash_events.csv)
 
-Each donor contains its base close followed by the stated number of return sessions. A return block is admitted when all exact-issue cash terms with an ex-date inside its return sessions qualify under the selected rule. The seven archival 63-session starts use base closes from May 21 through May 30, 2019. Their combined return span is May 22 through August 28. They overlap heavily and contain no events payable beyond the origin. Repeated sampling from these seven starts gives limited evidence about annual tail risk.
+Блок начинается с базовой цены закрытия, за которой следует заданное число сессий доходности. Блок допускается, когда все события по точным выпускам с ex-date внутри этих сессий проходят выбранный критерий. Семь архивных 63-сессионных блоков начинаются с закрытий 21-30 мая 2019 года. Их совокупный интервал доходностей длится с 22 мая по 28 августа, а общий для всех семи блоков участок составляет 57 сессий. Здесь помещается только один непересекающийся 63-сессионный блок. Все выплаты по событиям в этих семи блоках назначены на даты не позднее 31 декабря 2019 года. Повторная выборка из таких окон дает ограниченную информацию о годовом хвостовом риске. [Список окон](donor_starts.csv)
 
-`cash_events.csv` records original dates, nominal amounts, evidence grades and source receipts. `pay_session` and `pay_lag_sessions` map the contractual payable date to the first session on or after it for synthetic cash scheduling. The exchange calendar extends across the origin for this mapping. All donor price moves remain at or before 2019-12-31. No reserved returns or execution labels enter the calculation.
+Сверка денежного и ценового рядов охватила 67 536 пар «выпуск и сессия». Максимальная абсолютная разность между логарифмической доходностью из номинальных цен с добавлением денежного дивиденда на ex-date и логарифмической доходностью из скорректированных цен S02 составила около 0,35 базисного пункта. Обе ценовые серии используют архивные данные. В отдельном сравнении с S04 точные совпадения по корзине охватили 837 уникальных пар «выпуск и дата» за 2019 год, все они относятся к дивидендам, без ошибок ценовой базы в записях S04.
 
-`reviewed_terms.csv` records the newly reviewed terms and evidence URLs. `donor_starts.csv` enumerates both eligibility flags for every start. `verification.json` records the counts and file hashes.
+В `cash_events.csv` сохранены исходные даты, номинальные суммы, типы подтверждений и ссылки на источники. Поля `pay_session` и `pay_lag_sessions` привязывают договорную дату выплаты к первой биржевой сессии в эту дату или после нее. Для расчета задержек календарь продолжается после 31 декабря 2019 года. Цены и доходности всех блоков ограничены этой датой. Расчет использует только источники разработочного окна, без доходностей и меток исполнения отложенного периода.
 
-Run the verifier from the root of the restored snapshot.
+В `reviewed_terms.csv` собраны дополнительно проверенные условия и ссылки на документы. В `donor_starts.csv` записан допуск по обоим критериям для каждой даты начала. В `verification.json` приведены результаты подсчета и контрольные суммы файлов.
+
+Проверка из корня восстановленного снимка репозитория.
 
 ```sh
 python -m tools.s09.m05_broad_cash_supplement --check

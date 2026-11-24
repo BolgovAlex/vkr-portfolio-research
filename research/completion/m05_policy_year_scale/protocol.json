@@ -1,0 +1,11 @@
+{
+  "id": "M05-M03-fixed-cohort-sample-extension",
+  "scope": "Pure sample extension of the frozen 12-name M05 feedback pilot. Preserve both original M03 gate profiles and declared comparators. Confidence describes the fixed historical block law and predeclared policy only. Changing membership, noncash distributions, broad support and a halt law are outside this extension.",
+  "block_widths": [21, 63],
+  "independent_series_seeds": [2026120209, 2026120231],
+  "path_counts": [59, 299],
+  "maximum_workers": 4,
+  "checkpoint_order": "Draw the entire maximum sample before evaluation. Alternate the two independent random streams in path order. The first 59 paths and full 299 paths replay the same methods. Trial completion, VaR magnitude and path outcomes do not select, stop or remove paths.",
+  "confidence": "59 and 299 are the minimum sample sizes for a finite one-sided 95% upper order-statistic bound at VaR95 and VaR99 respectively. The first checkpoint is descriptive. If the full sample is run it is the prespecified report for both levels and gives no credit for repeated earlier looks.",
+  "execution": "Only cache equivalent original nested price draws and run independent annual ledgers in separate processes. Preserve original whole-share policies, covariance, gate criteria and original report metrics. Require exact prior trace comparison before using the cached projection."
+}
