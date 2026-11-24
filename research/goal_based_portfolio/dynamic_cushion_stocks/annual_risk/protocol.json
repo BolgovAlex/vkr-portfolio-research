@@ -1,0 +1,30 @@
+{
+  "id": "s09-wide-fixed-cohort-annual-risk-r1",
+  "status": "frozen_after_input_coverage_audit_before_policy_outcomes",
+  "origin": "2019-12-31",
+  "stage": "development",
+  "policy": "research/goal_based_portfolio/dynamic_cushion_stocks/protocol.json",
+  "question": "Compare terminal loss risk, drawdown and target shortfall for the fixed and dynamic equity targets on the origin S09 cohort. Measure sensitivity to dependence duration and a lower dynamic target ceiling.",
+  "cohort": "All securities selected by all_fractional at origin. Join to S02 admission IDs and their origin provider tickers. No security is selected or dropped by realized future returns.",
+  "history": "Longest common contiguous suffix ending at origin, no earlier than the latest oldest_anchor, from the published S02 daily warmup release and common pre-origin SPY and SHY TR inputs. Require positive closes, unchanged data source, and assumed publication clocks no later than signal. No forward fill.",
+  "block_lengths": [21, 63, 252],
+  "min_disjoint_source_blocks": [8, 3, 1],
+  "block_law": "Uniform synchronous moving blocks with replacement, 12 or four blocks per 252-session path. Each block shares the source dates across every stock, SPY, and SHY. Enumerate all intact 252-session windows as a finite-support sensitivity.",
+  "sampling_seeds": [2026112401, 2026112402],
+  "paths_per_seed": 2048,
+  "path_batch_size": 128,
+  "bootstrap_count": 1000,
+  "bootstrap_seed": 2026112403,
+  "risk_alpha": 0.99,
+  "confidence": 0.95,
+  "settlement_sessions": 3,
+  "execution": "Fractional units of normalized total-return indices, uniform synthetic close execution eligibility, fixed cohort, T+3 available proceeds. Keep S09 order timing, 5 percent close limits, 3 bp fee, monthly target and payout rules, one pending batch and intra-month sell-only logic. No separately modeled dividends, corporate events, newly listed stocks, delistings, halts, volume or liquidity.",
+  "stress_protocol": "research/goal_based_portfolio/joint_stress/protocol.json",
+  "stress_cases": ["flat", "joint_ramp", "joint_two_gaps"],
+  "stress_variant": {
+    "equity_ceiling": 0.165,
+    "definition": "Replace only the dynamic target ceiling by 16.5% of investable capital. This is below the idealized 17% pre-shock stock-weight bound implied by a simultaneous 50% stock and 15% SHY loss, with 10% of capital in SHY and no other losses. The rule does not bound marked holdings between rebalances."
+  },
+  "outcomes": "Principal outcome is terminal loss C0 - NAV(T) - actual cumulative payouts. Report VaR99, ES99, strict exceedance over USD 10000, peak terminal-basis loss, flow-adjusted drawdown, missed payouts, fees and terminal target shortfall. Model-based intervals quantify Monte Carlo error conditional on the source law. No confidence interval for enumerated windows or probability assigned to designed stress paths.",
+  "validation": "Compare normalized path compounding, synthetic reference ledger and future perturbation. Report separate seed estimates, exact binomial VaR intervals, paired Monte Carlo bootstrap intervals and support counts. Compare two-gap losses directly even when the modeled VaR is smaller."
+}
