@@ -1,0 +1,196 @@
+{
+  "signal": "2022-01-31",
+  "scope": "SEC N-PORT CUSIP/LEI and published prior v1 CIK, original annual fact selection",
+  "original_archive_reproduced": false,
+  "raw_filing_bytes_hash_verified": false,
+  "outcomes_read": false,
+  "counts": {
+    "price_rows": 422,
+    "linked_rows": 334,
+    "cfo_rows": 326
+  },
+  "original_aggregate_only": {
+    "price_rows": 422,
+    "linked_rows": 334,
+    "cfo_rows": 326
+  },
+  "matches_original_aggregate": true,
+  "valid_signal_leis": 408,
+  "independent_exact_decimal_ratio_checks": 326,
+  "status_counts": {
+    "observed_asof_in_saved_snapshot": 326,
+    "no_pre2022_cusip_lei_and_cik_anchor": 74,
+    "no_valid_published_lei_for_cusip": 14,
+    "no_exact_report_observed_asof": 5,
+    "stale_reporting_period_over_550_days": 3
+  },
+  "future_filing_mutation_checked": true,
+  "sources": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s03/provenance_development.parquet",
+      "sha256": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+      "bytes": 1919061
+    },
+    {
+      "path": "data/long_history/fundamentals/companyfacts_cfo_versions.parquet",
+      "sha256": "8e1be64c6842b4243c97617fd0e4f269c78b6d8872fa81aa201593582e6c946e",
+      "bytes": 400040
+    },
+    {
+      "path": "data/release_v1/identity/issuer_links.csv",
+      "sha256": "886b2c33fff332874d20f4542031a232509d973ea19d0047468d53c8aed7825e",
+      "bytes": 146360
+    },
+    {
+      "path": "research/stage_close/s02/source_manifest.json",
+      "sha256": "8dd73d31982d65b3b49a0c3bbba105375f998320198d0c65986ac50161fc7ee0",
+      "bytes": 18558
+    },
+    {
+      "path": "research/s03_extension/coverage.csv",
+      "sha256": "050453e60ffec01cbd79168309bb6349cd79036192f9526b9421e283df5cbf6c",
+      "bytes": 1197
+    },
+    {
+      "path": "research/s02_final/identity_adjudications.csv",
+      "sha256": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+      "bytes": 440
+    }
+  ],
+  "missing_original_inputs": [
+    {
+      "path": "research/stage_close/s02/local/primary_schedule_holdings.parquet",
+      "sha256": "4afa13c41839c805048fc4d332ad91d04d849d27b5f6349ad52201e88e6a6ac5",
+      "bytes": 861235
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": "research/stage_close/s02_recent/local/eligibility.parquet",
+      "sha256": "5161762c2556ff8c1e8221cc6f76f81c4ba8dcecf4f847b2a773d7ac9d413335",
+      "bytes": 97129
+    },
+    {
+      "path": "research/stage_close/s02/local/conditional_v1_cik_bridge.parquet",
+      "sha256": "6624c93151acf3eb4a22978c2e500b27b68a5d66d60c9de9d4d75d712c808ac0",
+      "bytes": 95522
+    },
+    {
+      "path": "research/s03_bridge/provenance_development.parquet",
+      "sha256": "2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9",
+      "bytes": 435756
+    }
+  ],
+  "expected_original_provenance": {
+    "path": "research/s03_extension/reserved_provenance.parquet",
+    "sha256": "6766e7fd140850b2345f72b40ffbb67b2e8746f37ce2c935f4742fcb3f1fe273",
+    "bytes": 160918
+  },
+  "code": [
+    {
+      "path": "tools/s03_extension.py",
+      "sha256": "edff2ca98b4105928567e1e1af55b2132de85345250962b2ca61ffcf58d9689f",
+      "bytes": 11156
+    }
+  ],
+  "extracted_sec_bundle": {
+    "name": "jan2022_sec_nport_holdings.json.gz",
+    "sha256": "a798ffaa78bcb33915c14cee1f71e0593f92d85fbfba0edbaf81608f104aa5d3",
+    "bytes": 12080
+  },
+  "sec_holdings_reports": [
+    {
+      "accession": "0001752724-19-166260",
+      "filing_date": "2019-11-18",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272419166260/0001752724-19-166260.txt",
+      "position_cusip_rows": 477,
+      "submission_holdings": 505,
+      "precompact_extraction_sha256": "2b7c5a36339c1660089d60a40c5b1eada63fe33896592e1c643eb1bd6644582c",
+      "expected_primary_xml_sha256": "a516a35e07b5bf4a51ff32220c3de34442468c44a3dcad664ffbfe15b31ef7eb"
+    },
+    {
+      "accession": "0001752724-20-111515",
+      "filing_date": "2020-06-01",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272420111515/0001752724-20-111515.txt",
+      "position_cusip_rows": 474,
+      "submission_holdings": 505,
+      "precompact_extraction_sha256": "6a5e5d03111b6a185aeabf5c9ff3f05561a30101ad887db7b132227edec97cee",
+      "expected_primary_xml_sha256": "360bc89eb44ff89506ed4181576a69605826100c6e61b75f2399e14053ac1e91"
+    },
+    {
+      "accession": "0001752724-20-177260",
+      "filing_date": "2020-08-27",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272420177260/0001752724-20-177260.txt",
+      "position_cusip_rows": 476,
+      "submission_holdings": 505,
+      "precompact_extraction_sha256": "c32121ff30871dcebbd9554fec881ae91693e13b5d9c8d5fc2a50f61343c63ad",
+      "expected_primary_xml_sha256": "34e52311ef607c8756a45d745afb0193b31e0d8bc6484784ad9c3a5f63f2be72"
+    },
+    {
+      "accession": "0001752724-20-236128",
+      "filing_date": "2020-11-19",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272420236128/0001752724-20-236128.txt",
+      "position_cusip_rows": 476,
+      "submission_holdings": 505,
+      "precompact_extraction_sha256": "6301643e3624a26ac430142babd039a1d724299b6c07709ba0df408287f5eacc",
+      "expected_primary_xml_sha256": "0448bf94f5bf52e147b58b2a42253ae1c9c832ded3a24c6b7b9fe185c99882ce"
+    },
+    {
+      "accession": "0001752724-21-043869",
+      "filing_date": "2021-02-26",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272421043869/0001752724-21-043869.txt",
+      "position_cusip_rows": 477,
+      "submission_holdings": 505,
+      "precompact_extraction_sha256": "670b5f1bbfa80adad2c730a797cfb2eed3ce3da1da3b6178eaa1fe55d7001915",
+      "expected_primary_xml_sha256": "5cde609dff35da4078d9fbff11921e3ca064a413bd804b65e69c8cfabae9173d"
+    },
+    {
+      "accession": "0001752724-21-119080",
+      "filing_date": "2021-05-28",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272421119080/0001752724-21-119080.txt",
+      "position_cusip_rows": 478,
+      "submission_holdings": 506,
+      "precompact_extraction_sha256": "9f999eb86e2959b3a846012d14e9f9120d8ca2cf3e3a911e62b0156ce8719184",
+      "expected_primary_xml_sha256": "a551df66d86301ae88e3966e569b863a940ae20de6ba62aba10b000c77c51689"
+    },
+    {
+      "accession": "0001752724-21-189808",
+      "filing_date": "2021-08-27",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272421189808/0001752724-21-189808.txt",
+      "position_cusip_rows": 478,
+      "submission_holdings": 506,
+      "precompact_extraction_sha256": "3085957651a6d2878f93c664183aeb5f31f786748a665fa7a46801d756d2bc92",
+      "expected_primary_xml_sha256": "5a7fc9e64001b09eeee19e950b477551facf5793bdcd374e7c92167836dbc8ff"
+    },
+    {
+      "accession": "0001752724-21-258706",
+      "filing_date": "2021-11-26",
+      "sec_submission_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272421258706/0001752724-21-258706.txt",
+      "position_cusip_rows": 479,
+      "submission_holdings": 506,
+      "precompact_extraction_sha256": "bb076759ff489d9d2a0b3ba3f535b8302dbe2be47d138717e9ae61b29364dcc2",
+      "expected_primary_xml_sha256": "6968c3c37b45bc3c547719997e9326897629de7a482d3a0b0279a21ce01b6589"
+    }
+  ],
+  "expected_through_signal_reports": [
+    "0001752724-19-166260",
+    "0001752724-20-042737",
+    "0001752724-20-111515",
+    "0001752724-20-177260",
+    "0001752724-20-236128",
+    "0001752724-21-043869",
+    "0001752724-21-119080",
+    "0001752724-21-189808",
+    "0001752724-21-258706"
+  ],
+  "sec_holding_history_complete": false,
+  "csv_sha256": "621747d4ee33abbd7ed6ccb9e6be50f7ecc3fdcf4adb3aa67dbd1da4065fd99a"
+}

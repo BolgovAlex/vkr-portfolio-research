@@ -1,0 +1,101 @@
+{
+  "scope": "M02 January 2022 archive coverage pilot. Signal eligibility kept separate from next-session observations.",
+  "signal_date": "2022-01-31",
+  "signal_at_utc": "2022-01-31T23:00:00+00:00",
+  "next_scheduled_session": "2022-02-01",
+  "window_first_close": "2021-02-01",
+  "window_closes": 253,
+  "s02_keys": 422,
+  "full_positive_close_window": 392,
+  "analytical_state": {
+    "conditional_archive_features": 392,
+    "missing_linked_yahoo_prefix": 30
+  },
+  "signal_nominal_state": {
+    "conditional_carried_anchor_close": 336,
+    "missing_same_issue_december_anchor": 86
+  },
+  "signal_analytical_and_nominal_candidates": 336,
+  "cfo_candidates": 326,
+  "signal_analytical_and_cfo_candidates": 326,
+  "signal_analytical_nominal_and_cfo_candidates": 317,
+  "next_close_state": {
+    "conditional_close_cum_rights": 1,
+    "conditional_close_status_unconfirmed": 334,
+    "conditional_close_verified_cash_terms": 1,
+    "no_next_archive_bar": 30,
+    "no_signal_nominal_candidate": 56
+  },
+  "next_raw_valid_ohlcv": 392,
+  "december_anchor_verified_keys": 336,
+  "boundary_cash_issuer_terms": 3,
+  "signal_analytical_and_next_nominal_candidates": 336,
+  "signal_analytical_cfo_and_next_nominal_candidates": 317,
+  "input_receipts": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/source_register.csv",
+      "sha256": "65a48e438dde94ac56df31bedbf453de81c7cca22c953ed6b2d5841d98362f4a",
+      "bytes": 151767
+    },
+    {
+      "path": "data/release_v1/prices/download_manifest_future.json",
+      "sha256": "57ebbfc5e13c6af356faa8265c8760789f6862093605c83baca57d68dcad55de",
+      "bytes": 362584
+    },
+    {
+      "path": "data/release_v1/prices/retry_future.jsonl",
+      "sha256": "895f87c8ab7ec86a77c94ad04f27a4a01d3c1c49ef2de8620378745a0d462082",
+      "bytes": 3257
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "research/completion/january_2022/known_actions.csv",
+      "sha256": "ed69226ccb69a125ac6234f50e4854ee96fbbb5f8a744df7dbbd86054a4752c6",
+      "bytes": 1156
+    },
+    {
+      "path": "data/release_v1/prices/raw/nasdaq_div_FAST.json",
+      "sha256": "a58f5335a0740245cff089ded5efcd86d42b2b183fd897a80d0d39efbcd3d1f1",
+      "bytes": 11877
+    },
+    {
+      "path": "research/completion/jan2022_cfo_nport.csv",
+      "sha256": "621747d4ee33abbd7ed6ccb9e6be50f7ecc3fdcf4adb3aa67dbd1da4065fd99a",
+      "bytes": 138505
+    },
+    {
+      "path": "research/completion/jan2022_cfo_nport.json",
+      "sha256": "af1d35b7e26ad171921ab31a486bfcfb3c7aa1bb2eb3f1d180f0f0c4aec94011",
+      "bytes": 8084
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/m02_january_2022.py",
+    "sha256": "2dc8357789ae99993bbae0b767ecafb83f295d8467061e4b2aa753757a7bdd32",
+    "bytes": 21216
+  },
+  "data_limitations": [
+    "Retrospective Yahoo archive with assumed bar availability. Provider price-basis consistency is conditional.",
+    "The provider-rebase metadata witness is snapshot provenance, not a claim about archived first-edition bars.",
+    "Next close diagnostics do not verify exchange halts, auction execution or held-position entitlement."
+  ]
+}
