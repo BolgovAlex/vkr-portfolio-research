@@ -158,11 +158,39 @@ def donor_summary(source, width, starts):
     }
 
 
-def play_wide(source, scenario, dates, protocol, args):
+def play_wide(source, scenario, dates, protocol, args, solver_retries):
     design_for = gate.design_for
+    allocation = gate.replay.allocation
+    solve = allocation.solve_allocation
+    minimize = allocation.minimize
+    seed_offset = args[-1]['selection_seed']
+    slots = annual.month_ends(dates[:len(scenario.prices)])
+    signal_by_seed = {seed_offset + i: dates[slot] for i, slot in enumerate(slots)}
+
+    def tighter_minimize(*fit_args, **kwargs):
+        options = {**kwargs['options'], 'ftol': 1e-14, 'maxiter': 900}
+        return minimize(*fit_args, **{**kwargs, 'options': options})
+
     with TemporaryDirectory(prefix='m05-wide-design-') as workspace:
         def disk_design(window, rule, config, seed):
-            names, history, law, cov, targets, factors, digest = design_for(window, rule, config, seed)
+            def solve_with_certificate(method, *solve_args, **kwargs):
+                result = solve(method, *solve_args, **kwargs)
+                if (result.success or result.status != 'solver_failed'
+                        or result.optimality_gap is None
+                        or result.optimality_gap <= allocation.OPTIMALITY_TOLERANCE):
+                    return result
+                with patch.object(allocation, 'minimize', tighter_minimize):
+                    retried = solve(method, *solve_args, **kwargs)
+                solver_retries.append({
+                    'method': method, 'signal_date': str(signal_by_seed[seed]), 'design_seed': seed,
+                    'original_gap': result.optimality_gap, 'retried_gap': retried.optimality_gap,
+                    'certificate_tolerance': allocation.OPTIMALITY_TOLERANCE,
+                    'retried_success': retried.success,
+                })
+                return retried
+
+            with patch.object(allocation, 'solve_allocation', solve_with_certificate):
+                names, history, law, cov, targets, factors, digest = design_for(window, rule, config, seed)
             file = Path(workspace) / f'{seed}.npy'
             np.save(file, factors, allow_pickle=False)
             return names, history, law, cov, targets, np.load(file, mmap_mode='r', allow_pickle=False), digest
@@ -185,6 +213,7 @@ def run(*, coverage_only=False, checkpoints=None):
         Path(__file__), Path(annual.__file__), Path(gate.__file__), Path(market.__file__),
         Path(annual.development.__file__), Path(gate.replay.__file__), Path(gate.replay.ENGINE.__file__),
         Path(gate.replay.s06_paths.__file__), Path(annual.risk.__file__),
+        Path(gate.replay.allocation.__file__),
     )))
     experiment = sha256(json.dumps([source.receipts, identity], sort_keys=True).encode()).hexdigest()
     if checkpoints is not None:
@@ -202,10 +231,12 @@ def run(*, coverage_only=False, checkpoints=None):
                 if path is not None and path.is_file():
                     record = load_json(path)
                     assert record['starts'] == list(map(int, indices))
+                    assert 'solver_retries' in record
                 else:
                     scenario = annual.draw_scenario(source, indices, width, dates)
-                    cases = play_wide(source, scenario, dates, protocol, args)
-                    record = {'starts': list(scenario.starts), 'profiles': cases}
+                    retries = []
+                    cases = play_wide(source, scenario, dates, protocol, args, retries)
+                    record = {'starts': list(scenario.starts), 'profiles': cases, 'solver_retries': retries}
                     if path is not None:
                         partial = path.with_suffix('.tmp')
                         partial.write_text(json.dumps(record, allow_nan=False))
