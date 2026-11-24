@@ -1,0 +1,30 @@
+{
+  "id": "M03-wide-2020-risk-gate-v1",
+  "purpose": "Development integration through the first common block. A fixed-target risk gate in the conditional S04 ledger, separate from a year of adaptive policy simulation.",
+  "last_session": "2020-04-01",
+  "profiles": [
+    "moderate",
+    "conservative"
+  ],
+  "primary": "moderate implements the S01 95%/25% VaR profile with the existing S07 volatility and tail-drawdown thresholds. Conservative 99%/10% is a separate demonstration profile.",
+  "selection_seed": 81173,
+  "evaluation_seed": 21169,
+  "grid": [
+    1.0,
+    0.9,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.3,
+    0.2,
+    0.1,
+    0.0
+  ],
+  "gate": "Same synchronized frozen source history and allocation risk rules for all policies. At signal screen feasible lots for full fills, no sales, and no purchases at the submitted limits. Keep no-fills as a diagnostic. Sell proceeds do not finance new orders. On independent failure or missing risk input, submit only liquidation orders. Evaluate actual achieved positions separately and record deviations. Arbitrary subsets of fills are not exhaustively prechecked.",
+  "validation": "Draw optimization and evaluation paths independently, preserving joint blocks. Independent validation uses the same finite sample law, tickers and seeds across policies. Fixed-target path risk is measured from post-transition marked capital. Do not infer annual adaptive policy VaR.",
+  "stop": "Compare common successive reconciled closing marks through the last common valuation. Inventory, cash, claims and reason at the first unresolved position are retained. The April 1 planned maximum is a development cutoff.",
+  "overlay_profile": "moderate",
+  "cash_overlay": "Replay only the confirmed FTV February dividend in the primary profile; preserve all prior decisions, marks and fills. All other unresolved actions keep their original status."
+}
