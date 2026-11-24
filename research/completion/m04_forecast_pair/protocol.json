@@ -1,0 +1,14 @@
+{
+  "id": "M04-2020-next-close-forecast-pair-v1",
+  "role": "Separate development sensitivity following the preassigned S05-final ml_joint versus fixed_blend handoff",
+  "fit_at_utc": "2019-12-31T00:00:00+00:00",
+  "training_candidate_first_signal": "2013-01-01",
+  "forecast_first_signal": "2019-12-31",
+  "last_development_session": "2020-12-31",
+  "signal_count": 12,
+  "horizon_sessions": 21,
+  "label": "Simple adjusted close return from the first trading close after signal to the close 21 sessions later. Require a complete same-source span and dated same-issue continuation confirmation through the first month-end on or after horizon end. The label only matures after the latest underlying observation and this confirmation.",
+  "fit": "Use the 60 latest completely mature calendar cohorts before the fixed fit boundary and the frozen S05 row weights, rank definitions, nonnegative bounds and L2 penalty. Compute feature ranks on the complete point-in-time S02 cohort before accounting for outcome missingness.",
+  "inference": "Use the common M03 2020 roster and identical predictor timestamps. Center both 21-session relative forecast vectors anew on that roster. Refit once before the first signal and leave coefficients fixed. No treatment-year outcomes in forecasting.",
+  "no_tuning": true
+}

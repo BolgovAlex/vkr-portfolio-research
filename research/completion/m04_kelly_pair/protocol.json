@@ -1,0 +1,18 @@
+{
+  "id": "M04-kelly-forecast-pair-2020-v1",
+  "recorded_on": "2026-11-24",
+  "purpose": "Replace only the forecasting input inside the same Kelly policy, as the conditional S09 sensitivity defined in the S05 transfer contract.",
+  "source_contract": "research/s05_final/transfer_contract.json",
+  "forecast_release": "research/completion/m04_forecast_pair/forecasts.csv",
+  "control": "relative_fixed_blend",
+  "candidate": "relative_ml_joint",
+  "fit_horizon": "Analytical adjusted close at the next scheduled execution session through the adjusted close 21 sessions later.",
+  "recenter": "Subtract each name's mean from the same unweighted joint 21-session law. Add the law's cross-sectional scalar mean and the arm's within-roster centered relative forecast. The original common centered block returns and block draw indices are identical.",
+  "scope": "The forecasts other than the two preregistered centered vectors, selection law, reference risk law, optimizer, fees, grid, roster, timing, event handling and accounting are held common. The fit horizon is 21 sessions whereas monthly settlement calendar intervals can vary.",
+  "pvh_date": "2020-03-03",
+  "profile": "moderate",
+  "end": "2020-12-31",
+  "evaluation": "Use the common daily valuation prefix, including known retained economic rights. Save achieved fixed-target risk flags, trade batches and independent NAV reconciliation. The forecast comparison is analytical separately.",
+  "gate": "The prior S05 primary admission did not pass and this conditional 2020 development sensitivity cannot override that prior decision. Record observed effect and keep the ML arm out of the primary comparison unless separate frozen future evidence meets the established S05 criteria.",
+  "attempt_budget": "One fixed prior S05 candidate-control pair, one technical calendar, unchanged M03 profile and seeds. No tuning using the result."
+}

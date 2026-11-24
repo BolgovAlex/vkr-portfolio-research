@@ -1,0 +1,703 @@
+{
+  "protocol": {
+    "id": "M04-2020-next-close-forecast-pair-v1",
+    "role": "Separate development sensitivity following the preassigned S05-final ml_joint versus fixed_blend handoff",
+    "fit_at_utc": "2019-12-31T00:00:00+00:00",
+    "training_candidate_first_signal": "2013-01-01",
+    "forecast_first_signal": "2019-12-31",
+    "last_development_session": "2020-12-31",
+    "signal_count": 12,
+    "horizon_sessions": 21,
+    "label": "Simple adjusted close return from the first trading close after signal to the close 21 sessions later. Require a complete same-source span and dated same-issue continuation confirmation through the first month-end on or after horizon end. The label only matures after the latest underlying observation and this confirmation.",
+    "fit": "Use the 60 latest completely mature calendar cohorts before the fixed fit boundary and the frozen S05 row weights, rank definitions, nonnegative bounds and L2 penalty. Compute feature ranks on the complete point-in-time S02 cohort before accounting for outcome missingness.",
+    "inference": "Use the common M03 2020 roster and identical predictor timestamps. Center both 21-session relative forecast vectors anew on that roster. Refit once before the first signal and leave coefficients fixed. No treatment-year outcomes in forecasting.",
+    "no_tuning": true
+  },
+  "candidate_role": "single_separate_s09_sensitivity",
+  "s05_main_gate_passed": false,
+  "first_historical_daily_price_version_proven": false,
+  "treatment_2020_target_labels_read_by_forecast_build": false,
+  "reserved_outcomes_read": false,
+  "portfolio_roster_loaded_from_m03_conditional_market_tape": true,
+  "fit_months": 60,
+  "fit_rows": 18341,
+  "max_label_ready_at_utc": "2019-10-31T23:00:00+00:00",
+  "training_key_sha256": "cb9c4a38cd157c8ac47cea03b06c2045b36142c160b5ed84ad33555c30ca24ca",
+  "late_label_mutation_preserved_training_and_coefficients": true,
+  "future_feature_mutation_preserved_first_signal_forecasts": true,
+  "coefficients": {
+    "fixed_blend": {
+      "blend": 0.002345311674599223
+    },
+    "ml_joint": {
+      "reversal": 0.004082471464153339,
+      "cfo": 0.00024965016522490534
+    }
+  },
+  "scope": "Both arms retain identical source data and roster; only slopes differ. Proxy training prices are adjusted 21-session next-Close returns.",
+  "signal_rows": 3448,
+  "months": [
+    {
+      "signal_date": "2019-12-31",
+      "names": 268,
+      "cfo_observed": 257,
+      "maximum_treatment_difference": 0.001871388206723434
+    },
+    {
+      "signal_date": "2020-01-31",
+      "names": 268,
+      "cfo_observed": 257,
+      "maximum_treatment_difference": 0.0017419348133436451
+    },
+    {
+      "signal_date": "2020-02-28",
+      "names": 268,
+      "cfo_observed": 263,
+      "maximum_treatment_difference": 0.0018536218304180574
+    },
+    {
+      "signal_date": "2020-03-31",
+      "names": 273,
+      "cfo_observed": 267,
+      "maximum_treatment_difference": 0.0017990754462188228
+    },
+    {
+      "signal_date": "2020-04-30",
+      "names": 273,
+      "cfo_observed": 267,
+      "maximum_treatment_difference": 0.0017036221207060891
+    },
+    {
+      "signal_date": "2020-05-29",
+      "names": 273,
+      "cfo_observed": 267,
+      "maximum_treatment_difference": 0.0018293354279965367
+    },
+    {
+      "signal_date": "2020-06-30",
+      "names": 274,
+      "cfo_observed": 268,
+      "maximum_treatment_difference": 0.0018557114650600954
+    },
+    {
+      "signal_date": "2020-07-31",
+      "names": 274,
+      "cfo_observed": 268,
+      "maximum_treatment_difference": 0.0017850988726339804
+    },
+    {
+      "signal_date": "2020-08-31",
+      "names": 281,
+      "cfo_observed": 275,
+      "maximum_treatment_difference": 0.0018427283773190888
+    },
+    {
+      "signal_date": "2020-09-30",
+      "names": 334,
+      "cfo_observed": 328,
+      "maximum_treatment_difference": 0.001888231537413202
+    },
+    {
+      "signal_date": "2020-10-30",
+      "names": 333,
+      "cfo_observed": 327,
+      "maximum_treatment_difference": 0.0018884449402723537
+    },
+    {
+      "signal_date": "2020-11-30",
+      "names": 329,
+      "cfo_observed": 323,
+      "maximum_treatment_difference": 0.0018302031541973175
+    }
+  ],
+  "fit_by_month": [
+    {
+      "signal_date": "2014-10-31",
+      "target_entry_close": "2014-11-03",
+      "target_exit_close": "2014-12-03",
+      "identity_confirmed_on": "2014-12-31",
+      "cohort_ready_at_utc": "2014-12-31T23:00:00+00:00",
+      "observed_labels": 306,
+      "latest_actual_label_ready_at_utc": "2014-12-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2014-11-28",
+      "target_entry_close": "2014-12-01",
+      "target_exit_close": "2014-12-31",
+      "identity_confirmed_on": "2014-12-31",
+      "cohort_ready_at_utc": "2014-12-31T23:00:00+00:00",
+      "observed_labels": 306,
+      "latest_actual_label_ready_at_utc": "2014-12-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2014-12-31",
+      "target_entry_close": "2015-01-02",
+      "target_exit_close": "2015-02-03",
+      "identity_confirmed_on": "2015-02-27",
+      "cohort_ready_at_utc": "2015-02-27T23:00:00+00:00",
+      "observed_labels": 306,
+      "latest_actual_label_ready_at_utc": "2015-02-27T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-01-30",
+      "target_entry_close": "2015-02-02",
+      "target_exit_close": "2015-03-04",
+      "identity_confirmed_on": "2015-03-31",
+      "cohort_ready_at_utc": "2015-03-31T23:00:00+00:00",
+      "observed_labels": 303,
+      "latest_actual_label_ready_at_utc": "2015-03-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-02-27",
+      "target_entry_close": "2015-03-02",
+      "target_exit_close": "2015-03-31",
+      "identity_confirmed_on": "2015-03-31",
+      "cohort_ready_at_utc": "2015-03-31T23:00:00+00:00",
+      "observed_labels": 303,
+      "latest_actual_label_ready_at_utc": "2015-03-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-03-31",
+      "target_entry_close": "2015-04-01",
+      "target_exit_close": "2015-05-01",
+      "identity_confirmed_on": "2015-05-29",
+      "cohort_ready_at_utc": "2015-05-29T23:00:00+00:00",
+      "observed_labels": 307,
+      "latest_actual_label_ready_at_utc": "2015-05-29T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-04-30",
+      "target_entry_close": "2015-05-01",
+      "target_exit_close": "2015-06-02",
+      "identity_confirmed_on": "2015-06-30",
+      "cohort_ready_at_utc": "2015-06-30T23:00:00+00:00",
+      "observed_labels": 297,
+      "latest_actual_label_ready_at_utc": "2015-06-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-05-29",
+      "target_entry_close": "2015-06-01",
+      "target_exit_close": "2015-06-30",
+      "identity_confirmed_on": "2015-06-30",
+      "cohort_ready_at_utc": "2015-06-30T23:00:00+00:00",
+      "observed_labels": 297,
+      "latest_actual_label_ready_at_utc": "2015-06-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-06-30",
+      "target_entry_close": "2015-07-01",
+      "target_exit_close": "2015-07-31",
+      "identity_confirmed_on": "2015-07-31",
+      "cohort_ready_at_utc": "2015-07-31T23:00:00+00:00",
+      "observed_labels": 294,
+      "latest_actual_label_ready_at_utc": "2015-07-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-07-31",
+      "target_entry_close": "2015-08-03",
+      "target_exit_close": "2015-09-01",
+      "identity_confirmed_on": "2015-09-30",
+      "cohort_ready_at_utc": "2015-09-30T23:00:00+00:00",
+      "observed_labels": 289,
+      "latest_actual_label_ready_at_utc": "2015-09-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-08-31",
+      "target_entry_close": "2015-09-01",
+      "target_exit_close": "2015-10-01",
+      "identity_confirmed_on": "2015-10-30",
+      "cohort_ready_at_utc": "2015-10-30T23:00:00+00:00",
+      "observed_labels": 301,
+      "latest_actual_label_ready_at_utc": "2015-10-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-09-30",
+      "target_entry_close": "2015-10-01",
+      "target_exit_close": "2015-10-30",
+      "identity_confirmed_on": "2015-10-30",
+      "cohort_ready_at_utc": "2015-10-30T23:00:00+00:00",
+      "observed_labels": 313,
+      "latest_actual_label_ready_at_utc": "2015-10-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-10-30",
+      "target_entry_close": "2015-11-02",
+      "target_exit_close": "2015-12-02",
+      "identity_confirmed_on": "2015-12-31",
+      "cohort_ready_at_utc": "2015-12-31T23:00:00+00:00",
+      "observed_labels": 300,
+      "latest_actual_label_ready_at_utc": "2015-12-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-11-30",
+      "target_entry_close": "2015-12-01",
+      "target_exit_close": "2015-12-31",
+      "identity_confirmed_on": "2015-12-31",
+      "cohort_ready_at_utc": "2015-12-31T23:00:00+00:00",
+      "observed_labels": 310,
+      "latest_actual_label_ready_at_utc": "2015-12-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2015-12-31",
+      "target_entry_close": "2016-01-04",
+      "target_exit_close": "2016-02-03",
+      "identity_confirmed_on": "2016-02-29",
+      "cohort_ready_at_utc": "2016-02-29T23:00:00+00:00",
+      "observed_labels": 308,
+      "latest_actual_label_ready_at_utc": "2016-02-29T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-01-29",
+      "target_entry_close": "2016-02-01",
+      "target_exit_close": "2016-03-02",
+      "identity_confirmed_on": "2016-03-31",
+      "cohort_ready_at_utc": "2016-03-31T23:00:00+00:00",
+      "observed_labels": 306,
+      "latest_actual_label_ready_at_utc": "2016-03-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-02-29",
+      "target_entry_close": "2016-03-01",
+      "target_exit_close": "2016-03-31",
+      "identity_confirmed_on": "2016-03-31",
+      "cohort_ready_at_utc": "2016-03-31T23:00:00+00:00",
+      "observed_labels": 306,
+      "latest_actual_label_ready_at_utc": "2016-03-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-03-31",
+      "target_entry_close": "2016-04-01",
+      "target_exit_close": "2016-05-02",
+      "identity_confirmed_on": "2016-05-31",
+      "cohort_ready_at_utc": "2016-05-31T23:00:00+00:00",
+      "observed_labels": 286,
+      "latest_actual_label_ready_at_utc": "2016-05-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-04-29",
+      "target_entry_close": "2016-05-02",
+      "target_exit_close": "2016-06-01",
+      "identity_confirmed_on": "2016-06-30",
+      "cohort_ready_at_utc": "2016-06-30T23:00:00+00:00",
+      "observed_labels": 289,
+      "latest_actual_label_ready_at_utc": "2016-06-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-05-31",
+      "target_entry_close": "2016-06-01",
+      "target_exit_close": "2016-06-30",
+      "identity_confirmed_on": "2016-06-30",
+      "cohort_ready_at_utc": "2016-06-30T23:00:00+00:00",
+      "observed_labels": 289,
+      "latest_actual_label_ready_at_utc": "2016-06-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-06-30",
+      "target_entry_close": "2016-07-01",
+      "target_exit_close": "2016-08-02",
+      "identity_confirmed_on": "2016-08-31",
+      "cohort_ready_at_utc": "2016-08-31T23:00:00+00:00",
+      "observed_labels": 284,
+      "latest_actual_label_ready_at_utc": "2016-08-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-07-29",
+      "target_entry_close": "2016-08-01",
+      "target_exit_close": "2016-08-30",
+      "identity_confirmed_on": "2016-08-31",
+      "cohort_ready_at_utc": "2016-08-31T23:00:00+00:00",
+      "observed_labels": 284,
+      "latest_actual_label_ready_at_utc": "2016-08-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-08-31",
+      "target_entry_close": "2016-09-01",
+      "target_exit_close": "2016-10-03",
+      "identity_confirmed_on": "2016-10-31",
+      "cohort_ready_at_utc": "2016-10-31T23:00:00+00:00",
+      "observed_labels": 285,
+      "latest_actual_label_ready_at_utc": "2016-10-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-09-30",
+      "target_entry_close": "2016-10-03",
+      "target_exit_close": "2016-11-01",
+      "identity_confirmed_on": "2016-11-30",
+      "cohort_ready_at_utc": "2016-11-30T23:00:00+00:00",
+      "observed_labels": 308,
+      "latest_actual_label_ready_at_utc": "2016-11-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-10-31",
+      "target_entry_close": "2016-11-01",
+      "target_exit_close": "2016-12-01",
+      "identity_confirmed_on": "2016-12-30",
+      "cohort_ready_at_utc": "2016-12-30T23:00:00+00:00",
+      "observed_labels": 308,
+      "latest_actual_label_ready_at_utc": "2016-12-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-11-30",
+      "target_entry_close": "2016-12-01",
+      "target_exit_close": "2017-01-03",
+      "identity_confirmed_on": "2017-01-31",
+      "cohort_ready_at_utc": "2017-01-31T23:00:00+00:00",
+      "observed_labels": 309,
+      "latest_actual_label_ready_at_utc": "2017-01-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2016-12-30",
+      "target_entry_close": "2017-01-03",
+      "target_exit_close": "2017-02-02",
+      "identity_confirmed_on": "2017-02-28",
+      "cohort_ready_at_utc": "2017-02-28T23:00:00+00:00",
+      "observed_labels": 308,
+      "latest_actual_label_ready_at_utc": "2017-02-28T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-01-31",
+      "target_entry_close": "2017-02-01",
+      "target_exit_close": "2017-03-03",
+      "identity_confirmed_on": "2017-03-31",
+      "cohort_ready_at_utc": "2017-03-31T23:00:00+00:00",
+      "observed_labels": 307,
+      "latest_actual_label_ready_at_utc": "2017-03-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-02-28",
+      "target_entry_close": "2017-03-01",
+      "target_exit_close": "2017-03-30",
+      "identity_confirmed_on": "2017-03-31",
+      "cohort_ready_at_utc": "2017-03-31T23:00:00+00:00",
+      "observed_labels": 307,
+      "latest_actual_label_ready_at_utc": "2017-03-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-03-31",
+      "target_entry_close": "2017-04-03",
+      "target_exit_close": "2017-05-03",
+      "identity_confirmed_on": "2017-05-31",
+      "cohort_ready_at_utc": "2017-05-31T23:00:00+00:00",
+      "observed_labels": 312,
+      "latest_actual_label_ready_at_utc": "2017-05-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-04-28",
+      "target_entry_close": "2017-05-01",
+      "target_exit_close": "2017-05-31",
+      "identity_confirmed_on": "2017-05-31",
+      "cohort_ready_at_utc": "2017-05-31T23:00:00+00:00",
+      "observed_labels": 312,
+      "latest_actual_label_ready_at_utc": "2017-05-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-05-31",
+      "target_entry_close": "2017-06-01",
+      "target_exit_close": "2017-06-30",
+      "identity_confirmed_on": "2017-06-30",
+      "cohort_ready_at_utc": "2017-06-30T23:00:00+00:00",
+      "observed_labels": 311,
+      "latest_actual_label_ready_at_utc": "2017-06-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-06-30",
+      "target_entry_close": "2017-07-03",
+      "target_exit_close": "2017-08-02",
+      "identity_confirmed_on": "2017-08-31",
+      "cohort_ready_at_utc": "2017-08-31T23:00:00+00:00",
+      "observed_labels": 304,
+      "latest_actual_label_ready_at_utc": "2017-08-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-07-31",
+      "target_entry_close": "2017-08-01",
+      "target_exit_close": "2017-08-30",
+      "identity_confirmed_on": "2017-08-31",
+      "cohort_ready_at_utc": "2017-08-31T23:00:00+00:00",
+      "observed_labels": 304,
+      "latest_actual_label_ready_at_utc": "2017-08-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-08-31",
+      "target_entry_close": "2017-09-01",
+      "target_exit_close": "2017-10-03",
+      "identity_confirmed_on": "2017-10-31",
+      "cohort_ready_at_utc": "2017-10-31T23:00:00+00:00",
+      "observed_labels": 307,
+      "latest_actual_label_ready_at_utc": "2017-10-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-09-29",
+      "target_entry_close": "2017-10-02",
+      "target_exit_close": "2017-10-31",
+      "identity_confirmed_on": "2017-10-31",
+      "cohort_ready_at_utc": "2017-10-31T23:00:00+00:00",
+      "observed_labels": 307,
+      "latest_actual_label_ready_at_utc": "2017-10-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-10-31",
+      "target_entry_close": "2017-11-01",
+      "target_exit_close": "2017-12-01",
+      "identity_confirmed_on": "2017-12-29",
+      "cohort_ready_at_utc": "2017-12-29T23:00:00+00:00",
+      "observed_labels": 309,
+      "latest_actual_label_ready_at_utc": "2017-12-29T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-11-30",
+      "target_entry_close": "2017-12-01",
+      "target_exit_close": "2018-01-03",
+      "identity_confirmed_on": "2018-01-31",
+      "cohort_ready_at_utc": "2018-01-31T23:00:00+00:00",
+      "observed_labels": 309,
+      "latest_actual_label_ready_at_utc": "2018-01-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2017-12-29",
+      "target_entry_close": "2018-01-02",
+      "target_exit_close": "2018-02-01",
+      "identity_confirmed_on": "2018-02-28",
+      "cohort_ready_at_utc": "2018-02-28T23:00:00+00:00",
+      "observed_labels": 309,
+      "latest_actual_label_ready_at_utc": "2018-02-28T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-01-31",
+      "target_entry_close": "2018-02-01",
+      "target_exit_close": "2018-03-05",
+      "identity_confirmed_on": "2018-03-29",
+      "cohort_ready_at_utc": "2018-03-29T23:00:00+00:00",
+      "observed_labels": 309,
+      "latest_actual_label_ready_at_utc": "2018-03-29T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-02-28",
+      "target_entry_close": "2018-03-01",
+      "target_exit_close": "2018-04-02",
+      "identity_confirmed_on": "2018-04-30",
+      "cohort_ready_at_utc": "2018-04-30T23:00:00+00:00",
+      "observed_labels": 308,
+      "latest_actual_label_ready_at_utc": "2018-04-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-03-29",
+      "target_entry_close": "2018-04-02",
+      "target_exit_close": "2018-05-01",
+      "identity_confirmed_on": "2018-05-31",
+      "cohort_ready_at_utc": "2018-05-31T23:00:00+00:00",
+      "observed_labels": 302,
+      "latest_actual_label_ready_at_utc": "2018-05-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-04-30",
+      "target_entry_close": "2018-05-01",
+      "target_exit_close": "2018-05-31",
+      "identity_confirmed_on": "2018-05-31",
+      "cohort_ready_at_utc": "2018-05-31T23:00:00+00:00",
+      "observed_labels": 311,
+      "latest_actual_label_ready_at_utc": "2018-05-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-05-31",
+      "target_entry_close": "2018-06-01",
+      "target_exit_close": "2018-07-02",
+      "identity_confirmed_on": "2018-07-31",
+      "cohort_ready_at_utc": "2018-07-31T23:00:00+00:00",
+      "observed_labels": 308,
+      "latest_actual_label_ready_at_utc": "2018-07-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-06-29",
+      "target_entry_close": "2018-07-02",
+      "target_exit_close": "2018-08-01",
+      "identity_confirmed_on": "2018-08-31",
+      "cohort_ready_at_utc": "2018-08-31T23:00:00+00:00",
+      "observed_labels": 302,
+      "latest_actual_label_ready_at_utc": "2018-08-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-07-31",
+      "target_entry_close": "2018-08-01",
+      "target_exit_close": "2018-08-30",
+      "identity_confirmed_on": "2018-08-31",
+      "cohort_ready_at_utc": "2018-08-31T23:00:00+00:00",
+      "observed_labels": 302,
+      "latest_actual_label_ready_at_utc": "2018-08-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-08-31",
+      "target_entry_close": "2018-09-04",
+      "target_exit_close": "2018-10-03",
+      "identity_confirmed_on": "2018-10-31",
+      "cohort_ready_at_utc": "2018-10-31T23:00:00+00:00",
+      "observed_labels": 309,
+      "latest_actual_label_ready_at_utc": "2018-10-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-09-28",
+      "target_entry_close": "2018-10-01",
+      "target_exit_close": "2018-10-30",
+      "identity_confirmed_on": "2018-10-31",
+      "cohort_ready_at_utc": "2018-10-31T23:00:00+00:00",
+      "observed_labels": 309,
+      "latest_actual_label_ready_at_utc": "2018-10-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-10-31",
+      "target_entry_close": "2018-11-01",
+      "target_exit_close": "2018-12-03",
+      "identity_confirmed_on": "2018-12-31",
+      "cohort_ready_at_utc": "2018-12-31T23:00:00+00:00",
+      "observed_labels": 315,
+      "latest_actual_label_ready_at_utc": "2018-12-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-11-30",
+      "target_entry_close": "2018-12-03",
+      "target_exit_close": "2019-01-04",
+      "identity_confirmed_on": "2019-01-31",
+      "cohort_ready_at_utc": "2019-01-31T23:00:00+00:00",
+      "observed_labels": 315,
+      "latest_actual_label_ready_at_utc": "2019-01-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2018-12-31",
+      "target_entry_close": "2019-01-02",
+      "target_exit_close": "2019-02-01",
+      "identity_confirmed_on": "2019-02-28",
+      "cohort_ready_at_utc": "2019-02-28T23:00:00+00:00",
+      "observed_labels": 314,
+      "latest_actual_label_ready_at_utc": "2019-02-28T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-01-31",
+      "target_entry_close": "2019-02-01",
+      "target_exit_close": "2019-03-05",
+      "identity_confirmed_on": "2019-03-29",
+      "cohort_ready_at_utc": "2019-03-29T23:00:00+00:00",
+      "observed_labels": 314,
+      "latest_actual_label_ready_at_utc": "2019-03-29T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-02-28",
+      "target_entry_close": "2019-03-01",
+      "target_exit_close": "2019-04-01",
+      "identity_confirmed_on": "2019-04-30",
+      "cohort_ready_at_utc": "2019-04-30T23:00:00+00:00",
+      "observed_labels": 314,
+      "latest_actual_label_ready_at_utc": "2019-04-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-03-29",
+      "target_entry_close": "2019-04-01",
+      "target_exit_close": "2019-05-01",
+      "identity_confirmed_on": "2019-05-31",
+      "cohort_ready_at_utc": "2019-05-31T23:00:00+00:00",
+      "observed_labels": 307,
+      "latest_actual_label_ready_at_utc": "2019-05-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-04-30",
+      "target_entry_close": "2019-05-01",
+      "target_exit_close": "2019-05-31",
+      "identity_confirmed_on": "2019-05-31",
+      "cohort_ready_at_utc": "2019-05-31T23:00:00+00:00",
+      "observed_labels": 321,
+      "latest_actual_label_ready_at_utc": "2019-05-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-05-31",
+      "target_entry_close": "2019-06-03",
+      "target_exit_close": "2019-07-02",
+      "identity_confirmed_on": "2019-07-31",
+      "cohort_ready_at_utc": "2019-07-31T23:00:00+00:00",
+      "observed_labels": 319,
+      "latest_actual_label_ready_at_utc": "2019-07-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-06-28",
+      "target_entry_close": "2019-07-01",
+      "target_exit_close": "2019-07-31",
+      "identity_confirmed_on": "2019-07-31",
+      "cohort_ready_at_utc": "2019-07-31T23:00:00+00:00",
+      "observed_labels": 321,
+      "latest_actual_label_ready_at_utc": "2019-07-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-07-31",
+      "target_entry_close": "2019-08-01",
+      "target_exit_close": "2019-08-30",
+      "identity_confirmed_on": "2019-08-30",
+      "cohort_ready_at_utc": "2019-08-30T23:00:00+00:00",
+      "observed_labels": 313,
+      "latest_actual_label_ready_at_utc": "2019-08-30T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-08-30",
+      "target_entry_close": "2019-09-03",
+      "target_exit_close": "2019-10-02",
+      "identity_confirmed_on": "2019-10-31",
+      "cohort_ready_at_utc": "2019-10-31T23:00:00+00:00",
+      "observed_labels": 308,
+      "latest_actual_label_ready_at_utc": "2019-10-31T23:00:00+00:00"
+    },
+    {
+      "signal_date": "2019-09-30",
+      "target_entry_close": "2019-10-01",
+      "target_exit_close": "2019-10-30",
+      "identity_confirmed_on": "2019-10-31",
+      "cohort_ready_at_utc": "2019-10-31T23:00:00+00:00",
+      "observed_labels": 320,
+      "latest_actual_label_ready_at_utc": "2019-10-31T23:00:00+00:00"
+    }
+  ],
+  "forecasts_csv_sha256": "92cd79066e65732ae4320fc3dbcfb19532ee96ce197a08e538e4a314283bc0d0",
+  "inputs": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "sha256": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+      "bytes": 12929595
+    },
+    {
+      "path": "research/data_foundation/s02_daily/manifest.json",
+      "sha256": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+      "bytes": 2087
+    },
+    {
+      "path": "research/data_foundation/s02/price_features.parquet",
+      "sha256": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+      "bytes": 4539930
+    },
+    {
+      "path": "research/data_foundation/s03/provenance_development.parquet",
+      "sha256": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+      "bytes": 1919061
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/s05_final/transfer_contract.json",
+      "sha256": "e36d4fc7d9c8607aa34a11a10913ad121f1f45cdef745e58cbe480c7dbd8d6a8",
+      "bytes": 2603
+    },
+    {
+      "path": "research/s05_final/protocol.json",
+      "sha256": "1e73146f1cea519f73d77fd01a3c8682c1390e692e38b5cfcef39cec32fc989c",
+      "bytes": 10924
+    },
+    {
+      "path": "tools/s05_final/run.py",
+      "sha256": "ff7d2791e7356c92b82311d47c37ab9f390940463fe0ba3eec44a49cada354e0",
+      "bytes": 17915
+    }
+  ]
+}
