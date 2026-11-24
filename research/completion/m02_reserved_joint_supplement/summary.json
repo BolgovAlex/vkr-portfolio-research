@@ -1,0 +1,113 @@
+{
+  "scope": "Exact CUSIP and signal-date intersection. Diagnostic of potential valuation and feature coverage.",
+  "months": 24,
+  "support": {
+    "signal_nominal_and_window": {
+      "min": 372,
+      "max": 394,
+      "rows": 9166,
+      "months_at_width": {
+        "200": 24,
+        "150": 24
+      }
+    },
+    "potential_next_mark": {
+      "min": 372,
+      "max": 394,
+      "rows": 9163,
+      "months_at_width": {
+        "200": 24,
+        "150": 24
+      }
+    },
+    "conditional_path_without_flagged_events": {
+      "min": 228,
+      "max": 335,
+      "rows": 6647,
+      "months_at_width": {
+        "200": 24,
+        "150": 24
+      }
+    },
+    "cfo_available_at_signal": {
+      "min": 311,
+      "max": 326,
+      "rows": 7630,
+      "months_at_width": {
+        "200": 24,
+        "150": 24
+      }
+    },
+    "cfo_and_signal_nominal_and_window": {
+      "min": 305,
+      "max": 316,
+      "rows": 7425,
+      "months_at_width": {
+        "200": 24,
+        "150": 24
+      }
+    },
+    "cfo_and_potential_next_mark": {
+      "min": 305,
+      "max": 315,
+      "rows": 7423,
+      "months_at_width": {
+        "200": 24,
+        "150": 24
+      }
+    },
+    "cfo_and_conditional_path_without_flagged_events": {
+      "min": 179,
+      "max": 265,
+      "rows": 5358,
+      "months_at_width": {
+        "200": 19,
+        "150": 24
+      }
+    },
+    "s02_keys": {
+      "min": 412,
+      "max": 442,
+      "rows": 10162,
+      "months_at_width": {
+        "200": 24,
+        "150": 24
+      }
+    }
+  },
+  "strict_ledger_created": false,
+  "presubmission_uses_no_fields_after_signal": true,
+  "final_comparison_admission": "not_admitted",
+  "inputs": [
+    {
+      "path": "research/completion/m02_reserved_anchor_supplement/valuation_candidates.parquet",
+      "sha256": "954e87521b50d6217a88a7586f6b31c29e24ceeec0bf213145f650918efb9bd3",
+      "bytes": 135632
+    },
+    {
+      "path": "research/completion/m02_reserved_cfo_crosscheck/nport_holdings.json.gz",
+      "sha256": "87dbccef4752e130510ab12ed6a244f89568588a379003f5afff5f4b44c2c282",
+      "bytes": 14918
+    },
+    {
+      "path": "research/completion/m02_reserved_cfo_crosscheck/summary.json",
+      "sha256": "dc9ad60cd91ca4b142bc5f75e69f551fc71cf89830aca4400e8238125d234dc9",
+      "bytes": 13553
+    },
+    {
+      "path": "tools/data_foundation/m02_reserved_cfo_crosscheck.py",
+      "sha256": "23d22ab86c127f58b08b2320ee3f6fcdf62a27006d398f86dab6a702b2c53e7a",
+      "bytes": 9980
+    },
+    {
+      "path": "research/completion/m02_admission.json",
+      "sha256": "a640017e3c911ea90d7b5ddfcf07174a8721b90ce63c13565babf9f3e4fd0a59",
+      "bytes": 6272
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/m02_reserved_join.py",
+    "sha256": "d507ca6698ac4f3d0f596d5718a2679ffbe771b20a463659878fda53fd437039",
+    "bytes": 3140
+  }
+}

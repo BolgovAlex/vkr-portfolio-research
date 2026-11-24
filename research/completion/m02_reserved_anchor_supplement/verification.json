@@ -1,0 +1,242 @@
+{
+  "scope": "Valuation-only conditional same-CUSIP coverage; no return or execution evaluation",
+  "first_signal": "2022-01-31",
+  "last_signal": "2023-12-29",
+  "months": 24,
+  "source_extraction": "Evidence is selected numbered SEC text fields, not hashed raw XML.",
+  "january_match": {
+    "shared_identical_close": 323,
+    "published_january_only": 13,
+    "supplement_only": 49
+  },
+  "strict_ledger_released": false,
+  "prefix_tests": [
+    "2022-06-30",
+    "2023-12-29"
+  ],
+  "rows": 10162,
+  "total_nominal_and_253_closes": 9166,
+  "status_counts": {
+    "conditional_nominal_close": 9166,
+    "no_qualified_signal_bar": 588,
+    "insufficient_published_nominal_anchors": 408
+  },
+  "inputs": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "research/completion/january_2022/known_actions.csv",
+      "sha256": "ed69226ccb69a125ac6234f50e4854ee96fbbb5f8a744df7dbbd86054a4752c6",
+      "bytes": 1156
+    },
+    {
+      "path": "data/release_v1/prices/events.csv.gz",
+      "sha256": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+      "bytes": 397985
+    },
+    {
+      "path": "research/stage_close/s02/source_manifest.json",
+      "sha256": "8dd73d31982d65b3b49a0c3bbba105375f998320198d0c65986ac50161fc7ee0",
+      "bytes": 18558
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/verification.json",
+      "sha256": "ef5b7f0ff4109227a8d9314788851040f8476a90bbb6c1916aef477a54be379d",
+      "bytes": 87633
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/signal_coverage.parquet",
+      "sha256": "1dfb71a961d358a0d0e80e66efe4f52b58f91894baac7dae322c240f58a7f60d",
+      "bytes": 73006
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/execution_coverage.parquet",
+      "sha256": "695760a6339b2b199feea2bf668cb5117e7c43deeb76b05c8bf2420d577db72a",
+      "bytes": 28043
+    },
+    {
+      "path": "research/completion/january_2022/signal.csv",
+      "sha256": "3fbeccc2ab5fc195f579b90474ba833ef7d755c9960a5331e8281b13afcdf300",
+      "bytes": 245508
+    },
+    {
+      "path": "research/completion/jan2022_sec_nport_holdings.json.gz",
+      "sha256": "a798ffaa78bcb33915c14cee1f71e0593f92d85fbfba0edbaf81608f104aa5d3",
+      "bytes": 12080
+    },
+    {
+      "path": "tools/stage_close/s04_causal/build.py",
+      "sha256": "73de545efdf3f58269eae5a05fbe5f9ea4de5232e703b78240541149508aed82",
+      "bytes": 14360
+    }
+  ],
+  "sec_extracts": [
+    {
+      "path": "research/completion/m02_reserved_nport/receipt.json",
+      "sha256": "b5d6b313dab43009230d66bddf45db5005710c1dd9eb44eac0a9cd6694b41327",
+      "bytes": 4473
+    },
+    {
+      "path": "research/completion/m02_reserved_anchor_supplement/legacy_sec/nport_119080_extracted.json",
+      "sha256": "9f999eb86e2959b3a846012d14e9f9120d8ca2cf3e3a911e62b0156ce8719184",
+      "bytes": 103059,
+      "accession": "0001752724-21-119080",
+      "report_date": "2021-03-31",
+      "reference_session": "2021-03-31",
+      "available_at_utc": "2021-05-29T04:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272421119080/0001752724-21-119080.txt",
+      "exact_equity_valuations": 478
+    },
+    {
+      "path": "research/completion/m02_reserved_anchor_supplement/legacy_sec/nport_189808_extracted.json",
+      "sha256": "3085957651a6d2878f93c664183aeb5f31f786748a665fa7a46801d756d2bc92",
+      "bytes": 103110,
+      "accession": "0001752724-21-189808",
+      "report_date": "2021-06-30",
+      "reference_session": "2021-06-30",
+      "available_at_utc": "2021-08-28T04:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272421189808/0001752724-21-189808.txt",
+      "exact_equity_valuations": 478
+    },
+    {
+      "path": "research/completion/m02_reserved_anchor_supplement/legacy_sec/nport_258706_extracted.json",
+      "sha256": "bb076759ff489d9d2a0b3ba3f535b8302dbe2be47d138717e9ae61b29364dcc2",
+      "bytes": 103125,
+      "accession": "0001752724-21-258706",
+      "report_date": "2021-09-30",
+      "reference_session": "2021-09-30",
+      "available_at_utc": "2021-11-27T05:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272421258706/0001752724-21-258706.txt",
+      "exact_equity_valuations": 479
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-22-048845.json",
+      "sha256": "ffafd7959c581f2ff81a739d9579475e7293b33df1f95414e1b4c9cadd4ead09",
+      "bytes": 36968,
+      "accession": "0001752724-22-048845",
+      "report_date": "2021-12-31",
+      "reference_session": "2021-12-31",
+      "available_at_utc": "2022-02-26T05:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272422048845/0001752724-22-048845.txt",
+      "exact_equity_valuations": 479
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-22-127611.json",
+      "sha256": "b2e3661b4f56e063981614dfd2cbb7083026e195082219294109b094577fc308",
+      "bytes": 37181,
+      "accession": "0001752724-22-127611",
+      "report_date": "2022-03-31",
+      "reference_session": "2022-03-31",
+      "available_at_utc": "2022-05-28T04:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272422127611/0001752724-22-127611.txt",
+      "exact_equity_valuations": 482
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-22-196968.json",
+      "sha256": "ae79b8ad1377474d44c4765781aa72726603e2a67c3bd3c87993479a41b121fc",
+      "bytes": 37107,
+      "accession": "0001752724-22-196968",
+      "report_date": "2022-06-30",
+      "reference_session": "2022-06-30",
+      "available_at_utc": "2022-08-27T04:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272422196968/0001752724-22-196968.txt",
+      "exact_equity_valuations": 481
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-22-271183.json",
+      "sha256": "293a127643e40147a7298514f45de04a26b54d4880fac29f6a9ab53ff7cbe49b",
+      "bytes": 37085,
+      "accession": "0001752724-22-271183",
+      "report_date": "2022-09-30",
+      "reference_session": "2022-09-30",
+      "available_at_utc": "2022-11-29T05:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272422271183/0001752724-22-271183.txt",
+      "exact_equity_valuations": 481
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-23-046862.json",
+      "sha256": "c584c68f8189cd5d7d6974861afabb7df682b594da72014b8520bb15c9f7cd3e",
+      "bytes": 36966,
+      "accession": "0001752724-23-046862",
+      "report_date": "2022-12-31",
+      "reference_session": "2022-12-30",
+      "available_at_utc": "2023-03-01T05:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272423046862/0001752724-23-046862.txt",
+      "exact_equity_valuations": 479
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-23-123974.json",
+      "sha256": "4b94d69f2f62034a652e1e22122d207ad0cc21f944c41a1173a0fc53f2efce4c",
+      "bytes": 36906,
+      "accession": "0001752724-23-123974",
+      "report_date": "2023-03-31",
+      "reference_session": "2023-03-31",
+      "available_at_utc": "2023-05-31T04:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272423123974/0001752724-23-123974.txt",
+      "exact_equity_valuations": 478
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-23-196486.json",
+      "sha256": "6c80bf19e809c2c166b80c0f9a426bc04d0f4f186bbcea3ed8c7a03e4bb4149a",
+      "bytes": 36936,
+      "accession": "0001752724-23-196486",
+      "report_date": "2023-06-30",
+      "reference_session": "2023-06-30",
+      "available_at_utc": "2023-08-29T04:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272423196486/0001752724-23-196486.txt",
+      "exact_equity_valuations": 478
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-23-267659.json",
+      "sha256": "bacae730677fcfa4515b9bc5ff02c39d1b213b786eca51aab454d8ff35457f3e",
+      "bytes": 36922,
+      "accession": "0001752724-23-267659",
+      "report_date": "2023-09-30",
+      "reference_session": "2023-09-29",
+      "available_at_utc": "2023-11-29T05:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272423267659/0001752724-23-267659.txt",
+      "exact_equity_valuations": 478
+    },
+    {
+      "path": "research/completion/m02_reserved_nport/0001752724-24-043296.json",
+      "sha256": "6f57c58fc12f2ed603df0b0c9f56b4301c6ce03f159745a83958dca414546eaf",
+      "bytes": 36982,
+      "accession": "0001752724-24-043296",
+      "report_date": "2023-12-31",
+      "reference_session": "2023-12-29",
+      "available_at_utc": "2024-02-28T05:00:00+00:00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000175272424043296/0001752724-24-043296.txt",
+      "exact_equity_valuations": 478
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/m02_reserved_anchor_supplement.py",
+    "sha256": "4ba8d0b505eb1fa56da14496a6167a16d8f94fc20762fcd29e71be5686f0c1f2",
+    "bytes": 17335
+  },
+  "outputs": [
+    {
+      "path": "by_month.csv",
+      "sha256": "acb2e2ba7f8abde1b2100eb294f81ebafe766c68ede90a30a0a8a8000792e08c",
+      "bytes": 822
+    },
+    {
+      "path": "valuation_candidates.parquet",
+      "sha256": "954e87521b50d6217a88a7586f6b31c29e24ceeec0bf213145f650918efb9bd3",
+      "bytes": 135632
+    }
+  ]
+}
