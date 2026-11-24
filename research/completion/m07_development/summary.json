@@ -1,0 +1,2065 @@
+{
+  "freeze_id": "M06-S10-freeze-r1",
+  "freeze": {
+    "path": "research/completion/m06_freeze/protocol.json",
+    "sha256": "d89580ffec2e4b1ca14bb8895ef416572f74290a778158fb6db3db74fdfa4f3f",
+    "bytes": 10984
+  },
+  "reserved_final_hypothesis_status": "not_evaluated",
+  "study_classification": "conditional_development_diagnostic",
+  "net_commission_bps_per_trade_side": 3,
+  "reserved_outcome_files_read": false,
+  "candidate_selected": false,
+  "s01_final_comparison_commission_bps_per_trade_side": 10,
+  "adaptive_policy_annual_var_certified": false,
+  "estimand": "Monthly log wealth difference, post-execution close to next post-execution close. The initial cash-to-execution and terminal residual stay outside the monthly bootstrap and are included in the full terminal comparison.",
+  "turnover_method": "Sum absolute trade notionals divided by pre-trade NAV of each batch, annualize by fixed months or technical year. Same-close post-trade NAV plus batch fees may recover pre-trade NAV when independently reconciled.",
+  "common_execution_calendars_verified": [
+    "long_history",
+    "released_v1"
+  ],
+  "development_kelly_vs_markowitz": {
+    "control": "markowitz",
+    "candidate": "kelly",
+    "start": "2017-03-31",
+    "last": "2019-04-01",
+    "common_closes": 503,
+    "first_scheduled_execution": "2017-04-03",
+    "last_scheduled_execution": "2019-04-01",
+    "complete_post_execution_periods": [
+      {
+        "start_after_execution": "2017-04-03",
+        "end_after_execution": "2017-05-01",
+        "control_log": "0.0190980403304382402844100356420759125841605351206266239602971",
+        "candidate_log": "0.00164096018295454638594254909594611860536255318624272715830797",
+        "candidate_minus_control_log": "-0.0174570801474836938984674865461297939787979819343838968019891"
+      },
+      {
+        "start_after_execution": "2017-05-01",
+        "end_after_execution": "2017-06-01",
+        "control_log": "0.0290272056211276282204650993613673928739433104434839114305088",
+        "candidate_log": "0.0276787385147236705985638073180674295958899242495640917435229",
+        "candidate_minus_control_log": "-0.0013484671064039576219012920432999632780533861939198196869859"
+      },
+      {
+        "start_after_execution": "2017-06-01",
+        "end_after_execution": "2017-07-03",
+        "control_log": "-0.0488744427206480704543076217044434814751994969807043898016012",
+        "candidate_log": "-0.0410371896786650224012412892107006840620092894875278066258158",
+        "candidate_minus_control_log": "0.0078372530419830480530663324937427974131902074931765831757854"
+      },
+      {
+        "start_after_execution": "2017-07-03",
+        "end_after_execution": "2017-08-01",
+        "control_log": "0.0372489236864165778454967377833013680216566335695347272723086",
+        "candidate_log": "0.0288793092363548136266930471689918632735448519743593381047535",
+        "candidate_minus_control_log": "-0.0083696144500617642188036906143095047481117815951753891675551"
+      },
+      {
+        "start_after_execution": "2017-08-01",
+        "end_after_execution": "2017-09-01",
+        "control_log": "0.0180834650974931386718514600826458569773372089893045195490459",
+        "candidate_log": "0.00636377067081277175084959282708477429590627127494902632600754",
+        "candidate_minus_control_log": "-0.0117196944266803669210018672555610826814309377143554932230384"
+      },
+      {
+        "start_after_execution": "2017-09-01",
+        "end_after_execution": "2017-10-02",
+        "control_log": "0.0284711110287100047424099404777517458229717598686065151727239",
+        "candidate_log": "0.0378814259276436436877437254472917101482831723744691010876634",
+        "candidate_minus_control_log": "0.0094103148989336389453337849695399643253114125058625859149395"
+      },
+      {
+        "start_after_execution": "2017-10-02",
+        "end_after_execution": "2017-11-01",
+        "control_log": "0.0351538087545849050835374087366969511978292774295031953800569",
+        "candidate_log": "0.0346113921039862231029001442049771224223875576819498514778410",
+        "candidate_minus_control_log": "-0.0005424166505986819806372645317198287754417197475533439022159"
+      },
+      {
+        "start_after_execution": "2017-11-01",
+        "end_after_execution": "2017-12-01",
+        "control_log": "-0.000278585971993268552582059030520520894985458357513576939770287",
+        "candidate_log": "-0.00244557487467597463615393821865102402463645699149437248099765",
+        "candidate_minus_control_log": "-0.00216698890268270608357187918813050312965099863398079554122736"
+      },
+      {
+        "start_after_execution": "2017-12-01",
+        "end_after_execution": "2018-01-02",
+        "control_log": "0.00949530060066720549828152684926023841917230939751066240062357",
+        "candidate_log": "0.0107975494800200557299024254646004015289427764339535913670230",
+        "candidate_minus_control_log": "0.00130224887935285023162089861534016310977046703644292896639943"
+      },
+      {
+        "start_after_execution": "2018-01-02",
+        "end_after_execution": "2018-02-01",
+        "control_log": "0.00354042257580850171057170774315750268943863659165209385498940",
+        "candidate_log": "0.00274523675526668549068309938134245930489262975674515803462393",
+        "candidate_minus_control_log": "-0.00079518582054181621988860836181504338454600683490693582036547"
+      },
+      {
+        "start_after_execution": "2018-02-01",
+        "end_after_execution": "2018-03-01",
+        "control_log": "-0.00591360577555825094830114700090709785115786725112677923410389",
+        "candidate_log": "-0.0000849108271880440162381169195755679937032660007149320199383962",
+        "candidate_minus_control_log": "0.00582869494837020693206303008133152985745460125041184721416549"
+      },
+      {
+        "start_after_execution": "2018-03-01",
+        "end_after_execution": "2018-04-02",
+        "control_log": "-0.0284902386489742595146793510627770362415940077072955938028555",
+        "candidate_log": "-0.0244845560606946422208956313857487915064616810195398120231770",
+        "candidate_minus_control_log": "0.0040056825882796172937837196770282447351323266877557817796785"
+      },
+      {
+        "start_after_execution": "2018-04-02",
+        "end_after_execution": "2018-05-01",
+        "control_log": "0.0247580781006092500870996598304732840230144999753840652056502",
+        "candidate_log": "0.0267129222045108744371392567740970681100483314329129293125952",
+        "candidate_minus_control_log": "0.0019548441039016243500395969436237840870338314575288641069450"
+      },
+      {
+        "start_after_execution": "2018-05-01",
+        "end_after_execution": "2018-06-01",
+        "control_log": "0.0398401458589520542335717691330185678970574239173489942451588",
+        "candidate_log": "0.0479909765600980289959251531472155976931134978529037468127790",
+        "candidate_minus_control_log": "0.0081508307011459747623533840141970297960560739355547525676202"
+      },
+      {
+        "start_after_execution": "2018-06-01",
+        "end_after_execution": "2018-07-02",
+        "control_log": "-0.00617175619349409914220515809960308457024864140305604118418086",
+        "candidate_log": "-0.00704066464197864807566177813494168914808331573454744209401480",
+        "candidate_minus_control_log": "-0.00086890844848454893345662003533860457783467433149140090983394"
+      },
+      {
+        "start_after_execution": "2018-07-02",
+        "end_after_execution": "2018-08-01",
+        "control_log": "0.00375650659707522248194847261904304508478600113728789693958362",
+        "candidate_log": "-0.000207797390445316643702278165823007251747854212960421252629680",
+        "candidate_minus_control_log": "-0.00396430398752053912565075078486605233653385535024831819221330"
+      },
+      {
+        "start_after_execution": "2018-08-01",
+        "end_after_execution": "2018-09-04",
+        "control_log": "0.0161769409980551999939174062610654777008695761273747419311071",
+        "candidate_log": "0.0438313296260778663825343569299089647512534913956594034276185",
+        "candidate_minus_control_log": "0.0276543886280226663886169506688434870503839152682846614965114"
+      },
+      {
+        "start_after_execution": "2018-09-04",
+        "end_after_execution": "2018-10-01",
+        "control_log": "0.00164710565384715362091848121929411586209126441460866049000322",
+        "candidate_log": "-0.0115886247591867592091782680638572484375736016532952880781849",
+        "candidate_minus_control_log": "-0.0132357304130339128300967492831513642996648660679039485681881"
+      },
+      {
+        "start_after_execution": "2018-10-01",
+        "end_after_execution": "2018-11-01",
+        "control_log": "-0.0437873600366272762450827495208858670276592660349409813615138",
+        "candidate_log": "-0.0939468055171436791551584380271432472226660752058729515531958",
+        "candidate_minus_control_log": "-0.0501594454805164029100756885062573801950068091709319701916820"
+      },
+      {
+        "start_after_execution": "2018-11-01",
+        "end_after_execution": "2018-12-03",
+        "control_log": "0.00827068153264974090694587475323043050639040737286576376955648",
+        "candidate_log": "-0.000167977109857214552515563993985399485043620057291180530305097",
+        "candidate_minus_control_log": "-0.00843865864250695545946143874721582999143402743015694429986158"
+      },
+      {
+        "start_after_execution": "2018-12-03",
+        "end_after_execution": "2019-01-02",
+        "control_log": "-0.0322946801576006454005827857677423553831340940997965749527590",
+        "candidate_log": "-0.0611038506217206205105882502927348800396529602773818278179411",
+        "candidate_minus_control_log": "-0.0288091704641199751100054645249925246565188661775852528651821"
+      },
+      {
+        "start_after_execution": "2019-01-02",
+        "end_after_execution": "2019-02-01",
+        "control_log": "0.0502041291299886569729970230678567203173343180502358474852426",
+        "candidate_log": "0.0244093603247730144745298410307775897484248067359166455237859",
+        "candidate_minus_control_log": "-0.0257947688052156424984671820370791305689095113143192019614567"
+      },
+      {
+        "start_after_execution": "2019-02-01",
+        "end_after_execution": "2019-03-01",
+        "control_log": "0.0188581816820681881804335454081726543460684385787830431051097",
+        "candidate_log": "0.0174918302511399722286122086961920230455396915324336664062602",
+        "candidate_minus_control_log": "-0.0013663514309282159518213367119806313005287470463493766988495"
+      },
+      {
+        "start_after_execution": "2019-03-01",
+        "end_after_execution": "2019-04-01",
+        "control_log": "0.0300541677862593435388208363494698245904068785318716088970679",
+        "candidate_log": "0.0182553993896159882213058775307780157103592591822388752966246",
+        "candidate_minus_control_log": "-0.0117987683966433553175149588186918088800476193496327336004433"
+      }
+    ],
+    "initial_cash_to_first_execution_log_difference": "-4.08417524649489270714361290484916197807219662026208077988E-7",
+    "last_execution_to_terminal_log_difference": "0",
+    "post_execution_period_log_difference_sum": "-0.120691295783432908123944580526892046408178953257876816209043",
+    "full_log_wealth_difference": "-0.120691704200957557613215294888182531324376760477538842417135",
+    "full_terminal_relative_wealth_minus_one": "-0.113692837748120863347452415560715969609709390865700348422009",
+    "candidate_minus_control_terminal_nav_usd": "-13993.24534900000",
+    "candidate_minus_control_maximum_daily_drawdown": "0.103209117110298915367578836338396701904284105494250291417387",
+    "candidate_minus_control_annualized_normalized_turnover": "0.75090377171469317786006153902403663484880321542655797759425",
+    "annualization_years_for_full_execution_archive": 2,
+    "execution": {
+      "markowitz": {
+        "fills": 291,
+        "submitted_orders": 295,
+        "refusals": {
+          "outside_presubmitted_limit": 4
+        },
+        "gross_traded_notional_usd": "1231618.21",
+        "fees_usd": "369.485463",
+        "maximum_daily_drawdown": "0.089640913027596755425588704336393119333312070110934937841056",
+        "fixed_target_risk_unverified_or_failed_signals": [],
+        "ending_unsettled_sales_usd": "67483.6188390",
+        "ending_dividend_receivables_usd": "72.0500",
+        "independent_nav_maximum_error_usd": "0",
+        "batches": [
+          {
+            "signal": "2017-03-31",
+            "execution": "2017-04-03",
+            "pretrade_nav_usd": "100000.000000",
+            "posttrade_nav_usd": "99978.590227",
+            "traded_notional_usd": "71365.91",
+            "fees_usd": "21.409773",
+            "normalized_turnover": "0.7136591"
+          },
+          {
+            "signal": "2017-04-28",
+            "execution": "2017-05-01",
+            "pretrade_nav_usd": "101922.7902270",
+            "posttrade_nav_usd": "101906.3348550",
+            "traded_notional_usd": "54851.24",
+            "fees_usd": "16.455372",
+            "normalized_turnover": "0.538164623219562872338553801158193247428667649636479177351005"
+          },
+          {
+            "signal": "2017-05-31",
+            "execution": "2017-06-01",
+            "pretrade_nav_usd": "104920.7048550",
+            "posttrade_nav_usd": "104907.7414740",
+            "traded_notional_usd": "43211.27",
+            "fees_usd": "12.963381",
+            "normalized_turnover": "0.411846928208477102686540086530569085929536190781245204778986"
+          },
+          {
+            "signal": "2017-06-30",
+            "execution": "2017-07-03",
+            "pretrade_nav_usd": "99912.7714740",
+            "posttrade_nav_usd": "99903.7146420",
+            "traded_notional_usd": "30189.44",
+            "fees_usd": "9.056832",
+            "normalized_turnover": "0.302157967941627033802003008983211703156122581206339442914611"
+          },
+          {
+            "signal": "2017-07-31",
+            "execution": "2017-08-01",
+            "pretrade_nav_usd": "103704.8846420",
+            "posttrade_nav_usd": "103695.1964180",
+            "traded_notional_usd": "32294.08",
+            "fees_usd": "9.688224",
+            "normalized_turnover": "0.311403653853745733189337922526821916485440836290284873194951"
+          },
+          {
+            "signal": "2017-08-31",
+            "execution": "2017-09-01",
+            "pretrade_nav_usd": "105600.64641800",
+            "posttrade_nav_usd": "105587.42231900",
+            "traded_notional_usd": "44080.33",
+            "fees_usd": "13.224099",
+            "normalized_turnover": "0.417424812207270289779865729912448877411189030435694354349686"
+          },
+          {
+            "signal": "2017-09-29",
+            "execution": "2017-10-02",
+            "pretrade_nav_usd": "108648.54731900",
+            "posttrade_nav_usd": "108636.81739100",
+            "traded_notional_usd": "39099.76",
+            "fees_usd": "11.729928",
+            "normalized_turnover": "0.359873748566561817041757404852173382973604707584539517868857"
+          },
+          {
+            "signal": "2017-10-31",
+            "execution": "2017-11-01",
+            "pretrade_nav_usd": "112538.18739100",
+            "posttrade_nav_usd": "112523.73499600",
+            "traded_notional_usd": "48174.65",
+            "fees_usd": "14.452395",
+            "normalized_turnover": "0.428073804251201794620879207012960232404779624979485111422857"
+          },
+          {
+            "signal": "2017-11-30",
+            "execution": "2017-12-01",
+            "pretrade_nav_usd": "112505.744996000",
+            "posttrade_nav_usd": "112492.391828000",
+            "traded_notional_usd": "44510.56",
+            "fees_usd": "13.353168",
+            "normalized_turnover": "0.395629218770850474125418234388845413516930905653464395285893"
+          },
+          {
+            "signal": "2017-12-29",
+            "execution": "2018-01-02",
+            "pretrade_nav_usd": "113580.801828000",
+            "posttrade_nav_usd": "113565.628191000",
+            "traded_notional_usd": "50578.79",
+            "fees_usd": "15.173637",
+            "normalized_turnover": "0.445311084144250948965927914667653089144733555701553961387482"
+          },
+          {
+            "signal": "2018-01-31",
+            "execution": "2018-02-01",
+            "pretrade_nav_usd": "113982.868191000",
+            "posttrade_nav_usd": "113968.411095000",
+            "traded_notional_usd": "48190.32",
+            "fees_usd": "14.457096",
+            "normalized_turnover": "0.422785641077639339222196849868353915038744263108029934343872"
+          },
+          {
+            "signal": "2018-02-28",
+            "execution": "2018-03-01",
+            "pretrade_nav_usd": "113305.756095000",
+            "posttrade_nav_usd": "113296.435698000",
+            "traded_notional_usd": "31067.99",
+            "fees_usd": "9.320397",
+            "normalized_turnover": "0.274196043261485990969062779634417124711037391184711285430657"
+          },
+          {
+            "signal": "2018-03-29",
+            "execution": "2018-04-02",
+            "pretrade_nav_usd": "110121.4656980000",
+            "posttrade_nav_usd": "110114.1406310000",
+            "traded_notional_usd": "24416.89",
+            "fees_usd": "7.325067",
+            "normalized_turnover": "0.221726888987852018554959208439866582858965099714595700295235"
+          },
+          {
+            "signal": "2018-04-30",
+            "execution": "2018-05-01",
+            "pretrade_nav_usd": "112893.8006310000",
+            "posttrade_nav_usd": "112874.3832840000",
+            "traded_notional_usd": "64724.49",
+            "fees_usd": "19.417347",
+            "normalized_turnover": "0.573321915271112066950782822033238665870281643773637549438806"
+          },
+          {
+            "signal": "2018-05-31",
+            "execution": "2018-06-01",
+            "pretrade_nav_usd": "117478.45328400000",
+            "posttrade_nav_usd": "117462.09594900000",
+            "traded_notional_usd": "54524.45",
+            "fees_usd": "16.357335",
+            "normalized_turnover": "0.464122981498480178781649680269551138909255781141171123149769"
+          },
+          {
+            "signal": "2018-06-29",
+            "execution": "2018-07-02",
+            "pretrade_nav_usd": "116744.20094900000",
+            "posttrade_nav_usd": "116739.38103500000",
+            "traded_notional_usd": "16066.38",
+            "fees_usd": "4.819914",
+            "normalized_turnover": "0.137620368886833520863520317930305901998897581233553319217211"
+          },
+          {
+            "signal": "2018-07-31",
+            "execution": "2018-08-01",
+            "pretrade_nav_usd": "117196.93103500000",
+            "posttrade_nav_usd": "117178.73799700000",
+            "traded_notional_usd": "60643.46",
+            "fees_usd": "18.193038",
+            "normalized_turnover": "0.517449215303165894884988017979970988922064993218361027195818"
+          },
+          {
+            "signal": "2018-08-31",
+            "execution": "2018-09-04",
+            "pretrade_nav_usd": "119105.95799700000",
+            "posttrade_nav_usd": "119089.74699300000",
+            "traded_notional_usd": "54036.68",
+            "fees_usd": "16.211004",
+            "normalized_turnover": "0.453685784563027966692389006266816367144290540876493110635401"
+          },
+          {
+            "signal": "2018-09-28",
+            "execution": "2018-10-01",
+            "pretrade_nav_usd": "119306.62699300000",
+            "posttrade_nav_usd": "119286.06202000000",
+            "traded_notional_usd": "68549.91",
+            "fees_usd": "20.564973",
+            "normalized_turnover": "0.574569172959872415224001822686412991617011274162658868221449"
+          },
+          {
+            "signal": "2018-10-31",
+            "execution": "2018-11-01",
+            "pretrade_nav_usd": "114192.10702000000",
+            "posttrade_nav_usd": "114175.54482400000",
+            "traded_notional_usd": "55207.32",
+            "fees_usd": "16.562196",
+            "normalized_turnover": "0.483460034504230658515788545960398375702026695119650135692890"
+          },
+          {
+            "signal": "2018-11-30",
+            "execution": "2018-12-03",
+            "pretrade_nav_usd": "115144.95232400000",
+            "posttrade_nav_usd": "115123.77022400000",
+            "traded_notional_usd": "70607.00",
+            "fees_usd": "21.182100",
+            "normalized_turnover": "0.613201000781370561054521419387408838543608375570566795799579"
+          },
+          {
+            "signal": "2018-12-31",
+            "execution": "2019-01-02",
+            "pretrade_nav_usd": "111481.96022400000",
+            "posttrade_nav_usd": "111465.27777000000",
+            "traded_notional_usd": "55608.18",
+            "fees_usd": "16.682454",
+            "normalized_turnover": "0.498808774875027622657457875020581231217945972668403947349666"
+          },
+          {
+            "signal": "2019-01-31",
+            "execution": "2019-02-01",
+            "pretrade_nav_usd": "117219.21777000000",
+            "posttrade_nav_usd": "117204.14710800000",
+            "traded_notional_usd": "50235.54",
+            "fees_usd": "15.070662",
+            "normalized_turnover": "0.428560614510915277881400931310787401784928324726867864680513"
+          },
+          {
+            "signal": "2019-02-28",
+            "execution": "2019-03-01",
+            "pretrade_nav_usd": "119448.80710800000",
+            "posttrade_nav_usd": "119435.37654900000",
+            "traded_notional_usd": "44768.53",
+            "fees_usd": "13.430559",
+            "normalized_turnover": "0.374792608514896245723000025123030297713335285524951196568294"
+          },
+          {
+            "signal": "2019-03-29",
+            "execution": "2019-04-01",
+            "pretrade_nav_usd": "123101.77654900000",
+            "posttrade_nav_usd": "123079.39203700000",
+            "traded_notional_usd": "74615.04",
+            "fees_usd": "22.384512",
+            "normalized_turnover": "0.606124802514932712419209458699068705346795977700671095454639"
+          }
+        ],
+        "initial_nav_usd": "100000",
+        "first_execution_nav_usd": "99978.590227",
+        "last_execution_nav_usd": "123079.39203700000",
+        "terminal_nav_usd": "123079.39203700000",
+        "full_terminal_net_return": "0.23079392037",
+        "annualized_normalized_turnover": "5.48398539433719526847260603532154273791509714099670449601405",
+        "opening_batch_fees_usd": "21.409773"
+      },
+      "kelly": {
+        "fills": 249,
+        "submitted_orders": 251,
+        "refusals": {
+          "outside_presubmitted_limit": 2
+        },
+        "gross_traded_notional_usd": "1353811.04",
+        "fees_usd": "406.143312",
+        "maximum_daily_drawdown": "0.192850030137895670793167540674789821237596175605185229258443",
+        "fixed_target_risk_unverified_or_failed_signals": [],
+        "ending_unsettled_sales_usd": "16031.26917600",
+        "ending_dividend_receivables_usd": "36.5900",
+        "independent_nav_maximum_error_usd": "0",
+        "batches": [
+          {
+            "signal": "2017-03-31",
+            "execution": "2017-04-03",
+            "pretrade_nav_usd": "100000.000000",
+            "posttrade_nav_usd": "99978.549394",
+            "traded_notional_usd": "71502.02",
+            "fees_usd": "21.450606",
+            "normalized_turnover": "0.7150202"
+          },
+          {
+            "signal": "2017-04-28",
+            "execution": "2017-05-01",
+            "pretrade_nav_usd": "100159.4393940",
+            "posttrade_nav_usd": "100142.7448950",
+            "traded_notional_usd": "55648.33",
+            "fees_usd": "16.694499",
+            "normalized_turnover": "0.555597458778643930316086249798803461541666943168314115574112"
+          },
+          {
+            "signal": "2017-05-31",
+            "execution": "2017-06-01",
+            "pretrade_nav_usd": "102967.3848950",
+            "posttrade_nav_usd": "102953.2864370",
+            "traded_notional_usd": "46994.86",
+            "fees_usd": "14.098458",
+            "normalized_turnover": "0.456405298123503440462898628032598438266863201566405091908205"
+          },
+          {
+            "signal": "2017-06-30",
+            "execution": "2017-07-03",
+            "pretrade_nav_usd": "98817.8264370",
+            "posttrade_nav_usd": "98813.8884210",
+            "traded_notional_usd": "13126.72",
+            "fees_usd": "3.938016",
+            "normalized_turnover": "0.132837570641859512569193669644810505801026314472365548454550"
+          },
+          {
+            "signal": "2017-07-31",
+            "execution": "2017-08-01",
+            "pretrade_nav_usd": "101728.4984210",
+            "posttrade_nav_usd": "101709.1709180",
+            "traded_notional_usd": "64425.01",
+            "fees_usd": "19.327503",
+            "normalized_turnover": "0.633303459698965018305251369124600400553866738176180515589919"
+          },
+          {
+            "signal": "2017-08-31",
+            "execution": "2017-09-01",
+            "pretrade_nav_usd": "102376.49091800",
+            "posttrade_nav_usd": "102358.48862000",
+            "traded_notional_usd": "60007.66",
+            "fees_usd": "18.002298",
+            "normalized_turnover": "0.586146872801725970171623967401589934616242850504926113763793"
+          },
+          {
+            "signal": "2017-09-29",
+            "execution": "2017-10-02",
+            "pretrade_nav_usd": "106315.46862000",
+            "posttrade_nav_usd": "106310.35268100",
+            "traded_notional_usd": "17053.13",
+            "fees_usd": "5.115939",
+            "normalized_turnover": "0.160401211802512581541212793649632130079398035954403339580558"
+          },
+          {
+            "signal": "2017-10-31",
+            "execution": "2017-11-01",
+            "pretrade_nav_usd": "110077.00268100",
+            "posttrade_nav_usd": "110054.32019700",
+            "traded_notional_usd": "75608.28",
+            "fees_usd": "22.682484",
+            "normalized_turnover": "0.686867176235808575013828596236502934218189388891723506102903"
+          },
+          {
+            "signal": "2017-11-30",
+            "execution": "2017-12-01",
+            "pretrade_nav_usd": "109806.860197000",
+            "posttrade_nav_usd": "109785.502957000",
+            "traded_notional_usd": "71190.80",
+            "fees_usd": "21.357240",
+            "normalized_turnover": "0.648327434845869332165255809732147932130714395897025595744072"
+          },
+          {
+            "signal": "2017-12-29",
+            "execution": "2018-01-02",
+            "pretrade_nav_usd": "110995.852957000",
+            "posttrade_nav_usd": "110977.340239000",
+            "traded_notional_usd": "61709.06",
+            "fees_usd": "18.512718",
+            "normalized_turnover": "0.555958248493357717474493230403871114962884766004762762967413"
+          },
+          {
+            "signal": "2018-01-31",
+            "execution": "2018-02-01",
+            "pretrade_nav_usd": "111300.610239000",
+            "posttrade_nav_usd": "111282.417876000",
+            "traded_notional_usd": "60641.21",
+            "fees_usd": "18.192363",
+            "normalized_turnover": "0.544841666813711457929322773297395739178090922740102407930339"
+          },
+          {
+            "signal": "2018-02-28",
+            "execution": "2018-03-01",
+            "pretrade_nav_usd": "111284.9878760000",
+            "posttrade_nav_usd": "111272.9691950000",
+            "traded_notional_usd": "40062.27",
+            "fees_usd": "12.018681",
+            "normalized_turnover": "0.359997073860848483523628649328065277921224149857766930633655"
+          },
+          {
+            "signal": "2018-03-29",
+            "execution": "2018-04-02",
+            "pretrade_nav_usd": "108592.5491950000",
+            "posttrade_nav_usd": "108581.5830940000",
+            "traded_notional_usd": "36553.67",
+            "fees_usd": "10.966101",
+            "normalized_turnover": "0.336613057442462777061433178744340278308170533227898960365685"
+          },
+          {
+            "signal": "2018-04-30",
+            "execution": "2018-05-01",
+            "pretrade_nav_usd": "111539.0530940000",
+            "posttrade_nav_usd": "111521.2025870000",
+            "traded_notional_usd": "59501.69",
+            "fees_usd": "17.850507",
+            "normalized_turnover": "0.533460598323841818502429539730551802921691746166797523915870"
+          },
+          {
+            "signal": "2018-05-31",
+            "execution": "2018-06-01",
+            "pretrade_nav_usd": "117017.93258700000",
+            "posttrade_nav_usd": "117003.71742000000",
+            "traded_notional_usd": "47383.89",
+            "fees_usd": "14.215167",
+            "normalized_turnover": "0.404928449447448790791718655609647495369657705265300082463163"
+          },
+          {
+            "signal": "2018-06-29",
+            "execution": "2018-07-02",
+            "pretrade_nav_usd": "116207.81242000000",
+            "posttrade_nav_usd": "116182.82668300000",
+            "traded_notional_usd": "83285.79",
+            "fees_usd": "24.985737",
+            "normalized_turnover": "0.716696995370563055987694841764753013840444170715592238320873"
+          },
+          {
+            "signal": "2018-07-31",
+            "execution": "2018-08-01",
+            "pretrade_nav_usd": "116182.82668300000",
+            "posttrade_nav_usd": "116158.68670300000",
+            "traded_notional_usd": "80466.60",
+            "fees_usd": "24.139980",
+            "normalized_turnover": "0.692586006876470342556229059483331489740872652787632985842905"
+          },
+          {
+            "signal": "2018-08-31",
+            "execution": "2018-09-04",
+            "pretrade_nav_usd": "121369.09670300000",
+            "posttrade_nav_usd": "121363.30585100000",
+            "traded_notional_usd": "19302.84",
+            "fees_usd": "5.790852",
+            "normalized_turnover": "0.159042462408990414878592638939564770470779203620682977276686"
+          },
+          {
+            "signal": "2018-09-28",
+            "execution": "2018-10-01",
+            "pretrade_nav_usd": "119976.72585100000",
+            "posttrade_nav_usd": "119964.98996800000",
+            "traded_notional_usd": "39119.61",
+            "fees_usd": "11.735883",
+            "normalized_turnover": "0.326059989739867867966661403371121738246942486151809397071059"
+          },
+          {
+            "signal": "2018-10-31",
+            "execution": "2018-11-01",
+            "pretrade_nav_usd": "109230.26996800000",
+            "posttrade_nav_usd": "109207.87154200000",
+            "traded_notional_usd": "74661.42",
+            "fees_usd": "22.398426",
+            "normalized_turnover": "0.683523166443447785363803725209520393996139097778266511003814"
+          },
+          {
+            "signal": "2018-11-30",
+            "execution": "2018-12-03",
+            "pretrade_nav_usd": "109207.87154200000",
+            "posttrade_nav_usd": "109189.52866000000",
+            "traded_notional_usd": "61142.94",
+            "fees_usd": "18.342882",
+            "normalized_turnover": "0.559876674974708024146979762221872898481327312233022075576421"
+          },
+          {
+            "signal": "2018-12-31",
+            "execution": "2019-01-02",
+            "pretrade_nav_usd": "102733.70866000000",
+            "posttrade_nav_usd": "102717.37828600000",
+            "traded_notional_usd": "54434.58",
+            "fees_usd": "16.330374",
+            "normalized_turnover": "0.529860945448321363073042203166580397449072291672878073240581"
+          },
+          {
+            "signal": "2019-01-31",
+            "execution": "2019-02-01",
+            "pretrade_nav_usd": "105269.51828600000",
+            "posttrade_nav_usd": "105255.49466300000",
+            "traded_notional_usd": "46745.41",
+            "fees_usd": "14.023623",
+            "normalized_turnover": "0.444054563572718123571180563956247607294194928429901716364353"
+          },
+          {
+            "signal": "2019-02-28",
+            "execution": "2019-03-01",
+            "pretrade_nav_usd": "107129.54966300000",
+            "posttrade_nav_usd": "107112.80240900000",
+            "traded_notional_usd": "55824.18",
+            "fees_usd": "16.747254",
+            "normalized_turnover": "0.521090401066815506641415237328607606208938274196169015963466"
+          },
+          {
+            "signal": "2019-03-29",
+            "execution": "2019-04-01",
+            "pretrade_nav_usd": "109103.37240900000",
+            "posttrade_nav_usd": "109086.14668800000",
+            "traded_notional_usd": "57419.07",
+            "fees_usd": "17.225721",
+            "normalized_turnover": "0.526281348891315002651358602515001383929402603366597461562065"
+          }
+        ],
+        "initial_nav_usd": "100000",
+        "first_execution_nav_usd": "99978.549394",
+        "last_execution_nav_usd": "109086.14668800000",
+        "terminal_nav_usd": "109086.14668800000",
+        "full_terminal_net_return": "0.09086146688",
+        "annualized_normalized_turnover": "6.2348891660518884463326675743455793727639003564232624736083",
+        "opening_batch_fees_usd": "21.450606"
+      }
+    },
+    "monthly_inference": {
+      "monthly_log_effect": -0.0050288039909763705,
+      "annual_relative_effect": -0.05856092909029405,
+      "monthly_s01_practical_delta": 0.00041562845925325616,
+      "effect_absolute_size_reaches_s01_threshold": true,
+      "primary_block_months": 6,
+      "replicates_per_block": 10000,
+      "seed_per_block": 1729,
+      "intervals_by_block_months": {
+        "6": {
+          "monthly_log_interval": [
+            -0.013411631704181373,
+            0.0019236514562053111
+          ],
+          "annual_relative_interval": [
+            -0.14865649265528272,
+            0.023352310758778517
+          ]
+        },
+        "3": {
+          "monthly_log_interval": [
+            -0.012364464349780793,
+            0.0010196304511386313
+          ],
+          "annual_relative_interval": [
+            -0.1378910051733375,
+            0.01231072617615113
+          ]
+        },
+        "12": {
+          "monthly_log_interval": [
+            -0.011642016098010376,
+            0.0017591301890671814
+          ],
+          "annual_relative_interval": [
+            -0.13038456446386845,
+            0.02133394517200378
+          ]
+        }
+      }
+    },
+    "s01_observed_guardrail_references": {
+      "candidate_drawdown_excess_within_reference": false,
+      "candidate_annual_turnover_excess_within_reference": false,
+      "drawdown_excess_limit_pp": 5,
+      "annual_turnover_excess_limit_pp": 25
+    },
+    "retrospective_context": {
+      "cash": {
+        "terminal_nav_usd": "100000",
+        "full_return": "0",
+        "fills": 0,
+        "gross_traded_notional_usd": "0",
+        "fees_usd": "0",
+        "maximum_daily_drawdown": "0",
+        "refusals": {}
+      },
+      "equal": {
+        "terminal_nav_usd": "102454.12899781818181818181818181818181818181818182",
+        "full_return": "0.0245412899781818181818181818181818181818181818182",
+        "fills": 1043,
+        "gross_traded_notional_usd": "285472.28",
+        "fees_usd": "85.641684",
+        "maximum_daily_drawdown": "0.019703603598116049731558670894774532726575975806754001202113",
+        "refusals": {
+          "unknown_price_or_event": 1,
+          "outside_presubmitted_limit": 1,
+          "no_independent_positive_volume_on_session": 14
+        }
+      },
+      "markowitz_quarterly": {
+        "terminal_nav_usd": "110315.1970750000",
+        "full_return": "0.10315197075",
+        "fills": 124,
+        "gross_traded_notional_usd": "852109.75",
+        "fees_usd": "255.632925",
+        "maximum_daily_drawdown": "0.210299835189429241324850469286390344781964389873284921317790",
+        "refusals": {}
+      }
+    }
+  },
+  "separate_technical_2020_by_pvh_date": {
+    "2020-03-03": {
+      "control": "markowitz",
+      "candidate": "kelly",
+      "start": "2019-12-31",
+      "last": "2020-12-31",
+      "common_closes": 254,
+      "first_scheduled_execution": "2020-01-02",
+      "last_scheduled_execution": "2020-12-01",
+      "complete_post_execution_periods": [
+        {
+          "start_after_execution": "2020-01-02",
+          "end_after_execution": "2020-02-03",
+          "control_log": "0.0112470876411493776708376647329942804508888254706536780181720",
+          "candidate_log": "0.0132084747978544657554336571756224300698251589633296100800382",
+          "candidate_minus_control_log": "0.0019613871567050880845959924426281496189363334926759320618662"
+        },
+        {
+          "start_after_execution": "2020-02-03",
+          "end_after_execution": "2020-03-02",
+          "control_log": "-0.0234789069561575149238209482251292256365060786648737495162957",
+          "candidate_log": "-0.000138233416323266161699799111336514819524047226722712945591563",
+          "candidate_minus_control_log": "0.0233406735398342487621211491137927108169820314381510365707041"
+        },
+        {
+          "start_after_execution": "2020-03-02",
+          "end_after_execution": "2020-04-01",
+          "control_log": "-0.164560538064467684918595866520989913805652226614464794017352",
+          "candidate_log": "-0.140764390284723133603985426574318356727896823255652299896967",
+          "candidate_minus_control_log": "0.023796147779744551314610439946671557077755403358812494120385"
+        },
+        {
+          "start_after_execution": "2020-04-01",
+          "end_after_execution": "2020-05-01",
+          "control_log": "0.0481572762731492847794486127438516297781639458783642571468742",
+          "candidate_log": "0.0398013878423146317697389093261791688960715740224745051297815",
+          "candidate_minus_control_log": "-0.0083558884308346530097097034176724608820923718558897520170927"
+        },
+        {
+          "start_after_execution": "2020-05-01",
+          "end_after_execution": "2020-06-01",
+          "control_log": "0.0117625929509852957477893142531984580328384197158333993581812",
+          "candidate_log": "0.0197444030441115613518482733642847054834484235298824192905105",
+          "candidate_minus_control_log": "0.0079818100931262656040589591110862474506100038140490199323293"
+        },
+        {
+          "start_after_execution": "2020-06-01",
+          "end_after_execution": "2020-07-01",
+          "control_log": "-0.000210037380669174869363473084821346062293223177026923659465576",
+          "candidate_log": "0.00601443535858664969922936988650368512102753510118890374840698",
+          "candidate_minus_control_log": "0.00622447273925582456859284297132503118332075827821582740787256"
+        },
+        {
+          "start_after_execution": "2020-07-01",
+          "end_after_execution": "2020-08-03",
+          "control_log": "0.0456812065108323884703417683602346226661290939022292017881756",
+          "candidate_log": "0.0556916402138540600825984932286611895521622735281321704292799",
+          "candidate_minus_control_log": "0.0100104337030216716122567248684265668860331796259029686411043"
+        },
+        {
+          "start_after_execution": "2020-08-03",
+          "end_after_execution": "2020-09-01",
+          "control_log": "-0.000164056583041785309987425661617888015207652239996304084199614",
+          "candidate_log": "0.00454606888439289636729576015997324924698160651279916757338473",
+          "candidate_minus_control_log": "0.00471012546743468167728318582159113726218925875279547165758434"
+        },
+        {
+          "start_after_execution": "2020-09-01",
+          "end_after_execution": "2020-10-01",
+          "control_log": "-0.0262496117945556020002178403149526874721072396376923165028099",
+          "candidate_log": "-0.000119308200965142166162489660133266702954691636565152815516270",
+          "candidate_minus_control_log": "0.0261303035935904598340553506548194207691525480011271636872936"
+        },
+        {
+          "start_after_execution": "2020-10-01",
+          "end_after_execution": "2020-11-02",
+          "control_log": "-0.00827183559010105813636359566389570382422741480414136061389410",
+          "candidate_log": "-0.0151441513985851709713797470074033325632026664422105178296272",
+          "candidate_minus_control_log": "-0.00687231580848411283501615134350762873897525163806915721573310"
+        },
+        {
+          "start_after_execution": "2020-11-02",
+          "end_after_execution": "2020-12-01",
+          "control_log": "0.0185462746867399638553840844973639089416238872813795286240943",
+          "candidate_log": "0.00406172637387853426090266350169975033873427013778856941081871",
+          "candidate_minus_control_log": "-0.0144845483128614295944814209956641586028896171435909592132756"
+        }
+      ],
+      "initial_cash_to_first_execution_log_difference": "-0.000003346106053869298735841637050570370663147169252458338951572",
+      "last_execution_to_terminal_log_difference": "0.00525429721172484365811374841060677097723784774647261540271732",
+      "post_execution_period_log_difference_sum": "0.0744426015205325960183673691734965728410222761241800456330380",
+      "full_log_wealth_difference": "0.0796935526262035703777452759470527734475969767014002026968010",
+      "full_terminal_relative_wealth_minus_one": "0.08295514805854685609846016832269296650700319291467297091721",
+      "candidate_minus_control_terminal_nav_usd": "7599.34555500",
+      "candidate_minus_control_maximum_daily_drawdown": "-0.062045084750843104297680031039475818854896809985616177415051",
+      "candidate_minus_control_annualized_normalized_turnover": "-1.20771290061167652275769925514959083915734450549220244659647",
+      "annualization_years_for_full_execution_archive": 1,
+      "execution": {
+        "markowitz": {
+          "fills": 106,
+          "submitted_orders": 118,
+          "refusals": {
+            "outside_presubmitted_limit": 12
+          },
+          "gross_traded_notional_usd": "500279.36",
+          "fees_usd": "150.083808",
+          "maximum_daily_drawdown": "0.240740357045464857726602174394053780183193201828938326955217",
+          "fixed_target_risk_unverified_or_failed_signals": [],
+          "ending_unsettled_sales_usd": "0",
+          "ending_dividend_receivables_usd": "1.1550",
+          "independent_nav_maximum_error_usd": "0",
+          "batches": [
+            {
+              "signal": "2019-12-31",
+              "execution": "2020-01-02",
+              "pretrade_nav_usd": "100000.000000",
+              "posttrade_nav_usd": "99981.457351",
+              "traded_notional_usd": "61808.83",
+              "fees_usd": "18.542649",
+              "normalized_turnover": "0.6180883"
+            },
+            {
+              "signal": "2020-01-31",
+              "execution": "2020-02-03",
+              "pretrade_nav_usd": "101125.607351",
+              "posttrade_nav_usd": "101112.305015",
+              "traded_notional_usd": "44341.12",
+              "fees_usd": "13.302336",
+              "normalized_turnover": "0.438475685452202372503701928347392991668915865436639912893076"
+            },
+            {
+              "signal": "2020-02-28",
+              "execution": "2020-03-02",
+              "pretrade_nav_usd": "98773.635015",
+              "posttrade_nav_usd": "98765.951310",
+              "traded_notional_usd": "25612.35",
+              "fees_usd": "7.683705",
+              "normalized_turnover": "0.259303507419874214295159703149252373396617573090741637721836"
+            },
+            {
+              "signal": "2020-03-31",
+              "execution": "2020-04-01",
+              "pretrade_nav_usd": "83787.2413100",
+              "posttrade_nav_usd": "83779.8382550",
+              "traded_notional_usd": "24676.85",
+              "fees_usd": "7.403055",
+              "normalized_turnover": "0.294517991214192417716682549647725118544065835171008806662906"
+            },
+            {
+              "signal": "2020-04-30",
+              "execution": "2020-05-01",
+              "pretrade_nav_usd": "87919.1182550",
+              "posttrade_nav_usd": "87913.1733740",
+              "traded_notional_usd": "19816.27",
+              "fees_usd": "5.944881",
+              "normalized_turnover": "0.225392046614082594793648161115762318219350299374769360850888"
+            },
+            {
+              "signal": "2020-05-29",
+              "execution": "2020-06-01",
+              "pretrade_nav_usd": "88955.7233740",
+              "posttrade_nav_usd": "88953.3659350",
+              "traded_notional_usd": "7858.13",
+              "fees_usd": "2.357439",
+              "normalized_turnover": "0.0883375425655498194363994717999942234947847078141393924425960"
+            },
+            {
+              "signal": "2020-06-30",
+              "execution": "2020-07-01",
+              "pretrade_nav_usd": "88953.3659350",
+              "posttrade_nav_usd": "88934.6843650",
+              "traded_notional_usd": "62271.90",
+              "fees_usd": "18.681570",
+              "normalized_turnover": "0.700051081209263292842702703737772843165431590365597333031375"
+            },
+            {
+              "signal": "2020-07-31",
+              "execution": "2020-08-03",
+              "pretrade_nav_usd": "93111.4818650",
+              "posttrade_nav_usd": "93091.5505340",
+              "traded_notional_usd": "66437.77",
+              "fees_usd": "19.931331",
+              "normalized_turnover": "0.713529294876076129990824091369969305557244339105546465034772"
+            },
+            {
+              "signal": "2020-08-31",
+              "execution": "2020-09-01",
+              "pretrade_nav_usd": "93091.5505340",
+              "posttrade_nav_usd": "93076.2795050",
+              "traded_notional_usd": "50903.43",
+              "fees_usd": "15.271029",
+              "normalized_turnover": "0.546810421654846598174720654825267925212405722501938620465174"
+            },
+            {
+              "signal": "2020-09-30",
+              "execution": "2020-10-01",
+              "pretrade_nav_usd": "90679.1695050",
+              "posttrade_nav_usd": "90664.8512910",
+              "traded_notional_usd": "47727.38",
+              "fees_usd": "14.318214",
+              "normalized_turnover": "0.526332345791591510672603176484065440382972109135661409584499"
+            },
+            {
+              "signal": "2020-10-30",
+              "execution": "2020-11-02",
+              "pretrade_nav_usd": "89929.8812910",
+              "posttrade_nav_usd": "89917.9798050",
+              "traded_notional_usd": "39671.62",
+              "fees_usd": "11.901486",
+              "normalized_turnover": "0.441139468111032136022615757908306522152328902266336696703691"
+            },
+            {
+              "signal": "2020-11-30",
+              "execution": "2020-12-01",
+              "pretrade_nav_usd": "91615.9298050",
+              "posttrade_nav_usd": "91601.1836920",
+              "traded_notional_usd": "49153.71",
+              "fees_usd": "14.746113",
+              "normalized_turnover": "0.536519250578160958064185855260283247419474246965538396633424"
+            }
+          ],
+          "initial_nav_usd": "100000",
+          "first_execution_nav_usd": "99981.457351",
+          "last_execution_nav_usd": "91601.1836920",
+          "terminal_nav_usd": "91607.8836920",
+          "full_terminal_net_return": "-0.08392116308",
+          "annualized_normalized_turnover": "5.38849693548687204451324405364579230921359119122791803202425",
+          "opening_batch_fees_usd": "18.542649"
+        },
+        "kelly": {
+          "fills": 95,
+          "submitted_orders": 107,
+          "refusals": {
+            "outside_presubmitted_limit": 12
+          },
+          "gross_traded_notional_usd": "411252.510",
+          "fees_usd": "123.3757530",
+          "maximum_daily_drawdown": "0.178695272294621753428922143354577961328296391843322149540166",
+          "fixed_target_risk_unverified_or_failed_signals": [],
+          "ending_unsettled_sales_usd": "0",
+          "ending_dividend_receivables_usd": "10.7800",
+          "independent_nav_maximum_error_usd": "0",
+          "batches": [
+            {
+              "signal": "2019-12-31",
+              "execution": "2020-01-02",
+              "pretrade_nav_usd": "100000.000000",
+              "posttrade_nav_usd": "99981.122803",
+              "traded_notional_usd": "62923.99",
+              "fees_usd": "18.877197",
+              "normalized_turnover": "0.6292399"
+            },
+            {
+              "signal": "2020-01-31",
+              "execution": "2020-02-03",
+              "pretrade_nav_usd": "101329.762803",
+              "posttrade_nav_usd": "101310.481014",
+              "traded_notional_usd": "64272.63",
+              "fees_usd": "19.281789",
+              "normalized_turnover": "0.634291724583975092718247976811066373773913550290855505181617"
+            },
+            {
+              "signal": "2020-02-28",
+              "execution": "2020-03-02",
+              "pretrade_nav_usd": "101310.481014",
+              "posttrade_nav_usd": "101296.477488",
+              "traded_notional_usd": "46678.42",
+              "fees_usd": "14.003526",
+              "normalized_turnover": "0.460746208415983663942689490387498477423821739786888344188037"
+            },
+            {
+              "signal": "2020-03-31",
+              "execution": "2020-04-01",
+              "pretrade_nav_usd": "87999.027488",
+              "posttrade_nav_usd": "87995.638196",
+              "traded_notional_usd": "11297.64",
+              "fees_usd": "3.389292",
+              "normalized_turnover": "0.128383691530461564457238334520081599927237595882827809098162"
+            },
+            {
+              "signal": "2020-04-30",
+              "execution": "2020-05-01",
+              "pretrade_nav_usd": "91572.9881960",
+              "posttrade_nav_usd": "91568.6198690",
+              "traded_notional_usd": "14561.09",
+              "fees_usd": "4.368327",
+              "normalized_turnover": "0.159010755102081980769175422879524441373620018719608410407628"
+            },
+            {
+              "signal": "2020-05-29",
+              "execution": "2020-06-01",
+              "pretrade_nav_usd": "93404.6698690",
+              "posttrade_nav_usd": "93394.5542800",
+              "traded_notional_usd": "33718.63",
+              "fees_usd": "10.115589",
+              "normalized_turnover": "0.360995119915207245086269766878908083087676011108283530739792"
+            },
+            {
+              "signal": "2020-06-30",
+              "execution": "2020-07-01",
+              "pretrade_nav_usd": "93965.3842800",
+              "posttrade_nav_usd": "93957.9623820",
+              "traded_notional_usd": "24739.66",
+              "fees_usd": "7.421898",
+              "normalized_turnover": "0.263284827594385697115567630816483050517675167006724021242943"
+            },
+            {
+              "signal": "2020-07-31",
+              "execution": "2020-08-03",
+              "pretrade_nav_usd": "99349.9823820",
+              "posttrade_nav_usd": "99339.0864810",
+              "traded_notional_usd": "36319.67",
+              "fees_usd": "10.895901",
+              "normalized_turnover": "0.365572988834070631893874108769743817869618351554465200670034"
+            },
+            {
+              "signal": "2020-08-31",
+              "execution": "2020-09-01",
+              "pretrade_nav_usd": "99793.59648100",
+              "posttrade_nav_usd": "99791.71687600",
+              "traded_notional_usd": "6265.350",
+              "fees_usd": "1.8796050",
+              "normalized_turnover": "0.0627830864998725508755221430128026372638373656371118957227393"
+            },
+            {
+              "signal": "2020-09-30",
+              "execution": "2020-10-01",
+              "pretrade_nav_usd": "99791.71687600",
+              "posttrade_nav_usd": "99779.81161600",
+              "traded_notional_usd": "39684.20",
+              "fees_usd": "11.905260",
+              "normalized_turnover": "0.397670280082575538110436227143923099006768911259832767445211"
+            },
+            {
+              "signal": "2020-10-30",
+              "execution": "2020-11-02",
+              "pretrade_nav_usd": "98291.04161600",
+              "posttrade_nav_usd": "98280.11551700",
+              "traded_notional_usd": "36420.33",
+              "fees_usd": "10.926099",
+              "normalized_turnover": "0.370535599188028448087903311328766578242667994558288535697717"
+            },
+            {
+              "signal": "2020-11-30",
+              "execution": "2020-12-01",
+              "pretrade_nav_usd": "98690.42551700",
+              "posttrade_nav_usd": "98680.11424700",
+              "traded_notional_usd": "34370.90",
+              "fees_usd": "10.311270",
+              "normalized_turnover": "0.348269853128553108698620385947403311569409979930829565033904"
+            }
+          ],
+          "initial_nav_usd": "100000",
+          "first_execution_nav_usd": "99981.122803",
+          "last_execution_nav_usd": "98680.11424700",
+          "terminal_nav_usd": "99207.22924700",
+          "full_terminal_net_return": "-0.00792770753",
+          "annualized_normalized_turnover": "4.18078403487519552175554479849620147005624668573571558542778",
+          "opening_batch_fees_usd": "18.877197"
+        }
+      },
+      "s01_observed_guardrail_references": {
+        "candidate_drawdown_excess_within_reference": true,
+        "candidate_annual_turnover_excess_within_reference": true,
+        "drawdown_excess_limit_pp": 5,
+        "annual_turnover_excess_limit_pp": 25
+      },
+      "retrospective_context": {
+        "cash": {
+          "terminal_nav_usd": "100000",
+          "full_return": "0",
+          "fills": 0,
+          "gross_traded_notional_usd": "0",
+          "fees_usd": "0",
+          "maximum_daily_drawdown": "0",
+          "refusals": {}
+        },
+        "equal": {
+          "terminal_nav_usd": "88361.36616438",
+          "full_return": "-0.1163863383562",
+          "fills": 1495,
+          "gross_traded_notional_usd": "211742.19",
+          "fees_usd": "63.522657",
+          "maximum_daily_drawdown": "0.267260708816487885430469959227350626506780984201306915346786",
+          "refusals": {
+            "outside_presubmitted_limit": 204,
+            "no_independent_positive_volume_on_session": 1
+          }
+        },
+        "markowitz_quarterly": {
+          "terminal_nav_usd": "91943.38099400",
+          "full_return": "-0.08056619006",
+          "fills": 16,
+          "gross_traded_notional_usd": "115430.02",
+          "fees_usd": "34.629006",
+          "maximum_daily_drawdown": "0.236120072142618951573567747708701021885697280492023342666164",
+          "refusals": {
+            "outside_presubmitted_limit": 7
+          }
+        }
+      }
+    },
+    "2020-03-19": {
+      "control": "markowitz",
+      "candidate": "kelly",
+      "start": "2019-12-31",
+      "last": "2020-12-31",
+      "common_closes": 254,
+      "first_scheduled_execution": "2020-01-02",
+      "last_scheduled_execution": "2020-12-01",
+      "complete_post_execution_periods": [
+        {
+          "start_after_execution": "2020-01-02",
+          "end_after_execution": "2020-02-03",
+          "control_log": "0.0112470876411493776708376647329942804508888254706536780181720",
+          "candidate_log": "0.0132084747978544657554336571756224300698251589633296100800382",
+          "candidate_minus_control_log": "0.0019613871567050880845959924426281496189363334926759320618662"
+        },
+        {
+          "start_after_execution": "2020-02-03",
+          "end_after_execution": "2020-03-02",
+          "control_log": "-0.0234789069561575149238209482251292256365060786648737495162957",
+          "candidate_log": "-0.000138233416323266161699799111336514819524047226722712945591563",
+          "candidate_minus_control_log": "0.0233406735398342487621211491137927108169820314381510365707041"
+        },
+        {
+          "start_after_execution": "2020-03-02",
+          "end_after_execution": "2020-04-01",
+          "control_log": "-0.164560538064467684918595866520989913805652226614464794017352",
+          "candidate_log": "-0.140764390284723133603985426574318356727896823255652299896967",
+          "candidate_minus_control_log": "0.023796147779744551314610439946671557077755403358812494120385"
+        },
+        {
+          "start_after_execution": "2020-04-01",
+          "end_after_execution": "2020-05-01",
+          "control_log": "0.0481572762731492847794486127438516297781639458783642571468742",
+          "candidate_log": "0.0398013878423146317697389093261791688960715740224745051297815",
+          "candidate_minus_control_log": "-0.0083558884308346530097097034176724608820923718558897520170927"
+        },
+        {
+          "start_after_execution": "2020-05-01",
+          "end_after_execution": "2020-06-01",
+          "control_log": "0.0117625929509852957477893142531984580328384197158333993581812",
+          "candidate_log": "0.0197444030441115613518482733642847054834484235298824192905105",
+          "candidate_minus_control_log": "0.0079818100931262656040589591110862474506100038140490199323293"
+        },
+        {
+          "start_after_execution": "2020-06-01",
+          "end_after_execution": "2020-07-01",
+          "control_log": "-0.000210037380669174869363473084821346062293223177026923659465576",
+          "candidate_log": "0.00601443535858664969922936988650368512102753510118890374840698",
+          "candidate_minus_control_log": "0.00622447273925582456859284297132503118332075827821582740787256"
+        },
+        {
+          "start_after_execution": "2020-07-01",
+          "end_after_execution": "2020-08-03",
+          "control_log": "0.0456812065108323884703417683602346226661290939022292017881756",
+          "candidate_log": "0.0556916402138540600825984932286611895521622735281321704292799",
+          "candidate_minus_control_log": "0.0100104337030216716122567248684265668860331796259029686411043"
+        },
+        {
+          "start_after_execution": "2020-08-03",
+          "end_after_execution": "2020-09-01",
+          "control_log": "-0.000164056583041785309987425661617888015207652239996304084199614",
+          "candidate_log": "0.00454606888439289636729576015997324924698160651279916757338473",
+          "candidate_minus_control_log": "0.00471012546743468167728318582159113726218925875279547165758434"
+        },
+        {
+          "start_after_execution": "2020-09-01",
+          "end_after_execution": "2020-10-01",
+          "control_log": "-0.0262496117945556020002178403149526874721072396376923165028099",
+          "candidate_log": "-0.000119308200965142166162489660133266702954691636565152815516270",
+          "candidate_minus_control_log": "0.0261303035935904598340553506548194207691525480011271636872936"
+        },
+        {
+          "start_after_execution": "2020-10-01",
+          "end_after_execution": "2020-11-02",
+          "control_log": "-0.00827183559010105813636359566389570382422741480414136061389410",
+          "candidate_log": "-0.0151441513985851709713797470074033325632026664422105178296272",
+          "candidate_minus_control_log": "-0.00687231580848411283501615134350762873897525163806915721573310"
+        },
+        {
+          "start_after_execution": "2020-11-02",
+          "end_after_execution": "2020-12-01",
+          "control_log": "0.0185462746867399638553840844973639089416238872813795286240943",
+          "candidate_log": "0.00406172637387853426090266350169975033873427013778856941081871",
+          "candidate_minus_control_log": "-0.0144845483128614295944814209956641586028896171435909592132756"
+        }
+      ],
+      "initial_cash_to_first_execution_log_difference": "-0.000003346106053869298735841637050570370663147169252458338951572",
+      "last_execution_to_terminal_log_difference": "0.00525429721172484365811374841060677097723784774647261540271732",
+      "post_execution_period_log_difference_sum": "0.0744426015205325960183673691734965728410222761241800456330380",
+      "full_log_wealth_difference": "0.0796935526262035703777452759470527734475969767014002026968010",
+      "full_terminal_relative_wealth_minus_one": "0.08295514805854685609846016832269296650700319291467297091721",
+      "candidate_minus_control_terminal_nav_usd": "7599.34555500",
+      "candidate_minus_control_maximum_daily_drawdown": "-0.062045084750843104297680031039475818854896809985616177415051",
+      "candidate_minus_control_annualized_normalized_turnover": "-1.20771290061167652275769925514959083915734450549220244659647",
+      "annualization_years_for_full_execution_archive": 1,
+      "execution": {
+        "markowitz": {
+          "fills": 106,
+          "submitted_orders": 118,
+          "refusals": {
+            "outside_presubmitted_limit": 12
+          },
+          "gross_traded_notional_usd": "500279.36",
+          "fees_usd": "150.083808",
+          "maximum_daily_drawdown": "0.240740357045464857726602174394053780183193201828938326955217",
+          "fixed_target_risk_unverified_or_failed_signals": [],
+          "ending_unsettled_sales_usd": "0",
+          "ending_dividend_receivables_usd": "1.1550",
+          "independent_nav_maximum_error_usd": "0",
+          "batches": [
+            {
+              "signal": "2019-12-31",
+              "execution": "2020-01-02",
+              "pretrade_nav_usd": "100000.000000",
+              "posttrade_nav_usd": "99981.457351",
+              "traded_notional_usd": "61808.83",
+              "fees_usd": "18.542649",
+              "normalized_turnover": "0.6180883"
+            },
+            {
+              "signal": "2020-01-31",
+              "execution": "2020-02-03",
+              "pretrade_nav_usd": "101125.607351",
+              "posttrade_nav_usd": "101112.305015",
+              "traded_notional_usd": "44341.12",
+              "fees_usd": "13.302336",
+              "normalized_turnover": "0.438475685452202372503701928347392991668915865436639912893076"
+            },
+            {
+              "signal": "2020-02-28",
+              "execution": "2020-03-02",
+              "pretrade_nav_usd": "98773.635015",
+              "posttrade_nav_usd": "98765.951310",
+              "traded_notional_usd": "25612.35",
+              "fees_usd": "7.683705",
+              "normalized_turnover": "0.259303507419874214295159703149252373396617573090741637721836"
+            },
+            {
+              "signal": "2020-03-31",
+              "execution": "2020-04-01",
+              "pretrade_nav_usd": "83787.2413100",
+              "posttrade_nav_usd": "83779.8382550",
+              "traded_notional_usd": "24676.85",
+              "fees_usd": "7.403055",
+              "normalized_turnover": "0.294517991214192417716682549647725118544065835171008806662906"
+            },
+            {
+              "signal": "2020-04-30",
+              "execution": "2020-05-01",
+              "pretrade_nav_usd": "87919.1182550",
+              "posttrade_nav_usd": "87913.1733740",
+              "traded_notional_usd": "19816.27",
+              "fees_usd": "5.944881",
+              "normalized_turnover": "0.225392046614082594793648161115762318219350299374769360850888"
+            },
+            {
+              "signal": "2020-05-29",
+              "execution": "2020-06-01",
+              "pretrade_nav_usd": "88955.7233740",
+              "posttrade_nav_usd": "88953.3659350",
+              "traded_notional_usd": "7858.13",
+              "fees_usd": "2.357439",
+              "normalized_turnover": "0.0883375425655498194363994717999942234947847078141393924425960"
+            },
+            {
+              "signal": "2020-06-30",
+              "execution": "2020-07-01",
+              "pretrade_nav_usd": "88953.3659350",
+              "posttrade_nav_usd": "88934.6843650",
+              "traded_notional_usd": "62271.90",
+              "fees_usd": "18.681570",
+              "normalized_turnover": "0.700051081209263292842702703737772843165431590365597333031375"
+            },
+            {
+              "signal": "2020-07-31",
+              "execution": "2020-08-03",
+              "pretrade_nav_usd": "93111.4818650",
+              "posttrade_nav_usd": "93091.5505340",
+              "traded_notional_usd": "66437.77",
+              "fees_usd": "19.931331",
+              "normalized_turnover": "0.713529294876076129990824091369969305557244339105546465034772"
+            },
+            {
+              "signal": "2020-08-31",
+              "execution": "2020-09-01",
+              "pretrade_nav_usd": "93091.5505340",
+              "posttrade_nav_usd": "93076.2795050",
+              "traded_notional_usd": "50903.43",
+              "fees_usd": "15.271029",
+              "normalized_turnover": "0.546810421654846598174720654825267925212405722501938620465174"
+            },
+            {
+              "signal": "2020-09-30",
+              "execution": "2020-10-01",
+              "pretrade_nav_usd": "90679.1695050",
+              "posttrade_nav_usd": "90664.8512910",
+              "traded_notional_usd": "47727.38",
+              "fees_usd": "14.318214",
+              "normalized_turnover": "0.526332345791591510672603176484065440382972109135661409584499"
+            },
+            {
+              "signal": "2020-10-30",
+              "execution": "2020-11-02",
+              "pretrade_nav_usd": "89929.8812910",
+              "posttrade_nav_usd": "89917.9798050",
+              "traded_notional_usd": "39671.62",
+              "fees_usd": "11.901486",
+              "normalized_turnover": "0.441139468111032136022615757908306522152328902266336696703691"
+            },
+            {
+              "signal": "2020-11-30",
+              "execution": "2020-12-01",
+              "pretrade_nav_usd": "91615.9298050",
+              "posttrade_nav_usd": "91601.1836920",
+              "traded_notional_usd": "49153.71",
+              "fees_usd": "14.746113",
+              "normalized_turnover": "0.536519250578160958064185855260283247419474246965538396633424"
+            }
+          ],
+          "initial_nav_usd": "100000",
+          "first_execution_nav_usd": "99981.457351",
+          "last_execution_nav_usd": "91601.1836920",
+          "terminal_nav_usd": "91607.8836920",
+          "full_terminal_net_return": "-0.08392116308",
+          "annualized_normalized_turnover": "5.38849693548687204451324405364579230921359119122791803202425",
+          "opening_batch_fees_usd": "18.542649"
+        },
+        "kelly": {
+          "fills": 95,
+          "submitted_orders": 107,
+          "refusals": {
+            "outside_presubmitted_limit": 12
+          },
+          "gross_traded_notional_usd": "411252.510",
+          "fees_usd": "123.3757530",
+          "maximum_daily_drawdown": "0.178695272294621753428922143354577961328296391843322149540166",
+          "fixed_target_risk_unverified_or_failed_signals": [],
+          "ending_unsettled_sales_usd": "0",
+          "ending_dividend_receivables_usd": "10.7800",
+          "independent_nav_maximum_error_usd": "0",
+          "batches": [
+            {
+              "signal": "2019-12-31",
+              "execution": "2020-01-02",
+              "pretrade_nav_usd": "100000.000000",
+              "posttrade_nav_usd": "99981.122803",
+              "traded_notional_usd": "62923.99",
+              "fees_usd": "18.877197",
+              "normalized_turnover": "0.6292399"
+            },
+            {
+              "signal": "2020-01-31",
+              "execution": "2020-02-03",
+              "pretrade_nav_usd": "101329.762803",
+              "posttrade_nav_usd": "101310.481014",
+              "traded_notional_usd": "64272.63",
+              "fees_usd": "19.281789",
+              "normalized_turnover": "0.634291724583975092718247976811066373773913550290855505181617"
+            },
+            {
+              "signal": "2020-02-28",
+              "execution": "2020-03-02",
+              "pretrade_nav_usd": "101310.481014",
+              "posttrade_nav_usd": "101296.477488",
+              "traded_notional_usd": "46678.42",
+              "fees_usd": "14.003526",
+              "normalized_turnover": "0.460746208415983663942689490387498477423821739786888344188037"
+            },
+            {
+              "signal": "2020-03-31",
+              "execution": "2020-04-01",
+              "pretrade_nav_usd": "87999.027488",
+              "posttrade_nav_usd": "87995.638196",
+              "traded_notional_usd": "11297.64",
+              "fees_usd": "3.389292",
+              "normalized_turnover": "0.128383691530461564457238334520081599927237595882827809098162"
+            },
+            {
+              "signal": "2020-04-30",
+              "execution": "2020-05-01",
+              "pretrade_nav_usd": "91572.9881960",
+              "posttrade_nav_usd": "91568.6198690",
+              "traded_notional_usd": "14561.09",
+              "fees_usd": "4.368327",
+              "normalized_turnover": "0.159010755102081980769175422879524441373620018719608410407628"
+            },
+            {
+              "signal": "2020-05-29",
+              "execution": "2020-06-01",
+              "pretrade_nav_usd": "93404.6698690",
+              "posttrade_nav_usd": "93394.5542800",
+              "traded_notional_usd": "33718.63",
+              "fees_usd": "10.115589",
+              "normalized_turnover": "0.360995119915207245086269766878908083087676011108283530739792"
+            },
+            {
+              "signal": "2020-06-30",
+              "execution": "2020-07-01",
+              "pretrade_nav_usd": "93965.3842800",
+              "posttrade_nav_usd": "93957.9623820",
+              "traded_notional_usd": "24739.66",
+              "fees_usd": "7.421898",
+              "normalized_turnover": "0.263284827594385697115567630816483050517675167006724021242943"
+            },
+            {
+              "signal": "2020-07-31",
+              "execution": "2020-08-03",
+              "pretrade_nav_usd": "99349.9823820",
+              "posttrade_nav_usd": "99339.0864810",
+              "traded_notional_usd": "36319.67",
+              "fees_usd": "10.895901",
+              "normalized_turnover": "0.365572988834070631893874108769743817869618351554465200670034"
+            },
+            {
+              "signal": "2020-08-31",
+              "execution": "2020-09-01",
+              "pretrade_nav_usd": "99793.59648100",
+              "posttrade_nav_usd": "99791.71687600",
+              "traded_notional_usd": "6265.350",
+              "fees_usd": "1.8796050",
+              "normalized_turnover": "0.0627830864998725508755221430128026372638373656371118957227393"
+            },
+            {
+              "signal": "2020-09-30",
+              "execution": "2020-10-01",
+              "pretrade_nav_usd": "99791.71687600",
+              "posttrade_nav_usd": "99779.81161600",
+              "traded_notional_usd": "39684.20",
+              "fees_usd": "11.905260",
+              "normalized_turnover": "0.397670280082575538110436227143923099006768911259832767445211"
+            },
+            {
+              "signal": "2020-10-30",
+              "execution": "2020-11-02",
+              "pretrade_nav_usd": "98291.04161600",
+              "posttrade_nav_usd": "98280.11551700",
+              "traded_notional_usd": "36420.33",
+              "fees_usd": "10.926099",
+              "normalized_turnover": "0.370535599188028448087903311328766578242667994558288535697717"
+            },
+            {
+              "signal": "2020-11-30",
+              "execution": "2020-12-01",
+              "pretrade_nav_usd": "98690.42551700",
+              "posttrade_nav_usd": "98680.11424700",
+              "traded_notional_usd": "34370.90",
+              "fees_usd": "10.311270",
+              "normalized_turnover": "0.348269853128553108698620385947403311569409979930829565033904"
+            }
+          ],
+          "initial_nav_usd": "100000",
+          "first_execution_nav_usd": "99981.122803",
+          "last_execution_nav_usd": "98680.11424700",
+          "terminal_nav_usd": "99207.22924700",
+          "full_terminal_net_return": "-0.00792770753",
+          "annualized_normalized_turnover": "4.18078403487519552175554479849620147005624668573571558542778",
+          "opening_batch_fees_usd": "18.877197"
+        }
+      },
+      "s01_observed_guardrail_references": {
+        "candidate_drawdown_excess_within_reference": true,
+        "candidate_annual_turnover_excess_within_reference": true,
+        "drawdown_excess_limit_pp": 5,
+        "annual_turnover_excess_limit_pp": 25
+      },
+      "retrospective_context": {
+        "cash": {
+          "terminal_nav_usd": "100000",
+          "full_return": "0",
+          "fills": 0,
+          "gross_traded_notional_usd": "0",
+          "fees_usd": "0",
+          "maximum_daily_drawdown": "0",
+          "refusals": {}
+        },
+        "equal": {
+          "terminal_nav_usd": "88361.36616438",
+          "full_return": "-0.1163863383562",
+          "fills": 1495,
+          "gross_traded_notional_usd": "211742.19",
+          "fees_usd": "63.522657",
+          "maximum_daily_drawdown": "0.267260708816487885430469959227350626506780984201306915346786",
+          "refusals": {
+            "outside_presubmitted_limit": 204,
+            "no_independent_positive_volume_on_session": 1
+          }
+        },
+        "markowitz_quarterly": {
+          "terminal_nav_usd": "91943.38099400",
+          "full_return": "-0.08056619006",
+          "fills": 16,
+          "gross_traded_notional_usd": "115430.02",
+          "fees_usd": "34.629006",
+          "maximum_daily_drawdown": "0.236120072142618951573567747708701021885697280492023342666164",
+          "refusals": {
+            "outside_presubmitted_limit": 7
+          }
+        }
+      }
+    }
+  },
+  "separate_ml_attribution": {
+    "forecast_point_metrics": {
+      "dates": 12,
+      "all_forecast_rows": 3448,
+      "common_observed_label_rows": 3434,
+      "equal_date_centered_mse": {
+        "fixed_blend": 0.009293109563835973,
+        "ml_joint": 0.009301793103968094
+      },
+      "equal_date_rank_ic": {
+        "fixed_blend": 0.000978768157625945,
+        "ml_joint": -0.06340004739208835
+      },
+      "ml_minus_control_prediction_mse": 8.683540132119549e-06,
+      "months_ml_lower_mse": 4
+    },
+    "net_kelly_pair": {
+      "control": "relative_fixed_blend",
+      "candidate": "relative_ml_joint",
+      "start": "2019-12-31",
+      "last": "2020-12-31",
+      "common_closes": 254,
+      "first_scheduled_execution": "2020-01-02",
+      "last_scheduled_execution": "2020-12-01",
+      "complete_post_execution_periods": [
+        {
+          "start_after_execution": "2020-01-02",
+          "end_after_execution": "2020-02-03",
+          "control_log": "0.000161079909110383372605432639599701837952480372271111999168680",
+          "candidate_log": "0.0110015461946573701226562638402402668242044469308595355664455",
+          "candidate_minus_control_log": "0.0108404662855469867500508312006405649862519665585884235672768"
+        },
+        {
+          "start_after_execution": "2020-02-03",
+          "end_after_execution": "2020-03-02",
+          "control_log": "-0.00189510544890752634833782177240532367039150081518025594133561",
+          "candidate_log": "-0.000185563342824832431662993946274075550060606626870963982659653",
+          "candidate_minus_control_log": "0.00170954210608269391667482782613124812033089418830929195867596"
+        },
+        {
+          "start_after_execution": "2020-03-02",
+          "end_after_execution": "2020-04-01",
+          "control_log": "-0.186830202938374791325289525482356861459948731257384189350473",
+          "candidate_log": "-0.140550079652194660830231470151760101119806677597719741832672",
+          "candidate_minus_control_log": "0.046280123286180130495058055330596760340142053659664447517801"
+        },
+        {
+          "start_after_execution": "2020-04-01",
+          "end_after_execution": "2020-05-01",
+          "control_log": "0.0557804167558136528237666169050054580059367260406667815116874",
+          "candidate_log": "0.0671827040093575351324243583022865230502232967679379220437416",
+          "candidate_minus_control_log": "0.0114022872535438823086577413972810650442865707272711405320542"
+        },
+        {
+          "start_after_execution": "2020-05-01",
+          "end_after_execution": "2020-06-01",
+          "control_log": "0.00891663771218894035197458950004340704432551133430426159665026",
+          "candidate_log": "0.0282245739956869054219176185208453870577459289089721752233320",
+          "candidate_minus_control_log": "0.0193079362834979650699430290208019800134204175746679136266817"
+        },
+        {
+          "start_after_execution": "2020-06-01",
+          "end_after_execution": "2020-07-01",
+          "control_log": "0.00402911726547506730010836232187797462126436417469560098902885",
+          "candidate_log": "-0.00234110613544293876207082285922452511027271219655306699973067",
+          "candidate_minus_control_log": "-0.00637022340091800606217918518110249973153707637124866798875952"
+        },
+        {
+          "start_after_execution": "2020-07-01",
+          "end_after_execution": "2020-08-03",
+          "control_log": "0.0262362691523159501974070557585731095467993679570294742182016",
+          "candidate_log": "0.0308812863013492275959289796561887797822980792097506577283697",
+          "candidate_minus_control_log": "0.0046450171490332773985219238976156702354987112527211835101681"
+        },
+        {
+          "start_after_execution": "2020-08-03",
+          "end_after_execution": "2020-09-01",
+          "control_log": "0.0128027468530342757705616980950469274360710149222021169171568",
+          "candidate_log": "0.00393363236132445786350245377464657925534512195800358833147339",
+          "candidate_minus_control_log": "-0.00886911449170981790705924432040034818072589296419852858568341"
+        },
+        {
+          "start_after_execution": "2020-09-01",
+          "end_after_execution": "2020-10-01",
+          "control_log": "-0.0118656508636774696431863596414111561511619078604896713036910",
+          "candidate_log": "-0.0208297797379600376652938283853758352466357274337343701765101",
+          "candidate_minus_control_log": "-0.0089641288742825680221074687439646790954738195732446988728191"
+        },
+        {
+          "start_after_execution": "2020-10-01",
+          "end_after_execution": "2020-11-02",
+          "control_log": "-0.00945144168997180258716557987271990243007470498990829466229601",
+          "candidate_log": "-0.00296717878771715078121034523355019121544684829463810588472592",
+          "candidate_minus_control_log": "0.00648426290225465180595523463916971121462785669527018877757009"
+        },
+        {
+          "start_after_execution": "2020-11-02",
+          "end_after_execution": "2020-12-01",
+          "control_log": "0.0190791535336705734487181385499211776678482430643282110514487",
+          "candidate_log": "0.0417056746935193100676433409128217558364681804514691511335524",
+          "candidate_minus_control_log": "0.0226265211598487366189252023629005781686199373871409400821037"
+        }
+      ],
+      "initial_cash_to_first_execution_log_difference": "-0.000001859496651499853036960075428186495508326974298874793367456",
+      "last_execution_to_terminal_log_difference": "-0.00502807038924709617376601789999737722386759086437850388484292",
+      "post_execution_period_log_difference_sum": "0.0990926896590779323724409474296700511154416191349416341250696",
+      "full_log_wealth_difference": "0.0940627597731793363456379694542444873960657012962642554468822",
+      "full_terminal_relative_wealth_minus_one": "0.09862869344119430083244425919826054258462667001040796495563",
+      "candidate_minus_control_terminal_nav_usd": "9124.8432090",
+      "candidate_minus_control_maximum_daily_drawdown": "-0.028721056256254886187470301609868036755642442725094660508541",
+      "candidate_minus_control_annualized_normalized_turnover": "-0.08051627279074919085931392181761505427545002146045252329721",
+      "annualization_years_for_full_execution_archive": 1,
+      "execution": {
+        "relative_fixed_blend": {
+          "fills": 191,
+          "submitted_orders": 200,
+          "refusals": {
+            "outside_presubmitted_limit": 9
+          },
+          "gross_traded_notional_usd": "626040.00",
+          "fees_usd": "187.812000",
+          "maximum_daily_drawdown": "0.236706097179267523144018984959701261130320401244913600241712",
+          "fixed_target_risk_unverified_or_failed_signals": [
+            "2020-03-31"
+          ],
+          "ending_unsettled_sales_usd": "0",
+          "ending_dividend_receivables_usd": "0",
+          "independent_nav_maximum_error_usd": "0",
+          "batches": [
+            {
+              "signal": "2019-12-31",
+              "execution": "2020-01-02",
+              "pretrade_nav_usd": "100000.000000",
+              "posttrade_nav_usd": "99978.761833",
+              "traded_notional_usd": "70793.89",
+              "fees_usd": "21.238167",
+              "normalized_turnover": "0.7079389"
+            },
+            {
+              "signal": "2020-01-31",
+              "execution": "2020-02-03",
+              "pretrade_nav_usd": "100017.5018330",
+              "posttrade_nav_usd": "99994.8677000",
+              "traded_notional_usd": "75447.11",
+              "fees_usd": "22.634133",
+              "normalized_turnover": "0.754339076834518680854123108399953431178397386957258376857504"
+            },
+            {
+              "signal": "2020-02-28",
+              "execution": "2020-03-02",
+              "pretrade_nav_usd": "99828.1777000",
+              "posttrade_nav_usd": "99805.5463300",
+              "traded_notional_usd": "75437.90",
+              "fees_usd": "22.631370",
+              "normalized_turnover": "0.755677422327624037155994283966579908830690796031629855144596"
+            },
+            {
+              "signal": "2020-03-31",
+              "execution": "2020-04-01",
+              "pretrade_nav_usd": "82806.2063300",
+              "posttrade_nav_usd": "82797.1427780",
+              "traded_notional_usd": "30211.84",
+              "fees_usd": "9.063552",
+              "normalized_turnover": "0.364849947111446181379482114477879861109681149185910302044868"
+            },
+            {
+              "signal": "2020-04-30",
+              "execution": "2020-05-01",
+              "pretrade_nav_usd": "87554.2227780",
+              "posttrade_nav_usd": "87546.8404920",
+              "traded_notional_usd": "24607.62",
+              "fees_usd": "7.382286",
+              "normalized_turnover": "0.281055775715060394159895719747257077295872652078515147823656"
+            },
+            {
+              "signal": "2020-05-29",
+              "execution": "2020-06-01",
+              "pretrade_nav_usd": "88344.8404920",
+              "posttrade_nav_usd": "88330.9545870",
+              "traded_notional_usd": "46286.35",
+              "fees_usd": "13.885905",
+              "normalized_turnover": "0.523928163118834600249809458900981044515076671128526327115031"
+            },
+            {
+              "signal": "2020-06-30",
+              "execution": "2020-07-01",
+              "pretrade_nav_usd": "88705.8045870",
+              "posttrade_nav_usd": "88687.5682980",
+              "traded_notional_usd": "60787.63",
+              "fees_usd": "18.236289",
+              "normalized_turnover": "0.685272291740292041639671870371780995207084260387759285202863"
+            },
+            {
+              "signal": "2020-07-31",
+              "execution": "2020-08-03",
+              "pretrade_nav_usd": "91060.0357980",
+              "posttrade_nav_usd": "91045.1915940",
+              "traded_notional_usd": "49480.68",
+              "fees_usd": "14.844204",
+              "normalized_turnover": "0.543385246517625139051782036287136668054925949591048281788421"
+            },
+            {
+              "signal": "2020-08-31",
+              "execution": "2020-09-01",
+              "pretrade_nav_usd": "92232.2015940",
+              "posttrade_nav_usd": "92218.3137030",
+              "traded_notional_usd": "46292.97",
+              "fees_usd": "13.887891",
+              "normalized_turnover": "0.501917651318555383024829934214093178550825778740870419300988"
+            },
+            {
+              "signal": "2020-09-30",
+              "execution": "2020-10-01",
+              "pretrade_nav_usd": "91144.6637030",
+              "posttrade_nav_usd": "91130.5496660",
+              "traded_notional_usd": "47046.79",
+              "fees_usd": "14.114037",
+              "normalized_turnover": "0.516177119850972346507731784636304545891819296518228769441884"
+            },
+            {
+              "signal": "2020-10-30",
+              "execution": "2020-11-02",
+              "pretrade_nav_usd": "90285.8196660",
+              "posttrade_nav_usd": "90273.2921310",
+              "traded_notional_usd": "41758.45",
+              "fees_usd": "12.527535",
+              "normalized_turnover": "0.462513938007980160059080965978190624360676665909065304093465"
+            },
+            {
+              "signal": "2020-11-30",
+              "execution": "2020-12-01",
+              "pretrade_nav_usd": "92029.5321310",
+              "posttrade_nav_usd": "92012.1655000",
+              "traded_notional_usd": "57888.77",
+              "fees_usd": "17.366631",
+              "normalized_turnover": "0.629023843320184183106091118806320382422155856477653095111115"
+            }
+          ],
+          "initial_nav_usd": "100000",
+          "first_execution_nav_usd": "99978.761833",
+          "last_execution_nav_usd": "92012.1655000",
+          "terminal_nav_usd": "92517.1255000",
+          "full_terminal_net_return": "-0.074828745",
+          "annualized_normalized_turnover": "6.72607937586309314718849239578647771741720646300646516392440",
+          "opening_batch_fees_usd": "21.238167"
+        },
+        "relative_ml_joint": {
+          "fills": 172,
+          "submitted_orders": 181,
+          "refusals": {
+            "outside_presubmitted_limit": 9
+          },
+          "gross_traded_notional_usd": "656245.97",
+          "fees_usd": "196.873791",
+          "maximum_daily_drawdown": "0.207985040923012636956548683349833224374677958519818939733171",
+          "fixed_target_risk_unverified_or_failed_signals": [],
+          "ending_unsettled_sales_usd": "0",
+          "ending_dividend_receivables_usd": "3.300",
+          "independent_nav_maximum_error_usd": "0",
+          "batches": [
+            {
+              "signal": "2019-12-31",
+              "execution": "2020-01-02",
+              "pretrade_nav_usd": "100000.000000",
+              "posttrade_nav_usd": "99978.575923",
+              "traded_notional_usd": "71413.59",
+              "fees_usd": "21.424077",
+              "normalized_turnover": "0.7141359"
+            },
+            {
+              "signal": "2020-01-31",
+              "execution": "2020-02-03",
+              "pretrade_nav_usd": "101106.2709230",
+              "posttrade_nav_usd": "101084.5674980",
+              "traded_notional_usd": "72344.75",
+              "fees_usd": "21.703425",
+              "normalized_turnover": "0.715531779973330705253153528968473396972305027122081152497457"
+            },
+            {
+              "signal": "2020-02-28",
+              "execution": "2020-03-02",
+              "pretrade_nav_usd": "101084.5674980",
+              "posttrade_nav_usd": "101065.8116480",
+              "traded_notional_usd": "62519.50",
+              "fees_usd": "18.755850",
+              "normalized_turnover": "0.618487090042077631484985631095171587514487245296162289961742"
+            },
+            {
+              "signal": "2020-03-31",
+              "execution": "2020-04-01",
+              "pretrade_nav_usd": "87820.0416480",
+              "posttrade_nav_usd": "87814.0776480",
+              "traded_notional_usd": "19880.00",
+              "fees_usd": "5.964000",
+              "normalized_turnover": "0.226372017445436317837260700452816528593682727514253751837392"
+            },
+            {
+              "signal": "2020-04-30",
+              "execution": "2020-05-01",
+              "pretrade_nav_usd": "93922.9076480",
+              "posttrade_nav_usd": "93916.3534760",
+              "traded_notional_usd": "21847.24",
+              "fees_usd": "6.554172",
+              "normalized_turnover": "0.232608216111431431309855353084564676018834148093345024292236"
+            },
+            {
+              "signal": "2020-05-29",
+              "execution": "2020-06-01",
+              "pretrade_nav_usd": "96614.1234760",
+              "posttrade_nav_usd": "96604.8651160",
+              "traded_notional_usd": "30861.20",
+              "fees_usd": "9.258360",
+              "normalized_turnover": "0.319427417955784259958005231388267219060559124747981789577086"
+            },
+            {
+              "signal": "2020-06-30",
+              "execution": "2020-07-01",
+              "pretrade_nav_usd": "96395.5851160",
+              "posttrade_nav_usd": "96378.9674020",
+              "traded_notional_usd": "55392.38",
+              "fees_usd": "16.617714",
+              "normalized_turnover": "0.574636067962471684946497129989992103073609813597388942893006"
+            },
+            {
+              "signal": "2020-07-31",
+              "execution": "2020-08-03",
+              "pretrade_nav_usd": "99420.7749020",
+              "posttrade_nav_usd": "99401.7067100",
+              "traded_notional_usd": "63560.64",
+              "fees_usd": "19.068192",
+              "normalized_turnover": "0.639309440734618345028919738483572818371111432196831299648282"
+            },
+            {
+              "signal": "2020-08-31",
+              "execution": "2020-09-01",
+              "pretrade_nav_usd": "99812.2467100",
+              "posttrade_nav_usd": "99793.4865340",
+              "traded_notional_usd": "62533.92",
+              "fees_usd": "18.760176",
+              "normalized_turnover": "0.626515503470125224275697500728064715456598902962415843209106"
+            },
+            {
+              "signal": "2020-09-30",
+              "execution": "2020-10-01",
+              "pretrade_nav_usd": "97753.4865340",
+              "posttrade_nav_usd": "97736.3098390",
+              "traded_notional_usd": "57255.65",
+              "fees_usd": "17.176695",
+              "normalized_turnover": "0.585714658679572534785186754615689849006731285576920433322700"
+            },
+            {
+              "signal": "2020-10-30",
+              "execution": "2020-11-02",
+              "pretrade_nav_usd": "97467.1598390",
+              "posttrade_nav_usd": "97446.7385510",
+              "traded_notional_usd": "68070.96",
+              "fees_usd": "20.421288",
+              "normalized_turnover": "0.698398928546212154903663520507726159269890613848319668179307"
+            },
+            {
+              "signal": "2020-11-30",
+              "execution": "2020-12-01",
+              "pretrade_nav_usd": "101617.9285510",
+              "posttrade_nav_usd": "101596.7587090",
+              "traded_notional_usd": "70566.14",
+              "fees_usd": "21.169842",
+              "normalized_turnover": "0.694426082151283666545953384654523609803946120590312445208860"
+            }
+          ],
+          "initial_nav_usd": "100000",
+          "first_execution_nav_usd": "99978.575923",
+          "last_execution_nav_usd": "101596.7587090",
+          "terminal_nav_usd": "101641.9687090",
+          "full_terminal_net_return": "0.01641968709",
+          "annualized_normalized_turnover": "6.64556310307234395632917847396886266314175644154601264062719",
+          "opening_batch_fees_usd": "21.424077"
+        }
+      }
+    },
+    "pvh_date": "2020-03-03",
+    "primary_ml_admitted": false
+  },
+  "evaluator_code": {
+    "path": "tools/s09/m07_development.py",
+    "sha256": "5edc973cbe5155dbcb73c828fdfb51a6fcb3d139333c73218ff689c9ef9678ac",
+    "bytes": 22856
+  },
+  "inputs": {
+    "development_ledger": {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+      "bytes": 355902
+    },
+    "development_acceptance": {
+      "path": "research/completion/m03_long_common/acceptance.json",
+      "sha256": "0ad6b8782d3bb2bae4459c8704a460c6a305769f0bc8540abbb7903542ec9d4c",
+      "bytes": 6918
+    },
+    "technical_2020_ledger": {
+      "path": "research/completion/m03_wide_development/year_end.json.gz",
+      "sha256": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab",
+      "bytes": 414803
+    },
+    "ml_ledger": {
+      "path": "research/completion/m04_kelly_pair/result.json.gz",
+      "sha256": "6f51728bc4c99b566b4ca28f73d5ffcb5c6e6c1cade8eb767e2eb7fe8e4f490f",
+      "bytes": 114980
+    },
+    "ml_summary": {
+      "path": "research/completion/m04_kelly_pair/summary.json",
+      "sha256": "91550b7efc8d7d1d3b4ee0fa8d03d70b33bb16570cebff8f79c5b8d60525cc69",
+      "bytes": 35912
+    },
+    "forecast_paired_metrics": {
+      "path": "research/completion/m04_forecast_pair/forecast_metrics.csv",
+      "sha256": "fda987d1d52a45da2908f2f13db06b4e6b06d42d8df75f119588d7c9535b3c66",
+      "bytes": 2296
+    },
+    "forecast_evaluation": {
+      "path": "research/completion/m04_forecast_pair/forecast_evaluation.json",
+      "sha256": "c9406d5321cf93fce82a2a6c7216e0facb05e9ca385ed4b07fcd15563cca9bcd",
+      "bytes": 1549
+    },
+    "forecast_protocol": {
+      "path": "research/completion/m04_forecast_pair/protocol.json",
+      "sha256": "5a4143891fadc0512b070a2a3db6f9d417a7171d98da6580196a82e9f6366a00",
+      "bytes": 1307
+    },
+    "ml_protocol": {
+      "path": "research/completion/m04_kelly_pair/protocol.json",
+      "sha256": "dfee2b4278e8c081f3a737c821a504f1129355ef5aff90b4c1013887e2393d83",
+      "bytes": 1895
+    },
+    "development_protocol": {
+      "path": "research/completion/m03_long_common/protocol.json",
+      "sha256": "f210355a7d2eeae09ca55a879553472f8a782d73a5f127f4c177e12b613944f4",
+      "bytes": 1352
+    },
+    "fixed_target_gate": {
+      "path": "research/completion/wide_2020_risk_gate_protocol.json",
+      "sha256": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373",
+      "bytes": 1905
+    },
+    "policy_annual_risk_pilot": {
+      "path": "research/completion/m05_policy_year/protocol.json",
+      "sha256": "c6b209cec6d5663dd5b6862ac77e4104ae2a8b750ec41a4995fc8dd97d4ca9bd",
+      "bytes": 2133
+    },
+    "calendar": {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    "released_execution_calendar": {
+      "path": "data/release_v1/market_inputs/sessions.csv",
+      "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "bytes": 370790
+    },
+    "allocation_protocol": {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    "research_question": {
+      "path": "research/stage_close/s01/README.md",
+      "sha256": "259ccd1624e017f33b7498c416342624db9c197d3ade53b53c29e5eba6c5181d",
+      "bytes": 14996
+    },
+    "acceptance_criteria": {
+      "path": "research/acceptance_criteria.md",
+      "sha256": "ba3570ceb40681dd79c18cbc0fd2123a2216746649d873938e0da0bc14f74764",
+      "bytes": 49730
+    }
+  }
+}
