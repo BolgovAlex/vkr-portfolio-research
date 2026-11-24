@@ -1,0 +1,188 @@
+{
+  "id": "M06-S10-freeze-r1",
+  "recorded_on": "2026-11-24",
+  "base_code_revision": "f439375dfc67dd827e57d0f95d76692d252d19a5",
+  "scope": "Frozen limited development evaluation authorized by M07 when the reserved block fails admission.",
+  "reserved": {
+    "first_scheduled_signal": "2022-01-31",
+    "last_scheduled_signal": "2025-12-31",
+    "scheduled_signals": 48,
+    "minimum_common_completed_months": 24,
+    "minimum_primary_width": 200,
+    "fallback_width": 150,
+    "admission": false,
+    "hypothesis_status": "not_evaluated",
+    "selected_candidate": null,
+    "control_design": "S01 monthly calendar Markowitz, S01 rolling causal 24 completed months, 50% cross-sectional shrinkage and gamma grid 1,3,10 evaluated only on development. No fitted final comparison was authorized in this edition.",
+    "training": "A later admissible edition must fix selection, training/update dates and causal label cutoffs before releasing the outcome comparison. All signals group by date. Publication times and label readiness must precede each fit. No model or portfolio fit is requested on 2022–2025 in this edition.",
+    "execution_fee_bps_per_side": 10,
+    "access_history": "Market history for 2022–2025 was already locally available. Calendar, membership, quote coverage, nominal value anchors, and CFO/Assets were checked. Technical outcome isolation is unavailable. This edition reads no reserved portfolio outcome; it claims only a reserved retrospective benchmark for a potential later edition.",
+    "admission_reason": "No approved strict common nominal execution and money paths in M02. Nominal candidates and CFO intersection establish coverage only. The last signal executes beyond the issued window. S01 selection and broad annual risk verification remain unavailable.",
+    "inputs": {
+      "admission": {
+        "path": "research/completion/m02_admission.json",
+        "sha256": "a640017e3c911ea90d7b5ddfcf07174a8721b90ce63c13565babf9f3e4fd0a59"
+      },
+      "conditional_intersection": {
+        "path": "research/completion/m02_reserved_joint_supplement/summary.json",
+        "sha256": "9853de1b85c5c905b9091d4fb6c8e3d66bb5a572ecdf72647dc3918103fdd967"
+      }
+    },
+    "calendar_note": "January 31 2022 is the first audited signal of the proposed calendar. No admission credit for January 3 from the previous December signal."
+  },
+  "fallback": {
+    "starting_capital_usd": 100000,
+    "portfolio_scope": "Dated US equities, USD, long only, no leverage; uninvested cash earns 0; no external flows.",
+    "arms": {
+      "diagnostic": "kelly",
+      "control": "markowitz",
+      "context": [
+        "cash",
+        "equal",
+        "markowitz_quarterly"
+      ]
+    },
+    "continuous": {
+      "first_signal": "2017-03-31",
+      "first_close": "2017-04-03",
+      "last_close": "2019-04-01",
+      "development_months": 24,
+      "common_daily_marks": 503
+    },
+    "technical_2020": {
+      "first_mark": "2019-12-31",
+      "first_execution": "2020-01-02",
+      "last_mark": "2020-12-31",
+      "common_daily_marks": 254,
+      "completed_months": 11,
+      "pvh_dates": [
+        "2020-03-03",
+        "2020-03-19"
+      ],
+      "interval_inference": false
+    },
+    "ml_attribution": {
+      "control": "relative_fixed_blend",
+      "diagnostic": "relative_ml_joint",
+      "included_in_primary": false,
+      "policy": "Same conditional monthly Kelly. Replace only the centered forecast vector.",
+      "pvh_date": "2020-03-03",
+      "prediction_fit_at_utc": "2019-12-31T00:00:00+00:00",
+      "training_window_mature_months": 60,
+      "prediction_evaluation": "M04 refits the frozen S05 model specifications to next-execution Close through Close 21 sessions later, then evaluates the fixed analytical pair. The original S05 target was a calendar month.",
+      "portfolio_evaluation": "Common full technical 2020 archive and completed intervals. Report full net difference and separate forecast metrics. No prospective inference."
+    },
+    "monthly_inference": {
+      "quantity": "Pair log NAV growth on the same completed post-execution close-to-close months. Annual relative effect expm1(12 * mean paired log difference).",
+      "confidence": 0.95,
+      "replicates": 10000,
+      "seed": 1729,
+      "primary_block_months": 6,
+      "sensitivity_block_months": [
+        3,
+        12
+      ],
+      "min_annual_relative_effect": 0.005,
+      "scope": "Descriptive paired circular block percentile interval for the 24 already inspected development months. No probability claim for a different regime or reserved period.",
+      "full_cash_comparison": "Show initial-cash to terminal NAV separately. Report the opening contribution and, in 2020, the partial month at the end separately."
+    },
+    "execution": {
+      "profile": "moderate",
+      "rebalance": "M03 dated monthly decision, separately recorded quarterly control sensitivity.",
+      "historical_sessions": 253,
+      "scenario_block_sessions": 21,
+      "fixed_gamma": 3,
+      "commissions_bps_per_side": 3,
+      "max_position_fraction": 0.1,
+      "close_limit_fraction": 0.05,
+      "tape": "Conditional S04 next scheduled closing trade, separate nominal prices, whole shares, declared cash claims, modeled settlement and retained rights; unconfirmed claims do not create spendable cash.",
+      "ending": "Mark remaining positions and admitted rights; do not force liquidation.",
+      "limits": "95%/25000 USD and 99%/10000 USD are initial-capital equivalents in the annual risk analysis. The historical gate is fixed-target per signal, realized drawdown is separate and broad adaptive annual limit status is unresolved.",
+      "turnover": "Sum absolute trade notionals divided by pre-trade NAV of each batch, annualize by fixed months or technical year. Same-close post-trade NAV plus batch fees may recover pre-trade NAV when independently reconciled.",
+      "guardrail_differences_annual_turnover_pp": 25,
+      "guardrail_differences_drawdown_pp": 5,
+      "max_equity_fraction": 0.8,
+      "annual_horizon_sessions": 252,
+      "selection_paths": 768,
+      "validation_paths": 4096,
+      "selection_seed_base": 81173,
+      "validation_seed_base": 21169,
+      "settlement": "Put sale proceeds in NAV immediately and release for buying at the first recorded opening after dated settlement (T+3 in early 2017, T+2 from September 2017 and in 2020). Ex-date rights attach before that day’s trades; payable cash becomes spendable after that session’s trades.",
+      "position_caps": "Ten percent per target name and 80 percent target equity. Achieved holdings are checked separately for fills and drift."
+    },
+    "known_outcomes": "These development ledger archives and prior summaries were inspected. Broad historical 2020 metrics and the 2020 matched ML pair were inspected. Treat every reuse as retrospective technical evidence.",
+    "criteria": "Require byte-verified inputs, complete paired valuation calendar, positive NAV, independent ledger reconciliation and explicit exclusions. Use S01 delta and relative guardrails as diagnostic references only.",
+    "budget": "One aggregation of the three frozen development ledgers and one prior analytical forecast comparison. Three declared block lengths on the first window only. No new calibration or reserved portfolio calculations. Independent reexecution for verification only.",
+    "inputs": {
+      "development_ledger": {
+        "path": "research/completion/m03_long_common/holding_edition.json.gz",
+        "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd"
+      },
+      "development_acceptance": {
+        "path": "research/completion/m03_long_common/acceptance.json",
+        "sha256": "0ad6b8782d3bb2bae4459c8704a460c6a305769f0bc8540abbb7903542ec9d4c"
+      },
+      "technical_2020_ledger": {
+        "path": "research/completion/m03_wide_development/year_end.json.gz",
+        "sha256": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab"
+      },
+      "ml_ledger": {
+        "path": "research/completion/m04_kelly_pair/result.json.gz",
+        "sha256": "6f51728bc4c99b566b4ca28f73d5ffcb5c6e6c1cade8eb767e2eb7fe8e4f490f"
+      },
+      "ml_summary": {
+        "path": "research/completion/m04_kelly_pair/summary.json",
+        "sha256": "91550b7efc8d7d1d3b4ee0fa8d03d70b33bb16570cebff8f79c5b8d60525cc69"
+      },
+      "forecast_paired_metrics": {
+        "path": "research/completion/m04_forecast_pair/forecast_metrics.csv",
+        "sha256": "fda987d1d52a45da2908f2f13db06b4e6b06d42d8df75f119588d7c9535b3c66"
+      },
+      "forecast_evaluation": {
+        "path": "research/completion/m04_forecast_pair/forecast_evaluation.json",
+        "sha256": "c9406d5321cf93fce82a2a6c7216e0facb05e9ca385ed4b07fcd15563cca9bcd"
+      },
+      "forecast_protocol": {
+        "path": "research/completion/m04_forecast_pair/protocol.json",
+        "sha256": "5a4143891fadc0512b070a2a3db6f9d417a7171d98da6580196a82e9f6366a00"
+      },
+      "ml_protocol": {
+        "path": "research/completion/m04_kelly_pair/protocol.json",
+        "sha256": "dfee2b4278e8c081f3a737c821a504f1129355ef5aff90b4c1013887e2393d83"
+      },
+      "development_protocol": {
+        "path": "research/completion/m03_long_common/protocol.json",
+        "sha256": "f210355a7d2eeae09ca55a879553472f8a782d73a5f127f4c177e12b613944f4"
+      },
+      "fixed_target_gate": {
+        "path": "research/completion/wide_2020_risk_gate_protocol.json",
+        "sha256": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373"
+      },
+      "policy_annual_risk_pilot": {
+        "path": "research/completion/m05_policy_year/protocol.json",
+        "sha256": "c6b209cec6d5663dd5b6862ac77e4104ae2a8b750ec41a4995fc8dd97d4ca9bd"
+      },
+      "calendar": {
+        "path": "data/long_history/market/sessions.csv",
+        "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838"
+      },
+      "released_execution_calendar": {
+        "path": "data/release_v1/market_inputs/sessions.csv",
+        "sha256": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655"
+      },
+      "allocation_protocol": {
+        "path": "research/path_allocation/protocol.json",
+        "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91"
+      },
+      "research_question": {
+        "path": "research/stage_close/s01/README.md",
+        "sha256": "259ccd1624e017f33b7498c416342624db9c197d3ade53b53c29e5eba6c5181d"
+      },
+      "acceptance_criteria": {
+        "path": "research/acceptance_criteria.md",
+        "sha256": "ba3570ceb40681dd79c18cbc0fd2123a2216746649d873938e0da0bc14f74764"
+      }
+    }
+  },
+  "corrections": "Retain prior release and outputs. Record error, affected assumptions, prior exposure, new version and checksums. Rerun every affected arm and all relevant sensitivities. A newly admitted reserved block requires a separately frozen prospective protocol edition before releasing its comparison."
+}
