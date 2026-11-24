@@ -1,0 +1,8 @@
+{
+  "id": "H26-linear-expected-shortfall-refinement",
+  "scope": "Exploratory follow-up after the whole-lot comparison on the already examined archive anchor. Use the previous S06 design/evaluation seeds, with decisions calculated exclusively from the design paths and 4096 independent evaluations conditional on the same law.",
+  "objective": "Minimize CVaR99 of pointwise worst loss over order fill fractions, from pretrade NAV, using a linear program on continuous requested share quantities.",
+  "constraints": "Match the existing uniform 75 percent whole-lot control's exact marked notional. Respect each archived order's quantity cap and the uniform control's maximum marked position. Adverse full cash commitment cannot exceed settled cash. Design mean net terminal profit under full fills can be no lower than uniformly scaled control.",
+  "checks": "Standalone empirical CVaR matches the linear objective. Verify NAV accounting and same nominal risk, expected design net profit floor, position caps and cash. Independently score CVaR99 and mean net terminal profit. Continuous quantities are explicitly a relaxation.",
+  "inputs": "Same one 249-buy archive batch as fills/protocol.json. No fees or price assumptions changed. No reserve read."
+}

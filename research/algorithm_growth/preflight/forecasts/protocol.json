@@ -1,0 +1,19 @@
+{
+  "id": "AG-forecast-preflight-r1",
+  "date": "2026-11-24",
+  "development_only": true,
+  "reserved_outcomes_read": false,
+  "directional_variance": {
+    "books": ["Kelly S01 gamma_3 archive, 2017-03 through 2019-03", "Kelly technical 2020 primary PVH date 2020-03-19"],
+    "direction": "Signed shares times presubmitted limit, restricted to signal-admitted permanent IDs with a complete published 63-return warmup. Require at least 80 percent of original marked order notional in the retained direction. Normalize retained signed notional by its gross. The direction is frozen at the signal. Directions of submitted orders are used irrespective of whether they fill.",
+    "target": "Mean of 21 squared dot-product returns immediately after the signal close, on the published adjusted development tape, same permanent ID-to-provider ticker verified by next monthly admission at or after the mark horizon. Missing marks or identity keep the whole prospective vector unscored. Log maturity is the later of outcome release and identity witness publication. Historical data have retrospective vintage, no executable price claim.",
+    "models": "Directional EWMA with decay 0.94 over 63 prior returns, its covariance-free diagonal counterpart, and one log-variance Ridge with penalty 10. Features log directional EWMA, log ratio of its 63-session simple average to EWMA, log ratio of diagonal to directional EWMA, L1-normalized concentration, and absolute net order direction. Center and scale training features only, unpenalized intercept, Duan correction from training residuals. Minimum 12 matured dates. Train all available mature eligible rows before each scored signal.",
+    "metric": "Portfolio-variance QLIKE with floor 1e-10, lower is better. On common scored dates compare means and wins against directional EWMA. Show year counts, unscored reasons and a six-date circular bootstrap as descriptive sensitivity only if at least 12 common scored dates. No candidate advance if the gain versus directional EWMA is absent on both archives or concentrated in one date. No trade or VaR claims."
+  },
+  "refusal_probability": {
+    "book": "Equal-weight technical 2020 primary PVH date 2020-03-19",
+    "target": "An order has no matching next scheduled close fill under the archived conditional S04 rules. Match execution session and permanent ID, verify signs, integer amounts and fill limits. Record full/part/no-fill prevalence. No actual orderbook fill claim.",
+    "models": "Beta(1,1)-smoothed cumulative side prevalence versus one logistic ridge (penalty 10, unpenalized intercept). Signal-only features sale indicator, log absolute order-limit notional over signal NAV, and whether issue is absent from the official S02 admission on that signal. Use earlier chronological batches with realized labels strictly before the current signal. Minimum four earlier batches and two observations in each class to fit. Retain unmatched order rows.",
+    "metric": "One Brier and one log loss per month, equal month weight, ROC AUC is not a pass criterion. Conditional-close results are an upper threshold for further exploration, not external validation. Recover archive control refusal census exactly."
+  }
+}

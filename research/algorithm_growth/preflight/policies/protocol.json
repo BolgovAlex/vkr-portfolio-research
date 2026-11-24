@@ -1,0 +1,16 @@
+{
+  "base": "c55ca32b01fb0e96c81a85fec9a5bed4aa87d1e4",
+  "study": "H25 and H30 policy preflight",
+  "scope": "Development technical 2020 only; primary PVH 2020-03-19; no reserve outcomes read. Both cash ledgers use the existing nominal evidence and corporate-rights convention.",
+  "h25": {
+    "methods": ["kelly", "markowitz"],
+    "origins": "All twelve archived decision dates with an execution in the first 252 sessions after 2019-12-31. Keep empty, rejected and unsupported batches as separate counts.",
+    "comparison": "Original, actually submitted batches. Compare pointwise maximum of full, all purchases, all sales, and zero fills with arbitrary per-order fills. Reproduce original four corner-level VaR/ES on identical design paths. Use the same after-mark NAV denominator and adverse limits as existing gate. Compare sample VaR/ES for groups and envelope. When risk appears larger, select one fixed subset from at most four design paths and verify on separate 4096 paths. Record absence of full gate re-execution and lower/wider scope.",
+    "report": "Coverage first, then median and maximum ES95 increase and candidate loss-budget crossings under moderate; same batches repriced at the stringent terminal 99% / 10% limit separately, without changing the previously submitted orders. Exclude an incomplete batch from numerical summaries only when a key is missing dated scenarios or marks. Never report a guarantee failure as an identified fixed-subset breach."
+  },
+  "h30": {
+    "methods": ["kelly", "markowitz"],
+    "comparison": "After the same first authorized purchase batch and execution, an otherwise identical nominal account suppresses all later orders. Existing market actions, cash settlement and NAV reconstruction continue. Compare to the original rebalancing history on the common prefix and at 252 sessions only if both complete.",
+    "report": "Exact common initial orders, fills and NAV; independent accounting; first stop; terminal loss and drawdown on common dates; anchor-specific duration and decision scope. A single experienced path supplies no annual tail estimate."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Development preflight. Terminal tests use the existing 2019-12-31/2020-01-02 archived S09 all-buy batch and frozen S06 scenario sets. Drawdown uses declared synthetic cases only.",
+  "whole_lot": {
+    "control_uniform_fraction": 0.75,
+    "score": "Per one marked NAV weight score is design ES99 of max(0, one-issue return loss at signal mark + adverse unit execution cost). Lower score buys first, identifier resolves ties, allocate an integer number of shares up to archived quantities and the uniform control requested marked dollar amount. No independent paths influence orders.",
+    "relative_budget_tolerance": 0.01,
+    "primary": "Independent postfill envelope ES99 at matched requested marked notional. A positive difference of control minus candidate is provisional directional support only. Report VaR99 for both and realized ex ante marked and cash commitments."
+  },
+  "denominator": {
+    "strict_confidence": 0.99, "strict_limit": 0.1,
+    "states": ["all full", "75% whole-lot control full", "order-specific full", "same runs with unrestricted partial fills"],
+    "criterion": "Verify pre = incurred_cost/NAVpre + (1-incurred_cost/NAVpre)*post for each fixed state and confirm a fresh no-trade normalization. Compute pre- and post-trade worst envelopes separately. Count breaches and report conditional VaR decision changes at equal numerical threshold as sensitivity to mandate definitions, with no empirical claim on actual yearly probabilities."
+  },
+  "drawdown": {
+    "seed": 20261124,
+    "random_cases": 12,
+    "random_paths_per_case": 4,
+    "random_times_including_initial": 7,
+    "random_orders": "1..6",
+    "tolerance": 1e-10,
+    "counterexample": "Two independent 0.30 NAV buy orders from cash, zero fees, both start at gross 1, gross vectors (1.5,0.5) then (0.5,1.5) then (1,1).",
+    "criterion": "Max over all earlier peak and current trough pairs of the linear-fractional loss with one fixed fill vector. Verify against exhaustive binary fill subsets across generated small scenarios and compare against all, none, all buys only and all sells only. Do not call the pathwise supremum feasible causal execution on all paths."
+  }
+}
