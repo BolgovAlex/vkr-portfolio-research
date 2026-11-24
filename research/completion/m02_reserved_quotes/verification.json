@@ -1,0 +1,2764 @@
+{
+  "scope": "Coverage on fixed PIT S02 keys, no returns, no training, no strategy results",
+  "window_closes": 253,
+  "months": 48,
+  "s02_keys": 20669,
+  "full_positive_close_windows": 19107,
+  "full_windows_with_next_raw_close": 18713,
+  "strict_ledger_available_keys": 0,
+  "checks": {
+    "january_s02_and_quote_rows_match_reference": true,
+    "erase_later_quotes_and_events_preserves_signals": [
+      "2022-01-31",
+      "2024-01-31"
+    ]
+  },
+  "counts": {
+    "anchor_status": {
+      "basis_event_requires_new_anchors": 479,
+      "conditional_same_cusip_anchor": 1665,
+      "no_same_cusip_december_anchor": 5346,
+      "published_december_anchors_expired": 13179
+    },
+    "next_close_state": {
+      "archive_close_missing": 1515,
+      "basis_event_at_execution": 2,
+      "cash_terms_known_opening_holdings_only": 1,
+      "cash_terms_unconfirmed_opening_holdings_only": 7,
+      "conditional_close_cum_rights_pending_spin_off": 1,
+      "conditional_close_trade_status_unconfirmed": 1654,
+      "no_signal_nominal_candidate": 17048,
+      "scheduled_session_outside_calendar": 441
+    }
+  },
+  "assumptions": [
+    "The provider archive is retrospective and cannot establish first-publication quote vintage.",
+    "The December scale is conditional, keeps all its original anchors, and expires when the oldest is over 440 days.",
+    "A split, duplicated corporate event, or known noncash event ends the carried basis until a new release verifies it.",
+    "The ledger gate is closed because the published S04 daily paths end in 2021. Raw paths flag gaps and events only.",
+    "December 2025 next session and November 2025 holder end are right-censored by the published calendar."
+  ],
+  "input_receipts": [
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02/run.json",
+      "sha256": "c4eefc6c068028605bb978df22e7433fed63c770dd0f24e7586a5fbb19e42815",
+      "bytes": 9813
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "data/release_v1/prices/daily_panel.parquet",
+      "sha256": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+      "bytes": 80167410
+    },
+    {
+      "path": "data/release_v1/prices/source_register.csv",
+      "sha256": "65a48e438dde94ac56df31bedbf453de81c7cca22c953ed6b2d5841d98362f4a",
+      "bytes": 151767
+    },
+    {
+      "path": "data/release_v1/prices/download_manifest_future.json",
+      "sha256": "57ebbfc5e13c6af356faa8265c8760789f6862093605c83baca57d68dcad55de",
+      "bytes": 362584
+    },
+    {
+      "path": "data/release_v1/prices/retry_future.jsonl",
+      "sha256": "895f87c8ab7ec86a77c94ad04f27a4a01d3c1c49ef2de8620378745a0d462082",
+      "bytes": 3257
+    },
+    {
+      "path": "research/stage_close/s04_causal/nominal_signal_marks.parquet",
+      "sha256": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "bytes": 410518
+    },
+    {
+      "path": "research/stage_close/s02/source_manifest.json",
+      "sha256": "8dd73d31982d65b3b49a0c3bbba105375f998320198d0c65986ac50161fc7ee0",
+      "bytes": 18558
+    },
+    {
+      "path": "research/completion/january_2022/known_actions.csv",
+      "sha256": "ed69226ccb69a125ac6234f50e4854ee96fbbb5f8a744df7dbbd86054a4752c6",
+      "bytes": 1156
+    },
+    {
+      "path": "research/completion/january_2022/summary.json",
+      "sha256": "04e8e7afbf5f7ca855d1dd0074b905ec67e8313a3388d244dfbf1e4d5e6b209a",
+      "bytes": 3798
+    },
+    {
+      "path": "research/completion/january_2022/signal.csv",
+      "sha256": "3fbeccc2ab5fc195f579b90474ba833ef7d755c9960a5331e8281b13afcdf300",
+      "bytes": 245508
+    },
+    {
+      "path": "research/completion/january_2022/next_close.csv",
+      "sha256": "f0138cbfe3e0459bca08d8c682bb3ccc28d59ae4d5c14422be8a1f30340ec0c2",
+      "bytes": 40989
+    },
+    {
+      "path": "research/data_foundation/s04/protocol.json",
+      "sha256": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+      "bytes": 3029
+    },
+    {
+      "path": "research/data_foundation/s04/development_daily_paths.parquet",
+      "sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+      "bytes": 1763516
+    }
+  ],
+  "archive_receipts": [
+    {
+      "ticker": "A",
+      "basename": "future_A.json",
+      "sha256": "2780e6f64f7ca07f1dc22037476173f7019a8fc0c346cfd528bea32d7c6ac355",
+      "provider_ticker": "A"
+    },
+    {
+      "ticker": "AAL",
+      "basename": "future_AAL.json",
+      "sha256": "495793dbefef36045b8ed91b5e89fcfe2c450f24e50c1a46b1a21743e7cea870",
+      "provider_ticker": "AAL"
+    },
+    {
+      "ticker": "AAP",
+      "basename": "future_AAP.json",
+      "sha256": "07d212be1b23a55a59981ac1eeb09a8bd622345331d2cc790c3bd4898f4c7fce",
+      "provider_ticker": "AAP"
+    },
+    {
+      "ticker": "AAPL",
+      "basename": "future_AAPL.json",
+      "sha256": "0d2e20a56ee6eeff95f2b5daed5093c288ca1f91a1f8532f8858b45041a06a80",
+      "provider_ticker": "AAPL"
+    },
+    {
+      "ticker": "ABBV",
+      "basename": "future_ABBV.json",
+      "sha256": "cf4311d4f4626c834108edccc68aad6cae15af3c00fda0c542f1f7bf1028dec0",
+      "provider_ticker": "ABBV"
+    },
+    {
+      "ticker": "ABT",
+      "basename": "future_ABT.json",
+      "sha256": "d4643956941cab1de5b2ae82a0399db4635dbb0cc7a8ea200b91b01bf9ba1ab3",
+      "provider_ticker": "ABT"
+    },
+    {
+      "ticker": "ADBE",
+      "basename": "future_ADBE.json",
+      "sha256": "6ba6d2dcc6de8a08318e4fe6fc08bc664499b04b6946f68f18b4816f7ff93505",
+      "provider_ticker": "ADBE"
+    },
+    {
+      "ticker": "ADI",
+      "basename": "future_ADI.json",
+      "sha256": "5581fe59a6eb69622c2ffe187be661ab65cc6fbf7e857f2d46144e44ef6ad757",
+      "provider_ticker": "ADI"
+    },
+    {
+      "ticker": "ADM",
+      "basename": "future_ADM.json",
+      "sha256": "16b1099ab69398390b946901d31eab002c1310e8f3f947c75f5decd53ea8e7b0",
+      "provider_ticker": "ADM"
+    },
+    {
+      "ticker": "ADP",
+      "basename": "future_ADP.json",
+      "sha256": "2a55adc16ac0fdc1ea38b03ce242d497b723f892c05ed3987026b5962a70dd89",
+      "provider_ticker": "ADP"
+    },
+    {
+      "ticker": "ADSK",
+      "basename": "future_ADSK.json",
+      "sha256": "8b6d9466d6a7108952d23031ab4cdbd44b8709ccf70242970b0419296ed70d5f",
+      "provider_ticker": "ADSK"
+    },
+    {
+      "ticker": "AEE",
+      "basename": "future_AEE.json",
+      "sha256": "e72794f8fffb539390f7a107eb6e968a9c3f44c0d29f445428df17ce6408d60a",
+      "provider_ticker": "AEE"
+    },
+    {
+      "ticker": "AEP",
+      "basename": "future_AEP.json",
+      "sha256": "540c8192725cf7426258aacb257ab6f46fc41eb16a5d0132f67fb65c2899d970",
+      "provider_ticker": "AEP"
+    },
+    {
+      "ticker": "AES",
+      "basename": "future_AES.json",
+      "sha256": "84579e5c0dab8567c5ea22072f7b74f8ec32d78748b6f1b502aead3c162ec592",
+      "provider_ticker": "AES"
+    },
+    {
+      "ticker": "AFL",
+      "basename": "future_AFL.json",
+      "sha256": "65099b62b336927ce5a1ca42f7474cc2acb35dbd3de55cdb0686282257b7c076",
+      "provider_ticker": "AFL"
+    },
+    {
+      "ticker": "AIG",
+      "basename": "future_AIG.json",
+      "sha256": "ffce80f001751963bf83303a363779d25557cbb81380eb20894cfe15be7c52b9",
+      "provider_ticker": "AIG"
+    },
+    {
+      "ticker": "AIZ",
+      "basename": "future_AIZ.json",
+      "sha256": "cd818bebb11e9240c81cdee2540118453789f46e20f3d5ec5b660e44c8b38963",
+      "provider_ticker": "AIZ"
+    },
+    {
+      "ticker": "AJG",
+      "basename": "future_AJG.json",
+      "sha256": "8e59d8f96b74138364595f315981bd48a4d1ab043eb7e0d6fcc76e0c5a050097",
+      "provider_ticker": "AJG"
+    },
+    {
+      "ticker": "AKAM",
+      "basename": "future_AKAM.json",
+      "sha256": "12816ac7de9a13ec1e4bcb603e450981a94d86f6721f514b177b169d1c3ef248",
+      "provider_ticker": "AKAM"
+    },
+    {
+      "ticker": "ALB",
+      "basename": "future_ALB.json",
+      "sha256": "6c80b9c1cec76468ef5481108ac6431c5828396ab4e44d39b1eaac40344a8c0a",
+      "provider_ticker": "ALB"
+    },
+    {
+      "ticker": "ALGN",
+      "basename": "future_ALGN.json",
+      "sha256": "484d7ec679d9a0e00024b4099f5cfb33ec4b77c914cc6a71e47b161987ac8127",
+      "provider_ticker": "ALGN"
+    },
+    {
+      "ticker": "ALK",
+      "basename": "future_ALK.json",
+      "sha256": "b6546bcb7017badfc409ec5fee645bf910c21591bf2fe9290e34a4fdafec4840",
+      "provider_ticker": "ALK"
+    },
+    {
+      "ticker": "ALL",
+      "basename": "future_ALL.json",
+      "sha256": "d22719357d37f06cc867baff88484735060a59af725cdd33c64789723cf9ac51",
+      "provider_ticker": "ALL"
+    },
+    {
+      "ticker": "AMAT",
+      "basename": "future_AMAT.json",
+      "sha256": "9a45029df066334e989d5156cd8e23b508775d823b7766d00b22c54bf099f8db",
+      "provider_ticker": "AMAT"
+    },
+    {
+      "ticker": "AMD",
+      "basename": "future_AMD.json",
+      "sha256": "77346d63d6eb41d1326c7ca413ef34722e1f69b5a69dc8339ef29d3b7737c7b8",
+      "provider_ticker": "AMD"
+    },
+    {
+      "ticker": "AME",
+      "basename": "future_AME.json",
+      "sha256": "89436b3afb67da06d09adb73045b6ad3005c1899ed50a4778cf437b626cf65f9",
+      "provider_ticker": "AME"
+    },
+    {
+      "ticker": "AMGN",
+      "basename": "future_AMGN.json",
+      "sha256": "5ef344d6d2931e9854423a9eaaecc3e8ae56ceeb2b016c7929d02e48b833b635",
+      "provider_ticker": "AMGN"
+    },
+    {
+      "ticker": "AMP",
+      "basename": "future_AMP.json",
+      "sha256": "915742e86edb00fb55305a8a2bad73cd4f35ade7c417be317c6d4725f3818b2b",
+      "provider_ticker": "AMP"
+    },
+    {
+      "ticker": "AMT",
+      "basename": "future_AMT.json",
+      "sha256": "cf3d60e572769c17a46eb1eb20a8c10439c484b33cdac5dfff4932a52603cc8a",
+      "provider_ticker": "AMT"
+    },
+    {
+      "ticker": "AMZN",
+      "basename": "future_AMZN.json",
+      "sha256": "6664b8a98b0f0f58a50e5d22c7765934842d6bcc1a17cadd0d0093ca508125b8",
+      "provider_ticker": "AMZN"
+    },
+    {
+      "ticker": "ANET",
+      "basename": "future_ANET.json",
+      "sha256": "fd554b96a5ef308624e50c284fd40ed5f8c30d400188de053c416e33cb256729",
+      "provider_ticker": "ANET"
+    },
+    {
+      "ticker": "AOS",
+      "basename": "future_AOS.json",
+      "sha256": "878434b9930367c4851a2da9102deab98e71104cd7f9ef49cf39b6bce102f28c",
+      "provider_ticker": "AOS"
+    },
+    {
+      "ticker": "APA",
+      "basename": "future_APA.json",
+      "sha256": "cf90083b2d1998a876186f6433db3ec44e634c73aa0368d2547c467608670788",
+      "provider_ticker": "APA"
+    },
+    {
+      "ticker": "APD",
+      "basename": "future_APD.json",
+      "sha256": "b55ec94b16b6f0cde793ed12140db919658299a613c7adff57bf5382991f2ab5",
+      "provider_ticker": "APD"
+    },
+    {
+      "ticker": "APH",
+      "basename": "future_APH.json",
+      "sha256": "2e0de50aadd082340f243fd034addbad4ae8aed791a01f2392cd0ce3c67439f2",
+      "provider_ticker": "APH"
+    },
+    {
+      "ticker": "ARE",
+      "basename": "future_ARE.json",
+      "sha256": "f4fb653d1d76aa8fb87a8437a03386547d8b84ca32e300e9442988488b4af436",
+      "provider_ticker": "ARE"
+    },
+    {
+      "ticker": "ATO",
+      "basename": "future_ATO.json",
+      "sha256": "124e74fed8e4b216c6bdaf6d9704a39b4d1049e0b03925bd87a40874d6cbb02a",
+      "provider_ticker": "ATO"
+    },
+    {
+      "ticker": "AVGO",
+      "basename": "future_AVGO.json",
+      "sha256": "19a8850d7037e6cacbad76b85ce9f2b5e721b37df17aa589d3d66d391eb74637",
+      "provider_ticker": "AVGO"
+    },
+    {
+      "ticker": "AVY",
+      "basename": "future_AVY.json",
+      "sha256": "0b165a6ebdeb3be8a6dc31f896455e1767b5f7a054e1911f5afc7dda8f693141",
+      "provider_ticker": "AVY"
+    },
+    {
+      "ticker": "AWK",
+      "basename": "future_AWK.json",
+      "sha256": "c38787261f1a17e45e840d5e203573d59678ec6df1f67835eff93df9b8875ffe",
+      "provider_ticker": "AWK"
+    },
+    {
+      "ticker": "AXP",
+      "basename": "future_AXP.json",
+      "sha256": "c763f36d249910c903fe3de35333a7ecde1ec27c897eef27d4ad15348805dd26",
+      "provider_ticker": "AXP"
+    },
+    {
+      "ticker": "AZO",
+      "basename": "future_AZO.json",
+      "sha256": "24713ddfccd56f13980b650443fb44e4e04e3951fe38ee9ff1cb8362a064c9a1",
+      "provider_ticker": "AZO"
+    },
+    {
+      "ticker": "BA",
+      "basename": "future_BA.json",
+      "sha256": "543c3789359ad5ee831c02771291b861424a547b2c96fc5677a4e23e4e72f7b7",
+      "provider_ticker": "BA"
+    },
+    {
+      "ticker": "BAC",
+      "basename": "future_BAC.json",
+      "sha256": "235a1459ac39adbb91cd73467eb059ceab9a3f622c8d81b08bb77ce8690b1894",
+      "provider_ticker": "BAC"
+    },
+    {
+      "ticker": "BAX",
+      "basename": "future_BAX.json",
+      "sha256": "449266061036d60e588fa846887ab8ade4deef66ee5051b4778e4feaa7eabe30",
+      "provider_ticker": "BAX"
+    },
+    {
+      "ticker": "BBWI",
+      "basename": "future_BBWI.json",
+      "sha256": "0dcb1402c29defbe84d719dbe2350f60a00a8dac14a2ccf218ab1b60de955b14",
+      "provider_ticker": "BBWI"
+    },
+    {
+      "ticker": "BBY",
+      "basename": "future_BBY.json",
+      "sha256": "854a430a448ca0ac64ef7716bb966484a9c0c57bf2e7fef813158452817392d7",
+      "provider_ticker": "BBY"
+    },
+    {
+      "ticker": "BDX",
+      "basename": "future_BDX.json",
+      "sha256": "9286e83139a3f35a0aa12409c189fe719c092f0b25f9504cdca71921e2ca8753",
+      "provider_ticker": "BDX"
+    },
+    {
+      "ticker": "BEN",
+      "basename": "future_BEN.json",
+      "sha256": "6bb65442c9d9e50aa4f4a02542d3b862375388e5e06f27611cdeb2b10d53a8a8",
+      "provider_ticker": "BEN"
+    },
+    {
+      "ticker": "BIIB",
+      "basename": "future_BIIB.json",
+      "sha256": "c6030380408e3b9330b19cdc1253e5adf2dca1388409f23f9eae9ad81dbf3401",
+      "provider_ticker": "BIIB"
+    },
+    {
+      "ticker": "BIO",
+      "basename": "future_BIO.json",
+      "sha256": "dcede372d672e7303c546b189064d1896aecfd89c060dfa74134645736c2991c",
+      "provider_ticker": "BIO"
+    },
+    {
+      "ticker": "BKNG",
+      "basename": "future_BKNG.json",
+      "sha256": "7a681def34895ae96fb88d72d0115c360783f39716949d4adaa683cf0f13373a",
+      "provider_ticker": "BKNG"
+    },
+    {
+      "ticker": "BKR",
+      "basename": "future_BKR.json",
+      "sha256": "d9e19795f2e70e52296a4678e4534589e9ff846e6d812a63ccb63d6b3399be7d",
+      "provider_ticker": "BKR"
+    },
+    {
+      "ticker": "BLK",
+      "basename": "future_BLK.json",
+      "sha256": "3fae548e52f066c750e7d5d4f87c528544c413b8757c89d89c4c08750b20d7d6",
+      "provider_ticker": "BLK"
+    },
+    {
+      "ticker": "BMY",
+      "basename": "future_BMY.json",
+      "sha256": "c170d55d68ed3af559103d6674252c5308f5e379a5d9bd0ea3db2ef9bc173530",
+      "provider_ticker": "BMY"
+    },
+    {
+      "ticker": "BR",
+      "basename": "future_BR.json",
+      "sha256": "08f2e01899960e579761aa02a3332a6df76ff4cf90ce2059b4f1a00a58a8346c",
+      "provider_ticker": "BR"
+    },
+    {
+      "ticker": "BRK.B",
+      "basename": "future_BRK.B.json",
+      "sha256": "834d8d8e4f9b554c83af2fe01c1e5a995ff09f1cf7d86453ad0164f741435476",
+      "provider_ticker": "BRK-B"
+    },
+    {
+      "ticker": "BRO",
+      "basename": "future_BRO.json",
+      "sha256": "e10990fed96d1fe4fc700f828bc3049d021c244e3938567371293e9839ce5b44",
+      "provider_ticker": "BRO"
+    },
+    {
+      "ticker": "BSX",
+      "basename": "future_BSX.json",
+      "sha256": "3de00243a6f9136560c07044f424450406300a527a9c516e4480cfa53d600ae2",
+      "provider_ticker": "BSX"
+    },
+    {
+      "ticker": "BWA",
+      "basename": "future_BWA.json",
+      "sha256": "6b10d0f760f8071b605e055a9fafb7e2715bf7426cc3b389cb0ddfcd31a37e0e",
+      "provider_ticker": "BWA"
+    },
+    {
+      "ticker": "BXP",
+      "basename": "future_BXP.json",
+      "sha256": "415371d75adfd99f2805c793d384fc35b13d5ec0b2f36fee0ba00d034588b609",
+      "provider_ticker": "BXP"
+    },
+    {
+      "ticker": "C",
+      "basename": "future_C.json",
+      "sha256": "1b31b13e5636b0a3d399ce0c09cd69bd3cd1616d028471de948600c7a2cc5497",
+      "provider_ticker": "C"
+    },
+    {
+      "ticker": "CAG",
+      "basename": "future_CAG.json",
+      "sha256": "fc5bddccff8ad781413082565be241d6dc45832978279885a9a634432b979e44",
+      "provider_ticker": "CAG"
+    },
+    {
+      "ticker": "CAH",
+      "basename": "future_CAH.json",
+      "sha256": "bd31a359540d7b3a26f355ee12bb8ace0eb8660816e952ba56037d9a2ccdbf65",
+      "provider_ticker": "CAH"
+    },
+    {
+      "ticker": "CARR",
+      "basename": "future_CARR.json",
+      "sha256": "865122c3ad4636b41e95aec7f88a0dcac51f03ce3e1139f65f974199c6f3a92e",
+      "provider_ticker": "CARR"
+    },
+    {
+      "ticker": "CAT",
+      "basename": "future_CAT.json",
+      "sha256": "a61c67a84a94166865b703f011e795f3786e4549c6b41254cd1cb64a72364d8d",
+      "provider_ticker": "CAT"
+    },
+    {
+      "ticker": "CBOE",
+      "basename": "future_CBOE.json",
+      "sha256": "b63958ff65dd5a1465dd4d010087e4fd1deb645b08fe17abf57199ae62339f54",
+      "provider_ticker": "CBOE"
+    },
+    {
+      "ticker": "CBRE",
+      "basename": "future_CBRE.json",
+      "sha256": "440bd3d1de00d300fa33669fea9309d5a0d4556a2bbe1378ec81f2929dfcbe21",
+      "provider_ticker": "CBRE"
+    },
+    {
+      "ticker": "CCI",
+      "basename": "future_CCI.json",
+      "sha256": "672828e9491b576b66e30db8105219d8580a4953c6e2c365ff5ca363bb60b779",
+      "provider_ticker": "CCI"
+    },
+    {
+      "ticker": "CCL",
+      "basename": "future_CCL.json",
+      "sha256": "484f4b1c01294993f7a3a43f99e0f0bb8d27bce83611b3f2c04a516bdc60899b",
+      "provider_ticker": "CCL"
+    },
+    {
+      "ticker": "CDNS",
+      "basename": "future_CDNS.json",
+      "sha256": "a7aadbe06d81f0772f2d94ba652832a6765b79ddbcefa791e5a81ef6f802003d",
+      "provider_ticker": "CDNS"
+    },
+    {
+      "ticker": "CDW",
+      "basename": "future_CDW.json",
+      "sha256": "9ac2769d914cb20441fd4941755d474d633fad0a47f65967e2330bf754a91a48",
+      "provider_ticker": "CDW"
+    },
+    {
+      "ticker": "CE",
+      "basename": "future_CE.json",
+      "sha256": "ffba1fef276861b77ef67f744d42cb72a978ed5073dd39c343272805944afcad",
+      "provider_ticker": "CE"
+    },
+    {
+      "ticker": "CF",
+      "basename": "future_CF.json",
+      "sha256": "b18b3f02226900a4c085d755bff23f581cc04158d2f7bdd53efef90b62c8e2fa",
+      "provider_ticker": "CF"
+    },
+    {
+      "ticker": "CFG",
+      "basename": "future_CFG.json",
+      "sha256": "3c2fad3817ba4e8d27c38b280d1253484d52bb6661957ecf8a2b27a2a57a6200",
+      "provider_ticker": "CFG"
+    },
+    {
+      "ticker": "CHD",
+      "basename": "future_CHD.json",
+      "sha256": "08bc8db1917cf102e2741d08894662ed99d15c8e13a13d82517b9527f44ec0fb",
+      "provider_ticker": "CHD"
+    },
+    {
+      "ticker": "CHRW",
+      "basename": "future_CHRW.json",
+      "sha256": "a279b9c8c05023be565ade7b8bc8f881c4bdbd4cfff1cb1983cf7a20c75e6bae",
+      "provider_ticker": "CHRW"
+    },
+    {
+      "ticker": "CHTR",
+      "basename": "future_CHTR.json",
+      "sha256": "09416b8aec9cbc0225ca78b9c63d1abb7407f81767071d995f2ffb3400a95877",
+      "provider_ticker": "CHTR"
+    },
+    {
+      "ticker": "CI",
+      "basename": "future_CI.json",
+      "sha256": "138bd13293f1e30146f7e21616180fa8d6585b27f768a1c30d185910ace5ee11",
+      "provider_ticker": "CI"
+    },
+    {
+      "ticker": "CINF",
+      "basename": "future_CINF.json",
+      "sha256": "64d322694ca3504b31df35c2f0354d2bd82f6b28a53297bc16de2366a60ecd29",
+      "provider_ticker": "CINF"
+    },
+    {
+      "ticker": "CL",
+      "basename": "future_CL.json",
+      "sha256": "f6930d837c842ec478cc86e5de952324456dd5e6b6ac3d0d6a3c80bf564fc096",
+      "provider_ticker": "CL"
+    },
+    {
+      "ticker": "CLX",
+      "basename": "future_CLX.json",
+      "sha256": "69a68e92b4b6c326625e71519fbdd69cceb0da24b10383b43c9d9e411760c537",
+      "provider_ticker": "CLX"
+    },
+    {
+      "ticker": "CMCSA",
+      "basename": "future_CMCSA.json",
+      "sha256": "f005d2a4a5c8199df7fd6dbb48176b119e48339f5f736096586e06208b69883a",
+      "provider_ticker": "CMCSA"
+    },
+    {
+      "ticker": "CME",
+      "basename": "future_CME.json",
+      "sha256": "adb1342d5600c6b161ada8d4a90a3c4ad02e844a4f46816f4094e641656d501a",
+      "provider_ticker": "CME"
+    },
+    {
+      "ticker": "CMG",
+      "basename": "future_CMG.json",
+      "sha256": "56ba574e0e4568606f6bf96c022c66e101c9a9d8ce13f005b0f7064224f52fcc",
+      "provider_ticker": "CMG"
+    },
+    {
+      "ticker": "CMI",
+      "basename": "future_CMI.json",
+      "sha256": "fc9950cca7ebc9f1b99128319e3b3aa257aa8d88be04604a90f659b02f07e9ac",
+      "provider_ticker": "CMI"
+    },
+    {
+      "ticker": "CMS",
+      "basename": "future_CMS.json",
+      "sha256": "5fcafe873606df50294396f6d9614fc82614f3e5b7728770b9ce1d475a3212e9",
+      "provider_ticker": "CMS"
+    },
+    {
+      "ticker": "CNC",
+      "basename": "future_CNC.json",
+      "sha256": "08bc7b39a10da016b09caec17a72bdb2218f6e93ee3ac63bd70efdd5ec0c7622",
+      "provider_ticker": "CNC"
+    },
+    {
+      "ticker": "CNP",
+      "basename": "future_CNP.json",
+      "sha256": "5e9fe908dcd265b8c86f1c856b0bd2608e52d4b2ec601b03818e25b1a6d784fc",
+      "provider_ticker": "CNP"
+    },
+    {
+      "ticker": "COF",
+      "basename": "future_COF.json",
+      "sha256": "9e48af7ac2980ca2f2f9439261754a064ab5bb09fff0681b714fc8229c0c2728",
+      "provider_ticker": "COF"
+    },
+    {
+      "ticker": "COO",
+      "basename": "future_COO.json",
+      "sha256": "402c03e9b866441c882ccb57c3e87e5bbff6cd3c2a134e8559dbe2af5300ac1c",
+      "provider_ticker": "COO"
+    },
+    {
+      "ticker": "COP",
+      "basename": "future_COP.json",
+      "sha256": "bb98f91ad14b1539802738110f7c8702ea0c35452259e680270d2aedff707616",
+      "provider_ticker": "COP"
+    },
+    {
+      "ticker": "COST",
+      "basename": "future_COST.json",
+      "sha256": "9dcd2b8fcb535d370f75708543254f733e371fe4d4824d8d6b686a6ef00f03e8",
+      "provider_ticker": "COST"
+    },
+    {
+      "ticker": "CPB",
+      "basename": "future_CPB.json",
+      "sha256": "58a055f16a83ef1631b897d756e48e32cab4dfe6ef15efa8b987a5d0fca44a60",
+      "provider_ticker": "CPB"
+    },
+    {
+      "ticker": "CPRT",
+      "basename": "future_CPRT.json",
+      "sha256": "1ce5beb274a306a14827c5901ed50aba8c98248c41da08c8fdee8b2a3f064503",
+      "provider_ticker": "CPRT"
+    },
+    {
+      "ticker": "CRL",
+      "basename": "future_CRL.json",
+      "sha256": "076a59ca7f02130e4e6607c95d18a7a3434c834e7c48a869b16c1b710abe8598",
+      "provider_ticker": "CRL"
+    },
+    {
+      "ticker": "CRM",
+      "basename": "future_CRM.json",
+      "sha256": "3f776a1811096ab1abdd101442c67b3c55a27bc38c507615324bea0ab7c0a5b2",
+      "provider_ticker": "CRM"
+    },
+    {
+      "ticker": "CSCO",
+      "basename": "future_CSCO.json",
+      "sha256": "4d90b2b154315ee5f62b0815e8236a21d7cc2709e1dd4ca788ee7a55417242c4",
+      "provider_ticker": "CSCO"
+    },
+    {
+      "ticker": "CSX",
+      "basename": "future_CSX.json",
+      "sha256": "1a105672963617374efd69c3c278f0d46e37cbb87094f935e2d4fcfd678189ba",
+      "provider_ticker": "CSX"
+    },
+    {
+      "ticker": "CTAS",
+      "basename": "future_CTAS.json",
+      "sha256": "ecb854a58fd5f0f9341dc74fc30bb3d3a98243dab9b7beaed9fb32e7036c34cd",
+      "provider_ticker": "CTAS"
+    },
+    {
+      "ticker": "CTSH",
+      "basename": "future_CTSH.json",
+      "sha256": "ee3406c7335d2075a7dd4b7a9ae618c477f5b8cb3c881dc2c0872d3ff411e2df",
+      "provider_ticker": "CTSH"
+    },
+    {
+      "ticker": "CTVA",
+      "basename": "future_CTVA.json",
+      "sha256": "a99860f7452214beacc36ca2b3ebc000abfe21a1a2c2ac4688ca994053d6af64",
+      "provider_ticker": "CTVA"
+    },
+    {
+      "ticker": "CVS",
+      "basename": "future_CVS.json",
+      "sha256": "0346d7fb7dfe60b088c4b0f228507f1a22fd28cad50092a4d3c01d83f472b2f9",
+      "provider_ticker": "CVS"
+    },
+    {
+      "ticker": "CVX",
+      "basename": "future_CVX.json",
+      "sha256": "ec6a8e524bc8cbaad9edfc85ea034c6c1f79f1a80d82c4e65f559e222823e7e0",
+      "provider_ticker": "CVX"
+    },
+    {
+      "ticker": "CZR",
+      "basename": "future_CZR.json",
+      "sha256": "03f4f1dd962b779c621538b8bce4ab8a3e350ce39ed5bd2c64d7b54a8b5799ba",
+      "provider_ticker": "CZR"
+    },
+    {
+      "ticker": "D",
+      "basename": "future_D.json",
+      "sha256": "8a1ef356f28edeccd49c2ae9aa0a13c57f1e3e77eecbda641e4ce8fd18e388e4",
+      "provider_ticker": "D"
+    },
+    {
+      "ticker": "DAL",
+      "basename": "future_DAL.json",
+      "sha256": "eb2eca8026d5edeed92f3c6a525d51fd3ff02baeeebb940295a7dd5d999c7699",
+      "provider_ticker": "DAL"
+    },
+    {
+      "ticker": "DD",
+      "basename": "future_DD.json",
+      "sha256": "c70af0fe321434caa54b3efc26d1d12850116f84eb215e31fc1165b396b8c632",
+      "provider_ticker": "DD"
+    },
+    {
+      "ticker": "DE",
+      "basename": "future_DE.json",
+      "sha256": "557a307fc17955b1e970f4947d63877987aea92fba7b469783e83462c6137fef",
+      "provider_ticker": "DE"
+    },
+    {
+      "ticker": "DELL",
+      "basename": "future_DELL.json",
+      "sha256": "edeaaf22fd194ccc3e7ff4cee6978c8e4eb7b85b1681a55163d7fea44b7091dc",
+      "provider_ticker": "DELL"
+    },
+    {
+      "ticker": "DG",
+      "basename": "future_DG.json",
+      "sha256": "b9ede37663c0d5333a9260cf8b877c1296c89df387824bf0a1125d4c8037c478",
+      "provider_ticker": "DG"
+    },
+    {
+      "ticker": "DGX",
+      "basename": "future_DGX.json",
+      "sha256": "241679fb56c3eb0bbe5c08a73ac0aa57921d94bd043646fe97f81ff5fdf416a9",
+      "provider_ticker": "DGX"
+    },
+    {
+      "ticker": "DHI",
+      "basename": "future_DHI.json",
+      "sha256": "1fe841e1d244e72ad6375073c4cf3e57873db139d75bd85db8299859e4ce86ff",
+      "provider_ticker": "DHI"
+    },
+    {
+      "ticker": "DHR",
+      "basename": "future_DHR.json",
+      "sha256": "205e808a0dbaa36ee1a1849741a155d05cee9d243a20913007d7271143b60b4d",
+      "provider_ticker": "DHR"
+    },
+    {
+      "ticker": "DIS",
+      "basename": "future_DIS.json",
+      "sha256": "997e335594ade8fc34a043b3db4ef1908717b3fe4af29d1e46dbf55ee9757043",
+      "provider_ticker": "DIS"
+    },
+    {
+      "ticker": "DLR",
+      "basename": "future_DLR.json",
+      "sha256": "a363a866e8b5533a15b2befb22b5d268a1ba522785691c6e70ccad8296535180",
+      "provider_ticker": "DLR"
+    },
+    {
+      "ticker": "DLTR",
+      "basename": "future_DLTR.json",
+      "sha256": "afbcd4f0c05a7e59efa998aa48338c875cf233c15a7836d7478eb32943a129d7",
+      "provider_ticker": "DLTR"
+    },
+    {
+      "ticker": "DOV",
+      "basename": "future_DOV.json",
+      "sha256": "9151a34f3defce3bfa2a0924224bfbdb3eadf2bccd28e3412de18a67d4ca11a7",
+      "provider_ticker": "DOV"
+    },
+    {
+      "ticker": "DOW",
+      "basename": "future_DOW.json",
+      "sha256": "461801664f9d0c008da04ab17285c2c59a4171a0970e220f9dfbe7460894986b",
+      "provider_ticker": "DOW"
+    },
+    {
+      "ticker": "DPZ",
+      "basename": "future_DPZ.json",
+      "sha256": "2cf41be815a41a58b54f8c48b9c6a913acc86fd737b72a1dc6eb951e4de5ed7e",
+      "provider_ticker": "DPZ"
+    },
+    {
+      "ticker": "DRI",
+      "basename": "future_DRI.json",
+      "sha256": "9e8286b22351d2e24316031615e912e4252869e01274d3ae090477385068c57d",
+      "provider_ticker": "DRI"
+    },
+    {
+      "ticker": "DTE",
+      "basename": "future_DTE.json",
+      "sha256": "fad2db377c337f09125709fa1c176e51e8f020ef26a1af4e973f628b6b29d8d2",
+      "provider_ticker": "DTE"
+    },
+    {
+      "ticker": "DUK",
+      "basename": "future_DUK.json",
+      "sha256": "25fba7d92740df08d739b584a27c8f92c4b40ec15ebb95006bca935691bfbd2e",
+      "provider_ticker": "DUK"
+    },
+    {
+      "ticker": "DVA",
+      "basename": "future_DVA.json",
+      "sha256": "60129bf428136da142b8de60e82721f355322cdc9241b6edb622a2fc66e950af",
+      "provider_ticker": "DVA"
+    },
+    {
+      "ticker": "DVN",
+      "basename": "future_DVN.json",
+      "sha256": "cbafaf23d9367b67184683198e60181141777df1ceaf8f2f52910b30536e867e",
+      "provider_ticker": "DVN"
+    },
+    {
+      "ticker": "DXC",
+      "basename": "future_DXC.json",
+      "sha256": "a9eb28b894e89085afb945c5b5004d95f0651cb00f04c4d46d487128fbb81126",
+      "provider_ticker": "DXC"
+    },
+    {
+      "ticker": "DXCM",
+      "basename": "future_DXCM.json",
+      "sha256": "5f92f22fe34dad6261aee330826e400d53f7704cf3b91537c782a30a5f744742",
+      "provider_ticker": "DXCM"
+    },
+    {
+      "ticker": "EBAY",
+      "basename": "future_EBAY.json",
+      "sha256": "4ecc0d6785a67d231f65cb6cf3dd565477301a8c20a6e7e94b78b7b151b0fc39",
+      "provider_ticker": "EBAY"
+    },
+    {
+      "ticker": "ECL",
+      "basename": "future_ECL.json",
+      "sha256": "cddae43c4094257fb05c795beacda265b37fe4ea093d7dc65ed07b43d7e7d263",
+      "provider_ticker": "ECL"
+    },
+    {
+      "ticker": "ED",
+      "basename": "future_ED.json",
+      "sha256": "0cdc4bb2c5aab383c7f2ee23ebad14df1310510635f1f1b5efdd2cda78c4a4a3",
+      "provider_ticker": "ED"
+    },
+    {
+      "ticker": "EFX",
+      "basename": "future_EFX.json",
+      "sha256": "d16b3c6e9c34cc4ce7b1740d62086caada9e37600dc7abc44c7be0eb1b35a030",
+      "provider_ticker": "EFX"
+    },
+    {
+      "ticker": "EIX",
+      "basename": "future_EIX.json",
+      "sha256": "a882e55d2540ea4eb6307a965f3ca79597d433ec5e70582b00f5bcd7e1bbd4d4",
+      "provider_ticker": "EIX"
+    },
+    {
+      "ticker": "EL",
+      "basename": "future_EL.json",
+      "sha256": "f045dfbdcbeb71a7a3515f20949747752cf666182bc1d4424c407f5d07b38454",
+      "provider_ticker": "EL"
+    },
+    {
+      "ticker": "EMN",
+      "basename": "future_EMN.json",
+      "sha256": "5c79e197f54904b356551377ab6309181a7b4a774071e5d1ca7f90b4df5e8250",
+      "provider_ticker": "EMN"
+    },
+    {
+      "ticker": "EMR",
+      "basename": "future_EMR.json",
+      "sha256": "8d87fc06eb600c4379de3d048214405a465897a5dc9fee012357b18a6e8a9bb2",
+      "provider_ticker": "EMR"
+    },
+    {
+      "ticker": "ENPH",
+      "basename": "future_ENPH.json",
+      "sha256": "d2f2ac1c913cc9c26adfbdf11264990ed82fb4e300a7d012383a7e2049311775",
+      "provider_ticker": "ENPH"
+    },
+    {
+      "ticker": "EOG",
+      "basename": "future_EOG.json",
+      "sha256": "3b32e93df98dfe4890c80fbb35235ef78dc193a2659768d0f3fbd67676eff089",
+      "provider_ticker": "EOG"
+    },
+    {
+      "ticker": "EPAM",
+      "basename": "future_EPAM.json",
+      "sha256": "26755d8e7e0fd9a7ecdf108cc9128a32e7e2fe9ad8f84f31481479f86609942e",
+      "provider_ticker": "EPAM"
+    },
+    {
+      "ticker": "EQIX",
+      "basename": "future_EQIX.json",
+      "sha256": "f00c2b9d1279b9923e4069930f8cd9fe3c33f5ccda1e039e60a38dcc0e88978e",
+      "provider_ticker": "EQIX"
+    },
+    {
+      "ticker": "EQT",
+      "basename": "future_EQT.json",
+      "sha256": "e8c073a2219baec0e42a587d01c5fece2cfae19fb1aa7c32500042f3121b0cca",
+      "provider_ticker": "EQT"
+    },
+    {
+      "ticker": "ES",
+      "basename": "future_ES.json",
+      "sha256": "eb7f5f1c812dbdbd72fb52974902732a1b2cedc1c7a9cf18f0da8018363b7603",
+      "provider_ticker": "ES"
+    },
+    {
+      "ticker": "ESS",
+      "basename": "future_ESS.json",
+      "sha256": "bf2ec25bb572190a7b94b8bd3daf5c1a1f60e4f34febe7e4496361edc0a019d3",
+      "provider_ticker": "ESS"
+    },
+    {
+      "ticker": "ETR",
+      "basename": "future_ETR.json",
+      "sha256": "a9204130497dd86290a0ee81b1bca3597e14247168aab3e80ddc0b91a01b760e",
+      "provider_ticker": "ETR"
+    },
+    {
+      "ticker": "ETSY",
+      "basename": "future_ETSY.json",
+      "sha256": "e7c19a92ed46231e768c36199fd90a86a24379aa54c14404a5a9c9902d7b07e1",
+      "provider_ticker": "ETSY"
+    },
+    {
+      "ticker": "EVRG",
+      "basename": "future_EVRG.json",
+      "sha256": "115d1a176b857255f74581d7a8ef492a0f72436128433303e7170ce9399b417d",
+      "provider_ticker": "EVRG"
+    },
+    {
+      "ticker": "EW",
+      "basename": "future_EW.json",
+      "sha256": "7aae1e5739205ae8cf6d1f803b1d6cc4fde7d9d58815618c4a01a67be05f9796",
+      "provider_ticker": "EW"
+    },
+    {
+      "ticker": "EXC",
+      "basename": "future_EXC.json",
+      "sha256": "a6642b7c76cd3327e2c5a8c9c4e149da43143cbf94959043edf2041e7b65d63b",
+      "provider_ticker": "EXC"
+    },
+    {
+      "ticker": "EXPD",
+      "basename": "future_EXPD.json",
+      "sha256": "e1b915cede6c4648d1349b2dbce7f3ca5cb129524c5dae8dc97b61ba7dc28735",
+      "provider_ticker": "EXPD"
+    },
+    {
+      "ticker": "EXPE",
+      "basename": "future_EXPE.json",
+      "sha256": "cd881f58231b362a14e41fad1b8cef1fc4704922ee492302e980df732ee68cdd",
+      "provider_ticker": "EXPE"
+    },
+    {
+      "ticker": "EXR",
+      "basename": "future_EXR.json",
+      "sha256": "f2621aabe972fd7adeeb616c7346b061ff8e17f9025f39cd9109ff34e29a3ff9",
+      "provider_ticker": "EXR"
+    },
+    {
+      "ticker": "F",
+      "basename": "future_F.json",
+      "sha256": "7689202bb8ed43f258a1c1779d5ebf04235ccd7ee0d2ac0e4f857c779990be2f",
+      "provider_ticker": "F"
+    },
+    {
+      "ticker": "FANG",
+      "basename": "future_FANG.json",
+      "sha256": "e7cf8fa1ddd0237061604500068a18f7e7a63ae67a29d5077540eebed19eb644",
+      "provider_ticker": "FANG"
+    },
+    {
+      "ticker": "FAST",
+      "basename": "future_FAST.json",
+      "sha256": "5f80dd32c6665a0befa71befd1cc6449430ba62b5c1aa8626c044bd239fc302f",
+      "provider_ticker": "FAST"
+    },
+    {
+      "ticker": "FCX",
+      "basename": "future_FCX.json",
+      "sha256": "a3ca21c20545528c3926ac9c3617e2e8848957a9e63c6945451012210c84dd8c",
+      "provider_ticker": "FCX"
+    },
+    {
+      "ticker": "FDS",
+      "basename": "future_FDS.json",
+      "sha256": "ccef3f7fac405fe7830f15290f08692614409707fad22bedd86aff3d303ab173",
+      "provider_ticker": "FDS"
+    },
+    {
+      "ticker": "FDX",
+      "basename": "future_FDX.json",
+      "sha256": "e4872d947d7c5e48e9d3785eb409da60eb0ad1d6aa691a1ef8722fb36d92b5e5",
+      "provider_ticker": "FDX"
+    },
+    {
+      "ticker": "FE",
+      "basename": "future_FE.json",
+      "sha256": "1e61d36cf753a543704d4822bc704adc33fe7a0e4175e53c5701ad4eb9cb1bad",
+      "provider_ticker": "FE"
+    },
+    {
+      "ticker": "FFIV",
+      "basename": "future_FFIV.json",
+      "sha256": "5a474ecb7023c1aded52acde9bde07ec20b321a4efe0f9a19f380d4eb185bd4d",
+      "provider_ticker": "FFIV"
+    },
+    {
+      "ticker": "FIS",
+      "basename": "future_FIS.json",
+      "sha256": "fb0d1f47b32181115e4411595634d43c408b76a583a54430bee797d00023a9fb",
+      "provider_ticker": "FIS"
+    },
+    {
+      "ticker": "FISV",
+      "basename": "future_FISV.json",
+      "sha256": "c3313192e676fda6308de346d8daa63720eead3e6b41c874105448ca2c018b00",
+      "provider_ticker": "FISV"
+    },
+    {
+      "ticker": "FITB",
+      "basename": "future_FITB.json",
+      "sha256": "e938cec24e50cb3863b21433eca8eca51fee5a5bcac3c5ad15ebcac55419bb0c",
+      "provider_ticker": "FITB"
+    },
+    {
+      "ticker": "FMC",
+      "basename": "future_FMC.json",
+      "sha256": "5f2ad4163ba4b81461dde6e3c59f8dea04ba0516eb785b20ed800248a2f2b851",
+      "provider_ticker": "FMC"
+    },
+    {
+      "ticker": "FOX",
+      "basename": "future_FOX.json",
+      "sha256": "b99f5e5c40f76077effce11f320decb4ada23b636cfcac9f01a36099e9dd9603",
+      "provider_ticker": "FOX"
+    },
+    {
+      "ticker": "FOXA",
+      "basename": "future_FOXA.json",
+      "sha256": "cf8c4e71abcd40239f9c6e05d890dfddb6851be9608dc017c09a4655bbf85308",
+      "provider_ticker": "FOXA"
+    },
+    {
+      "ticker": "FRT",
+      "basename": "future_FRT.json",
+      "sha256": "ee4659b20090ead22e37eea15a95fa8eed42508feefd558f02171a111727a057",
+      "provider_ticker": "FRT"
+    },
+    {
+      "ticker": "FSLR",
+      "basename": "future_FSLR.json",
+      "sha256": "0dd1dd46394a1a9e3cdd5506ae96a2f400fd61303ce4ee077c5464d8c5a774cf",
+      "provider_ticker": "FSLR"
+    },
+    {
+      "ticker": "FTNT",
+      "basename": "future_FTNT.json",
+      "sha256": "768800c198ee1680b2dd0f623c7a84672685cc82075055fa9bda595f4320d975",
+      "provider_ticker": "FTNT"
+    },
+    {
+      "ticker": "FTV",
+      "basename": "future_FTV.json",
+      "sha256": "ff1d6f42d745df09816bd3a3070293236324c66d2b615e8e9477bb37a2bc32e6",
+      "provider_ticker": "FTV"
+    },
+    {
+      "ticker": "GD",
+      "basename": "future_GD.json",
+      "sha256": "bf69e9f33f10f52e2779d5239bcf402d107bb94fbd8d4639b544bac8aded4b56",
+      "provider_ticker": "GD"
+    },
+    {
+      "ticker": "GE",
+      "basename": "future_GE.json",
+      "sha256": "050e410785dca9bb9749132197d247b6e4d4488e5741b66fba130f68e796ad9d",
+      "provider_ticker": "GE"
+    },
+    {
+      "ticker": "GILD",
+      "basename": "future_GILD.json",
+      "sha256": "fc0ee9b8cfef9fbccb18b1613394797a800db1ad4bfbacdfc4b79cf99465bdda",
+      "provider_ticker": "GILD"
+    },
+    {
+      "ticker": "GIS",
+      "basename": "future_GIS.json",
+      "sha256": "0df43d32e279e5548daac66a8f4a4b20e0a69b18addf64840e040b4c795dca6d",
+      "provider_ticker": "GIS"
+    },
+    {
+      "ticker": "GL",
+      "basename": "future_GL.json",
+      "sha256": "2fa5d94959b81316c2ff67060f662cc434af88ee4d2a2c6704f10e1684796442",
+      "provider_ticker": "GL"
+    },
+    {
+      "ticker": "GLW",
+      "basename": "future_GLW.json",
+      "sha256": "2bdd0008a109cf4679930071c7f21b0133fd6afbd2ccd2c8c9c8cf260adc648f",
+      "provider_ticker": "GLW"
+    },
+    {
+      "ticker": "GM",
+      "basename": "future_GM.json",
+      "sha256": "6f076b31a767f3e944b78bf8a2727a57c12ac5804e389867d30dc3a9fc9ef101",
+      "provider_ticker": "GM"
+    },
+    {
+      "ticker": "GNRC",
+      "basename": "future_GNRC.json",
+      "sha256": "6de1290940e4bc169e649eb3ab1dc296661f34a73b01ed6947393fd15f9ccb57",
+      "provider_ticker": "GNRC"
+    },
+    {
+      "ticker": "GOOG",
+      "basename": "future_GOOG.json",
+      "sha256": "8e69621805981827e4125f7cd380938e164f65139bca7b4b41eefe236ee6421f",
+      "provider_ticker": "GOOG"
+    },
+    {
+      "ticker": "GOOGL",
+      "basename": "future_GOOGL.json",
+      "sha256": "92ce7fed9b10b17cb83e96da656bc7090f0fbef7777d5d3e9ff746cd483cb7e9",
+      "provider_ticker": "GOOGL"
+    },
+    {
+      "ticker": "GPC",
+      "basename": "future_GPC.json",
+      "sha256": "32996a2d4bb9eb272c4b347a7ff9f2bfd902cc44679e857faedbb98ef9babe9f",
+      "provider_ticker": "GPC"
+    },
+    {
+      "ticker": "GPN",
+      "basename": "future_GPN.json",
+      "sha256": "234940a43f5e19ab149affe69965acde31e31a46c024c4453e35fd893ac07958",
+      "provider_ticker": "GPN"
+    },
+    {
+      "ticker": "GS",
+      "basename": "future_GS.json",
+      "sha256": "fd97b280a9b9a1fb69930d4419043b18de2e417dd461b4be2dfb43d7f6523b3b",
+      "provider_ticker": "GS"
+    },
+    {
+      "ticker": "GWW",
+      "basename": "future_GWW.json",
+      "sha256": "32bbfeb6942245e7e4a5b905e88aa87982b2981425eef06248ea34ccf6fdaecf",
+      "provider_ticker": "GWW"
+    },
+    {
+      "ticker": "HAL",
+      "basename": "future_HAL.json",
+      "sha256": "a0be6df087603105dd705e9791e87bb1342e3defc01846b4b751dd1d0c1fea57",
+      "provider_ticker": "HAL"
+    },
+    {
+      "ticker": "HAS",
+      "basename": "future_HAS.json",
+      "sha256": "449945eec77b848a7da1589a9e6e0f2396935f587d70f772885d8779e08f099b",
+      "provider_ticker": "HAS"
+    },
+    {
+      "ticker": "HBAN",
+      "basename": "future_HBAN.json",
+      "sha256": "6cdb1c5f654fbecfaecda9a52e5cfffe38e1ba96eee0bcd7a98bc4d5f09d3b4b",
+      "provider_ticker": "HBAN"
+    },
+    {
+      "ticker": "HCA",
+      "basename": "future_HCA.json",
+      "sha256": "d8d682097b9e34f59f734e9e1792eb3d6a7d60902e0fd042d66e3377677d1aea",
+      "provider_ticker": "HCA"
+    },
+    {
+      "ticker": "HD",
+      "basename": "future_HD.json",
+      "sha256": "cd96756a87ce1ea6805f28bb2f84e3572f7acae675bc09c7ff86e9a4db21944a",
+      "provider_ticker": "HD"
+    },
+    {
+      "ticker": "HIG",
+      "basename": "future_HIG.json",
+      "sha256": "5a1257eb8d2512fca456650b52d9dc72810192dd127cfe054aaeb28674738076",
+      "provider_ticker": "HIG"
+    },
+    {
+      "ticker": "HII",
+      "basename": "future_HII.json",
+      "sha256": "8da69251f48c92d8b914294f7dac448f64b634c457f04e5c0dc35dedda842314",
+      "provider_ticker": "HII"
+    },
+    {
+      "ticker": "HLT",
+      "basename": "future_HLT.json",
+      "sha256": "4fdd051d75cc0fbd7739206e86bbeb7228b540d9d1d90e41ed84e7f72140f9f5",
+      "provider_ticker": "HLT"
+    },
+    {
+      "ticker": "HON",
+      "basename": "future_HON.json",
+      "sha256": "4c88d1100109df54a5c33d622481bb25c48a28c1b31a90c0d174ea1ceddffffc",
+      "provider_ticker": "HON"
+    },
+    {
+      "ticker": "HPE",
+      "basename": "future_HPE.json",
+      "sha256": "910c74ee02eaf8ed8d6f1c5683275db385fbbf7fa748cf5efd00213add84ab30",
+      "provider_ticker": "HPE"
+    },
+    {
+      "ticker": "HPQ",
+      "basename": "future_HPQ.json",
+      "sha256": "8331d76835c0295054fba73f36e9cbea82748d03368748351775a0cd244434a8",
+      "provider_ticker": "HPQ"
+    },
+    {
+      "ticker": "HRL",
+      "basename": "future_HRL.json",
+      "sha256": "7e5d7405d61bf4e675c23d28eb67563302dd2f90b30aa1dd32602a712703d0c4",
+      "provider_ticker": "HRL"
+    },
+    {
+      "ticker": "HSIC",
+      "basename": "future_HSIC.json",
+      "sha256": "e96222e76ae8f92a55aeff620405df0763327be0f2049f62f6c623288ba702f8",
+      "provider_ticker": "HSIC"
+    },
+    {
+      "ticker": "HST",
+      "basename": "future_HST.json",
+      "sha256": "8ce992d531204f5efd1ef77959def272a782373c5b0d9f0541704df44cc9d922",
+      "provider_ticker": "HST"
+    },
+    {
+      "ticker": "HSY",
+      "basename": "future_HSY.json",
+      "sha256": "1a5bfce45be8764a4f9b2189049fa3f3df8c4d4b738a1170b5915e9af34081df",
+      "provider_ticker": "HSY"
+    },
+    {
+      "ticker": "HUM",
+      "basename": "future_HUM.json",
+      "sha256": "0497b43ffd215ab81fec5d8f9024dfa2dd4141997eca06795fdb29a9d4a35f75",
+      "provider_ticker": "HUM"
+    },
+    {
+      "ticker": "HWM",
+      "basename": "future_HWM.json",
+      "sha256": "59854963730e0a02c61d9234048b04b2413dc9aeae016b51eba5ce7d172275b1",
+      "provider_ticker": "HWM"
+    },
+    {
+      "ticker": "IBM",
+      "basename": "future_IBM.json",
+      "sha256": "f7b9f2a82efaeceeebd450ce6367282fad40b7229efacc5e50c69b9853040154",
+      "provider_ticker": "IBM"
+    },
+    {
+      "ticker": "ICE",
+      "basename": "future_ICE.json",
+      "sha256": "ec07e010661ecc958316f401467d1c7c72c095ea1519126f8b318e367804f22e",
+      "provider_ticker": "ICE"
+    },
+    {
+      "ticker": "IDXX",
+      "basename": "future_IDXX.json",
+      "sha256": "c8f1d047437ede5a0b0be2497adafbdf8951a9c9fdcd04788be798af6fb5578c",
+      "provider_ticker": "IDXX"
+    },
+    {
+      "ticker": "IEX",
+      "basename": "future_IEX.json",
+      "sha256": "356d3a4b6be7b9868f064bf3d24f3cbf143ac02eac5629dc1e5e2d014c4e4cbb",
+      "provider_ticker": "IEX"
+    },
+    {
+      "ticker": "IFF",
+      "basename": "future_IFF.json",
+      "sha256": "bc20043e982a175fd3779bb11ca7b99858f5aee048660236a7d7182a284f5a9a",
+      "provider_ticker": "IFF"
+    },
+    {
+      "ticker": "ILMN",
+      "basename": "future_ILMN.json",
+      "sha256": "ed165455d4642746c1eac06de74b7a579f57e15b14ac8963cae16eb428b53996",
+      "provider_ticker": "ILMN"
+    },
+    {
+      "ticker": "INCY",
+      "basename": "future_INCY.json",
+      "sha256": "41bb464f3e9f98e2b2fa71f81bfad95187874222df213c891c00d487669cf570",
+      "provider_ticker": "INCY"
+    },
+    {
+      "ticker": "INTC",
+      "basename": "future_INTC.json",
+      "sha256": "d172e4e3c480e6ac637d48a10eafba17f293e6f1b02dba4a6452f4272f973052",
+      "provider_ticker": "INTC"
+    },
+    {
+      "ticker": "INTU",
+      "basename": "future_INTU.json",
+      "sha256": "0ea09c9c2cd800f3d6586f91787cadd8a30784f71595115e920cdffcee16c242",
+      "provider_ticker": "INTU"
+    },
+    {
+      "ticker": "IP",
+      "basename": "future_IP.json",
+      "sha256": "aff599236bc18f70af6ae8c0b6950426beaf04d3b67bf0a8dab8f4d52a643d36",
+      "provider_ticker": "IP"
+    },
+    {
+      "ticker": "IPGP",
+      "basename": "future_IPGP.json",
+      "sha256": "95bc6ad6f888807eb632a287a5280ef29f74636a961edc7673362f306feda8a1",
+      "provider_ticker": "IPGP"
+    },
+    {
+      "ticker": "IQV",
+      "basename": "future_IQV.json",
+      "sha256": "091b27e4c4aba39840dcb32d22150977a27a274774d69fd72904e29af7cc927f",
+      "provider_ticker": "IQV"
+    },
+    {
+      "ticker": "IR",
+      "basename": "future_IR.json",
+      "sha256": "6a110294df7d376d61784c1d75b31c2a7b3f78f2bcee11ac000ea447837ee449",
+      "provider_ticker": "IR"
+    },
+    {
+      "ticker": "IRM",
+      "basename": "future_IRM.json",
+      "sha256": "52d0c4d534cc9cdfc47ee88a03943ecb93eebbbe51053fd1f8bc59052aa105bd",
+      "provider_ticker": "IRM"
+    },
+    {
+      "ticker": "ISRG",
+      "basename": "future_ISRG.json",
+      "sha256": "884ef3fbb2370c4b47a58f024c4a17f27bc4b430a947efd470d4d83024438d3c",
+      "provider_ticker": "ISRG"
+    },
+    {
+      "ticker": "IT",
+      "basename": "future_IT.json",
+      "sha256": "65521aee8de3d2e7de38bed3378996c2d5a91e07a5684876cc5c7d7c1527a782",
+      "provider_ticker": "IT"
+    },
+    {
+      "ticker": "ITW",
+      "basename": "future_ITW.json",
+      "sha256": "83565137b4cdb89c202ee34982683a73dc9846acb869eca090140123d2a862f9",
+      "provider_ticker": "ITW"
+    },
+    {
+      "ticker": "J",
+      "basename": "future_J.json",
+      "sha256": "826dc0c7b0b5646d94d1313f691239c09bccfcae7bee38e6d153352436b41931",
+      "provider_ticker": "J"
+    },
+    {
+      "ticker": "JBHT",
+      "basename": "future_JBHT.json",
+      "sha256": "71e5a5b1075328314a8dbef2ad6643857f99f034c92a0b342b1a81d9dd426b6e",
+      "provider_ticker": "JBHT"
+    },
+    {
+      "ticker": "JBL",
+      "basename": "future_JBL.json",
+      "sha256": "2d051d5c7b06163bb5f6c5855b1ce58be490618cb727807709435b531f38581a",
+      "provider_ticker": "JBL"
+    },
+    {
+      "ticker": "JKHY",
+      "basename": "future_JKHY.json",
+      "sha256": "313386bc778a4361c4cb099cf2fd99325f39d645065634465a991c42eaa99929",
+      "provider_ticker": "JKHY"
+    },
+    {
+      "ticker": "JNJ",
+      "basename": "future_JNJ.json",
+      "sha256": "a30695a2a4660fd5f72f2408df573e21c85733f8c0003923fa159d97aceebcf8",
+      "provider_ticker": "JNJ"
+    },
+    {
+      "ticker": "JPM",
+      "basename": "future_JPM.json",
+      "sha256": "3a0ed33066b10d905aa33c183768b8275fc17f904a5f708402709d9abb50abd0",
+      "provider_ticker": "JPM"
+    },
+    {
+      "ticker": "KDP",
+      "basename": "future_KDP.json",
+      "sha256": "df84add4fa7a14f2a6c5af3c794888a512a43e8f86f0caf4d4cf4cd3bbb1c6e9",
+      "provider_ticker": "KDP"
+    },
+    {
+      "ticker": "KEY",
+      "basename": "future_KEY.json",
+      "sha256": "d656ebf68a38121734071e8d4b05ac209afd0455e64e9c667a1d506d01105f52",
+      "provider_ticker": "KEY"
+    },
+    {
+      "ticker": "KEYS",
+      "basename": "future_KEYS.json",
+      "sha256": "797967356d14948e9c005fd362ef2260e81439e1cdb3cd8c65418a2b3b0766dc",
+      "provider_ticker": "KEYS"
+    },
+    {
+      "ticker": "KHC",
+      "basename": "future_KHC.json",
+      "sha256": "a7882ee4eccb68354e5eaf9d7f5897c3eaa4960367539159860f95287249fe70",
+      "provider_ticker": "KHC"
+    },
+    {
+      "ticker": "KIM",
+      "basename": "future_KIM.json",
+      "sha256": "017c421d4fc768c671132bf331790187cc1e18dd8f4c56e09823ba4eb74b0566",
+      "provider_ticker": "KIM"
+    },
+    {
+      "ticker": "KLAC",
+      "basename": "future_KLAC.json",
+      "sha256": "eebfddf0fef0d6f8f9118d26e16f644593bf534408b43260ada81d54201b461b",
+      "provider_ticker": "KLAC"
+    },
+    {
+      "ticker": "KMB",
+      "basename": "future_KMB.json",
+      "sha256": "b4699eec7a1a8d15b558be672cb0f72672c35ecbc7eb60c1e48ce791f5f44947",
+      "provider_ticker": "KMB"
+    },
+    {
+      "ticker": "KMI",
+      "basename": "future_KMI.json",
+      "sha256": "3c91d020ab5cf72e98daec21fc25602b4d3b9cc4d89a985baf1c367454df2ece",
+      "provider_ticker": "KMI"
+    },
+    {
+      "ticker": "KMX",
+      "basename": "future_KMX.json",
+      "sha256": "da8df6aec9507676d938e62275434391d39c8b49878b953325353b7d5e81b377",
+      "provider_ticker": "KMX"
+    },
+    {
+      "ticker": "KO",
+      "basename": "future_KO.json",
+      "sha256": "b1178ca247b21f17b04ea0d11c28a52b9bde8eb991d1bc667966ae77ba581c29",
+      "provider_ticker": "KO"
+    },
+    {
+      "ticker": "KR",
+      "basename": "future_KR.json",
+      "sha256": "ab4ace8f1a571471cb864c4368205543a65539f02a56c74f9987d0ea695a432f",
+      "provider_ticker": "KR"
+    },
+    {
+      "ticker": "L",
+      "basename": "future_L.json",
+      "sha256": "32c772cbc2e2cfe523f6000fc4577f0d7d0b9fda4d6e3121d048b26353e5e53e",
+      "provider_ticker": "L"
+    },
+    {
+      "ticker": "LDOS",
+      "basename": "future_LDOS.json",
+      "sha256": "2f3e7b37fdeb5be976493586fd0763426cd767209d6ab74f9e3039a8c588bd96",
+      "provider_ticker": "LDOS"
+    },
+    {
+      "ticker": "LEN",
+      "basename": "future_LEN.json",
+      "sha256": "5e4597ae64a470b114b5e8102252cc006994b981c23b4f04b53da4c08e73d2d3",
+      "provider_ticker": "LEN"
+    },
+    {
+      "ticker": "LH",
+      "basename": "future_LH.json",
+      "sha256": "37b32132321276117c452c93f676f2616cde010f5ea434a7911c9d6749650e47",
+      "provider_ticker": "LH"
+    },
+    {
+      "ticker": "LHX",
+      "basename": "future_LHX.json",
+      "sha256": "b2d4865cd5b7ee203811df7aaa22c9306e05a487ced50a7e303e9d1c3eca0db4",
+      "provider_ticker": "LHX"
+    },
+    {
+      "ticker": "LKQ",
+      "basename": "future_LKQ.json",
+      "sha256": "908213e22716b26e86e13d89046ed54e9098bcf42cad027b272e83cf4b606152",
+      "provider_ticker": "LKQ"
+    },
+    {
+      "ticker": "LLY",
+      "basename": "future_LLY.json",
+      "sha256": "5c0e55494fbab6a8ff4dc4642f400b0da4ce2d00bbfb1b3e4da2f102dd223623",
+      "provider_ticker": "LLY"
+    },
+    {
+      "ticker": "LMT",
+      "basename": "future_LMT.json",
+      "sha256": "2f33f837d1e2836c99f12f7e59f9dac29fedaefb53e00d522757618755ec6f3e",
+      "provider_ticker": "LMT"
+    },
+    {
+      "ticker": "LNC",
+      "basename": "future_LNC.json",
+      "sha256": "420690d5a141964abb6897494bd2815c8bb7e39fb7d3d9592a395333be63c38f",
+      "provider_ticker": "LNC"
+    },
+    {
+      "ticker": "LNT",
+      "basename": "future_LNT.json",
+      "sha256": "786946cb4a0972ac417b63289f1cb165b1d6913d3cc33ae7991219d82028713d",
+      "provider_ticker": "LNT"
+    },
+    {
+      "ticker": "LOW",
+      "basename": "future_LOW.json",
+      "sha256": "01cd52d58b80bda257263d61ea4f0be6b588942ac2b866cc8b2cd1173688439d",
+      "provider_ticker": "LOW"
+    },
+    {
+      "ticker": "LRCX",
+      "basename": "future_LRCX.json",
+      "sha256": "354d956cf8ff757654e2fcf5ee385e62c920eaa954643ff24b7cb4389811bd13",
+      "provider_ticker": "LRCX"
+    },
+    {
+      "ticker": "LUMN",
+      "basename": "future_LUMN.json",
+      "sha256": "4dd240a64ecbfbd8e1dc0afb125db7b315de92558ecc267e2acdab87b1a2a626",
+      "provider_ticker": "LUMN"
+    },
+    {
+      "ticker": "LUV",
+      "basename": "future_LUV.json",
+      "sha256": "19f4545f550442d55f9be7335638e9d8c6ddf26c31e77a1e11919731288b577c",
+      "provider_ticker": "LUV"
+    },
+    {
+      "ticker": "LVS",
+      "basename": "future_LVS.json",
+      "sha256": "8e82928fe7b858b9b6eb19b7bfbd7197a3da4275231ba4d22677860069b98061",
+      "provider_ticker": "LVS"
+    },
+    {
+      "ticker": "LW",
+      "basename": "future_LW.json",
+      "sha256": "2d89b99ca4cfc2629e8b6d5b833ca49abe9817073b6ca276db75da42b216da48",
+      "provider_ticker": "LW"
+    },
+    {
+      "ticker": "LYV",
+      "basename": "future_LYV.json",
+      "sha256": "844d426eca0d9833e9fac944f4e053c6b7e9a73aa9b4da492ec18d49d842013e",
+      "provider_ticker": "LYV"
+    },
+    {
+      "ticker": "MA",
+      "basename": "future_MA.json",
+      "sha256": "5451bcb45e43b6812c946db8b857f47178c153e7a225749094a4b55fb6de6c53",
+      "provider_ticker": "MA"
+    },
+    {
+      "ticker": "MAA",
+      "basename": "future_MAA.json",
+      "sha256": "893af861b24e306eb70a38210fa211ec96a734b1d001e493902f1de73bc69ce7",
+      "provider_ticker": "MAA"
+    },
+    {
+      "ticker": "MAR",
+      "basename": "future_MAR.json",
+      "sha256": "a2e79c4525062101de6b30e421a2ca18c0cc324c4d8e1867b52cc5f617ef6652",
+      "provider_ticker": "MAR"
+    },
+    {
+      "ticker": "MAS",
+      "basename": "future_MAS.json",
+      "sha256": "7e7c752d993e20f14cfd8f105bb27ec51839116f346a44afccf9add34ac751ae",
+      "provider_ticker": "MAS"
+    },
+    {
+      "ticker": "MCD",
+      "basename": "future_MCD.json",
+      "sha256": "0fd8d5175042d1a987cbdbda00b25b8b00c61f031e32263f982888be662c1656",
+      "provider_ticker": "MCD"
+    },
+    {
+      "ticker": "MCHP",
+      "basename": "future_MCHP.json",
+      "sha256": "3cf7e46819b199607f29b53dbff777017b9cf9fdfc4d522fd62a54b5370b15f2",
+      "provider_ticker": "MCHP"
+    },
+    {
+      "ticker": "MCK",
+      "basename": "future_MCK.json",
+      "sha256": "1a4cf0c34b15190fffcd5550f199a6924049dd7b5e341d0cec0bae3fea05b4a8",
+      "provider_ticker": "MCK"
+    },
+    {
+      "ticker": "MCO",
+      "basename": "future_MCO.json",
+      "sha256": "9ef5d948cbac31fec465a79b1be05f0780aec0edbed6d8da8faec05d8f69088b",
+      "provider_ticker": "MCO"
+    },
+    {
+      "ticker": "MDLZ",
+      "basename": "future_MDLZ.json",
+      "sha256": "c47a2cbf5047e343f4f5df210dab7bcf98e56e5e840defc8158aaedd7ba186c9",
+      "provider_ticker": "MDLZ"
+    },
+    {
+      "ticker": "MET",
+      "basename": "future_MET.json",
+      "sha256": "bfdd40316378bdf7c45b7f1e833f6c6301181566dd82c949155b74fae589b5ca",
+      "provider_ticker": "MET"
+    },
+    {
+      "ticker": "MGM",
+      "basename": "future_MGM.json",
+      "sha256": "58ad61575c35f4b4cedc093d2d495ceca31a3c249714d132b3fe602ae92d930c",
+      "provider_ticker": "MGM"
+    },
+    {
+      "ticker": "MHK",
+      "basename": "future_MHK.json",
+      "sha256": "669c287bf87bb69c1a0a58d07ac96ba23ade9e507bcb3f400cf780b3831fc4d6",
+      "provider_ticker": "MHK"
+    },
+    {
+      "ticker": "MKC",
+      "basename": "future_MKC.json",
+      "sha256": "7203393d0790c4b5c8543dd82e935679b85ec435acc39940c9245e42d2b455b0",
+      "provider_ticker": "MKC"
+    },
+    {
+      "ticker": "MKTX",
+      "basename": "future_MKTX.json",
+      "sha256": "58da27413cd61818eabe56fb9010854a9e19fc48a3bab6e8853f7b6ee55034b8",
+      "provider_ticker": "MKTX"
+    },
+    {
+      "ticker": "MLM",
+      "basename": "future_MLM.json",
+      "sha256": "bd6997ce236756fe1d478015e45586e6afa0d430361773fee3a3f4772e348fe2",
+      "provider_ticker": "MLM"
+    },
+    {
+      "ticker": "MMM",
+      "basename": "future_MMM.json",
+      "sha256": "7ed1f3ebc77d7dbe53fa80585fbf85a95e9d91386afbf62009e70a55ba2671a1",
+      "provider_ticker": "MMM"
+    },
+    {
+      "ticker": "MNST",
+      "basename": "future_MNST.json",
+      "sha256": "977e2679a033543b13baa4b785f0ed575b4ba7e334294b59156990ccdcff8d04",
+      "provider_ticker": "MNST"
+    },
+    {
+      "ticker": "MO",
+      "basename": "future_MO.json",
+      "sha256": "6996aee3622b6c9df28675a6e05897c23ac029e2c8735450e234c9c97bd0f90c",
+      "provider_ticker": "MO"
+    },
+    {
+      "ticker": "MOS",
+      "basename": "future_MOS.json",
+      "sha256": "10cab633a0f7e441fab4186ae14905ddd99ad859422701725e1cbedb73bc6a3d",
+      "provider_ticker": "MOS"
+    },
+    {
+      "ticker": "MPC",
+      "basename": "future_MPC.json",
+      "sha256": "92731a50a4dad49909558440c36f408d0edffa0e7e5f2431552d85f088ae0874",
+      "provider_ticker": "MPC"
+    },
+    {
+      "ticker": "MPWR",
+      "basename": "future_MPWR.json",
+      "sha256": "da7b4e07111295e41f202b9bbe97f3cb829268fcb6777012e02549e16966a8d8",
+      "provider_ticker": "MPWR"
+    },
+    {
+      "ticker": "MRK",
+      "basename": "future_MRK.json",
+      "sha256": "c5a02006af062f60247b6f05edf7f814589191842cd72b7cdafeace20467c5a3",
+      "provider_ticker": "MRK"
+    },
+    {
+      "ticker": "MRNA",
+      "basename": "future_MRNA.json",
+      "sha256": "109089294ef922197db924e5fbeefeea3ed3898693e2821aef06d6a7f4e98def",
+      "provider_ticker": "MRNA"
+    },
+    {
+      "ticker": "MS",
+      "basename": "future_MS.json",
+      "sha256": "2a9598304598c204c7e5cb7f6b7f6cd8c88c0ddfdbfc30f8667c96954b4553be",
+      "provider_ticker": "MS"
+    },
+    {
+      "ticker": "MSCI",
+      "basename": "future_MSCI.json",
+      "sha256": "17f275e4533166ce97527db32ddc6bc56ea01b710474df9261445e36b6373f8e",
+      "provider_ticker": "MSCI"
+    },
+    {
+      "ticker": "MSFT",
+      "basename": "future_MSFT.json",
+      "sha256": "e5aaff15fb746822c3b3994346953eb53a4f3993b70c6c687a40fa72d2e3605e",
+      "provider_ticker": "MSFT"
+    },
+    {
+      "ticker": "MSI",
+      "basename": "future_MSI.json",
+      "sha256": "1691faf2aafc77759b4752519c35b92f5d4fc60a0c3c36e84e73a40d1e4fb316",
+      "provider_ticker": "MSI"
+    },
+    {
+      "ticker": "MTB",
+      "basename": "future_MTB.json",
+      "sha256": "cfba7dcefdd5af821392049551a80b4888b3c2822eb2c22d172039d50d771e0e",
+      "provider_ticker": "MTB"
+    },
+    {
+      "ticker": "MTCH",
+      "basename": "future_MTCH.json",
+      "sha256": "cdca0330adb6e76ddb4f30c3a51cd51b8c4cd33018e36812136ff3063147e109",
+      "provider_ticker": "MTCH"
+    },
+    {
+      "ticker": "MTD",
+      "basename": "future_MTD.json",
+      "sha256": "430c7e4750cf89a9ea2c84804ca9c106520112e6ce9dc9cc5923d1a5eeace2ea",
+      "provider_ticker": "MTD"
+    },
+    {
+      "ticker": "MU",
+      "basename": "future_MU.json",
+      "sha256": "4dc83069a06af3a9b8e275122a8321c4269ef904bbb6a7b6c0c1974df985c5d1",
+      "provider_ticker": "MU"
+    },
+    {
+      "ticker": "NDAQ",
+      "basename": "future_NDAQ.json",
+      "sha256": "e6769b50fe8ff0ac63e8208312bcc8e1c47adbca6b41873372b3f60aea7bd3bd",
+      "provider_ticker": "NDAQ"
+    },
+    {
+      "ticker": "NEE",
+      "basename": "future_NEE.json",
+      "sha256": "c2ea1142cb089d3063487da822b33380246ae4cb34b74f841af5f0632ded5677",
+      "provider_ticker": "NEE"
+    },
+    {
+      "ticker": "NEM",
+      "basename": "future_NEM.json",
+      "sha256": "679b74b9135ddf96d1d946f92c8de7d57340d16767c8e4b346007e0bae33ccd8",
+      "provider_ticker": "NEM"
+    },
+    {
+      "ticker": "NFLX",
+      "basename": "future_NFLX.json",
+      "sha256": "965eb6c83354ef3d5f983d152393c6f325aac1fb88e07d867e115692bce2dd25",
+      "provider_ticker": "NFLX"
+    },
+    {
+      "ticker": "NI",
+      "basename": "future_NI.json",
+      "sha256": "d4579f461d5d63166df8a199cd261ab0c64d8422210fc0276e34aa1dd4c504a8",
+      "provider_ticker": "NI"
+    },
+    {
+      "ticker": "NKE",
+      "basename": "future_NKE.json",
+      "sha256": "38d28717343fd0ddc4a32c64bb1bc306481b81d7224e77c01a1477f0f6c0a592",
+      "provider_ticker": "NKE"
+    },
+    {
+      "ticker": "NOC",
+      "basename": "future_NOC.json",
+      "sha256": "0bbbd8b8194f3083e9ac26e7e011734e573e8db4e40a6c05cf84ea73a85fa37a",
+      "provider_ticker": "NOC"
+    },
+    {
+      "ticker": "NOW",
+      "basename": "future_NOW.json",
+      "sha256": "ce068d28508124110f873ac064ebeba25a17dfda6164bcf8a1015142d188f265",
+      "provider_ticker": "NOW"
+    },
+    {
+      "ticker": "NRG",
+      "basename": "future_NRG.json",
+      "sha256": "eeed37ef8c399501ea606f5c4414206ca6840ac908e6dafb7f82b019e2c66cd9",
+      "provider_ticker": "NRG"
+    },
+    {
+      "ticker": "NSC",
+      "basename": "future_NSC.json",
+      "sha256": "1fac35d9f1b5eb66b2577f4a6865172dc37e5df02c8c6dde18a3732e05c064d5",
+      "provider_ticker": "NSC"
+    },
+    {
+      "ticker": "NTAP",
+      "basename": "future_NTAP.json",
+      "sha256": "05b91fb92f84959d3c92e17829551b14bd9e347b2407d8de62aed9d6bc60369d",
+      "provider_ticker": "NTAP"
+    },
+    {
+      "ticker": "NTRS",
+      "basename": "future_NTRS.json",
+      "sha256": "1e28469f2fe794056961423bb1fcd1f71ba9108c7a935a6395ba5916d2145f31",
+      "provider_ticker": "NTRS"
+    },
+    {
+      "ticker": "NUE",
+      "basename": "future_NUE.json",
+      "sha256": "afd5b65ad0ee7abc0854e9ed62c62afc5f54dfaf1d2c3b21ce0baa033b13ff59",
+      "provider_ticker": "NUE"
+    },
+    {
+      "ticker": "NVDA",
+      "basename": "future_NVDA.json",
+      "sha256": "3573fbb4d3ddd6c4616c856368472d26dde054d8b1ae9d7c1f86865a122fea7a",
+      "provider_ticker": "NVDA"
+    },
+    {
+      "ticker": "NVR",
+      "basename": "future_NVR.json",
+      "sha256": "e673d98d3f79864faa595cf2c884a3447ea3d5c79455b0868ccd113667dbdc65",
+      "provider_ticker": "NVR"
+    },
+    {
+      "ticker": "NWL",
+      "basename": "future_NWL.json",
+      "sha256": "2195b749d460541e536ffd8ab9ba0378f4038eda5f40104bf565cb2ec16fd5d0",
+      "provider_ticker": "NWL"
+    },
+    {
+      "ticker": "NWS",
+      "basename": "future_NWS.json",
+      "sha256": "13260e8d3ead719b0e9c2b3da4019185530c44f5fe8e117b618dc6c7e3b8e667",
+      "provider_ticker": "NWS"
+    },
+    {
+      "ticker": "NWSA",
+      "basename": "future_NWSA.json",
+      "sha256": "4e60c8f8441c2ee344466c1d74bc865560067ce6c6bfb302a97f0d2cc310e174",
+      "provider_ticker": "NWSA"
+    },
+    {
+      "ticker": "O",
+      "basename": "future_O.json",
+      "sha256": "a0729ef278d95c98d0eaf00bcc835a934a0e60a508ab0e1e91bce99347060cbd",
+      "provider_ticker": "O"
+    },
+    {
+      "ticker": "ODFL",
+      "basename": "future_ODFL.json",
+      "sha256": "cdeb19267da03d6afb4e25e3b1755ec8bf840044bac8361afdb71fc90632c199",
+      "provider_ticker": "ODFL"
+    },
+    {
+      "ticker": "OGN",
+      "basename": "future_OGN.json",
+      "sha256": "11200b5681fa0a20bc9c98cb70eb216d11bfb3c698ca9c15cadf2873dda07412",
+      "provider_ticker": "OGN"
+    },
+    {
+      "ticker": "OKE",
+      "basename": "future_OKE.json",
+      "sha256": "2d0b999f4d5fc8c4a72f053c8240a5e868f36c07dd0ab9067e7aa549dd620dc7",
+      "provider_ticker": "OKE"
+    },
+    {
+      "ticker": "OMC",
+      "basename": "future_OMC.json",
+      "sha256": "941a0d4b0bd4b60d7be73aef6a9bf785dcdfc60abe40805391d25147a6f0a111",
+      "provider_ticker": "OMC"
+    },
+    {
+      "ticker": "ORCL",
+      "basename": "future_ORCL.json",
+      "sha256": "7368e014fae13945642cd84ac42e02c6efb0f77c5bab15cc84364ebcf9424484",
+      "provider_ticker": "ORCL"
+    },
+    {
+      "ticker": "ORLY",
+      "basename": "future_ORLY.json",
+      "sha256": "01580ac067bf5bd6a8abc9a5b7aaa2b8e4f64ce4782c874f744c61f013753ffd",
+      "provider_ticker": "ORLY"
+    },
+    {
+      "ticker": "OTIS",
+      "basename": "future_OTIS.json",
+      "sha256": "05b666abda976e6cd9576b1963773b5d1b904173464ca623f0a16dc6b99512ef",
+      "provider_ticker": "OTIS"
+    },
+    {
+      "ticker": "OXY",
+      "basename": "future_OXY.json",
+      "sha256": "54bc2006d3fb5289817df371693f3f74a213bfc2cb25fed0182432a162003575",
+      "provider_ticker": "OXY"
+    },
+    {
+      "ticker": "PAYC",
+      "basename": "future_PAYC.json",
+      "sha256": "ab062e7a0c2bf9f41dc6ab8ef418aab07b5dab6a9886a8fc4d1204a397ddcb72",
+      "provider_ticker": "PAYC"
+    },
+    {
+      "ticker": "PAYX",
+      "basename": "future_PAYX.json",
+      "sha256": "a101fe5f63403030fbdd8b47b4f500df5981e7615f1f3f4d4788f3a935ae9251",
+      "provider_ticker": "PAYX"
+    },
+    {
+      "ticker": "PCAR",
+      "basename": "future_PCAR.json",
+      "sha256": "0ad00fd2f4c0a70e851bf329d5b9e04678d9603a1b30337d7ce127db5edc6c91",
+      "provider_ticker": "PCAR"
+    },
+    {
+      "ticker": "PCG",
+      "basename": "future_PCG.json",
+      "sha256": "121975460336f40165b84cce4785cb2185e8d62c2e620ce176b5bf0d6c3283dd",
+      "provider_ticker": "PCG"
+    },
+    {
+      "ticker": "PEG",
+      "basename": "future_PEG.json",
+      "sha256": "5649624ebed68b80be2f41179d88091ad2c2831f70faca98049ef8779bcf1a98",
+      "provider_ticker": "PEG"
+    },
+    {
+      "ticker": "PENN",
+      "basename": "future_PENN.json",
+      "sha256": "efecdfcbd5b54bbce75aac40552d2ca57270aa8a2ecd0a83adbd0bc229273d26",
+      "provider_ticker": "PENN"
+    },
+    {
+      "ticker": "PEP",
+      "basename": "future_PEP.json",
+      "sha256": "6456dd3881bd220f309680db9a06e8529bd4ffcf14ac5a4220b19b5c49e85165",
+      "provider_ticker": "PEP"
+    },
+    {
+      "ticker": "PFE",
+      "basename": "future_PFE.json",
+      "sha256": "feca1902b0c069f813f3c03c332d866432531f37c36e836196afd5b958ffab62",
+      "provider_ticker": "PFE"
+    },
+    {
+      "ticker": "PFG",
+      "basename": "future_PFG.json",
+      "sha256": "63960f27d32fc2167fd93099e7c797b9122fe165669983e976e507403feff279",
+      "provider_ticker": "PFG"
+    },
+    {
+      "ticker": "PG",
+      "basename": "future_PG.json",
+      "sha256": "b59d46fcf0a49393e2b7e9f9d35e69318fc97402f1ac750b44689dde5d0dfc7f",
+      "provider_ticker": "PG"
+    },
+    {
+      "ticker": "PGR",
+      "basename": "future_PGR.json",
+      "sha256": "98b21c43f1db3e055624edc16c200256bf3e2a592dd0900068a4cb47a1434ffb",
+      "provider_ticker": "PGR"
+    },
+    {
+      "ticker": "PH",
+      "basename": "future_PH.json",
+      "sha256": "c14916f1aa299c8bd8abc480d2246f9eecba6e4bd77b2e0ee0c3bcfb77162a78",
+      "provider_ticker": "PH"
+    },
+    {
+      "ticker": "PHM",
+      "basename": "future_PHM.json",
+      "sha256": "cf9371239d710a604fe509b254de855c9d034c22282591461d3797110327b8a4",
+      "provider_ticker": "PHM"
+    },
+    {
+      "ticker": "PKG",
+      "basename": "future_PKG.json",
+      "sha256": "6ce2660a297932c2dae43107ff7fcd1bed3c22ef2169b470d105440298edafd2",
+      "provider_ticker": "PKG"
+    },
+    {
+      "ticker": "PLD",
+      "basename": "future_PLD.json",
+      "sha256": "3b16eb5e476f942bd9f0acbc4930184057037f47c40df77437f835330c7b912a",
+      "provider_ticker": "PLD"
+    },
+    {
+      "ticker": "PM",
+      "basename": "future_PM.json",
+      "sha256": "f0312087f456d9ffad4a5089606b39cf5f8e6d954d26c64aa5c75554d8920704",
+      "provider_ticker": "PM"
+    },
+    {
+      "ticker": "PNC",
+      "basename": "future_PNC.json",
+      "sha256": "4284e06db7916075a8c9e6c77b03386f5238c9e27c1083bee92d6e2b59370c14",
+      "provider_ticker": "PNC"
+    },
+    {
+      "ticker": "PNW",
+      "basename": "future_PNW.json",
+      "sha256": "f134dbc34ecd8fcadf399c608772f20293054cbd9dfef705859eeaf872cac45a",
+      "provider_ticker": "PNW"
+    },
+    {
+      "ticker": "POOL",
+      "basename": "future_POOL.json",
+      "sha256": "e23c4f73863028bfe529cad6d46a6824604b83fe275ced851b38ca0a37981ac9",
+      "provider_ticker": "POOL"
+    },
+    {
+      "ticker": "PPG",
+      "basename": "future_PPG.json",
+      "sha256": "9240f7eaeac2c6b5790a74100e0fa620126c463c393dee973bc20660a1e64d21",
+      "provider_ticker": "PPG"
+    },
+    {
+      "ticker": "PPL",
+      "basename": "future_PPL.json",
+      "sha256": "18dd21d6f5b0641b2f700afb4f5fbde744134784a5b7512f7bede32c9198c7d8",
+      "provider_ticker": "PPL"
+    },
+    {
+      "ticker": "PRU",
+      "basename": "future_PRU.json",
+      "sha256": "10b1896a4b226be190f59ca61e78e3df7c43a9e7a9f7682dd2c8173b83ce6003",
+      "provider_ticker": "PRU"
+    },
+    {
+      "ticker": "PSA",
+      "basename": "future_PSA.json",
+      "sha256": "63dca8e7964651e929b5c32984f127c40de445e3910d38ea7abfd9ea31e946f0",
+      "provider_ticker": "PSA"
+    },
+    {
+      "ticker": "PSX",
+      "basename": "future_PSX.json",
+      "sha256": "78532901ea627b8dd3764b675ab1f105709899125437eaa8007067a505ec99cc",
+      "provider_ticker": "PSX"
+    },
+    {
+      "ticker": "PTC",
+      "basename": "future_PTC.json",
+      "sha256": "294b3bde43cd581a12c8674be235bed77bfa51fc9ad38e8f07129481cacac9c0",
+      "provider_ticker": "PTC"
+    },
+    {
+      "ticker": "PVH",
+      "basename": "future_PVH.json",
+      "sha256": "fd9d251a919efa7d8981b356cd2e358c7373b749f639986041295e026e05ce3d",
+      "provider_ticker": "PVH"
+    },
+    {
+      "ticker": "PWR",
+      "basename": "future_PWR.json",
+      "sha256": "d5280410e1174df0b07c2f1170836ab6cecad08d9e0b86f9d5605ed6ee94e4bb",
+      "provider_ticker": "PWR"
+    },
+    {
+      "ticker": "PYPL",
+      "basename": "future_PYPL.json",
+      "sha256": "86489e4f1db534908b39f208b5c781d8da9971c717cf1a94c5bab3ce6cabd925",
+      "provider_ticker": "PYPL"
+    },
+    {
+      "ticker": "QCOM",
+      "basename": "future_QCOM.json",
+      "sha256": "ee71084f0194c4c6ee002c6239f235a0fd08a6050f1cd9f38ec68c713638d64c",
+      "provider_ticker": "QCOM"
+    },
+    {
+      "ticker": "REG",
+      "basename": "future_REG.json",
+      "sha256": "577ce22494f1f3815be14226229a466da08f0093ed452c8c3688da2175d2caa1",
+      "provider_ticker": "REG"
+    },
+    {
+      "ticker": "REGN",
+      "basename": "future_REGN.json",
+      "sha256": "3ec65f2d77b234a1c0ceb43ec30f9184c2707953f77d0d5664b5d7da574c7d66",
+      "provider_ticker": "REGN"
+    },
+    {
+      "ticker": "RF",
+      "basename": "future_RF.json",
+      "sha256": "65629717aea72ce27493289749035aa9ebd615f8010b8ea2190df3e793ef95b6",
+      "provider_ticker": "RF"
+    },
+    {
+      "ticker": "RHI",
+      "basename": "future_RHI.json",
+      "sha256": "96d0e487c04bb8c31267e4734d14c88aa9163bd9d27179c16f7ee4ced92a757f",
+      "provider_ticker": "RHI"
+    },
+    {
+      "ticker": "RJF",
+      "basename": "future_RJF.json",
+      "sha256": "e3bfad6cbe32fa70c2308b136fda35464695b6eb17e221d63564efbd49c236e2",
+      "provider_ticker": "RJF"
+    },
+    {
+      "ticker": "RL",
+      "basename": "future_RL.json",
+      "sha256": "25147a13bbd2fdbefeb118ad9842ed3f61a684a8f92a1a657f82f6e97a413e7c",
+      "provider_ticker": "RL"
+    },
+    {
+      "ticker": "RMD",
+      "basename": "future_RMD.json",
+      "sha256": "17cb0e02b148d08dff45558c6adf69f06ced0e7b9c35e330553d6b0c6b7c48b4",
+      "provider_ticker": "RMD"
+    },
+    {
+      "ticker": "ROK",
+      "basename": "future_ROK.json",
+      "sha256": "049f810e3ee2208b65692c8841f618709aacc8c75cab6cb6a358b691f66147e3",
+      "provider_ticker": "ROK"
+    },
+    {
+      "ticker": "ROL",
+      "basename": "future_ROL.json",
+      "sha256": "4cbdc0cedab20326ff266435c3c7df903b396631d2efe4736c3d3929ed8eaf7d",
+      "provider_ticker": "ROL"
+    },
+    {
+      "ticker": "ROP",
+      "basename": "future_ROP.json",
+      "sha256": "fcc2672c4431c4dcc119eeffd6e8be1c48cb27a34791464c1018056b05dd0fa2",
+      "provider_ticker": "ROP"
+    },
+    {
+      "ticker": "ROST",
+      "basename": "future_ROST.json",
+      "sha256": "0bbf63e311faa9453243d12799c83e529aea53cb355589c80f4467fdeb7d4705",
+      "provider_ticker": "ROST"
+    },
+    {
+      "ticker": "RSG",
+      "basename": "future_RSG.json",
+      "sha256": "9078a326324d2de99a9c162cf63940416cb1a3503cc450ae5fb1b0f3558e56a3",
+      "provider_ticker": "RSG"
+    },
+    {
+      "ticker": "RTX",
+      "basename": "future_RTX.json",
+      "sha256": "b361048fc06de1e63b1ca04b3b41224e16b38301043155c54a33c4dee4ad71cb",
+      "provider_ticker": "RTX"
+    },
+    {
+      "ticker": "SBAC",
+      "basename": "future_SBAC.json",
+      "sha256": "e3d3621eff8ef5cfee3ddf345929ea60255231b33c7017010b0e75862ba46099",
+      "provider_ticker": "SBAC"
+    },
+    {
+      "ticker": "SBUX",
+      "basename": "future_SBUX.json",
+      "sha256": "ef436bb835611f3f053c9b8d4239c6dd267f29b7357ca95eac5723115635dd25",
+      "provider_ticker": "SBUX"
+    },
+    {
+      "ticker": "SCHW",
+      "basename": "future_SCHW.json",
+      "sha256": "50aa71ae8cfe5c7c39c3f848559daac4e3b909c6999a8142f8d1b4634baa21b9",
+      "provider_ticker": "SCHW"
+    },
+    {
+      "ticker": "SEDG",
+      "basename": "future_SEDG.json",
+      "sha256": "fb2d66f5ed0bbd05efaa776bddc40a41db8a8c8a936809714ce0de188e78fe11",
+      "provider_ticker": "SEDG"
+    },
+    {
+      "ticker": "SHW",
+      "basename": "future_SHW.json",
+      "sha256": "348cb716679d556dd24077218789a7c2ac4c439788f8505b6b64cd08d2712f3e",
+      "provider_ticker": "SHW"
+    },
+    {
+      "ticker": "SJM",
+      "basename": "future_SJM.json",
+      "sha256": "c09ff2a1d52243a83de44eed10318caccce04f6bdab951a0ef5c41163a87d18b",
+      "provider_ticker": "SJM"
+    },
+    {
+      "ticker": "SLB",
+      "basename": "future_SLB.json",
+      "sha256": "134529f393cc7c2622e8f3bbe80f7852de4e6abb0dbf30c5cde9fc5fb9389c69",
+      "provider_ticker": "SLB"
+    },
+    {
+      "ticker": "SNA",
+      "basename": "future_SNA.json",
+      "sha256": "93e1370383ec492c344a6e3564fb72fee29bbfdef5f03ac1e2355588d4dae0ed",
+      "provider_ticker": "SNA"
+    },
+    {
+      "ticker": "SNPS",
+      "basename": "future_SNPS.json",
+      "sha256": "aba10c210521b7e5c2a407430a6230bf74886c3ad46c986ee60f484c6594ca89",
+      "provider_ticker": "SNPS"
+    },
+    {
+      "ticker": "SO",
+      "basename": "future_SO.json",
+      "sha256": "b0fe3d1afa5b4f267776fb49bca3e8e187a04d69f30fb0cdf298dc264d7dfd45",
+      "provider_ticker": "SO"
+    },
+    {
+      "ticker": "SPG",
+      "basename": "future_SPG.json",
+      "sha256": "77bf70b651d6bf099b49e0581aa0606d59161217ca9ce6f1b5cc29eb0374c444",
+      "provider_ticker": "SPG"
+    },
+    {
+      "ticker": "SPGI",
+      "basename": "future_SPGI.json",
+      "sha256": "191aa8a0439fc5b633125ea960684c3f5a91f872612d27b161b62f1b6a6fe70a",
+      "provider_ticker": "SPGI"
+    },
+    {
+      "ticker": "SRE",
+      "basename": "future_SRE.json",
+      "sha256": "6080ab0a5bd3c2a130aa0bfab2f1a00c52bbaf77bea7ca7cc1821d05ad8428b7",
+      "provider_ticker": "SRE"
+    },
+    {
+      "ticker": "STT",
+      "basename": "future_STT.json",
+      "sha256": "7b62d7c2151a973dab7644047f4bd562ff2cf4bbca92d40c62ac8ff9bac55067",
+      "provider_ticker": "STT"
+    },
+    {
+      "ticker": "STZ",
+      "basename": "future_STZ.json",
+      "sha256": "57b09b75e13eb913847826c343f46626df2a8fcf8d6f0dfa0b79c55d1a5cf337",
+      "provider_ticker": "STZ"
+    },
+    {
+      "ticker": "SWK",
+      "basename": "future_SWK.json",
+      "sha256": "2793a37dc9a71c27603e5f60e5a81ec660f0532fbf00d5835142f05fcfd8d85f",
+      "provider_ticker": "SWK"
+    },
+    {
+      "ticker": "SWKS",
+      "basename": "future_SWKS.json",
+      "sha256": "5f907dce0d3a68f9ff004f1e4b717312954d9d089ddac59d03d91ac91e2921ff",
+      "provider_ticker": "SWKS"
+    },
+    {
+      "ticker": "SYF",
+      "basename": "future_SYF.json",
+      "sha256": "5aea357f4f250622d3c4066c436954ee8c8e9e718d5529888921179127652918",
+      "provider_ticker": "SYF"
+    },
+    {
+      "ticker": "SYK",
+      "basename": "future_SYK.json",
+      "sha256": "ce761ee5ecd9ae1eda9442b31fd3a3ee617f63b0421e4fde3bc90f09dc202995",
+      "provider_ticker": "SYK"
+    },
+    {
+      "ticker": "SYY",
+      "basename": "future_SYY.json",
+      "sha256": "2f2eda46f0badb982f61ddbb8bdc6e6c44fe6eb59c36b91bfa514d5c52eaddaa",
+      "provider_ticker": "SYY"
+    },
+    {
+      "ticker": "T",
+      "basename": "future_T.json",
+      "sha256": "6486813ae7c544d9a84ae66101985b980219ef9602c15b9f5782d9fdd5c379a3",
+      "provider_ticker": "T"
+    },
+    {
+      "ticker": "TAP",
+      "basename": "future_TAP.json",
+      "sha256": "4801829ba1cb0973608413459660ec624621f7b34af1abc65d21c318d10b9e71",
+      "provider_ticker": "TAP"
+    },
+    {
+      "ticker": "TDG",
+      "basename": "future_TDG.json",
+      "sha256": "d94a0cfded0406f91d7918391035ca78fb6b6989952b04e3a072806f0c8f2c60",
+      "provider_ticker": "TDG"
+    },
+    {
+      "ticker": "TDY",
+      "basename": "future_TDY.json",
+      "sha256": "dfae5c450f7a9269fcadd44faceb5523a075375f9830ecbac28e0f0de2dfa5f7",
+      "provider_ticker": "TDY"
+    },
+    {
+      "ticker": "TECH",
+      "basename": "future_TECH.json",
+      "sha256": "c25d400a1d76162c2ef3834918e85f63864bf48e930446570805c8e8c9d3d370",
+      "provider_ticker": "TECH"
+    },
+    {
+      "ticker": "TER",
+      "basename": "future_TER.json",
+      "sha256": "c89431d0cda2ff10f5149bebd505d345db1537bb65eedea98d1d79d56a47184a",
+      "provider_ticker": "TER"
+    },
+    {
+      "ticker": "TFC",
+      "basename": "future_TFC.json",
+      "sha256": "7ed5c2865cafcccc49f7c9c28f94c01b97fadd7d03b903da149dd098fa8d96d5",
+      "provider_ticker": "TFC"
+    },
+    {
+      "ticker": "TFX",
+      "basename": "future_TFX.json",
+      "sha256": "fd794d5a1d00cf4106b1d55fbd456274030fdd1d5caa953785b8e01defc857a8",
+      "provider_ticker": "TFX"
+    },
+    {
+      "ticker": "TGT",
+      "basename": "future_TGT.json",
+      "sha256": "101face83ff01ea9f8a70eb2b23342d482b8861ca80ee08e96bde392785b62ce",
+      "provider_ticker": "TGT"
+    },
+    {
+      "ticker": "TJX",
+      "basename": "future_TJX.json",
+      "sha256": "77aad2aa99e4b51a8ed21a7485589c1a329bd91bed87d92a14bb00eca035234b",
+      "provider_ticker": "TJX"
+    },
+    {
+      "ticker": "TMO",
+      "basename": "future_TMO.json",
+      "sha256": "a2c4703fbcf20898118f3965cf60eb640ccad4d246a735eef572e17c0c62f01b",
+      "provider_ticker": "TMO"
+    },
+    {
+      "ticker": "TMUS",
+      "basename": "future_TMUS.json",
+      "sha256": "2b7aa0431a0e101cb5ce29aef2b546eff08dd4ffda7793b580241b62f9976fae",
+      "provider_ticker": "TMUS"
+    },
+    {
+      "ticker": "TPR",
+      "basename": "future_TPR.json",
+      "sha256": "b8fee61f89587e750bbf088c4c6dc274cb66ad0fc980ac887d1b5b1dbcda0827",
+      "provider_ticker": "TPR"
+    },
+    {
+      "ticker": "TRMB",
+      "basename": "future_TRMB.json",
+      "sha256": "8edd4afbbbaee84ea4871536386e5f35d7fd1e78e438716e34940c4b10049a90",
+      "provider_ticker": "TRMB"
+    },
+    {
+      "ticker": "TROW",
+      "basename": "future_TROW.json",
+      "sha256": "aa79b317dd8f1ffef15523e723a8dcb71ad42b8ae7234c5964d20ff1736c1b6a",
+      "provider_ticker": "TROW"
+    },
+    {
+      "ticker": "TRV",
+      "basename": "future_TRV.json",
+      "sha256": "15049804922eb27aca82c310270e5af147b626f14f8b9e1339dbbf5b965355f6",
+      "provider_ticker": "TRV"
+    },
+    {
+      "ticker": "TSCO",
+      "basename": "future_TSCO.json",
+      "sha256": "2c57bb3dac391daa978fff3c085ee78df50c6a6c641b8392d4946215c4610a2a",
+      "provider_ticker": "TSCO"
+    },
+    {
+      "ticker": "TSLA",
+      "basename": "future_TSLA.json",
+      "sha256": "8a6b30df08204f5cd0b7e8afc5b919c6e1c214ebeca96b4797bdf08e8b66a4e7",
+      "provider_ticker": "TSLA"
+    },
+    {
+      "ticker": "TSN",
+      "basename": "future_TSN.json",
+      "sha256": "1058cad478931713b718d9f145ab0adde18a619d06110b5c1a4cbecfadd75b97",
+      "provider_ticker": "TSN"
+    },
+    {
+      "ticker": "TTWO",
+      "basename": "future_TTWO.json",
+      "sha256": "aa0de67c0504e5ba28ba005b374f8004f31ddd0dcf7a9a48d1520511946a9507",
+      "provider_ticker": "TTWO"
+    },
+    {
+      "ticker": "TXN",
+      "basename": "future_TXN.json",
+      "sha256": "0b95dc20df1c70f2c8c4e408495a6eb2988783ef9f6b0bc590ddbf74d7882ce5",
+      "provider_ticker": "TXN"
+    },
+    {
+      "ticker": "TXT",
+      "basename": "future_TXT.json",
+      "sha256": "d4491b44d2c547e0f1ab3a35826cc34d3d9e794beda299b27f5e7b36877838e1",
+      "provider_ticker": "TXT"
+    },
+    {
+      "ticker": "TYL",
+      "basename": "future_TYL.json",
+      "sha256": "8493f55b8473ea8105075b87d4bf463aadb4cbfa5cf7038e4a8ebebdb1e492ba",
+      "provider_ticker": "TYL"
+    },
+    {
+      "ticker": "UAA",
+      "basename": "future_UAA.json",
+      "sha256": "7acb09430068403f3b1382808c66381fb3cd32aa59d4c7d4ce0e1ba247032dee",
+      "provider_ticker": "UAA"
+    },
+    {
+      "ticker": "UAL",
+      "basename": "future_UAL.json",
+      "sha256": "8619ff200c309d581bd5e741b06d9b77ebf94ba065ddaebecfd90da5858bf144",
+      "provider_ticker": "UAL"
+    },
+    {
+      "ticker": "UDR",
+      "basename": "future_UDR.json",
+      "sha256": "b2501a69b7a721476aa4d0321e80edafcde9af6d6059ce9cd1abed8f781958d1",
+      "provider_ticker": "UDR"
+    },
+    {
+      "ticker": "UHS",
+      "basename": "future_UHS.json",
+      "sha256": "60c9b3af6052c58be0fa9d81159460e20f8937ff5bc3fd55fe03e4cb5e61aed7",
+      "provider_ticker": "UHS"
+    },
+    {
+      "ticker": "ULTA",
+      "basename": "future_ULTA.json",
+      "sha256": "07ce86c2eaffa47982d540c504112c6272eaab5ca6f463cd5f10144049fd2b64",
+      "provider_ticker": "ULTA"
+    },
+    {
+      "ticker": "UNH",
+      "basename": "future_UNH.json",
+      "sha256": "32f1261ce101db9578ff183f15664d12bdcb8638a0d6c4a3fbb2473d6ff356ca",
+      "provider_ticker": "UNH"
+    },
+    {
+      "ticker": "UNP",
+      "basename": "future_UNP.json",
+      "sha256": "f526b04d0bcbd39d93dbc1248685eda93831b192e1e1fa01ef22c7328ba68a7d",
+      "provider_ticker": "UNP"
+    },
+    {
+      "ticker": "UPS",
+      "basename": "future_UPS.json",
+      "sha256": "bf6630e8f8cbbf9b38ea026fab1579150cc6b4de817d6e6c98b75a77350582ca",
+      "provider_ticker": "UPS"
+    },
+    {
+      "ticker": "URI",
+      "basename": "future_URI.json",
+      "sha256": "3e7eb5ca65e511e1982fe2005d6608a3d564046a6e415bb13864344e5e08c559",
+      "provider_ticker": "URI"
+    },
+    {
+      "ticker": "USB",
+      "basename": "future_USB.json",
+      "sha256": "c227175fce18b959612efd34cbc82d049e555954023dddcae6bae7951bf8d0bf",
+      "provider_ticker": "USB"
+    },
+    {
+      "ticker": "V",
+      "basename": "future_V.json",
+      "sha256": "be754ecc5322af9720e98b737b235d584da511b6ab604ec9f47766db8e2eaf0e",
+      "provider_ticker": "V"
+    },
+    {
+      "ticker": "VFC",
+      "basename": "future_VFC.json",
+      "sha256": "8f0b1d2651d98d6eabe22f476b70ead5d83bb0c1861c3d170891a1176198a8ba",
+      "provider_ticker": "VFC"
+    },
+    {
+      "ticker": "VLO",
+      "basename": "future_VLO.json",
+      "sha256": "d5996f79e447eae2d101e554b49f191ec08b294201b8c709dd3e862f4bbe0c55",
+      "provider_ticker": "VLO"
+    },
+    {
+      "ticker": "VMC",
+      "basename": "future_VMC.json",
+      "sha256": "73ab424598b293e112b266cf6898b458d261beff859d29440a314080e6a17bb5",
+      "provider_ticker": "VMC"
+    },
+    {
+      "ticker": "VNO",
+      "basename": "future_VNO.json",
+      "sha256": "c6f7f95c4249eb3f90ee98f0400ee78e40d71f8fe23fcf1db225a1aa7b58dc76",
+      "provider_ticker": "VNO"
+    },
+    {
+      "ticker": "VRSK",
+      "basename": "future_VRSK.json",
+      "sha256": "0d56e48a5fbed4886de48b2ce9298baf7be885e32ab8ece9434fbc1de02a9a16",
+      "provider_ticker": "VRSK"
+    },
+    {
+      "ticker": "VRSN",
+      "basename": "future_VRSN.json",
+      "sha256": "291c95b5ce7b501a3b7df482b13fe84e6044eefea4906fd7b1bd2a8f5fb1843d",
+      "provider_ticker": "VRSN"
+    },
+    {
+      "ticker": "VRTX",
+      "basename": "future_VRTX.json",
+      "sha256": "13dee2700d7c11379955c129bf2913023323427480a06328878cff268d404a02",
+      "provider_ticker": "VRTX"
+    },
+    {
+      "ticker": "VTR",
+      "basename": "future_VTR.json",
+      "sha256": "eb172e8be7caf9779e45704ad8665427928757ecf09a728dd82634bfa595963e",
+      "provider_ticker": "VTR"
+    },
+    {
+      "ticker": "VTRS",
+      "basename": "future_VTRS.json",
+      "sha256": "ff73b7d05f2193feec980790b6b030e0548238c69ff8db010c25b1b058a70893",
+      "provider_ticker": "VTRS"
+    },
+    {
+      "ticker": "VZ",
+      "basename": "future_VZ.json",
+      "sha256": "2eef02f8cd322c21fbe8a245f38559514d8fc811ea3e1ea6a6c47548935fe2c8",
+      "provider_ticker": "VZ"
+    },
+    {
+      "ticker": "WAB",
+      "basename": "future_WAB.json",
+      "sha256": "70cbf9bd40b79afb43c6baecda6d904e716449ed4b654393a6d1c62c48a3a9f6",
+      "provider_ticker": "WAB"
+    },
+    {
+      "ticker": "WAT",
+      "basename": "future_WAT.json",
+      "sha256": "d5ceb0afd738ae094f90d6d95f6345f1dee78ecf956f974db70ad9f7c2faff48",
+      "provider_ticker": "WAT"
+    },
+    {
+      "ticker": "WDC",
+      "basename": "future_WDC.json",
+      "sha256": "d905c43da8222a74c3e582aed0111af714c6f2709f286180899c29b6db6520f8",
+      "provider_ticker": "WDC"
+    },
+    {
+      "ticker": "WEC",
+      "basename": "future_WEC.json",
+      "sha256": "912516e37e125a70391bfb1bebbb827cddfb73b26c6fcbb08c4cd5c530823ac4",
+      "provider_ticker": "WEC"
+    },
+    {
+      "ticker": "WELL",
+      "basename": "future_WELL.json",
+      "sha256": "b18ddfb69f66d11643fbd5230917eac9b52b229521760209a4ec14c004e19ba8",
+      "provider_ticker": "WELL"
+    },
+    {
+      "ticker": "WFC",
+      "basename": "future_WFC.json",
+      "sha256": "27cb47fd34d3b78f335512224e020d27207fb66054688537f8d5b841f93dcb2e",
+      "provider_ticker": "WFC"
+    },
+    {
+      "ticker": "WHR",
+      "basename": "future_WHR.json",
+      "sha256": "6313c80b73d26bc1313a6cc96029019a1efbc86577b75032d74134b60932e98a",
+      "provider_ticker": "WHR"
+    },
+    {
+      "ticker": "WM",
+      "basename": "future_WM.json",
+      "sha256": "0a3e6ebd0e7bc3352aa316c2c7b79c8d93b359bbd1c65b65767d7f0dc5f91431",
+      "provider_ticker": "WM"
+    },
+    {
+      "ticker": "WMB",
+      "basename": "future_WMB.json",
+      "sha256": "cf5da562fa900aee03ca7fa67bdb74be2718a728b5fc8eef2ef9e65eea8cc53b",
+      "provider_ticker": "WMB"
+    },
+    {
+      "ticker": "WMT",
+      "basename": "future_WMT.json",
+      "sha256": "66b2ab51c91bd0c2288a34f92fa42161c0339bde500f54fda2758ea4921d6ac4",
+      "provider_ticker": "WMT"
+    },
+    {
+      "ticker": "WRB",
+      "basename": "future_WRB.json",
+      "sha256": "b46a874440f7d3c1c1e28297ce622ff38e21ddaa85b287da28e9c2d46f916d48",
+      "provider_ticker": "WRB"
+    },
+    {
+      "ticker": "WST",
+      "basename": "future_WST.json",
+      "sha256": "28b93ffdba4c63e6724b0b3418587007dc1379d42b71dfce1923f4558877fe81",
+      "provider_ticker": "WST"
+    },
+    {
+      "ticker": "WY",
+      "basename": "future_WY.json",
+      "sha256": "83ad5c0041643ba8f7e03ba5bd441084948f363bf4f97dd2c228de6835aadfc7",
+      "provider_ticker": "WY"
+    },
+    {
+      "ticker": "WYNN",
+      "basename": "future_WYNN.json",
+      "sha256": "42e0e81e43a06264c170ccda5330640e1e34af259d64e313f8e92ef53604a0fb",
+      "provider_ticker": "WYNN"
+    },
+    {
+      "ticker": "XEL",
+      "basename": "future_XEL.json",
+      "sha256": "b3712935adff2d87075b681d9d1d42a24a1fdd6eb84905bc85c42723bc1f1085",
+      "provider_ticker": "XEL"
+    },
+    {
+      "ticker": "XOM",
+      "basename": "future_XOM.json",
+      "sha256": "709815ea7839925ebeba5dadad06c3fccaebc9249bd2c16b480972c84a9a7a53",
+      "provider_ticker": "XOM"
+    },
+    {
+      "ticker": "XRAY",
+      "basename": "future_XRAY.json",
+      "sha256": "425d14655dd553d9449e5270d2c203527f86e5a46bfc0728e86b631559ee2797",
+      "provider_ticker": "XRAY"
+    },
+    {
+      "ticker": "XYL",
+      "basename": "future_XYL.json",
+      "sha256": "8f1e6329141a8f83d9819bb8b5211c7b23b22ee5026eb1227b84a8d48e96ea62",
+      "provider_ticker": "XYL"
+    },
+    {
+      "ticker": "YUM",
+      "basename": "future_YUM.json",
+      "sha256": "1c063d1b5060f2d02a208ad010db08447c18e21c48829f26ec2f7e34a462471d",
+      "provider_ticker": "YUM"
+    },
+    {
+      "ticker": "ZBH",
+      "basename": "future_ZBH.json",
+      "sha256": "be6348bcf1b98295233cd5601342a52ede5c64f7974ab0dce5ed41d14f102083",
+      "provider_ticker": "ZBH"
+    },
+    {
+      "ticker": "ZBRA",
+      "basename": "future_ZBRA.json",
+      "sha256": "dd581c0c1fe255e7fbe8ef05094d106d3e900c4752440e9e00b4520a6368a24a",
+      "provider_ticker": "ZBRA"
+    },
+    {
+      "ticker": "ZION",
+      "basename": "future_ZION.json",
+      "sha256": "6e2714894d20177fef951f5863b623551932d1a3ff7bf7db91b7f030cd843fbf",
+      "provider_ticker": "ZION"
+    },
+    {
+      "ticker": "ZTS",
+      "basename": "future_ZTS.json",
+      "sha256": "98a6719c7cc5b1692db5bd7abef8a1fcc43b2b5cf57a9ea36ed7456de0ee4fae",
+      "provider_ticker": "ZTS"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/completion/m02_reserved_quotes/by_month.csv",
+      "sha256": "69d507dcccce592fcc4d1fa3237cbab5c055064c6343a0199822e3e64f0b6daa",
+      "bytes": 4872
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/signal_coverage.parquet",
+      "sha256": "1dfb71a961d358a0d0e80e66efe4f52b58f91894baac7dae322c240f58a7f60d",
+      "bytes": 73006
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/execution_coverage.parquet",
+      "sha256": "695760a6339b2b199feea2bf668cb5117e7c43deeb76b05c8bf2420d577db72a",
+      "bytes": 28043
+    }
+  ],
+  "code": {
+    "path": "tools/data_foundation/m02_reserved_quotes.py",
+    "sha256": "c3b633681f180971e7d19fc85b0c8290c5d8e83bb8a11b7a3e8213fa02c3fc15",
+    "bytes": 23151
+  }
+}
