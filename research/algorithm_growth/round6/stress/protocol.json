@@ -1,0 +1,17 @@
+{
+  "id": "M05-H54-joint-close-access",
+  "frozen_from": "713cc2a9ede7e0e4dc0b3affc3a7d4416e1ece0f",
+  "calendar": "2020 native H53 moving-universe tape, first published PVH branch. Start on 2019-12-31. Endpoint for annual losses is the close 252 sessions later, 2020-12-30. Account logs additionally through 2020-12-31.",
+  "methods": ["kelly", "markowitz"],
+  "profiles": ["moderate", "conservative"],
+  "scenarios": {
+    "original": {"ordinals": [], "fraction": null},
+    "first_close": {"ordinals": [1], "fraction": "1"},
+    "midyear_close": {"ordinals": [7], "fraction": "1"},
+    "consecutive_issue_denial": {"ordinals": [8, 9], "fraction": "0.20", "salt": "m05-h54-156410"}
+  },
+  "treatment": "Apply a precomputed shared synthetic broker denial to the published volume-eligible issue/session keys on the selected scheduled execution closes. Preserve already-existing halts, nominal valuation, adjusted history, eligible signal universe, events, economic rights, settlement release calendar, limits and fee conventions. Remove only affected keys from the broker-eligibility set. No order can be filled at a removed key. Candidate IDs for the partial mask pass the full-digest SHA-256 integer test: hash(salt + colon + stable issue) modulo five equals zero. Reuse the same hash over two sessions and both methods and profiles.",
+  "timing": "Generate decisions before the next scheduled close. No input change before first treatment. The lost execution is not automatically carried to an extra trading day. Nominal positions and rights still mark, and each later native allocation and admission decision uses shared causal windows and the actual account state of its branch.",
+  "verification": "Require exact original H53 money, lots and order batches in moderate. Require exact original strict published money, lots, order batches, terminal value and fees on the same 252-session horizon. For each treatment verify exact pre-execution ledger and orders, no fill on a blocked key, independent native reconciliation. Report submitted affected orders separately from foregone baseline fills on the first treatment date. Check severe and mild masks for both profiles. For broken support preserve the first unsupported position or event and reject annual-loss reporting for incomplete traces.",
+  "estimand": "Paired counterfactuals on a single dated market and roster. The treatment is synthetic close access. Report annual terminal loss relative to opening value, intra-year loss vs starting value, maximum drawdown, executed/denied lots, commission, turnover, changed native risk-gate decisions, and observed breaches of configured 25% or 10% limits. Report no estimates of outage probability, VaR, ES, or of statistical independence among the counterfactuals."
+}

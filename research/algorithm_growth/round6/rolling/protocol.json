@@ -1,0 +1,14 @@
+{
+  "experiment": "M05 annual rolling audit of archived order-sizing variants",
+  "base_commit": "713cc2a9ede7e0e4dc0b3affc3a7d4416e1ece0f",
+  "scope": {
+    "H51": "2017-03-31 through 2019-04-01; own fills and ledger, original archived target weights frozen for every arm",
+    "H53": "2019-12-31 through 2020-12-31; native targets and state-dependent admissibility recomputed for every signal and arm",
+    "evaluation": "For H51, flag the subset whose origin is at or after the existing 2017-10-02 calibration cutoff. Use the controls selected upstream, 75% Kelly and 100% Markowitz. Mark all other contrasts as descriptive."
+  },
+  "metrics": "All pairs of original closes separated by 252 exchange intervals. Inherit each arm's NAV at the origin. Compute net terminal loss, lowest close relative to origin, drawdown from the running peak since origin, fills and fees strictly after origin through terminal.",
+  "thresholds": "Use 10% and 25% of initial NAV for terminal losses and floor loss, strict terminal exceedance and inclusive floor touch. Use strict drawdown exceedance at 15% and 25% of running peak per existing profiles. Do not mix thresholds or count arms as additional market paths.",
+  "paired_comparisons": "Match H48 to the original orders, fixed 25%, 50%, and 75% within the same method, tape, and 252-session endpoints. Give exact directional counts and threshold transitions. Report both 2020 endpoints and, separately, the 253-session calendar-year result as endpoint sensitivity.",
+  "handling": "Use only complete shared archived marks. Check expected input SHA-256, calendar contiguity, both archived baseline maxima and thresholds, all 10 exact published H53 252-session anchor losses, and exact capital component sums. Independently recompute every row using rational arithmetic. Save dates and quantitative results for reproduction.",
+  "inference": "Historical windows heavily overlap. Count maximum nonoverlapping return intervals, use 59/299 only as IID illustrations for finite one-sided 95% maximum-based VaR95/VaR99 bounds. No tail estimate, no new scenario law and no 2022–2025 outcomes."
+}

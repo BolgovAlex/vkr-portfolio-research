@@ -1,0 +1,18 @@
+{
+  "id": "M05-dated-source-coverage-2017-2021",
+  "repository_baseline": "713cc2a9ede7e0e4dc0b3affc3a7d4416e1ece0f",
+  "origin_from": "2017-03-31",
+  "development_cutoff": "2021-12-31",
+  "return_sessions": 252,
+  "historical_closes": 253,
+  "capital_state": "An empty portfolio immediately after the origin close. The analysis tracks possible inventory, without allocating capital or optimising decisions.",
+  "origin_rule": "Include each NYSE monthly signal at or after the first origin whose observation interval of 252 subsequent release-calendar sessions ends within development. Report every origin, including failed windows.",
+  "membership_rule": "At each signal take the intersection of available S02 admission, the preexisting 253-session signal window and warmup closes, S04 dated nominal marks, and explicit source-time checks. Require valid positive finite price, the same dated provider ticker, the expected next calendar session, and no information later than the signal. Audit observations after the signal separately, without pruning this roster.",
+  "released_layers": {
+    "S04": "Reuse original next-close loader with its released dividend corrections and isolated CTA marks. Baseline buy mask is positive documented regular-session volume and the original blocking evidence.",
+    "continuity_and_cash": "Reuse released off-roster holding continuation and exit-only sale evidence. Restore only preexisting failed cash events whose CUSIP, ex date, symbol, positive amount and release calendar agree with the published cash overlay. Additional case-specific rights or price repairs used by later actual H51/H53 runs are not generalized to the development grid."
+  },
+  "states": "On each monthly next close, a documented positive regular-session volume without a known close halt is an input to the conditional executable-price convention, not independently confirmed status at the exact close. Treat an explicit documented close halt as a known blocked state and absent supporting rows as unknown. Record S04 nominal marks and basis/cash action failures independently. Published exit-only execution evidence cannot open a new position.",
+  "post_exit_envelope": "From empty inventory, add all known conditional purchases that could fill at the next close if funds, order and limit permit, with positive nominal price, known basis and rights, and no same-close split. Retain the ever-acquirable set for the rest of the window because no fill on sale is a possible case. On each subsequent session check modeled fresh closes and unresolved corporate rights, and on each later scheduled close check trade states of potential incumbents outside the new roster. This is a conservative state-support envelope under released data, not proof that every potential holding can coexist, nor evidence an actual policy reaches any failure. An optimistic screen checks only changing admitted rosters. Compare both layers without changing dated admission.",
+  "counting": "Each generated window contains the origin close and 252 subsequent sessions. A second audit interval can touch the first endpoint since the sets of return sessions are disjoint. Count the explicit maximum disjoint windows, repeated sessions, and signature of nominal roster growth. Disjoint dates do not imply probabilistic independence. Write row-level counts and unique failure witnesses. Future coverage is a diagnostic of a historical candidate donor only, never a rule for available investment at that historical signal."
+}

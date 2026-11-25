@@ -1,0 +1,306 @@
+"""Inventory-support audit for released dated S02/S04 development sources."""
+
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+import pandas as pd
+
+
+HERE = Path(__file__).resolve().parent
+S02 = Path('research/data_foundation/s02')
+DAILY = Path('research/data_foundation/s02_daily')
+CON = Path('research/s04_cash_continuity')
+
+
+def digest(path: Path) -> str:
+    value = sha256()
+    with path.open('rb') as source:
+        for block in iter(lambda: source.read(1024**2), b''):
+            value.update(block)
+    return value.hexdigest()
+
+
+def day_groups(keys):
+    result = defaultdict(set)
+    for day, issue in keys:
+        result[day].add(issue)
+    return dict(result)
+
+
+def roster_by_execution(repo, signals, sessions, start, cutoff, history_count):
+    s02 = pd.read_parquet(repo / S02 / 'admissions.parquet', columns=[
+        'signal_date', 'security_id', 'ticker', 'provider_ticker', 'signal_at_utc', 'membership_available_at_utc',
+        'ticker_known_at_utc', 'cusip_known_at_utc',
+    ])
+    s02 = s02.loc[s02.signal_date.between(start, cutoff)]
+    windows = s02.merge(pd.read_parquet(repo / DAILY / 'development_signal_windows.parquet'),
+                        on=['signal_date', 'security_id', 'provider_ticker'], validate='one_to_one')
+    paths = pd.read_parquet(repo / DAILY / 'development_warmup_closes.parquet', columns=[
+        'session_date', 'provider_ticker', 'adjusted_close_archive', 'assumed_available_at_utc',
+    ])
+    assert not paths.duplicated(['session_date', 'provider_ticker']).any()
+    bars = paths.pivot(index='session_date', columns='provider_ticker', values='adjusted_close_archive')
+    known = paths.pivot(index='session_date', columns='provider_ticker', values='assumed_available_at_utc')
+    where = {d: i for i, d in enumerate(sessions)}
+    nominations, source_counts = {}, []
+    for stamp, roster in sorted(signals.items()):
+        stamp = pd.Timestamp(stamp)
+        ix = where.get(stamp)
+        if not start <= stamp < cutoff or ix is None or ix + 1 >= len(sessions):
+            continue
+        assert ix + 1 >= history_count
+        expected = sessions[ix + 1]
+        assert roster.next_scheduled_session.eq(expected).all()
+        assert roster.signal_at_utc.nunique() == 1
+        clock = roster.signal_at_utc.iloc[0]
+        lookback = sessions[ix + 1 - history_count:ix + 1]
+        rows = windows.loc[windows.signal_date.eq(stamp) & windows.security_id.isin(roster.security_id)].copy()
+        timestamps = ['membership_available_at_utc', 'ticker_known_at_utc', 'cusip_known_at_utc']
+        dated_symbol = rows.security_id.map(roster.set_index('security_id').source_symbol)
+        rows = rows.loc[
+            rows.ticker.eq(dated_symbol) & rows.signal_at_utc.eq(clock) & rows[timestamps].le(clock).all(axis=1)
+            & rows.first_session.le(lookback[0])
+        ]
+        bars_in_window = bars.reindex(index=lookback, columns=rows.provider_ticker.unique())
+        known_in_window = known.reindex_like(bars_in_window)
+        valid = (np.isfinite(bars_in_window) & bars_in_window.gt(0) & known_in_window.le(clock)).all()
+        good_by_ticker = rows.loc[rows.provider_ticker.map(valid).fillna(False).astype(bool)]
+        marks = roster.set_index('security_id').close_nominal_candidate_usd
+        valid_marks = set(marks.loc[np.isfinite(marks) & marks.gt(0)].index)
+        candidates = set(good_by_ticker.security_id) & valid_marks
+        nominations[expected.date()] = candidates
+        source_counts.append({'signal': str(stamp.date()), 'execution': str(expected.date()),
+                              'native_nominal_count': len(roster), 'joint_point_in_time_count': len(candidates)})
+    anchors = pd.read_parquet(
+        repo / 'research/stage_close/s04_causal/nominal_signal_marks.parquet',
+        columns=['signal_date', 'signal_at_utc', 'latest_anchor_published_at_utc', 'nominal_mark_admitted'],
+    )
+    anchors = anchors.loc[anchors.signal_date.between(start, cutoff) & anchors.nominal_mark_admitted]
+    assert anchors.latest_anchor_published_at_utc.le(anchors.signal_at_utc).all()
+    return nominations, source_counts
+
+
+def cash_supplement(repo, actions):
+    overrides = pd.read_csv(repo / CON / 'cash_overlay.csv', parse_dates=['date', 'pay_date'])
+    assert not overrides.duplicated(['date', 'security_id']).any()
+    restored, absent, already = 0, 0, 0
+    for row in overrides.itertuples(index=False):
+        day = row.date.date()
+        entries = actions.get(day, {})
+        original = entries.get(row.security_id)
+        if original is None:
+            absent += 1
+            continue
+        assert original.source_symbol == row.symbol
+        if not original.cash_failure:
+            assert original.payable_on == row.pay_date and original.cash_usd == row.amount_usd
+            already += 1
+            continue
+        assert original.event_type == 'dividends' and original.split_ratio == 1 and not original.basis_failure
+        assert row.pay_date >= row.date and row.amount_usd > 0 and str(row.source_url).startswith('https://')
+        entries[row.security_id] = original._replace(cash_failure=False, payable_on=row.pay_date, cash_usd=row.amount_usd,
+                                                     event_evidence=row.source_url, cash_source_grade=row.evidence_grade,
+                                                     event_status='confirmed_nominal_cash_from_issuer')
+        restored += 1
+    return {'cash_terms_applied': restored, 'cash_terms_already_resolved': already, 'cash_terms_absent_from_tape': absent}
+
+
+@dataclass
+class Layer:
+    marks: dict
+    bad_rights: dict
+    buy_eligible: dict
+    sell_eligible: dict
+    can_block: dict
+    not_openable: dict
+
+
+def layer_of(marks, actions, buy, trade, halts):
+    quotes = marks.nominal_close_candidate_usd
+    quotes = quotes.loc[np.isfinite(quotes) & quotes.gt(0)]
+    fresh = day_groups((stamp.date(), issue) for stamp, issue in quotes.index)
+    bad, blocked = defaultdict(set), defaultdict(set)
+    for day, entries in actions.items():
+        for issue, event in entries.items():
+            if (event.cash_failure or event.basis_failure or not np.isfinite(event.split_ratio)
+                    or event.split_ratio <= 0 or
+                    (event.cash_usd > 0 and (pd.isna(event.payable_on) or
+                                          pd.Timestamp(event.payable_on).date() < day))):
+                bad[day].add(issue)
+                blocked[day].add(issue)
+            if event.split_ratio != 1:
+                blocked[day].add(issue)
+    return Layer(fresh, dict(bad), day_groups(buy - halts), day_groups(trade - halts), day_groups(halts), dict(blocked))
+
+
+def witness_missing(counters, examples, all_keys, name, day, missing):
+    counters[name] += len(missing)
+    if not missing:
+        return
+    all_keys[name].update((day, issue) for issue in missing)
+    if name not in examples:
+        examples[name] = {'date': str(day), 'security_id': min(missing)}
+
+
+def inspect(sessions, nominations, layer, releases, universal_gaps):
+    counts = Counter(dict.fromkeys([
+        'new_roster_missing_trade_state', 'new_roster_missing_execution_mark', 'new_roster_unresolved_execution_right',
+        'new_roster_candidate_close_checks', 'new_roster_missing_daily_mark',
+        'new_roster_unresolved_daily_right', 'entry_count', 'added_roster_names', 'removed_roster_names',
+        'possible_hold_close_checks', 'possible_hold_missing_mark', 'possible_hold_unresolved_right',
+        'possible_off_roster_checks', 'possible_off_roster_missing_mark', 'possible_off_roster_unresolved_right',
+        'off_roster_scheduled_close_checks', 'off_roster_missing_trade_state', 'off_roster_missing_reference_for_sale',
+        'settlement_schedule_gaps',
+    ], 0))
+    active, ever_openable, examples = set(), set(), {}
+    widths, switches = [], []
+    for day in sessions:
+        fresh = layer.marks.get(day, set())
+        bad = layer.bad_rights.get(day, set())
+        if day in nominations:
+            old, active = active, nominations[day]
+            if widths:
+                counts['added_roster_names'] += len(active - old)
+                counts['removed_roster_names'] += len(old - active)
+                switches.append(active != old)
+            widths.append(len(active))
+            buy = layer.buy_eligible.get(day, set())
+            sell = layer.sell_eligible.get(day, set())
+            halt = layer.can_block.get(day, set())
+            witness_missing(counts, examples, universal_gaps, 'new_roster_missing_trade_state', day,
+                            active - (buy | halt))
+            witness_missing(counts, examples, universal_gaps, 'new_roster_missing_execution_mark', day, active - fresh)
+            witness_missing(counts, examples, universal_gaps, 'new_roster_unresolved_execution_right', day, active & bad)
+            incumbents = ever_openable - active
+            counts['off_roster_scheduled_close_checks'] += len(incumbents)
+            witness_missing(counts, examples, universal_gaps, 'off_roster_missing_trade_state', day,
+                            incumbents - (sell | halt))
+            witness_missing(counts, examples, universal_gaps, 'off_roster_missing_reference_for_sale', day,
+                            incumbents & (sell - fresh))
+            new = (active & buy & fresh) - layer.not_openable.get(day, set())
+            counts['entry_count'] += len(new)
+            counts['settlement_schedule_gaps'] += int(day not in releases)
+        else:
+            new = set()
+        counts['new_roster_candidate_close_checks'] += len(active)
+        witness_missing(counts, examples, universal_gaps, 'new_roster_missing_daily_mark', day, active - fresh)
+        witness_missing(counts, examples, universal_gaps, 'new_roster_unresolved_daily_right', day, active & bad)
+        counts['possible_hold_close_checks'] += len(ever_openable)
+        witness_missing(counts, examples, universal_gaps, 'possible_hold_missing_mark', day, ever_openable - fresh)
+        witness_missing(counts, examples, universal_gaps, 'possible_hold_unresolved_right', day, ever_openable & bad)
+        carry = ever_openable - active
+        counts['possible_off_roster_checks'] += len(carry)
+        witness_missing(counts, examples, universal_gaps, 'possible_off_roster_missing_mark', day, carry - fresh)
+        witness_missing(counts, examples, universal_gaps, 'possible_off_roster_unresolved_right', day, carry & bad)
+        ever_openable |= new
+    execution_complete = bool(widths and min(widths) and not any(counts[name] for name in (
+        'new_roster_missing_trade_state', 'new_roster_missing_execution_mark',
+        'new_roster_unresolved_execution_right', 'settlement_schedule_gaps',
+    )))
+    optimistic = execution_complete and not any(counts[key] for key in (
+        'new_roster_missing_daily_mark', 'new_roster_unresolved_daily_right',
+    ))
+    conservative = execution_complete and not any(counts[key] for key in (
+        'possible_hold_missing_mark', 'possible_hold_unresolved_right', 'off_roster_missing_trade_state',
+        'off_roster_missing_reference_for_sale',
+    ))
+    return {'monthly_opportunities': len(widths), 'min_dated_candidates': min(widths, default=0),
+            'max_dated_candidates': max(widths, default=0), 'roster_changes': sum(switches),
+            'distinct_potential_holdings': len(ever_openable), 'entry_support_complete': execution_complete,
+            'optimistic_own_roster_support_complete': optimistic, 'conservative_inventory_support_complete': conservative,
+            'counts': dict(counts), 'first_failure_witnesses': examples}
+
+
+def disjoint(windows):
+    ends, chosen = None, []
+    for start, end in sorted(windows, key=lambda t: t[1]):
+        if ends is None or start >= ends:
+            chosen.append([str(start), str(end)])
+            ends = end
+    return chosen
+
+
+def run(repo, protocol):
+    sys.path.insert(0, str(repo))
+    from tools.data_foundation import s04_close_replay as native
+    from tools.data_foundation import s04_replay_continuity as continuity
+
+    start, cutoff = map(pd.Timestamp, [protocol['origin_from'], protocol['development_cutoff']])
+    horizon = protocol['return_sessions']
+    base_marks, actions, signals, _, releases, tape, halts, trade, _, native_inputs = native.load_inputs(False)
+    calendar = pd.read_csv(native.SESSIONS, parse_dates=['session_date'])
+    exchange_dates = set(calendar.session_date.dt.date)
+    releases = {trade_date: release_date for trade_date, release_date in releases.items()
+                if release_date in exchange_dates and release_date > trade_date}
+    calendar = calendar.loc[calendar.session_date.le(cutoff)].sort_values('session_date')
+    assert calendar.session_date.is_unique
+    sessions = pd.DatetimeIndex(calendar.session_date)
+    known_nominations, widths = roster_by_execution(repo, signals, sessions, start, cutoff, protocol['historical_closes'])
+    nominations = {day.date(): known_nominations.get(day.date(), set()) for day in sessions[1:]
+                   if day >= start and calendar.is_month_end.iloc[sessions.get_loc(day) - 1]}
+    buy = set(trade)
+    base = layer_of(base_marks, actions, buy, trade, halts)
+    expanded, continuity_counts = continuity.extend_positions(base_marks, actions, tape, halts, trade)
+    extras = cash_supplement(repo, actions)
+    extended = layer_of(expanded, actions, buy, trade, halts)
+    unique_gap_keys = {'s04': defaultdict(set), 'continuity_and_cash': defaultdict(set)}
+    rows, session_uses = [], Counter()
+    for i in np.flatnonzero(calendar.is_month_end & calendar.session_date.ge(start)):
+        if i + horizon >= len(sessions):
+            continue
+        interval = sessions[i + 1:i + 1 + horizon].date.tolist()
+        assert len(interval) == horizon and interval[0] in nominations
+        session_uses.update(interval)
+        stats = {name: inspect(interval, nominations, layer, releases, unique_gap_keys[name])
+                 for name, layer in (('s04', base), ('continuity_and_cash', extended))}
+        rows.append({'origin': str(sessions[i].date()), 'terminal': str(interval[-1]), 'layers': stats})
+    evidence = {'origin_windows': len(rows),
+                'maximum_disjoint_return_windows': disjoint([(x['origin'], x['terminal']) for x in rows]),
+                'session_overlap': {'unique_return_sessions': len(session_uses),
+                                    'overlapping_return_sessions': sum(n > 1 for n in session_uses.values()),
+                                    'window_session_observations': sum(session_uses.values()),
+                                    'max_windows_sharing_session': max(session_uses.values(), default=0)},
+                'counts_by_layers': {}}
+    completeness = ('entry_support_complete', 'optimistic_own_roster_support_complete',
+                    'conservative_inventory_support_complete')
+    for name in unique_gap_keys:
+        details = [row['layers'][name] for row in rows]
+        by_issue = Counter(issue for _, issue in unique_gap_keys[name]['possible_hold_missing_mark'])
+        evidence['counts_by_layers'][name] = {
+            **{key: sum(item[key] for item in details) for key in completeness},
+            'unique_missing_keys': {key: len(missing) for key, missing in sorted(unique_gap_keys[name].items())},
+            'most_common_blockers_on_potential_holds': sorted(by_issue.items(), key=lambda x: (-x[1], x[0]))[:10],
+        }
+    selected = [*native_inputs, repo / S02 / 'admissions.parquet', repo / DAILY / 'development_signal_windows.parquet',
+                repo / DAILY / 'development_warmup_closes.parquet', Path(continuity.MARKS), Path(continuity.EVENTS),
+                Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
+    return {'study': protocol['id'], **evidence, 'roster_inputs': widths,
+            'continuity_counts_full_release': continuity_counts, 'cash_counts_full_release': extras,
+            'source_sha256': {f.relative_to(repo).as_posix(): digest(f) for f in selected}, 'windows': rows}
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, required=True)
+    parser.add_argument('--out', type=Path, default=HERE / 'result.json')
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    protocol = json.loads((HERE / 'protocol.json').read_text())
+    result = run(args.repo.resolve(), protocol)
+    payload = (json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + '\n').encode()
+    if args.check:
+        assert args.out.read_bytes() == payload
+    else:
+        args.out.write_bytes(payload)
+    print(json.dumps({k: result[k] for k in ('origin_windows', 'maximum_disjoint_return_windows', 'session_overlap',
+                                            'counts_by_layers')}, indent=2))
+
+
+if __name__ == '__main__':
+    main()
