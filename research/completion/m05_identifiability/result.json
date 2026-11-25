@@ -1,0 +1,51 @@
+{
+  "study": "M05-annual-risk-identifiability",
+  "confidence": "0.95",
+  "method": "one-sided exact Clopper-Pearson, zero observed breaches",
+  "formula": "upper=1-alpha**(1/n)",
+  "assumption": "The n annual paths are independent Bernoulli observations from the same fixed policy and data-generating law.",
+  "frozen_evidence": {
+    "maximum_disjoint_source_windows": 4,
+    "maximum_nonoverlapping_realized_policy_windows": 2,
+    "overlapping_policy_windows_not_independent": 253,
+    "complete_broad_annual_input_windows": 0,
+    "missing_off_roster_mark_keys": 15002
+  },
+  "minimum_independent_zero_breach_paths": {
+    "VaR95": 59,
+    "VaR99": 299
+  },
+  "rows": [
+    {
+      "independent_paths": 2,
+      "zero_breach_upper_95_probability": "0.776393202250",
+      "certifies_VaR95": false,
+      "certifies_VaR99": false
+    },
+    {
+      "independent_paths": 4,
+      "zero_breach_upper_95_probability": "0.527129195498",
+      "certifies_VaR95": false,
+      "certifies_VaR99": false
+    },
+    {
+      "independent_paths": 59,
+      "zero_breach_upper_95_probability": "0.049507609888",
+      "certifies_VaR95": true,
+      "certifies_VaR99": false
+    },
+    {
+      "independent_paths": 299,
+      "zero_breach_upper_95_probability": "0.009969146793",
+      "certifies_VaR95": true,
+      "certifies_VaR99": true
+    }
+  ],
+  "decision": "cannot_certify",
+  "limits": [
+    "The calculation is a power bound, not an estimate of VaR or ES.",
+    "The independence assumption is favourable and is not established.",
+    "Expected shortfall is not distribution-free identifiable here.",
+    "The 253 overlapping windows must not be counted as independent."
+  ]
+}
