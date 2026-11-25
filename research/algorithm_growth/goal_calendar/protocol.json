@@ -1,0 +1,26 @@
+{
+  "id": "five-year-wealth-feedback-vs-calendar-v1",
+  "months": 60,
+  "goal_real_usd": 175000,
+  "primary_law": "empirical_block_6",
+  "primary_execution": "two_uniformly_blocked_months",
+  "calibration_paths": 8192,
+  "evaluation_paths": 32768,
+  "calibration_seed": 826309,
+  "evaluation_seed": 167975,
+  "calendar_step_months": [6, 12, 18, 24, 30, 36, 42, 48, 54],
+  "calendar_curve_powers": [0.5, 1, 2, 4, 8],
+  "max_exposure_gap_pp": 2,
+  "max_drawdown_p95_gap_pp": 1,
+  "max_drawdown_p95_pct": 20,
+  "max_yearly_exposure_gap_pp": 5,
+  "rules": [
+    "Use the unchanged transfer market laws, cash ledger, fees and goal. Freeze the original probability-maximising dynamic policy.",
+    "Calendar controls set 60 predetermined real stock notionals. The quotas are nonincreasing, in the same 10000 dollar increments and with the same 60000 dollar cap as the dynamic strategy. They preserve holdings when the requested quota equals the rounded current quota. Execution and cash constraints use only real current book availability.",
+    "Search all unique constant, two-step, and rounded decreasing power schedules. End units are from zero to start units. At t=0 the power schedule begins at start and at t=59 ends at end. Fix the selected schedule independently for each market and fill scenario before evaluation.",
+    "On calibration require an absolute exposure difference at most 2 percentage points, p95 drawdown gap at most 1 percentage point, and both p95 drawdowns at most 20 percent. Among passing profiles select the smallest RMS difference of average stock fractions by year, then the smallest maximum standardized exposure and drawdown gap, and break exact ties by the lexicographic order of the complete schedule. If none pass pick the nearest standardized risk vector and report failure.",
+    "On common independent evaluation paths check both risk gaps again. The yearly exposure gap is an additional check: no annual mean exposure may differ by more than 5 percentage points when calling profiles closely matched.",
+    "Secondary diagnostic: replace only the dynamic policy wealth lookup with the month-specific median pretrade wealth from its calibration replay. Keep the observed regime, remaining refusal budget, holdings, and actual buying power. Do not recalibrate this diagnostic or silently fail its risk gates.",
+    "Primary effect is the paired change in unconditional real shortfall. Also report goal probability, mean terminal wealth, execution misses, fee and turnover differences. Monte Carlo intervals address only simulation error. Never read reserve 2022-2025."
+  ]
+}

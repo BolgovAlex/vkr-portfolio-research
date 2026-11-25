@@ -52,7 +52,7 @@ def macro_scenarios(law, game, monthly, months, count, seed):
     return [(regimes[t], sample[t, :, 0], mask[t]) for t in range(months)]
 
 
-def freeze_original(game, study):
+def freeze_original(game, study, *, policy_names=None):
     training = json.loads(TRAINING.read_text())
     reference = json.loads((SOURCE / 'synthetic_60.json').read_text())
     assert study['months'] == reference['months'] and study['goal_real_usd'] == training['goal_real_usd']
@@ -61,7 +61,9 @@ def freeze_original(game, study):
     assert reference['scenario_law_sha256'] == digest(MODEL / 'protocol.json')
     assert reference['solver_sha256'] == digest(MODEL / 'goal_game.py')
     tables = {}
-    for name, weight in training['goal_weights'].items():
+    names = training['goal_weights'] if policy_names is None else policy_names
+    for name in names:
+        weight = training['goal_weights'][name]
         score, actions = solve(
             game, study['months'], study['goal_real_usd'], study['miss_budget'], training['decision_information'],
             save_policy=True, all_budget_actions=True, deposit_at_end=True, goal_weight=weight,
@@ -72,30 +74,43 @@ def freeze_original(game, study):
     return tables
 
 
-def ledger(game, study, rows, blocked_execution, *, policy=None, passive_fraction=None):
-    assert (policy is None) != (passive_fraction is None)
+def ledger(game, study, rows, blocked_execution, *, policy=None, passive_fraction=None,
+           calendar_units=None, wealth_reference=None, capture_profile=False):
+    assert sum(rule is not None for rule in (policy, passive_fraction, calendar_units)) == 1
     n = len(rows[0][0])
     target, cap = study['goal_real_usd'], study['max_target_stock_usd']
     contribution, fee = study['monthly_real_contribution_usd'], study['fee_per_side']
+    if wealth_reference is not None:
+        assert policy is not None and len(wealth_reference) == len(rows) and min(wealth_reference) >= cap
+    if calendar_units is not None:
+        assert len(calendar_units) == len(rows) and all(0 <= q < game.levels for q in calendar_units)
     cash = np.full(n, study['initial_real_usd'], dtype=float)
     stock, exposure, drawdown, fees = (np.zeros(n) for _ in range(4))
     unit_index, peak = np.ones(n), np.ones(n)
+    turnover = np.zeros(n) if capture_profile else None
+    monthly_exposure, pretrade_median = [], []
     clipped = np.zeros(n, dtype=int)
     budget = np.full(n, study['miss_budget'])
     earmark = cash * passive_fraction if passive_fraction is not None else None
     unit_notional = game.collateral * game.quantum
     for t, (regime, real_return, blocked) in enumerate(rows):
         before = cash + stock
-        if policy is None:
+        if capture_profile and policy is not None:
+            pretrade_median.append(float(np.median(before)))
+        if passive_fraction is not None:
             requested = np.minimum(np.maximum(cap - stock, 0.), earmark / (1. + fee))
         else:
-            point = np.floor(before / game.quantum).astype(int)
-            clipped += point >= policy[t].shape[-1]
-            point = np.minimum(point, policy[t].shape[-1] - 1)
             held = np.floor(stock / unit_notional + .5).astype(int)
             held = np.minimum(held, game.levels - 1)
             held = np.minimum(held, np.floor(before / unit_notional).astype(int))
-            desired = policy[t][regime, budget, held, point].astype(int)
+            if policy is None:
+                desired = calendar_units[t]
+            else:
+                decision_wealth = before if wealth_reference is None else wealth_reference[t]
+                point = np.floor(decision_wealth / game.quantum).astype(int)
+                clipped += point >= policy[t].shape[-1]
+                point = np.minimum(point, policy[t].shape[-1] - 1)
+                desired = policy[t][regime, budget, held, point].astype(int)
             requested = np.where(desired == held, 0., desired * unit_notional - stock)
         order = np.minimum(requested, cash / (1. + fee))
         order = np.where(np.abs(order) > 1e-8, order, 0.)
@@ -110,7 +125,11 @@ def ledger(game, study, rows, blocked_execution, *, policy=None, passive_fractio
             earmark += contribution * passive_fraction - filled - cost
             assert (earmark >= -1e-7).all()
         assert (stock >= -1e-7).all() and (cash >= -1e-7).all()
-        exposure += stock / (stock + cash)
+        stock_fraction = stock / (stock + cash)
+        exposure += stock_fraction
+        if capture_profile:
+            monthly_exposure.append(float(stock_fraction.mean()))
+            turnover += np.abs(filled) / before
         stock *= 1. + real_return
         unit_index *= (stock + cash) / before
         np.maximum(peak, unit_index, out=peak)
@@ -118,11 +137,15 @@ def ledger(game, study, rows, blocked_execution, *, policy=None, passive_fractio
         cash += contribution
     terminal = cash + stock
     exit_value = terminal - stock * fee
-    return {
+    result = {
         'terminal': terminal, 'exit': exit_value, 'shortfall': np.maximum(target - terminal, 0.),
         'reached': terminal >= target, 'exposure': exposure / len(rows), 'drawdown': drawdown,
         'fees': fees, 'misses': study['miss_budget'] - budget, 'clipped': clipped,
     }
+    if capture_profile:
+        result.update(monthly_exposure=np.array(monthly_exposure), pretrade_median_wealth=pretrade_median,
+                      annual_turnover=12 / len(rows) * turnover)
+    return result
 
 
 def summary(trace, study):
