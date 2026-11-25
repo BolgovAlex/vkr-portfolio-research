@@ -14,7 +14,7 @@ MARKET = (
 )
 
 
-def exhaustive(game, months, goal, budget, information, fixed=None):
+def exhaustive(game, months, goal, budget, information, fixed=None, first=None):
     @cache
     def step(t, wealth, held, regime, delays):
         if wealth < game.collateral * held:
@@ -26,6 +26,8 @@ def exhaustive(game, months, goal, budget, information, fixed=None):
                     if after_deposit >= new * game.collateral + abs(held - new) * game.fee]
         if fixed is not None:
             possible = [max(new for new in possible if new <= fixed)]
+        if t == 0 and first is not None:
+            possible = [first]
         best = Fraction(0)
         for new in possible:
             cells = defaultdict(list)
@@ -49,6 +51,27 @@ def exhaustive(game, months, goal, budget, information, fixed=None):
 
 
 class GameTests(unittest.TestCase):
+    def test_end_of_month_deposit_cannot_fund_same_month_opening_order(self):
+        market = ((Outcome('up', 2, 0, 100),),)
+        game = Game(1, 1, 1, 2, 0, 2, 0, 0, market)
+        at_open, _ = solve(game, 1, 3, 0, 'first_session')
+        at_end, _ = solve(game, 1, 3, 0, 'first_session', deposit_at_end=True)
+        self.assertEqual((at_open[0], at_end[0]), (1.0, 0.0))
+
+    def test_policy_can_keep_an_action_for_every_remaining_budget(self):
+        market = ((Outcome('down', -3, 0, 50), Outcome('down', -1, 0, 10), Outcome('up', 2, 0, 40)),)
+        game = Game(1, 4, 0, 2, 0, 3, 0, 1, market)
+        full, actions = solve(game, 3, 9, 2, 'first_session', save_policy=True, all_budget_actions=True)
+        legacy, nominal = solve(game, 3, 9, 2, 'first_session', save_policy=True)
+        self.assertEqual(full.tolist(), legacy.tolist())
+        self.assertEqual(actions[0][0, :, 1, 4].tolist(), [2, 2, 1])
+        for budget, action in enumerate(actions[0][0, :, 1, 4].tolist()):
+            tree = [exhaustive(game, 3, 9, budget, 'first_session', first=candidate) for candidate in range(3)]
+            self.assertEqual(tree[action], max(tree))
+            self.assertAlmostEqual(full[budget], float(tree[action]), places=12)
+        for stored, previous in zip(actions, nominal, strict=True):
+            self.assertTrue((stored[:, 0] == previous).all())
+
     def test_exact_tree_matches_three_information_classes_and_fixed_policies(self):
         for deposit in (0, 1, 2):
             game = Game(1, 9, deposit, 2, 1, 3, 0, 0, MARKET)

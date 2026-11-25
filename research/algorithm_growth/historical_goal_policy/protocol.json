@@ -1,0 +1,17 @@
+{
+  "id": "goal-policy-retrospective-spy-cash-36-months-v1",
+  "goal_purchasing_power_usd": 150000,
+  "initial_nominal_wealth_usd": 100000,
+  "monthly_reference_deposit_usd": 1000,
+  "fee_bps_per_side": 10,
+  "limit_fraction": "0.05",
+  "cash_payout_withholding_rate": "0.15",
+  "annual_realized_capital_gain_tax_rate": "0.13",
+  "holdings_grid": "State uses cash and asset value at signal with last released CPI. Wealth is floored to $10; equity notional is rounded to the nearest $10k with half up and capped at $60k. Guard the rounded state by the money available in the model. Start the synthetic wealth grid with a $250k upper bound on possible opening wealth before forward extension; record any state outside either grid.",
+  "synthetic_rule": "Use unchanged scenario probabilities and payoff regimes from real-funding-target-with-bounded-execution-failures. Move deposits to the end of a period, after its return and before the next signal. Check next-state collateral on that monthly cut after contribution. The portable policy stores an action separately for each remaining refusal budget. Prices do not calibrate or tune the policy. Initial regime normal; stress if previous to current month's observed nominal SPY close return is at most -5%.",
+  "execution": "One net order in whole shares from current holdings to new target. If the optimal target equals the projected current number of exposure units, preserve actual lots without an order. Reserve all purchase cash at the limit and fee. On the next market close enforce the limit and positive session volume, mark the trade as conditional. Sales settle after three exchange sessions before 2017-09-05 and two thereafter. A nonempty submitted order with no execution decreases the budget by one, floored at zero; additional misses remain measured and outside the synthetic stress class.",
+  "baseline_policies": ["cash", "fixed_real_30000", "fixed_real_60000", "nominal_goal", "bounded_goal"],
+  "additional_controls": "Static SPY 20% and 50% funding sleeve, never rebalance between cash and stock sleeves. Compare to fixed real notional policies on the same monthly order control. No cost-free replacement of aged holdings.",
+  "sensitivity": "Separate exploratory replays keep the policies frozen at the design fee of 10 basis points. Change only actual ledger fees to 1, 5, 10, 20 and 30 basis points per side, or make the scheduled closes for the first one, two, and three monthly signals unavailable for execution. A missing close affects execution only; observed prices and calendar are unchanged. These are scenarios, never counted as historical misses.",
+  "evaluation": "2019–2021 is an observed development calendar. 2016–2018 is a disjoint earlier calendar; no outcomes are used to fit either policy. Two chronological windows are historical observations. Terminal market NAV also has a separate hypothetical exit net of commission and tax; receivables and sale proceeds with uncleared settlement remain claims. No 2022–2025 reserved market outcomes."
+}

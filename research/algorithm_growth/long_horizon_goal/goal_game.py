@@ -62,14 +62,14 @@ def cell_id(information, outcome, index):
     raise ValueError(f'Неизвестный класс информации: {information}')
 
 
-def grouped_values(game, values, pretrade_size, information, regime, *, certain):
+def grouped_values(game, values, pretrade_size, information, regime, *, certain, deposit_after=0):
     """Ожидаемые продолжения, взвешенные совместной массой каждой ячейки."""
     wealth = np.arange(pretrade_size)
     quantities = np.arange(game.levels)[:, None]
     groups = {}
     for index, out in enumerate(game.outcomes[regime]):
         label = cell_id(information, out, index)
-        next_wealth = wealth + quantities * out.shift
+        next_wealth = wealth + quantities * out.shift + deposit_after
         assert next_wealth.max() < values.shape[-1]
         eligible = next_wealth >= quantities * game.collateral
         continuation = values[out.next_regime, :, quantities, np.maximum(0, next_wealth)]
@@ -83,51 +83,59 @@ def grouped_values(game, values, pretrade_size, information, regime, *, certain)
     return tuple(groups.values())
 
 
-def solve(game, months, goal_dollars, budget, information, policy=None, save_policy=False, *, certain=False):
+def solve(game, months, goal_dollars, budget, information, policy=None, save_policy=False, *, certain=False,
+          all_budget_actions=False, deposit_at_end=False, grid_initial_wealth=None):
     """Решает точную конечную модель. policy — фиксированная заявка или таблица решений."""
     if months < 1 or not 0 <= budget <= months or goal_dollars % game.quantum:
         raise ValueError('Неверный срок, бюджет отказов или денежная сетка')
     goal = goal_dollars // game.quantum
     assert game.deposit >= 0
+    deposit_before = 0 if deposit_at_end else game.deposit
+    deposit_after = game.deposit - deposit_before
+    initial_grid = game.initial if grid_initial_wealth is None else grid_initial_wealth
+    assert isinstance(initial_grid, int) and initial_grid >= game.initial
     growth = max(0, max(out.shift for outcomes in game.outcomes for out in outcomes)) * (game.levels - 1)
     width_increment = game.deposit + growth
     n_regimes = len(game.outcomes)
     shape = (n_regimes, budget + 1, game.levels)
-    n_terminal = game.initial + months * width_increment + 1
+    n_terminal = initial_grid + months * width_increment + 1
     terminal_wealth = np.arange(n_terminal)[None, :]
     terminal = (terminal_wealth >= goal) & (terminal_wealth >= np.arange(game.levels)[:, None] * game.collateral)
     dtype = bool if certain else float
     merge = np.logical_and if certain else np.add
     values = np.broadcast_to(terminal.astype(dtype), (*shape, n_terminal))
     schedule = [None] * months if save_policy else None
+    choice_count = budget + 1 if all_budget_actions else 1
     for month in reversed(range(months)):
-        n = game.initial + month * width_increment + 1
+        n = initial_grid + month * width_increment + 1
         tab = np.zeros((*shape, n), dtype=dtype)
-        choices = np.zeros((n_regimes, game.levels, n), dtype=np.uint8) if save_policy else None
+        choices = np.zeros((n_regimes, choice_count, game.levels, n), dtype=np.uint8) if save_policy else None
         wealth = np.arange(n)
         for regime in range(n_regimes):
-            groups = grouped_values(game, values, n + game.deposit, information, regime, certain=certain)
+            groups = grouped_values(game, values, n + deposit_before, information, regime, certain=certain,
+                                    deposit_after=deposit_after)
             for held in range(game.levels):
-                missed = [group[:-1, held, game.deposit:game.deposit + n] for group in groups]
+                missed = [group[:-1, held, deposit_before:deposit_before + n] for group in groups]
                 best = tab[regime, :, held, :]
                 if policy is None:
                     requested = None
                     candidates = range(game.levels)
                 elif isinstance(policy, int):
                     assert 0 <= policy < game.levels
-                    requested = np.minimum(policy, (wealth + game.deposit + held * game.fee) // (game.collateral + game.fee))
+                    requested = np.minimum(policy, (wealth + deposit_before + held * game.fee) // (game.collateral + game.fee))
                     # Продажа не требует резерва под покупку, а комиссия включена в итоговую стоимость
-                    requested[wealth + game.deposit >= policy * game.collateral + abs(policy - held) * game.fee] = policy
+                    requested[wealth + deposit_before >= policy * game.collateral + abs(policy - held) * game.fee] = policy
                     candidates = range(policy + 1)
                 else:
-                    requested = policy[month][regime, held]
+                    actions = policy[month]
+                    requested = actions[regime, held] if actions.ndim == 3 else actions[regime, :budget + 1, held]
                     candidates = range(game.levels)
 
                 for new in candidates:
-                    begin = game.deposit - game.fee * abs(new - held)
+                    begin = deposit_before - game.fee * abs(new - held)
                     feasible = (wealth >= held * game.collateral) & (wealth + begin >= new * game.collateral)
                     if requested is not None:
-                        feasible &= requested == new
+                        feasible = feasible & (requested == new)
                         if not feasible.any():
                             continue
                     if begin < 0:
@@ -140,13 +148,13 @@ def solve(game, months, goal_dollars, budget, information, policy=None, save_pol
                                                      for good, bad in zip(direct, missed, strict=True)))
                     better = feasible & (possible > best)
                     if choices is not None:
-                        choices[regime, held, better[0]] = new
+                        choices[regime, :, held][better[:choice_count]] = new
                     np.copyto(best, possible, where=better)
                 if choices is not None:
                     # При нулевой вероятности допустимым действием остается удержание
-                    choices[regime, held, best[0] == 0.] = held
+                    choices[regime, :, held][best[:choice_count] == 0.] = held
         if schedule is not None:
-            schedule[month] = choices
+            schedule[month] = choices if all_budget_actions else choices[:, 0]
         values = tab
     chances = values[game.initial_regime, :, game.initial_exposure, game.initial]
     return chances if certain else np.clip(chances, 0., 1.), schedule
