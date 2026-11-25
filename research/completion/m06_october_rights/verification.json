@@ -1,0 +1,115 @@
+{
+  "protocol": {
+    "id": "M06-reserved-october-2022-rights-inventory-r1",
+    "signal_date": "2022-09-30",
+    "first_session": "2022-10-03",
+    "last_session": "2022-11-01",
+    "scope": "Previously registered October pilot. Keep all S02 keys and separately count the published nominal plus CFO plus next-mark intersection, without changing admission.",
+    "evidence": "Inventory dated event flags from pinned provider archives and published issuer rows. Match existing cash evidence by exact CUSIP, ex-date and type. Unknown provider events and changes in a dated issue identity remain open.",
+    "roles": "Regular buys on the first ex-date do not acquire those three rights; opening holdings still require them. All later flags need validation for the holdings path. Signals and features do not use this retrospective inventory.",
+    "prohibited_inputs": "No reserved-period portfolio or forecast outcomes, return values, target selection, simulated fills or change to the frozen admission decision."
+  },
+  "dated_s02_issues": 421,
+  "joint_next_mark_and_cfo_candidates": 308,
+  "joint_candidates_with_complete_provider_ohlcv": 308,
+  "issue_changes_flagged_in_s02": 0,
+  "all_events": {
+    "dated_issue_flags": 61,
+    "distinct_issues": 61,
+    "by_flag_types": {
+      "dividends": 61
+    }
+  },
+  "all_open_rights": {
+    "dated_issue_flags": 58,
+    "distinct_issues": 58,
+    "by_flag_types": {
+      "dividends": 58
+    }
+  },
+  "joint_open_rights": {
+    "dated_issue_flags": 47,
+    "distinct_issues": 47,
+    "by_flag_types": {
+      "dividends": 47
+    }
+  },
+  "entry_cash_terms_already_published": 3,
+  "independent_execution_release": false,
+  "main_hypothesis": "not_evaluated",
+  "archive_receipt_count": 397,
+  "archive_receipts_sha256": "dcd006047393ad1b44116fbfd67415cc6a995342ebf9a73673a1f00d3c6bf366",
+  "rights_csv_sha256": "b81e03085461401c99601da8247868e0dbefcf5884aa3d7baef77a1b29545022",
+  "inputs": [
+    {
+      "path": "research/completion/m06_october_rights/protocol.json",
+      "sha256": "fd85a18ff022e10b311684b1ce21feaf9960b118cf7c9d4f50b0d4a37ead8e7e",
+      "bytes": 981
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/signal_coverage.parquet",
+      "sha256": "1dfb71a961d358a0d0e80e66efe4f52b58f91894baac7dae322c240f58a7f60d",
+      "bytes": 73006
+    },
+    {
+      "path": "research/completion/m02_reserved_quotes/execution_coverage.parquet",
+      "sha256": "695760a6339b2b199feea2bf668cb5117e7c43deeb76b05c8bf2420d577db72a",
+      "bytes": 28043
+    },
+    {
+      "path": "research/completion/m02_reserved_anchor_supplement/valuation_candidates.parquet",
+      "sha256": "954e87521b50d6217a88a7586f6b31c29e24ceeec0bf213145f650918efb9bd3",
+      "bytes": 135632
+    },
+    {
+      "path": "research/completion/m02_reserved_cfo_crosscheck/nport_holdings.json.gz",
+      "sha256": "87dbccef4752e130510ab12ed6a244f89568588a379003f5afff5f4b44c2c282",
+      "bytes": 14918
+    },
+    {
+      "path": "research/completion/m06_reserved_release_review/by_month.csv",
+      "sha256": "ff24f80f99097b0ce409a28bce6ca82be44d2ce384436231f0b4c7778bb542c0",
+      "bytes": 3526
+    },
+    {
+      "path": "research/completion/m06_freeze/protocol.json",
+      "sha256": "d89580ffec2e4b1ca14bb8895ef416572f74290a778158fb6db3db74fdfa4f3f",
+      "bytes": 10984
+    },
+    {
+      "path": "research/completion/m06_settlement_extension/october_entry_dividends.csv",
+      "sha256": "9381a91e8827f56f74caea844ab20071dedef17d60481a66e9d0e11529c85e4e",
+      "bytes": 679
+    },
+    {
+      "path": "research/completion/january_2022/known_actions.csv",
+      "sha256": "ed69226ccb69a125ac6234f50e4854ee96fbbb5f8a744df7dbbd86054a4752c6",
+      "bytes": 1156
+    },
+    {
+      "path": "data/release_v1/prices/download_manifest_future.json",
+      "sha256": "57ebbfc5e13c6af356faa8265c8760789f6862093605c83baca57d68dcad55de",
+      "bytes": 362584
+    },
+    {
+      "path": "data/release_v1/prices/retry_future.jsonl",
+      "sha256": "895f87c8ab7ec86a77c94ad04f27a4a01d3c1c49ef2de8620378745a0d462082",
+      "bytes": 3257
+    },
+    {
+      "path": "tools/data_foundation/m02_reserved_quotes.py",
+      "sha256": "c3b633681f180971e7d19fc85b0c8290c5d8e83bb8a11b7a3e8213fa02c3fc15",
+      "bytes": 23151
+    },
+    {
+      "path": "tools/data_foundation/m02_reserved_cfo_crosscheck.py",
+      "sha256": "23d22ab86c127f58b08b2320ee3f6fcdf62a27006d398f86dab6a702b2c53e7a",
+      "bytes": 9980
+    }
+  ],
+  "code": {
+    "path": "tools/s09/m06_october_rights.py",
+    "sha256": "2ea36d38fcf9c0a094cf0878d3a548981034d4b1a8dd1310c6aeb279784675ae",
+    "bytes": 7964
+  }
+}

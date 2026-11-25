@@ -1,0 +1,209 @@
+{
+  "id": "s01-development-isrg-supported-sale-r3",
+  "gamma": 10,
+  "scope": "Development replay with 21-session approximation, retrospective quotes and conditional S04 execution. Compare all gamma variants if complete, without promoting a final candidate. Keep prior M06 freeze and reserved outcomes outside this experiment.",
+  "final_candidate_selected": false,
+  "reserved_outcomes_read": false,
+  "fixed_position_path_risk_only": true,
+  "selection_draws_match_baseline": {
+    "markowitz": 25
+  },
+  "execution_fee_bps": 10,
+  "methods": {
+    "markowitz": {
+      "stop": null,
+      "last_mark": "2019-04-01",
+      "terminal_nav_usd_on_common_close": "121905.08814000",
+      "fills": 331,
+      "fees_usd": "1251.18686",
+      "unaccepted_target_signals": 0,
+      "retried_target_signals": 0,
+      "nominal_reconciliation": {
+        "independent_daily_nav_marks": 503,
+        "independent_signal_batches": 25,
+        "independent_fills": 331,
+        "maximum_nav_error_usd": "0",
+        "terminal_nav_usd": "121905.08814000",
+        "net_return": "0.2190508814",
+        "maximum_drawdown": "0.15563462989923661707912304069383168574851333277814",
+        "drawdown_peak_date": "2018-03-12",
+        "drawdown_trough_date": "2018-12-24",
+        "traded_notional_usd": "1251186.86000",
+        "fees_usd": "1251.18686000",
+        "released_dividend_claims": 66,
+        "gross_distributions_usd": "1511.96500",
+        "ending_receivables_usd": "0",
+        "ending_unsettled_sales_usd": "5157.24759000"
+      }
+    }
+  },
+  "common_marks": 503,
+  "last_common_mark": "2019-04-01",
+  "completed_common_months": 24,
+  "inputs": [
+    {
+      "path": "research/completion/m03_s01_monthly_replay/protocol.json",
+      "sha256": "1b5465851a96bee0a0ce249c9b75150dd08c24bf983bda4525a910eba6f9115f",
+      "bytes": 1442
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/forecast_coverage.csv",
+      "sha256": "8a87f56d0f2c6e99d363ffda907c292725650b3aaa65365204235f112a00ca15",
+      "bytes": 288047
+    },
+    {
+      "path": "research/completion/m01_s01_control_bridge/summary.json",
+      "sha256": "16b5d49fa95f075220c69939e1a154322509a3c770f9f64cb7ed82529ffea843",
+      "bytes": 308321
+    },
+    {
+      "path": "research/completion/m03_fee_sensitivity/protocol.json",
+      "sha256": "fe2f3e1bcd4a61cb58009e1ac265184f8337f09e8ca9d62b37e5664f2cfec8db",
+      "bytes": 4332
+    },
+    {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+      "bytes": 355902
+    }
+  ],
+  "code": [
+    {
+      "path": "tools/s09/m03_s01_monthly_replay.py",
+      "sha256": "750c0210d5ae7f79713cecfb8e29d0b57cc8cea5919be6320f0ae62ed590e58c",
+      "bytes": 7815
+    },
+    {
+      "path": "tools/s09/m03_fee_sensitivity.py",
+      "sha256": "8403f3377b0d04817525c8fcf68bea229149706800c53f529d7471fa2ae6c265",
+      "bytes": 8754
+    },
+    {
+      "path": "tools/s09/m01_s01_control_bridge.py",
+      "sha256": "f12ddd3fe176871b878f7c13e5257d197a696ebaf1493dce1bf4680be6d31050",
+      "bytes": 10148
+    }
+  ],
+  "sale_release": {
+    "security_id": "CUSIP.46120E602",
+    "ticker": "ISRG",
+    "submission_signal": "2017-10-31",
+    "execution_session": "2017-11-01",
+    "nominal_close_usd": "376.04",
+    "regular_session_volume_witnesses": [
+      {
+        "date": "2017-11-01",
+        "security_id": "CUSIP.46120E602",
+        "source_symbol": "ISRG",
+        "source": "finra_nasdaq_trf",
+        "total_volume": 112270,
+        "market": "Q",
+        "url": "https://cdn.finra.org/equity/regsho/daily/FNSQshvol20171101.txt",
+        "source_sha256": "984994b490b3eae91421c98ff3148f5d67f2b5e41241e6f0b3f644dd86a53bf6"
+      },
+      {
+        "date": "2017-11-01",
+        "security_id": "CUSIP.46120E602",
+        "source_symbol": "ISRG",
+        "source": "finra_nyse_trf",
+        "total_volume": 7522,
+        "market": "N",
+        "url": "https://cdn.finra.org/equity/regsho/daily/FNYXshvol20171101.txt",
+        "source_sha256": "8e0c477e93a5ff2595705c7ed77f78561e5e4775ec0445ca95e1a304e3c8a27c"
+      }
+    ],
+    "halt_report": {
+      "url": "https://ftp.nyse.com/NYSEGroupLULDCircuitBreakers/NYSEGroupLULDCircuitBreakers2017/NYSEGroupLULDCircuitBreakers201711/NYSEGroupLULDCircuitBreakers20171101.xls",
+      "sha256": "8b3851f0aee75032d588da3ed2b605923722882b2969c1c1e244af8578543617",
+      "block_found": false
+    },
+    "candidate_settlement": "2017-11-03",
+    "candidate_first_open_with_proceeds": "2017-11-06",
+    "inputs": [
+      {
+        "path": "research/s04_cash_continuity/exits/exit_finra_evidence.csv",
+        "sha256": "36b54288dd8b72fc20b5a900f1494fed3a0fb29d039458403d685deac6edae2a",
+        "bytes": 213164
+      },
+      {
+        "path": "research/s04_cash_continuity/exits/exit_execution.csv",
+        "sha256": "0e0c10adff78f8b56653c254d948b3d2f26aab14a9155aa9bb807ab96171b085",
+        "bytes": 157065
+      },
+      {
+        "path": "research/s04_cash_continuity/exits/exit_halt_evidence.csv",
+        "sha256": "403fcd66571fddc9761e4ee5ef9255b71b2bbe6585483cae49535a147442c948",
+        "bytes": 69
+      },
+      {
+        "path": "research/s04_cash_continuity/exits/manifest.json",
+        "sha256": "035c733d4c78b773b16ee590d8f8a1f9a408402c16977a81f7582cd6278751e8",
+        "bytes": 253474
+      },
+      {
+        "path": "research/s04_close_acceptance/status/volume_luld_run.json",
+        "sha256": "72529dff3e6b36f789b4f1f337a89c3275053586004947f90e1fbe7aa8f17683",
+        "bytes": 256364
+      },
+      {
+        "path": "research/s04_next/trade_dates.csv",
+        "sha256": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+        "bytes": 183809
+      },
+      {
+        "path": "research/completion/m03_s01_monthly_replay_r2/nasdaq_isrg_frozen.csv.gz",
+        "sha256": "ee290f97c84d395b95a60e649e17008cd4e0eeed23d3f3d289165812a7fe124b",
+        "bytes": 8000
+      },
+      {
+        "path": "research/completion/m03_s01_monthly_replay_r2/isrg_basis.json",
+        "sha256": "fc79bca156b0865a6e04ac088a89d5de543c299661a93f4a5e6daf8b907bcd18",
+        "bytes": 3114
+      }
+    ]
+  },
+  "checks": {
+    "markowitz": {
+      "last_presale_close": "2017-10-31",
+      "orders_and_preexecution_decision_preserved": true,
+      "shares_sold": "24",
+      "limit_usd": "356.60",
+      "modeled_fill_usd": "376.04",
+      "fee_usd": "9.02496",
+      "net_proceeds_usd": "9015.93504",
+      "settlement_verified_through": "2017-11-06",
+      "prior_uncertified_achieved_risk_checks": 18,
+      "new_passed_achieved_risk_checks": 25
+    }
+  },
+  "previous_archive_and_summary": [
+    {
+      "path": "research/completion/m03_s01_monthly_replay_r2/gamma_10.json.gz",
+      "sha256": "17a88109de3e137317939b5b9c0b9685aad6ce6171c3729f2db7e1c2f8235ca8",
+      "bytes": 65197
+    },
+    {
+      "path": "research/completion/m03_s01_monthly_replay_r2/gamma_10_summary.json",
+      "sha256": "b00880aefc54b20ab1416e1e6c4c717e33b7a4941ba5ed72210becb43ff7f7b9",
+      "bytes": 7745
+    }
+  ],
+  "revision_protocol": {
+    "path": "research/completion/m03_s01_isrg_sale/protocol.json",
+    "sha256": "7d0f9010a7b770e4dd4615e74496b284cfedfeb7fde9e78967cb32d01a0669ab",
+    "bytes": 1324
+  },
+  "revision_code": [
+    {
+      "path": "tools/s09/m03_s01_isrg_sale.py",
+      "sha256": "49f234b95b22ad17e9cd57460b7cdf4adb570617c4dcce6e44d9eb897fbebae8",
+      "bytes": 14940
+    },
+    {
+      "path": "tools/s09/m03_retained_isrg.py",
+      "sha256": "ce5e6d5b99cd99d750205e00425e3f2ab350264e45031cb8912f2bff6b6c3568",
+      "bytes": 7801
+    }
+  ],
+  "archive_sha256_uncompressed": "d5823a220246f294578df1350eff3de2ca7bcb88121d9b5b3beba9a1347654f8"
+}
