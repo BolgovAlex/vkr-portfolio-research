@@ -1,0 +1,17 @@
+{
+  "id": "H30-PFG-valuation-bridge-and-fee-only-accounting",
+  "base": "Technical H30 already published on two disjoint tapes. Preserve the exact run for the three completed pairs and the original early Markowitz stop.",
+  "fixed_missing_mark": {
+    "day": "2017-12-18",
+    "date_confirmed_CUSIP": "CUSIP.74251V102",
+    "ticker": "PFG",
+    "after_venue_transfer_MIC": "XNAS",
+    "conditional_valuation_close_usd": "70.61",
+    "nominal_multiplier": 1,
+    "nasdaq_volume": 1190647,
+    "scope": "valuation_only",
+    "execution_allowed": false
+  },
+  "admission": "Match a single exact bridge row with the same identity, date, nominal close, price scale and valuation-only scope. Verify the frozen Nasdaq archived record and source volume, match archived Johnbrick tag nasdaq-patch, and reject any additional raw patch sources. Validate the same ownership before the first missing mark and exactly reproduce the 181-prior-close archived comparison. Use the original 252-session horizon and unchanged adaptive history.",
+  "fee_check": "All four pairs. Sum original executed commissions within the common 252-session window including inception, using only archived lines for each method. Independently verify each archived fee from absolute executed quantity, price and constant 3 bps. Frozen book incurs only those exact initial commissions. Define inert cash counterfactual as adding only the incremental archived fees paid after inception to the final adaptive NAV, with no change to any archived quantity, execution date, feedback process, cash return or rights. Report raw and fee-only adjusted gaps. This is an accounting decomposition, not a replay of order selection in a zero-commission market."
+}

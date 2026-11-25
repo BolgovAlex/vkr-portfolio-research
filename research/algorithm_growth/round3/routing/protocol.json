@@ -1,0 +1,19 @@
+{
+  "id": "H43-paired-presizing-conditional-risk-r1",
+  "date": "2026-11-25",
+  "question": "Can a fixed, positive whole-lot buy sub-packet retain risk-budget certification on independent simulations when the original full packet fails?",
+  "universe": "All 24 archived Kelly and monthly Markowitz 2020 technical order packets, PVH 2020-03-19, including original empty and unsupported packets. Reuse H38 dated rosters, settled cash, held assets, adverse limit prices and 3 bp costs. No future portfolio actions, reserved market outcomes or observed fill pattern used in selection.",
+  "scenario_law": "H32 synchronized 21-session historical blocks from the 253 closes available on each signal. Recenter block gross returns in the original multiplicative convention; independently draw 12 equal-probability blocks with replacement per annual scenario.",
+  "randomization": {
+    "design_seed_base": 430001,
+    "validation_seed_base": 430002,
+    "signal_stride": 100,
+    "paths_per_split": 2048,
+    "control_pairing": "Use common return paths within a split for both portfolio policies and all compared dispatches. Distinct design and validation NumPy PCG64 seeds, disjoint across dates. Neither split reuses the H38 random seeds."
+  },
+  "grid": ["0.00", "0.25", "0.50", "0.75", "1.00"],
+  "dispatch": "Fixed H38 proportional whole-lot buy sub-packet with fractional remainder and permanent-issue tie ordering, capped at the grid fraction of original worst-limit buy reservation. Keep sell orders and quantities unchanged in all arms. No sell proceeds used for buys. Each original or dispatched order may fill on the entire integer interval or zero; this is a robust envelope over possibilities at adverse price limits rather than a fill-probability model.",
+  "metrics": "Robust pre-trade denominator annual terminal loss, empirical VaR99, one-sided 95% VaR99 order-statistic upper limit and empirical ES99 with fractional quantile boundary. Pass iff both upper VaR and ES are <= 10%. The upper confidence limit is marginal for each fixed packet and conditional on the scenario law. ES here is a point estimate. Preserve results for held positions alone, sells with all buys canceled, static 75%, all original orders, and selected dispatch.",
+  "selection": "Choose the largest preset grid fraction passing both design checks, with no feasible choice reported if even the zero-buy dispatch fails. Freeze before any validation draw. Apply original, zero-buy, static 75% and only the selected design rule to the paired independent validation draws. No validation retuning.",
+  "primary": "At least one supported packet with positive submitted buy reservation whose selected design dispatch passes the two validation checks while the original full packet fails validation. Report all outcomes, including design-to-validation flips, original-only failures and unactionable cases where held positions or retained sells already fail. No causal market or runtime enforcement claim from the conditional probabilities."
+}

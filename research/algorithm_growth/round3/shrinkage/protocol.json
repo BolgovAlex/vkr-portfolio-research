@@ -1,0 +1,20 @@
+{
+  "id": "H42-joint-short-long-covariance-mixture-r1",
+  "date": "2026-11-25",
+  "parent": "H37 corrected 80-issue baskets, prior to any H42 outcomes",
+  "locked_h37_artifacts": {
+    "protocol.json": "46f92735e500405fca416f5e3448e53c57d3a2e39b44c742b052f546625637e5",
+    "result.json": "5777f2b0b0e43dc0877b8dea43564bce9197803581d04a3f4540c527dca4aba7"
+  },
+  "hypothesis": "Half shrinkage of recent joint EWMA toward a longer uniformly weighted joint second moment trades off regime responsiveness and estimation noise and improves proper variance scoring over both parents.",
+  "arms": {
+    "directional_ewma": "H37 126-session directional joint EWMA with decay .94",
+    "equal_window": "H37 126-session joint uniformly weighted second moment",
+    "joint_half": "Exact 0.5 directional_ewma + 0.5 equal_window on the variance scale, no new training and no parameter search"
+  },
+  "support": "Same 178 observed H37 outcomes, date split at 2013-01-01. Each forecast is known by the current signal and contains cross-asset terms. All shared realized date rows independently recover their H37 QLIKE loss. H37 diagonal and EWMA-diagonal half blend are contextual diagnostics only.",
+  "metrics": "Mean paired QLIKE, differences versus both parents, wins by date. Descriptive circular six-month block interval on full 216 calendar months carrying missingness, with the same 4000 paired bootstrap draws for both contrasts, seed 4201.",
+  "state_sensitivity": "Report arithmetic independently for three fixed at-signal EWMA/equal-window variance ratio bands below 0.8, 0.8 through 1.25, and above 1.25. Do not choose a state-dependent model from the same outcomes. Report each band's date count. Independently omit one calendar year at a time for the EWMA contrast.",
+  "provisional_advance": "At least 5% lower aggregate QLIKE versus each parent, no worse than either on both halves, and paired gain over EWMA after omission of each single calendar year. Otherwise do not advance the fixed mix. No inference beyond the common development forecasts and observed labels.",
+  "reserved_outcomes_read": false
+}

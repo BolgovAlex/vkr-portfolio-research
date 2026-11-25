@@ -1,0 +1,17 @@
+{
+  "id": "H39-standardized-portfolio-loss-tail-r1",
+  "date": "2026-11-25",
+  "parent_study": "H37 corrected identity and calendar bootstrap",
+  "locked_h37_artifacts": {
+    "protocol.json": "46f92735e500405fca416f5e3448e53c57d3a2e39b44c742b052f546625637e5",
+    "result.json": "5777f2b0b0e43dc0877b8dea43564bce9197803581d04a3f4540c527dca4aba7"
+  },
+  "inputs": "Use exactly H37 pinned S02 and Johnbrick archives, vintage limits, market calendar, identity correction, sorted at-signal 80-stock baskets and 178 accounted target paths. Assert exact basket hash and published variance match before constructing terminal return.",
+  "hypothesis": "A scale-filtered historical quantile of dated portfolio losses forecasts 21-session terminal losses better than a Gaussian quantile with center and scale estimated from the same matured dates.",
+  "realization": "Fixed target basket, daily equal weights and zero model costs. Realized positive log loss L=-sum(log(1+r_t)) for the 21 simple portfolio returns after signal. Normalize by S=sqrt(21 times H37 directional EWMA). This is adjusted-price horizon tail forecasting, no holdings, execution or annual adaptive claim.",
+  "candidate": "Multiply current S by the 95th empirical linear quantile of prior standardized realized losses L/S. An outcome is usable only if its mark end date is strictly earlier than the current signal date. Train expanding on all eligible completed months, minimum 60 at each prediction.",
+  "controls": "Matched Gaussian uses the sample mean and sample standard deviation of the same mature standardized losses. Raw Gaussian uses S times standard normal 95th quantile. Variance-matched Student t5 uses S times sqrt(3/5) times its 95th quantile. No parameter or rule re-selection after outcomes.",
+  "primary_loss": "95% pinball loss on actual log wealth losses. Report finite-sample common means, realized exceptions (strict observed loss above the forecast quantile), dates and misses. Pair nonparametric quantile with matched Gaussian. Compare by frozen date split 2013-01-01; audit leave-one-year-out stability and 6-month descriptive circular calendar-block interval carrying missingness with 8000 draws, seed 3901.",
+  "provisional_advance": "At least 20 dates in each split, at least 5 percent global proper-score improvement over matched Gaussian, no worse mean on either split and improvement after omitting any one calendar year. Otherwise retain matched center/scale Gaussian as strong working benchmark without asserting adequacy. With few tail exceptions allow no independence-based tail calibration claims.",
+  "reserved_outcomes_read": false
+}
