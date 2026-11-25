@@ -1,0 +1,21 @@
+{
+  "id": "H35-H36-archived-economic-pairs-r1",
+  "parent": "47a73a817fb31bcba484c424687fc47ce0f21924",
+  "population": "Every common daily mark on the archived two-year 2017-2019 book and primary 2020 technical book PVH 2020-03-19. Calendar dates and opening states fixed by previously published archives. Seen development periods only; no strategy refit or repeat-until-pass.",
+  "inputs": {
+    "research/completion/m03_long_common/holding_edition.json.gz": "2536817d15f00f19212bfc91e324b514f2df04bf",
+    "research/completion/m03_wide_development/year_end.json.gz": "1f4ad41f6aa05e52982c977af7daeae1515d3edf"
+  },
+  "h35": {
+    "candidate": "Quarterly Markowitz with risk overrides as executed in the archive",
+    "control": "Monthly Markowitz with identical archived account model",
+    "provisional_rule": "In each tape: at least 20% less cumulative normalized executed gross notional, difference in max drawdown at most +5 percentage points and annualized log return no more than 0.5 percentage point below monthly.",
+    "economic_metrics": "Log-return and max drawdown from reconciled daily NAV. Report commissions in filed trades and turnover as daily absolute gross notional divided by start-of-session NAV (previous Close)."
+  },
+  "h36": {
+    "candidate": "Two separately funded sleeves, one archived Kelly account and one archived monthly Markowitz account. Give each USD100000 from USD200000 total at origin and keep the allocation to sleeves cash-flow independent.",
+    "controls": "Two identical USD100000 copies of Kelly, or two identical copies of monthly Markowitz. No capital transfer between sleeves.",
+    "provisional_rule": "Candidate max annualized log regret relative to tape-specific best component is at least 20% smaller than both standalone max regrets, and its max drawdown is no worse than the worse component on either tape.",
+    "economic_metrics": "Mark the sum of daily NAVs/costs for the two sleeves. The comparator using two identical copies maintains the same minimum lot scale. Calculate drawdown from combined book, not average component drawdowns."
+  }
+}

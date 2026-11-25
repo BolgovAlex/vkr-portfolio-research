@@ -1,0 +1,20 @@
+{
+  "release": "47a73a8",
+  "frozen_before_new_results": "2026-11-25",
+  "archive_sha256": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab",
+  "H25": {
+    "input": "Published technical-2020 H25 per-state out-of-design terminal risk archive, one unsupported row retained.",
+    "contrast": "Conjunction of all-full, no-buys and no-sales terminal flags, exactly excluding no-fills as native logic does, versus four-state pathwise group maximum and per-order envelope. Compare fixed subset separately. Stratify accepted submissions versus reduce-only on original tape. No native replay or historical generalization."
+  },
+  "H26": {
+    "sizing_source": "First all-buy submission in primary PVH equal weights archived tape. Choose 24 indices floor((j+0.5) * 249/24), each with original whole-lot cap. Use archived limit prices as synthetic marks. Synthetic groups of six each are assigned by index mod 4, not actual sectors.",
+    "design": "One USD long-only all-buy trade from cash. Uniform floors 75% of archived whole lots. Capital scales so uniform marked investment equals 35% of NAV. Fill cost is 53 bp of marked trade, constant across securities. All three allocate within 0.5% of uniform marked investment, with spend at most uniform spend, maximum name size 8% of uniform marked investment, group budget deviation at most 5% of the investment, and full-fill mean return in each design regime at least uniform minus 0.15 pp NAV.",
+    "methods": "Uniform floors; minimization of mean across three regimes of standalone positive-loss ES95 by dollar allocated, same constraints; minimax robust CVaR95 of pre-trade losses across regimes, same constraints. All decision variables are integer lots. Run both solver candidates once with 10 s CPU wall budget each and report feasibility and MIP gap or failure.",
+    "generator": "Four synthetic group factors, common normal shock and heterogeneous stock beta and residual scale chosen once with seed 91612. Eight steps. Test calm, market crash, sector crash and rebound threat. Calm parameters per step drift .009, common scale .022, group .016, idiosyncratic .035; other regimes use same base plus declared deterministic event in code, independently sampled shocks. Generate design-only 160 paths per regime seeds 311/312/313, no rebound; held-out 768 paths per regime seeds 611/612/613/614. Pointwise all-subset pre-trade loss is sum of positive order losses when starting in cash. Tail average is at alpha .95 with fractional boundary mass.",
+    "primary": "Worst held-out in-family ES95 among three known regimes and separate unseen rebound; report paired MC bootstrap interval, each regime matched size and realized scenario mean, all-fill ES, concentration HHI, maximum name, group exposures and lot counts. Requires lower max in-family ES95 than both controls and nonnegative absolute full-fill mean delta against uniform within 0.15 pp per test regime; unseen regime is generalization stress. Synthetic scale and law do not prove a market effect."
+  },
+  "H29": {
+    "contrast": "Same uniform and H26 robust books on precisely H26 held-out paths. Check 10% pre-trade terminal loss against 15% anytime drawdown. Evaluate one fixed partial fill on a path, maximum over peak-trough pairs and feasible fill fractions. Compare to all buy and no buy group states.",
+    "primary": "Count envelope paths passing terminal limit but exceeding drawdown, and confirm on one fixed candidate subset chosen using only design paths as a lower bound for each eligible regime; unseen rebound uses calibration witness from market crash. Check generalized max continuous vs full binary vertices on predetermined 4-order slice across 64 held-out paths. Keep sup-vs-witness distinction."
+  }
+}

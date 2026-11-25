@@ -1,0 +1,25 @@
+{
+  "id": "H37-directional-risk-on-wide-monthly-baskets-r1",
+  "family": "H34 generalization from actual trade-directions to wider fixed research baskets",
+  "inputs": {
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    "research/data_foundation/s02/admissions.parquet": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa"
+  },
+  "windows": {
+    "query_start": "2003-01-01",
+    "first_month": "2004-01-01",
+    "last_available": "2021-12-31",
+    "split": "2013-01-01",
+    "lookback_sessions": 126,
+    "horizon_sessions": 21,
+    "basket_size": 80,
+    "calendar": "XNYS"
+  },
+  "design": "SPY S02 exact identity admissions visible before or at signal. Deterministically take alphabetically sorted first 80 CUSIPs with unique ticker and available 127 positive adjusted close levels on the last 127 scheduled sessions. Equal daily-return weights, no trading model. On any missing next 21 price across basket members mark whole outcome missing, retaining coverage. Model only sees prices through signal, evaluation range stops prior to reserved period.",
+  "candidate": "Directional EWMA uncentered second moment of past equal-weight daily returns with fixed .94 decay and normalized trailing weights.",
+  "controls": "Directional equal-window second moment (primary comparator), diagonal EWMA, and fixed half shrinkage from directional EWMA to diagonal.",
+  "outcome": "QLIKE divergence x/p - log(x/p) - 1, with x equal to mean of squared realized daily returns of the same fixed weights. Compare paired differences by month. Descriptive noncircular moving-block uncertainty uses 6-month all-observed calendar runs, 4000 draws, seed 2605.",
+  "gate": "Provisional forecast support only if >=36 scores in each calendar half, at least 5% better average QLIKE than directional equal-window, both halves no worse; report paired interval and missing outcomes. No portfolio return or empirical VaR claims.",
+  "inference_revision": "The first descriptive interval used only fully observed six-month blocks and changed the outcome sample. After independent review, resample circular blocks over the full calendar grid with missing markers and average the scored months in every draw. Preserve 6 months, 4000 draws and seed 2605; primary forecasts and the predeclared decision rule remain intact.",
+  "identity_revision": "Independent audit exposed ticker-to-CUSIP conflicts inside lookback and forward intervals. Exclude a ticker before formation only if dated historical S02 shows a conflicting exact CUSIP in its lookback. Flag the whole outcome as unavailable on a subsequently documented conflict inside the forward window. Monthly S02 visibility cannot prove continuity between filings. Record all such exclusions; no optimization, thresholds, metric or period changes."
+}

@@ -1,0 +1,20 @@
+{
+  "version": "accounts-expansion-2026-11-25-v1",
+  "source_commit": "47a73a8",
+  "scope": "Existing development ledgers and quote tapes. No reserved outcomes and no modification of archived strategies.",
+  "h27": {
+    "universe": "Every mixed buy/sell execution day in the 2020-03-03 PVH case across equal, markowitz and kelly. Consider the 2020-03-19 case only as a labeled paired sensitivity without pooling.",
+    "controls": "Same-day observed purchases and net sale receipts. Upper allowable additional dollars released by the archived date counting only its sold quantity and its realized sale prices. Separately check submitted but unfilled buys at original limits. No stale quote shall be used to claim delayed execution.",
+    "checks": "Net proceeds match the incremental unsettled amount if the old unsettled balance is zero. Reconcile pre-event and post-event liquid cash and calendar presence. Aggregate per strategy on distinct dates. Where payout or another sale occurs before release, report incomplete attribution separately. Capacity evidence alone does not confirm a new sell-first policy."
+  },
+  "h28": {
+    "universe": "R2 gamma 3 and gamma 10 decisions at which the only live holding was ISRG and 253 past matched nominal closes were available. Score realized ISRG portfolio losses 21 exchange sessions after each signal strictly inside the frozen 372-date price archive. One stock path shared by both gamma ledgers, so count evaluation dates once.",
+    "controls": "Old 232 historical 21-session blocks from 253 strictly earlier quotes against causal Gaussian variance via EWMA lambda 0.94 with 63-session initial variance and zero drift. Also show zero-risk omission as a diagnostic, not a production rule. Both use mark-only scenario prices and known book weights.",
+    "checks": "21-session empirical 95th percentile uses ceil rank. Score 95% pinball, tail violations and contiguous holdout ranges without pooling gamma cases. No intervals, fit or tuning on the short out-of-sample slice. Report the trade permission separately and leave it unchanged."
+  },
+  "h33": {
+    "universe": "All 2020-03-03 and 2020-03-19 PVH daily account rows with locked Viatris or Rollins rights. Pairwise primary contrasts kelly minus markowitz and equal minus cash, and look for sign ambiguity only on days when right quantities exist. Test both branches separately.",
+    "controls": "Case 0-through-mark with the same unit valuation per right across portfolios. Additional adverse range zero to twice same-day mark for a model-risk check. These are retrospective conditional sensitivities, not payout estimates or economic bounds. Use actual day-level unit marks implied by singleton position receipts. If supplied total mark cannot be decomposed unambiguously, stop and disclose coverage.",
+    "checks": "For fixed NAV and quantities, pairwise extrema follow signed quantity difference and independent box endpoints. Cross-check against full vertex enumeration and report range widths and possible sign changes and invariant endpoint gap. Never add these valuation amounts to spendable cash."
+  }
+}

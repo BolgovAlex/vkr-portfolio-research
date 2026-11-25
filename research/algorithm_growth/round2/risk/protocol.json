@@ -1,0 +1,23 @@
+{
+  "base_commit": "47a73a817fb31bcba484c424687fc47ce0f21924",
+  "scope": "Development data only. Freeze branches, grid, samples and metrics before computing paired outcomes.",
+  "H30": {
+    "origins": ["2017-03-31", "2019-12-31"],
+    "methods": ["kelly", "markowitz"],
+    "pvH_primary": "2020-03-19",
+    "sessions": 252,
+    "comparison": "Both branches use exact first fills and fees from the same M03 ledger. Use its recorded NAV for adaptive; freeze subsequent orders in the separate book. Reconstruct nominal marks from source closing prices and initial exact units; reject unconfirmed basis changes and discrepancies against prices in original nominal fills or signal anchors. Accrue supported dividend rights on ex-date and pay on documented payment date. Stop each book at first price/action coverage failure. Record separately where archival prices only permit an analytical continuation. Compare both annual terminal NAV and maximum drawdown only when both reach the horizon.",
+    "apple_basis_check": "Match two independent archived providers and the known Apple split event; price-only overlays do not permit execution.",
+    "success": "A fully matched 252-session pair demonstrates a material change (absolute NAV difference >= 2000 dollars or drawdown difference >= 2 percentage points). Count opposing outcomes and material effects only for their observed paths, with a separate first unsupported state."
+  },
+  "H32": {
+    "batch_scope": "All Kelly and monthly Markowitz signal batches in the primary technical 2020 ledger; convention 2020-03-19. Preserve the list of empty or unsupported batches.",
+    "past_prices": "Recover the same 253 consecutive close-session windows using the dated S02 admissions and window manifests, source adjusted closes, matched nominal S04 signal prices, no forward outcomes. Require exact roster count and verify reproduced post-trade reference against prior H25 evidence at tolerance 1e-8. Existing reconstructed active holdings that lack a shared risk window are refused, not imputed.",
+    "laws": ["original centered 21-session synchronized donor block law", "deterministic 0.8 and 1.2 multipliers on terminal losses in each stock, upside unchanged, gross >= 0.05"],
+    "selection": "No optimization of order size or new fills. Use the original submitted lots and signed five-percent limit quotes with 3bp fees, the exact archived incoming marked exposures and original held names. Pair both capital bases on identical simulated market paths. With each group use the same fixed fill pattern. Evaluate over the continuous fill box using identical feasible fill sets.",
+    "samples": {"independent_paths": 4096, "blocks": 12, "seed": 21169, "chunks": 256},
+    "profiles": {"moderate": [0.95, 0.25], "conservative": [0.99, 0.10]},
+    "metrics": ["empirical VaR", "fractional empirical ES", "95% one-sided binomial order-statistic upper VaR bound", "both ES and upper VaR under limit"],
+    "success": "Count post-pass/pre-fail transitions at frozen profile thresholds. Reproduce exact historical-law post-trade measures before counting their transitions. Other laws are explicitly parameter sensitivities. Count a fixed fill witness separately from possible scenario-dependent maximizers. Compare against exact vertex enumeration on a fixed 1-8 order sample."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "release": "47a73a8",
+  "frozen_before_market_outcomes": "2026-11-25",
+  "scope": "Follow-up to synthetic H26, two authentic archived first-batch anchors, scenario and realized adjusted proxy risk only. Sources and absence of raw distribution documented.",
+  "anchors": [
+    ["2017-03-31", "holding_edition.json.gz", "equal"],
+    ["2019-12-31", "year_end.json.gz", "equal"]
+  ],
+  "admission": "On the signal date, join exact archived security ID to S02 unique dated provider symbol and first admitted S02 window, require eligible S04 nominal price and known evidence at signal, exact reproduction of buy limit floor(mark * 1.05, cents), four eligible S02 archive source checks, no flags, complete single-source adjusted positive bars on actual 253 released market sessions. Five allowed sources are yahoo, tiingo, crsp, kaggle, wiki. Apply future coverage and future identifier continuity only to outcome scoring. Do not change earlier decisions using future evidence.",
+  "comparators": "Whole-lot original 75%-quantity floors (control), minimum average across design halves of per-share standalone worst sampled positive loss, and integer minimax worst pre-submission portfolio loss across the same scenarios. The strongest loss in a four-scenario design half equals sample ES95, which is a design objective only.",
+  "constraints": "Each order no greater than archived quantity, per-name marked size no greater than twice largest uniform marked order, marked NAV fraction within 0.1% of uniform notional, cash needed at adverse archived limits with 3 bp fee per side no greater than uniform plus 1 bp NAV, design full-fill mean return at least uniform minus 5 bp NAV per training half. Use exact archived initial NAV.",
+  "split": "From 253-session historical series through signal form 12 contiguous intervals with 21 transitions and endpoints shared. First eight intervals only for design, four per half. Last four intervals held out for model scoring. Also score first 21 sessions following the signal when all positive-sized positions of all methods are jointly observable and same point-in-time issue/provider ticker is confirmed at next dated anchor. Date windows are not a sample of market regimes independent across anchors.",
+  "criteria": "Compare paired holdout average and maximum 21-session pre-order positive-part loss, full-fill proxy return, funded marked exposure and HHI. No Monte Carlo count or p-value for market path effects. Divergent effects must be reported. Record solver status and MIP gaps. Never publish private quote rows or excerpts."
+}

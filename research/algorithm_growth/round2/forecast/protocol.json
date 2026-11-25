@@ -1,0 +1,21 @@
+{
+  "id": "H31-H34-development-refutation-r2",
+  "base_revision": "47a73a817fb31bcba484c424687fc47ce0f21924",
+  "development_only": true,
+  "reserved_outcomes_read": false,
+  "h31": {
+    "hypothesis": "A recency-weighted probability of conditional S04 refusal improves over expanding conditional frequencies for equal-weight batches.",
+    "archives": ["2017-03-31 through 2019-03-29 common holding edition", "2019-12-31 through 2020-11-30 technical primary PVH case"],
+    "label": "One archived submitted order is unfilled at the assigned next close. Match issue, session, signs and exact lot quantity. Retain partial fills separately. Aggregate to equal-weight date-level scores.",
+    "models": "Beta(1,1) by side with equal weights, versus Beta(1,1) with weights 2**(-months_elapsed/3). Calendar month lag uses presubmitted dates. Both use only batches with earlier realized execution dates and reset between reserves of differently started accounts.",
+    "comparison": "Require four nonempty matured previous batches. Primary mean per-date Brier and binary log loss. Report date-level differences and observed positives in each split. Compare with a three-date circular block resample within book, 10000 draws, seed 3101, and all leave-one-out means.",
+    "advance": "Improve both proper scores on the common dates overall and Brier in both books. No advance on a sign reversal between books, insufficient support or dependency on one date. This is a test on simulated closing-label conditions, no actual-execution claim."
+  },
+  "h34": {
+    "hypothesis": "Recalibrating directional EWMA by matured realized-to-forecast ratios improves forecast QLIKE on the common development dates.",
+    "inputs": "Frozen 37 ordered proposal-date receipts from the first directional experiment, including forecast estimates, realized outcome and separate maturity date. Use only earlier maturities strictly before the UTC calendar date of the decision. Common evaluation requires the original complete-case evaluation and 12 earlier mature rows.",
+    "models": "Keep archived directional EWMA, diagonal EWMA and original Ridge as controls. The new correction multiplies directional EWMA by clip((12 + sum(y_i / ewma_i))/(12 + 12), 0.5, 2.0), using only the 12 most recent matured dates. Order by maturity and then signal. This is a one-parameter scalar calibration with shrinkage towards one. Floor 1e-10.",
+    "comparison": "Primary mean date-level paired QLIKE with counts by book. Show all leave-one-out means and three-date circular block resampling within book, 10000 draws, seed 3401. Overlapping forecast horizons and few years limit inference. Separately assess strength of archived directional versus diagonal advantage under the same omissions.",
+    "advance": "Promote calibration only on lower QLIKE versus frozen directional EWMA overall and in both books, with gain that survives omission of any single date. Otherwise retain directional control."
+  }
+}

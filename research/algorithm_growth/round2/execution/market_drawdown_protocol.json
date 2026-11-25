@@ -1,0 +1,7 @@
+{
+  "release": "47a73a8",
+  "frozen_before_new_drawdown_outcomes": "2026-11-25",
+  "scope": "H29 diagnostic on H26 integer decisions from two recovered market archives. Reuse H26 selection, size and costs exactly. Ordinary adjusted-close path applied to archived order levels, no claim of actual fills or broad annual risk.",
+  "design": "Choose one fixed fill subset for each anchor and allocation from the peak-to-trough maximizer across the first eight disjoint 21-session paths. Score that unchanged subset on the four held-out historical paths and, with common support, the one following signal.",
+  "measurement": "Evaluate peak before transaction, signal and 21 following closes. Signal-relative prices scale quantity marked exposure, adverse bid limit plus proportional fee is charged once. Compare max drawdown over all fixed fill fractions with full/no-fill groups. Record continuous gaps and count events with terminal envelope not over 10% and drawdown envelope over 15%. Reuse exact H29 solver verified against vertices; verify design-fixed witness is not larger than each envelope and report independently of the varying pathwise maxima."
+}
