@@ -1,0 +1,1999 @@
+{
+  "source_git_blobs": {
+    "tools/data_foundation/s04_close_replay.py": "a91f5a97bfd57b3d1dfc0e56c917c10feae85272",
+    "tools/data_foundation/s04_joint_2020_r5_verify.py": "d7fa1969591f5bbc0af6efa8c1d0e53daed018ef",
+    "integration/corporate_events_i1.py": "f56e55613fbd50fee461df5d69011544af644178",
+    "tools/s09/conditional_path_2020.py": "373cc81ddbf521866c05792e1a8c8fd8bd08819c"
+  },
+  "scope": "synthetic historical-engine closed-loop technical test",
+  "historical_monetary_hypothesis_tested": false,
+  "future_execution_mark_perturbation_prefix_unchanged": true,
+  "bank_cash_sale_settlement_and_dividend_receipts_checked": true,
+  "outcomes": {
+    "kelly": {
+      "first": "2020-01-06",
+      "last": "2020-01-13",
+      "marks": 6,
+      "modes": {
+        "original": {
+          "terminal_nav_usd": "10268.6195",
+          "maximum_drawdown": "0.0047142945346820972766024648404416650083",
+          "fills": 5,
+          "fees_usd": "7.8805",
+          "traded_notional_usd": "15761",
+          "stop": null,
+          "full_independent_accounting": {
+            "independent_daily_nav_marks": 6,
+            "independent_signal_batches": 3,
+            "independent_fills": 5,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "10268.6195",
+            "net_return": "0.02686195",
+            "maximum_drawdown": "0.0047142945346820972766024648404416650083",
+            "drawdown_peak_date": "2020-01-08",
+            "drawdown_trough_date": "2020-01-09",
+            "traded_notional_usd": "15761",
+            "fees_usd": "7.8805",
+            "released_dividend_claims": 1,
+            "gross_distributions_usd": "37.50",
+            "ending_receivables_usd": "0",
+            "ending_unsettled_sales_usd": "0"
+          },
+          "delta_vs_original_usd": "0.0000",
+          "delta_vs_original_bp": "0",
+          "delta_vs_static_75_usd": "42.0380",
+          "delta_vs_static_75_bp": "41.10660048032668590183337000"
+        },
+        "static_75": {
+          "terminal_nav_usd": "10226.5815",
+          "maximum_drawdown": "0.0036476208940000321058604308853437981974",
+          "fills": 5,
+          "fees_usd": "6.4185",
+          "traded_notional_usd": "12837",
+          "stop": null,
+          "full_independent_accounting": {
+            "independent_daily_nav_marks": 6,
+            "independent_signal_batches": 3,
+            "independent_fills": 5,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "10226.5815",
+            "net_return": "0.02265815",
+            "maximum_drawdown": "0.0036476208940000321058604308853437981974",
+            "drawdown_peak_date": "2020-01-08",
+            "drawdown_trough_date": "2020-01-09",
+            "traded_notional_usd": "12837",
+            "fees_usd": "6.4185",
+            "released_dividend_claims": 1,
+            "gross_distributions_usd": "28.00",
+            "ending_receivables_usd": "0",
+            "ending_unsettled_sales_usd": "0"
+          },
+          "delta_vs_original_usd": "-42.0380",
+          "delta_vs_original_bp": "-40.93831697629851802377135500",
+          "delta_vs_static_75_usd": "0.0000",
+          "delta_vs_static_75_bp": "0"
+        },
+        "h43": {
+          "terminal_nav_usd": "10000",
+          "maximum_drawdown": "0",
+          "fills": 0,
+          "fees_usd": "0",
+          "traded_notional_usd": "0",
+          "stop": null,
+          "full_independent_accounting": {
+            "independent_daily_nav_marks": 6,
+            "independent_signal_batches": 3,
+            "independent_fills": 0,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "10000",
+            "net_return": "0",
+            "maximum_drawdown": "0",
+            "drawdown_peak_date": "2020-01-06",
+            "drawdown_trough_date": "2020-01-06",
+            "traded_notional_usd": "0",
+            "fees_usd": "0",
+            "released_dividend_claims": 0,
+            "gross_distributions_usd": "0",
+            "ending_receivables_usd": "0",
+            "ending_unsettled_sales_usd": "0"
+          },
+          "delta_vs_original_usd": "-268.6195",
+          "delta_vs_original_bp": "-261.5926123272948228337801400",
+          "delta_vs_static_75_usd": "-226.5815",
+          "delta_vs_static_75_bp": "-221.5613301473224459219339330"
+        }
+      },
+      "identity_parity": {
+        "orders_common": 3,
+        "fills_common": 5,
+        "daily_common": 6
+      },
+      "signal_packets": {
+        "original": {
+          "2020-01-06": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "100",
+              "SMOKE-B": "100"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "75",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "10",
+                "105.00"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "75",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "10",
+                "105.00"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-06",
+              "method": "kelly",
+              "mode": "original",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "1.00",
+              "original_buy_reservation_usd": "8929.462500",
+              "submitted_buy_reservation_usd": "8929.462500",
+              "status": "scored",
+              "design_draw": "5996f21985f7af64c0eb4a9bb3bbc2cc2f05cddec7b5c8744efba9baea7323b6",
+              "validation_draw": "2577c394874381b33186af8073a8cce300f91fdc68afb10fc77fa723e5f0bb2e",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.19034956450605603,
+                  "es": 0.19510509340185034,
+                  "upper_var_95": 0.19341946518224953,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.37578433784055,
+                  "es": 0.3856302491470659,
+                  "upper_var_95": 0.38209013978883727,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5658832584383038,
+                  "es": 0.5807079713559326,
+                  "upper_var_95": 0.5755096049710868,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.761041338886227,
+                  "es": 0.78098088461557,
+                  "upper_var_95": 0.7738429960697494,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.756354519347529,
+                "es": 0.7745496119642016,
+                "upper_var_95": 0.7624296181651374,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.756354519347529,
+                "es": 0.7745496119642016,
+                "upper_var_95": 0.7624296181651374,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-08": {
+            "held": {
+              "SMOKE-A": "75",
+              "SMOKE-B": "10"
+            },
+            "marks": {
+              "SMOKE-A": "105",
+              "SMOKE-B": "99"
+            },
+            "nav": "10163.1325",
+            "settled_cash": "1260.6325",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "-56",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "12",
+                "103.95"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "-56",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "12",
+                "103.95"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-08",
+              "method": "kelly",
+              "mode": "original",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "1.00",
+              "original_buy_reservation_usd": "1248.023700",
+              "submitted_buy_reservation_usd": "1248.023700",
+              "status": "no_design_size_passes",
+              "design_draw": "2a2bc055081d39c7aff6c2177a8b6332d342f4cefbf3946663c2722a67c11cfa",
+              "validation_draw": "3e45808ca1744b3a16457219924fff8f6e2065e5629a4157290c79eea83febbe",
+              "held_only_design": {
+                "var": 0.733440439607457,
+                "es": 0.7578347675804257,
+                "upper_var_95": 0.75418430628497,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.733440439607457,
+                  "es": 0.7578347675804257,
+                  "upper_var_95": 0.75418430628497,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.749362743761384,
+                  "es": 0.77204014414166,
+                  "upper_var_95": 0.7641324518417496,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.7629598656166061,
+                  "es": 0.7866582451756728,
+                  "upper_var_95": 0.7795583913970109,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.775413807442134,
+                  "es": 0.8014699817006969,
+                  "upper_var_95": 0.7919521256014913,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.7923851201395432,
+                  "es": 0.8167405269152798,
+                  "upper_var_95": 0.8043458598059716,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.7398558301316105,
+                "es": 0.7606127382438297,
+                "upper_var_95": 0.7550773957405856,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.7967749457293103,
+                "es": 0.822596818662034,
+                "upper_var_95": 0.8192043315038514,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.7967749457293103,
+                "es": 0.822596818662034,
+                "upper_var_95": 0.8192043315038514,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-10": {
+            "held": {
+              "SMOKE-A": "19",
+              "SMOKE-B": "10"
+            },
+            "marks": {
+              "SMOKE-A": "106",
+              "SMOKE-B": "103"
+            },
+            "nav": "10163.2205",
+            "settled_cash": "1298.1325",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "9",
+                "111.30"
+              ],
+              [
+                "SMOKE-B",
+                "2",
+                "108.15"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "9",
+                "111.30"
+              ],
+              [
+                "SMOKE-B",
+                "2",
+                "108.15"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-10",
+              "method": "kelly",
+              "mode": "original",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "1.00",
+              "original_buy_reservation_usd": "1218.609000",
+              "submitted_buy_reservation_usd": "1218.609000",
+              "status": "no_design_size_passes",
+              "design_draw": "4a56a62ba9bb996df9d4fc838b36bcd879e0b9c6a88560c26fe0723b3828ef92",
+              "validation_draw": "cea069430a096bcffcb726ca580800d60b9ff7d45234e62274183be3690d2e5b",
+              "held_only_design": {
+                "var": 0.22111789176943683,
+                "es": 0.23303855116520464,
+                "upper_var_95": 0.23002894767517248,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.22111789176943683,
+                  "es": 0.23303855116520464,
+                  "upper_var_95": 0.23002894767517248,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.24120395531877722,
+                  "es": 0.25282254798890114,
+                  "upper_var_95": 0.24837652990588707,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.26583332882260313,
+                  "es": 0.2786288840960216,
+                  "upper_var_95": 0.27381008493435527,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.2943691129639154,
+                  "es": 0.3083453344983144,
+                  "upper_var_95": 0.3015169007638316,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.3190652276283866,
+                  "es": 0.33414997600565294,
+                  "upper_var_95": 0.3267650133088953,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.21797134781418528,
+                "es": 0.22846903097786997,
+                "upper_var_95": 0.22300808254501434,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.31387549705924606,
+                "es": 0.3288542037139341,
+                "upper_var_95": 0.3223924723514393,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.31387549705924606,
+                "es": 0.3288542037139341,
+                "upper_var_95": 0.3223924723514393,
+                "passes": false
+              }
+            }
+          }
+        },
+        "static_75": {
+          "2020-01-06": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "100",
+              "SMOKE-B": "100"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "75",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "10",
+                "105.00"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "56",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "7",
+                "105.00"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-06",
+              "method": "kelly",
+              "mode": "static_75",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.75",
+              "original_buy_reservation_usd": "8929.462500",
+              "submitted_buy_reservation_usd": "6618.307500",
+              "status": "scored",
+              "design_draw": "5996f21985f7af64c0eb4a9bb3bbc2cc2f05cddec7b5c8744efba9baea7323b6",
+              "validation_draw": "2577c394874381b33186af8073a8cce300f91fdc68afb10fc77fa723e5f0bb2e",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.19034956450605603,
+                  "es": 0.19510509340185034,
+                  "upper_var_95": 0.19341946518224953,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.37578433784055,
+                  "es": 0.3856302491470659,
+                  "upper_var_95": 0.38209013978883727,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5658832584383038,
+                  "es": 0.5807079713559326,
+                  "upper_var_95": 0.5755096049710868,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.761041338886227,
+                  "es": 0.78098088461557,
+                  "upper_var_95": 0.7738429960697494,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.5626647433694678,
+                "es": 0.5762252475413339,
+                "upper_var_95": 0.5682827614793086,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.756354519347529,
+                "es": 0.7745496119642016,
+                "upper_var_95": 0.7624296181651374,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-08": {
+            "held": {
+              "SMOKE-A": "56",
+              "SMOKE-B": "7"
+            },
+            "marks": {
+              "SMOKE-A": "105",
+              "SMOKE-B": "99"
+            },
+            "nav": "10122.7625",
+            "settled_cash": "3521.7625",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "-37",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "33",
+                "103.95"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "-37",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "24",
+                "103.95"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-08",
+              "method": "kelly",
+              "mode": "static_75",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "0.75",
+              "original_buy_reservation_usd": "3432.065175",
+              "submitted_buy_reservation_usd": "2496.047400",
+              "status": "no_design_size_passes",
+              "design_draw": "2a2bc055081d39c7aff6c2177a8b6332d342f4cefbf3946663c2722a67c11cfa",
+              "validation_draw": "3e45808ca1744b3a16457219924fff8f6e2065e5629a4157290c79eea83febbe",
+              "held_only_design": {
+                "var": 0.5471707739332817,
+                "es": 0.5661286199600898,
+                "upper_var_95": 0.5625228518875649,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.5471707739332817,
+                  "es": 0.5661286199600898,
+                  "upper_var_95": 0.5625228518875649,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.5866004058701741,
+                  "es": 0.6051927817517253,
+                  "upper_var_95": 0.5972865534739499,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.6261212763178775,
+                  "es": 0.6477302235124109,
+                  "upper_var_95": 0.6387396069426717,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.6689198689728538,
+                  "es": 0.6928499708826413,
+                  "upper_var_95": 0.6866369157393424,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.7147909762077439,
+                  "es": 0.7446331055128477,
+                  "upper_var_95": 0.7341033811756776,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.5521253780259835,
+                "es": 0.5680912676425428,
+                "upper_var_95": 0.5637632372518953,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.6711806252019806,
+                "es": 0.6986954388090003,
+                "upper_var_95": 0.6910923594027674,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.7180960512069663,
+                "es": 0.751134986710694,
+                "upper_var_95": 0.7397427316444816,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-10": {
+            "held": {
+              "SMOKE-A": "19",
+              "SMOKE-B": "7"
+            },
+            "marks": {
+              "SMOKE-A": "106",
+              "SMOKE-B": "103"
+            },
+            "nav": "10130.8385",
+            "settled_cash": "3549.7625",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "25",
+                "111.30"
+              ],
+              [
+                "SMOKE-B",
+                "6",
+                "108.15"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "19",
+                "111.30"
+              ],
+              [
+                "SMOKE-B",
+                "4",
+                "108.15"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-10",
+              "method": "kelly",
+              "mode": "static_75",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "0.75",
+              "original_buy_reservation_usd": "3433.115700",
+              "submitted_buy_reservation_usd": "2548.573650",
+              "status": "no_design_size_passes",
+              "design_draw": "4a56a62ba9bb996df9d4fc838b36bcd879e0b9c6a88560c26fe0723b3828ef92",
+              "validation_draw": "cea069430a096bcffcb726ca580800d60b9ff7d45234e62274183be3690d2e5b",
+              "held_only_design": {
+                "var": 0.20724228376664405,
+                "es": 0.21726192903664232,
+                "upper_var_95": 0.21254787538721845,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.20724228376664405,
+                  "es": 0.21726192903664232,
+                  "upper_var_95": 0.21254787538721845,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.2702894502669178,
+                  "es": 0.28292589445088806,
+                  "upper_var_95": 0.2770403744004278,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.33877288782955167,
+                  "es": 0.35457089660743385,
+                  "upper_var_95": 0.3472620257699958,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.41243638752741385,
+                  "es": 0.43035168677028357,
+                  "upper_var_95": 0.42219649897231193,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.48096679021739874,
+                  "es": 0.5019954964528929,
+                  "upper_var_95": 0.4922268960062173,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.2044652056663284,
+                "es": 0.21431074184687204,
+                "upper_var_95": 0.21089135649133445,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.40809734990410484,
+                "es": 0.42622910576224454,
+                "upper_var_95": 0.42167933770641164,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.47628856163157984,
+                "es": 0.49707533368821727,
+                "upper_var_95": 0.491619559221525,
+                "passes": false
+              }
+            }
+          }
+        },
+        "h43": {
+          "2020-01-06": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "100",
+              "SMOKE-B": "100"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "75",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "10",
+                "105.00"
+              ]
+            ],
+            "placed_packet": [],
+            "risk": {
+              "signal": "2020-01-06",
+              "method": "kelly",
+              "mode": "h43",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.00",
+              "original_buy_reservation_usd": "8929.462500",
+              "submitted_buy_reservation_usd": "0",
+              "status": "scored",
+              "design_draw": "5996f21985f7af64c0eb4a9bb3bbc2cc2f05cddec7b5c8744efba9baea7323b6",
+              "validation_draw": "2577c394874381b33186af8073a8cce300f91fdc68afb10fc77fa723e5f0bb2e",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.19034956450605603,
+                  "es": 0.19510509340185034,
+                  "upper_var_95": 0.19341946518224953,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.37578433784055,
+                  "es": 0.3856302491470659,
+                  "upper_var_95": 0.38209013978883727,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5658832584383038,
+                  "es": 0.5807079713559326,
+                  "upper_var_95": 0.5755096049710868,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.761041338886227,
+                  "es": 0.78098088461557,
+                  "upper_var_95": 0.7738429960697494,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "same_state_original_validation": {
+                "var": 0.756354519347529,
+                "es": 0.7745496119642016,
+                "upper_var_95": 0.7624296181651374,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-08": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "105",
+              "SMOKE-B": "99"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "19",
+                "110.25"
+              ],
+              [
+                "SMOKE-B",
+                "68",
+                "103.95"
+              ]
+            ],
+            "placed_packet": [],
+            "risk": {
+              "signal": "2020-01-08",
+              "method": "kelly",
+              "mode": "h43",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.00",
+              "original_buy_reservation_usd": "9167.931675",
+              "submitted_buy_reservation_usd": "0",
+              "status": "scored",
+              "design_draw": "2a2bc055081d39c7aff6c2177a8b6332d342f4cefbf3946663c2722a67c11cfa",
+              "validation_draw": "3e45808ca1744b3a16457219924fff8f6e2065e5629a4157290c79eea83febbe",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.13732454555597612,
+                  "es": 0.14331412708886526,
+                  "upper_var_95": 0.1405316498389321,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.2824330148252482,
+                  "es": 0.2957982547479564,
+                  "upper_var_95": 0.2898014167079059,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.42715164969302694,
+                  "es": 0.44829228054614795,
+                  "upper_var_95": 0.4394209961750041,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.5718702845608057,
+                  "es": 0.6007863063443393,
+                  "upper_var_95": 0.5890405756421022,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "same_state_original_validation": {
+                "var": 0.560436266097788,
+                "es": 0.6085401395309709,
+                "upper_var_95": 0.6009395126995223,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-10": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "106",
+              "SMOKE-B": "103"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "61",
+                "111.30"
+              ],
+              [
+                "SMOKE-B",
+                "19",
+                "108.15"
+              ]
+            ],
+            "placed_packet": [],
+            "risk": {
+              "signal": "2020-01-10",
+              "method": "kelly",
+              "mode": "h43",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.00",
+              "original_buy_reservation_usd": "8848.572075",
+              "submitted_buy_reservation_usd": "0",
+              "status": "scored",
+              "design_draw": "4a56a62ba9bb996df9d4fc838b36bcd879e0b9c6a88560c26fe0723b3828ef92",
+              "validation_draw": "cea069430a096bcffcb726ca580800d60b9ff7d45234e62274183be3690d2e5b",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.17357398645544325,
+                  "es": 0.18147148671436178,
+                  "upper_var_95": 0.17785105230709936,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.3471479729108865,
+                  "es": 0.36294297342872356,
+                  "upper_var_95": 0.3557021046141987,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5207219593663298,
+                  "es": 0.5444144601430854,
+                  "upper_var_95": 0.5335531569212981,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.6993989101011148,
+                  "es": 0.7300047963136035,
+                  "upper_var_95": 0.7155221304136489,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "same_state_original_validation": {
+                "var": 0.6935859673719775,
+                "es": 0.7225564995424834,
+                "upper_var_95": 0.7141741668274073,
+                "passes": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "markowitz": {
+      "first": "2020-01-06",
+      "last": "2020-01-13",
+      "marks": 6,
+      "modes": {
+        "original": {
+          "terminal_nav_usd": "10378.5175",
+          "maximum_drawdown": "0.00044505",
+          "fills": 5,
+          "fees_usd": "6.9825",
+          "traded_notional_usd": "13965",
+          "stop": null,
+          "full_independent_accounting": {
+            "independent_daily_nav_marks": 6,
+            "independent_signal_batches": 3,
+            "independent_fills": 5,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "10378.5175",
+            "net_return": "0.03785175",
+            "maximum_drawdown": "0.00044505",
+            "drawdown_peak_date": "2020-01-06",
+            "drawdown_trough_date": "2020-01-07",
+            "traded_notional_usd": "13965",
+            "fees_usd": "6.9825",
+            "released_dividend_claims": 1,
+            "gross_distributions_usd": "28.50",
+            "ending_receivables_usd": "0",
+            "ending_unsettled_sales_usd": "635.6820"
+          },
+          "delta_vs_original_usd": "0.0000",
+          "delta_vs_original_bp": "0",
+          "delta_vs_static_75_usd": "59.4340",
+          "delta_vs_static_75_bp": "57.59620028270921540658141000"
+        },
+        "static_75": {
+          "terminal_nav_usd": "10319.0835",
+          "maximum_drawdown": "0.00033255",
+          "fills": 4,
+          "fees_usd": "5.4165",
+          "traded_notional_usd": "10833",
+          "stop": null,
+          "full_independent_accounting": {
+            "independent_daily_nav_marks": 6,
+            "independent_signal_batches": 3,
+            "independent_fills": 4,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "10319.0835",
+            "net_return": "0.03190835",
+            "maximum_drawdown": "0.00033255",
+            "drawdown_peak_date": "2020-01-06",
+            "drawdown_trough_date": "2020-01-07",
+            "traded_notional_usd": "10833",
+            "fees_usd": "5.4165",
+            "released_dividend_claims": 1,
+            "gross_distributions_usd": "21.50",
+            "ending_receivables_usd": "0",
+            "ending_unsettled_sales_usd": "0"
+          },
+          "delta_vs_original_usd": "-59.4340",
+          "delta_vs_original_bp": "-57.26636776398941370961700500",
+          "delta_vs_static_75_usd": "0.0000",
+          "delta_vs_static_75_bp": "0"
+        },
+        "h43": {
+          "terminal_nav_usd": "10000",
+          "maximum_drawdown": "0",
+          "fills": 0,
+          "fees_usd": "0",
+          "traded_notional_usd": "0",
+          "stop": null,
+          "full_independent_accounting": {
+            "independent_daily_nav_marks": 6,
+            "independent_signal_batches": 3,
+            "independent_fills": 0,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "10000",
+            "net_return": "0",
+            "maximum_drawdown": "0",
+            "drawdown_peak_date": "2020-01-06",
+            "drawdown_trough_date": "2020-01-06",
+            "traded_notional_usd": "0",
+            "fees_usd": "0",
+            "released_dividend_claims": 0,
+            "gross_distributions_usd": "0",
+            "ending_receivables_usd": "0",
+            "ending_unsettled_sales_usd": "0"
+          },
+          "delta_vs_original_usd": "-378.5175",
+          "delta_vs_original_bp": "-364.7124938605152421817470560",
+          "delta_vs_static_75_usd": "-319.0835",
+          "delta_vs_static_75_bp": "-309.2168989620056858731688720"
+        }
+      },
+      "identity_parity": {
+        "orders_common": 3,
+        "fills_common": 5,
+        "daily_common": 6
+      },
+      "signal_packets": {
+        "original": {
+          "2020-01-06": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "100",
+              "SMOKE-B": "100"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "57",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "30",
+                "105.00"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "57",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "30",
+                "105.00"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-06",
+              "method": "markowitz",
+              "mode": "original",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "1.00",
+              "original_buy_reservation_usd": "9139.567500",
+              "submitted_buy_reservation_usd": "9139.567500",
+              "status": "scored",
+              "design_draw": "5996f21985f7af64c0eb4a9bb3bbc2cc2f05cddec7b5c8744efba9baea7323b6",
+              "validation_draw": "2577c394874381b33186af8073a8cce300f91fdc68afb10fc77fa723e5f0bb2e",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.16803140382296536,
+                  "es": 0.17398485203169312,
+                  "upper_var_95": 0.17152057236487842,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.34112196749610013,
+                  "es": 0.3536009447030836,
+                  "upper_var_95": 0.3492676796869616,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5186260345241926,
+                  "es": 0.5371976658457635,
+                  "upper_var_95": 0.5299264540278719,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.6917165981973273,
+                  "es": 0.7168137585171538,
+                  "upper_var_95": 0.7076735613499551,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.6825500735725122,
+                "es": 0.7092407354281739,
+                "upper_var_95": 0.6935779341444879,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.6825500735725122,
+                "es": 0.7092407354281739,
+                "upper_var_95": 0.6935779341444879,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-08": {
+            "held": {
+              "SMOKE-A": "57",
+              "SMOKE-B": "30"
+            },
+            "marks": {
+              "SMOKE-A": "105",
+              "SMOKE-B": "99"
+            },
+            "nav": "10078.0495",
+            "settled_cash": "1094.5495",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "-32",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "10",
+                "103.95"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "-32",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "10",
+                "103.95"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-08",
+              "method": "markowitz",
+              "mode": "original",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "1.00",
+              "original_buy_reservation_usd": "1040.019750",
+              "submitted_buy_reservation_usd": "1040.019750",
+              "status": "no_design_size_passes",
+              "design_draw": "2a2bc055081d39c7aff6c2177a8b6332d342f4cefbf3946663c2722a67c11cfa",
+              "validation_draw": "3e45808ca1744b3a16457219924fff8f6e2065e5629a4157290c79eea83febbe",
+              "held_only_design": {
+                "var": 0.6652646546557236,
+                "es": 0.6881160006238042,
+                "upper_var_95": 0.6808892051567971,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.6652646546557236,
+                  "es": 0.6881160006238042,
+                  "upper_var_95": 0.6808892051567971,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.6746206210148361,
+                  "es": 0.6995499468768904,
+                  "upper_var_95": 0.6934492475381936,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.6904468787853437,
+                  "es": 0.7167736945169733,
+                  "upper_var_95": 0.7088663426755645,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.7000557819196692,
+                  "es": 0.7283691537087976,
+                  "upper_var_95": 0.7189352838109813,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.7151541528119959,
+                  "es": 0.7457783975635068,
+                  "upper_var_95": 0.7346169085790907,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.6657541785258505,
+                "es": 0.6940951497778113,
+                "upper_var_95": 0.6861693134226061,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.719712262796735,
+                "es": 0.752363326021124,
+                "upper_var_95": 0.7411230643182112,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.719712262796735,
+                "es": 0.752363326021124,
+                "upper_var_95": 0.7411230643182112,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-10": {
+            "held": {
+              "SMOKE-A": "25",
+              "SMOKE-B": "30"
+            },
+            "marks": {
+              "SMOKE-A": "106",
+              "SMOKE-B": "103"
+            },
+            "nav": "10189.3855",
+            "settled_cash": "1123.0495",
+            "original_packet": [
+              [
+                "SMOKE-B",
+                "-6",
+                "97.85"
+              ],
+              [
+                "SMOKE-A",
+                "10",
+                "111.30"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-B",
+                "-6",
+                "97.85"
+              ],
+              [
+                "SMOKE-A",
+                "10",
+                "111.30"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-10",
+              "method": "markowitz",
+              "mode": "original",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "1.00",
+              "original_buy_reservation_usd": "1113.556500",
+              "submitted_buy_reservation_usd": "1113.556500",
+              "status": "no_design_size_passes",
+              "design_draw": "4a56a62ba9bb996df9d4fc838b36bcd879e0b9c6a88560c26fe0723b3828ef92",
+              "validation_draw": "cea069430a096bcffcb726ca580800d60b9ff7d45234e62274183be3690d2e5b",
+              "held_only_design": {
+                "var": 0.3833276246609744,
+                "es": 0.40222267998848427,
+                "upper_var_95": 0.39421220252764466,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.3833276246609744,
+                  "es": 0.40222267998848427,
+                  "upper_var_95": 0.39421220252764466,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.40273436275768876,
+                  "es": 0.42139190090099476,
+                  "upper_var_95": 0.41287090870556675,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.4303746507647586,
+                  "es": 0.45024172173627713,
+                  "upper_var_95": 0.44169708515973755,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.4497045076690387,
+                  "es": 0.46949609964754896,
+                  "upper_var_95": 0.4613054358926887,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.4745968648241454,
+                  "es": 0.4984908222604987,
+                  "upper_var_95": 0.4915054078323877,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.3709507407750096,
+                "es": 0.38948415966998473,
+                "upper_var_95": 0.3797587658458905,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.464685958395494,
+                "es": 0.4850084568271877,
+                "upper_var_95": 0.47314569505516657,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.464685958395494,
+                "es": 0.4850084568271877,
+                "upper_var_95": 0.47314569505516657,
+                "passes": false
+              }
+            }
+          }
+        },
+        "static_75": {
+          "2020-01-06": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "100",
+              "SMOKE-B": "100"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "57",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "30",
+                "105.00"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "43",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "22",
+                "105.00"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-06",
+              "method": "markowitz",
+              "mode": "static_75",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.75",
+              "original_buy_reservation_usd": "9139.567500",
+              "submitted_buy_reservation_usd": "6828.412500",
+              "status": "scored",
+              "design_draw": "5996f21985f7af64c0eb4a9bb3bbc2cc2f05cddec7b5c8744efba9baea7323b6",
+              "validation_draw": "2577c394874381b33186af8073a8cce300f91fdc68afb10fc77fa723e5f0bb2e",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.16803140382296536,
+                  "es": 0.17398485203169312,
+                  "upper_var_95": 0.17152057236487842,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.34112196749610013,
+                  "es": 0.3536009447030836,
+                  "upper_var_95": 0.3492676796869616,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5186260345241926,
+                  "es": 0.5371976658457635,
+                  "upper_var_95": 0.5299264540278719,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.6917165981973273,
+                  "es": 0.7168137585171538,
+                  "upper_var_95": 0.7076735613499551,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.5106542972232831,
+                "es": 0.5313709456277651,
+                "upper_var_95": 0.5195899395438681,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.6825500735725122,
+                "es": 0.7092407354281739,
+                "upper_var_95": 0.6935779341444879,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-08": {
+            "held": {
+              "SMOKE-A": "43",
+              "SMOKE-B": "22"
+            },
+            "marks": {
+              "SMOKE-A": "105",
+              "SMOKE-B": "99"
+            },
+            "nav": "10060.1745",
+            "settled_cash": "3345.6745",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "-18",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "32",
+                "103.95"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "-18",
+                "99.75"
+              ],
+              [
+                "SMOKE-B",
+                "24",
+                "103.95"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-08",
+              "method": "markowitz",
+              "mode": "static_75",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "0.75",
+              "original_buy_reservation_usd": "3328.063200",
+              "submitted_buy_reservation_usd": "2496.047400",
+              "status": "no_design_size_passes",
+              "design_draw": "2a2bc055081d39c7aff6c2177a8b6332d342f4cefbf3946663c2722a67c11cfa",
+              "validation_draw": "3e45808ca1744b3a16457219924fff8f6e2065e5629a4157290c79eea83febbe",
+              "held_only_design": {
+                "var": 0.5001122978705812,
+                "es": 0.5167242923464834,
+                "upper_var_95": 0.5109065713313583,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.5001122978705812,
+                  "es": 0.5167242923464834,
+                  "upper_var_95": 0.5109065713313583,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.5397228918441049,
+                  "es": 0.5628946029951768,
+                  "upper_var_95": 0.5543620905805323,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.5856282369499659,
+                  "es": 0.6097684552054267,
+                  "upper_var_95": 0.5976167410875878,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.6344346983566336,
+                  "es": 0.6572127932517101,
+                  "upper_var_95": 0.6460301617871699,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.6752035897539636,
+                  "es": 0.705016312139217,
+                  "upper_var_95": 0.6944435824867521,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.500295987903159,
+                "es": 0.5212570981068966,
+                "upper_var_95": 0.5152621481353021,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.6259598618725943,
+                "es": 0.6641389511027002,
+                "upper_var_95": 0.6469092504491645,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.6643566079706247,
+                "es": 0.7129193362916751,
+                "upper_var_95": 0.6973948547068639,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-10": {
+            "held": {
+              "SMOKE-A": "25",
+              "SMOKE-B": "22"
+            },
+            "marks": {
+              "SMOKE-A": "106",
+              "SMOKE-B": "103"
+            },
+            "nav": "10154.2385",
+            "settled_cash": "3367.1745",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "28",
+                "111.30"
+              ],
+              [
+                "SMOKE-B",
+                "1",
+                "108.15"
+              ]
+            ],
+            "placed_packet": [
+              [
+                "SMOKE-A",
+                "21",
+                "111.30"
+              ]
+            ],
+            "risk": {
+              "signal": "2020-01-10",
+              "method": "markowitz",
+              "mode": "static_75",
+              "chosen_design_ratio": null,
+              "submitted_ratio": "0.75",
+              "original_buy_reservation_usd": "3226.162275",
+              "submitted_buy_reservation_usd": "2338.468650",
+              "status": "no_design_size_passes",
+              "design_draw": "4a56a62ba9bb996df9d4fc838b36bcd879e0b9c6a88560c26fe0723b3828ef92",
+              "validation_draw": "cea069430a096bcffcb726ca580800d60b9ff7d45234e62274183be3690d2e5b",
+              "held_only_design": {
+                "var": 0.3401821225704495,
+                "es": 0.3568386967827798,
+                "upper_var_95": 0.35143435136318585,
+                "passes": false
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.3401821225704495,
+                  "es": 0.3568386967827798,
+                  "upper_var_95": 0.35143435136318585,
+                  "passes": false
+                },
+                "0.25": {
+                  "var": 0.40073424432996124,
+                  "es": 0.4251324014278137,
+                  "upper_var_95": 0.4200728763768027,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.46760512363826046,
+                  "es": 0.494277039696948,
+                  "upper_var_95": 0.4892322952805961,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.537968531480351,
+                  "es": 0.5635822788162421,
+                  "upper_var_95": 0.5539361554904546,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.6103390078565797,
+                  "es": 0.63897968311475,
+                  "upper_var_95": 0.6253017372113086,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.33216597428075484,
+                "es": 0.3469509132711965,
+                "upper_var_95": 0.3377945873796879,
+                "passes": false
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.5289233445610251,
+                "es": 0.5536968186207373,
+                "upper_var_95": 0.5411872279459694,
+                "passes": false
+              },
+              "same_state_original_validation": {
+                "var": 0.6005686298441864,
+                "es": 0.6287962886242178,
+                "upper_var_95": 0.6162973544184275,
+                "passes": false
+              }
+            }
+          }
+        },
+        "h43": {
+          "2020-01-06": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "100",
+              "SMOKE-B": "100"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "57",
+                "105.00"
+              ],
+              [
+                "SMOKE-B",
+                "30",
+                "105.00"
+              ]
+            ],
+            "placed_packet": [],
+            "risk": {
+              "signal": "2020-01-06",
+              "method": "markowitz",
+              "mode": "h43",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.00",
+              "original_buy_reservation_usd": "9139.567500",
+              "submitted_buy_reservation_usd": "0",
+              "status": "scored",
+              "design_draw": "5996f21985f7af64c0eb4a9bb3bbc2cc2f05cddec7b5c8744efba9baea7323b6",
+              "validation_draw": "2577c394874381b33186af8073a8cce300f91fdc68afb10fc77fa723e5f0bb2e",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.16803140382296536,
+                  "es": 0.17398485203169312,
+                  "upper_var_95": 0.17152057236487842,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.34112196749610013,
+                  "es": 0.3536009447030836,
+                  "upper_var_95": 0.3492676796869616,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5186260345241926,
+                  "es": 0.5371976658457635,
+                  "upper_var_95": 0.5299264540278719,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.6917165981973273,
+                  "es": 0.7168137585171538,
+                  "upper_var_95": 0.7076735613499551,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "same_state_original_validation": {
+                "var": 0.6825500735725122,
+                "es": 0.7092407354281739,
+                "upper_var_95": 0.6935779341444879,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-08": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "105",
+              "SMOKE-B": "99"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "25",
+                "110.25"
+              ],
+              [
+                "SMOKE-B",
+                "55",
+                "103.95"
+              ]
+            ],
+            "placed_packet": [],
+            "risk": {
+              "signal": "2020-01-08",
+              "method": "markowitz",
+              "mode": "h43",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.00",
+              "original_buy_reservation_usd": "8477.736750",
+              "submitted_buy_reservation_usd": "0",
+              "status": "scored",
+              "design_draw": "2a2bc055081d39c7aff6c2177a8b6332d342f4cefbf3946663c2722a67c11cfa",
+              "validation_draw": "3e45808ca1744b3a16457219924fff8f6e2065e5629a4157290c79eea83febbe",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.13669178990518913,
+                  "es": 0.14322969133451025,
+                  "upper_var_95": 0.14098128610474525,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.27338357981037825,
+                  "es": 0.2864593826690205,
+                  "upper_var_95": 0.2819625722094905,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.4100753697155674,
+                  "es": 0.42968907400353074,
+                  "upper_var_95": 0.42294385831423575,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.5484499483255023,
+                  "es": 0.5761666754142293,
+                  "upper_var_95": 0.5679325734184839,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "same_state_original_validation": {
+                "var": 0.5419087665847431,
+                "es": 0.5831693030832116,
+                "upper_var_95": 0.5778530107999731,
+                "passes": false
+              }
+            }
+          },
+          "2020-01-10": {
+            "held": {},
+            "marks": {
+              "SMOKE-A": "106",
+              "SMOKE-B": "103"
+            },
+            "nav": "10000",
+            "settled_cash": "10000",
+            "original_packet": [
+              [
+                "SMOKE-A",
+                "56",
+                "111.30"
+              ],
+              [
+                "SMOKE-B",
+                "24",
+                "108.15"
+              ]
+            ],
+            "placed_packet": [],
+            "risk": {
+              "signal": "2020-01-10",
+              "method": "markowitz",
+              "mode": "h43",
+              "chosen_design_ratio": "0.00",
+              "submitted_ratio": "0.00",
+              "original_buy_reservation_usd": "8832.814200",
+              "submitted_buy_reservation_usd": "0",
+              "status": "scored",
+              "design_draw": "4a56a62ba9bb996df9d4fc838b36bcd879e0b9c6a88560c26fe0723b3828ef92",
+              "validation_draw": "cea069430a096bcffcb726ca580800d60b9ff7d45234e62274183be3690d2e5b",
+              "held_only_design": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "design_grid": {
+                "0.00": {
+                  "var": 0.0,
+                  "es": 0.0,
+                  "upper_var_95": 0.0,
+                  "passes": true
+                },
+                "0.25": {
+                  "var": 0.16982641811349927,
+                  "es": 0.17749189931075798,
+                  "upper_var_95": 0.17373914909718688,
+                  "passes": false
+                },
+                "0.50": {
+                  "var": 0.33965283622699854,
+                  "es": 0.35498379862151597,
+                  "upper_var_95": 0.34747829819437376,
+                  "passes": false
+                },
+                "0.75": {
+                  "var": 0.5094792543404978,
+                  "es": 0.5324756979322739,
+                  "upper_var_95": 0.5212174472915607,
+                  "passes": false
+                },
+                "1.00": {
+                  "var": 0.6793056724539971,
+                  "es": 0.7099675972430319,
+                  "upper_var_95": 0.6949565963887475,
+                  "passes": false
+                }
+              },
+              "held_only_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "chosen_dispatch_validation": {
+                "var": 0.0,
+                "es": 0.0,
+                "upper_var_95": 0.0,
+                "passes": true
+              },
+              "same_state_original_validation": {
+                "var": 0.668756797232044,
+                "es": 0.6992031769393263,
+                "upper_var_95": 0.6860687768095661,
+                "passes": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

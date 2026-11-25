@@ -1,0 +1,26 @@
+{
+  "id": "H45-presizing-scenario-law-robustness-r1",
+  "date": "2026-11-25",
+  "question": "Do the previously frozen positive H43 dispatches or the same dispatch selection rule retain 99% / 10% certification when the terminal scenario law changes?",
+  "reference": "Exactly the 23 supported H43 Kelly and monthly Markowitz packets of technical 2020, with the 24th unsupported packet tracked. Use the same archived issue rosters, 253 known closes, incoming holdings, original sell quantities and limit prices, 3 bp commissions and pre-trade denominator.",
+  "laws": [
+    {"id": "centered_7", "block_sessions": 7, "seed_group": 0, "negative_terminal_amplification": 1.0},
+    {"id": "centered_21", "block_sessions": 21, "seed_group": 1, "negative_terminal_amplification": 1.0},
+    {"id": "centered_63", "block_sessions": 63, "seed_group": 2, "negative_terminal_amplification": 1.0},
+    {"id": "downside_21", "block_sessions": 21, "seed_group": 1, "negative_terminal_amplification": 1.2}
+  ],
+  "law_construction": "Draw 252 / block_sessions overlapping synchronized archival blocks with uniform weights and replacement. At each width multiply each asset gross block return by the ratio of its 50% cross-sectional shrinkage target to its own unweighted block average, exactly as in H43. For downside_21 reuse the centered_21 draw indices within each split, then multiply negative terminal simple returns by 1.2 per asset and floor at -100%; positive terminal returns remain as sampled. This is deterministic marginal downside sensitivity of the joint law, not a new estimated process.",
+  "randomization": {
+    "design_seed_base": 450101,
+    "validation_seed_base": 450102,
+    "law_stride": 100000,
+    "signal_stride": 100,
+    "paths_per_split": 2048,
+    "scope": "All seeds fresh relative to H43 and disjoint by signal and split. Independent design/validation within each law. Pathwise paired original, cancel-buys, static 75%, frozen H43, and current selected dispatches. Only the stressed 21-session law intentionally shares random paths with the 21-session baseline."
+  },
+  "grid": ["0.00", "0.25", "0.50", "0.75", "1.00"],
+  "controls": "Whole-lot H43 dispatch with ex-ante settled cash reservation and fixed sell quantities. Retain original 100%, cancel buys 0%, static 75%, and held positions alone. Report both uses of selection: (1) frozen H43 exact recorded quantity vector with no tuning and (2) same rule reselected per law, using the largest grid choice to satisfy upper VaR99 and fractional ES99 on that law's design set.",
+  "secondary": "One separately reported conservative rule chooses the largest grid fraction that passes every law's design set, including center_21. Test the single frozen joint-law choice on every validation law without retuning; no selection based on validation outcomes.",
+  "assessment": "Compare on each validation set using a 10% PRE loss limit for each fixed packet. The order-statistic VaR99 upper limit has marginal, model-conditional 95% coverage. Fractional ES99 is an empirical point estimate. A positive rescue requires a nonzero submitted buy reserve and passing both checks when the full original packet fails on the same paths. A design pass that fails validation is a false pass for that law; mark any previous H43 certified choice that fails a new law separately. Treat unavailable or no feasible design explicitly. The primary robustness question is how many of the six original positive H43 rescues remain certified and how many remain rescues under all three alternative laws; compute all core estimates with fresh validation draws, and report fresh centered_21 as a control.",
+  "scope": "Development sensitivity with no reserved outcomes, no dynamic future policy, no estimate of market probability of execution, and no new return sample from a held-out market period."
+}

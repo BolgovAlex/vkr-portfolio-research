@@ -1,0 +1,14 @@
+{
+  "hypothesis": "H44",
+  "native_revision": "3d1c182",
+  "historical_origin": "2019-12-31",
+  "historical_pvh_ex_date": "2020-03-19",
+  "historical_end": "2020-12-31",
+  "methods": ["kelly", "markowitz"],
+  "modes": ["original", "static_75", "h43"],
+  "historical_primary": "Native optimization and dated execution/corporate-event/settlement, independent account reconciliation, exact archived original orders, fills and every daily common ledger row before intervention.",
+  "historical_secondary": "Freeze archived target weights and recompute shares and limits from each route's live book on verified historical tape. Test original archive parity on the supported common prefix before outcomes. Record target freezing and end date explicitly.",
+  "technical_fixture": "Two issues A and B, six consecutive synthetic sessions, three signal closes, initial capital 10000 USD, 5 bp fee each side, 5% limit band, t+2 sale releases, known cash dividend, designed market and eligibility observations. Test no-hook equivalence plus independent exact reconciliation, instrument real inventory feedback, settlement and signal prefix isolation. Two prerecorded cross-sectional fixed-weight sequences for Kelly and Markowitz labels, not fitted models.",
+  "primary_outcome": "Matched-horizon net terminal NAV in USD and basis points versus original and static_75, with fees, drawdown, matched marks and divergences reported.",
+  "guardrails": "No archived quantities as orders for interventions, no future marks in route, no execution in absence of positive trading eligibility, preserve sell orders and whole lot limits, distinct scenario design and validation seeds."
+}

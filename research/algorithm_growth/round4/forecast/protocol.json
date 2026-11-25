@@ -1,0 +1,20 @@
+{
+  "id": "H47-signed-order-direction-dollar-risk-r1",
+  "date": "2026-11-25",
+  "family": "Follow-up to H34, H37 and H42 on a different direction policy with previously inspected calendar tape. H42 motivated the asymmetric rule after its outcomes. H47 signed monthly Markowitz forecasts and targets were not computed before this protocol. No independent holdout or reserved outcomes.",
+  "inputs": {
+    "research/completion/m03_long_common/holding_edition.json.gz": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+    "research/completion/m03_wide_development/year_end.json.gz": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab",
+    ".research_work/long_history/prices/johnbrick_prices.parquet": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+    "research/data_foundation/s02/admissions.parquet": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa"
+  },
+  "motivation_sha256": "6f5081695ec5deec30910143034a9125bd3685e6e8d0f936e9f5b17aca195fbd",
+  "windows": {"query_start": "2016-08-01", "last_available": "2020-12-31", "calendar": "XNYS", "lookback_sessions": 126,
+              "horizon_sessions": 21, "supported_gross_fraction": 0.8},
+  "population": "All dated monthly Markowitz order batches from the primary conditional nominal archived books, 2017-03 to 2019-03 and technical 2020 primary PVH 2020-03-19. No portfolio choice, exit selection or 2020 alternate branch after outcomes.",
+  "construction": "Signed quantity times presubmitted price limit per CUSIP. Link through unique exact SPY S02 signal-known provider ticker. Before forming risk directions drop a ticker for insufficient contemporaneous 127 adjusted close levels or any detected same-ticker different-CUSIP admission inside the lookback. Require at least 80% of original order gross retained and normalize retained signed weights by retained gross. Dropped notional cannot enter dollar claims. Mark the whole outcome missing for any detected forward ticker conflict or missing 21-session adjusted path. Do not require actual fills or use them when scoring.",
+  "methods": "Joint directional EWMA (decay .94 normalized over 126 sessions), joint uniform second moment over those same 126, constant 50/50, and asymmetric 50/50 only when at-signal EWMA/uniform <0.8, otherwise EWMA. No refit or threshold search. Same at-signal projected signed vector for all forms.",
+  "targets": "Forecast QLIKE of mean squared same-direction daily simple returns over 21 sessions. Convert signed intended quantity-times-limit exposure to 21-session frozen-dollar adjusted loss by minus signed notionals times constituent cumulative simple returns; linear initial-dollar exposure without rebalances, cash entries, costs or fills. Assume a joint zero-mean Gaussian link with horizon dollar scale retained gross × sqrt(21 * daily projected second moment) for all forecasts. Score pinball loss at the 95% dollar loss quantile as primary economic calibration, both in dollars and divided by pretrade signal NAV. Brier for actual loss strictly above 1% of the signal NAV, using the same Normal threshold and recording event count. These are shadow exposures, not executing trades or claiming true-dollar portfolio VaR.",
+  "assessment": "Report all rows, both periods and mixed-sign counts, plus QLIKE and pinball on at-signal low-ratio diagnostic stratum and its complement. Paired descriptive 3-month circular blocks on full per-book calendar month grids carrying missingness, fixed seed 4701, 4000 draws. Predeclared asymmetric promotion requires at least 10 scored dates per book, at least 5% mean lower normalized pinball than both EWMA and flat and no worse than the best parent on either book. Other metrics are diagnostics. Do not fit a new rule after the H47 results.",
+  "reserved_outcomes_read": false
+}

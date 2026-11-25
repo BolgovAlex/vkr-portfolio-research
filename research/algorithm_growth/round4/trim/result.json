@@ -1,0 +1,4302 @@
+{
+  "study": "H46",
+  "summary": {
+    "cohort": 9,
+    "old_h43_no_fill_failures": 9,
+    "fresh_no_fill_failures": 8,
+    "selected_design_conditional_trims": 7,
+    "chosen_targeted_rescue_vs_matched_proportional": 4,
+    "chosen_targeted_rescue_also_has_fresh_no_fill_failure": 3,
+    "conditional_targeted_pass_only_after_unaccepted_design_fallback": 1,
+    "validation_passes": {
+      "archived_sell_only": {
+        "0.00": 0,
+        "0.50": 0,
+        "0.75": 7,
+        "1.00": 9
+      },
+      "proportional": {
+        "0.00": 0,
+        "0.50": 0,
+        "0.75": 4,
+        "1.00": 9
+      },
+      "targeted": {
+        "0.00": 0,
+        "0.50": 3,
+        "0.75": 8,
+        "1.00": 9
+      }
+    }
+  },
+  "inputs": {
+    "protocol_sha256": "10fa09857e23b720ce1fd4a0ed6b714794f9139f4536d033aa78314e61e24ad9",
+    "run_sha256": "c9895417270a3c6ec12403119208749b2c287f2a022df988d5b1310be266d6af",
+    "h32_sha256": "49aac990c4fdd72d5b3197a76065f27c2dbffe4bbda11f3909c79abb9f038856",
+    "h38_sha256": "e6bd9ba82c2303e8f9a4e6b060a22ba1b9c846cc43f3ffd6fb29579c3bb585b5",
+    "input_sha256": {
+      "archive": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "halts": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "sessions": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+      "year_end": "4e41c3fcc844ca1ac9ac143b5e748c3896e66e0490ec59b0529dacf3ae2310ab",
+      "marks": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+      "windows": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "admissions": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa"
+    }
+  },
+  "H43_result_sha256": "396b970d6666509c5be0f9ede7d2b22f35cb7975b262e5e2581dc4c736ce0da2",
+  "protocol_sha256": "a88b0341db359aeb3c3b7d4b669fa8c73defda47c98d7ad9fcf88f81e0aa846e",
+  "validation": {
+    "LP_and_complete_vertex_values_checked": 192,
+    "maximum_loss_error": 5.551115123125783e-17
+  },
+  "packets": [
+    {
+      "signal": "2020-03-31",
+      "method": "kelly",
+      "risk_members": 6,
+      "old_h43_no_fill": {
+        "var": 0.2546899003503687,
+        "es": 0.2822326969284368,
+        "upper_var_95": 0.27478547184453295,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.2545295768863387,
+        "es": 0.2790998690748064,
+        "upper_var_95": 0.26290772871183904,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 83.45
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 51,
+              "CUSIP.038222105": 21,
+              "CUSIP.143130102": 13,
+              "CUSIP.217204106": 27,
+              "CUSIP.512807108": 7,
+              "CUSIP.745867101": 57
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "8345.33",
+            "estimated_fee_at_all_fills_usd": "2.503599",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "8342.826401",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.07575329911723791
+          },
+          "proportional_design_75": {
+            "var": 0.216120873482097,
+            "es": 0.23461696876152266,
+            "upper_var_95": 0.22700195303707066,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 24,
+              "CUSIP.143130102": 49,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "8344.04",
+            "estimated_fee_at_all_fills_usd": "2.503212",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "8341.536788",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.10168135954792602
+          },
+          "targeted_design_75": {
+            "var": 0.2047026856643992,
+            "es": 0.22343922681318493,
+            "upper_var_95": 0.21621879645350528,
+            "passes": false
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 167.16
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 101,
+              "CUSIP.038222105": 40,
+              "CUSIP.143130102": 25,
+              "CUSIP.217204106": 54,
+              "CUSIP.512807108": 15,
+              "CUSIP.745867101": 113
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "16716.04",
+            "estimated_fee_at_all_fills_usd": "5.014812",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "16711.025188",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.050582830321167775
+          },
+          "proportional_design_75": {
+            "var": 0.17511701346001995,
+            "es": 0.18914834372789482,
+            "upper_var_95": 0.18151632995884018,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 80,
+              "CUSIP.143130102": 49,
+              "CUSIP.217204106": 91,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "16705.82",
+            "estimated_fee_at_all_fills_usd": "5.011746",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "16700.808254",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.10218622376882167
+          },
+          "targeted_design_75": {
+            "var": 0.1630313089437496,
+            "es": 0.17833955707861252,
+            "upper_var_95": 0.17137473666386777,
+            "passes": false
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 250.86
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 151,
+              "CUSIP.038222105": 60,
+              "CUSIP.143130102": 37,
+              "CUSIP.217204106": 80,
+              "CUSIP.512807108": 23,
+              "CUSIP.745867101": 170
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "25086.39",
+            "estimated_fee_at_all_fills_usd": "7.525917",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25078.864083",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.025160964493179897
+          },
+          "proportional_design_75": {
+            "var": 0.13494690058235032,
+            "es": 0.1440033538562144,
+            "upper_var_95": 0.13844552991542877,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 6,
+              "CUSIP.038222105": 80,
+              "CUSIP.143130102": 49,
+              "CUSIP.217204106": 107,
+              "CUSIP.512807108": 31,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "25074.68",
+            "estimated_fee_at_all_fills_usd": "7.522404",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25067.157596",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.09961623479386687
+          },
+          "targeted_design_75": {
+            "var": 0.1254925909730811,
+            "es": 0.13548769419973133,
+            "upper_var_95": 0.13131789852120962,
+            "passes": false
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 334.57
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 200,
+              "CUSIP.038222105": 80,
+              "CUSIP.143130102": 49,
+              "CUSIP.217204106": 107,
+              "CUSIP.512807108": 31,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "33457.42",
+            "estimated_fee_at_all_fills_usd": "10.037226",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33447.382774",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.09610789389436056,
+            "es": 0.10034839343998875,
+            "upper_var_95": 0.09883703399676473,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 200,
+              "CUSIP.038222105": 80,
+              "CUSIP.143130102": 49,
+              "CUSIP.217204106": 107,
+              "CUSIP.512807108": 31,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.038222105": "43.53",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21"
+            },
+            "gross_sales_at_limit_usd": "33457.42",
+            "estimated_fee_at_all_fills_usd": "10.037226",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33447.382774",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "targeted_design_75": {
+            "var": 0.09610789389436056,
+            "es": 0.10034839343998875,
+            "upper_var_95": 0.09883703399676473,
+            "passes": false
+          }
+        }
+      },
+      "matches_size": "1.00",
+      "chosen_on_design": false,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 200,
+          "CUSIP.038222105": 80,
+          "CUSIP.143130102": 49,
+          "CUSIP.217204106": 107,
+          "CUSIP.512807108": 31,
+          "CUSIP.745867101": 226
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "43.21",
+          "CUSIP.038222105": "43.53",
+          "CUSIP.143130102": "51.14",
+          "CUSIP.217204106": "65.10",
+          "CUSIP.512807108": "228.00",
+          "CUSIP.745867101": "21.21"
+        },
+        "gross_sales_at_limit_usd": "33457.42",
+        "estimated_fee_at_all_fills_usd": "10.037226",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33447.382774",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "11147.86",
+        "overlap_fraction_of_proposed_gross": 0.33319544663037376,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 200,
+          "CUSIP.038222105": 80,
+          "CUSIP.143130102": 49,
+          "CUSIP.217204106": 107,
+          "CUSIP.512807108": 31,
+          "CUSIP.745867101": 226
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "43.21",
+          "CUSIP.038222105": "43.53",
+          "CUSIP.143130102": "51.14",
+          "CUSIP.217204106": "65.10",
+          "CUSIP.512807108": "228.00",
+          "CUSIP.745867101": "21.21"
+        },
+        "gross_sales_at_limit_usd": "33457.42",
+        "estimated_fee_at_all_fills_usd": "10.037226",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33447.382774",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "11147.86",
+        "overlap_fraction_of_proposed_gross": 0.33319544663037376,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 200,
+          "CUSIP.038222105": 80,
+          "CUSIP.143130102": 49,
+          "CUSIP.217204106": 107,
+          "CUSIP.512807108": 31,
+          "CUSIP.745867101": 226
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "43.21",
+          "CUSIP.038222105": "43.53",
+          "CUSIP.143130102": "51.14",
+          "CUSIP.217204106": "65.10",
+          "CUSIP.512807108": "228.00",
+          "CUSIP.745867101": "21.21"
+        },
+        "gross_sales_at_limit_usd": "33457.42",
+        "estimated_fee_at_all_fills_usd": "10.037226",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33447.382774",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "11147.86",
+        "overlap_fraction_of_proposed_gross": 0.33319544663037376,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.2545295768863387,
+            "es": 0.2790998690748064,
+            "upper_var_95": 0.26290772871183904,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.15747150479825378,
+            "es": 0.16747120064857626,
+            "upper_var_95": 0.16297967189142137,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.09566401190033445,
+            "es": 0.09895326919158419,
+            "upper_var_95": 0.09685415318548345,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.019665458924447154,
+            "es": 0.01966545892444716,
+            "upper_var_95": 0.019665458924447154,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.2545295768863387,
+            "es": 0.2790998690748064,
+            "upper_var_95": 0.26290772871183904,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.15747150479825378,
+            "es": 0.16747120064857626,
+            "upper_var_95": 0.16297967189142137,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.09566401190033445,
+            "es": 0.09895326919158419,
+            "upper_var_95": 0.09685415318548345,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.019665458924447154,
+            "es": 0.01966545892444716,
+            "upper_var_95": 0.019665458924447154,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.2545295768863387,
+            "es": 0.2790998690748064,
+            "upper_var_95": 0.26290772871183904,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.15747150479825378,
+            "es": 0.16747120064857626,
+            "upper_var_95": 0.16297967189142137,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.09566401190033445,
+            "es": 0.09895326919158419,
+            "upper_var_95": 0.09685415318548345,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.019665458924447154,
+            "es": 0.01966545892444716,
+            "upper_var_95": 0.019665458924447154,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": false,
+      "seed_receipts": {
+        "design_seed": 460301,
+        "validation_seed": 460302,
+        "design_index_sha256": "a54d2aa84adc2989710595bc4a00bec940d1bd72e378b8f0bce8a0be7dd968cc",
+        "validation_index_sha256": "67cfcf46dd0ab6aa58911a95cc074e80ceb07dff0c694e9d636865b352af27bb"
+      }
+    },
+    {
+      "signal": "2020-03-31",
+      "method": "markowitz",
+      "risk_members": 10,
+      "old_h43_no_fill": {
+        "var": 0.3152266572202659,
+        "es": 0.35621451645415503,
+        "upper_var_95": 0.3426621394154571,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.321383156263649,
+        "es": 0.35652577521599793,
+        "upper_var_95": 0.3362606563179579,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 116.99
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 48,
+              "CUSIP.037833100": 5,
+              "CUSIP.143130102": 9,
+              "CUSIP.217204106": 26,
+              "CUSIP.512807108": 7,
+              "CUSIP.745867101": 55,
+              "CUSIP.761152107": 9,
+              "CUSIP.87612E106": 14,
+              "CUSIP.98978V103": 9
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.037833100": "241.58",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.761152107": "139.93",
+              "CUSIP.87612E106": "88.33",
+              "CUSIP.98978V103": "111.81"
+            },
+            "gross_sales_at_limit_usd": "11699.67",
+            "estimated_fee_at_all_fills_usd": "3.509901",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "11696.160099",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.07620728136941593
+          },
+          "proportional_design_75": {
+            "var": 0.27781804536738075,
+            "es": 0.30308806114707837,
+            "upper_var_95": 0.2905939851664836,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.143130102": 32,
+              "CUSIP.217204106": 76,
+              "CUSIP.512807108": 1,
+              "CUSIP.745867101": 216,
+              "CUSIP.893641100": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.893641100": "304.19"
+            },
+            "gross_sales_at_limit_usd": "11697.63",
+            "estimated_fee_at_all_fills_usd": "3.509289",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "11694.120711",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.10178609478618862
+          },
+          "targeted_design_75": {
+            "var": 0.2579601608743786,
+            "es": 0.2821415375547223,
+            "upper_var_95": 0.2708559975382967,
+            "passes": false
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 234.18
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 96,
+              "CUSIP.037833100": 10,
+              "CUSIP.143130102": 16,
+              "CUSIP.217204106": 52,
+              "CUSIP.512807108": 14,
+              "CUSIP.745867101": 108,
+              "CUSIP.761152107": 19,
+              "CUSIP.87612E106": 27,
+              "CUSIP.98978V103": 19
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.037833100": "241.58",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.761152107": "139.93",
+              "CUSIP.87612E106": "88.33",
+              "CUSIP.98978V103": "111.81"
+            },
+            "gross_sales_at_limit_usd": "23418.05",
+            "estimated_fee_at_all_fills_usd": "7.025415",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "23411.024585",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.05099730388440343
+          },
+          "proportional_design_75": {
+            "var": 0.22852684626579592,
+            "es": 0.2484645546254947,
+            "upper_var_95": 0.23932553565252848,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 75,
+              "CUSIP.143130102": 32,
+              "CUSIP.217204106": 103,
+              "CUSIP.512807108": 29,
+              "CUSIP.745867101": 216,
+              "CUSIP.893641100": 1,
+              "CUSIP.98978V103": 3
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.893641100": "304.19",
+              "CUSIP.98978V103": "111.81"
+            },
+            "gross_sales_at_limit_usd": "23415.51",
+            "estimated_fee_at_all_fills_usd": "7.024653",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "23408.485347",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06432427620436415
+          },
+          "targeted_design_75": {
+            "var": 0.20306908966612094,
+            "es": 0.2248998082173498,
+            "upper_var_95": 0.21767902894097507,
+            "passes": false
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 351.39
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 143,
+              "CUSIP.037833100": 14,
+              "CUSIP.143130102": 24,
+              "CUSIP.217204106": 77,
+              "CUSIP.512807108": 22,
+              "CUSIP.745867101": 162,
+              "CUSIP.761152107": 28,
+              "CUSIP.87612E106": 40,
+              "CUSIP.893641100": 1,
+              "CUSIP.98978V103": 28
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.037833100": "241.58",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.761152107": "139.93",
+              "CUSIP.87612E106": "88.33",
+              "CUSIP.893641100": "304.19",
+              "CUSIP.98978V103": "111.81"
+            },
+            "gross_sales_at_limit_usd": "35139.34",
+            "estimated_fee_at_all_fills_usd": "10.541802",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "35128.798198",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.02595685477614939
+          },
+          "proportional_design_75": {
+            "var": 0.17951539335314964,
+            "es": 0.1931870050118805,
+            "upper_var_95": 0.18705490714445855,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 191,
+              "CUSIP.037833100": 12,
+              "CUSIP.143130102": 32,
+              "CUSIP.217204106": 103,
+              "CUSIP.512807108": 29,
+              "CUSIP.745867101": 216,
+              "CUSIP.893641100": 1,
+              "CUSIP.98978V103": 37
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.037833100": "241.58",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.893641100": "304.19",
+              "CUSIP.98978V103": "111.81"
+            },
+            "gross_sales_at_limit_usd": "35128.37",
+            "estimated_fee_at_all_fills_usd": "10.538511",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "35117.831489",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06479791108085714
+          },
+          "targeted_design_75": {
+            "var": 0.1632513490152918,
+            "es": 0.17726348903810055,
+            "upper_var_95": 0.1732990450530601,
+            "passes": false
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 468.78
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 191,
+              "CUSIP.037833100": 19,
+              "CUSIP.143130102": 32,
+              "CUSIP.217204106": 103,
+              "CUSIP.512807108": 29,
+              "CUSIP.745867101": 216,
+              "CUSIP.761152107": 37,
+              "CUSIP.87612E106": 54,
+              "CUSIP.893641100": 1,
+              "CUSIP.98978V103": 38
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.037833100": "241.58",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.761152107": "139.93",
+              "CUSIP.87612E106": "88.33",
+              "CUSIP.893641100": "304.19",
+              "CUSIP.98978V103": "111.81"
+            },
+            "gross_sales_at_limit_usd": "46878.47",
+            "estimated_fee_at_all_fills_usd": "14.063541",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "46864.406459",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.13294304761593684,
+            "es": 0.1400158853673651,
+            "upper_var_95": 0.13723068356933316,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 191,
+              "CUSIP.037833100": 19,
+              "CUSIP.143130102": 32,
+              "CUSIP.217204106": 103,
+              "CUSIP.512807108": 29,
+              "CUSIP.745867101": 216,
+              "CUSIP.761152107": 37,
+              "CUSIP.87612E106": 54,
+              "CUSIP.893641100": 1,
+              "CUSIP.98978V103": 38
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "43.21",
+              "CUSIP.037833100": "241.58",
+              "CUSIP.143130102": "51.14",
+              "CUSIP.217204106": "65.10",
+              "CUSIP.512807108": "228.00",
+              "CUSIP.745867101": "21.21",
+              "CUSIP.761152107": "139.93",
+              "CUSIP.87612E106": "88.33",
+              "CUSIP.893641100": "304.19",
+              "CUSIP.98978V103": "111.81"
+            },
+            "gross_sales_at_limit_usd": "46878.47",
+            "estimated_fee_at_all_fills_usd": "14.063541",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "46864.406459",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "targeted_design_75": {
+            "var": 0.13294304761593684,
+            "es": 0.1400158853673651,
+            "upper_var_95": 0.13723068356933316,
+            "passes": false
+          }
+        }
+      },
+      "matches_size": "1.00",
+      "chosen_on_design": false,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 191,
+          "CUSIP.037833100": 19,
+          "CUSIP.143130102": 32,
+          "CUSIP.217204106": 103,
+          "CUSIP.512807108": 29,
+          "CUSIP.745867101": 216,
+          "CUSIP.761152107": 37,
+          "CUSIP.87612E106": 54,
+          "CUSIP.893641100": 1,
+          "CUSIP.98978V103": 38
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "43.21",
+          "CUSIP.037833100": "241.58",
+          "CUSIP.143130102": "51.14",
+          "CUSIP.217204106": "65.10",
+          "CUSIP.512807108": "228.00",
+          "CUSIP.745867101": "21.21",
+          "CUSIP.761152107": "139.93",
+          "CUSIP.87612E106": "88.33",
+          "CUSIP.893641100": "304.19",
+          "CUSIP.98978V103": "111.81"
+        },
+        "gross_sales_at_limit_usd": "46878.47",
+        "estimated_fee_at_all_fills_usd": "14.063541",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "46864.406459",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "24085.60",
+        "overlap_fraction_of_proposed_gross": 0.5137880993129682,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 191,
+          "CUSIP.037833100": 19,
+          "CUSIP.143130102": 32,
+          "CUSIP.217204106": 103,
+          "CUSIP.512807108": 29,
+          "CUSIP.745867101": 216,
+          "CUSIP.761152107": 37,
+          "CUSIP.87612E106": 54,
+          "CUSIP.893641100": 1,
+          "CUSIP.98978V103": 38
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "43.21",
+          "CUSIP.037833100": "241.58",
+          "CUSIP.143130102": "51.14",
+          "CUSIP.217204106": "65.10",
+          "CUSIP.512807108": "228.00",
+          "CUSIP.745867101": "21.21",
+          "CUSIP.761152107": "139.93",
+          "CUSIP.87612E106": "88.33",
+          "CUSIP.893641100": "304.19",
+          "CUSIP.98978V103": "111.81"
+        },
+        "gross_sales_at_limit_usd": "46878.47",
+        "estimated_fee_at_all_fills_usd": "14.063541",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "46864.406459",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "24085.60",
+        "overlap_fraction_of_proposed_gross": 0.5137880993129682,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 191,
+          "CUSIP.037833100": 19,
+          "CUSIP.143130102": 32,
+          "CUSIP.217204106": 103,
+          "CUSIP.512807108": 29,
+          "CUSIP.745867101": 216,
+          "CUSIP.761152107": 37,
+          "CUSIP.87612E106": 54,
+          "CUSIP.893641100": 1,
+          "CUSIP.98978V103": 38
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "43.21",
+          "CUSIP.037833100": "241.58",
+          "CUSIP.143130102": "51.14",
+          "CUSIP.217204106": "65.10",
+          "CUSIP.512807108": "228.00",
+          "CUSIP.745867101": "21.21",
+          "CUSIP.761152107": "139.93",
+          "CUSIP.87612E106": "88.33",
+          "CUSIP.893641100": "304.19",
+          "CUSIP.98978V103": "111.81"
+        },
+        "gross_sales_at_limit_usd": "46878.47",
+        "estimated_fee_at_all_fills_usd": "14.063541",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "46864.406459",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "24085.60",
+        "overlap_fraction_of_proposed_gross": 0.5137880993129682,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.321383156263649,
+            "es": 0.3566586813455464,
+            "upper_var_95": 0.3362606563179579,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.21433078584879536,
+            "es": 0.23005099651932215,
+            "upper_var_95": 0.22017283434917198,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.1329591551282333,
+            "es": 0.13955249307646628,
+            "upper_var_95": 0.13630137062561376,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.028822128109963763,
+            "es": 0.028822128109963773,
+            "upper_var_95": 0.028822128109963763,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.321383156263649,
+            "es": 0.3566586813455464,
+            "upper_var_95": 0.3362606563179579,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.21433078584879536,
+            "es": 0.23005099651932215,
+            "upper_var_95": 0.22017283434917198,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.1329591551282333,
+            "es": 0.13955249307646628,
+            "upper_var_95": 0.13630137062561376,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.028822128109963763,
+            "es": 0.028822128109963773,
+            "upper_var_95": 0.028822128109963763,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.321383156263649,
+            "es": 0.3566586813455464,
+            "upper_var_95": 0.3362606563179579,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.21433078584879536,
+            "es": 0.23005099651932215,
+            "upper_var_95": 0.22017283434917198,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.1329591551282333,
+            "es": 0.13955249307646628,
+            "upper_var_95": 0.13630137062561376,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.028822128109963763,
+            "es": 0.028822128109963773,
+            "upper_var_95": 0.028822128109963763,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": false,
+      "seed_receipts": {
+        "design_seed": 460301,
+        "validation_seed": 460302,
+        "design_index_sha256": "a54d2aa84adc2989710595bc4a00bec940d1bd72e378b8f0bce8a0be7dd968cc",
+        "validation_index_sha256": "67cfcf46dd0ab6aa58911a95cc074e80ceb07dff0c694e9d636865b352af27bb"
+      }
+    },
+    {
+      "signal": "2020-04-30",
+      "method": "kelly",
+      "risk_members": 4,
+      "old_h43_no_fill": {
+        "var": 0.21244349391884515,
+        "es": 0.22936042473740192,
+        "upper_var_95": 0.2184661087693482,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.21209138782654652,
+        "es": 0.221119143687976,
+        "upper_var_95": 0.2190507417429363,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 62.74
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 21,
+              "CUSIP.217204106": 27,
+              "CUSIP.512807108": 7,
+              "CUSIP.745867101": 57
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "6274.83",
+            "estimated_fee_at_all_fills_usd": "1.882449",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "6272.947551",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06929009544243982
+          },
+          "proportional_design_75": {
+            "var": 0.17117171538587933,
+            "es": 0.1848139074095602,
+            "upper_var_95": 0.18062491109941603,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 1,
+              "CUSIP.217204106": 2,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "6269.78",
+            "estimated_fee_at_all_fills_usd": "1.880934",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "6267.899066",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0909426293339493
+          },
+          "targeted_design_75": {
+            "var": 0.16031213713136022,
+            "es": 0.17602104543024363,
+            "upper_var_95": 0.17179571452714382,
+            "passes": false
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 127.44
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 41,
+              "CUSIP.217204106": 54,
+              "CUSIP.512807108": 15,
+              "CUSIP.745867101": 114
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "12744.98",
+            "estimated_fee_at_all_fills_usd": "3.823494",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "12741.156506",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.04607505112142998
+          },
+          "proportional_design_75": {
+            "var": 0.13741104387162348,
+            "es": 0.1480004173895309,
+            "upper_var_95": 0.1443136158192152,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 64,
+              "CUSIP.217204106": 48,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "12744.44",
+            "estimated_fee_at_all_fills_usd": "3.823332",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "12740.616668",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.08587754783403376
+          },
+          "targeted_design_75": {
+            "var": 0.1293111422799667,
+            "es": 0.14194078894770812,
+            "upper_var_95": 0.13856239166135254,
+            "passes": false
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 191.12
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 61,
+              "CUSIP.217204106": 80,
+              "CUSIP.512807108": 23,
+              "CUSIP.745867101": 170
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "19112.16",
+            "estimated_fee_at_all_fills_usd": "5.733648",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19106.426352",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.02355823493602154
+          },
+          "proportional_design_75": {
+            "var": 0.10500615652649452,
+            "es": 0.11205091110626453,
+            "upper_var_95": 0.10846012879945559,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 78,
+              "CUSIP.217204106": 107,
+              "CUSIP.512807108": 5,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "19108.33",
+            "estimated_fee_at_all_fills_usd": "5.732499",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19102.597501",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.07229025179367395
+          },
+          "targeted_design_75": {
+            "var": 0.10213342084906125,
+            "es": 0.10957289603365657,
+            "upper_var_95": 0.10790788429882811,
+            "passes": false
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 255.08
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 80,
+              "CUSIP.217204106": 107,
+              "CUSIP.512807108": 31,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "25508.25",
+            "estimated_fee_at_all_fills_usd": "7.652475",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25500.597525",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.0737041064046963,
+            "es": 0.07652398379017457,
+            "upper_var_95": 0.0752825016074978,
+            "passes": true
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.038222105": 80,
+              "CUSIP.217204106": 107,
+              "CUSIP.512807108": 31,
+              "CUSIP.745867101": 226
+            },
+            "sale_limits_usd": {
+              "CUSIP.038222105": "47.20",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "25508.25",
+            "estimated_fee_at_all_fills_usd": "7.652475",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25500.597525",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "targeted_design_75": {
+            "var": 0.0737041064046963,
+            "es": 0.07652398379017457,
+            "upper_var_95": 0.0752825016074978,
+            "passes": true
+          }
+        }
+      },
+      "matches_size": "1.00",
+      "chosen_on_design": true,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.038222105": 80,
+          "CUSIP.217204106": 107,
+          "CUSIP.512807108": 31,
+          "CUSIP.745867101": 226
+        },
+        "sale_limits_usd": {
+          "CUSIP.038222105": "47.20",
+          "CUSIP.217204106": "76.11",
+          "CUSIP.512807108": "242.52",
+          "CUSIP.745867101": "26.86"
+        },
+        "gross_sales_at_limit_usd": "25508.25",
+        "estimated_fee_at_all_fills_usd": "7.652475",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25500.597525",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "14214.13",
+        "overlap_fraction_of_proposed_gross": 0.5572365803220527,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.038222105": 80,
+          "CUSIP.217204106": 107,
+          "CUSIP.512807108": 31,
+          "CUSIP.745867101": 226
+        },
+        "sale_limits_usd": {
+          "CUSIP.038222105": "47.20",
+          "CUSIP.217204106": "76.11",
+          "CUSIP.512807108": "242.52",
+          "CUSIP.745867101": "26.86"
+        },
+        "gross_sales_at_limit_usd": "25508.25",
+        "estimated_fee_at_all_fills_usd": "7.652475",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25500.597525",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "14214.13",
+        "overlap_fraction_of_proposed_gross": 0.5572365803220527,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.038222105": 80,
+          "CUSIP.217204106": 107,
+          "CUSIP.512807108": 31,
+          "CUSIP.745867101": 226
+        },
+        "sale_limits_usd": {
+          "CUSIP.038222105": "47.20",
+          "CUSIP.217204106": "76.11",
+          "CUSIP.512807108": "242.52",
+          "CUSIP.745867101": "26.86"
+        },
+        "gross_sales_at_limit_usd": "25508.25",
+        "estimated_fee_at_all_fills_usd": "7.652475",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25500.597525",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "14214.13",
+        "overlap_fraction_of_proposed_gross": 0.5572365803220527,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.21209138782654652,
+            "es": 0.221119143687976,
+            "upper_var_95": 0.2190507417429363,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.12332798597213027,
+            "es": 0.1276372468223004,
+            "upper_var_95": 0.1264838284651037,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.075789319641722,
+            "es": 0.07774734191283775,
+            "upper_var_95": 0.0769181892265635,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.014525049851931454,
+            "es": 0.014525049851931473,
+            "upper_var_95": 0.014525049851931482,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.21209138782654652,
+            "es": 0.221119143687976,
+            "upper_var_95": 0.2190507417429363,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.12332798597213027,
+            "es": 0.1276372468223004,
+            "upper_var_95": 0.1264838284651037,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.075789319641722,
+            "es": 0.07774734191283775,
+            "upper_var_95": 0.0769181892265635,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.014525049851931454,
+            "es": 0.014525049851931473,
+            "upper_var_95": 0.014525049851931482,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.21209138782654652,
+            "es": 0.221119143687976,
+            "upper_var_95": 0.2190507417429363,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.12332798597213027,
+            "es": 0.1276372468223004,
+            "upper_var_95": 0.1264838284651037,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.075789319641722,
+            "es": 0.07774734191283775,
+            "upper_var_95": 0.0769181892265635,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.014525049851931454,
+            "es": 0.014525049851931473,
+            "upper_var_95": 0.014525049851931482,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": false,
+      "seed_receipts": {
+        "design_seed": 460401,
+        "validation_seed": 460402,
+        "design_index_sha256": "29a4aa16cfb72323d32da19a1c5dfc39dda382d94418fedf990635c54eb56028",
+        "validation_index_sha256": "16ee65deecdbf0dc9fb2e2bd9f87b7234d5592fcc77bee69b91e7c8facb78e17"
+      }
+    },
+    {
+      "signal": "2020-04-30",
+      "method": "markowitz",
+      "risk_members": 5,
+      "old_h43_no_fill": {
+        "var": 0.21750309946431048,
+        "es": 0.23522595168779162,
+        "upper_var_95": 0.22245033665940955,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.21599235531708535,
+        "es": 0.2269734488168104,
+        "upper_var_95": 0.22485189797814775,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 65.49
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.037833100": 5,
+              "CUSIP.217204106": 26,
+              "CUSIP.512807108": 7,
+              "CUSIP.745867101": 55
+            },
+            "sale_limits_usd": {
+              "CUSIP.037833100": "279.11",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "6549.35",
+            "estimated_fee_at_all_fills_usd": "1.964805",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "6547.385195",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06958461845741551
+          },
+          "proportional_design_75": {
+            "var": 0.17427420696386936,
+            "es": 0.19047552067621007,
+            "upper_var_95": 0.18751543798238796,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.217204106": 2,
+              "CUSIP.512807108": 1,
+              "CUSIP.745867101": 216,
+              "CUSIP.893641100": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86",
+              "CUSIP.893641100": "344.93"
+            },
+            "gross_sales_at_limit_usd": "6541.43",
+            "estimated_fee_at_all_fills_usd": "1.962429",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "6539.467571",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.09127245308344303
+          },
+          "targeted_design_75": {
+            "var": 0.16207894000683318,
+            "es": 0.17845737854072133,
+            "upper_var_95": 0.17413840714360196,
+            "passes": false
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 130.71
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.037833100": 10,
+              "CUSIP.217204106": 52,
+              "CUSIP.512807108": 14,
+              "CUSIP.745867101": 109
+            },
+            "sale_limits_usd": {
+              "CUSIP.037833100": "279.11",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "13071.84",
+            "estimated_fee_at_all_fills_usd": "3.921552",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "13067.918448",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.046268513588593456
+          },
+          "proportional_design_75": {
+            "var": 0.14254494368638213,
+            "es": 0.15456457303899307,
+            "upper_var_95": 0.1521491364778861,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.217204106": 92,
+              "CUSIP.745867101": 213,
+              "CUSIP.893641100": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.217204106": "76.11",
+              "CUSIP.745867101": "26.86",
+              "CUSIP.893641100": "344.93"
+            },
+            "gross_sales_at_limit_usd": "13068.23",
+            "estimated_fee_at_all_fills_usd": "3.920469",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "13064.309531",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.08383777326521966
+          },
+          "targeted_design_75": {
+            "var": 0.1297069128071381,
+            "es": 0.14253960851517547,
+            "upper_var_95": 0.14101206441800998,
+            "passes": false
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 197.33
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.037833100": 15,
+              "CUSIP.217204106": 77,
+              "CUSIP.512807108": 22,
+              "CUSIP.745867101": 162
+            },
+            "sale_limits_usd": {
+              "CUSIP.037833100": "279.11",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86"
+            },
+            "gross_sales_at_limit_usd": "19733.88",
+            "estimated_fee_at_all_fills_usd": "5.920164",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19727.959836",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.023682344248102075
+          },
+          "proportional_design_75": {
+            "var": 0.11110710722136805,
+            "es": 0.11810478222092581,
+            "upper_var_95": 0.11577400351018202,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.217204106": 102,
+              "CUSIP.512807108": 24,
+              "CUSIP.745867101": 216,
+              "CUSIP.893641100": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86",
+              "CUSIP.893641100": "344.93"
+            },
+            "gross_sales_at_limit_usd": "19730.39",
+            "estimated_fee_at_all_fills_usd": "5.919117",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19724.470883",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06346982937223167
+          },
+          "targeted_design_75": {
+            "var": 0.10030512543043074,
+            "es": 0.10730700240670556,
+            "upper_var_95": 0.10483762730504038,
+            "passes": false
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 263.22
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.037833100": 19,
+              "CUSIP.217204106": 103,
+              "CUSIP.512807108": 29,
+              "CUSIP.745867101": 216,
+              "CUSIP.893641100": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.037833100": "279.11",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86",
+              "CUSIP.893641100": "344.93"
+            },
+            "gross_sales_at_limit_usd": "26322.19",
+            "estimated_fee_at_all_fills_usd": "7.896657",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "26314.293343",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.0787592237596018,
+            "es": 0.08191201984206395,
+            "upper_var_95": 0.08037906008632252,
+            "passes": true
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.037833100": 19,
+              "CUSIP.217204106": 103,
+              "CUSIP.512807108": 29,
+              "CUSIP.745867101": 216,
+              "CUSIP.893641100": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.037833100": "279.11",
+              "CUSIP.217204106": "76.11",
+              "CUSIP.512807108": "242.52",
+              "CUSIP.745867101": "26.86",
+              "CUSIP.893641100": "344.93"
+            },
+            "gross_sales_at_limit_usd": "26322.19",
+            "estimated_fee_at_all_fills_usd": "7.896657",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "26314.293343",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "targeted_design_75": {
+            "var": 0.0787592237596018,
+            "es": 0.08191201984206395,
+            "upper_var_95": 0.08037906008632252,
+            "passes": true
+          }
+        }
+      },
+      "matches_size": "1.00",
+      "chosen_on_design": true,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.037833100": 19,
+          "CUSIP.217204106": 103,
+          "CUSIP.512807108": 29,
+          "CUSIP.745867101": 216,
+          "CUSIP.893641100": 1
+        },
+        "sale_limits_usd": {
+          "CUSIP.037833100": "279.11",
+          "CUSIP.217204106": "76.11",
+          "CUSIP.512807108": "242.52",
+          "CUSIP.745867101": "26.86",
+          "CUSIP.893641100": "344.93"
+        },
+        "gross_sales_at_limit_usd": "26322.19",
+        "estimated_fee_at_all_fills_usd": "7.896657",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "26314.293343",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "19289.11",
+        "overlap_fraction_of_proposed_gross": 0.7328079464512641,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.037833100": 19,
+          "CUSIP.217204106": 103,
+          "CUSIP.512807108": 29,
+          "CUSIP.745867101": 216,
+          "CUSIP.893641100": 1
+        },
+        "sale_limits_usd": {
+          "CUSIP.037833100": "279.11",
+          "CUSIP.217204106": "76.11",
+          "CUSIP.512807108": "242.52",
+          "CUSIP.745867101": "26.86",
+          "CUSIP.893641100": "344.93"
+        },
+        "gross_sales_at_limit_usd": "26322.19",
+        "estimated_fee_at_all_fills_usd": "7.896657",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "26314.293343",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "19289.11",
+        "overlap_fraction_of_proposed_gross": 0.7328079464512641,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.037833100": 19,
+          "CUSIP.217204106": 103,
+          "CUSIP.512807108": 29,
+          "CUSIP.745867101": 216,
+          "CUSIP.893641100": 1
+        },
+        "sale_limits_usd": {
+          "CUSIP.037833100": "279.11",
+          "CUSIP.217204106": "76.11",
+          "CUSIP.512807108": "242.52",
+          "CUSIP.745867101": "26.86",
+          "CUSIP.893641100": "344.93"
+        },
+        "gross_sales_at_limit_usd": "26322.19",
+        "estimated_fee_at_all_fills_usd": "7.896657",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "26314.293343",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "19289.11",
+        "overlap_fraction_of_proposed_gross": 0.7328079464512641,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.21599235531708535,
+            "es": 0.2269734488168104,
+            "upper_var_95": 0.22485189797814775,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.13155285046306334,
+            "es": 0.13639122278057011,
+            "upper_var_95": 0.1356883316707634,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08117029455447967,
+            "es": 0.08324928919166388,
+            "upper_var_95": 0.0823139362338241,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.015638889349109175,
+            "es": 0.015638889349109206,
+            "upper_var_95": 0.015638889349109203,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.21599235531708535,
+            "es": 0.2269734488168104,
+            "upper_var_95": 0.22485189797814775,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.13155285046306334,
+            "es": 0.13639122278057011,
+            "upper_var_95": 0.1356883316707634,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08117029455447967,
+            "es": 0.08324928919166388,
+            "upper_var_95": 0.0823139362338241,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.015638889349109175,
+            "es": 0.015638889349109206,
+            "upper_var_95": 0.015638889349109203,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.21599235531708535,
+            "es": 0.2269734488168104,
+            "upper_var_95": 0.22485189797814775,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.13155285046306334,
+            "es": 0.13639122278057011,
+            "upper_var_95": 0.1356883316707634,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08117029455447967,
+            "es": 0.08324928919166388,
+            "upper_var_95": 0.0823139362338241,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.015638889349109175,
+            "es": 0.015638889349109206,
+            "upper_var_95": 0.015638889349109203,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": false,
+      "seed_receipts": {
+        "design_seed": 460401,
+        "validation_seed": 460402,
+        "design_index_sha256": "29a4aa16cfb72323d32da19a1c5dfc39dda382d94418fedf990635c54eb56028",
+        "validation_index_sha256": "16ee65deecdbf0dc9fb2e2bd9f87b7234d5592fcc77bee69b91e7c8facb78e17"
+      }
+    },
+    {
+      "signal": "2020-07-31",
+      "method": "kelly",
+      "risk_members": 8,
+      "old_h43_no_fill": {
+        "var": 0.12223390272343101,
+        "es": 0.15556209191818,
+        "upper_var_95": 0.13481554574919608,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.1073198081271656,
+        "es": 0.13908738374655238,
+        "upper_var_95": 0.12677560609180735,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 96.84
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 23,
+              "CUSIP.037833100": 3,
+              "CUSIP.34959E109": 8,
+              "CUSIP.512807108": 3,
+              "CUSIP.532457108": 7,
+              "CUSIP.67066G104": 3,
+              "CUSIP.75886F107": 2,
+              "CUSIP.83088M102": 9
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "9684.6",
+            "estimated_fee_at_all_fills_usd": "2.90538",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "9681.69462",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.05203012509500458
+          },
+          "proportional_design_75": {
+            "var": 0.11332450589222759,
+            "es": 0.14136750268330459,
+            "upper_var_95": 0.13140354083975406,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 1,
+              "CUSIP.512807108": 14,
+              "CUSIP.83088M102": 33
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "9654.13",
+            "estimated_fee_at_all_fills_usd": "2.896239",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "9651.233761",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "1131.55",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06937224352456667
+          },
+          "targeted_design_75": {
+            "var": 0.08887333513081722,
+            "es": 0.11466253381093573,
+            "upper_var_95": 0.10385144760077589,
+            "passes": false
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 193.16
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 45,
+              "CUSIP.037833100": 6,
+              "CUSIP.34959E109": 18,
+              "CUSIP.512807108": 7,
+              "CUSIP.532457108": 14,
+              "CUSIP.67066G104": 6,
+              "CUSIP.75886F107": 3,
+              "CUSIP.83088M102": 18
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "19316.26",
+            "estimated_fee_at_all_fills_usd": "5.794878",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19310.465122",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.03486763484050898
+          },
+          "proportional_design_75": {
+            "var": 0.09823313304729404,
+            "es": 0.11908849974484118,
+            "upper_var_95": 0.11127258201901334,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 73,
+              "CUSIP.34959E109": 30,
+              "CUSIP.512807108": 14,
+              "CUSIP.83088M102": 36
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "19307.08",
+            "estimated_fee_at_all_fills_usd": "5.792124",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19301.287876",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "1546.48",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.052199772722418
+          },
+          "targeted_design_75": {
+            "var": 0.05878924212712765,
+            "es": 0.0813054044343567,
+            "upper_var_95": 0.07667641019048445,
+            "passes": true
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 290.7
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 67,
+              "CUSIP.037833100": 9,
+              "CUSIP.34959E109": 26,
+              "CUSIP.512807108": 10,
+              "CUSIP.532457108": 22,
+              "CUSIP.67066G104": 9,
+              "CUSIP.75886F107": 5,
+              "CUSIP.83088M102": 27
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "29070.08",
+            "estimated_fee_at_all_fills_usd": "8.721024",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "29061.358976",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.017526375847162518
+          },
+          "proportional_design_75": {
+            "var": 0.09064269572059125,
+            "es": 0.10464807211535394,
+            "upper_var_95": 0.09869690344954604,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 88,
+              "CUSIP.037833100": 12,
+              "CUSIP.34959E109": 34,
+              "CUSIP.512807108": 14,
+              "CUSIP.67066G104": 8,
+              "CUSIP.83088M102": 36
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "29008.48",
+            "estimated_fee_at_all_fills_usd": "8.702544",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "28999.777456",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "3688.78",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.04552065746787231
+          },
+          "targeted_design_75": {
+            "var": 0.05182019533653137,
+            "es": 0.06340127547146227,
+            "upper_var_95": 0.05935138266379036,
+            "passes": true
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 388.96
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 89,
+              "CUSIP.037833100": 12,
+              "CUSIP.34959E109": 34,
+              "CUSIP.512807108": 14,
+              "CUSIP.532457108": 28,
+              "CUSIP.67066G104": 12,
+              "CUSIP.75886F107": 7,
+              "CUSIP.83088M102": 36
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "38896.65",
+            "estimated_fee_at_all_fills_usd": "11.668995",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "38884.981005",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "5169.55",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.08340541974860222,
+            "es": 0.09091828244607433,
+            "upper_var_95": 0.08644543451059658,
+            "passes": true
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 89,
+              "CUSIP.037833100": 12,
+              "CUSIP.34959E109": 34,
+              "CUSIP.512807108": 14,
+              "CUSIP.532457108": 28,
+              "CUSIP.67066G104": 12,
+              "CUSIP.75886F107": 7,
+              "CUSIP.83088M102": 36
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "73.56",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.83088M102": "138.31"
+            },
+            "gross_sales_at_limit_usd": "38896.65",
+            "estimated_fee_at_all_fills_usd": "11.668995",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "38884.981005",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "5169.55",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "targeted_design_75": {
+            "var": 0.08340541974860222,
+            "es": 0.09091828244607433,
+            "upper_var_95": 0.08644543451059658,
+            "passes": true
+          }
+        }
+      },
+      "matches_size": "0.50",
+      "chosen_on_design": true,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 77,
+          "CUSIP.037833100": 10,
+          "CUSIP.34959E109": 30,
+          "CUSIP.512807108": 12,
+          "CUSIP.532457108": 28,
+          "CUSIP.67066G104": 10,
+          "CUSIP.75886F107": 6,
+          "CUSIP.83088M102": 30
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "73.56",
+          "CUSIP.037833100": "403.79",
+          "CUSIP.34959E109": "131.39",
+          "CUSIP.512807108": "358.31",
+          "CUSIP.532457108": "142.78",
+          "CUSIP.67066G104": "403.37",
+          "CUSIP.75886F107": "600.47",
+          "CUSIP.83088M102": "138.31"
+        },
+        "gross_sales_at_limit_usd": "33727.1",
+        "estimated_fee_at_all_fills_usd": "10.11813",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33716.98187",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.009584136181139449,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "33727.10",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 45,
+          "CUSIP.037833100": 6,
+          "CUSIP.34959E109": 18,
+          "CUSIP.512807108": 7,
+          "CUSIP.532457108": 14,
+          "CUSIP.67066G104": 6,
+          "CUSIP.75886F107": 3,
+          "CUSIP.83088M102": 18
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "73.56",
+          "CUSIP.037833100": "403.79",
+          "CUSIP.34959E109": "131.39",
+          "CUSIP.512807108": "358.31",
+          "CUSIP.532457108": "142.78",
+          "CUSIP.67066G104": "403.37",
+          "CUSIP.75886F107": "600.47",
+          "CUSIP.83088M102": "138.31"
+        },
+        "gross_sales_at_limit_usd": "19316.26",
+        "estimated_fee_at_all_fills_usd": "5.794878",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19310.465122",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.03486763484050898,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "19316.26",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 73,
+          "CUSIP.34959E109": 30,
+          "CUSIP.512807108": 14,
+          "CUSIP.83088M102": 36
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "73.56",
+          "CUSIP.34959E109": "131.39",
+          "CUSIP.512807108": "358.31",
+          "CUSIP.83088M102": "138.31"
+        },
+        "gross_sales_at_limit_usd": "19307.08",
+        "estimated_fee_at_all_fills_usd": "5.792124",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "19301.287876",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "1546.48",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.052199772722418,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "17760.60",
+        "overlap_fraction_of_proposed_gross": 0.9199008860998141,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.14896466185474,
+            "es": 0.1785732250019299,
+            "upper_var_95": 0.1691027813381092,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.1252703483773202,
+            "es": 0.14134497320105746,
+            "upper_var_95": 0.13464633205574872,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08644523087990165,
+            "es": 0.09604475644445613,
+            "upper_var_95": 0.09332315998896976,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.034359929169336556,
+            "es": 0.038138390951978234,
+            "upper_var_95": 0.03649838204978334,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.12199888273220796,
+            "es": 0.15749812016780076,
+            "upper_var_95": 0.14903883821482997,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.10759744474487255,
+            "es": 0.13463849033727382,
+            "upper_var_95": 0.12646399191048488,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.0880115349209695,
+            "es": 0.10889549903801017,
+            "upper_var_95": 0.10104253465853508,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.06030489124749397,
+            "es": 0.07640966108670516,
+            "upper_var_95": 0.07132420454100905,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.11036928845202101,
+            "es": 0.13960947516356295,
+            "upper_var_95": 0.12677560609180735,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.07705996908440821,
+            "es": 0.09819992270924756,
+            "upper_var_95": 0.09102805091005654,
+            "passes": true
+          },
+          "0.75": {
+            "var": 0.051845241968826124,
+            "es": 0.06991965014207963,
+            "upper_var_95": 0.05919848788615509,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.02115920519523165,
+            "es": 0.03938287471543611,
+            "upper_var_95": 0.032575153403086976,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": true,
+      "seed_receipts": {
+        "design_seed": 460701,
+        "validation_seed": 460702,
+        "design_index_sha256": "83a611335c496dc8fe58f4f802a82f57bcaf33d46ad676df42b439dae43d451f",
+        "validation_index_sha256": "845f9f12b8b6878abe047506cdc7d98f8bee947b80b6e2969973d3d170576ee6"
+      }
+    },
+    {
+      "signal": "2020-07-31",
+      "method": "markowitz",
+      "risk_members": 12,
+      "old_h43_no_fill": {
+        "var": 0.09109282577161806,
+        "es": 0.1286035132576681,
+        "upper_var_95": 0.11119669346638755,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.05861979738508541,
+        "es": 0.09864221862686541,
+        "upper_var_95": 0.0734692446503074,
+        "passes": true
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 153.81
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00971T101": 19,
+              "CUSIP.037833100": 5,
+              "CUSIP.23918K108": 5,
+              "CUSIP.34959E109": 5,
+              "CUSIP.375558103": 23,
+              "CUSIP.440452100": 12,
+              "CUSIP.512807108": 2,
+              "CUSIP.532457108": 12,
+              "CUSIP.67066G104": 5,
+              "CUSIP.75886F107": 3,
+              "CUSIP.87612E106": 16
+            },
+            "sale_limits_usd": {
+              "CUSIP.00971T101": "106.82",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.375558103": "66.06",
+              "CUSIP.440452100": "48.32",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "15381.53",
+            "estimated_fee_at_all_fills_usd": "4.614459",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "15376.915541",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0746768766010705
+          },
+          "proportional_design_75": {
+            "var": 0.08711155465527008,
+            "es": 0.12263127503663314,
+            "upper_var_95": 0.10320756497791192,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.037833100": 21,
+              "CUSIP.23918K108": 9,
+              "CUSIP.34959E109": 19,
+              "CUSIP.512807108": 9,
+              "CUSIP.761152107": 1,
+              "CUSIP.87612E106": 2
+            },
+            "sale_limits_usd": {
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.761152107": "192.39",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "15379.63",
+            "estimated_fee_at_all_fills_usd": "4.613889",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "15375.016111",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0979097383112112
+          },
+          "targeted_design_75": {
+            "var": 0.04808063305875685,
+            "es": 0.08249705148936656,
+            "upper_var_95": 0.06630038106750621,
+            "passes": true
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 308.57
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00971T101": 37,
+              "CUSIP.037833100": 11,
+              "CUSIP.23918K108": 9,
+              "CUSIP.34959E109": 10,
+              "CUSIP.375558103": 46,
+              "CUSIP.440452100": 24,
+              "CUSIP.512807108": 4,
+              "CUSIP.532457108": 24,
+              "CUSIP.67066G104": 10,
+              "CUSIP.75886F107": 6,
+              "CUSIP.87612E106": 31
+            },
+            "sale_limits_usd": {
+              "CUSIP.00971T101": "106.82",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.375558103": "66.06",
+              "CUSIP.440452100": "48.32",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "30857.41",
+            "estimated_fee_at_all_fills_usd": "9.257223",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "30848.152777",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.051751215552577515
+          },
+          "proportional_design_75": {
+            "var": 0.09453340977313171,
+            "es": 0.12239291602779442,
+            "upper_var_95": 0.10902734068576267,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.037833100": 21,
+              "CUSIP.23918K108": 17,
+              "CUSIP.34959E109": 19,
+              "CUSIP.512807108": 9,
+              "CUSIP.67066G104": 21,
+              "CUSIP.761152107": 1,
+              "CUSIP.87612E106": 55
+            },
+            "sale_limits_usd": {
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.761152107": "192.39",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "30852.91",
+            "estimated_fee_at_all_fills_usd": "9.255873",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "30843.654127",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.09094977031892762
+          },
+          "targeted_design_75": {
+            "var": 0.045189589606103045,
+            "es": 0.07060745134357202,
+            "upper_var_95": 0.059932440026306384,
+            "passes": true
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 464.2
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00971T101": 55,
+              "CUSIP.037833100": 16,
+              "CUSIP.23918K108": 13,
+              "CUSIP.34959E109": 14,
+              "CUSIP.375558103": 69,
+              "CUSIP.440452100": 35,
+              "CUSIP.512807108": 7,
+              "CUSIP.532457108": 36,
+              "CUSIP.67066G104": 15,
+              "CUSIP.75886F107": 9,
+              "CUSIP.761152107": 1,
+              "CUSIP.87612E106": 47
+            },
+            "sale_limits_usd": {
+              "CUSIP.00971T101": "106.82",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.375558103": "66.06",
+              "CUSIP.440452100": "48.32",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.761152107": "192.39",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "46420.08",
+            "estimated_fee_at_all_fills_usd": "13.926024",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "46406.153976",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.028487797780645408
+          },
+          "proportional_design_75": {
+            "var": 0.09891148229615104,
+            "es": 0.12386887746729351,
+            "upper_var_95": 0.11381591163040755,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00971T101": 72,
+              "CUSIP.037833100": 21,
+              "CUSIP.23918K108": 17,
+              "CUSIP.34959E109": 19,
+              "CUSIP.512807108": 9,
+              "CUSIP.532457108": 48,
+              "CUSIP.67066G104": 21,
+              "CUSIP.761152107": 1,
+              "CUSIP.87612E106": 63
+            },
+            "sale_limits_usd": {
+              "CUSIP.00971T101": "106.82",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.761152107": "192.39",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "46354.11",
+            "estimated_fee_at_all_fills_usd": "13.906233",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "46340.203767",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.08481424473722542
+          },
+          "targeted_design_75": {
+            "var": 0.0626667344629717,
+            "es": 0.07525542646940674,
+            "upper_var_95": 0.07057400530556561,
+            "passes": true
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 619.49
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00971T101": 73,
+              "CUSIP.037833100": 21,
+              "CUSIP.23918K108": 17,
+              "CUSIP.34959E109": 19,
+              "CUSIP.375558103": 91,
+              "CUSIP.440452100": 47,
+              "CUSIP.512807108": 9,
+              "CUSIP.532457108": 48,
+              "CUSIP.67066G104": 21,
+              "CUSIP.75886F107": 12,
+              "CUSIP.761152107": 1,
+              "CUSIP.87612E106": 63
+            },
+            "sale_limits_usd": {
+              "CUSIP.00971T101": "106.82",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.375558103": "66.06",
+              "CUSIP.440452100": "48.32",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.761152107": "192.39",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "61949.07",
+            "estimated_fee_at_all_fills_usd": "18.584721",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "61930.485279",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.11681128076249414,
+            "es": 0.13067521928388004,
+            "upper_var_95": 0.12558058050895643,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00971T101": 73,
+              "CUSIP.037833100": 21,
+              "CUSIP.23918K108": 17,
+              "CUSIP.34959E109": 19,
+              "CUSIP.375558103": 91,
+              "CUSIP.440452100": 47,
+              "CUSIP.512807108": 9,
+              "CUSIP.532457108": 48,
+              "CUSIP.67066G104": 21,
+              "CUSIP.75886F107": 11,
+              "CUSIP.761152107": 1,
+              "CUSIP.87612E106": 63
+            },
+            "sale_limits_usd": {
+              "CUSIP.00971T101": "106.82",
+              "CUSIP.037833100": "403.79",
+              "CUSIP.23918K108": "83.03",
+              "CUSIP.34959E109": "131.39",
+              "CUSIP.375558103": "66.06",
+              "CUSIP.440452100": "48.32",
+              "CUSIP.512807108": "358.31",
+              "CUSIP.532457108": "142.78",
+              "CUSIP.67066G104": "403.37",
+              "CUSIP.75886F107": "600.47",
+              "CUSIP.761152107": "192.39",
+              "CUSIP.87612E106": "119.59"
+            },
+            "gross_sales_at_limit_usd": "61348.6",
+            "estimated_fee_at_all_fills_usd": "18.40458",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "61330.19542",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.007131077237041602
+          },
+          "targeted_design_75": {
+            "var": 0.10641435354887004,
+            "es": 0.12334285830854015,
+            "upper_var_95": 0.11667036133011893,
+            "passes": false
+          }
+        }
+      },
+      "matches_size": "0.25",
+      "chosen_on_design": true,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.00971T101": 73,
+          "CUSIP.037833100": 21,
+          "CUSIP.23918K108": 17,
+          "CUSIP.34959E109": 19,
+          "CUSIP.375558103": 91,
+          "CUSIP.440452100": 47,
+          "CUSIP.512807108": 9,
+          "CUSIP.532457108": 48,
+          "CUSIP.67066G104": 21,
+          "CUSIP.75886F107": 12,
+          "CUSIP.761152107": 1,
+          "CUSIP.87612E106": 63
+        },
+        "sale_limits_usd": {
+          "CUSIP.00971T101": "106.82",
+          "CUSIP.037833100": "403.79",
+          "CUSIP.23918K108": "83.03",
+          "CUSIP.34959E109": "131.39",
+          "CUSIP.375558103": "66.06",
+          "CUSIP.440452100": "48.32",
+          "CUSIP.512807108": "358.31",
+          "CUSIP.532457108": "142.78",
+          "CUSIP.67066G104": "403.37",
+          "CUSIP.75886F107": "600.47",
+          "CUSIP.761152107": "192.39",
+          "CUSIP.87612E106": "119.59"
+        },
+        "gross_sales_at_limit_usd": "61949.07",
+        "estimated_fee_at_all_fills_usd": "18.584721",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "61930.485279",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "61949.07",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.00971T101": 19,
+          "CUSIP.037833100": 5,
+          "CUSIP.23918K108": 5,
+          "CUSIP.34959E109": 5,
+          "CUSIP.375558103": 23,
+          "CUSIP.440452100": 12,
+          "CUSIP.512807108": 2,
+          "CUSIP.532457108": 12,
+          "CUSIP.67066G104": 5,
+          "CUSIP.75886F107": 3,
+          "CUSIP.87612E106": 16
+        },
+        "sale_limits_usd": {
+          "CUSIP.00971T101": "106.82",
+          "CUSIP.037833100": "403.79",
+          "CUSIP.23918K108": "83.03",
+          "CUSIP.34959E109": "131.39",
+          "CUSIP.375558103": "66.06",
+          "CUSIP.440452100": "48.32",
+          "CUSIP.512807108": "358.31",
+          "CUSIP.532457108": "142.78",
+          "CUSIP.67066G104": "403.37",
+          "CUSIP.75886F107": "600.47",
+          "CUSIP.87612E106": "119.59"
+        },
+        "gross_sales_at_limit_usd": "15381.53",
+        "estimated_fee_at_all_fills_usd": "4.614459",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "15376.915541",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0746768766010705,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "15381.53",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.037833100": 21,
+          "CUSIP.23918K108": 9,
+          "CUSIP.34959E109": 19,
+          "CUSIP.512807108": 9,
+          "CUSIP.761152107": 1,
+          "CUSIP.87612E106": 2
+        },
+        "sale_limits_usd": {
+          "CUSIP.037833100": "403.79",
+          "CUSIP.23918K108": "83.03",
+          "CUSIP.34959E109": "131.39",
+          "CUSIP.512807108": "358.31",
+          "CUSIP.761152107": "192.39",
+          "CUSIP.87612E106": "119.59"
+        },
+        "gross_sales_at_limit_usd": "15379.63",
+        "estimated_fee_at_all_fills_usd": "4.613889",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "15375.016111",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.0979097383112112,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "15379.63",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.16840705049167146,
+            "es": 0.2124211313481165,
+            "upper_var_95": 0.2019752347252785,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.15654289018267278,
+            "es": 0.18691808985733308,
+            "upper_var_95": 0.17341104122774692,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.11449005885305152,
+            "es": 0.12651986488157088,
+            "upper_var_95": 0.11930065015092249,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.03566556609120686,
+            "es": 0.03566556609120686,
+            "upper_var_95": 0.03566556609120686,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.08104416090853854,
+            "es": 0.1220306415258208,
+            "upper_var_95": 0.104242269079006,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.08049835023819371,
+            "es": 0.1163668985666144,
+            "upper_var_95": 0.09873685489818218,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.07061994755510112,
+            "es": 0.10311975123490852,
+            "upper_var_95": 0.08460089631582551,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.05340956598369838,
+            "es": 0.08380052487223616,
+            "upper_var_95": 0.06431522813480049,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.061153766628561194,
+            "es": 0.10108481275185735,
+            "upper_var_95": 0.07386414206512183,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.042785458320335715,
+            "es": 0.07965914379561549,
+            "upper_var_95": 0.055615482779642164,
+            "passes": true
+          },
+          "0.75": {
+            "var": 0.03362735264529862,
+            "es": 0.0683975394908668,
+            "upper_var_95": 0.04657781796748337,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.017870907102075218,
+            "es": 0.05017692312033827,
+            "upper_var_95": 0.0306523136975321,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": true,
+      "seed_receipts": {
+        "design_seed": 460701,
+        "validation_seed": 460702,
+        "design_index_sha256": "83a611335c496dc8fe58f4f802a82f57bcaf33d46ad676df42b439dae43d451f",
+        "validation_index_sha256": "845f9f12b8b6878abe047506cdc7d98f8bee947b80b6e2969973d3d170576ee6"
+      }
+    },
+    {
+      "signal": "2020-09-30",
+      "method": "markowitz",
+      "risk_members": 8,
+      "old_h43_no_fill": {
+        "var": 0.08418897916544818,
+        "es": 0.11265340058152327,
+        "upper_var_95": 0.09775057011186367,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.08232119797609636,
+        "es": 0.1171154659634693,
+        "upper_var_95": 0.09991173258720326,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 112.68
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 21,
+              "CUSIP.375558103": 7,
+              "CUSIP.532457108": 10,
+              "CUSIP.67066G104": 4,
+              "CUSIP.70450Y103": 10,
+              "CUSIP.75886F107": 4,
+              "CUSIP.775711104": 34
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.375558103": "60.04",
+              "CUSIP.532457108": "140.62",
+              "CUSIP.67066G104": "514.16",
+              "CUSIP.70450Y103": "187.18",
+              "CUSIP.75886F107": "531.80",
+              "CUSIP.775711104": "51.49"
+            },
+            "gross_sales_at_limit_usd": "11268.68",
+            "estimated_fee_at_all_fills_usd": "3.380604",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "11265.299396",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.07016577921791976
+          },
+          "proportional_design_75": {
+            "var": 0.08320821542716204,
+            "es": 0.11578379805802183,
+            "upper_var_95": 0.10156471798407804,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 58,
+              "CUSIP.70450Y103": 36
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.70450Y103": "187.18"
+            },
+            "gross_sales_at_limit_usd": "11256.68",
+            "estimated_fee_at_all_fills_usd": "3.377004",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "11253.302996",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "1714.90",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.08150983809499286
+          },
+          "targeted_design_75": {
+            "var": 0.05269765838501622,
+            "es": 0.08502433353440098,
+            "upper_var_95": 0.07326046350838461,
+            "passes": true
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 227.83
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 41,
+              "CUSIP.023135106": 1,
+              "CUSIP.375558103": 13,
+              "CUSIP.532457108": 19,
+              "CUSIP.67066G104": 6,
+              "CUSIP.70450Y103": 18,
+              "CUSIP.75886F107": 6,
+              "CUSIP.775711104": 68
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.023135106": "2991.30",
+              "CUSIP.375558103": "60.04",
+              "CUSIP.532457108": "140.62",
+              "CUSIP.67066G104": "514.16",
+              "CUSIP.70450Y103": "187.18",
+              "CUSIP.75886F107": "531.80",
+              "CUSIP.775711104": "51.49"
+            },
+            "gross_sales_at_limit_usd": "22783.82",
+            "estimated_fee_at_all_fills_usd": "6.835146",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "22776.984854",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.04249991574978461
+          },
+          "proportional_design_75": {
+            "var": 0.08068290815714126,
+            "es": 0.10500238958464961,
+            "upper_var_95": 0.09274524409574633,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 81,
+              "CUSIP.023135106": 1,
+              "CUSIP.67066G104": 13,
+              "CUSIP.70450Y103": 36,
+              "CUSIP.775711104": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.023135106": "2991.30",
+              "CUSIP.67066G104": "514.16",
+              "CUSIP.70450Y103": "187.18",
+              "CUSIP.775711104": "51.49"
+            },
+            "gross_sales_at_limit_usd": "22775.25",
+            "estimated_fee_at_all_fills_usd": "6.832575",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "22768.417425",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "6077.40",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.08145918868469652
+          },
+          "targeted_design_75": {
+            "var": 0.05774465985438095,
+            "es": 0.07423503065535451,
+            "upper_var_95": 0.06481804622916479,
+            "passes": true
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 337.73
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 61,
+              "CUSIP.023135106": 1,
+              "CUSIP.375558103": 19,
+              "CUSIP.532457108": 28,
+              "CUSIP.67066G104": 10,
+              "CUSIP.70450Y103": 28,
+              "CUSIP.75886F107": 10,
+              "CUSIP.775711104": 102
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.023135106": "2991.30",
+              "CUSIP.375558103": "60.04",
+              "CUSIP.532457108": "140.62",
+              "CUSIP.67066G104": "514.16",
+              "CUSIP.70450Y103": "187.18",
+              "CUSIP.75886F107": "531.80",
+              "CUSIP.775711104": "51.49"
+            },
+            "gross_sales_at_limit_usd": "33773.94",
+            "estimated_fee_at_all_fills_usd": "10.132182",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33763.807818",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "3104.62",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.03555426838172971
+          },
+          "proportional_design_75": {
+            "var": 0.08349564930445269,
+            "es": 0.10258568418702493,
+            "upper_var_95": 0.09250927057797703,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 81,
+              "CUSIP.023135106": 2,
+              "CUSIP.532457108": 7,
+              "CUSIP.67066G104": 13,
+              "CUSIP.70450Y103": 36,
+              "CUSIP.775711104": 135
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.023135106": "2991.30",
+              "CUSIP.532457108": "140.62",
+              "CUSIP.67066G104": "514.16",
+              "CUSIP.70450Y103": "187.18",
+              "CUSIP.775711104": "51.49"
+            },
+            "gross_sales_at_limit_usd": "33650.55",
+            "estimated_fee_at_all_fills_usd": "10.095165",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "33640.454835",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "6077.40",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.07584408491098164
+          },
+          "targeted_design_75": {
+            "var": 0.060499393134503504,
+            "es": 0.06998977619583534,
+            "upper_var_95": 0.06453443867215014,
+            "passes": true
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 457.51
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 81,
+              "CUSIP.023135106": 2,
+              "CUSIP.375558103": 25,
+              "CUSIP.532457108": 37,
+              "CUSIP.67066G104": 13,
+              "CUSIP.70450Y103": 36,
+              "CUSIP.75886F107": 12,
+              "CUSIP.775711104": 135
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.023135106": "2991.30",
+              "CUSIP.375558103": "60.04",
+              "CUSIP.532457108": "140.62",
+              "CUSIP.67066G104": "514.16",
+              "CUSIP.70450Y103": "187.18",
+              "CUSIP.75886F107": "531.80",
+              "CUSIP.775711104": "51.49"
+            },
+            "gross_sales_at_limit_usd": "45751.75",
+            "estimated_fee_at_all_fills_usd": "13.725525",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "45738.024475",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "8204.60",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.08322068899849473,
+            "es": 0.09471200526272366,
+            "upper_var_95": 0.08920157854795513,
+            "passes": true
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 81,
+              "CUSIP.023135106": 2,
+              "CUSIP.375558103": 18,
+              "CUSIP.532457108": 37,
+              "CUSIP.67066G104": 13,
+              "CUSIP.70450Y103": 36,
+              "CUSIP.75886F107": 12,
+              "CUSIP.775711104": 135
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "77.90",
+              "CUSIP.023135106": "2991.30",
+              "CUSIP.375558103": "60.04",
+              "CUSIP.532457108": "140.62",
+              "CUSIP.67066G104": "514.16",
+              "CUSIP.70450Y103": "187.18",
+              "CUSIP.75886F107": "531.80",
+              "CUSIP.775711104": "51.49"
+            },
+            "gross_sales_at_limit_usd": "45331.47",
+            "estimated_fee_at_all_fills_usd": "13.599441",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "45317.870559",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "8204.60",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.005029331986486907
+          },
+          "targeted_design_75": {
+            "var": 0.08182371330864714,
+            "es": 0.09217345178463783,
+            "upper_var_95": 0.08662155920015072,
+            "passes": true
+          }
+        }
+      },
+      "matches_size": "0.25",
+      "chosen_on_design": true,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 48,
+          "CUSIP.023135106": 2,
+          "CUSIP.375558103": 25,
+          "CUSIP.532457108": 37,
+          "CUSIP.67066G104": 8,
+          "CUSIP.70450Y103": 31,
+          "CUSIP.75886F107": 8,
+          "CUSIP.775711104": 135
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "77.90",
+          "CUSIP.023135106": "2991.30",
+          "CUSIP.375558103": "60.04",
+          "CUSIP.532457108": "140.62",
+          "CUSIP.67066G104": "514.16",
+          "CUSIP.70450Y103": "187.18",
+          "CUSIP.75886F107": "531.80",
+          "CUSIP.775711104": "51.49"
+        },
+        "gross_sales_at_limit_usd": "37547.15",
+        "estimated_fee_at_all_fills_usd": "11.264145",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "37535.885855",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.030625233467468437,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "37547.15",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 21,
+          "CUSIP.375558103": 7,
+          "CUSIP.532457108": 10,
+          "CUSIP.67066G104": 4,
+          "CUSIP.70450Y103": 10,
+          "CUSIP.75886F107": 4,
+          "CUSIP.775711104": 34
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "77.90",
+          "CUSIP.375558103": "60.04",
+          "CUSIP.532457108": "140.62",
+          "CUSIP.67066G104": "514.16",
+          "CUSIP.70450Y103": "187.18",
+          "CUSIP.75886F107": "531.80",
+          "CUSIP.775711104": "51.49"
+        },
+        "gross_sales_at_limit_usd": "11268.68",
+        "estimated_fee_at_all_fills_usd": "3.380604",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "11265.299396",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.07016577921791976,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "11268.68",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.007903107": 58,
+          "CUSIP.70450Y103": 36
+        },
+        "sale_limits_usd": {
+          "CUSIP.007903107": "77.90",
+          "CUSIP.70450Y103": "187.18"
+        },
+        "gross_sales_at_limit_usd": "11256.68",
+        "estimated_fee_at_all_fills_usd": "3.377004",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "11253.302996",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "1714.90",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.08150983809499286,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "9541.78",
+        "overlap_fraction_of_proposed_gross": 0.8476549035772537,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.11249406533245487,
+            "es": 0.14760959683546784,
+            "upper_var_95": 0.12668926155536733,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.10332224469838469,
+            "es": 0.12784603024681648,
+            "upper_var_95": 0.11196776129536154,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.0804699409062155,
+            "es": 0.09628248082941977,
+            "upper_var_95": 0.09107519014027735,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.03677503115508741,
+            "es": 0.04493459409588781,
+            "upper_var_95": 0.04076056369349307,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.09636787321421741,
+            "es": 0.12891957574842672,
+            "upper_var_95": 0.10655720388248285,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.09395030619898498,
+            "es": 0.12398756097728672,
+            "upper_var_95": 0.10538635293422687,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08665709577452811,
+            "es": 0.1140100869769411,
+            "upper_var_95": 0.09753315085985645,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.07401270889528298,
+            "es": 0.09878268564973679,
+            "upper_var_95": 0.08370274076841303,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.08232119797609636,
+            "es": 0.11716767172380498,
+            "upper_var_95": 0.09991173258720326,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.07235622292137434,
+            "es": 0.0963274192425216,
+            "upper_var_95": 0.08315344562123508,
+            "passes": true
+          },
+          "0.75": {
+            "var": 0.05809798730481457,
+            "es": 0.08308738095658211,
+            "upper_var_95": 0.06964987231474302,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.046995277433810545,
+            "es": 0.06894970609800374,
+            "upper_var_95": 0.05726493406255611,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": true,
+      "seed_receipts": {
+        "design_seed": 460901,
+        "validation_seed": 460902,
+        "design_index_sha256": "e1ad8abf82e6474e86be125d726a09e78396d1a0eca8c24be2d6a9211d933068",
+        "validation_index_sha256": "0c504bbd35dde9f41c2af554b682b9e900ad804a7390603ca896ed5341df8bdc"
+      }
+    },
+    {
+      "signal": "2020-10-30",
+      "method": "kelly",
+      "risk_members": 8,
+      "old_h43_no_fill": {
+        "var": 0.11312095526654231,
+        "es": 0.14504790876961077,
+        "upper_var_95": 0.1405526468400562,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.11047447693330782,
+        "es": 0.13941757414507347,
+        "upper_var_95": 0.12634511466486198,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 88.46
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 3,
+              "CUSIP.007903107": 19,
+              "CUSIP.35671D857": 96,
+              "CUSIP.651639106": 4,
+              "CUSIP.67066G104": 3,
+              "CUSIP.70450Y103": 8,
+              "CUSIP.75886F107": 3
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "424.75",
+              "CUSIP.007903107": "71.53",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.651639106": "59.70",
+              "CUSIP.67066G104": "476.30",
+              "CUSIP.70450Y103": "176.83",
+              "CUSIP.75886F107": "516.39"
+            },
+            "gross_sales_at_limit_usd": "8846.91",
+            "estimated_fee_at_all_fills_usd": "2.654073",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "8844.255927",
+            "new_sale_issues_not_in_original_packet": 1,
+            "limit_notional_shares_above_archived_sell_requests_usd": "238.80",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.050896261682298265
+          },
+          "proportional_design_75": {
+            "var": 0.1118452435927702,
+            "es": 0.1319632895953855,
+            "upper_var_95": 0.11872799887172783,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 1,
+              "CUSIP.35671D857": 382,
+              "CUSIP.70450Y103": 14
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "71.53",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.70450Y103": "176.83"
+            },
+            "gross_sales_at_limit_usd": "8842.51",
+            "estimated_fee_at_all_fills_usd": "2.652753",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "8839.857247",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.05659827886981853
+          },
+          "targeted_design_75": {
+            "var": 0.07810905544715561,
+            "es": 0.10374570735950277,
+            "upper_var_95": 0.09295533117334717,
+            "passes": false
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 174.7
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 7,
+              "CUSIP.007903107": 37,
+              "CUSIP.35671D857": 192,
+              "CUSIP.651639106": 7,
+              "CUSIP.67066G104": 6,
+              "CUSIP.70450Y103": 16,
+              "CUSIP.75886F107": 5
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "424.75",
+              "CUSIP.007903107": "71.53",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.651639106": "59.70",
+              "CUSIP.67066G104": "476.30",
+              "CUSIP.70450Y103": "176.83",
+              "CUSIP.75886F107": "516.39"
+            },
+            "gross_sales_at_limit_usd": "17470.95",
+            "estimated_fee_at_all_fills_usd": "5.241285",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "17465.708715",
+            "new_sale_issues_not_in_original_packet": 1,
+            "limit_notional_shares_above_archived_sell_requests_usd": "417.90",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.033971031603861314
+          },
+          "proportional_design_75": {
+            "var": 0.0995798918269383,
+            "es": 0.11455841892481024,
+            "upper_var_95": 0.10548308488124486,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 2,
+              "CUSIP.007903107": 70,
+              "CUSIP.35671D857": 382,
+              "CUSIP.70450Y103": 30
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "424.75",
+              "CUSIP.007903107": "71.53",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.70450Y103": "176.83"
+            },
+            "gross_sales_at_limit_usd": "17456.86",
+            "estimated_fee_at_all_fills_usd": "5.237058",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "17451.622942",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "1599.45",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.05686411296453884
+          },
+          "targeted_design_75": {
+            "var": 0.06809288661509137,
+            "es": 0.08393359070552767,
+            "upper_var_95": 0.07512381641744717,
+            "passes": true
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 259.93
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 10,
+              "CUSIP.007903107": 55,
+              "CUSIP.35671D857": 287,
+              "CUSIP.651639106": 10,
+              "CUSIP.67066G104": 9,
+              "CUSIP.70450Y103": 23,
+              "CUSIP.75886F107": 8
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "424.75",
+              "CUSIP.007903107": "71.53",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.651639106": "59.70",
+              "CUSIP.67066G104": "476.30",
+              "CUSIP.70450Y103": "176.83",
+              "CUSIP.75886F107": "516.39"
+            },
+            "gross_sales_at_limit_usd": "25993.32",
+            "estimated_fee_at_all_fills_usd": "7.797996",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25985.522004",
+            "new_sale_issues_not_in_original_packet": 1,
+            "limit_notional_shares_above_archived_sell_requests_usd": "597.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.03145212325167111
+          },
+          "proportional_design_75": {
+            "var": 0.09456862230998428,
+            "es": 0.10424410113104546,
+            "upper_var_95": 0.09871533712030711,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 12,
+              "CUSIP.007903107": 70,
+              "CUSIP.35671D857": 382,
+              "CUSIP.67066G104": 9,
+              "CUSIP.70450Y103": 30
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "424.75",
+              "CUSIP.007903107": "71.53",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.67066G104": "476.30",
+              "CUSIP.70450Y103": "176.83"
+            },
+            "gross_sales_at_limit_usd": "25991.06",
+            "estimated_fee_at_all_fills_usd": "7.797318",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "25983.262682",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "1599.45",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0563080338190905
+          },
+          "targeted_design_75": {
+            "var": 0.06485535665498432,
+            "es": 0.0726029086174013,
+            "upper_var_95": 0.0672394703221362,
+            "passes": true
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 359.22
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 12,
+              "CUSIP.007903107": 73,
+              "CUSIP.023135106": 1,
+              "CUSIP.35671D857": 382,
+              "CUSIP.651639106": 12,
+              "CUSIP.67066G104": 11,
+              "CUSIP.70450Y103": 30,
+              "CUSIP.75886F107": 10
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "424.75",
+              "CUSIP.007903107": "71.53",
+              "CUSIP.023135106": "2884.35",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.651639106": "59.70",
+              "CUSIP.67066G104": "476.30",
+              "CUSIP.70450Y103": "176.83",
+              "CUSIP.75886F107": "516.39"
+            },
+            "gross_sales_at_limit_usd": "35922.9",
+            "estimated_fee_at_all_fills_usd": "10.77687",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "35912.12313",
+            "new_sale_issues_not_in_original_packet": 1,
+            "limit_notional_shares_above_archived_sell_requests_usd": "3523.13",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.08744002517551835,
+            "es": 0.09124735280730523,
+            "upper_var_95": 0.08937284365043016,
+            "passes": true
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 12,
+              "CUSIP.007903107": 73,
+              "CUSIP.023135106": 1,
+              "CUSIP.35671D857": 382,
+              "CUSIP.651639106": 12,
+              "CUSIP.67066G104": 11,
+              "CUSIP.70450Y103": 30,
+              "CUSIP.75886F107": 10
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "424.75",
+              "CUSIP.007903107": "71.53",
+              "CUSIP.023135106": "2884.35",
+              "CUSIP.35671D857": "16.48",
+              "CUSIP.651639106": "59.70",
+              "CUSIP.67066G104": "476.30",
+              "CUSIP.70450Y103": "176.83",
+              "CUSIP.75886F107": "516.39"
+            },
+            "gross_sales_at_limit_usd": "35922.9",
+            "estimated_fee_at_all_fills_usd": "10.77687",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "35912.12313",
+            "new_sale_issues_not_in_original_packet": 1,
+            "limit_notional_shares_above_archived_sell_requests_usd": "3523.13",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "targeted_design_75": {
+            "var": 0.08744002517551835,
+            "es": 0.09124735280730523,
+            "upper_var_95": 0.08937284365043016,
+            "passes": true
+          }
+        }
+      },
+      "matches_size": "0.50",
+      "chosen_on_design": true,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.00724F101": 12,
+          "CUSIP.007903107": 60,
+          "CUSIP.023135106": 1,
+          "CUSIP.35671D857": 382,
+          "CUSIP.67066G104": 10,
+          "CUSIP.70450Y103": 25,
+          "CUSIP.75886F107": 9
+        },
+        "sale_limits_usd": {
+          "CUSIP.00724F101": "424.75",
+          "CUSIP.007903107": "71.53",
+          "CUSIP.023135106": "2884.35",
+          "CUSIP.35671D857": "16.48",
+          "CUSIP.67066G104": "476.30",
+          "CUSIP.70450Y103": "176.83",
+          "CUSIP.75886F107": "516.39"
+        },
+        "gross_sales_at_limit_usd": "32399.77",
+        "estimated_fee_at_all_fills_usd": "9.719931",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "32390.050069",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.010174950296891543,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "32399.77",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.00724F101": 7,
+          "CUSIP.007903107": 37,
+          "CUSIP.35671D857": 192,
+          "CUSIP.651639106": 7,
+          "CUSIP.67066G104": 6,
+          "CUSIP.70450Y103": 16,
+          "CUSIP.75886F107": 5
+        },
+        "sale_limits_usd": {
+          "CUSIP.00724F101": "424.75",
+          "CUSIP.007903107": "71.53",
+          "CUSIP.35671D857": "16.48",
+          "CUSIP.651639106": "59.70",
+          "CUSIP.67066G104": "476.30",
+          "CUSIP.70450Y103": "176.83",
+          "CUSIP.75886F107": "516.39"
+        },
+        "gross_sales_at_limit_usd": "17470.95",
+        "estimated_fee_at_all_fills_usd": "5.241285",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "17465.708715",
+        "new_sale_issues_not_in_original_packet": 1,
+        "limit_notional_shares_above_archived_sell_requests_usd": "417.90",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.033971031603861314,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "17053.05",
+        "overlap_fraction_of_proposed_gross": 0.9760802932868562,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.00724F101": 2,
+          "CUSIP.007903107": 70,
+          "CUSIP.35671D857": 382,
+          "CUSIP.70450Y103": 30
+        },
+        "sale_limits_usd": {
+          "CUSIP.00724F101": "424.75",
+          "CUSIP.007903107": "71.53",
+          "CUSIP.35671D857": "16.48",
+          "CUSIP.70450Y103": "176.83"
+        },
+        "gross_sales_at_limit_usd": "17456.86",
+        "estimated_fee_at_all_fills_usd": "5.237058",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "17451.622942",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "1599.45",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.05686411296453884,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "15857.41",
+        "overlap_fraction_of_proposed_gross": 0.9083769933424454,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.14143977402965852,
+            "es": 0.17232722416763552,
+            "upper_var_95": 0.1591292292868488,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.11819799465820191,
+            "es": 0.1345695528707394,
+            "upper_var_95": 0.1281935802915118,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08376859074048598,
+            "es": 0.09188367626560508,
+            "upper_var_95": 0.08932306598084383,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.025943869322623936,
+            "es": 0.029250570848017247,
+            "upper_var_95": 0.028072670655885743,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.12897381886843906,
+            "es": 0.1552410931537411,
+            "upper_var_95": 0.1419212663637332,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.11316932001635333,
+            "es": 0.13483519324840898,
+            "upper_var_95": 0.12674939904015425,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.09410838401795575,
+            "es": 0.1124045361714312,
+            "upper_var_95": 0.10378511907099891,
+            "passes": false
+          },
+          "1.00": {
+            "var": 0.06492860246349223,
+            "es": 0.07958840709671759,
+            "upper_var_95": 0.07212623878770454,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.11251191490550742,
+            "es": 0.1396635423363729,
+            "upper_var_95": 0.12634511466486198,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.08247952357286838,
+            "es": 0.10499477791300936,
+            "upper_var_95": 0.09268119762449714,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.05840666597172782,
+            "es": 0.0781718816279179,
+            "upper_var_95": 0.06485562634769314,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.029820137337132638,
+            "es": 0.04575245832948187,
+            "upper_var_95": 0.03657970934096763,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": true,
+      "seed_receipts": {
+        "design_seed": 461001,
+        "validation_seed": 461002,
+        "design_index_sha256": "866a081255db1b5a3c13257e699a95ef4f54bc276da9da671a7b0f937c1cde3f",
+        "validation_index_sha256": "134eefabd457b171f4ee0960154666947b8075ea09654cb673a6c1bc74ee44a0"
+      }
+    },
+    {
+      "signal": "2020-11-30",
+      "method": "markowitz",
+      "risk_members": 12,
+      "old_h43_no_fill": {
+        "var": 0.11190909825752729,
+        "es": 0.15865907726564485,
+        "upper_var_95": 0.14171655891615834,
+        "passes": false
+      },
+      "new_no_fill": {
+        "var": 0.09364036974768329,
+        "es": 0.1305250422173846,
+        "upper_var_95": 0.11655069114404547,
+        "passes": false
+      },
+      "design_grid": {
+        "0.25": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 120.11
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 3,
+              "CUSIP.007903107": 11,
+              "CUSIP.253868103": 9,
+              "CUSIP.31428X106": 2,
+              "CUSIP.64110L106": 3,
+              "CUSIP.651639106": 6,
+              "CUSIP.67066G104": 3,
+              "CUSIP.70450Y103": 5,
+              "CUSIP.75886F107": 3,
+              "CUSIP.775711104": 27,
+              "CUSIP.883556102": 1,
+              "CUSIP.911312106": 2
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "454.55",
+              "CUSIP.007903107": "88.03",
+              "CUSIP.253868103": "128.02",
+              "CUSIP.31428X106": "272.26",
+              "CUSIP.64110L106": "466.17",
+              "CUSIP.651639106": "55.88",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42",
+              "CUSIP.75886F107": "490.23",
+              "CUSIP.775711104": "54.33",
+              "CUSIP.883556102": "441.74",
+              "CUSIP.911312106": "162.52"
+            },
+            "gross_sales_at_limit_usd": "12011.73",
+            "estimated_fee_at_all_fills_usd": "3.603519",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "12008.126481",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.05805046328682741
+          },
+          "proportional_design_75": {
+            "var": 0.12842286592651375,
+            "es": 0.15650217882701076,
+            "upper_var_95": 0.14316187434292446,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.007903107": 40,
+              "CUSIP.67066G104": 9,
+              "CUSIP.70450Y103": 19
+            },
+            "sale_limits_usd": {
+              "CUSIP.007903107": "88.03",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42"
+            },
+            "gross_sales_at_limit_usd": "11969.52",
+            "estimated_fee_at_all_fills_usd": "3.590856",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "11965.929144",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.07388075145866742
+          },
+          "targeted_design_75": {
+            "var": 0.10486350714667847,
+            "es": 0.13224485885129728,
+            "upper_var_95": 0.12265692290699393,
+            "passes": false
+          }
+        },
+        "0.50": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 239.82
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 7,
+              "CUSIP.007903107": 21,
+              "CUSIP.253868103": 17,
+              "CUSIP.31428X106": 4,
+              "CUSIP.64110L106": 7,
+              "CUSIP.651639106": 13,
+              "CUSIP.67066G104": 6,
+              "CUSIP.70450Y103": 9,
+              "CUSIP.75886F107": 5,
+              "CUSIP.775711104": 55,
+              "CUSIP.883556102": 2,
+              "CUSIP.911312106": 3
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "454.55",
+              "CUSIP.007903107": "88.03",
+              "CUSIP.253868103": "128.02",
+              "CUSIP.31428X106": "272.26",
+              "CUSIP.64110L106": "466.17",
+              "CUSIP.651639106": "55.88",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42",
+              "CUSIP.75886F107": "490.23",
+              "CUSIP.775711104": "54.33",
+              "CUSIP.883556102": "441.74",
+              "CUSIP.911312106": "162.52"
+            },
+            "gross_sales_at_limit_usd": "23982.17",
+            "estimated_fee_at_all_fills_usd": "7.194651",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "23974.975349",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "111.76",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.037200988448433225
+          },
+          "proportional_design_75": {
+            "var": 0.11494113138936778,
+            "es": 0.1355880992046531,
+            "upper_var_95": 0.12570067104603902,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 14,
+              "CUSIP.007903107": 40,
+              "CUSIP.31428X106": 8,
+              "CUSIP.64110L106": 4,
+              "CUSIP.67066G104": 12,
+              "CUSIP.70450Y103": 19,
+              "CUSIP.775711104": 1
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "454.55",
+              "CUSIP.007903107": "88.03",
+              "CUSIP.31428X106": "272.26",
+              "CUSIP.64110L106": "466.17",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42",
+              "CUSIP.775711104": "54.33"
+            },
+            "gross_sales_at_limit_usd": "23958.09",
+            "estimated_fee_at_all_fills_usd": "7.187427",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "23950.902573",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "781.52",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06795571002427798
+          },
+          "targeted_design_75": {
+            "var": 0.08999055179746089,
+            "es": 0.10481950101026791,
+            "upper_var_95": 0.09718109320795204,
+            "passes": false
+          }
+        },
+        "0.75": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 361.65
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 10,
+              "CUSIP.007903107": 31,
+              "CUSIP.253868103": 25,
+              "CUSIP.31428X106": 6,
+              "CUSIP.64110L106": 10,
+              "CUSIP.651639106": 19,
+              "CUSIP.67066G104": 9,
+              "CUSIP.70450Y103": 14,
+              "CUSIP.75886F107": 8,
+              "CUSIP.775711104": 81,
+              "CUSIP.883556102": 4,
+              "CUSIP.911312106": 5
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "454.55",
+              "CUSIP.007903107": "88.03",
+              "CUSIP.253868103": "128.02",
+              "CUSIP.31428X106": "272.26",
+              "CUSIP.64110L106": "466.17",
+              "CUSIP.651639106": "55.88",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42",
+              "CUSIP.75886F107": "490.23",
+              "CUSIP.775711104": "54.33",
+              "CUSIP.883556102": "441.74",
+              "CUSIP.911312106": "162.52"
+            },
+            "gross_sales_at_limit_usd": "36165.26",
+            "estimated_fee_at_all_fills_usd": "10.849578",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "36154.410422",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "609.56",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.02141095633031808
+          },
+          "proportional_design_75": {
+            "var": 0.10112982778172344,
+            "es": 0.11791191497142561,
+            "upper_var_95": 0.10857249075026966,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 14,
+              "CUSIP.007903107": 41,
+              "CUSIP.253868103": 33,
+              "CUSIP.31428X106": 8,
+              "CUSIP.64110L106": 13,
+              "CUSIP.67066G104": 12,
+              "CUSIP.70450Y103": 19,
+              "CUSIP.775711104": 28,
+              "CUSIP.883556102": 5
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "454.55",
+              "CUSIP.007903107": "88.03",
+              "CUSIP.253868103": "128.02",
+              "CUSIP.31428X106": "272.26",
+              "CUSIP.64110L106": "466.17",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42",
+              "CUSIP.775711104": "54.33",
+              "CUSIP.883556102": "441.74"
+            },
+            "gross_sales_at_limit_usd": "36141.92",
+            "estimated_fee_at_all_fills_usd": "10.842576",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "36131.077424",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "781.52",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.06350161000066408
+          },
+          "targeted_design_75": {
+            "var": 0.0762506898014525,
+            "es": 0.08916821782542593,
+            "upper_var_95": 0.08277493703848011,
+            "passes": true
+          }
+        },
+        "1.00": {
+          "solver": {
+            "solver": 0,
+            "tolerance_usd": 482.52
+          },
+          "proportional": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 14,
+              "CUSIP.007903107": 41,
+              "CUSIP.253868103": 33,
+              "CUSIP.31428X106": 8,
+              "CUSIP.64110L106": 13,
+              "CUSIP.651639106": 25,
+              "CUSIP.67066G104": 12,
+              "CUSIP.70450Y103": 19,
+              "CUSIP.75886F107": 11,
+              "CUSIP.775711104": 108,
+              "CUSIP.883556102": 5,
+              "CUSIP.911312106": 6
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "454.55",
+              "CUSIP.007903107": "88.03",
+              "CUSIP.253868103": "128.02",
+              "CUSIP.31428X106": "272.26",
+              "CUSIP.64110L106": "466.17",
+              "CUSIP.651639106": "55.88",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42",
+              "CUSIP.75886F107": "490.23",
+              "CUSIP.775711104": "54.33",
+              "CUSIP.883556102": "441.74",
+              "CUSIP.911312106": "162.52"
+            },
+            "gross_sales_at_limit_usd": "48252.97",
+            "estimated_fee_at_all_fills_usd": "14.475891",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "48238.494109",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "3194.06",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "proportional_design_75": {
+            "var": 0.09236798440094196,
+            "es": 0.10341977632090586,
+            "upper_var_95": 0.09803095079804677,
+            "passes": false
+          },
+          "targeted": {
+            "orders_whole_shares": {
+              "CUSIP.00724F101": 14,
+              "CUSIP.007903107": 41,
+              "CUSIP.253868103": 33,
+              "CUSIP.31428X106": 8,
+              "CUSIP.64110L106": 13,
+              "CUSIP.651639106": 25,
+              "CUSIP.67066G104": 12,
+              "CUSIP.70450Y103": 19,
+              "CUSIP.75886F107": 11,
+              "CUSIP.775711104": 108,
+              "CUSIP.883556102": 5,
+              "CUSIP.911312106": 6
+            },
+            "sale_limits_usd": {
+              "CUSIP.00724F101": "454.55",
+              "CUSIP.007903107": "88.03",
+              "CUSIP.253868103": "128.02",
+              "CUSIP.31428X106": "272.26",
+              "CUSIP.64110L106": "466.17",
+              "CUSIP.651639106": "55.88",
+              "CUSIP.67066G104": "509.26",
+              "CUSIP.70450Y103": "203.42",
+              "CUSIP.75886F107": "490.23",
+              "CUSIP.775711104": "54.33",
+              "CUSIP.883556102": "441.74",
+              "CUSIP.911312106": "162.52"
+            },
+            "gross_sales_at_limit_usd": "48252.97",
+            "estimated_fee_at_all_fills_usd": "14.475891",
+            "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "48238.494109",
+            "new_sale_issues_not_in_original_packet": 0,
+            "limit_notional_shares_above_archived_sell_requests_usd": "3194.06",
+            "largest_remaining_marked_stock_fraction_at_full_fill": 0.0
+          },
+          "targeted_design_75": {
+            "var": 0.09236798440094196,
+            "es": 0.10341977632090586,
+            "upper_var_95": 0.09803095079804677,
+            "passes": false
+          }
+        }
+      },
+      "matches_size": "0.75",
+      "chosen_on_design": true,
+      "archived_sell_only": {
+        "orders_whole_shares": {
+          "CUSIP.00724F101": 14,
+          "CUSIP.007903107": 41,
+          "CUSIP.253868103": 33,
+          "CUSIP.31428X106": 7,
+          "CUSIP.64110L106": 13,
+          "CUSIP.651639106": 11,
+          "CUSIP.67066G104": 11,
+          "CUSIP.70450Y103": 19,
+          "CUSIP.75886F107": 10,
+          "CUSIP.775711104": 93,
+          "CUSIP.883556102": 5,
+          "CUSIP.911312106": 4
+        },
+        "sale_limits_usd": {
+          "CUSIP.00724F101": "454.55",
+          "CUSIP.007903107": "88.03",
+          "CUSIP.253868103": "128.02",
+          "CUSIP.31428X106": "272.26",
+          "CUSIP.64110L106": "466.17",
+          "CUSIP.651639106": "55.88",
+          "CUSIP.67066G104": "509.26",
+          "CUSIP.70450Y103": "203.42",
+          "CUSIP.75886F107": "490.23",
+          "CUSIP.775711104": "54.33",
+          "CUSIP.883556102": "441.74",
+          "CUSIP.911312106": "162.52"
+        },
+        "gross_sales_at_limit_usd": "45058.91",
+        "estimated_fee_at_all_fills_usd": "13.517673",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "45045.392327",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "0.00",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.009646029719429126,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "45058.91",
+        "overlap_fraction_of_proposed_gross": 1.0,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "proportional": {
+        "orders_whole_shares": {
+          "CUSIP.00724F101": 10,
+          "CUSIP.007903107": 31,
+          "CUSIP.253868103": 25,
+          "CUSIP.31428X106": 6,
+          "CUSIP.64110L106": 10,
+          "CUSIP.651639106": 19,
+          "CUSIP.67066G104": 9,
+          "CUSIP.70450Y103": 14,
+          "CUSIP.75886F107": 8,
+          "CUSIP.775711104": 81,
+          "CUSIP.883556102": 4,
+          "CUSIP.911312106": 5
+        },
+        "sale_limits_usd": {
+          "CUSIP.00724F101": "454.55",
+          "CUSIP.007903107": "88.03",
+          "CUSIP.253868103": "128.02",
+          "CUSIP.31428X106": "272.26",
+          "CUSIP.64110L106": "466.17",
+          "CUSIP.651639106": "55.88",
+          "CUSIP.67066G104": "509.26",
+          "CUSIP.70450Y103": "203.42",
+          "CUSIP.75886F107": "490.23",
+          "CUSIP.775711104": "54.33",
+          "CUSIP.883556102": "441.74",
+          "CUSIP.911312106": "162.52"
+        },
+        "gross_sales_at_limit_usd": "36165.26",
+        "estimated_fee_at_all_fills_usd": "10.849578",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "36154.410422",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "609.56",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.02141095633031808,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "35555.70",
+        "overlap_fraction_of_proposed_gross": 0.9831451508989566,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "targeted": {
+        "orders_whole_shares": {
+          "CUSIP.00724F101": 14,
+          "CUSIP.007903107": 41,
+          "CUSIP.253868103": 33,
+          "CUSIP.31428X106": 8,
+          "CUSIP.64110L106": 13,
+          "CUSIP.67066G104": 12,
+          "CUSIP.70450Y103": 19,
+          "CUSIP.775711104": 28,
+          "CUSIP.883556102": 5
+        },
+        "sale_limits_usd": {
+          "CUSIP.00724F101": "454.55",
+          "CUSIP.007903107": "88.03",
+          "CUSIP.253868103": "128.02",
+          "CUSIP.31428X106": "272.26",
+          "CUSIP.64110L106": "466.17",
+          "CUSIP.67066G104": "509.26",
+          "CUSIP.70450Y103": "203.42",
+          "CUSIP.775711104": "54.33",
+          "CUSIP.883556102": "441.74"
+        },
+        "gross_sales_at_limit_usd": "36141.92",
+        "estimated_fee_at_all_fills_usd": "10.842576",
+        "cash_proceeds_net_of_fee_after_settlement_if_all_fill_usd": "36131.077424",
+        "new_sale_issues_not_in_original_packet": 0,
+        "limit_notional_shares_above_archived_sell_requests_usd": "781.52",
+        "largest_remaining_marked_stock_fraction_at_full_fill": 0.06350161000066408,
+        "historical_filled_quantity_overlap_at_compatible_limits_usd": "35360.40",
+        "overlap_fraction_of_proposed_gross": 0.9783763563197528,
+        "historical_fill_overlap_is_not_replayed": true
+      },
+      "validation": {
+        "archived_sell_only": {
+          "0.00": {
+            "var": 0.1271408777153773,
+            "es": 0.15729166869701297,
+            "upper_var_95": 0.1458962443723772,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.11510372479004947,
+            "es": 0.1316740338319996,
+            "upper_var_95": 0.12566778621391786,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08145468187129366,
+            "es": 0.09187953056669466,
+            "upper_var_95": 0.08703306747107137,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.031113238705885053,
+            "es": 0.03295650346395638,
+            "upper_var_95": 0.032273866970130835,
+            "passes": true
+          }
+        },
+        "proportional": {
+          "0.00": {
+            "var": 0.12068798277659513,
+            "es": 0.150169883369424,
+            "upper_var_95": 0.13157929577803304,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.11351649522954947,
+            "es": 0.12999813862027204,
+            "upper_var_95": 0.11760543096730722,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.08701303962799327,
+            "es": 0.09902925333244489,
+            "upper_var_95": 0.0914081355645914,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.04408452247286203,
+            "es": 0.05342537235961635,
+            "upper_var_95": 0.04966466732312132,
+            "passes": true
+          }
+        },
+        "targeted": {
+          "0.00": {
+            "var": 0.10267575186037822,
+            "es": 0.1361550800631991,
+            "upper_var_95": 0.12349388784352049,
+            "passes": false
+          },
+          "0.50": {
+            "var": 0.09466863180324164,
+            "es": 0.11002713668302437,
+            "upper_var_95": 0.1050530672601314,
+            "passes": false
+          },
+          "0.75": {
+            "var": 0.07380485990864769,
+            "es": 0.08453642892762159,
+            "upper_var_95": 0.0798008743098584,
+            "passes": true
+          },
+          "1.00": {
+            "var": 0.0417545242485936,
+            "es": 0.05048158006024851,
+            "upper_var_95": 0.04698382611660095,
+            "passes": true
+          }
+        }
+      },
+      "paired_new_targeted_rescue_at_75": false,
+      "seed_receipts": {
+        "design_seed": 461101,
+        "validation_seed": 461102,
+        "design_index_sha256": "f8486dde3745f53351df6496e80088fedec244e73a4566a1e2d90bdbd0011f23",
+        "validation_index_sha256": "b52af0859293bc8e945c4e9b7bf180fd3cbbe0fd29e845805de00e6d09245221"
+      }
+    }
+  ]
+}
