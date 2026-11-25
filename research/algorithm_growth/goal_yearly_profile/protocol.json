@@ -1,0 +1,24 @@
+{
+  "id": "spy-common-yearly-profile-early-fit-2011-2015-v1",
+  "calibration_first_close": "1999-12-31",
+  "calibration_last_close": "2010-12-31",
+  "calibration_opening_years": [1999, 2000, 2001, 2002, 2003, 2004, 2005],
+  "test_first_close": "2010-12-31",
+  "test_last_close": "2015-12-31",
+  "months": 60,
+  "goal_real_usd": 175000,
+  "max_drawdown_pct": 20,
+  "annual_profile_half_width_pp": 1.5,
+  "max_exposure_gap_pp": 2,
+  "max_drawdown_gap_pp": 1,
+  "max_yearly_exposure_gap_pp": 5,
+  "profile_scales": [0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00],
+  "rules": [
+    "Use the frozen probability strategy, common daily SPY cash ledger and frozen monthly 20 percent admissibility guard with two permitted blocks. The calendar makes one yearly target stock fraction, rebalanced at monthly signals without using capital to select its target fraction.",
+    "Fit five nonincreasing year-of-holding fractions from the pooled daily stock fractions of baseline guarded dynamic books on the seven early windows. Scale the fitted curve by each fixed grid multiplier, floor to whole percentage points and apply the cumulative minimum. Both strategies use the same centre and 1.5 percentage point action band in each year.",
+    "A dynamic monthly request may move inside the band. The calendar requests the centre. The expected post-fee fraction is based on actual executed integer order quantity and the same price limit/cash reservation. Cash and the drawdown admissibility guard are primary. If necessary the lower edge of the profile yields to safety. The position can drift between decision marks. Measure observed exposure independently.",
+    "Compare the mean daily stock shares and average annual profiles over the seven early books, and the maximum realized daily drawdown over them. Among profiles passing all comparison gates select the largest grid multiplier. If no profile passes select the nearest by normalized maximum gap and report no match. No goal, shortfall, final real wealth or test outcomes enter profile selection.",
+    "Freeze the chosen fractions and their early receipt before reading test input files. Test 2011–2015 once with the frozen profile. This window is separate from calibration and was already used for a different protocol. Do not use previously calculated test metrics to select the profile, numbers or thresholds. Do not open reserved outcomes.",
+    "Test comparability requires realized daily SPY share gap ≤2 pp, maximum of yearly observed share gaps ≤5 pp, realized daily drawdown gap ≤1 pp and both realized drawdowns ≤20 percent. Report the realized annual profiles and daily excursions outside the action corridor. One historical path does not estimate goal probability."
+  ]
+}

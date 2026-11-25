@@ -1,0 +1,160 @@
+{
+  "study_sha256": "3b5ad92249b26ce3c97240d687eb0963fbbb6d29e6c9a0f5c515c881e6c6bf95",
+  "engine_sha256": "009c78b017c75f6b236f2366879a20621e9a8190c698bd6abe3ccd6c83421280",
+  "guard_sha256": "273c87862ac652a484be3a74504c95eb2d96d3d34499476db5b7978058ee8459",
+  "guard_protocol_sha256": "86265cf28f755338a21d11d78f3d0780c2e16a5f0c69ae31b12f038633d86c08",
+  "order_rule_sha256": "85c38ad2be6f255ab091da2a3a79140ba3d6fbd42552e66ac2d673a712a74ea9",
+  "solver_sha256": "428b9770f068cf231a5c196c92af1047c08bc6193d82296705d64890a3bd045f",
+  "selector_sha256": "f57274c247be7f7418f845e26d2d3ab8cb171866d95c000b72e4c16f40650190",
+  "calibration_receipt_sha256": "d37a03cc4c30ee53f81fdbec84c2462712dbb9e1256c3d4a298c90b6c4d8711a",
+  "test_first_close": "2010-12-31",
+  "test_last_close": "2015-12-31",
+  "daily_closes": 1259,
+  "inputs_sha256": {
+    "prices.csv": "2c2e9c580ae2baac999ae74e9c1757f21726910eb0e307e5fd1a78e7380c6d00",
+    "dividends.csv": "e1171863dcbcdf1163f83dd50ab0f3303de64362a25bf0132dd681d03bf283eb",
+    "cpi_as_of.csv": "6d11afb5f932ff3c06581e887c937b614731e15db665be4e29ee41764db56898",
+    "cpi_actual.csv": "eb45f31c44b24582599110e392cb331bfab20b4554f23dc1bb727cb019b7dee6"
+  },
+  "centres": [
+    "0.36",
+    "0.32",
+    "0.31",
+    "0.28",
+    "0.24"
+  ],
+  "test_match": {
+    "calendar_minus_dynamic_exposure_pp": "-0.6331467093379909009217668250409783056893",
+    "calendar_minus_dynamic_drawdown_pp": "-0.03273205792089423490628292497586129528570",
+    "calendar_minus_dynamic_yearly_exposure_pp": [
+      "-0.9410452278194627305049172578069099142973",
+      "-1.2127802723586828254614789306599416181345",
+      "-1.4429648262909828246234404872551434142694",
+      "-0.2887383548647302284912001565524709644316",
+      "0.7151948682707240098329986427392651500391"
+    ],
+    "max_yearly_gap_pp": "1.4429648262909828246234404872551434142694",
+    "yearly_rms_gap_pp": "1.00333674675135075457903222407045896884868",
+    "risk_distance": "0.352389403327710641146546501411290174984345",
+    "passes_risk_gate": true,
+    "passes_yearly_gate": true
+  },
+  "test_comparable": true,
+  "calibration_comparable": true,
+  "results": {
+    "dynamic": {
+      "mean_stock_pct": "30.8931209924129133337328942901661949798231",
+      "daily_drawdown_pct": "7.04778806655421282293093002822580349968690",
+      "yearly_stock_pct": [
+        "36.7028648165577512944266782288444871337114",
+        "33.3149852162592333176340267750896084438464",
+        "32.7807639075500444582363988432956255915495",
+        "28.3257429387617072428594934861264470497729",
+        "23.3604692275695313077610577086249925013860"
+      ],
+      "nominal_contributions_usd": "63607.79",
+      "real_contributions_usd": "60027.2310185108971389835532395081600934665",
+      "real_terminal_usd": "174602.885296543742099143853715252087517176",
+      "real_shortfall_usd": "397.114703456257900856146284747912482824",
+      "real_conditional_exit_usd": "173474.544491410880456611351865553324172920",
+      "goal_met_at_mark": false,
+      "nominal_fees_usd": "120.49722",
+      "filled_purchases": 23,
+      "filled_sales": 30,
+      "execution_misses": 0,
+      "closing_dividend_receivable_usd": "210.08277000",
+      "closing_sales_receivable_usd": "0",
+      "observed_profile": {
+        "signal_requests_clipped_to_profile": 56,
+        "signals_guard_reduced_order": 0,
+        "signals_lower_edge_unreachable": 0,
+        "signals_guard_no_admissible_order": 0,
+        "daily_outside_corridor_by_year": [
+          {
+            "year": "2011",
+            "sessions": 252,
+            "outside_sessions": 105
+          },
+          {
+            "year": "2012",
+            "sessions": 250,
+            "outside_sessions": 133
+          },
+          {
+            "year": "2013",
+            "sessions": 252,
+            "outside_sessions": 189
+          },
+          {
+            "year": "2014",
+            "sessions": 252,
+            "outside_sessions": 121
+          },
+          {
+            "year": "2015",
+            "sessions": 252,
+            "outside_sessions": 112
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "mean_stock_pct": "30.2599742830749224328111274651252166741338",
+      "daily_drawdown_pct": "7.01505600863331858802464710324994220440120",
+      "yearly_stock_pct": [
+        "35.7618195887382885639217609710375772194141",
+        "32.1022049439005504921725478444296668257119",
+        "31.3377990812590616336129583560404821772801",
+        "28.0370045838969770143682933295739760853413",
+        "24.0756640958402553175940563513642576514251"
+      ],
+      "nominal_contributions_usd": "63607.79",
+      "real_contributions_usd": "60027.2310185108971389835532395081600934665",
+      "real_terminal_usd": "173926.089352369546136772011415283796638833",
+      "real_shortfall_usd": "1073.910647630453863227988584716203361167",
+      "real_conditional_exit_usd": "172368.657508470406510939646971778881724976",
+      "goal_met_at_mark": false,
+      "nominal_fees_usd": "97.24614",
+      "filled_purchases": 23,
+      "filled_sales": 32,
+      "execution_misses": 0,
+      "closing_dividend_receivable_usd": "222.44058000",
+      "closing_sales_receivable_usd": "0",
+      "observed_profile": {
+        "signal_requests_clipped_to_profile": 0,
+        "signals_guard_reduced_order": 0,
+        "signals_lower_edge_unreachable": 0,
+        "signals_guard_no_admissible_order": 0,
+        "daily_outside_corridor_by_year": [
+          {
+            "year": "2011",
+            "sessions": 252,
+            "outside_sessions": 35
+          },
+          {
+            "year": "2012",
+            "sessions": 250,
+            "outside_sessions": 2
+          },
+          {
+            "year": "2013",
+            "sessions": 252,
+            "outside_sessions": 0
+          },
+          {
+            "year": "2014",
+            "sessions": 252,
+            "outside_sessions": 0
+          },
+          {
+            "year": "2015",
+            "sessions": 252,
+            "outside_sessions": 4
+          }
+        ]
+      }
+    }
+  },
+  "different_submitted_quantity_signals": 31,
+  "dynamic_minus_calendar_real_terminal_usd": "676.795944174195962371842299968290878343"
+}
