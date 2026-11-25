@@ -1,0 +1,1455 @@
+{
+  "audit_sha256": "16951c31567a4a0e5413465e30589b2b7c85535e6c9b6effe3d0a5d00e11c999",
+  "protocol": {
+    "id": "M05-information-constrained-execution-risk",
+    "calendar": "2021",
+    "input": "Round 10 year_end_2021, all four native ledgers and all monthly order decisions",
+    "loss": "252-session terminal loss of fixed projected holdings relative to marked NAV after transition, adverse limit prices and original fees",
+    "scope": "Binary fill per submitted order. Fully reserved purchases, no interim sale cash. Separate limits of the original profiles. Scenario probabilities remain fixed. Assess only packages originally approved and with nonempty orders and a common modeled roster.",
+    "information": "Three cells of the equal-weight return of all eligible issues at the first simulated closing session. 25% and 75% cutoffs estimated from design draws only and then fixed. This observes one modeled price statistic when orders may fill, and does not observe the later path.",
+    "benchmarks": [
+      "four fixed order-side states",
+      "one arbitrary fixed mask",
+      "one arbitrary mask per information cell",
+      "arbitrary mask per full path"
+    ],
+    "node_budget_per_cell": 20000,
+    "normalized_score_tolerance": 2e-12,
+    "witness": "Optimize the static mask and 3-cell policy on design draws. Evaluate both on the original separate validation draws. Also solve the finite optimization on the validation sample, for a comparison inside its empirical scenario law.",
+    "exclusions": "No new portfolio policy is deployed, no use of 2022–2025 outcomes, partial quantity and calibrated auction fill probabilities are outside this experiment. The measured risk belongs to a signal packet and fixed attained positions."
+  },
+  "protocol_sha256": "3cbe34abb97536aeabcb55a423941d3b1f20b0125a32fb85878fa6f25febdff8",
+  "archives_sha256": {
+    "archive_0.json.gz": "681473243e4dce1cf86cfc84febeea0a6fa18d7a2c8685eed0e6c98d230c29bd",
+    "archive_1.json.gz": "ac1e4414faa43616b43cde08ad893be717b8ec5665c20edf07d4a173e4973791",
+    "archive_2.json.gz": "5c7bbcbe9fdabecc392dc9863d838a873ebff6b7d53c83528a790f42d29c277d",
+    "archive_3.json.gz": "5a4577571eae1383ea09bb0ff28674bf5bc2823aa8a160e4640586f55c0ce2b6"
+  },
+  "signals": [
+    {
+      "signal": "2020-12-31",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 11,
+      "buys": 11,
+      "sales": 0,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 1,
+        "first_close": 1,
+        "full_path_information": 1
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": 0.020550842965221333,
+      "full_path_risk": {
+        "var": 0.08084906636769412,
+        "es": 0.12065508312398464,
+        "var_upper_95": 0.08740683445518911,
+        "breach_paths": 1
+      },
+      "categorical_replay": {
+        "orders": 11,
+        "scenarios": 4096,
+        "active_cells": [
+          2
+        ],
+        "patterns": [
+          0,
+          1
+        ],
+        "canonical_patterns": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "signal": "2021-01-29",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 18,
+      "buys": 8,
+      "sales": 10,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 2,
+        "first_close": 2,
+        "full_path_information": 2
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.002145944770712317,
+      "full_path_risk": {
+        "var": 0.056947128600075926,
+        "es": 0.1043689365937468,
+        "var_upper_95": 0.06339200182493962,
+        "breach_paths": 2
+      },
+      "categorical_replay": {
+        "orders": 18,
+        "scenarios": 4096,
+        "active_cells": [
+          1,
+          0
+        ],
+        "patterns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "canonical_patterns": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "signal": "2021-02-26",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 18,
+      "buys": 10,
+      "sales": 8,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.0376925016240424,
+      "full_path_risk": {
+        "var": -0.026970308749650576,
+        "es": -0.0004946140335412315,
+        "var_upper_95": -0.024063186274523703,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-03-31",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 17,
+      "buys": 10,
+      "sales": 7,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.15675278063995168,
+      "full_path_risk": {
+        "var": -0.15062244498304195,
+        "es": -0.1212413461600892,
+        "var_upper_95": -0.14742915461533662,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-04-30",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 13,
+      "buys": 10,
+      "sales": 3,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.3157186918419413,
+      "full_path_risk": {
+        "var": -0.3154379759819199,
+        "es": -0.2724638178743091,
+        "var_upper_95": -0.30808264596538626,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-05-28",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 12,
+      "buys": 3,
+      "sales": 9,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.1992201703178702,
+      "full_path_risk": {
+        "var": -0.19621518581780115,
+        "es": -0.15422621842105086,
+        "var_upper_95": -0.18948318156469257,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-06-30",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 17,
+      "buys": 10,
+      "sales": 7,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.04886633104338442,
+      "full_path_risk": {
+        "var": -0.04463995405946443,
+        "es": -0.017639268173565426,
+        "var_upper_95": -0.04224741554785637,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-07-30",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 11
+    },
+    {
+      "signal": "2021-08-31",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2021-09-30",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2021-10-29",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2021-11-30",
+      "confidence": "0.95",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2020-12-31",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 8,
+      "buys": 8,
+      "sales": 0,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": 0.06633004858596031,
+      "full_path_risk": {
+        "var": 0.0741224615846541,
+        "es": 0.1014706131314856,
+        "var_upper_95": 0.07732455201270146,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-01-29",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 7,
+      "buys": 3,
+      "sales": 4,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": 0.058586418767819025,
+      "full_path_risk": {
+        "var": 0.0691257322621038,
+        "es": 0.104178618857377,
+        "var_upper_95": 0.07561826346928549,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-02-26",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 12,
+      "buys": 4,
+      "sales": 8,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.022909836045593254,
+      "full_path_risk": {
+        "var": -0.005321709133788808,
+        "es": 0.02445196818258677,
+        "var_upper_95": -0.0009437661008910749,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-03-31",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 14,
+      "buys": 9,
+      "sales": 5,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.034165505771555436,
+      "full_path_risk": {
+        "var": -0.008418003046131014,
+        "es": 0.01495768327747244,
+        "var_upper_95": -0.005776039252108916,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-04-30",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 11,
+      "buys": 8,
+      "sales": 3,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.24465540930194415,
+      "full_path_risk": {
+        "var": -0.24066501794213085,
+        "es": -0.17558873792177887,
+        "var_upper_95": -0.23174410541700233,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-05-28",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 13,
+      "buys": 5,
+      "sales": 8,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.10346281579853717,
+      "full_path_risk": {
+        "var": -0.08866668615205747,
+        "es": -0.05637831231733289,
+        "var_upper_95": -0.0848943806118087,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-06-30",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 14,
+      "buys": 8,
+      "sales": 6,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.023806734365521234,
+      "full_path_risk": {
+        "var": -0.01452305236597402,
+        "es": 0.0065705111482461465,
+        "var_upper_95": -0.01187100374174644,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-07-30",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 12,
+      "buys": 10,
+      "sales": 2,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.10807294680425622,
+      "full_path_risk": {
+        "var": -0.09595102925420558,
+        "es": -0.04113649516415548,
+        "var_upper_95": -0.08863842768555277,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-08-31",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 12,
+      "buys": 5,
+      "sales": 7,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.13045719300800837,
+      "full_path_risk": {
+        "var": -0.1098104214959542,
+        "es": -0.061728078301431566,
+        "var_upper_95": -0.1040140639145599,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-09-30",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 11,
+      "buys": 8,
+      "sales": 3,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.10623909029320755,
+      "full_path_risk": {
+        "var": -0.08910889703460169,
+        "es": -0.05366096604282702,
+        "var_upper_95": -0.08465004142467189,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-10-29",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 12,
+      "buys": 8,
+      "sales": 4,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.1920346293243532,
+      "full_path_risk": {
+        "var": -0.17459795421045418,
+        "es": -0.12657748151319798,
+        "var_upper_95": -0.16553235215671547,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-11-30",
+      "confidence": "0.95",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 11,
+      "buys": 3,
+      "sales": 8,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.25,
+      "maximum_allowed_breach_paths": 204,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.16883622459177647,
+      "full_path_risk": {
+        "var": -0.1510885022314332,
+        "es": -0.1088586829425615,
+        "var_upper_95": -0.14438057781155036,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2020-12-31",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 11,
+      "buys": 11,
+      "sales": 0,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 8,
+        "first_close": 8,
+        "full_path_information": 9
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": 0.057254285856838824,
+      "full_path_risk": {
+        "var": 0.08113681113159357,
+        "es": 0.09640460843506975,
+        "var_upper_95": 0.08602451746130943,
+        "breach_paths": 9
+      },
+      "categorical_replay": {
+        "orders": 11,
+        "scenarios": 4096,
+        "active_cells": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "patterns": [
+          0,
+          2,
+          16,
+          256,
+          258,
+          262,
+          326,
+          342,
+          384,
+          390,
+          391,
+          422,
+          423,
+          431,
+          454,
+          455,
+          470,
+          471,
+          495
+        ],
+        "canonical_patterns": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "signal": "2021-01-29",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 17,
+      "buys": 7,
+      "sales": 10,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 8,
+        "static": 13,
+        "first_close": 13,
+        "full_path_information": 16
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 9,
+        "first_close": 7
+      },
+      "max_four_fixed_var": 0.05795260717715971,
+      "full_path_risk": {
+        "var": 0.0737128515455447,
+        "es": 0.09519981700288106,
+        "var_upper_95": 0.08043002353809706,
+        "breach_paths": 16
+      },
+      "categorical_replay": {
+        "orders": 17,
+        "scenarios": 4096,
+        "active_cells": [
+          1,
+          0,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        "patterns": [
+          0,
+          1,
+          257,
+          2048,
+          2049,
+          2064,
+          2065,
+          2176,
+          2177,
+          2192,
+          2193,
+          2257,
+          2305,
+          2321,
+          2449,
+          2513,
+          2561,
+          2577,
+          2689,
+          2705,
+          2769,
+          2833,
+          2961,
+          3025,
+          6289,
+          6401,
+          6417,
+          6545,
+          6553,
+          6609,
+          6617,
+          6801,
+          6865,
+          6929,
+          7057,
+          7065,
+          7121,
+          7129,
+          7131,
+          10385,
+          10449,
+          10897,
+          10961,
+          11153,
+          11217,
+          14993,
+          15057,
+          15249,
+          15313,
+          23441,
+          23449,
+          23453,
+          23485,
+          23505,
+          23513,
+          23515,
+          23517,
+          24541,
+          24543,
+          39377,
+          39385,
+          39825,
+          56281
+        ],
+        "canonical_patterns": [
+          0,
+          15249,
+          0,
+          2064
+        ]
+      }
+    },
+    {
+      "signal": "2021-02-26",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 18,
+      "buys": 9,
+      "sales": 9,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.011484543984514527,
+      "full_path_risk": {
+        "var": 0.00539243511043401,
+        "es": 0.022294423412426333,
+        "var_upper_95": 0.011640315314173807,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-03-31",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 17,
+      "buys": 11,
+      "sales": 6,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.05485840862333465,
+      "full_path_risk": {
+        "var": -0.049913071882023416,
+        "es": -0.03537925405074824,
+        "var_upper_95": -0.044756207772289384,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-04-30",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 12,
+      "buys": 7,
+      "sales": 5,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.24279894873231103,
+      "full_path_risk": {
+        "var": -0.2374697705872982,
+        "es": -0.2061328272019664,
+        "var_upper_95": -0.23056887798863374,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-05-28",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 13,
+      "buys": 8,
+      "sales": 5,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.16096956630104442,
+      "full_path_risk": {
+        "var": -0.15852585902060118,
+        "es": -0.12345305062428016,
+        "var_upper_95": -0.14743783606577882,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-06-30",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 17,
+      "buys": 8,
+      "sales": 9,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 1,
+        "first_close": 1,
+        "full_path_information": 1
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.00491621589240967,
+      "full_path_risk": {
+        "var": 0.010452294282860618,
+        "es": 0.029755059912640405,
+        "var_upper_95": 0.01831403184057435,
+        "breach_paths": 1
+      },
+      "categorical_replay": {
+        "orders": 17,
+        "scenarios": 4096,
+        "active_cells": [
+          1
+        ],
+        "patterns": [
+          0,
+          1
+        ],
+        "canonical_patterns": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "signal": "2021-07-30",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 11
+    },
+    {
+      "signal": "2021-08-31",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2021-09-30",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2021-10-29",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2021-11-30",
+      "confidence": "0.99",
+      "method": "markowitz",
+      "native_status": "no_supported_order_batch_reduce_only",
+      "orders": 1
+    },
+    {
+      "signal": "2020-12-31",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 8,
+      "buys": 8,
+      "sales": 0,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 6,
+        "static": 6,
+        "first_close": 6,
+        "full_path_information": 6
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": 0.07569876425434269,
+      "full_path_risk": {
+        "var": 0.07569876425434269,
+        "es": 0.08829369899627477,
+        "var_upper_95": 0.08000612515001719,
+        "breach_paths": 6
+      },
+      "categorical_replay": {
+        "orders": 8,
+        "scenarios": 4096,
+        "active_cells": [
+          1,
+          1,
+          1,
+          0,
+          2,
+          2
+        ],
+        "patterns": [
+          0,
+          32,
+          36,
+          63
+        ],
+        "canonical_patterns": [
+          63,
+          63,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "signal": "2021-01-29",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "independent_check_failed_reduce_only",
+      "orders": 8
+    },
+    {
+      "signal": "2021-02-26",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 10,
+      "buys": 10,
+      "sales": 0,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": 0.009868567067814716,
+      "full_path_risk": {
+        "var": 0.017834535852174396,
+        "es": 0.02374807324283128,
+        "var_upper_95": 0.019899966681042713,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-03-31",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 13,
+      "buys": 9,
+      "sales": 4,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.008743325870525778,
+      "full_path_risk": {
+        "var": 0.01096532130447155,
+        "es": 0.02086488593774308,
+        "var_upper_95": 0.01387741546786846,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-04-30",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 11,
+      "buys": 8,
+      "sales": 3,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.06286291087561337,
+      "full_path_risk": {
+        "var": -0.05611992602308151,
+        "es": -0.03749602663139598,
+        "var_upper_95": -0.054277217174720345,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-05-28",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 12,
+      "buys": 9,
+      "sales": 3,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.06454043838405402,
+      "full_path_risk": {
+        "var": -0.05219471102853193,
+        "es": -0.030828208515894084,
+        "var_upper_95": -0.04475480071276352,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-06-30",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 14,
+      "buys": 8,
+      "sales": 6,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.0006819483440599578,
+      "full_path_risk": {
+        "var": 0.017316974151467306,
+        "es": 0.03094330721344408,
+        "var_upper_95": 0.020533726447488385,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-07-30",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "independent_check_failed_reduce_only",
+      "orders": 8
+    },
+    {
+      "signal": "2021-08-31",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 9,
+      "buys": 9,
+      "sales": 0,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 1,
+        "first_close": 2,
+        "full_path_information": 2
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": 0.0,
+      "full_path_risk": {
+        "var": 0.05623576675716428,
+        "es": 0.06819515496956931,
+        "var_upper_95": 0.05918426544392362,
+        "breach_paths": 2
+      },
+      "categorical_replay": {
+        "orders": 9,
+        "scenarios": 4096,
+        "active_cells": [
+          0,
+          1
+        ],
+        "patterns": [
+          0,
+          1,
+          2
+        ],
+        "canonical_patterns": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "signal": "2021-09-30",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 9,
+      "buys": 1,
+      "sales": 8,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.014660768988605466,
+      "full_path_risk": {
+        "var": 0.028480538821556465,
+        "es": 0.04087084677129695,
+        "var_upper_95": 0.03374893702249529,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-10-29",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 10,
+      "buys": 9,
+      "sales": 1,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.016900619577645614,
+      "full_path_risk": {
+        "var": 0.012239371165429374,
+        "es": 0.028620512555703057,
+        "var_upper_95": 0.01713097810039437,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    },
+    {
+      "signal": "2021-11-30",
+      "confidence": "0.99",
+      "method": "kelly",
+      "native_status": "passed_design_and_independent_checks",
+      "orders": 11,
+      "buys": 8,
+      "sales": 3,
+      "design_paths": 768,
+      "independent_paths": 4096,
+      "loss_limit": 0.1,
+      "maximum_allowed_breach_paths": 40,
+      "counts": {
+        "four_fixed": 0,
+        "static": 0,
+        "first_close": 0,
+        "full_path_information": 0
+      },
+      "validation_breaches_of_frozen_witness": {
+        "static": 0,
+        "first_close": 0
+      },
+      "max_four_fixed_var": -0.05532109567019319,
+      "full_path_risk": {
+        "var": -0.037676644202092255,
+        "es": -0.019393298821841924,
+        "var_upper_95": -0.036002705756146634,
+        "breach_paths": 0
+      },
+      "categorical_replay": null
+    }
+  ]
+}
