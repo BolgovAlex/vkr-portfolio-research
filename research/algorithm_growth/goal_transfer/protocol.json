@@ -1,0 +1,33 @@
+{
+  "id": "five-year-goal-transfer-and-passive-control-v1",
+  "months": 60,
+  "goal_real_usd": 175000,
+  "initial_real_usd": 100000,
+  "monthly_real_contribution_usd": 1000,
+  "max_target_stock_usd": 60000,
+  "fee_per_side": 0.001,
+  "modeled_dividend_withholding": 0.15,
+  "miss_budget": 2,
+  "primary_return_law": "empirical_block_6",
+  "return_laws": ["original_markov", "empirical_block_6", "empirical_block_3"],
+  "block_source": {"first_month": "2016-01", "last_month": "2021-12", "circular": false},
+  "execution_scenarios": ["full_execution", "two_uniformly_blocked_months"],
+  "calibration_paths": 8192,
+  "evaluation_paths": 32768,
+  "calibration_seed": 914706,
+  "evaluation_seed": 427581,
+  "passive_funding_grid_basis_points": {"from": 0, "to": 6000, "step": 50},
+  "max_stock_exposure_gap_percentage_points": 2,
+  "drawdown_quantile": 0.95,
+  "max_drawdown_percent": 20,
+  "rules": [
+    "Fit neither DP policy on the transferred return laws. Reproduce the frozen 60-month policies with the former finite model and unchanged objectives.",
+    "Within each law and execution comparison, both dynamic policies and both passive controls see the same scenario and same blocked months.",
+    "Starting regime is normal. The original law carries its own simulated regime. The empirical law uses only the preceding simulated nominal price return, including at block boundaries; stress begins at a fall of at least 5 percent.",
+    "The empirical return marks net SPY rights on the ex-date and deflates by observed month CPI. This is a monthly total-return approximation with immediate capitalisation; there is no realized capital gains tax or settlement queue in this simulation.",
+    "All policies use fractional positions and the same mark-to-market ledger. Closing a position pays one fee. Cash earns zero in real terms. Contributions arrive after the monthly return. Limit newly targeted notional to 60000 dollars and preserve holdings when a dynamic target matches the rounded state. Existing positions may grow above the cap.",
+    "Blocked dates are chosen before the replay, uniformly without replacement. A nonempty order consumes one refusal only on a blocked date. Passive uninvested funding stays earmarked and can buy next month.",
+    "For each dynamic policy match the mean invested stock fraction using a buy-and-hold SPY sleeve with a fixed portion of opening funds and each contribution. Select the closest share on independent calibration scenarios, breaking ties toward lower funding share. Do not use terminal outcomes or drawdown for calibration.",
+    "Report the mean shortfall and 95 percent paired Monte Carlo intervals; the exposure and p95 drawdown gates are checked on the evaluation sample. The empirical bootstrap uses older development data, not an independent historical period. Do not open reserve 2022–2025."
+  ]
+}
