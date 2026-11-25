@@ -1,0 +1,20 @@
+{
+  "id": "s01-terminal-liquidation-vendor-close-sensitivity-r1",
+  "recorded_on": "2026-11-25",
+  "submission_reference_close": "2019-04-01",
+  "next_execution_close": "2019-04-02",
+  "cash_release_evaluation_through": "2019-04-05",
+  "archive_revision": "0352380b59129a878249aedbb1723696c893f920",
+  "quote_scale": {"AMZN": 20, "EW": 3, "NEE": 4},
+  "official_split_sources": {
+    "AMZN": "https://www.sec.gov/Archives/edgar/data/1018724/000110465922065872/tm2215904d1_8k.htm",
+    "EW": "https://www.sec.gov/Archives/edgar/data/1099800/000119312520137597/d923809dex991.htm",
+    "NEE": "https://www.sec.gov/Archives/edgar/data/753308/000075330820000165/nee8-kdated09x14x2020.htm"
+  },
+  "order_rule": "From the actual April 1 close and positions, submit one batch of sell-only limit orders with unchanged S01 band and 10 bps per side, for April 2 only. No resubmission and no purchase.",
+  "cases": {
+    "native_s04": "Use the existing independent trading-status release and conservatively refuse unsupported executions. Carry remaining positions and receivables with their own available closes and dated terms.",
+    "vendor_close_sensitivity": "Conjectural execution at the audited nominal vendor close, conditional on all eligible sells at that close filling. Require a dated exact-issue quote match, positive independent secondary archive volume, no registered corporate event/known halt on the execution date, and reaching the pre-submitted limit. Full session status, priority and a transaction against a simulated order remain unobserved."
+  },
+  "scope": "Compare both terminal accounting cases through the conservative cash availability date. April 2 fills, where admissible in the sensitivity, stay conditional. Preserve the frozen S01 monthly endpoint and leave the 2022–2025 reserve untouched."
+}

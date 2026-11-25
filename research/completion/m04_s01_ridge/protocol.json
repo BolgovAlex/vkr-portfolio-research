@@ -1,0 +1,13 @@
+{
+  "id": "s01-historical-mean-versus-causal-ridge-r1",
+  "design_date": "2026-11-25",
+  "period": {"first_signal": "2017-03-31", "last_signal": "2019-03-29", "last_scoring_close": "2019-04-01"},
+  "control": "Exact released M01/S01 24 completed calendar cohorts, 50 percent cross-sectional shrinkage, 25 common signal rosters. No changes to width or admissions.",
+  "training_roster": "Dated S02 admission keys with 24 eligible historical S03 proxy labels, before inspecting S04 outcomes. Keep all admitted rows to compute features and forecasts. Use only observed complete conditional S04 holder labels in training and forecast scores.",
+  "label": "S04 single-issue conditional holder return from next scheduled close after this signal to next scheduled close after the following signal, with cash and verified rights, before commissions. Archive availability proxy is the scheduled daily bar availability after the endpoint. First historical versions and event-evidence publication timestamps are not fully certified by S04.",
+  "training": {"cohorts": 60, "ridge": 0.01, "maximum_absolute_coefficient": 0.05, "retrain_on_each_signal": true, "seed": null, "tuning_trials": 0},
+  "model": "One two-feature Ridge on y minus that cohort's contemporaneous historical forecast, with residual and features centered per observed training cohort, equal cohort weights, no intercept and each coefficient bounded in [-0.05, 0.05]. Use fixed S05 conventions for negative rank of 21-session momentum and rank of CFO/Assets; missing CFO maps to zero. Center the correction over the common admission at prediction. Portfolio and forecast comparisons both change only that correction.",
+  "execution": "Same S01 calendar Kelly and r2 overlays, start, capital, rosters, fixed-position S04 risk gate, scenarios, shares, quote/timing/accounting conventions and 10 bps on each side. Recenter only the S06 target law for the candidate, leaving covariance and the risk gate unchanged. Use the existing r2 Markowitz as a deterministic replay cross-check only, and compare the two Kelly accounts. No future outcome is used in the control or candidate admission.",
+  "inference": "24 expected common monthly intervals and 503 daily closes, primary pair according to S01. Forecast scores use the same observations in each arm, equal month weights. The last signal can influence the last executed book but the following monthly outcome is outside the scoring window. Stop and report evidence on any unsupported nominal ledger path or unmatched control replay; do not substitute a date or price convention.",
+  "scope": "Conditional development sensitivity. No reserved outcomes, final strategy selection, or adaptive annual VaR certification."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "M05-wide-dated-market-and-access-stress-r1",
+  "donors": ["2019-09-30", "2019-12-31"],
+  "horizon_sessions": 252,
+  "profiles": ["moderate", "conservative"],
+  "methods": ["markowitz", "kelly"],
+  "pvh_ex_date": "2020-03-19",
+  "paths": ["archive", "gap", "gap_and_interruption"],
+  "stress_execution_number": 4,
+  "stress_price_factor": "0.95",
+  "caps": [0.5, 1.0],
+  "selection": {"draws": 128, "seed": 921436021},
+  "validation": {"draws": 299, "seed": 739018307},
+  "maximum_workers": 4,
+  "per_donor_runtime_budget_seconds": 900,
+  "law": "Six equally weighted atoms, the Cartesian product of two fixed retrospective dated wide tapes and three prespecified alternatives. Gap multiplies every available nominal close on the fourth scheduled monthly execution session by 0.95 then resumes the archived marks. Matching historical analytical levels use the same factor on that session after it has occurred. Gap and interruption additionally removes trading access on that execution session. Each path retains the same dated roster, corporate terms and settlement calendar as its source.",
+  "cap_rule": "The cap truncates the native monthly target-fraction grid at every signal. Existing zero and reduction fallbacks remain. Select the largest cap with no stopped path and point VaR within the profile-specific loss budget on the selection sample. Evaluate just that selected cap on the other seed, with no retry. A stop in either policy's evaluation sample prevents a paired result and must never be discarded. Separately record exact finite-law tails with equal atom mass.",
+  "scope": "Conditional stress law on overlapping realized donor calendars. The outer design is not an ex ante model of price, membership or liquidity distributions. A tail limit can be assessed only for the specified law and profiles. Independent seeds describe Monte Carlo variation under that law. The held-issue support of every modified path is checked by the same ledger without filling unknown prices or corporate rights. Reserved-period outcomes are excluded."
+}
