@@ -1,0 +1,30 @@
+{
+  "id": "real-funding-target-with-bounded-execution-failures",
+  "currency": "constant-purchasing-power dollars",
+  "initial_wealth": 100000,
+  "monthly_deposit": 1000,
+  "money_quantum": 10,
+  "notional_per_unit": 10000,
+  "max_notional_units": 6,
+  "fee_bps_per_side": 10,
+  "initial_regime": "normal",
+  "initial_exposure_units": 0,
+  "max_execution_delays": 2,
+  "target_reliability": "0.90",
+  "cases": [{"months": 36, "goal": 150000}, {"months": 60, "goal": 175000}],
+  "fixed_notional_units": [0, 3, 6],
+  "information_order": ["blind", "first_session", "full_month"],
+  "regimes": {
+    "normal": [
+      ["down", -6, "normal", 10], ["down", -12, "stress", 3],
+      ["up", -2, "normal", 17], ["up", 2, "normal", 45],
+      ["down", 7, "normal", 8], ["up", 7, "normal", 17]
+    ],
+    "stress": [
+      ["down", -12, "stress", 22], ["up", -4, "stress", 20],
+      ["down", -5, "normal", 13], ["up", 5, "normal", 27],
+      ["down", 10, "stress", 6], ["up", 10, "stress", 12]
+    ]
+  },
+  "assumptions": "Synthetic exogenous market, monthly cash-settled exposure with a fixed notional and fully posted collateral. Real cash return is zero. New notional quota is requested before the first-session observation. Commission is charged on executed changes, gains and losses settle monthly. Two missed changes per path are allowed for the stress. A collateral shortfall is an absorbing financial-goal failure. FIFO, ETF lot holdings, tax and market calibration are outside this finite pilot. No historical or reserved series used."
+}
