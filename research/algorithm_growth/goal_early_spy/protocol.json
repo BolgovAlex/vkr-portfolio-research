@@ -1,0 +1,31 @@
+{
+  "id": "spy-early-calendar-and-chronological-five-year-test-v1",
+  "calibration_first_close": "1999-12-31",
+  "calibration_last_close": "2010-12-31",
+  "test_first_close": "2010-12-31",
+  "test_last_close": "2015-12-31",
+  "calibration_opening_years": [1999, 2000, 2001, 2002, 2003, 2004, 2005],
+  "months": 60,
+  "goal_real_usd": 175000,
+  "initial_usd": 100000,
+  "reference_monthly_contribution_usd": 1000,
+  "maximum_target_stock_real_usd": 60000,
+  "fee_per_side": 0.001,
+  "limit_offset": 0.05,
+  "payout_withholding": 0.15,
+  "annual_realized_gain_rate": 0.13,
+  "max_exposure_gap_pp": 2,
+  "max_drawdown_gap_pp": 1,
+  "max_drawdown_pct": 20,
+  "max_yearly_exposure_gap_pp": 5,
+  "rules": [
+    "Use the previously frozen probability dynamic policy and the previously declared family of 289 nonincreasing 60-month target schedules without changes.",
+    "Calibrate on seven 60-month early windows started at the last trading close of each December. Every calibration return is dated before or on the 2010-12-31 boundary. Use average daily stock fraction across windows, the maximum observed daily drawdown across windows, and the mean stock fractions for each holding year. Early windows overlap.",
+    "Sort candidates meeting the calibration exposure, drawdown gap and drawdown ceiling by minimum calendar-year exposure RMS gap, then by risk distance and lexicographic schedule. Separately mark the maximum annual profile gap gate. If none meet the main risk gates, fix the nearest diagnostic schedule and record the failure. Never select on final wealth, goal, net profit, or shortfall.",
+    "The calibration command may read only pre-boundary prices, payout entitlements and prior-day CPI vintages from its own directory. It does not read actual CPI or the test data. Save the selected schedule and provenance before opening the test input directory.",
+    "The single test uses returns from January 2011 through December 2015. The common close on 2010-12-31 initializes the two test books. It is not counted as a return in the test. Test performance is evaluated once with frozen actions and calendar; repeat only to reproduce the receipt or test accounting.",
+    "Book uses same-month close signals, whole shares, the next session close plus observed daily volume under a 5 percent limit, T+3 exchange-session settlement proxy, FIFO and modeled taxes, after-close monthly deposits. Both rules keep actual lots if their target equals the rounded current exposure.",
+    "At each signal use the CPI vintage available on the preceding date, including CPI known for the previous month. Only the test final evaluation may use actual CPI to express capital and net conditional exit in purchasing power. Nominal daily drawdown excludes the effect of contributions.",
+    "On the single test require realized mean stock share difference at most 2 points, realized drawdown difference at most 1 point, both realized drawdowns at most 20 percent, and no annual stock share gap above 5 points. Report all outcomes and all gates whether or not passed. No historical probability estimate, empirical p95 or confidence interval from one test window. Neither 2016–2021 nor the 2022–2025 reserve is used for this calibration or test."
+  ]
+}

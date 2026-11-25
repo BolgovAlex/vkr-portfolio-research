@@ -1,0 +1,48 @@
+{
+  "first_close": "1999-12-31",
+  "issuer_pay_date_corrections": {
+    "2006-06-16": {
+      "contemporaneous_trust_rule": "https://www.sec.gov/Archives/edgar/data/884394/000095013607000432/file1.htm",
+      "corrected_pay_date": "2006-07-31",
+      "date_cross_checks": [
+        "https://dividendhistory.org/payout/SPY/",
+        "https://etfpayout.com/etfs/SPY"
+      ],
+      "issuer_pay_date": "2006-06-16"
+    }
+  },
+  "last_close": "2010-12-31",
+  "outputs": {
+    "cpi_actual.csv": {
+      "rows": 133,
+      "sha256": "ff5f94865175a73778ba2bda132c188e1b65e09ac3138933c504498be95bd444"
+    },
+    "cpi_as_of.csv": {
+      "rows": 133,
+      "sha256": "4353f4a4b763c9846881e7495de3fe25588e1fa7669c065f2b8be8a216a14010"
+    },
+    "dividends.csv": {
+      "rows": 45,
+      "sha256": "e05d58aa2cf32482431513aa01953d269e219ee2185f2f6e15f6c2e18930870c"
+    },
+    "prices.csv": {
+      "rows": 2768,
+      "sha256": "33f5febf471c944d9575a4837f9acb9d726ceb0a499c53ee4c71f44cd1724fba"
+    }
+  },
+  "pinned_calendar_slice_sha256": "c93e15bf4e5f45b49063588771d7149b744a04d98f38ba5586ef1c408956b972",
+  "raw_sha256": {
+    "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1999&endyear=2008": "e473c8e5f4af1e405910fbb3577d688a494c3d55c1523683789f355a9a70ef32",
+    "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2009&endyear=2010": "d410cdc2b7460974355189e2f4383ad784eb32c0ceed58eb1d659c2ec21331bd",
+    "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=630720000&period2=1451606400&interval=1d&events=div%2Csplits": "64e273cb9c39dde07c4ddeec1db37c24b853be6209b5714a50e3a7a6694e64c3",
+    "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx": "0008b3cc16472d89944e1cf36dced2ec5df5430e07c8731fcf1e38f3dd67774c"
+  },
+  "scope": "calibration",
+  "sources": {
+    "close": "Yahoo indicators.quote.close matched exactly to pinned session close_provider before normalization",
+    "close_normalization": "Snap only representations within 0.00005 USD of a cent; retain legacy fractional ticks",
+    "cpi_actual": "BLS CUUR0000SA0 non-seasonally adjusted CPI-U, final series for ex-post mark",
+    "cpi_as_of": "ALFRED CPIAUCNS as published by calendar day before each month-end signal",
+    "dividends": "Issuer USD dividend indexed by ex-date with separate pay date; both capital gain fields zero or empty"
+  }
+}

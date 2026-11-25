@@ -1,0 +1,37 @@
+{
+  "first_close": "2010-12-31",
+  "issuer_pay_date_corrections": {},
+  "last_close": "2015-12-31",
+  "outputs": {
+    "cpi_actual.csv": {
+      "rows": 61,
+      "sha256": "eb45f31c44b24582599110e392cb331bfab20b4554f23dc1bb727cb019b7dee6"
+    },
+    "cpi_as_of.csv": {
+      "rows": 61,
+      "sha256": "6d11afb5f932ff3c06581e887c937b614731e15db665be4e29ee41764db56898"
+    },
+    "dividends.csv": {
+      "rows": 20,
+      "sha256": "e1171863dcbcdf1163f83dd50ab0f3303de64362a25bf0132dd681d03bf283eb"
+    },
+    "prices.csv": {
+      "rows": 1259,
+      "sha256": "2c2e9c580ae2baac999ae74e9c1757f21726910eb0e307e5fd1a78e7380c6d00"
+    }
+  },
+  "pinned_calendar_slice_sha256": "f6c7f45b20264cc139af7713c9644a2acb4478405a213c035dbd7c790ea2e5fa",
+  "raw_sha256": {
+    "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2010&endyear=2015": "a527d2fee656b40d4cdbdc50684bd798f340172af9441a3dc9cf205e687dc67e",
+    "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=630720000&period2=1451606400&interval=1d&events=div%2Csplits": "64e273cb9c39dde07c4ddeec1db37c24b853be6209b5714a50e3a7a6694e64c3",
+    "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx": "0008b3cc16472d89944e1cf36dced2ec5df5430e07c8731fcf1e38f3dd67774c"
+  },
+  "scope": "holdout",
+  "sources": {
+    "close": "Yahoo indicators.quote.close matched exactly to pinned session close_provider before normalization",
+    "close_normalization": "Snap only representations within 0.00005 USD of a cent; retain legacy fractional ticks",
+    "cpi_actual": "BLS CUUR0000SA0 non-seasonally adjusted CPI-U, final series for ex-post mark",
+    "cpi_as_of": "ALFRED CPIAUCNS as published by calendar day before each month-end signal",
+    "dividends": "Issuer USD dividend indexed by ex-date with separate pay date; both capital gain fields zero or empty"
+  }
+}
