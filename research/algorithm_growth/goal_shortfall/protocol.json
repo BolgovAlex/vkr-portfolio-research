@@ -1,0 +1,35 @@
+{
+  "id": "same-real-goal-probability-vs-shortfall-v1",
+  "goal_real_usd": 175000,
+  "horizons_months": [36, 48, 60],
+  "initial_real_usd": 100000,
+  "deposit_real_usd": 1000,
+  "maximum_risky_notional_real_usd": 60000,
+  "maximum_opening_wealth_grid_real_usd": 250000,
+  "miss_budget": 2,
+  "decision_information": "first_session",
+  "goal_weights": {"probability": 1.0, "probability_and_shortfall": 0.5},
+  "scenario_count_calibration": 16384,
+  "scenario_count_evaluation": 65536,
+  "calibration_seed": 971105,
+  "evaluation_seed": 308197,
+  "synthetic_execution": ["full_execution", "two_uniformly_blocked_months"],
+  "exposure_gap_max_percentage_points": 2,
+  "drawdown_max_percent": 20,
+  "synthetic_drawdown_quantile": 0.95,
+  "history_december_pairs": {
+    "36": [["2015-12-31", "2018-12-31"], ["2018-12-31", "2021-12-31"]],
+    "48": [["2015-12-31", "2019-12-31"], ["2017-12-29", "2021-12-31"]],
+    "60": [["2015-12-31", "2020-12-31"], ["2016-12-30", "2021-12-31"]]
+  },
+  "rules": [
+    "One goal for all horizons; deposits settle at month-end, after returns.",
+    "The weighted score is the mixture of the goal indicator and capped terminal wealth divided by the goal. Absorbing collateral failure has score zero.",
+    "The two robust component evaluations reoptimize refusal actions separately while holding portfolio actions fixed.",
+    "Pair the same simulated market path and two uniformly sampled blocked months (without replacement) across policies. A blocked month with no requested change consumes no failure budget.",
+    "Secondary exposure-matched comparison: in each synthetic execution regime calibrate a start-of-path mixture of the higher-exposure policy and the cash-only control to match the lower exposure. Use the separate calibration sample and evaluate the frozen mixture on the independent seed; no such matching is estimated on the six historical windows.",
+    "Pass the comparability gate only when the absolute mean exposure difference is at most 2 percentage points and each policy is within the 20 percent drawdown limit. The synthetic measure is the 95th percentile of monthly maximum drawdown. The historical measure is the actual daily maximum drawdown per book.",
+    "Primary outcome is the paired difference in unconditional mean terminal shortfall, measured as max(goal minus real terminal value, zero). Also report goal probability, exposure and drawdown. A probability cost is reported explicitly.",
+    "History is a descriptive cross-check; the 48- and 60-month windows overlap, and closes only support conditional execution. Do not use the 2022–2025 reserve."
+  ]
+}

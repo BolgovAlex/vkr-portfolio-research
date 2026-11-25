@@ -84,11 +84,13 @@ def grouped_values(game, values, pretrade_size, information, regime, *, certain,
 
 
 def solve(game, months, goal_dollars, budget, information, policy=None, save_policy=False, *, certain=False,
-          all_budget_actions=False, deposit_at_end=False, grid_initial_wealth=None):
-    """Решает точную конечную модель. policy — фиксированная заявка или таблица решений."""
+          all_budget_actions=False, deposit_at_end=False, grid_initial_wealth=None, goal_weight=1.0):
+    """Оптимизирует индикатор цели и долю ее покрытия с весами goal_weight и 1 - goal_weight."""
     if months < 1 or not 0 <= budget <= months or goal_dollars % game.quantum:
         raise ValueError('Неверный срок, бюджет отказов или денежная сетка')
     goal = goal_dollars // game.quantum
+    if not 0.0 <= goal_weight <= 1.0 or (goal_weight != 1.0 and (certain or goal <= 0)):
+        raise ValueError('Доля покрытия требует положительной цели и вероятностного расчета')
     assert game.deposit >= 0
     deposit_before = 0 if deposit_at_end else game.deposit
     deposit_after = game.deposit - deposit_before
@@ -100,7 +102,13 @@ def solve(game, months, goal_dollars, budget, information, policy=None, save_pol
     shape = (n_regimes, budget + 1, game.levels)
     n_terminal = initial_grid + months * width_increment + 1
     terminal_wealth = np.arange(n_terminal)[None, :]
-    terminal = (terminal_wealth >= goal) & (terminal_wealth >= np.arange(game.levels)[:, None] * game.collateral)
+    solvent = terminal_wealth >= np.arange(game.levels)[:, None] * game.collateral
+    reached = terminal_wealth >= goal
+    if goal_weight == 1.0:
+        terminal = reached & solvent
+    else:
+        coverage = np.minimum(terminal_wealth / goal, 1.)
+        terminal = solvent * (goal_weight * reached + (1. - goal_weight) * coverage)
     dtype = bool if certain else float
     merge = np.logical_and if certain else np.add
     values = np.broadcast_to(terminal.astype(dtype), (*shape, n_terminal))
@@ -151,7 +159,7 @@ def solve(game, months, goal_dollars, budget, information, policy=None, save_pol
                         choices[regime, :, held][better[:choice_count]] = new
                     np.copyto(best, possible, where=better)
                 if choices is not None:
-                    # При нулевой вероятности допустимым действием остается удержание
+                    # При нулевой оценке допустимым действием остается удержание
                     choices[regime, :, held][best[:choice_count] == 0.] = held
         if schedule is not None:
             schedule[month] = choices if all_budget_actions else choices[:, 0]
