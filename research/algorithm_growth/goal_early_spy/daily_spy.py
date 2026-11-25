@@ -52,6 +52,7 @@ class Signal:
     prior_price: D | None
     cpi_factor: D
     prior_misses: int
+    watermark_ratio: D = D(1)
 
 
 def make_chooser(game, actions, budget):
@@ -80,7 +81,17 @@ def make_chooser(game, actions, budget):
 
 
 def calendar_settlement(day):
+    if day < '1995-06-07':
+        return 5
     return 3 if day < '2017-09-05' else 2
+
+
+def stock_order(target, mark, units, valuation, available, fee_rate):
+    weights = {'SPY': min(target, valuation) / valuation}
+    args = (weights, {'SPY': mark}, {'SPY': units}, valuation, available, fee_rate, BAND)
+    suggestion = nominal_orders(*args)
+    assert tuple(suggestion) == independent_orders(*args)
+    return suggestion
 
 
 def simulate(tape, choose, *, share_of_funding=None, fee_rate=FEE, unavailable_sessions=frozenset(), goal=GOAL, evaluate_real=True):
@@ -182,22 +193,22 @@ def simulate(tape, choose, *, share_of_funding=None, fee_rate=FEE, unavailable_s
         dividends_due = sum((right['net'] for right in rights.values()), ZERO)
         nav = cash + credit + equity + dividends_due - liabilities
         assert nav > 0
+        index *= (nav - contribution) / previous_nav
+        peak = max(peak, index)
+        drawdown = max(drawdown, 1 - index / peak)
 
         if month is not None and day != final:
             assert datetime.fromisoformat(quote['known_close_at_utc']).date().isoformat() == day
             state = Signal(day, month, nav, equity, max(ZERO, cash - reserve - liabilities), p,
-                           previous_signal_price, tape.known_cpi[day] / base_cpi, misses)
+                           previous_signal_price, tape.known_cpi[day] / base_cpi, misses, index / peak)
             if share_of_funding is not None:
                 target_value, decision = nav - reserve, {'funding_fraction': share_of_funding}
                 allocation_nav = target_value
             else:
                 target_value, decision = choose(state)
                 allocation_nav = nav
-            weights = {'SPY': min(target_value, allocation_nav) / allocation_nav}
-            args = (weights, {'SPY': p}, {'SPY': units}, allocation_nav, state.settled, fee_rate, BAND)
-            suggested = [] if decision.get('keep_current_lots') else nominal_orders(*args)
-            if not decision.get('keep_current_lots'):
-                assert tuple(suggested) == independent_orders(*args)
+            suggested = [] if decision.get('keep_current_lots') else stock_order(
+                target_value, p, units, allocation_nav, state.settled, fee_rate)
             entry = {'signal': day, 'execution': chronology[i + 1], 'signal_price': p, 'deposited': contribution,
                      'available_before_order_usd': state.settled, 'nav_at_signal': nav, 'equity_at_signal': equity,
                      'target_notional_usd': target_value, 'prior_misses': misses, **decision}
@@ -209,9 +220,6 @@ def simulate(tape, choose, *, share_of_funding=None, fee_rate=FEE, unavailable_s
                 entry.update(shares=ZERO, status='no_executable_order')
             orders.append(entry)
             previous_signal_price = p
-        index *= (nav - contribution) / previous_nav
-        peak = max(peak, index)
-        drawdown = max(drawdown, 1 - index / peak)
         daily.append({'date': day, 'deposit': contribution, 'nav_usd': nav, 'equity_usd': equity, 'shares': units,
                       'cash': cash, 'sales_receivable': credit, 'dividend_receivable': dividends_due,
                       'tax_payable': liabilities, 'unit_index': index})

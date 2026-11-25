@@ -1,0 +1,30 @@
+{
+  "id": "spy-protected-drawdown-and-new-1995-1999-window",
+  "initial_real_usd": 100000,
+  "goal_real_usd": 175000,
+  "reference_monthly_deposit_usd": 1000,
+  "months": 60,
+  "fee_per_side": 0.001,
+  "max_drawdown_fraction": 0.20,
+  "lower_stock_gross_return": 0.85,
+  "upper_stock_gross_return": 1.15,
+  "miss_budget": 2,
+  "calibration_first_return": "1993-02",
+  "calibration_last_return": "1994-11",
+  "calibration_block_months": 3,
+  "calibration_paths": 4096,
+  "calibration_seed": 362811,
+  "test_first_close": "1994-12-30",
+  "test_last_close": "1999-12-31",
+  "max_exposure_gap_pp": 2,
+  "max_drawdown_gap_pp": 1,
+  "max_yearly_exposure_gap_pp": 5,
+  "rules": [
+    "Use the unchanged probability table with an online hard order-admissibility mask. Both dynamic and calendar requests use the same mask. Try the original quota first, then the closest admissible quota, ties to the lower quota. Allow a final explicit all-cash attempt. If no action is admissible, try liquidation and flag the failure rather than asserting protection.",
+    "Watermark is the wealth index net of external cash flows. The 20 percent drawdown limit is enforced before order placement in the declared bounded monthly model. For every fill or allowed block, require the mark to maintain the drawdown floor and leave the cash liquidation reserve for remaining refusals, at both endpoints of the stock return interval. Extra blocks, trading lag, taxes, intramonth paths and shocks outside that model are reported separately from the guarantee.",
+    "Choose the calendar only from the frozen family of 289 declining schedules. Simulate full execution with the refusal reserve intact on common three-month blocks resampled from early SPY data. End calibration returns at November 1994 to avoid the December CPI publication after the test start. Annual exposure RMS, risk distance and calendar order select a schedule without any target outcome in calibration.",
+    "The new historical book starts at the final December 1994 closing mark and ends in December 1999. Do not use the 1995-1999 outcomes to select the calendar, model cap or thresholds. Previous historical windows starting at December 1999 or later and the reserved 2022-2025 outcomes are excluded from calibration and test.",
+    "In the historical test use raw nominal marks, prior-day CPI archive, integer shares, FIFO and modeled taxes, a 5 percent conditional next close filter and trading-session settlement T+5 before 1995-06-07 and T+3 thereafter. Observe daily breaches and separately include an unguarded dynamic control to measure protection costs.",
+    "Report exposure and observed daily drawdown differences against the predeclared thresholds. Do not infer an empirical probability or p95 from the single new test. The 22 early market months and common scenario sampling limit economic conclusions."
+  ]
+}
