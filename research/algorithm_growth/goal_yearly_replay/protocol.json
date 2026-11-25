@@ -1,0 +1,20 @@
+{
+  "id": "frozen-yearly-spy-profile-seven-post-calibration-windows",
+  "frozen_calibration_sha256": "d37a03cc4c30ee53f81fdbec84c2462712dbb9e1256c3d4a298c90b6c4d8711a",
+  "fixed_profile_pct": [36, 32, 31, 28, 24],
+  "profile_half_width_pp": 1.5,
+  "drawdown_cap_pct": 20,
+  "exposure_gap_limit_pp": 2,
+  "yearly_gap_limit_pp": 5,
+  "drawdown_gap_limit_pp": 1,
+  "months": 60,
+  "opening_years": [2010, 2011, 2012, 2013, 2014, 2015, 2016],
+  "reference_non_overlapping_opening_years": [2010, 2015],
+  "rules": [
+    "Reuse the exact previously published probability policy, centres, band, pre-trade drawdown guard and risk gates. Verify the calibration receipt and source digests. Do not refit, rescale or choose rules from these outcomes.",
+    "Evaluate all seven December-to-December five-year windows after the 2010 fitting cutoff and through the end of 2021. Each starts with 100000 USD and no held shares. Cash flows and books are independent across windows; source returns can overlap. Show the previously evaluated 2011–2015 window and its predeclared non-overlapping companion 2016–2020 separately.",
+    "Use the same whole-share SPY ledger, causal CPI for contributions, actual CPI for real evaluation, modeled withholding and FIFO taxes, positive-volume next-close limit filter, and settlement T+3 or T+2 after the applicable rule change.",
+    "Rerun and compare with the published 2011–2015 numbers as a regression check. For every window report realized mean and annual SPY exposure gaps, daily flow-neutral drawdown gaps, both caps, signed real terminal and conditional exit differences, goal shortfalls, and guard statistics. Report both all windows and the subset passing every fixed risk gate.",
+    "Pair comparisons are descriptive and expressed in each window's opening purchasing power. Cross-window difference summaries normalize to initial wealth. Do not infer a probability, independent sample size, p-value or confidence interval from the overlapping windows. Never access reserved outcomes."
+  ]
+}

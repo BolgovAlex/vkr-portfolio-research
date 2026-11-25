@@ -1,0 +1,1144 @@
+{
+  "protocol_sha256": "dd4155bf50e3b6c8f1aafe9c584edc125b82973cb7f599a652b25b22d54f3132",
+  "replay_source_sha256": "1cbfd3d935aa01b6a4ec17fede41da1f4db1ce9fb3ccbb0d907a41e243e69622",
+  "frozen_calibration_sha256": "d37a03cc4c30ee53f81fdbec84c2462712dbb9e1256c3d4a298c90b6c4d8711a",
+  "reproduced_original_holdout_sha256": "3b0d5b7a7b3fbc1c91e51e56c3b7c09440ffb3785e6091eb5e5dccfa30256f22",
+  "first_close": "2010-12-31",
+  "last_close": "2021-12-31",
+  "input_sha256": {
+    "early_2011_2015/prices.csv": "2c2e9c580ae2baac999ae74e9c1757f21726910eb0e307e5fd1a78e7380c6d00",
+    "early_2011_2015/dividends.csv": "e1171863dcbcdf1163f83dd50ab0f3303de64362a25bf0132dd681d03bf283eb",
+    "middle_2016_2018/prices.csv": "8ef3b24bad5122f3d65018487d789885bcd6b8e20a20a7041ff6e1c2eedeba6c",
+    "middle_2016_2018/dividends.csv": "f18657bdfd88930f0d3bbb788d7a2adbbfe35c93607975a2b2bcf78de630365e",
+    "late_2019_2021/prices.csv": "114cb7ef700fbf48a8ea19b02ed714a61dce886c7ac1cd24fdfe8240e524e49c",
+    "late_2019_2021/dividends.csv": "1b363305fd431625c11bd28b4a73699386b5959a3a2108bbc8951a61a10e65f7",
+    "early_2011_2015/cpi_as_of.csv": "6d11afb5f932ff3c06581e887c937b614731e15db665be4e29ee41764db56898",
+    "early_2011_2015/cpi_actual.csv": "eb45f31c44b24582599110e392cb331bfab20b4554f23dc1bb727cb019b7dee6",
+    "middle_2016_2018/cpi_as_of.csv": "9dbb3f1a17eeb912e59c6d9f14149cf1ee5e9fe46406a85aee3a0dc42364e96d",
+    "middle_2016_2018/cpi_actual.csv": "ef445a3ca4cf5af0781950868fae21c11ecfd575ddc9f44d270788982d308f5e",
+    "late_2019_2021/cpi_asof.json": "4f94ff40d49dc13873c8dfaa210545fb5036b558c3c0440ad2831afde3d39710",
+    "late_2019_2021/cpi_actual.csv": "4f422b03a751b2d73f16bcbeb26a5f9c0bc42cd2be02b40d14107ed53248aa8f"
+  },
+  "shared_profile_pct": [
+    36,
+    32,
+    31,
+    28,
+    24
+  ],
+  "windows": [
+    {
+      "test_first_close": "2010-12-31",
+      "test_last_close": "2015-12-31",
+      "daily_closes": 1259,
+      "centres": [
+        "0.36",
+        "0.32",
+        "0.31",
+        "0.28",
+        "0.24"
+      ],
+      "test_match": {
+        "calendar_minus_dynamic_exposure_pp": "-0.6331467093379909009217668250409783056893",
+        "calendar_minus_dynamic_drawdown_pp": "-0.03273205792089423490628292497586129528570",
+        "calendar_minus_dynamic_yearly_exposure_pp": [
+          "-0.9410452278194627305049172578069099142973",
+          "-1.2127802723586828254614789306599416181345",
+          "-1.4429648262909828246234404872551434142694",
+          "-0.2887383548647302284912001565524709644316",
+          "0.7151948682707240098329986427392651500391"
+        ],
+        "max_yearly_gap_pp": "1.4429648262909828246234404872551434142694",
+        "yearly_rms_gap_pp": "1.00333674675135075457903222407045896884868",
+        "risk_distance": "0.352389403327710641146546501411290174984345",
+        "passes_risk_gate": true,
+        "passes_yearly_gate": true
+      },
+      "test_comparable": true,
+      "calibration_comparable": true,
+      "results": {
+        "dynamic": {
+          "mean_stock_pct": "30.8931209924129133337328942901661949798231",
+          "daily_drawdown_pct": "7.04778806655421282293093002822580349968690",
+          "yearly_stock_pct": [
+            "36.7028648165577512944266782288444871337114",
+            "33.3149852162592333176340267750896084438464",
+            "32.7807639075500444582363988432956255915495",
+            "28.3257429387617072428594934861264470497729",
+            "23.3604692275695313077610577086249925013860"
+          ],
+          "nominal_contributions_usd": "63607.79",
+          "real_contributions_usd": "60027.2310185108971389835532395081600934665",
+          "real_terminal_usd": "174602.885296543742099143853715252087517176",
+          "real_shortfall_usd": "397.114703456257900856146284747912482824",
+          "real_conditional_exit_usd": "173474.544491410880456611351865553324172920",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "120.49722",
+          "filled_purchases": 23,
+          "filled_sales": 30,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "210.08277000",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 56,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2011",
+                "sessions": 252,
+                "outside_sessions": 105
+              },
+              {
+                "year": "2012",
+                "sessions": 250,
+                "outside_sessions": 133
+              },
+              {
+                "year": "2013",
+                "sessions": 252,
+                "outside_sessions": 189
+              },
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 121
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 112
+              }
+            ]
+          }
+        },
+        "calendar": {
+          "mean_stock_pct": "30.2599742830749224328111274651252166741338",
+          "daily_drawdown_pct": "7.01505600863331858802464710324994220440120",
+          "yearly_stock_pct": [
+            "35.7618195887382885639217609710375772194141",
+            "32.1022049439005504921725478444296668257119",
+            "31.3377990812590616336129583560404821772801",
+            "28.0370045838969770143682933295739760853413",
+            "24.0756640958402553175940563513642576514251"
+          ],
+          "nominal_contributions_usd": "63607.79",
+          "real_contributions_usd": "60027.2310185108971389835532395081600934665",
+          "real_terminal_usd": "173926.089352369546136772011415283796638833",
+          "real_shortfall_usd": "1073.910647630453863227988584716203361167",
+          "real_conditional_exit_usd": "172368.657508470406510939646971778881724976",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "97.24614",
+          "filled_purchases": 23,
+          "filled_sales": 32,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "222.44058000",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 0,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2011",
+                "sessions": 252,
+                "outside_sessions": 35
+              },
+              {
+                "year": "2012",
+                "sessions": 250,
+                "outside_sessions": 2
+              },
+              {
+                "year": "2013",
+                "sessions": 252,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 4
+              }
+            ]
+          }
+        }
+      },
+      "different_submitted_quantity_signals": 31,
+      "dynamic_minus_calendar_real_terminal_usd": "676.795944174195962371842299968290878343",
+      "dynamic_minus_calendar_shortfall_reduction_usd": "676.795944174195962371842299968290878343",
+      "dynamic_minus_calendar_conditional_exit_usd": "1105.886982940473945671704893774442447944",
+      "non_overlapping_reference": true
+    },
+    {
+      "test_first_close": "2011-12-30",
+      "test_last_close": "2016-12-30",
+      "daily_closes": 1259,
+      "centres": [
+        "0.36",
+        "0.32",
+        "0.31",
+        "0.28",
+        "0.24"
+      ],
+      "test_match": {
+        "calendar_minus_dynamic_exposure_pp": "0.4401243937852743096485448184118174988383",
+        "calendar_minus_dynamic_drawdown_pp": "-0.02076046905343089750224960533270665593990",
+        "calendar_minus_dynamic_yearly_exposure_pp": [
+          "-1.1701815722095592680310708144017051031595",
+          "-0.9784397830495576110089334695844055122250",
+          "1.4307531086325760933557916367449761280861",
+          "1.4433401918182130145098618704326589211592",
+          "1.4623698176553752434037445860674557380806"
+        ],
+        "max_yearly_gap_pp": "1.4623698176553752434037445860674557380806",
+        "yearly_rms_gap_pp": "1.31114302589472921333567919786722738396539",
+        "risk_distance": "0.22006219689263715482427240920590874941915",
+        "passes_risk_gate": true,
+        "passes_yearly_gate": true
+      },
+      "test_comparable": true,
+      "calibration_comparable": true,
+      "results": {
+        "dynamic": {
+          "mean_stock_pct": "29.8733135092180089352303454756415788096048",
+          "daily_drawdown_pct": "3.64641609234354293529613977838982560225060",
+          "yearly_stock_pct": [
+            "37.3094950406380347826627033130524025049980",
+            "33.3225574347210329164202359305194431422433",
+            "29.585911881246614294170513576245929199955",
+            "26.6323811164878410370016210236186791579814",
+            "22.5752393867379504224635770096715259451934"
+          ],
+          "nominal_contributions_usd": "62326.02",
+          "real_contributions_usd": "59785.1753033189900848236596303787329661282",
+          "real_terminal_usd": "176539.705738561393684350044733092547798138",
+          "real_shortfall_usd": "0",
+          "real_conditional_exit_usd": "174974.019057524758938334603532257530070579",
+          "goal_met_at_mark": true,
+          "nominal_fees_usd": "99.18269",
+          "filled_purchases": 25,
+          "filled_sales": 31,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "216.88137600",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 60,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2012",
+                "sessions": 250,
+                "outside_sessions": 123
+              },
+              {
+                "year": "2013",
+                "sessions": 252,
+                "outside_sessions": 172
+              },
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 88
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 99
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 109
+              }
+            ]
+          }
+        },
+        "calendar": {
+          "mean_stock_pct": "30.3134379030032832448788902940533963084431",
+          "daily_drawdown_pct": "3.62565562329011203779389017305711894631070",
+          "yearly_stock_pct": [
+            "36.1393134684284755146316324986506974018385",
+            "32.3441176516714753054113024609350376300183",
+            "31.0166649898791903875263052129909053280411",
+            "28.0757213083060540515114828940513380791406",
+            "24.0376092043933256658673215957389816832740"
+          ],
+          "nominal_contributions_usd": "62326.02",
+          "real_contributions_usd": "59785.1753033189900848236596303787329661282",
+          "real_terminal_usd": "176936.198607041094801020577222571987143378",
+          "real_shortfall_usd": "0",
+          "real_conditional_exit_usd": "175205.269554449935385532986513800987441598",
+          "goal_met_at_mark": true,
+          "nominal_fees_usd": "92.18061",
+          "filled_purchases": 26,
+          "filled_sales": 32,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "231.56605250",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 0,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2012",
+                "sessions": 250,
+                "outside_sessions": 4
+              },
+              {
+                "year": "2013",
+                "sessions": 252,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 9
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 2
+              }
+            ]
+          }
+        }
+      },
+      "different_submitted_quantity_signals": 22,
+      "dynamic_minus_calendar_real_terminal_usd": "-396.492868479701116670532489479439345240",
+      "dynamic_minus_calendar_shortfall_reduction_usd": "0",
+      "dynamic_minus_calendar_conditional_exit_usd": "-231.250496925176447198382981543457371019",
+      "non_overlapping_reference": false
+    },
+    {
+      "test_first_close": "2012-12-31",
+      "test_last_close": "2017-12-29",
+      "daily_closes": 1260,
+      "centres": [
+        "0.36",
+        "0.32",
+        "0.31",
+        "0.28",
+        "0.24"
+      ],
+      "test_match": {
+        "calendar_minus_dynamic_exposure_pp": "0.4832766806923863156203167353553253273988",
+        "calendar_minus_dynamic_drawdown_pp": "0.07984251348535439024596546625719886414840",
+        "calendar_minus_dynamic_yearly_exposure_pp": [
+          "-1.4378166814697801814306104778520078125825",
+          "-0.2277643870807673638783867900283043653965",
+          "1.1961261305465205149832402761698192158182",
+          "1.4352689244791989138532378142963977870495",
+          "1.4544231729082512219802932371342891287724"
+        ],
+        "max_yearly_gap_pp": "1.4544231729082512219802932371342891287724",
+        "yearly_rms_gap_pp": "1.24300078818795782893027111338183373516224",
+        "risk_distance": "0.2416383403461931578101583676776626636994",
+        "passes_risk_gate": true,
+        "passes_yearly_gate": true
+      },
+      "test_comparable": true,
+      "calibration_comparable": true,
+      "results": {
+        "dynamic": {
+          "mean_stock_pct": "29.8582914055573336726160260655172342329400",
+          "daily_drawdown_pct": "3.90186050063851740922938379354291964612130",
+          "yearly_stock_pct": [
+            "37.8189424704534743029975013303310569024514",
+            "32.2677620913829534258089849028613780500183",
+            "29.8979712482320017400593593108425511562365",
+            "26.5806383015863881527114585725069404162669",
+            "22.6977279819110320844067576857276191831807"
+          ],
+          "nominal_contributions_usd": "62049.85",
+          "real_contributions_usd": "59768.0225856484556320240721117582162445136",
+          "real_terminal_usd": "177322.139952755109644497087504664860216450",
+          "real_shortfall_usd": "0",
+          "real_conditional_exit_usd": "175478.818767873935803410621278252827310931",
+          "goal_met_at_mark": true,
+          "nominal_fees_usd": "96.25677",
+          "filled_purchases": 18,
+          "filled_sales": 27,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "184.92992105",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 49,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2013",
+                "sessions": 252,
+                "outside_sessions": 183
+              },
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 8
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 123
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 106
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 36
+              }
+            ]
+          }
+        },
+        "calendar": {
+          "mean_stock_pct": "30.3415680862497199882363428008725595603388",
+          "daily_drawdown_pct": "3.98170301412387179947534925980011851026970",
+          "yearly_stock_pct": [
+            "36.3811257889836941215668908524790490898689",
+            "32.0399977043021860619305981128330736846218",
+            "31.0940973787785222550425995870123703720547",
+            "28.0159072260655870665646963868033382033164",
+            "24.1521511548192833063870509228619083119531"
+          ],
+          "nominal_contributions_usd": "62049.85",
+          "real_contributions_usd": "59768.0225856484556320240721117582162445136",
+          "real_terminal_usd": "177535.993645128993525985299605717901705311",
+          "real_shortfall_usd": "0",
+          "real_conditional_exit_usd": "175524.169451750503804903376547516671804774",
+          "goal_met_at_mark": true,
+          "nominal_fees_usd": "90.26197",
+          "filled_purchases": 23,
+          "filled_sales": 32,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "197.56488460",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 0,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2013",
+                "sessions": 252,
+                "outside_sessions": 4
+              },
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 11
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 8
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 0
+              }
+            ]
+          }
+        }
+      },
+      "different_submitted_quantity_signals": 30,
+      "dynamic_minus_calendar_real_terminal_usd": "-213.853692373883881488212101053041488861",
+      "dynamic_minus_calendar_shortfall_reduction_usd": "0",
+      "dynamic_minus_calendar_conditional_exit_usd": "-45.350683876568001492755269263844493843",
+      "non_overlapping_reference": false
+    },
+    {
+      "test_first_close": "2013-12-31",
+      "test_last_close": "2018-12-31",
+      "daily_closes": 1259,
+      "centres": [
+        "0.36",
+        "0.32",
+        "0.31",
+        "0.28",
+        "0.24"
+      ],
+      "test_match": {
+        "calendar_minus_dynamic_exposure_pp": "-1.2835998008500401245591191406247633411287",
+        "calendar_minus_dynamic_drawdown_pp": "-0.10786074661172410599370975138096023504520",
+        "calendar_minus_dynamic_yearly_exposure_pp": [
+          "-1.4119539736047972384508059892947016429419",
+          "-1.1720735824838802150306150554598259162013",
+          "-1.4198720755864796123570745630548456678463",
+          "-1.4164287839466228617654330773740558544020",
+          "-0.9970606275562093936292720450880566154639"
+        ],
+        "max_yearly_gap_pp": "1.4198720755864796123570745630548456678463",
+        "yearly_rms_gap_pp": "1.29489826723032742014941127725515425054883",
+        "risk_distance": "0.64179990042502006227955957031238167056435",
+        "passes_risk_gate": true,
+        "passes_yearly_gate": true
+      },
+      "test_comparable": true,
+      "calibration_comparable": true,
+      "results": {
+        "dynamic": {
+          "mean_stock_pct": "31.5304560107617012152019023580050786375126",
+          "daily_drawdown_pct": "4.93672659100939511178890873808317241837090",
+          "yearly_stock_pct": [
+            "37.3943012295651586917504188516552404556499",
+            "33.2432513849038129947573754557895345717425",
+            "32.4457690681172974681870839753445167036369",
+            "29.5814694742637309046602109527818452536844",
+            "24.9536564122959515723951031472479850641238"
+          ],
+          "nominal_contributions_usd": "62220.67",
+          "real_contributions_usd": "59920.2420606324417738289116651346117208464",
+          "real_terminal_usd": "167017.345146310197704919337825842942607062",
+          "real_shortfall_usd": "7982.654853689802295080662174157057392938",
+          "real_conditional_exit_usd": "166166.898517061059255750637854103561235984",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "100.84311",
+          "filled_purchases": 25,
+          "filled_sales": 28,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "196.43845865",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 58,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 100
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 119
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 119
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 159
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 149
+              }
+            ]
+          }
+        },
+        "calendar": {
+          "mean_stock_pct": "30.2468562099116610906427832173803152963839",
+          "daily_drawdown_pct": "4.82886584439767100579519898670221218332570",
+          "yearly_stock_pct": [
+            "35.9823472559603614532996128623605388127080",
+            "32.0711778024199327797267604003297086555412",
+            "31.0258969925308178558300094122896710357906",
+            "28.1650406903171080428947778754077893992824",
+            "23.9565957847397421787658311021599284486599"
+          ],
+          "nominal_contributions_usd": "62220.67",
+          "real_contributions_usd": "59920.2420606324417738289116651346117208464",
+          "real_terminal_usd": "166093.057601227857606285798442083643470404",
+          "real_shortfall_usd": "8906.942398772142393714201557916356529596",
+          "real_conditional_exit_usd": "165151.702361623379293325319524107103764235",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "87.49368",
+          "filled_purchases": 29,
+          "filled_sales": 28,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "193.99822935",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 0,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2014",
+                "sessions": 252,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 11
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 8
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 12
+              }
+            ]
+          }
+        }
+      },
+      "different_submitted_quantity_signals": 26,
+      "dynamic_minus_calendar_real_terminal_usd": "924.287545082340098633539383759299136658",
+      "dynamic_minus_calendar_shortfall_reduction_usd": "924.287545082340098633539383759299136658",
+      "dynamic_minus_calendar_conditional_exit_usd": "1015.196155437679962425318329996457471749",
+      "non_overlapping_reference": false
+    },
+    {
+      "test_first_close": "2014-12-31",
+      "test_last_close": "2019-12-31",
+      "daily_closes": 1259,
+      "centres": [
+        "0.36",
+        "0.32",
+        "0.31",
+        "0.28",
+        "0.24"
+      ],
+      "test_match": {
+        "calendar_minus_dynamic_exposure_pp": "-1.3610942575308523055465920106229870310431",
+        "calendar_minus_dynamic_drawdown_pp": "-0.33452294751229858574809971582139452784280",
+        "calendar_minus_dynamic_yearly_exposure_pp": [
+          "-1.1469133573166431380278167456037236014421",
+          "-1.4499384175536854540189961913942360831217",
+          "-1.4389551810465508993939019665716894497158",
+          "-1.2928005189866328900752596798436835657429",
+          "-1.4769017777704772381946679205951318161213"
+        ],
+        "max_yearly_gap_pp": "1.4769017777704772381946679205951318161213",
+        "yearly_rms_gap_pp": "1.36681350008139991352882541110653906906440",
+        "risk_distance": "0.68054712876542615277329600531149351552155",
+        "passes_risk_gate": true,
+        "passes_yearly_gate": true
+      },
+      "test_comparable": true,
+      "calibration_comparable": true,
+      "results": {
+        "dynamic": {
+          "mean_stock_pct": "31.6384880144584382516302494832333001771890",
+          "daily_drawdown_pct": "5.94071938280408417181413893425830247366490",
+          "yearly_stock_pct": [
+            "37.2317460227302496725180680573994844702041",
+            "33.4755003470337514771346952073042411951084",
+            "32.5837158041711517019728911440940514096951",
+            "29.2267664034780035118444621283663589702729",
+            "25.6688920749533693340087374437086894836252"
+          ],
+          "nominal_contributions_usd": "62353.27",
+          "real_contributions_usd": "59570.5965392673607211597908770625207703805",
+          "real_terminal_usd": "169653.620960421089293080233797971779246149",
+          "real_shortfall_usd": "5346.379039578910706919766202028220753851",
+          "real_conditional_exit_usd": "167839.846543942323347887334905476818666480",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "92.78311",
+          "filled_purchases": 25,
+          "filled_sales": 30,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "197.50499360",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 59,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 121
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 124
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 161
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 122
+              },
+              {
+                "year": "2019",
+                "sessions": 252,
+                "outside_sessions": 171
+              }
+            ]
+          }
+        },
+        "calendar": {
+          "mean_stock_pct": "30.2773937569275859460836574726103131461459",
+          "daily_drawdown_pct": "5.60619643529178558606603921843690794582210",
+          "yearly_stock_pct": [
+            "36.0848326654136065344902513117957608687620",
+            "32.0255619294800660231156990159100051119867",
+            "31.1447606231246008025789891775223619599793",
+            "27.9339658844913706217692024485226754045300",
+            "24.1919902971828920958140695231135576675039"
+          ],
+          "nominal_contributions_usd": "62353.27",
+          "real_contributions_usd": "59570.5965392673607211597908770625207703805",
+          "real_terminal_usd": "168574.796620199644321993664728727419894620",
+          "real_shortfall_usd": "6425.203379800355678006335271272580105380",
+          "real_conditional_exit_usd": "166867.669292298969545557138076225610373034",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "86.90722",
+          "filled_purchases": 25,
+          "filled_sales": 28,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "185.49455480",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 0,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2015",
+                "sessions": 252,
+                "outside_sessions": 11
+              },
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 8
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 17
+              },
+              {
+                "year": "2019",
+                "sessions": 252,
+                "outside_sessions": 0
+              }
+            ]
+          }
+        }
+      },
+      "different_submitted_quantity_signals": 31,
+      "dynamic_minus_calendar_real_terminal_usd": "1078.824340221444971086569069244359351529",
+      "dynamic_minus_calendar_shortfall_reduction_usd": "1078.824340221444971086569069244359351529",
+      "dynamic_minus_calendar_conditional_exit_usd": "972.177251643353802330196829251208293446",
+      "non_overlapping_reference": false
+    },
+    {
+      "test_first_close": "2015-12-31",
+      "test_last_close": "2020-12-31",
+      "daily_closes": 1260,
+      "centres": [
+        "0.36",
+        "0.32",
+        "0.31",
+        "0.28",
+        "0.24"
+      ],
+      "test_match": {
+        "calendar_minus_dynamic_exposure_pp": "-0.9769126353406537249875302873867772683124",
+        "calendar_minus_dynamic_drawdown_pp": "-0.48283853406789744768738376416920044642610",
+        "calendar_minus_dynamic_yearly_exposure_pp": [
+          "-1.3884807049619249123818205463575332890319",
+          "-1.3980290076981834121281437703269937442067",
+          "-0.2537226005570037922000354510187746753686",
+          "-0.9494123215504697751261266421862580587304",
+          "-0.8940486622162355344700591136329220863877"
+        ],
+        "max_yearly_gap_pp": "1.3980290076981834121281437703269937442067",
+        "yearly_rms_gap_pp": "1.06277426570020345885786359496639853118378",
+        "risk_distance": "0.4884563176703268624937651436933886341562",
+        "passes_risk_gate": true,
+        "passes_yearly_gate": true
+      },
+      "test_comparable": true,
+      "calibration_comparable": true,
+      "results": {
+        "dynamic": {
+          "mean_stock_pct": "31.2869071258971073737168970466376250845732",
+          "daily_drawdown_pct": "9.32248537602786420472167493942332484174620",
+          "yearly_stock_pct": [
+            "37.4069348288620090623457887046669668165529",
+            "33.5465423096988360496582635936456647729314",
+            "31.1860032241996689577959305699504691297034",
+            "29.1976765382959583890431920728571770495741",
+            "25.1303758022613661220891205166721585677996"
+          ],
+          "nominal_contributions_usd": "63136.36",
+          "real_contributions_usd": "59699.3419195021933029275949871978014900440",
+          "real_terminal_usd": "176028.545908567577762079900489108317912728",
+          "real_shortfall_usd": "0",
+          "real_conditional_exit_usd": "174719.915168088374463478120656956164530817",
+          "goal_met_at_mark": true,
+          "nominal_fees_usd": "139.80316",
+          "filled_purchases": 25,
+          "filled_sales": 30,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "161.16000000",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 59,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 109
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 150
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 163
+              },
+              {
+                "year": "2019",
+                "sessions": 252,
+                "outside_sessions": 135
+              },
+              {
+                "year": "2020",
+                "sessions": 253,
+                "outside_sessions": 189
+              }
+            ]
+          }
+        },
+        "calendar": {
+          "mean_stock_pct": "30.3099944905564536487293667592508478162608",
+          "daily_drawdown_pct": "8.83964684195996675703429117525412439532010",
+          "yearly_stock_pct": [
+            "36.0184541239000841499639681583094335275210",
+            "32.1485133020006526375301198233186710287247",
+            "30.9322806236426651655958951189316944543348",
+            "28.2482642167454886139170654306709189908437",
+            "24.2363271400451305876190614030392364814119"
+          ],
+          "nominal_contributions_usd": "63136.36",
+          "real_contributions_usd": "59699.3419195021933029275949871978014900440",
+          "real_terminal_usd": "175581.610858434330297841627187358431167794",
+          "real_shortfall_usd": "0",
+          "real_conditional_exit_usd": "173620.872553140404608521387931233059729570",
+          "goal_met_at_mark": true,
+          "nominal_fees_usd": "102.33098",
+          "filled_purchases": 24,
+          "filled_sales": 31,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "170.56100000",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 0,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2016",
+                "sessions": 252,
+                "outside_sessions": 11
+              },
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 18
+              },
+              {
+                "year": "2019",
+                "sessions": 252,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2020",
+                "sessions": 253,
+                "outside_sessions": 35
+              }
+            ]
+          }
+        }
+      },
+      "different_submitted_quantity_signals": 29,
+      "dynamic_minus_calendar_real_terminal_usd": "446.935050133247464238273301749886744934",
+      "dynamic_minus_calendar_shortfall_reduction_usd": "0",
+      "dynamic_minus_calendar_conditional_exit_usd": "1099.042614947969854956732725723104801247",
+      "non_overlapping_reference": true
+    },
+    {
+      "test_first_close": "2016-12-30",
+      "test_last_close": "2021-12-31",
+      "daily_closes": 1260,
+      "centres": [
+        "0.36",
+        "0.32",
+        "0.31",
+        "0.28",
+        "0.24"
+      ],
+      "test_match": {
+        "calendar_minus_dynamic_exposure_pp": "-0.5577215343451000864093969550150661847617",
+        "calendar_minus_dynamic_drawdown_pp": "0.31077222659989004466814369883780122870770",
+        "calendar_minus_dynamic_yearly_exposure_pp": [
+          "-1.3916560308874821409410455611186679276007",
+          "-1.1631179755958286120973053917692726557169",
+          "-0.9774873552199350287364001525105041730325",
+          "-0.4236704275325704176255488522395622413058",
+          "1.1610805379682298933493334161117502319560"
+        ],
+        "max_yearly_gap_pp": "1.3916560308874821409410455611186679276007",
+        "yearly_rms_gap_pp": "1.07448928425449900289849668150074764864807",
+        "risk_distance": "0.51308568426782680568010799119217553356747",
+        "passes_risk_gate": true,
+        "passes_yearly_gate": true
+      },
+      "test_comparable": true,
+      "calibration_comparable": true,
+      "results": {
+        "dynamic": {
+          "mean_stock_pct": "30.9321007647181778947727789893494704962492",
+          "daily_drawdown_pct": "9.95094145875664606893401612500570944264170",
+          "yearly_stock_pct": [
+            "37.5631533190298150606863135051842183508774",
+            "33.0829298386240209203664461545322187031989",
+            "32.2164386357076134236611496225547502491817",
+            "28.6903039193318370940647802528203319239710",
+            "23.1514228667452371853717736672810183120841"
+          ],
+          "nominal_contributions_usd": "63569.15",
+          "real_contributions_usd": "59876.1185888404876058285520969998014730561",
+          "real_terminal_usd": "172843.868904463510304804126225780302867268",
+          "real_shortfall_usd": "2156.131095536489695195873774219697132732",
+          "real_conditional_exit_usd": "171071.081229435773057582083342300270442823",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "133.44246",
+          "filled_purchases": 23,
+          "filled_sales": 30,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "136.31470230",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 60,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 146
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 118
+              },
+              {
+                "year": "2019",
+                "sessions": 252,
+                "outside_sessions": 133
+              },
+              {
+                "year": "2020",
+                "sessions": 253,
+                "outside_sessions": 172
+              },
+              {
+                "year": "2021",
+                "sessions": 252,
+                "outside_sessions": 52
+              }
+            ]
+          }
+        },
+        "calendar": {
+          "mean_stock_pct": "30.3743792303730778083633820343344043114875",
+          "daily_drawdown_pct": "10.2617136853565361136021598238435106713494",
+          "yearly_stock_pct": [
+            "36.1714972881423329197452679440655504232767",
+            "31.9198118630281923082691407627629460474820",
+            "31.2389512804876783949247494700442460761492",
+            "28.2666334917992666764392314005807696826652",
+            "24.3125034047134670787211070833927685440401"
+          ],
+          "nominal_contributions_usd": "63569.15",
+          "real_contributions_usd": "59876.1185888404876058285520969998014730561",
+          "real_terminal_usd": "172983.707468861343892798473468626480441317",
+          "real_shortfall_usd": "2016.292531138656107201526531373519558683",
+          "real_conditional_exit_usd": "170621.625794677089834362737713502772576954",
+          "goal_met_at_mark": false,
+          "nominal_fees_usd": "108.27123",
+          "filled_purchases": 21,
+          "filled_sales": 31,
+          "execution_misses": 0,
+          "closing_dividend_receivable_usd": "144.66050040",
+          "closing_sales_receivable_usd": "0",
+          "observed_profile": {
+            "signal_requests_clipped_to_profile": 0,
+            "signals_guard_reduced_order": 0,
+            "signals_lower_edge_unreachable": 0,
+            "signals_guard_no_admissible_order": 0,
+            "daily_outside_corridor_by_year": [
+              {
+                "year": "2017",
+                "sessions": 251,
+                "outside_sessions": 0
+              },
+              {
+                "year": "2018",
+                "sessions": 251,
+                "outside_sessions": 18
+              },
+              {
+                "year": "2019",
+                "sessions": 252,
+                "outside_sessions": 2
+              },
+              {
+                "year": "2020",
+                "sessions": 253,
+                "outside_sessions": 49
+              },
+              {
+                "year": "2021",
+                "sessions": 252,
+                "outside_sessions": 0
+              }
+            ]
+          }
+        }
+      },
+      "different_submitted_quantity_signals": 28,
+      "dynamic_minus_calendar_real_terminal_usd": "-139.838564397833587994347242846177574049",
+      "dynamic_minus_calendar_shortfall_reduction_usd": "-139.838564397833587994347242846177574049",
+      "dynamic_minus_calendar_conditional_exit_usd": "449.455434758683223219345628797497865869",
+      "non_overlapping_reference": false
+    }
+  ],
+  "all_windows_description": {
+    "windows": 7,
+    "terminal_mark_comparison": {
+      "count": 7,
+      "dynamic_higher": 4,
+      "calendar_higher": 3,
+      "equal": 0
+    },
+    "conditional_exit_comparison": {
+      "count": 7,
+      "dynamic_higher": 5,
+      "calendar_higher": 2,
+      "equal": 0
+    },
+    "goal_shortfall_comparison": {
+      "count": 7,
+      "dynamic_higher": 3,
+      "calendar_higher": 1,
+      "equal": 3
+    },
+    "exit_reverses_sign_count": 1,
+    "terminal_delta_pct_of_starting_wealth": {
+      "min": "-0.39649286847970111667053248947943934524",
+      "median": "0.446935050133247464238273301749886744934",
+      "max": "1.078824340221444971086569069244359351529"
+    },
+    "goals_at_mark": {
+      "dynamic": 3,
+      "calendar": 3
+    },
+    "goals_at_conditional_exit": {
+      "dynamic": 1,
+      "calendar": 2
+    }
+  },
+  "risk_matched_description": {
+    "windows": 7,
+    "terminal_mark_comparison": {
+      "count": 7,
+      "dynamic_higher": 4,
+      "calendar_higher": 3,
+      "equal": 0
+    },
+    "conditional_exit_comparison": {
+      "count": 7,
+      "dynamic_higher": 5,
+      "calendar_higher": 2,
+      "equal": 0
+    },
+    "goal_shortfall_comparison": {
+      "count": 7,
+      "dynamic_higher": 3,
+      "calendar_higher": 1,
+      "equal": 3
+    },
+    "exit_reverses_sign_count": 1,
+    "terminal_delta_pct_of_starting_wealth": {
+      "min": "-0.39649286847970111667053248947943934524",
+      "median": "0.446935050133247464238273301749886744934",
+      "max": "1.078824340221444971086569069244359351529"
+    },
+    "goals_at_mark": {
+      "dynamic": 3,
+      "calendar": 3
+    },
+    "goals_at_conditional_exit": {
+      "dynamic": 1,
+      "calendar": 2
+    }
+  }
+}
