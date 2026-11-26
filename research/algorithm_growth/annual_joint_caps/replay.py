@@ -18,12 +18,12 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 import price_model
+from assess import study_spec
 from research.algorithm_growth.round9.m05 import replay as paired
 from research.algorithm_growth.round10.m05.year_end_2021 import run as year
 
 
 HERE = Path(__file__).resolve().parent
-PLAN = HERE / "protocol.json"
 GATE, DEVELOPMENT, STRESS = paired.gate, paired.development, paired.stress
 
 
@@ -86,8 +86,21 @@ def summarize(account, chronology, initial, cap, denied, execution):
     }, trace
 
 
-def run(regime, output):
-    protocol = json.loads(PLAN.read_text())
+def native_inputs(origin, final, rule):
+    if origin == date(2020, 12, 31):
+        source, windows = year.source_tape(origin, final, rule)
+        supported, rights, _ = year.source_rights(source)
+        return supported, windows, rights, year
+    from research.algorithm_growth.round10.m05 import replay as wide
+
+    settings = paired.load_json(wide.PROTOCOL)
+    boundary = date.fromisoformat(settings['released_marks_last_original_overlay_session'])
+    supported, windows, rights, _ = wide.early_inputs(origin, final, boundary, rule)
+    return supported, windows, rights, wide
+
+
+def run(regime, output, transfer_path=None, origin_override=None):
+    protocol, protocol_hash = study_spec(transfer_path, origin_override)
     origin, final = map(date.fromisoformat, (protocol['origin'], protocol['terminal']))
     initial = D(protocol['initial_usd'])
     price_plan = price_model.load_plan()
@@ -100,15 +113,14 @@ def run(regime, output):
     settings, config, rule, gate = STRESS.annual.execution_settings(paired.load_json(STRESS.PROTOCOL))
     dates = STRESS.annual.exchange_dates(origin, protocol['sessions'], 0)
     assert dates[-1] == final and len(dates) == 253
-    source, windows = year.source_tape(origin, final, rule)
-    supported, rights, _ = year.source_rights(source)
+    supported, windows, rights, source_module = native_inputs(origin, final, rule)
     native, settings = GATE.through(supported, {**settings, 'first_session': str(origin)}, final)
     assert list(native[3]) == list(dates) and set(native[2]) == set(windows)
     assert D(str(settings['commission_bps_per_side'])) == D(protocol['commission_bps'])
     executions = {str(signal): pd.Timestamp(frame.next_scheduled_session.iloc[0]).date()
                   for signal, frame in sorted(native[2].items())}
     selected = [list(executions.values())[i - 1] for i in protocol['execution_ordinals']]
-    assert selected == sorted(set(selected)) and len(executions) == 12
+    assert selected == sorted(set(selected)) and len(executions) == protocol.get('scheduled_decisions', 12)
     common = set.intersection(*({issue for day, issue in native[7] if day == t} for t in selected))
     assert common
 
@@ -126,7 +138,7 @@ def run(regime, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     rows, retries = {}, []
     report = {
-        'protocol_sha256': sha256(PLAN.read_bytes()).hexdigest(), 'mode': regime,
+        'protocol_sha256': protocol_hash, 'mode': regime,
         'market': {'weight': market_case['weight'], 'terminal_gross': receipt['modeled_terminal_gross'],
                    'scale_terminal': receipt['scale_terminal']},
         'scheduled_exec': {s: str(t) for s, t in executions.items()},
@@ -136,7 +148,7 @@ def run(regime, output):
                         'keys': len(mask)} for case, mask in masks.items()},
         'source_sha256': {'SPY': source_hash, 'ledger_gate': sha256(Path(GATE.__file__).read_bytes()).hexdigest(),
                           'development': sha256(Path(DEVELOPMENT.__file__).read_bytes()).hexdigest(),
-                          'nominal_year': sha256(Path(year.__file__).read_bytes()).hexdigest()},
+                          'nominal_year': sha256(Path(source_module.__file__).read_bytes()).hexdigest()},
         'results': rows, 'prefix_checks': 0, 'retries': retries,
     }
     with localcontext() as money, threadpool_limits(limits=1), TemporaryDirectory() as temporary:
@@ -192,5 +204,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--regime', required=True, type=int, choices=range(3))
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--transfer', type=Path)
+    parser.add_argument('--origin')
     args = parser.parse_args()
-    run(args.regime, args.out)
+    run(args.regime, args.out, args.transfer, args.origin)

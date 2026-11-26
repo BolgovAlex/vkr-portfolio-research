@@ -13,15 +13,35 @@ HERE = Path(__file__).resolve().parent
 PLAN = HERE / 'protocol.json'
 
 
-def check_support(reports, plan):
+def study_spec(transfer_path=None, origin=None):
+    source = PLAN.read_bytes()
+    plan = json.loads(source)
+    source_hash = sha256(source).hexdigest()
+    if transfer_path is None:
+        if origin is not None:
+            raise ValueError('Новый календарь требует зафиксированного протокола переноса')
+        return plan, source_hash
+    raw_transfer = transfer_path.read_bytes()
+    transfer = json.loads(raw_transfer)
+    if transfer['base_protocol_sha256'] != source_hash or origin not in transfer['calendars']:
+        raise ValueError('Календарь или базовая постановка отличаются от замороженной версии')
+    calendar = transfer['calendars'][origin]
+    plan = {**plan, 'id': transfer['id'], 'origin': origin, 'terminal': calendar['terminal'],
+            'scheduled_decisions': calendar['scheduled_decisions'],
+            'profiles': {name: plan['profiles'][name] for name in transfer['profiles']}}
+    return plan, sha256(source + b'\0' + raw_transfer + b'\0' + origin.encode()).hexdigest()
+
+
+def check_support(reports, plan, study_sha=None):
     first = reports[0]
-    study_sha = sha256(PLAN.read_bytes()).hexdigest()
+    study_sha = study_sha or sha256(PLAN.read_bytes()).hexdigest()
     names = {f'{profile}/{method}/{cap}' for profile in plan['profiles'] for method in plan['methods']
              for cap in plan['ceiling_percent']}
     assert [r['mode'] for r in reports] == plan['regimes']
     assert [Q(r['market']['weight']) for r in reports] == [Q(1, 9), Q(4, 9), Q(4, 9)]
     fixed = ('scheduled_exec', 'initial_trade_keys', 'common_issue_count', 'common_issue_ids_sha256',
              'masks', 'source_sha256')
+    decisions = plan.get('scheduled_decisions', 12)
     for r in reports:
         assert r['protocol_sha256'] == study_sha and r['prefix_checks'] == 10 * len(names)
         assert all(r[key] == first[key] for key in fixed)
@@ -35,10 +55,13 @@ def check_support(reports, plan):
                 assert Q(book['maximum_target_share']) <= cap
                 assert book['complete'] == (book['stop'] is None and book['marks'] == 253)
                 if book['complete']:
-                    assert book['last_mark'] == plan['terminal'] and book['signals'] == 12
+                    assert book['last_mark'] == plan['terminal'] and book['signals'] == decisions
                     assert Q(book['loss_usd']) == plan['initial_usd'] - Q(book['nav_usd'])
-    assert len(first['scheduled_exec']) == 12 and first['common_issue_count'] > 0
+    assert len(first['scheduled_exec']) == decisions and first['common_issue_count'] > 0
     days = list(first['scheduled_exec'].values())
+    assert days == sorted(set(days))
+    assert all(plan['origin'] <= signal < execution <= plan['terminal']
+               for signal, execution in first['scheduled_exec'].items())
     chosen = [days[i - 1] for i in plan['execution_ordinals']]
     assert first['masks']['base'] == {'dates': [], 'keys': 0}
     for family, cases in plan['families'].items():
@@ -121,8 +144,8 @@ def compare(series, separated):
             if not Q(series['unknown_mass']) and not Q(separated['unknown_mass'])}
 
 
-def evaluate(reports, archive_hash, plan):
-    common = check_support(reports, plan)
+def evaluate(reports, archive_hash, plan, study_sha=None):
+    common = check_support(reports, plan, study_sha)
     results, effects = {}, {}
     haircuts = [Q(h) for h in plan['terminal_equity_haircuts']]
     weights = [Q(w) for w in plan['access_mass']]
