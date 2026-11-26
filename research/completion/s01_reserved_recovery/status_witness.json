@@ -1,0 +1,46 @@
+{
+  "scope": "Same-day halt-start observations from Nasdaq RSS and full two-tape administrative messages for a pilot day. Missing events do not establish trading coverage.",
+  "nasdaq_rss": {
+    "url_template": "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts&haltdate={MMDDYYYY}",
+    "monthly": {"sessions": 48, "events": 2229, "matched_s02": 9, "possibly_spans_close": 1},
+    "october": {"sessions": 22, "events": 531, "matched_s02": 3, "possibly_spans_close": 0},
+    "records": {
+      "2022-02-01": 9, "2022-03-01": 22, "2022-04-01": 18, "2022-05-02": 54, "2022-06-01": 22,
+      "2022-07-01": 13, "2022-08-01": 77, "2022-09-01": 88, "2022-10-03": 35, "2022-10-04": 13,
+      "2022-10-05": 47, "2022-10-06": 35, "2022-10-07": 18, "2022-10-10": 17, "2022-10-11": 10,
+      "2022-10-12": 20, "2022-10-13": 25, "2022-10-14": 37, "2022-10-17": 17, "2022-10-18": 14,
+      "2022-10-19": 12, "2022-10-20": 17, "2022-10-21": 14, "2022-10-24": 14, "2022-10-25": 21,
+      "2022-10-26": 14, "2022-10-27": 32, "2022-10-28": 73, "2022-10-31": 40, "2022-11-01": 6,
+      "2022-12-01": 18, "2023-01-03": 88, "2023-02-01": 53, "2023-03-01": 65, "2023-04-03": 54,
+      "2023-05-01": 127, "2023-06-01": 33, "2023-07-03": 9, "2023-08-01": 39, "2023-09-01": 60,
+      "2023-10-02": 25, "2023-11-01": 40, "2023-12-01": 67, "2024-01-02": 45, "2024-02-01": 49,
+      "2024-03-01": 40, "2024-04-01": 67, "2024-05-01": 40, "2024-06-03": 91, "2024-07-01": 25,
+      "2024-08-01": 32, "2024-09-03": 25, "2024-10-01": 37, "2024-11-01": 21, "2024-12-02": 39,
+      "2025-01-02": 66, "2025-02-03": 39, "2025-03-03": 32, "2025-04-01": 128, "2025-05-01": 41,
+      "2025-06-02": 51, "2025-07-01": 69, "2025-08-01": 34, "2025-09-02": 34, "2025-10-01": 53,
+      "2025-11-03": 59, "2025-12-01": 60, "2026-01-02": 30
+    },
+    "sample_raw_sha256": {
+      "2022-10-04": "8728d12e16b8335ecdcb95753c84f61966c4c33cce6f70f0b560857c97f6ed8d",
+      "2023-05-01": "efcaf861cf9122b3d6b7747ef235dafdc73ae7701f65bf122d02b8c09946f66a"
+    },
+    "matched_at_close": {"date": "2023-05-01", "signal": "2023-04-28", "ticker": "FRC", "security_id": "CUSIP.33616C100", "market": "N", "reason": "D", "halt_time_et": "06:39:06", "listed_resume_date": "2023-05-02", "listed_resume_time_et": "09:39:00"}
+  },
+  "admin_2022_10_04": {
+    "source": "https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/",
+    "CTS": {"bytes": 99384926, "sha256": "280a11ea637f67ed6298107fa72e5000feb0e67c3cc86c4553e58b4134fcdf74", "rows": 4842547, "end": "END|20221004|4842547", "s02": 296, "joint": 220, "message_classes": {"M/K": 52, "T/S": 4842495}},
+    "UTP": {"bytes": 59309634, "sha256": "bbf874c921f9ed3212c2146722695f85f995f9d1df8a0ca632e5b98aeabc055a", "rows": 3870187, "end": "END|20221004|3870187", "s02": 124, "joint": 88, "message_classes": {"A/A": 6, "A/B": 5728, "A/C": 12, "A/H": 30, "A/P": 3858309, "A/V": 6102}},
+    "union": {"s02": 420, "expected_s02": 421, "joint": 308, "expected_joint": 308},
+    "validation": "Both archives read through END and gzip CRC, with dated S02/CFO and next-mark keys from the published October Admin audit. Counts of symbols with at least one administrative message.",
+    "observed_transitions_et": {
+      "DXC": ["13:43:33.177148928 2/M", "13:45:29.875811072 2/P", "14:06:02.305656576 3"],
+      "TWTR_last_resume": "15:39:59.236352768"
+    },
+    "roster_inputs_sha256": {
+      "admissions": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "anchors": "954e87521b50d6217a88a7586f6b31c29e24ceeec0bf213145f650918efb9bd3",
+      "cfo_rows": "a500dd9692e63afa6dce2a7b5a5a80be28b8dde96d22ef44aac372b6d09f7112",
+      "cfo_receipt": "dc9ad60cd91ca4b142bc5f75e69f551fc71cf89830aca4400e8238125d234dc9"
+    }
+  }
+}
