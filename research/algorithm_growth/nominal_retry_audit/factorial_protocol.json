@@ -1,0 +1,44 @@
+{
+  "id": "M05-H54-two-close-factorial",
+  "frozen_from": "473e95655b8ad4915068441d3516c022cd341d6c",
+  "calendar": "2020 native H53 moving-universe tape, first published PVH branch. Start on 2019-12-31. Endpoint for annual losses is the close 252 sessions later, 2020-12-30. Account logs additionally through 2020-12-31.",
+  "methods": [
+    "kelly",
+    "markowitz"
+  ],
+  "profiles": [
+    "conservative"
+  ],
+  "scenarios": {
+    "original": {
+      "ordinals": [],
+      "fraction": null
+    },
+    "august_only": {
+      "ordinals": [
+        8
+      ],
+      "fraction": "0.20",
+      "salt": "m05-h54-156410"
+    },
+    "september_only": {
+      "ordinals": [
+        9
+      ],
+      "fraction": "0.20",
+      "salt": "m05-h54-156410"
+    },
+    "consecutive_issue_denial": {
+      "ordinals": [
+        8,
+        9
+      ],
+      "fraction": "0.20",
+      "salt": "m05-h54-156410"
+    }
+  },
+  "treatment": "Apply a precomputed shared synthetic broker denial to the published volume-eligible issue/session keys on the selected scheduled execution closes. Preserve already-existing halts, nominal valuation, adjusted history, eligible signal universe, events, economic rights, settlement release calendar, limits and fee conventions. Remove only affected keys from the broker-eligibility set. No order can be filled at a removed key. Candidate IDs for the partial mask pass the full-digest SHA-256 integer test: hash(salt + colon + stable issue) modulo five equals zero. Reuse the same hash over two sessions and both methods and profiles.",
+  "timing": "Generate decisions before the next scheduled close. No input change before first treatment. The lost execution is not automatically carried to an extra trading day. Nominal positions and rights still mark, and each later native allocation and admission decision uses shared causal windows and the actual account state of its branch.",
+  "verification": "Replay the same opening books and combined mask as published H54. Evaluate both single dates on the same source tape and same issue hash. Confirm common prefixes and count bids, offers, partial fills, denies, and unknown misses from actual branch orders.",
+  "estimand": "Strict-profile nominal NAV on the 252nd session and its paired difference of differences: NAV(A+B) - NAV(A) - NAV(B) + NAV(original). Also report loss, turnover, orders and sale denials. Budget, prices, time, lot rules, gate and asset rights are inherited unchanged. Terminal loss limit 10%. The factorial branches have no sampling weights and estimates are conditional on one archived market calendar."
+}
