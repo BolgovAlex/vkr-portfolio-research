@@ -1,0 +1,31 @@
+{
+  "id": "m05-frozen-20-percent-post-reserve-window",
+  "frozen_on": "2026-11-26",
+  "base_revision": "36924497849995754f26337d48adb71838810b27",
+  "base_protocol_sha256": "1832e3164d758b5af9d9dd8ea4a8c9a3c1a86548cab8a87e12e4ace6588f36a7",
+  "origin": "2025-12-31",
+  "terminal": "2027-01-04",
+  "sessions": 252,
+  "selection": "Use the last close of the reserved 2022-2025 interval as the opening mark, then take its first 252 XNYS successors. The decision schedule follows the existing monthly rule. The initial mark and earlier features are warm-up only. No strategy outcomes on this window were opened at registration.",
+  "scheduled_exec": [
+    "2026-01-02", "2026-02-02", "2026-03-02", "2026-04-01", "2026-05-01",
+    "2026-06-01", "2026-07-01", "2026-08-03", "2026-09-01", "2026-10-01",
+    "2026-11-02", "2026-12-01", "2027-01-04"
+  ],
+  "methods": ["kelly", "markowitz"],
+  "target_ceiling_percent": 20,
+  "initial_usd": 100000,
+  "commission_bps_per_side": 3,
+  "limit_usd": 10000,
+  "confidence": "99/100",
+  "minimum_inputs": [
+    "Dated security identifiers, listing venue, universe and selection inputs available at each decision",
+    "Nominal daily marks and cash, split, reorganization and delisting rights for each held position",
+    "For an empirical account claim, reconciled submitted auction orders, acknowledgments, fills and terminal dispositions for both frozen policies; for a counterfactual replay, identified venue facts and explicitly frozen execution assumptions or bounds"
+  ],
+  "acceptance": {
+    "observed_year": "Report terminal loss against the 10000 USD threshold on each complete observed account only. This is one exceedance observation per policy.",
+    "conditional_model": "Report VaR99 and strict exceedance probability under the unchanged base scenario design, including execution masks, terminal haircut and weight sensitivity, on a complete new calendar input. Mark order allocation as counterfactual wherever it was simulated.",
+    "missing": "Unknown feed coverage, unlinked orders, valuations and rights remain unknown. Neither policy receives a pass or fail without a complete result on the specified evidence layer. Do not substitute a shorter year, use hindsight to shrink the universe, reselect the ceiling, or estimate annual loss risk from one realized observation."
+  }
+}
