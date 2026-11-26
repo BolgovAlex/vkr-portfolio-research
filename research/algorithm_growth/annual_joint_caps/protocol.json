@@ -1,0 +1,82 @@
+{
+  "id": "m05-2021-common-price-and-refusal-caps",
+  "base_revision": "04985ab07793c9da2795d0b1f79687bcb55f65df",
+  "origin": "2020-12-31",
+  "terminal": "2021-12-31",
+  "sessions": 252,
+  "regimes": [
+    0,
+    1,
+    2
+  ],
+  "ceiling_percent": [
+    0,
+    20,
+    40,
+    60,
+    80
+  ],
+  "profiles": {
+    "moderate": {
+      "confidence": "19/20",
+      "loss_limit_usd": 25000
+    },
+    "conservative": {
+      "confidence": "99/100",
+      "loss_limit_usd": 10000
+    }
+  },
+  "methods": [
+    "markowitz",
+    "kelly"
+  ],
+  "execution_ordinals": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "access": {
+    "base": [],
+    "pair_12": [
+      1,
+      2
+    ],
+    "pair_34": [
+      3,
+      4
+    ],
+    "pair_13": [
+      1,
+      3
+    ],
+    "pair_24": [
+      2,
+      4
+    ]
+  },
+  "families": {
+    "series": [
+      "pair_12",
+      "pair_34"
+    ],
+    "separated": [
+      "pair_13",
+      "pair_24"
+    ]
+  },
+  "access_mass": [
+    "0",
+    "1/2",
+    "1"
+  ],
+  "primary_access_mass": "1/2",
+  "terminal_equity_haircuts": [
+    "0",
+    "1/5"
+  ],
+  "initial_usd": 100000,
+  "commission_bps": "3",
+  "market_calibration_sha256": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85",
+  "interpretation": "Compare the full predeclared absolute stock target ceiling grid. Retain only native fractions for which the sum of target weights is at most the same ceiling for both methods. Do not treat realized equity share as a cap. Retrospective common 2021 donor and 2007–2016 frozen SPY representatives. Exposure to synthetic restrictions is a scenario weight, not an estimated frequency. Terminal mark overlays retain the generated books."
+}

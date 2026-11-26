@@ -1,0 +1,28 @@
+{
+  "id": "M05-joint-factor-replacement-r1",
+  "benchmark": "data/release_v1/market_inputs/benchmark_daily.csv",
+  "market_fit": ["2007-01-03", "2016-12-30"],
+  "horizon": 252,
+  "market_buckets_by_terminal_rank": [1, 4, 4],
+  "access_rolling_sessions": 5,
+  "access_threshold_empirical_quantile": 0.10,
+  "access_scenario_probability": "1/2",
+  "fit_calendars": {
+    "2017-03-31": "2018-04-03",
+    "2018-04-30": "2019-05-01",
+    "2019-05-31": "2020-06-01"
+  },
+  "calendar_check": {"2020-12-31": "2021-12-31"},
+  "methods": ["markowitz", "kelly"],
+  "profiles": {
+    "moderate": {"alpha": "0.95", "limit_usd": "25000", "caps": [0.5, 1.0]},
+    "conservative": {"alpha": "0.99", "limit_usd": "10000", "caps": [0.2, 0.5]}
+  },
+  "initial_capital_usd": 100000,
+  "selection": {"seed": 49017713, "paths": 1024},
+  "validation": {"seed": 72043199, "paths": 4096},
+  "clock": "Historical structural donors with paired pricing/execution policies. R4 valuation, corporate rights and nominal settlement retain published contracts. Historical trading access is preserved or can be narrowed by the model.",
+  "market_law": "Partition nonoverlapping 252-session SPY tapes chronologically from the first fit close. Rank by terminal gross return. Within each registered bucket use the central ranked tape (lower middle for ties), weighted by bucket frequency. Donor calendars are equally weighted and drawn independently of that three-point market factor. Use unit beta factor replacement: original nominal and adjusted levels after origin are scaled by cumulative synthetic/reference SPY. No liquidity or corporate event probability is inferred from MIDAS.",
+  "access_law": "Second access state removes next-close access on scheduled execution dates when the synthetic trailing five-session benchmark return is at or below the empirical pre-2017 tenth percentile. State applies on the execution date and no information about it enters the prior submitted order. The state weight is a sensitivity assumption. Existing unavailable/unknown keys stay unavailable/unknown.",
+  "limits": "Select the largest allowed cap that meets point VaR on the selection sample with fully resolved books on the fitting law. Check only that fixed cap on a different RNG stream using the one-sided 95% upper VaR and check the exact weighted law. Calendar validation excludes the prior fitting return sessions and evaluates the unchanged selected caps on the 2021 structural tape. This already studied calendar is out of fit, not a protected project reserve. No use of 2022–2025 market outcomes."
+}
