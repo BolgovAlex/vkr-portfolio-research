@@ -1,0 +1,4963 @@
+{
+  "scope": "Development scenario analysis on the 2021 calendar. Tax rates are modeling assumptions.",
+  "opening_mark": "2020-12-31",
+  "terminal_mark": "2021-12-31",
+  "profiles": {
+    "moderate": {
+      "confidence": "0.95",
+      "loss_limit_usd": "25000"
+    },
+    "conservative": {
+      "confidence": "0.99",
+      "loss_limit_usd": "10000"
+    }
+  },
+  "tax_parameters": {
+    "dividend_rate": "0.15",
+    "coupon_rate": "0.15",
+    "capital_gains_rate": "0.13"
+  },
+  "joint_scenarios": [
+    {
+      "regime": 0,
+      "execution_variant": "published",
+      "weight": "1/18"
+    },
+    {
+      "regime": 0,
+      "execution_variant": "market_sensitive",
+      "weight": "1/18"
+    },
+    {
+      "regime": 1,
+      "execution_variant": "published",
+      "weight": "2/9"
+    },
+    {
+      "regime": 1,
+      "execution_variant": "market_sensitive",
+      "weight": "2/9"
+    },
+    {
+      "regime": 2,
+      "execution_variant": "published",
+      "weight": "2/9"
+    },
+    {
+      "regime": 2,
+      "execution_variant": "market_sensitive",
+      "weight": "2/9"
+    }
+  ],
+  "scaling_caps": {
+    "moderate/markowitz": 1.0,
+    "moderate/kelly": 1.0,
+    "conservative/markowitz": 0.5,
+    "conservative/kelly": 0.5
+  },
+  "separate_scaling_cap": "0.20",
+  "separate_target_weight_cap": "0.20",
+  "frozen_caps_sha256": "841ca6fb7acf68d6b26422aa8252fdcddf6d4e34d7b7fed9f6deacd6cd02732d",
+  "calibration_sha256": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85",
+  "original_tax_protocol_sha256": "d6dcf7ca1a562d72ba65104949070d6606014db006068e936a1b637da6126d82",
+  "target_weight_audit": {
+    "1": {
+      "accounts": 12,
+      "marks": 3036,
+      "signals": 144,
+      "orders": 1445,
+      "fills": 1279,
+      "stops": 0,
+      "unresolved_mass": "0",
+      "maximum_target_sum": "0.1599872010243067988251413362",
+      "maximum_held_share": "0.1854637398756373493115112571",
+      "maximum_held_share_at": [
+        1,
+        "market_sensitive/conservative/kelly/1.0",
+        "2021-10-28"
+      ],
+      "logged_grid_count": 120,
+      "unequal_grid_count": 8
+    },
+    "3": {
+      "accounts": 12,
+      "marks": 3036,
+      "signals": 144,
+      "orders": 1446,
+      "fills": 1280,
+      "stops": 0,
+      "unresolved_mass": "0",
+      "maximum_target_sum": "0.1599616092139359582553746224",
+      "maximum_held_share": "0.1855013238659562876604617886",
+      "maximum_held_share_at": [
+        1,
+        "market_sensitive/conservative/kelly/1.0",
+        "2021-10-28"
+      ],
+      "logged_grid_count": 120,
+      "unequal_grid_count": 8
+    },
+    "30": {
+      "accounts": 12,
+      "marks": 3036,
+      "signals": 144,
+      "orders": 1454,
+      "fills": 1286,
+      "stops": 0,
+      "unresolved_mass": "0",
+      "maximum_target_sum": "0.1596169193936255245123788923",
+      "maximum_held_share": "0.1859831798804326359353353277",
+      "maximum_held_share_at": [
+        1,
+        "market_sensitive/conservative/kelly/1.0",
+        "2021-10-28"
+      ],
+      "logged_grid_count": 120,
+      "unequal_grid_count": 8
+    }
+  },
+  "scopes": {
+    "selected_scale": [
+      {
+        "commission_bps_per_side": 1,
+        "source_summary_sha256": "b73824973b6657b61d34d7da53f83efe78bcf94cbf1e34b3325fd6323055853d",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 25949.947841,
+                "es_usd": 25949.947841,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26008.610591,
+                "es_usd": 26008.610591,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26008.610591,
+                "es_usd": 26008.610591,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11244.49549700",
+                "withholding_only_loss_usd": "11273.77324700",
+                "complete": true,
+                "after_tax_loss_usd": "11273.77324700",
+                "year_end_realized_net_usd": "-11373.473607",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.27775",
+                "marks": 253,
+                "fees_usd": "33.530497",
+                "fills": 120,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "25949.94784100",
+                "withholding_only_loss_usd": "26008.61059100",
+                "complete": true,
+                "after_tax_loss_usd": "26008.61059100",
+                "year_end_realized_net_usd": "-26662.625910",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "58.66275",
+                "marks": 253,
+                "fees_usd": "40.692841",
+                "fills": 124,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "3985.74969500",
+                "withholding_only_loss_usd": "4013.13294500",
+                "complete": true,
+                "after_tax_loss_usd": "4013.13294500",
+                "year_end_realized_net_usd": "-5138.383560",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.38325",
+                "marks": 253,
+                "fees_usd": "34.294695",
+                "fills": 113,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "6057.18821000",
+                "withholding_only_loss_usd": "6091.05146000",
+                "complete": true,
+                "after_tax_loss_usd": "6091.05146000",
+                "year_end_realized_net_usd": "-7253.022075",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.86325",
+                "marks": 253,
+                "fees_usd": "34.083210",
+                "fills": 113,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "649.05603300",
+                "withholding_only_loss_usd": "673.69878300",
+                "complete": true,
+                "after_tax_loss_usd": "673.69878300",
+                "year_end_realized_net_usd": "-3040.563128",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.64275",
+                "marks": 253,
+                "fees_usd": "35.731033",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "649.05603300",
+                "withholding_only_loss_usd": "673.69878300",
+                "complete": true,
+                "after_tax_loss_usd": "673.69878300",
+                "year_end_realized_net_usd": "-3040.563128",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.64275",
+                "marks": 253,
+                "fees_usd": "35.731033",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14392.210296,
+                "es_usd": 14392.210296,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14492.915721,
+                "es_usd": 14492.915721,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14492.915721,
+                "es_usd": 14492.915721,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "14392.21029600",
+                "withholding_only_loss_usd": "14492.91572100",
+                "complete": true,
+                "after_tax_loss_usd": "14492.91572100",
+                "year_end_realized_net_usd": "-15741.961308",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "105.49875",
+                "marks": 253,
+                "fees_usd": "33.661971",
+                "fills": 122,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "12436.65671900",
+                "withholding_only_loss_usd": "12534.85871900",
+                "complete": true,
+                "after_tax_loss_usd": "12534.85871900",
+                "year_end_realized_net_usd": "-14044.025961",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "98.20200",
+                "marks": 253,
+                "fees_usd": "29.786719",
+                "fills": 87,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1211.28576900",
+                "withholding_only_loss_usd": "1292.97341600",
+                "complete": true,
+                "after_tax_loss_usd": "1292.97341600",
+                "year_end_realized_net_usd": "-6431.837611",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "80.81475",
+                "marks": 253,
+                "fees_usd": "37.605666",
+                "fills": 129,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "2435.47919100",
+                "withholding_only_loss_usd": "2531.68244100",
+                "complete": true,
+                "after_tax_loss_usd": "2531.68244100",
+                "year_end_realized_net_usd": "-5058.239911",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "87.55575",
+                "marks": 253,
+                "fees_usd": "35.964191",
+                "fills": 103,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3422.90469600",
+                "withholding_only_loss_usd": "-3319.12252900",
+                "complete": true,
+                "after_tax_loss_usd": "-3319.12252900",
+                "year_end_realized_net_usd": "-5121.693576",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.58925",
+                "marks": 253,
+                "fees_usd": "40.087721",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-3422.90469600",
+                "withholding_only_loss_usd": "-3319.12252900",
+                "complete": true,
+                "after_tax_loss_usd": "-3319.12252900",
+                "year_end_realized_net_usd": "-5121.693576",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.58925",
+                "marks": 253,
+                "fees_usd": "40.087721",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14511.890858,
+                "es_usd": 14511.890858,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14546.250608,
+                "es_usd": 14546.250608,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14546.250608,
+                "es_usd": 14546.250608,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11654.54110800",
+                "withholding_only_loss_usd": "11689.98235800",
+                "complete": true,
+                "after_tax_loss_usd": "11689.98235800",
+                "year_end_realized_net_usd": "-12081.837555",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "35.44125",
+                "marks": 253,
+                "fees_usd": "24.986108",
+                "fills": 122,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "14511.89085800",
+                "withholding_only_loss_usd": "14546.25060800",
+                "complete": true,
+                "after_tax_loss_usd": "14546.25060800",
+                "year_end_realized_net_usd": "-14927.141319",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "34.35975",
+                "marks": 253,
+                "fees_usd": "23.985858",
+                "fills": 118,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "2712.53056100",
+                "withholding_only_loss_usd": "2721.65413100",
+                "complete": true,
+                "after_tax_loss_usd": "2721.65413100",
+                "year_end_realized_net_usd": "-3969.320769",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "14.74800",
+                "marks": 253,
+                "fees_usd": "23.076131",
+                "fills": 97,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "5343.74186300",
+                "withholding_only_loss_usd": "5361.19043300",
+                "complete": true,
+                "after_tax_loss_usd": "5361.19043300",
+                "year_end_realized_net_usd": "-6656.032071",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "23.07300",
+                "marks": 253,
+                "fees_usd": "22.807433",
+                "fills": 97,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-3.25027300",
+                "withholding_only_loss_usd": "12.75622700",
+                "complete": true,
+                "after_tax_loss_usd": "12.75622700",
+                "year_end_realized_net_usd": "-2012.507237",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "16.00650",
+                "marks": 253,
+                "fees_usd": "23.429727",
+                "fills": 106,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3.25027300",
+                "withholding_only_loss_usd": "12.75622700",
+                "complete": true,
+                "after_tax_loss_usd": "12.75622700",
+                "year_end_realized_net_usd": "-2012.507237",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "16.00650",
+                "marks": 253,
+                "fees_usd": "23.429727",
+                "fills": 106,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7787.608738,
+                "es_usd": 7787.608738,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7841.683738,
+                "es_usd": 7841.683738,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7841.683738,
+                "es_usd": 7841.683738,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "7692.4869830",
+                "withholding_only_loss_usd": "7751.9769830",
+                "complete": true,
+                "after_tax_loss_usd": "7751.9769830",
+                "year_end_realized_net_usd": "-8633.429696",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "59.49000",
+                "marks": 253,
+                "fees_usd": "21.096983",
+                "fills": 115,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "7787.6087380",
+                "withholding_only_loss_usd": "7841.6837380",
+                "complete": true,
+                "after_tax_loss_usd": "7841.6837380",
+                "year_end_realized_net_usd": "-8709.083114",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "54.07500",
+                "marks": 253,
+                "fees_usd": "18.568738",
+                "fills": 81,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1120.0424200",
+                "withholding_only_loss_usd": "-1066.5711700",
+                "complete": true,
+                "after_tax_loss_usd": "-1066.5711700",
+                "year_end_realized_net_usd": "-2296.816929",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "50.08575",
+                "marks": 253,
+                "fees_usd": "24.252580",
+                "fills": 112,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3543.0018040",
+                "withholding_only_loss_usd": "-3487.1035540",
+                "complete": true,
+                "after_tax_loss_usd": "-3196.90220529",
+                "year_end_realized_net_usd": "2232.318067",
+                "year_end_capital_tax_usd": "290.20134871",
+                "cash_tax_withheld_usd": "51.32025",
+                "marks": 253,
+                "fees_usd": "21.573196",
+                "fills": 90,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-2025.80493200",
+                "withholding_only_loss_usd": "-1960.81861700",
+                "complete": true,
+                "after_tax_loss_usd": "-1960.81861700",
+                "year_end_realized_net_usd": "-3394.713301",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.88800",
+                "marks": 253,
+                "fees_usd": "25.118383",
+                "fills": 124,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2025.80493200",
+                "withholding_only_loss_usd": "-1960.81861700",
+                "complete": true,
+                "after_tax_loss_usd": "-1960.81861700",
+                "year_end_realized_net_usd": "-3394.713301",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.88800",
+                "marks": 253,
+                "fees_usd": "25.118383",
+                "fills": 124,
+                "fills_equal": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 3,
+        "source_summary_sha256": "5d3e9f153227244393f45512df0fe16559de408ed0588b1d71e3f4f411235f89",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26041.980068,
+                "es_usd": 26041.980068,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26082.002576,
+                "es_usd": 26082.002576,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26082.002576,
+                "es_usd": 26082.002576,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11318.94905700",
+                "withholding_only_loss_usd": "11348.22680700",
+                "complete": true,
+                "after_tax_loss_usd": "11348.22680700",
+                "year_end_realized_net_usd": "-11447.313387",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.27775",
+                "marks": 253,
+                "fees_usd": "100.644057",
+                "fills": 120,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "26041.98006800",
+                "withholding_only_loss_usd": "26082.00257600",
+                "complete": true,
+                "after_tax_loss_usd": "26082.00257600",
+                "year_end_realized_net_usd": "-26729.228075",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "58.41075",
+                "marks": 253,
+                "fees_usd": "122.066826",
+                "fills": 124,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "4059.51646200",
+                "withholding_only_loss_usd": "4083.20505200",
+                "complete": true,
+                "after_tax_loss_usd": "4083.20505200",
+                "year_end_realized_net_usd": "-5207.713397",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.38325",
+                "marks": 253,
+                "fees_usd": "102.836802",
+                "fills": 113,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "6130.53200700",
+                "withholding_only_loss_usd": "6160.70059700",
+                "complete": true,
+                "after_tax_loss_usd": "6160.70059700",
+                "year_end_realized_net_usd": "-7321.928942",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.86325",
+                "marks": 253,
+                "fees_usd": "102.202347",
+                "fills": 113,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "717.24231200",
+                "withholding_only_loss_usd": "741.88506200",
+                "complete": true,
+                "after_tax_loss_usd": "741.88506200",
+                "year_end_realized_net_usd": "-3107.693597",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.64275",
+                "marks": 253,
+                "fees_usd": "107.247312",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "717.24231200",
+                "withholding_only_loss_usd": "741.88506200",
+                "complete": true,
+                "after_tax_loss_usd": "741.88506200",
+                "year_end_realized_net_usd": "-3107.693597",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.64275",
+                "marks": 253,
+                "fees_usd": "107.247312",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14441.313632,
+                "es_usd": 14441.313632,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14549.940361,
+                "es_usd": 14549.940361,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14549.940361,
+                "es_usd": 14549.940361,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "14441.31363200",
+                "withholding_only_loss_usd": "14549.94036100",
+                "complete": true,
+                "after_tax_loss_usd": "14549.94036100",
+                "year_end_realized_net_usd": "-15790.535527",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "105.37275",
+                "marks": 253,
+                "fees_usd": "100.942611",
+                "fills": 123,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "12489.33913000",
+                "withholding_only_loss_usd": "12587.54113000",
+                "complete": true,
+                "after_tax_loss_usd": "12587.54113000",
+                "year_end_realized_net_usd": "-14095.126856",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "98.20200",
+                "marks": 253,
+                "fees_usd": "89.339130",
+                "fills": 87,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1280.34619000",
+                "withholding_only_loss_usd": "1384.49113400",
+                "complete": true,
+                "after_tax_loss_usd": "1384.49113400",
+                "year_end_realized_net_usd": "-6498.673543",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "80.81475",
+                "marks": 253,
+                "fees_usd": "112.863384",
+                "fills": 129,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "2505.27694700",
+                "withholding_only_loss_usd": "2601.48019700",
+                "complete": true,
+                "after_tax_loss_usd": "2601.48019700",
+                "year_end_realized_net_usd": "-5115.623925",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "87.55575",
+                "marks": 253,
+                "fees_usd": "107.911947",
+                "fills": 103,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3339.63279700",
+                "withholding_only_loss_usd": "-3239.36322400",
+                "complete": true,
+                "after_tax_loss_usd": "-3239.36322400",
+                "year_end_realized_net_usd": "-5184.165901",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.27950",
+                "marks": 253,
+                "fees_usd": "120.061776",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-3339.63279700",
+                "withholding_only_loss_usd": "-3239.36322400",
+                "complete": true,
+                "after_tax_loss_usd": "-3239.36322400",
+                "year_end_realized_net_usd": "-5184.165901",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.27950",
+                "marks": 253,
+                "fees_usd": "120.061776",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14563.116553,
+                "es_usd": 14563.116553,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14597.350303,
+                "es_usd": 14597.350303,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14597.350303,
+                "es_usd": 14597.350303,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11704.51332400",
+                "withholding_only_loss_usd": "11739.95457400",
+                "complete": true,
+                "after_tax_loss_usd": "11739.95457400",
+                "year_end_realized_net_usd": "-12131.492665",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "35.44125",
+                "marks": 253,
+                "fees_usd": "74.958324",
+                "fills": 122,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "14563.11655300",
+                "withholding_only_loss_usd": "14597.35030300",
+                "complete": true,
+                "after_tax_loss_usd": "14597.35030300",
+                "year_end_realized_net_usd": "-14974.803957",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "34.23375",
+                "marks": 253,
+                "fees_usd": "71.951553",
+                "fills": 118,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "2753.05839300",
+                "withholding_only_loss_usd": "2767.80639300",
+                "complete": true,
+                "after_tax_loss_usd": "2767.80639300",
+                "year_end_realized_net_usd": "-4014.582307",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "14.74800",
+                "marks": 253,
+                "fees_usd": "69.228393",
+                "fills": 97,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "5383.73229900",
+                "withholding_only_loss_usd": "5406.80529900",
+                "complete": true,
+                "after_tax_loss_usd": "5406.80529900",
+                "year_end_realized_net_usd": "-6700.756213",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "23.07300",
+                "marks": 253,
+                "fees_usd": "68.422299",
+                "fills": 97,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "43.60918100",
+                "withholding_only_loss_usd": "59.61568100",
+                "complete": true,
+                "after_tax_loss_usd": "59.61568100",
+                "year_end_realized_net_usd": "-2058.461711",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "16.00650",
+                "marks": 253,
+                "fees_usd": "70.289181",
+                "fills": 106,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "43.60918100",
+                "withholding_only_loss_usd": "59.61568100",
+                "complete": true,
+                "after_tax_loss_usd": "59.61568100",
+                "year_end_realized_net_usd": "-2058.461711",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "16.00650",
+                "marks": 253,
+                "fees_usd": "70.289181",
+                "fills": 106,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7824.746214,
+                "es_usd": 7824.746214,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7878.821214,
+                "es_usd": 7878.821214,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7878.821214,
+                "es_usd": 7878.821214,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "7732.7903820",
+                "withholding_only_loss_usd": "7787.4804070",
+                "complete": true,
+                "after_tax_loss_usd": "7787.4804070",
+                "year_end_realized_net_usd": "-8667.998546",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "59.49000",
+                "marks": 253,
+                "fees_usd": "63.280407",
+                "fills": 115,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "7824.7462140",
+                "withholding_only_loss_usd": "7878.8212140",
+                "complete": true,
+                "after_tax_loss_usd": "7878.8212140",
+                "year_end_realized_net_usd": "-8745.289342",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "54.07500",
+                "marks": 253,
+                "fees_usd": "55.706214",
+                "fills": 81,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1066.1491190",
+                "withholding_only_loss_usd": "-1007.2886300",
+                "complete": true,
+                "after_tax_loss_usd": "-1007.2886300",
+                "year_end_realized_net_usd": "-2335.185523",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "50.08575",
+                "marks": 253,
+                "fees_usd": "72.750120",
+                "fills": 112,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-3476.5260270",
+                "withholding_only_loss_usd": "-3420.6885270",
+                "complete": true,
+                "after_tax_loss_usd": "-3139.01908336",
+                "year_end_realized_net_usd": "2166.688028",
+                "year_end_capital_tax_usd": "281.66944364",
+                "cash_tax_withheld_usd": "51.25950",
+                "marks": 253,
+                "fees_usd": "64.673973",
+                "fills": 90,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1980.77626100",
+                "withholding_only_loss_usd": "-1914.11718800",
+                "complete": true,
+                "after_tax_loss_usd": "-1914.11718800",
+                "year_end_realized_net_usd": "-3438.220029",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.82950",
+                "marks": 253,
+                "fees_usd": "75.348312",
+                "fills": 125,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1980.77626100",
+                "withholding_only_loss_usd": "-1914.11718800",
+                "complete": true,
+                "after_tax_loss_usd": "-1914.11718800",
+                "year_end_realized_net_usd": "-3438.220029",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.82950",
+                "marks": 253,
+                "fees_usd": "75.348312",
+                "fills": 125,
+                "fills_equal": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 5,
+        "source_summary_sha256": "def808f54ae71023a69c73dea7268beaf0b6383c1489633ebcd100f214737dbe",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26103.2223,
+                "es_usd": 26103.2223,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26165.72559,
+                "es_usd": 26165.72559,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26165.72559,
+                "es_usd": 26165.72559,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11379.39917500",
+                "withholding_only_loss_usd": "11412.70517500",
+                "complete": true,
+                "after_tax_loss_usd": "11412.70517500",
+                "year_end_realized_net_usd": "-11510.901725",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.22900",
+                "marks": 253,
+                "fees_usd": "167.626175",
+                "fills": 120,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "26103.22230000",
+                "withholding_only_loss_usd": "26165.72559000",
+                "complete": true,
+                "after_tax_loss_usd": "26165.72559000",
+                "year_end_realized_net_usd": "-26809.025040",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "58.23600",
+                "marks": 253,
+                "fees_usd": "203.429590",
+                "fills": 124,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "4120.98621000",
+                "withholding_only_loss_usd": "4133.93306000",
+                "complete": true,
+                "after_tax_loss_usd": "4133.93306000",
+                "year_end_realized_net_usd": "-5257.699135",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.38325",
+                "marks": 253,
+                "fees_usd": "171.124810",
+                "fills": 113,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "6190.16949000",
+                "withholding_only_loss_usd": "6189.00202500",
+                "complete": true,
+                "after_tax_loss_usd": "6189.00202500",
+                "year_end_realized_net_usd": "-7348.723100",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.72825",
+                "marks": 253,
+                "fees_usd": "170.078775",
+                "fills": 113,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "787.67713500",
+                "withholding_only_loss_usd": "798.45242000",
+                "complete": true,
+                "after_tax_loss_usd": "798.45242000",
+                "year_end_realized_net_usd": "-3163.205145",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.64275",
+                "marks": 253,
+                "fees_usd": "178.634670",
+                "fills": 107,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "787.67713500",
+                "withholding_only_loss_usd": "798.45242000",
+                "complete": true,
+                "after_tax_loss_usd": "798.45242000",
+                "year_end_realized_net_usd": "-3163.205145",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.64275",
+                "marks": 253,
+                "fees_usd": "178.634670",
+                "fills": 107,
+                "fills_equal": false
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14485.71799,
+                "es_usd": 14485.71799,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14593.53139,
+                "es_usd": 14593.53139,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14593.53139,
+                "es_usd": 14593.53139,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "14485.71799000",
+                "withholding_only_loss_usd": "14593.53139000",
+                "complete": true,
+                "after_tax_loss_usd": "14593.53139000",
+                "year_end_realized_net_usd": "-15831.444750",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "105.18150",
+                "marks": 253,
+                "fees_usd": "167.939890",
+                "fills": 122,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "12552.97555000",
+                "withholding_only_loss_usd": "12654.29026500",
+                "complete": true,
+                "after_tax_loss_usd": "12654.29026500",
+                "year_end_realized_net_usd": "-14157.106760",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "98.06475",
+                "marks": 253,
+                "fees_usd": "148.890515",
+                "fills": 87,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "1366.60133000",
+                "withholding_only_loss_usd": "1457.53302000",
+                "complete": true,
+                "after_tax_loss_usd": "1457.53302000",
+                "year_end_realized_net_usd": "-6556.296555",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "80.61525",
+                "marks": 253,
+                "fees_usd": "187.844770",
+                "fills": 129,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "2567.87977000",
+                "withholding_only_loss_usd": "2659.35661000",
+                "complete": true,
+                "after_tax_loss_usd": "2659.35661000",
+                "year_end_realized_net_usd": "-5161.554990",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "87.55575",
+                "marks": 253,
+                "fees_usd": "179.678360",
+                "fills": 103,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-3244.55388500",
+                "withholding_only_loss_usd": "-3137.43226000",
+                "complete": true,
+                "after_tax_loss_usd": "-3137.43226000",
+                "year_end_realized_net_usd": "-5246.492865",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.27950",
+                "marks": 253,
+                "fees_usd": "200.067740",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-3244.55388500",
+                "withholding_only_loss_usd": "-3137.43226000",
+                "complete": true,
+                "after_tax_loss_usd": "-3137.43226000",
+                "year_end_realized_net_usd": "-5246.492865",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.27950",
+                "marks": 253,
+                "fees_usd": "200.067740",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14616.49698,
+                "es_usd": 14616.49698,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14650.56873,
+                "es_usd": 14650.56873,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14650.56873,
+                "es_usd": 14650.56873,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11759.89826500",
+                "withholding_only_loss_usd": "11795.17751500",
+                "complete": true,
+                "after_tax_loss_usd": "11795.17751500",
+                "year_end_realized_net_usd": "-12183.070535",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "35.27925",
+                "marks": 253,
+                "fees_usd": "124.803265",
+                "fills": 122,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "14616.49698000",
+                "withholding_only_loss_usd": "14650.56873000",
+                "complete": true,
+                "after_tax_loss_usd": "14650.56873000",
+                "year_end_realized_net_usd": "-15024.389355",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "34.07175",
+                "marks": 253,
+                "fees_usd": "119.791980",
+                "fills": 118,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "2799.48066500",
+                "withholding_only_loss_usd": "2814.19116500",
+                "complete": true,
+                "after_tax_loss_usd": "2814.19116500",
+                "year_end_realized_net_usd": "-4059.863855",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "14.71050",
+                "marks": 253,
+                "fees_usd": "115.380665",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "5429.61717500",
+                "withholding_only_loss_usd": "5452.65267500",
+                "complete": true,
+                "after_tax_loss_usd": "5452.65267500",
+                "year_end_realized_net_usd": "-6745.500365",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "23.03550",
+                "marks": 253,
+                "fees_usd": "114.037175",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "90.46863500",
+                "withholding_only_loss_usd": "106.47513500",
+                "complete": true,
+                "after_tax_loss_usd": "106.47513500",
+                "year_end_realized_net_usd": "-2104.416185",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "16.00650",
+                "marks": 253,
+                "fees_usd": "117.148635",
+                "fills": 106,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "90.46863500",
+                "withholding_only_loss_usd": "106.47513500",
+                "complete": true,
+                "after_tax_loss_usd": "106.47513500",
+                "year_end_realized_net_usd": "-2104.416185",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "16.00650",
+                "marks": 253,
+                "fees_usd": "117.148635",
+                "fills": 106,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7856.21636,
+                "es_usd": 7856.21636,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7910.28761,
+                "es_usd": 7910.28761,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7910.28761,
+                "es_usd": 7910.28761,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "7765.1596900",
+                "withholding_only_loss_usd": "7824.6459400",
+                "complete": true,
+                "after_tax_loss_usd": "7824.6459400",
+                "year_end_realized_net_usd": "-8704.208255",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "59.48625",
+                "marks": 253,
+                "fees_usd": "105.414690",
+                "fills": 115,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "7856.2163600",
+                "withholding_only_loss_usd": "7910.2876100",
+                "complete": true,
+                "after_tax_loss_usd": "7910.2876100",
+                "year_end_realized_net_usd": "-8775.803240",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "54.07125",
+                "marks": 253,
+                "fees_usd": "92.791360",
+                "fills": 81,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1008.6020000",
+                "withholding_only_loss_usd": "-955.2057500",
+                "complete": true,
+                "after_tax_loss_usd": "-955.2057500",
+                "year_end_realized_net_usd": "-2383.112005",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "50.08575",
+                "marks": 253,
+                "fees_usd": "121.213000",
+                "fills": 112,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3418.7548600",
+                "withholding_only_loss_usd": "-3362.9908600",
+                "complete": true,
+                "after_tax_loss_usd": "-3087.93579465",
+                "year_end_realized_net_usd": "2115.808195",
+                "year_end_capital_tax_usd": "275.05506535",
+                "cash_tax_withheld_usd": "51.18600",
+                "marks": 253,
+                "fees_usd": "107.725140",
+                "fills": 90,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1934.09167000",
+                "withholding_only_loss_usd": "-1865.52520000",
+                "complete": true,
+                "after_tax_loss_usd": "-1865.52520000",
+                "year_end_realized_net_usd": "-3489.671495",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.82950",
+                "marks": 253,
+                "fees_usd": "125.520300",
+                "fills": 125,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1934.09167000",
+                "withholding_only_loss_usd": "-1865.52520000",
+                "complete": true,
+                "after_tax_loss_usd": "-1865.52520000",
+                "year_end_realized_net_usd": "-3489.671495",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.82950",
+                "marks": 253,
+                "fees_usd": "125.520300",
+                "fills": 125,
+                "fills_equal": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 10,
+        "source_summary_sha256": "6740ee626c3440edcc14dc6cb71ea932732b9e15f4b8879363758399dfccaf0d",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26229.20613,
+                "es_usd": 26229.20613,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26286.89463,
+                "es_usd": 26286.89463,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26286.89463,
+                "es_usd": 26286.89463,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11497.6560800",
+                "withholding_only_loss_usd": "11526.7155800",
+                "complete": true,
+                "after_tax_loss_usd": "11526.7155800",
+                "year_end_realized_net_usd": "-11622.41718",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.05950",
+                "marks": 253,
+                "fees_usd": "334.52608",
+                "fills": 119,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "26229.2061300",
+                "withholding_only_loss_usd": "26286.8946300",
+                "complete": true,
+                "after_tax_loss_usd": "26286.8946300",
+                "year_end_realized_net_usd": "-26918.58724",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "57.68850",
+                "marks": 253,
+                "fees_usd": "405.89613",
+                "fills": 123,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "4270.3079600",
+                "withholding_only_loss_usd": "4297.6799600",
+                "complete": true,
+                "after_tax_loss_usd": "4297.6799600",
+                "year_end_realized_net_usd": "-5419.52661",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.37200",
+                "marks": 253,
+                "fees_usd": "341.98796",
+                "fills": 113,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "6308.1057800",
+                "withholding_only_loss_usd": "6341.8227800",
+                "complete": true,
+                "after_tax_loss_usd": "6341.8227800",
+                "year_end_realized_net_usd": "-7499.62443",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.71700",
+                "marks": 253,
+                "fees_usd": "339.90578",
+                "fills": 113,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "960.6319200",
+                "withholding_only_loss_usd": "985.2634200",
+                "complete": true,
+                "after_tax_loss_usd": "985.2634200",
+                "year_end_realized_net_usd": "-3347.31287",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.63150",
+                "marks": 253,
+                "fees_usd": "357.18192",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "960.6319200",
+                "withholding_only_loss_usd": "985.2634200",
+                "complete": true,
+                "after_tax_loss_usd": "985.2634200",
+                "year_end_realized_net_usd": "-3347.31287",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.63150",
+                "marks": 253,
+                "fees_usd": "357.18192",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14655.55964,
+                "es_usd": 14655.55964,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14754.21794,
+                "es_usd": 14754.21794,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14754.21794,
+                "es_usd": 14754.21794,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "14655.5596400",
+                "withholding_only_loss_usd": "14754.2179400",
+                "complete": true,
+                "after_tax_loss_usd": "14754.2179400",
+                "year_end_realized_net_usd": "-15990.10484",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "105.05550",
+                "marks": 253,
+                "fees_usd": "335.81244",
+                "fills": 122,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "12699.6092800",
+                "withholding_only_loss_usd": "12797.5855300",
+                "complete": true,
+                "after_tax_loss_usd": "12797.5855300",
+                "year_end_realized_net_usd": "-14295.95677",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "97.97625",
+                "marks": 253,
+                "fees_usd": "297.71428",
+                "fills": 87,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "5794.2331100",
+                "withholding_only_loss_usd": "5883.1201100",
+                "complete": true,
+                "after_tax_loss_usd": "5883.1201100",
+                "year_end_realized_net_usd": "-7685.65204",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "83.60850",
+                "marks": 253,
+                "fees_usd": "411.68311",
+                "fills": 124,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1242.2218300",
+                "withholding_only_loss_usd": "1340.2198300",
+                "complete": true,
+                "after_tax_loss_usd": "1340.2198300",
+                "year_end_realized_net_usd": "-3832.31043",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "89.27550",
+                "marks": 253,
+                "fees_usd": "362.04183",
+                "fills": 103,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-2997.8298400",
+                "withholding_only_loss_usd": "-2925.5294800",
+                "complete": true,
+                "after_tax_loss_usd": "-2925.5294800",
+                "year_end_realized_net_usd": "-5450.40412",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.16850",
+                "marks": 253,
+                "fees_usd": "399.38002",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2997.8298400",
+                "withholding_only_loss_usd": "-2925.5294800",
+                "complete": true,
+                "after_tax_loss_usd": "-2925.5294800",
+                "year_end_realized_net_usd": "-5450.40412",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.16850",
+                "marks": 253,
+                "fees_usd": "399.38002",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14713.93972,
+                "es_usd": 14713.93972,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14747.86297,
+                "es_usd": 14747.86297,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14747.86297,
+                "es_usd": 14747.86297,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11866.1773200",
+                "withholding_only_loss_usd": "11901.1933200",
+                "complete": true,
+                "after_tax_loss_usd": "11901.1933200",
+                "year_end_realized_net_usd": "-12282.01200",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "35.01600",
+                "marks": 253,
+                "fees_usd": "249.61732",
+                "fills": 122,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "14713.9397200",
+                "withholding_only_loss_usd": "14747.8629700",
+                "complete": true,
+                "after_tax_loss_usd": "14747.8629700",
+                "year_end_realized_net_usd": "-15117.68954",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.92325",
+                "marks": 253,
+                "fees_usd": "239.63472",
+                "fills": 118,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "2899.9964700",
+                "withholding_only_loss_usd": "2914.7069700",
+                "complete": true,
+                "after_tax_loss_usd": "2914.7069700",
+                "year_end_realized_net_usd": "-4158.15285",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "14.71050",
+                "marks": 253,
+                "fees_usd": "230.49647",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "5512.3471500",
+                "withholding_only_loss_usd": "5535.2026500",
+                "complete": true,
+                "after_tax_loss_usd": "5535.2026500",
+                "year_end_realized_net_usd": "-6824.80353",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "22.85550",
+                "marks": 253,
+                "fees_usd": "227.82715",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "199.7238800",
+                "withholding_only_loss_usd": "215.6066300",
+                "complete": true,
+                "after_tax_loss_usd": "215.6066300",
+                "year_end_realized_net_usd": "-2210.58398",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.88275",
+                "marks": 253,
+                "fees_usd": "234.20888",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "199.7238800",
+                "withholding_only_loss_usd": "215.6066300",
+                "complete": true,
+                "after_tax_loss_usd": "215.6066300",
+                "year_end_realized_net_usd": "-2210.58398",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.88275",
+                "marks": 253,
+                "fees_usd": "234.20888",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7946.95275,
+                "es_usd": 7946.95275,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8000.787,
+                "es_usd": 8000.787,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8000.787,
+                "es_usd": 8000.787,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "7870.574380",
+                "withholding_only_loss_usd": "7930.060630",
+                "complete": true,
+                "after_tax_loss_usd": "7930.060630",
+                "year_end_realized_net_usd": "-8807.28651",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "59.48625",
+                "marks": 253,
+                "fees_usd": "210.82938",
+                "fills": 115,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "7946.952750",
+                "withholding_only_loss_usd": "8000.787000",
+                "complete": true,
+                "after_tax_loss_usd": "8000.787000",
+                "year_end_realized_net_usd": "-8860.23158",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "53.83425",
+                "marks": 253,
+                "fees_usd": "185.46775",
+                "fills": 81,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-891.660220",
+                "withholding_only_loss_usd": "-838.346470",
+                "complete": true,
+                "after_tax_loss_usd": "-838.346470",
+                "year_end_realized_net_usd": "-2489.11279",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "50.00325",
+                "marks": 253,
+                "fees_usd": "241.64478",
+                "fills": 112,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3321.216860",
+                "withholding_only_loss_usd": "-3258.296520",
+                "complete": true,
+                "after_tax_loss_usd": "-2993.4665039",
+                "year_end_realized_net_usd": "2037.15397",
+                "year_end_capital_tax_usd": "264.8300161",
+                "cash_tax_withheld_usd": "50.80350",
+                "marks": 253,
+                "fees_usd": "215.03198",
+                "fills": 90,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1795.4637300",
+                "withholding_only_loss_usd": "-1730.5476400",
+                "complete": true,
+                "after_tax_loss_usd": "-1730.5476400",
+                "year_end_realized_net_usd": "-3596.57396",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.75600",
+                "marks": 253,
+                "fees_usd": "251.08136",
+                "fills": 125,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1795.4637300",
+                "withholding_only_loss_usd": "-1730.5476400",
+                "complete": true,
+                "after_tax_loss_usd": "-1730.5476400",
+                "year_end_realized_net_usd": "-3596.57396",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.75600",
+                "marks": 253,
+                "fees_usd": "251.08136",
+                "fills": 125,
+                "fills_equal": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 15,
+        "source_summary_sha256": "9964295f524b370dbc4c1788cc7e5a36bfdf2747026b6cc7533bbc1a4ab1bc3c",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26359.702635,
+                "es_usd": 26359.702635,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26416.964385,
+                "es_usd": 26416.964385,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26416.964385,
+                "es_usd": 26416.964385,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11681.46760500",
+                "withholding_only_loss_usd": "11710.52710500",
+                "complete": true,
+                "after_tax_loss_usd": "11710.52710500",
+                "year_end_realized_net_usd": "-11804.694255",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.05950",
+                "marks": 253,
+                "fees_usd": "502.207605",
+                "fills": 119,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "26359.70263500",
+                "withholding_only_loss_usd": "26416.96438500",
+                "complete": true,
+                "after_tax_loss_usd": "26416.96438500",
+                "year_end_realized_net_usd": "-27037.794615",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "57.26175",
+                "marks": 253,
+                "fees_usd": "608.257635",
+                "fills": 123,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "4429.19408000",
+                "withholding_only_loss_usd": "4454.58764000",
+                "complete": true,
+                "after_tax_loss_usd": "4454.58764000",
+                "year_end_realized_net_usd": "-5574.463865",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.35175",
+                "marks": 253,
+                "fees_usd": "512.980890",
+                "fills": 113,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "6465.95081000",
+                "withholding_only_loss_usd": "6496.28148500",
+                "complete": true,
+                "after_tax_loss_usd": "6496.28148500",
+                "year_end_realized_net_usd": "-7652.112710",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.69675",
+                "marks": 253,
+                "fees_usd": "509.859735",
+                "fills": 113,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "1663.78462500",
+                "withholding_only_loss_usd": "1688.83837500",
+                "complete": true,
+                "after_tax_loss_usd": "1688.83837500",
+                "year_end_realized_net_usd": "-3733.522275",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.05375",
+                "marks": 253,
+                "fees_usd": "525.239625",
+                "fills": 108,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1663.78462500",
+                "withholding_only_loss_usd": "1688.83837500",
+                "complete": true,
+                "after_tax_loss_usd": "1688.83837500",
+                "year_end_realized_net_usd": "-3733.522275",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.05375",
+                "marks": 253,
+                "fees_usd": "525.239625",
+                "fills": 108,
+                "fills_equal": true
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14806.21371,
+                "es_usd": 14806.21371,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14901.02939,
+                "es_usd": 14901.02939,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14901.02939,
+                "es_usd": 14901.02939,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "14806.21371000",
+                "withholding_only_loss_usd": "14901.02939000",
+                "complete": true,
+                "after_tax_loss_usd": "14901.02939000",
+                "year_end_realized_net_usd": "-16129.767595",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "104.92050",
+                "marks": 253,
+                "fees_usd": "502.948890",
+                "fills": 122,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "12833.34645500",
+                "withholding_only_loss_usd": "12931.15020500",
+                "complete": true,
+                "after_tax_loss_usd": "12931.15020500",
+                "year_end_realized_net_usd": "-14422.210295",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "97.80375",
+                "marks": 253,
+                "fees_usd": "445.861455",
+                "fills": 87,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "5976.21114500",
+                "withholding_only_loss_usd": "6063.17526500",
+                "complete": true,
+                "after_tax_loss_usd": "6063.17526500",
+                "year_end_realized_net_usd": "-7846.775750",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "83.60850",
+                "marks": 253,
+                "fees_usd": "616.868265",
+                "fills": 124,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "1414.38948500",
+                "withholding_only_loss_usd": "1509.46732000",
+                "complete": true,
+                "after_tax_loss_usd": "1509.46732000",
+                "year_end_realized_net_usd": "-3970.991310",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "89.27550",
+                "marks": 253,
+                "fees_usd": "542.989320",
+                "fills": 103,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2822.05926000",
+                "withholding_only_loss_usd": "-2727.03896500",
+                "complete": true,
+                "after_tax_loss_usd": "-2727.03896500",
+                "year_end_realized_net_usd": "-5608.715465",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.04250",
+                "marks": 253,
+                "fees_usd": "598.586535",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2822.05926000",
+                "withholding_only_loss_usd": "-2727.03896500",
+                "complete": true,
+                "after_tax_loss_usd": "-2727.03896500",
+                "year_end_realized_net_usd": "-5608.715465",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.04250",
+                "marks": 253,
+                "fees_usd": "598.586535",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14835.686345,
+                "es_usd": 14835.686345,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14865.499005,
+                "es_usd": 14865.499005,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14865.499005,
+                "es_usd": 14865.499005,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11992.74437500",
+                "withholding_only_loss_usd": "12023.64978500",
+                "complete": true,
+                "after_tax_loss_usd": "12023.64978500",
+                "year_end_realized_net_usd": "-12397.498015",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "34.76400",
+                "marks": 253,
+                "fees_usd": "374.215785",
+                "fills": 121,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "14835.68634500",
+                "withholding_only_loss_usd": "14865.49900500",
+                "complete": true,
+                "after_tax_loss_usd": "14865.49900500",
+                "year_end_realized_net_usd": "-15228.375195",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.67125",
+                "marks": 253,
+                "fees_usd": "359.212755",
+                "fills": 117,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "3013.28651500",
+                "withholding_only_loss_usd": "3015.52421000",
+                "complete": true,
+                "after_tax_loss_usd": "3015.52421000",
+                "year_end_realized_net_usd": "-4256.105780",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "14.59800",
+                "marks": 253,
+                "fees_usd": "345.726210",
+                "fills": 98,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "5622.89465000",
+                "withholding_only_loss_usd": "5633.27734500",
+                "complete": true,
+                "after_tax_loss_usd": "5633.27734500",
+                "year_end_realized_net_usd": "-6920.013915",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "22.74300",
+                "marks": 253,
+                "fees_usd": "341.724345",
+                "fills": 98,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "319.93288000",
+                "withholding_only_loss_usd": "335.80663000",
+                "complete": true,
+                "after_tax_loss_usd": "335.80663000",
+                "year_end_realized_net_usd": "-2328.470530",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "351.317880",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "319.93288000",
+                "withholding_only_loss_usd": "335.80663000",
+                "complete": true,
+                "after_tax_loss_usd": "335.80663000",
+                "year_end_realized_net_usd": "-2328.470530",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "351.317880",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8035.673405,
+                "es_usd": 8035.673405,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8089.507655,
+                "es_usd": 8089.507655,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8089.507655,
+                "es_usd": 8089.507655,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "7975.5462400",
+                "withholding_only_loss_usd": "8034.9064900",
+                "complete": true,
+                "after_tax_loss_usd": "8034.9064900",
+                "year_end_realized_net_usd": "-8905.019535",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "59.36025",
+                "marks": 253,
+                "fees_usd": "316.131240",
+                "fills": 115,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "8035.6734050",
+                "withholding_only_loss_usd": "8089.5076550",
+                "complete": true,
+                "after_tax_loss_usd": "8089.5076550",
+                "year_end_realized_net_usd": "-8946.634150",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "53.83425",
+                "marks": 253,
+                "fees_usd": "278.148405",
+                "fills": 81,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-770.4434950",
+                "withholding_only_loss_usd": "-717.1297450",
+                "complete": true,
+                "after_tax_loss_usd": "-717.1297450",
+                "year_end_realized_net_usd": "-2599.938520",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "50.00325",
+                "marks": 253,
+                "fees_usd": "362.231505",
+                "fills": 112,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3205.5714450",
+                "withholding_only_loss_usd": "-3150.1899450",
+                "complete": true,
+                "after_tax_loss_usd": "-2897.34444690",
+                "year_end_realized_net_usd": "1944.965370",
+                "year_end_capital_tax_usd": "252.84549810",
+                "cash_tax_withheld_usd": "50.80350",
+                "marks": 253,
+                "fees_usd": "322.428555",
+                "fills": 90,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1679.09690000",
+                "withholding_only_loss_usd": "-1621.14457000",
+                "complete": true,
+                "after_tax_loss_usd": "-1621.14457000",
+                "year_end_realized_net_usd": "-3686.458965",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.60750",
+                "marks": 253,
+                "fees_usd": "375.672930",
+                "fills": 125,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1679.09690000",
+                "withholding_only_loss_usd": "-1621.14457000",
+                "complete": true,
+                "after_tax_loss_usd": "-1621.14457000",
+                "year_end_realized_net_usd": "-3686.458965",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.60750",
+                "marks": 253,
+                "fees_usd": "375.672930",
+                "fills": 125,
+                "fills_equal": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 20,
+        "source_summary_sha256": "92e90654d1bffbca991635b713b77897a1052897e602d894c2d08de1f9494c28",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26567.5545,
+                "es_usd": 26567.5545,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26598.96268,
+                "es_usd": 26598.96268,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26598.96268,
+                "es_usd": 26598.96268,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "11843.1753000",
+                "withholding_only_loss_usd": "11872.2348000",
+                "complete": true,
+                "after_tax_loss_usd": "11872.2348000",
+                "year_end_realized_net_usd": "-11964.86750",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.05950",
+                "marks": 253,
+                "fees_usd": "669.45530",
+                "fills": 119,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "26567.5545000",
+                "withholding_only_loss_usd": "26598.9626800",
+                "complete": true,
+                "after_tax_loss_usd": "26598.9626800",
+                "year_end_realized_net_usd": "-27208.92274",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "56.82300",
+                "marks": 253,
+                "fees_usd": "810.44968",
+                "fills": 123,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "4620.7182200",
+                "withholding_only_loss_usd": "4647.9117200",
+                "complete": true,
+                "after_tax_loss_usd": "4647.9117200",
+                "year_end_realized_net_usd": "-5765.03552",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.19350",
+                "marks": 253,
+                "fees_usd": "683.69822",
+                "fills": 114,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "6655.0266800",
+                "withholding_only_loss_usd": "6688.5651800",
+                "complete": true,
+                "after_tax_loss_usd": "6688.5651800",
+                "year_end_realized_net_usd": "-7841.64398",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.53850",
+                "marks": 253,
+                "fees_usd": "679.53668",
+                "fills": 114,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1834.0855000",
+                "withholding_only_loss_usd": "1859.1392500",
+                "complete": true,
+                "after_tax_loss_usd": "1859.1392500",
+                "year_end_realized_net_usd": "-3901.56070",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.05375",
+                "marks": 253,
+                "fees_usd": "700.12050",
+                "fills": 108,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1834.0855000",
+                "withholding_only_loss_usd": "1859.1392500",
+                "complete": true,
+                "after_tax_loss_usd": "1859.1392500",
+                "year_end_realized_net_usd": "-3901.56070",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.05375",
+                "marks": 253,
+                "fees_usd": "700.12050",
+                "fills": 108,
+                "fills_equal": true
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 14922.56904,
+                "es_usd": 14922.56904,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15001.29854,
+                "es_usd": 15001.29854,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15001.29854,
+                "es_usd": 15001.29854,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "14922.5690400",
+                "withholding_only_loss_usd": "15001.2985400",
+                "complete": true,
+                "after_tax_loss_usd": "15001.2985400",
+                "year_end_realized_net_usd": "-16225.41548",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "104.80800",
+                "marks": 253,
+                "fees_usd": "668.57054",
+                "fills": 122,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "12887.1258200",
+                "withholding_only_loss_usd": "12984.7585700",
+                "complete": true,
+                "after_tax_loss_usd": "12984.7585700",
+                "year_end_realized_net_usd": "-14470.91594",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "97.63275",
+                "marks": 253,
+                "fees_usd": "592.76082",
+                "fills": 87,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "6166.2510200",
+                "withholding_only_loss_usd": "6254.9310200",
+                "complete": true,
+                "after_tax_loss_usd": "6254.9310200",
+                "year_end_realized_net_usd": "-8013.39440",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "83.47650",
+                "marks": 253,
+                "fees_usd": "822.34102",
+                "fills": 124,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1566.4270600",
+                "withholding_only_loss_usd": "1664.6784400",
+                "complete": true,
+                "after_tax_loss_usd": "1664.6784400",
+                "year_end_realized_net_usd": "-4093.11338",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "89.09100",
+                "marks": 253,
+                "fees_usd": "724.07494",
+                "fills": 103,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2629.5793800",
+                "withholding_only_loss_usd": "-2537.0070300",
+                "complete": true,
+                "after_tax_loss_usd": "-2537.0070300",
+                "year_end_realized_net_usd": "-5768.82414",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.01325",
+                "marks": 253,
+                "fees_usd": "797.63272",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2629.5793800",
+                "withholding_only_loss_usd": "-2537.0070300",
+                "complete": true,
+                "after_tax_loss_usd": "-2537.0070300",
+                "year_end_realized_net_usd": "-5768.82414",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "91.01325",
+                "marks": 253,
+                "fees_usd": "797.63272",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14958.42728,
+                "es_usd": 14958.42728,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14991.81203,
+                "es_usd": 14991.81203,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 14991.81203,
+                "es_usd": 14991.81203,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "12120.4863200",
+                "withholding_only_loss_usd": "12154.7856600",
+                "complete": true,
+                "after_tax_loss_usd": "12154.7856600",
+                "year_end_realized_net_usd": "-12521.50808",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "34.47750",
+                "marks": 253,
+                "fees_usd": "498.73816",
+                "fills": 121,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "14958.4272800",
+                "withholding_only_loss_usd": "14991.8120300",
+                "complete": true,
+                "after_tax_loss_usd": "14991.8120300",
+                "year_end_realized_net_usd": "-15347.58248",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.38475",
+                "marks": 253,
+                "fees_usd": "478.77228",
+                "fills": 117,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "3116.1682800",
+                "withholding_only_loss_usd": "3130.7662800",
+                "complete": true,
+                "after_tax_loss_usd": "3130.7662800",
+                "year_end_realized_net_usd": "-4369.12104",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "14.59800",
+                "marks": 253,
+                "fees_usd": "460.96828",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "5724.4424600",
+                "withholding_only_loss_usd": "5747.1854600",
+                "complete": true,
+                "after_tax_loss_usd": "5747.1854600",
+                "year_end_realized_net_usd": "-7031.69522",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "22.74300",
+                "marks": 253,
+                "fees_usd": "455.63246",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "429.2306200",
+                "withholding_only_loss_usd": "445.1043700",
+                "complete": true,
+                "after_tax_loss_usd": "445.1043700",
+                "year_end_realized_net_usd": "-2435.50582",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "468.20562",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "429.2306200",
+                "withholding_only_loss_usd": "445.1043700",
+                "complete": true,
+                "after_tax_loss_usd": "445.1043700",
+                "year_end_realized_net_usd": "-2435.50582",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "468.20562",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8128.38954,
+                "es_usd": 8128.38954,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8182.22379,
+                "es_usd": 8182.22379,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8182.22379,
+                "es_usd": 8182.22379,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "8055.508500",
+                "withholding_only_loss_usd": "8114.808000",
+                "complete": true,
+                "after_tax_loss_usd": "8114.808000",
+                "year_end_realized_net_usd": "-8982.24956",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "59.29950",
+                "marks": 253,
+                "fees_usd": "421.21850",
+                "fills": 115,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "8128.389540",
+                "withholding_only_loss_usd": "8182.223790",
+                "complete": true,
+                "after_tax_loss_usd": "8182.223790",
+                "year_end_realized_net_usd": "-9037.03220",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "53.83425",
+                "marks": 253,
+                "fees_usd": "370.86454",
+                "fills": 81,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-649.234340",
+                "withholding_only_loss_usd": "-596.050340",
+                "complete": true,
+                "after_tax_loss_usd": "-596.050340",
+                "year_end_realized_net_usd": "-2707.37964",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "49.87350",
+                "marks": 253,
+                "fees_usd": "482.66566",
+                "fills": 112,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-3097.046300",
+                "withholding_only_loss_usd": "-3042.711870",
+                "complete": true,
+                "after_tax_loss_usd": "-2801.7387974",
+                "year_end_realized_net_usd": "1853.63902",
+                "year_end_capital_tax_usd": "240.9730726",
+                "cash_tax_withheld_usd": "50.76225",
+                "marks": 253,
+                "fees_usd": "429.70288",
+                "fills": 90,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1527.3696800",
+                "withholding_only_loss_usd": "-1461.9681800",
+                "complete": true,
+                "after_tax_loss_usd": "-1461.9681800",
+                "year_end_realized_net_usd": "-3801.46158",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.40650",
+                "marks": 253,
+                "fees_usd": "500.06032",
+                "fills": 125,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1527.3696800",
+                "withholding_only_loss_usd": "-1461.9681800",
+                "complete": true,
+                "after_tax_loss_usd": "-1461.9681800",
+                "year_end_realized_net_usd": "-3801.46158",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.40650",
+                "marks": 253,
+                "fees_usd": "500.06032",
+                "fills": 125,
+                "fills_equal": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 25,
+        "source_summary_sha256": "9847635959b095099a9543bd6f8eb8ad75860cade9b99b441df9c59af58d0f91",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26708.51765,
+                "es_usd": 26708.51765,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26760.87945,
+                "es_usd": 26760.87945,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26760.87945,
+                "es_usd": 26760.87945,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "12011.99320000",
+                "withholding_only_loss_usd": "12037.37847500",
+                "complete": true,
+                "after_tax_loss_usd": "12037.37847500",
+                "year_end_realized_net_usd": "-12128.281225",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.02500",
+                "marks": 253,
+                "fees_usd": "837.223475",
+                "fills": 119,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "26708.51765000",
+                "withholding_only_loss_usd": "26760.87945000",
+                "complete": true,
+                "after_tax_loss_usd": "26760.87945000",
+                "year_end_realized_net_usd": "-27360.178300",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "56.41050",
+                "marks": 253,
+                "fees_usd": "1012.478950",
+                "fills": 123,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "4792.43542500",
+                "withholding_only_loss_usd": "4814.78400000",
+                "complete": true,
+                "after_tax_loss_usd": "4814.78400000",
+                "year_end_realized_net_usd": "-5929.635625",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.12000",
+                "marks": 253,
+                "fees_usd": "853.484000",
+                "fills": 114,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "6825.70350000",
+                "withholding_only_loss_usd": "6858.42697500",
+                "complete": true,
+                "after_tax_loss_usd": "6858.42697500",
+                "year_end_realized_net_usd": "-8009.233600",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.46500",
+                "marks": 253,
+                "fees_usd": "848.271975",
+                "fills": 114,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "2010.65290000",
+                "withholding_only_loss_usd": "2035.70665000",
+                "complete": true,
+                "after_tax_loss_usd": "2035.70665000",
+                "year_end_realized_net_usd": "-4075.865650",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.05375",
+                "marks": 253,
+                "fees_usd": "874.957900",
+                "fills": 108,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "2010.65290000",
+                "withholding_only_loss_usd": "2035.70665000",
+                "complete": true,
+                "after_tax_loss_usd": "2035.70665000",
+                "year_end_realized_net_usd": "-4075.865650",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.05375",
+                "marks": 253,
+                "fees_usd": "874.957900",
+                "fills": 108,
+                "fills_equal": true
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15065.447375,
+                "es_usd": 15065.447375,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15170.049125,
+                "es_usd": 15170.049125,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15170.049125,
+                "es_usd": 15170.049125,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "15065.44737500",
+                "withholding_only_loss_usd": "15170.04912500",
+                "complete": true,
+                "after_tax_loss_usd": "15170.04912500",
+                "year_end_realized_net_usd": "-16386.643725",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "104.60175",
+                "marks": 253,
+                "fees_usd": "835.342375",
+                "fills": 122,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "12966.36427500",
+                "withholding_only_loss_usd": "13067.00060000",
+                "complete": true,
+                "after_tax_loss_usd": "13067.00060000",
+                "year_end_realized_net_usd": "-14545.685675",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "97.42650",
+                "marks": 253,
+                "fees_usd": "739.174100",
+                "fills": 87,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "6360.17367500",
+                "withholding_only_loss_usd": "6448.81317500",
+                "complete": true,
+                "after_tax_loss_usd": "6448.81317500",
+                "year_end_realized_net_usd": "-8185.423100",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "83.31075",
+                "marks": 253,
+                "fees_usd": "1026.633925",
+                "fills": 124,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "1759.96002500",
+                "withholding_only_loss_usd": "1858.09012500",
+                "complete": true,
+                "after_tax_loss_usd": "1858.09012500",
+                "year_end_realized_net_usd": "-4254.216775",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "88.97775",
+                "marks": 253,
+                "fees_usd": "903.154875",
+                "fills": 103,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2406.10275000",
+                "withholding_only_loss_usd": "-2319.54822500",
+                "complete": true,
+                "after_tax_loss_usd": "-2319.54822500",
+                "year_end_realized_net_usd": "-5902.523025",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "90.75300",
+                "marks": 253,
+                "fees_usd": "996.336775",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2406.10275000",
+                "withholding_only_loss_usd": "-2319.54822500",
+                "complete": true,
+                "after_tax_loss_usd": "-2319.54822500",
+                "year_end_realized_net_usd": "-5902.523025",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "90.75300",
+                "marks": 253,
+                "fees_usd": "996.336775",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 15079.239425,
+                "es_usd": 15079.239425,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 15112.372175,
+                "es_usd": 15112.372175,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 15112.372175,
+                "es_usd": 15112.372175,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "12242.98990000",
+                "withholding_only_loss_usd": "12277.34140000",
+                "complete": true,
+                "after_tax_loss_usd": "12277.34140000",
+                "year_end_realized_net_usd": "-12640.257475",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "34.35150",
+                "marks": 253,
+                "fees_usd": "623.029900",
+                "fills": 121,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "15079.23942500",
+                "withholding_only_loss_usd": "15112.37217500",
+                "complete": true,
+                "after_tax_loss_usd": "15112.37217500",
+                "year_end_realized_net_usd": "-15461.272525",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.13275",
+                "marks": 253,
+                "fees_usd": "597.974425",
+                "fills": 117,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "3596.36347500",
+                "withholding_only_loss_usd": "3609.12587500",
+                "complete": true,
+                "after_tax_loss_usd": "3609.12587500",
+                "year_end_realized_net_usd": "-4862.547075",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "17.64975",
+                "marks": 253,
+                "fees_usd": "571.451125",
+                "fills": 109,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "6186.83497500",
+                "withholding_only_loss_usd": "6207.74237500",
+                "complete": true,
+                "after_tax_loss_usd": "6207.74237500",
+                "year_end_realized_net_usd": "-7507.318575",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.79475",
+                "marks": 253,
+                "fees_usd": "564.822625",
+                "fills": 109,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "546.28202500",
+                "withholding_only_loss_usd": "562.15577500",
+                "complete": true,
+                "after_tax_loss_usd": "562.15577500",
+                "year_end_realized_net_usd": "-2550.294775",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "585.257025",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "546.28202500",
+                "withholding_only_loss_usd": "562.15577500",
+                "complete": true,
+                "after_tax_loss_usd": "562.15577500",
+                "year_end_realized_net_usd": "-2550.294775",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "585.257025",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8221.907675,
+                "es_usd": 8221.907675,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8259.420275,
+                "es_usd": 8259.420275,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8259.420275,
+                "es_usd": 8259.420275,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "8161.6151250",
+                "withholding_only_loss_usd": "8206.9570500",
+                "complete": true,
+                "after_tax_loss_usd": "8206.9570500",
+                "year_end_realized_net_usd": "-9072.020375",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "59.29050",
+                "marks": 253,
+                "fees_usd": "525.966550",
+                "fills": 115,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "8221.9076750",
+                "withholding_only_loss_usd": "8259.4202750",
+                "complete": true,
+                "after_tax_loss_usd": "8259.4202750",
+                "year_end_realized_net_usd": "-9111.859600",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "53.82525",
+                "marks": 253,
+                "fees_usd": "463.030025",
+                "fills": 81,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-535.5930750",
+                "withholding_only_loss_usd": "-482.4090750",
+                "complete": true,
+                "after_tax_loss_usd": "-482.4090750",
+                "year_end_realized_net_usd": "-2810.654400",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "49.87350",
+                "marks": 253,
+                "fees_usd": "603.046925",
+                "fills": 112,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-2992.0788000",
+                "withholding_only_loss_usd": "-2936.7385500",
+                "complete": true,
+                "after_tax_loss_usd": "-2707.41679175",
+                "year_end_realized_net_usd": "1764.013525",
+                "year_end_capital_tax_usd": "229.32175825",
+                "cash_tax_withheld_usd": "50.76225",
+                "marks": 253,
+                "fees_usd": "536.986200",
+                "fills": 90,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-1402.02330000",
+                "withholding_only_loss_usd": "-1337.75950000",
+                "complete": true,
+                "after_tax_loss_usd": "-1337.75950000",
+                "year_end_realized_net_usd": "-3902.637350",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.40650",
+                "marks": 253,
+                "fees_usd": "624.639000",
+                "fills": 125,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1402.02330000",
+                "withholding_only_loss_usd": "-1337.75950000",
+                "complete": true,
+                "after_tax_loss_usd": "-1337.75950000",
+                "year_end_realized_net_usd": "-3902.637350",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.40650",
+                "marks": 253,
+                "fees_usd": "624.639000",
+                "fills": 125,
+                "fills_equal": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 30,
+        "source_summary_sha256": "20bfb9b3095735b9eb707cc849ba018755b01e2b082574d0509df74edd039cea",
+        "policies": {
+          "moderate/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26847.95097,
+                "es_usd": 26847.95097,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26887.55579,
+                "es_usd": 26887.55579,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.05555555555555555,
+                  0.05555555555555555
+                ],
+                "var_usd": 26887.55579,
+                "es_usd": 26887.55579,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "12168.6959900",
+                "withholding_only_loss_usd": "12183.6674500",
+                "complete": true,
+                "after_tax_loss_usd": "12183.6674500",
+                "year_end_realized_net_usd": "-12272.87000",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "28.99575",
+                "marks": 253,
+                "fees_usd": "1002.35670",
+                "fills": 118,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "26847.9509700",
+                "withholding_only_loss_usd": "26887.5557900",
+                "complete": true,
+                "after_tax_loss_usd": "26887.5557900",
+                "year_end_realized_net_usd": "-27476.21964",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "55.99200",
+                "marks": 253,
+                "fees_usd": "1213.10379",
+                "fills": 124,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "4948.2172700",
+                "withholding_only_loss_usd": "4975.1670200",
+                "complete": true,
+                "after_tax_loss_usd": "4975.1670200",
+                "year_end_realized_net_usd": "-6087.19822",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "26.94975",
+                "marks": 253,
+                "fees_usd": "1024.27227",
+                "fills": 114,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "6980.6842400",
+                "withholding_only_loss_usd": "7013.9789900",
+                "complete": true,
+                "after_tax_loss_usd": "7013.9789900",
+                "year_end_realized_net_usd": "-8161.96519",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.29475",
+                "marks": 253,
+                "fees_usd": "1018.02924",
+                "fills": 114,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "2175.9076700",
+                "withholding_only_loss_usd": "2200.9501700",
+                "complete": true,
+                "after_tax_loss_usd": "2200.9501700",
+                "year_end_realized_net_usd": "-4238.78297",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.04250",
+                "marks": 253,
+                "fees_usd": "1045.90767",
+                "fills": 108,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "2175.9076700",
+                "withholding_only_loss_usd": "2200.9501700",
+                "complete": true,
+                "after_tax_loss_usd": "2200.9501700",
+                "year_end_realized_net_usd": "-4238.78297",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "25.04250",
+                "marks": 253,
+                "fees_usd": "1045.90767",
+                "fills": 108,
+                "fills_equal": true
+              }
+            ]
+          },
+          "moderate/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15214.84182,
+                "es_usd": 15214.84182,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15313.45609,
+                "es_usd": 15313.45609,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 15313.45609,
+                "es_usd": 15313.45609,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "15214.8418200",
+                "withholding_only_loss_usd": "15313.4560900",
+                "complete": true,
+                "after_tax_loss_usd": "15313.4560900",
+                "year_end_realized_net_usd": "-16515.17497",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "104.11125",
+                "marks": 253,
+                "fees_usd": "1001.52984",
+                "fills": 122,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "12984.5236100",
+                "withholding_only_loss_usd": "13087.1161100",
+                "complete": true,
+                "after_tax_loss_usd": "13087.1161100",
+                "year_end_realized_net_usd": "-14687.90289",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "102.59250",
+                "marks": 253,
+                "fees_usd": "889.10361",
+                "fills": 87,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "6548.0664300",
+                "withholding_only_loss_usd": "6636.3834300",
+                "complete": true,
+                "after_tax_loss_usd": "6636.3834300",
+                "year_end_realized_net_usd": "-8353.47344",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "83.11350",
+                "marks": 253,
+                "fees_usd": "1229.84643",
+                "fills": 124,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "1916.7571700",
+                "withholding_only_loss_usd": "2012.9799400",
+                "complete": true,
+                "after_tax_loss_usd": "2012.9799400",
+                "year_end_realized_net_usd": "-4371.10620",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "88.56900",
+                "marks": 253,
+                "fees_usd": "1080.74844",
+                "fills": 102,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2217.5941400",
+                "withholding_only_loss_usd": "-2120.0917800",
+                "complete": true,
+                "after_tax_loss_usd": "-2120.0917800",
+                "year_end_realized_net_usd": "-6058.86336",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "90.60450",
+                "marks": 253,
+                "fees_usd": "1194.29172",
+                "fills": 131,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-2217.5941400",
+                "withholding_only_loss_usd": "-2120.0917800",
+                "complete": true,
+                "after_tax_loss_usd": "-2120.0917800",
+                "year_end_realized_net_usd": "-6058.86336",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "90.60450",
+                "marks": 253,
+                "fees_usd": "1194.29172",
+                "fills": 131,
+                "fills_equal": false
+              }
+            ]
+          },
+          "conservative/markowitz": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 15205.07921,
+                "es_usd": 15205.07921,
+                "status": "exceeds"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 15238.08596,
+                "es_usd": 15238.08596,
+                "status": "exceeds"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.1111111111111111,
+                  0.1111111111111111
+                ],
+                "var_usd": 15238.08596,
+                "es_usd": 15238.08596,
+                "status": "exceeds"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "12377.0405700",
+                "withholding_only_loss_usd": "12411.1400700",
+                "complete": true,
+                "after_tax_loss_usd": "12411.1400700",
+                "year_end_realized_net_usd": "-12767.19608",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "34.09950",
+                "marks": 253,
+                "fees_usd": "747.27057",
+                "fills": 121,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "15205.0792100",
+                "withholding_only_loss_usd": "15238.0859600",
+                "complete": true,
+                "after_tax_loss_usd": "15238.0859600",
+                "year_end_realized_net_usd": "-15583.23014",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.00675",
+                "marks": 253,
+                "fees_usd": "717.26421",
+                "fills": 117,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "3347.8089000",
+                "withholding_only_loss_usd": "3362.4069000",
+                "complete": true,
+                "after_tax_loss_usd": "3362.4069000",
+                "year_end_realized_net_usd": "-4596.30804",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "14.59800",
+                "marks": 253,
+                "fees_usd": "691.18890",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "5948.2208000",
+                "withholding_only_loss_usd": "5970.9638000",
+                "complete": true,
+                "after_tax_loss_usd": "5970.9638000",
+                "year_end_realized_net_usd": "-7251.01994",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "22.74300",
+                "marks": 253,
+                "fees_usd": "683.20080",
+                "fills": 98,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "669.5989100",
+                "withholding_only_loss_usd": "685.4726600",
+                "complete": true,
+                "after_tax_loss_usd": "685.4726600",
+                "year_end_realized_net_usd": "-2671.34921",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "702.53391",
+                "fills": 107,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "669.5989100",
+                "withholding_only_loss_usd": "685.4726600",
+                "complete": true,
+                "after_tax_loss_usd": "685.4726600",
+                "year_end_realized_net_usd": "-2671.34921",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "15.87375",
+                "marks": 253,
+                "fees_usd": "702.53391",
+                "fills": 107,
+                "fills_equal": true
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "original_tax_free": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8310.88456,
+                "es_usd": 8310.88456,
+                "status": "passes"
+              },
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8364.45781,
+                "es_usd": 8364.45781,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 8364.45781,
+                "es_usd": 8364.45781,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "original_tax_free_loss_usd": "8259.328030",
+                "withholding_only_loss_usd": "8318.255530",
+                "complete": true,
+                "after_tax_loss_usd": "8318.255530",
+                "year_end_realized_net_usd": "-9175.89005",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "58.92750",
+                "marks": 253,
+                "fees_usd": "630.73803",
+                "fills": 115,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "8310.884560",
+                "withholding_only_loss_usd": "8364.457810",
+                "complete": true,
+                "after_tax_loss_usd": "8364.457810",
+                "year_end_realized_net_usd": "-9208.43147",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "53.57325",
+                "marks": 253,
+                "fees_usd": "555.16956",
+                "fills": 81,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-416.020620",
+                "withholding_only_loss_usd": "-363.090120",
+                "complete": true,
+                "after_tax_loss_usd": "-363.090120",
+                "year_end_realized_net_usd": "-2918.17035",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "49.62000",
+                "marks": 253,
+                "fees_usd": "722.71938",
+                "fills": 112,
+                "fills_equal": true
+              },
+              {
+                "original_tax_free_loss_usd": "-2884.681560",
+                "withholding_only_loss_usd": "-2828.234750",
+                "complete": true,
+                "after_tax_loss_usd": "-2610.8063401",
+                "year_end_realized_net_usd": "1672.52623",
+                "year_end_capital_tax_usd": "217.4284099",
+                "cash_tax_withheld_usd": "50.76225",
+                "marks": 253,
+                "fees_usd": "644.13000",
+                "fills": 90,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1283.9206900",
+                "withholding_only_loss_usd": "-1229.1344200",
+                "complete": true,
+                "after_tax_loss_usd": "-1229.1344200",
+                "year_end_realized_net_usd": "-3984.27931",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.28800",
+                "marks": 253,
+                "fees_usd": "749.34258",
+                "fills": 125,
+                "fills_equal": false
+              },
+              {
+                "original_tax_free_loss_usd": "-1283.9206900",
+                "withholding_only_loss_usd": "-1229.1344200",
+                "complete": true,
+                "after_tax_loss_usd": "-1229.1344200",
+                "year_end_realized_net_usd": "-3984.27931",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "60.28800",
+                "marks": 253,
+                "fees_usd": "749.34258",
+                "fills": 125,
+                "fills_equal": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scale_at_most_20_percent": [
+      {
+        "commission_bps_per_side": 1,
+        "source_summary_sha256": "3beb8ca0bf209d0880929510f5253f67d8e8e8a73897785d008916ac94dc0373",
+        "policies": {
+          "conservative/markowitz": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7347.792675,
+                "es_usd": 7347.792675,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7347.792675,
+                "es_usd": 7347.792675,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "3413.39541900",
+                "complete": true,
+                "after_tax_loss_usd": "3413.39541900",
+                "year_end_realized_net_usd": "-3434.531285",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "10.74000",
+                "marks": 253,
+                "fees_usd": "10.585419",
+                "fills": 106
+              },
+              {
+                "withholding_only_loss_usd": "7347.79267500",
+                "complete": true,
+                "after_tax_loss_usd": "7347.79267500",
+                "year_end_realized_net_usd": "-7566.582694",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.52875",
+                "marks": 253,
+                "fees_usd": "11.868925",
+                "fills": 124
+              },
+              {
+                "withholding_only_loss_usd": "1573.20204700",
+                "complete": true,
+                "after_tax_loss_usd": "1573.20204700",
+                "year_end_realized_net_usd": "-2012.858343",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "9.11025",
+                "marks": 253,
+                "fees_usd": "10.296797",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "2631.26434300",
+                "complete": true,
+                "after_tax_loss_usd": "2631.26434300",
+                "year_end_realized_net_usd": "-3089.790639",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "12.44025",
+                "marks": 253,
+                "fees_usd": "10.189093",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "29.21099500",
+                "complete": true,
+                "after_tax_loss_usd": "29.21099500",
+                "year_end_realized_net_usd": "-713.240915",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "10.521745",
+                "fills": 94
+              },
+              {
+                "withholding_only_loss_usd": "29.21099500",
+                "complete": true,
+                "after_tax_loss_usd": "29.21099500",
+                "year_end_realized_net_usd": "-713.240915",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "10.521745",
+                "fills": 94
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 5444.793458,
+                "es_usd": 5444.793458,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 5444.793458,
+                "es_usd": 5444.793458,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "5444.79345800",
+                "complete": true,
+                "after_tax_loss_usd": "5444.79345800",
+                "year_end_realized_net_usd": "-5708.615597",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.72150",
+                "marks": 253,
+                "fees_usd": "12.811958",
+                "fills": 119
+              },
+              {
+                "withholding_only_loss_usd": "5157.94438300",
+                "complete": true,
+                "after_tax_loss_usd": "5157.94438300",
+                "year_end_realized_net_usd": "-5671.470759",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.69000",
+                "marks": 253,
+                "fees_usd": "10.864383",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "12.78497900",
+                "complete": true,
+                "after_tax_loss_usd": "12.78497900",
+                "year_end_realized_net_usd": "-2212.631860",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "30.57075",
+                "marks": 253,
+                "fees_usd": "12.937729",
+                "fills": 114
+              },
+              {
+                "withholding_only_loss_usd": "787.06004500",
+                "complete": true,
+                "after_tax_loss_usd": "787.06004500",
+                "year_end_realized_net_usd": "-2605.500562",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.53875",
+                "marks": 253,
+                "fees_usd": "12.139795",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "-1056.60172700",
+                "complete": true,
+                "after_tax_loss_usd": "-1056.60172700",
+                "year_end_realized_net_usd": "-1217.487348",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "12.730023",
+                "fills": 115
+              },
+              {
+                "withholding_only_loss_usd": "-1056.60172700",
+                "complete": true,
+                "after_tax_loss_usd": "-1056.60172700",
+                "year_end_realized_net_usd": "-1217.487348",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "12.730023",
+                "fills": 115
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 3,
+        "source_summary_sha256": "349e4998ea3140666843387dc55019f7e9095cf6182eb174b2a0499918fb1e20",
+        "policies": {
+          "conservative/markowitz": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7363.872464,
+                "es_usd": 7363.872464,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7363.872464,
+                "es_usd": 7363.872464,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "3428.34439100",
+                "complete": true,
+                "after_tax_loss_usd": "3428.34439100",
+                "year_end_realized_net_usd": "-3449.111989",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "10.74000",
+                "marks": 253,
+                "fees_usd": "31.754391",
+                "fills": 106
+              },
+              {
+                "withholding_only_loss_usd": "7363.87246400",
+                "complete": true,
+                "after_tax_loss_usd": "7363.87246400",
+                "year_end_realized_net_usd": "-7582.530021",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "24.52875",
+                "marks": 253,
+                "fees_usd": "35.598714",
+                "fills": 124
+              },
+              {
+                "withholding_only_loss_usd": "1593.79564100",
+                "complete": true,
+                "after_tax_loss_usd": "1593.79564100",
+                "year_end_realized_net_usd": "-2033.155029",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "9.11025",
+                "marks": 253,
+                "fees_usd": "30.890391",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "2651.64252900",
+                "complete": true,
+                "after_tax_loss_usd": "2651.64252900",
+                "year_end_realized_net_usd": "-3109.871917",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "12.44025",
+                "marks": 253,
+                "fees_usd": "30.567279",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "50.25448500",
+                "complete": true,
+                "after_tax_loss_usd": "50.25448500",
+                "year_end_realized_net_usd": "-733.982745",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "31.565235",
+                "fills": 94
+              },
+              {
+                "withholding_only_loss_usd": "50.25448500",
+                "complete": true,
+                "after_tax_loss_usd": "50.25448500",
+                "year_end_realized_net_usd": "-733.982745",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "31.565235",
+                "fills": 94
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 5470.417374,
+                "es_usd": 5470.417374,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 5470.417374,
+                "es_usd": 5470.417374,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "5470.41737400",
+                "complete": true,
+                "after_tax_loss_usd": "5470.41737400",
+                "year_end_realized_net_usd": "-5733.826791",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.72150",
+                "marks": 253,
+                "fees_usd": "38.435874",
+                "fills": 119
+              },
+              {
+                "withholding_only_loss_usd": "5179.67314900",
+                "complete": true,
+                "after_tax_loss_usd": "5179.67314900",
+                "year_end_realized_net_usd": "-5692.832277",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.69000",
+                "marks": 253,
+                "fees_usd": "32.593149",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "38.66043700",
+                "complete": true,
+                "after_tax_loss_usd": "38.66043700",
+                "year_end_realized_net_usd": "-2235.695580",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "30.57075",
+                "marks": 253,
+                "fees_usd": "38.813187",
+                "fills": 114
+              },
+              {
+                "withholding_only_loss_usd": "811.56970400",
+                "complete": true,
+                "after_tax_loss_usd": "811.56970400",
+                "year_end_realized_net_usd": "-2627.021686",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.53875",
+                "marks": 253,
+                "fees_usd": "36.419454",
+                "fills": 97
+              },
+              {
+                "withholding_only_loss_usd": "-1029.16227500",
+                "complete": true,
+                "after_tax_loss_usd": "-1029.16227500",
+                "year_end_realized_net_usd": "-1242.121450",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "38.189475",
+                "fills": 115
+              },
+              {
+                "withholding_only_loss_usd": "-1029.16227500",
+                "complete": true,
+                "after_tax_loss_usd": "-1029.16227500",
+                "year_end_realized_net_usd": "-1242.121450",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "38.189475",
+                "fills": 115
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 30,
+        "source_summary_sha256": "9f4e8c8db1ea5e967b0f373dde4f08f14fe875a64b615a1588e11f2e8ed7186b",
+        "policies": {
+          "conservative/markowitz": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7370.31239,
+                "es_usd": 7370.31239,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7370.31239,
+                "es_usd": 7370.31239,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "3695.2800200",
+                "complete": true,
+                "after_tax_loss_usd": "3695.2800200",
+                "year_end_realized_net_usd": "-3710.19200",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "10.58400",
+                "marks": 253,
+                "fees_usd": "313.87602",
+                "fills": 105
+              },
+              {
+                "withholding_only_loss_usd": "7370.3123900",
+                "complete": true,
+                "after_tax_loss_usd": "7370.3123900",
+                "year_end_realized_net_usd": "-7567.20255",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "22.66875",
+                "marks": 253,
+                "fees_usd": "345.33864",
+                "fills": 123
+              },
+              {
+                "withholding_only_loss_usd": "1866.0181200",
+                "complete": true,
+                "after_tax_loss_usd": "1866.0181200",
+                "year_end_realized_net_usd": "-2301.15675",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "9.07275",
+                "marks": 253,
+                "fees_usd": "307.76037",
+                "fills": 101
+              },
+              {
+                "withholding_only_loss_usd": "2915.7626300",
+                "complete": true,
+                "after_tax_loss_usd": "2915.7626300",
+                "year_end_realized_net_usd": "-3369.77126",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "12.40275",
+                "marks": 253,
+                "fees_usd": "304.54488",
+                "fills": 101
+              },
+              {
+                "withholding_only_loss_usd": "322.1878100",
+                "complete": true,
+                "after_tax_loss_usd": "322.1878100",
+                "year_end_realized_net_usd": "-1001.77991",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.40300",
+                "marks": 253,
+                "fees_usd": "315.71481",
+                "fills": 97
+              },
+              {
+                "withholding_only_loss_usd": "322.1878100",
+                "complete": true,
+                "after_tax_loss_usd": "322.1878100",
+                "year_end_realized_net_usd": "-1001.77991",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.40300",
+                "marks": 253,
+                "fees_usd": "315.71481",
+                "fills": 97
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 5803.61974,
+                "es_usd": 5803.61974,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 5803.61974,
+                "es_usd": 5803.61974,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "5803.6197400",
+                "complete": true,
+                "after_tax_loss_usd": "5803.6197400",
+                "year_end_realized_net_usd": "-6060.44266",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.48450",
+                "marks": 253,
+                "fees_usd": "383.26524",
+                "fills": 120
+              },
+              {
+                "withholding_only_loss_usd": "5473.3496100",
+                "complete": true,
+                "after_tax_loss_usd": "5473.3496100",
+                "year_end_realized_net_usd": "-5978.47710",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "33.56400",
+                "marks": 253,
+                "fees_usd": "325.80561",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "383.2906600",
+                "complete": true,
+                "after_tax_loss_usd": "383.2906600",
+                "year_end_realized_net_usd": "-2509.97250",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "30.05700",
+                "marks": 253,
+                "fees_usd": "388.99716",
+                "fills": 117
+              },
+              {
+                "withholding_only_loss_usd": "1122.2005800",
+                "complete": true,
+                "after_tax_loss_usd": "1122.2005800",
+                "year_end_realized_net_usd": "-2905.14268",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.52750",
+                "marks": 253,
+                "fees_usd": "363.71658",
+                "fills": 97
+              },
+              {
+                "withholding_only_loss_usd": "-609.8343300",
+                "complete": true,
+                "after_tax_loss_usd": "-609.8343300",
+                "year_end_realized_net_usd": "-1588.85088",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.15450",
+                "marks": 253,
+                "fees_usd": "380.32317",
+                "fills": 116
+              },
+              {
+                "withholding_only_loss_usd": "-609.8343300",
+                "complete": true,
+                "after_tax_loss_usd": "-609.8343300",
+                "year_end_realized_net_usd": "-1588.85088",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.15450",
+                "marks": 253,
+                "fees_usd": "380.32317",
+                "fills": 116
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "target_weights_at_most_20_percent": [
+      {
+        "commission_bps_per_side": 1,
+        "source_summary_sha256": "366e8f38ee69acf2d41a680f15a727d89d03d2b59795720577af33f4f450c725",
+        "policies": {
+          "conservative/markowitz": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 6928.105613,
+                "es_usd": 6928.105613,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 6928.105613,
+                "es_usd": 6928.105613,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "3413.39541900",
+                "complete": true,
+                "after_tax_loss_usd": "3413.39541900",
+                "year_end_realized_net_usd": "-3434.531285",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "10.74000",
+                "marks": 253,
+                "fees_usd": "10.585419",
+                "fills": 106
+              },
+              {
+                "withholding_only_loss_usd": "6928.10561300",
+                "complete": true,
+                "after_tax_loss_usd": "6928.10561300",
+                "year_end_realized_net_usd": "-7566.582694",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "41.41275",
+                "marks": 253,
+                "fees_usd": "12.137863",
+                "fills": 124
+              },
+              {
+                "withholding_only_loss_usd": "1573.20204700",
+                "complete": true,
+                "after_tax_loss_usd": "1573.20204700",
+                "year_end_realized_net_usd": "-2012.858343",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "9.11025",
+                "marks": 253,
+                "fees_usd": "10.296797",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "2631.26434300",
+                "complete": true,
+                "after_tax_loss_usd": "2631.26434300",
+                "year_end_realized_net_usd": "-3089.790639",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "12.44025",
+                "marks": 253,
+                "fees_usd": "10.189093",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "29.21099500",
+                "complete": true,
+                "after_tax_loss_usd": "29.21099500",
+                "year_end_realized_net_usd": "-713.240915",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "10.521745",
+                "fills": 94
+              },
+              {
+                "withholding_only_loss_usd": "29.21099500",
+                "complete": true,
+                "after_tax_loss_usd": "29.21099500",
+                "year_end_realized_net_usd": "-713.240915",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "10.521745",
+                "fills": 94
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 4395.575803,
+                "es_usd": 4395.575803,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 4395.575803,
+                "es_usd": 4395.575803,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "4395.57580300",
+                "complete": true,
+                "after_tax_loss_usd": "4395.57580300",
+                "year_end_realized_net_usd": "-5708.615597",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "75.93150",
+                "marks": 253,
+                "fees_usd": "13.484303",
+                "fills": 119
+              },
+              {
+                "withholding_only_loss_usd": "4105.59473500",
+                "complete": true,
+                "after_tax_loss_usd": "4105.59473500",
+                "year_end_realized_net_usd": "-5671.470759",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "76.02600",
+                "marks": 253,
+                "fees_usd": "11.538735",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "12.78497900",
+                "complete": true,
+                "after_tax_loss_usd": "12.78497900",
+                "year_end_realized_net_usd": "-2212.631860",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "30.57075",
+                "marks": 253,
+                "fees_usd": "12.937729",
+                "fills": 114
+              },
+              {
+                "withholding_only_loss_usd": "787.06004500",
+                "complete": true,
+                "after_tax_loss_usd": "787.06004500",
+                "year_end_realized_net_usd": "-2605.500562",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.53875",
+                "marks": 253,
+                "fees_usd": "12.139795",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "-1056.60172700",
+                "complete": true,
+                "after_tax_loss_usd": "-1056.60172700",
+                "year_end_realized_net_usd": "-1217.487348",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "12.730023",
+                "fills": 115
+              },
+              {
+                "withholding_only_loss_usd": "-1056.60172700",
+                "complete": true,
+                "after_tax_loss_usd": "-1056.60172700",
+                "year_end_realized_net_usd": "-1217.487348",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "12.730023",
+                "fills": 115
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 3,
+        "source_summary_sha256": "63612a613c2f3615836ece1e5c7ecf1dcb46bf1d70d14de25231a0832e2ac3d7",
+        "policies": {
+          "conservative/markowitz": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 6947.851257,
+                "es_usd": 6947.851257,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 6947.851257,
+                "es_usd": 6947.851257,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "3428.34439100",
+                "complete": true,
+                "after_tax_loss_usd": "3428.34439100",
+                "year_end_realized_net_usd": "-3449.111989",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "10.74000",
+                "marks": 253,
+                "fees_usd": "31.754391",
+                "fills": 106
+              },
+              {
+                "withholding_only_loss_usd": "6947.85125700",
+                "complete": true,
+                "after_tax_loss_usd": "6947.85125700",
+                "year_end_realized_net_usd": "-7582.530021",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "41.28675",
+                "marks": 253,
+                "fees_usd": "36.399507",
+                "fills": 124
+              },
+              {
+                "withholding_only_loss_usd": "1593.79564100",
+                "complete": true,
+                "after_tax_loss_usd": "1593.79564100",
+                "year_end_realized_net_usd": "-2033.155029",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "9.11025",
+                "marks": 253,
+                "fees_usd": "30.890391",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "2651.64252900",
+                "complete": true,
+                "after_tax_loss_usd": "2651.64252900",
+                "year_end_realized_net_usd": "-3109.871917",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "12.44025",
+                "marks": 253,
+                "fees_usd": "30.567279",
+                "fills": 103
+              },
+              {
+                "withholding_only_loss_usd": "50.25448500",
+                "complete": true,
+                "after_tax_loss_usd": "50.25448500",
+                "year_end_realized_net_usd": "-733.982745",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "31.565235",
+                "fills": 94
+              },
+              {
+                "withholding_only_loss_usd": "50.25448500",
+                "complete": true,
+                "after_tax_loss_usd": "50.25448500",
+                "year_end_realized_net_usd": "-733.982745",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.41425",
+                "marks": 253,
+                "fees_usd": "31.565235",
+                "fills": 94
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 4422.544409,
+                "es_usd": 4422.544409,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 4422.544409,
+                "es_usd": 4422.544409,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "4422.54440900",
+                "complete": true,
+                "after_tax_loss_usd": "4422.54440900",
+                "year_end_realized_net_usd": "-5733.826791",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "75.93150",
+                "marks": 253,
+                "fees_usd": "40.452909",
+                "fills": 119
+              },
+              {
+                "withholding_only_loss_usd": "4128.67220500",
+                "complete": true,
+                "after_tax_loss_usd": "4128.67220500",
+                "year_end_realized_net_usd": "-5692.832277",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "76.02600",
+                "marks": 253,
+                "fees_usd": "34.616205",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "38.66043700",
+                "complete": true,
+                "after_tax_loss_usd": "38.66043700",
+                "year_end_realized_net_usd": "-2235.695580",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "30.57075",
+                "marks": 253,
+                "fees_usd": "38.813187",
+                "fills": 114
+              },
+              {
+                "withholding_only_loss_usd": "811.56970400",
+                "complete": true,
+                "after_tax_loss_usd": "811.56970400",
+                "year_end_realized_net_usd": "-2627.021686",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.53875",
+                "marks": 253,
+                "fees_usd": "36.419454",
+                "fills": 97
+              },
+              {
+                "withholding_only_loss_usd": "-1029.16227500",
+                "complete": true,
+                "after_tax_loss_usd": "-1029.16227500",
+                "year_end_realized_net_usd": "-1242.121450",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "38.189475",
+                "fills": 115
+              },
+              {
+                "withholding_only_loss_usd": "-1029.16227500",
+                "complete": true,
+                "after_tax_loss_usd": "-1029.16227500",
+                "year_end_realized_net_usd": "-1242.121450",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.36525",
+                "marks": 253,
+                "fees_usd": "38.189475",
+                "fills": 115
+              }
+            ]
+          }
+        }
+      },
+      {
+        "commission_bps_per_side": 30,
+        "source_summary_sha256": "4acb683812d13bb24e3daea31ef450fc67e195af0362d98afe990de94b0025ce",
+        "policies": {
+          "conservative/markowitz": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7010.67896,
+                "es_usd": 7010.67896,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 7010.67896,
+                "es_usd": 7010.67896,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "3695.2800200",
+                "complete": true,
+                "after_tax_loss_usd": "3695.2800200",
+                "year_end_realized_net_usd": "-3710.19200",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "10.58400",
+                "marks": 253,
+                "fees_usd": "313.87602",
+                "fills": 105
+              },
+              {
+                "withholding_only_loss_usd": "7010.6789600",
+                "complete": true,
+                "after_tax_loss_usd": "7010.6789600",
+                "year_end_realized_net_usd": "-7567.20255",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "37.41075",
+                "marks": 253,
+                "fees_usd": "352.38321",
+                "fills": 123
+              },
+              {
+                "withholding_only_loss_usd": "1866.0181200",
+                "complete": true,
+                "after_tax_loss_usd": "1866.0181200",
+                "year_end_realized_net_usd": "-2301.15675",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "9.07275",
+                "marks": 253,
+                "fees_usd": "307.76037",
+                "fills": 101
+              },
+              {
+                "withholding_only_loss_usd": "2915.7626300",
+                "complete": true,
+                "after_tax_loss_usd": "2915.7626300",
+                "year_end_realized_net_usd": "-3369.77126",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "12.40275",
+                "marks": 253,
+                "fees_usd": "304.54488",
+                "fills": 101
+              },
+              {
+                "withholding_only_loss_usd": "322.1878100",
+                "complete": true,
+                "after_tax_loss_usd": "322.1878100",
+                "year_end_realized_net_usd": "-1001.77991",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.40300",
+                "marks": 253,
+                "fees_usd": "315.71481",
+                "fills": 97
+              },
+              {
+                "withholding_only_loss_usd": "322.1878100",
+                "complete": true,
+                "after_tax_loss_usd": "322.1878100",
+                "year_end_realized_net_usd": "-1001.77991",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "8.40300",
+                "marks": 253,
+                "fees_usd": "315.71481",
+                "fills": 97
+              }
+            ]
+          },
+          "conservative/kelly": {
+            "risk": {
+              "withholding_only": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 4783.12146,
+                "es_usd": 4783.12146,
+                "status": "passes"
+              },
+              "after_tax": {
+                "unresolved_mass": "0",
+                "exceedance_probability_bounds": [
+                  0.0,
+                  0.0
+                ],
+                "var_usd": 4783.12146,
+                "es_usd": 4783.12146,
+                "status": "passes"
+              }
+            },
+            "scenarios": [
+              {
+                "withholding_only_loss_usd": "4783.1214600",
+                "complete": true,
+                "after_tax_loss_usd": "4783.1214600",
+                "year_end_realized_net_usd": "-6060.44266",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "75.31650",
+                "marks": 253,
+                "fees_usd": "403.25496",
+                "fills": 120
+              },
+              {
+                "withholding_only_loss_usd": "4449.7775400",
+                "complete": true,
+                "after_tax_loss_usd": "4449.7775400",
+                "year_end_realized_net_usd": "-5978.47710",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "75.52200",
+                "marks": 253,
+                "fees_usd": "345.85554",
+                "fills": 96
+              },
+              {
+                "withholding_only_loss_usd": "383.2906600",
+                "complete": true,
+                "after_tax_loss_usd": "383.2906600",
+                "year_end_realized_net_usd": "-2509.97250",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "30.05700",
+                "marks": 253,
+                "fees_usd": "388.99716",
+                "fills": 117
+              },
+              {
+                "withholding_only_loss_usd": "1122.2005800",
+                "complete": true,
+                "after_tax_loss_usd": "1122.2005800",
+                "year_end_realized_net_usd": "-2905.14268",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "29.52750",
+                "marks": 253,
+                "fees_usd": "363.71658",
+                "fills": 97
+              },
+              {
+                "withholding_only_loss_usd": "-609.8343300",
+                "complete": true,
+                "after_tax_loss_usd": "-609.8343300",
+                "year_end_realized_net_usd": "-1588.85088",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.15450",
+                "marks": 253,
+                "fees_usd": "380.32317",
+                "fills": 116
+              },
+              {
+                "withholding_only_loss_usd": "-609.8343300",
+                "complete": true,
+                "after_tax_loss_usd": "-609.8343300",
+                "year_end_realized_net_usd": "-1588.85088",
+                "year_end_capital_tax_usd": "0.00",
+                "cash_tax_withheld_usd": "27.15450",
+                "marks": 253,
+                "fees_usd": "380.32317",
+                "fills": 116
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
