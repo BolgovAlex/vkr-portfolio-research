@@ -1,7 +1,8 @@
 """Minimal event accounting, not a complete historical backtester.
 
 USD, long-only, whole nominal shares for trades, and explicit T+0 trade
-settlement. Dividend claims are separate from settled cash. SpinOff handles
+settlement. Claims are separate from settled cash. MandatoryMerger books
+whole successor shares, cash and fractional rights separately. SpinOff handles
 ex-separation; intraday when-issued trading and due-bill settlement are outside
 this module. Provider adjusted prices never silently become execution prices.
 """
@@ -249,6 +250,7 @@ class PortfolioState:
     used_claim_ids: set[str] = field(default_factory=set)
     price_valid_from: dict[str, Moment] = field(default_factory=dict)
     detached_event_ids: dict[str, set[str]] = field(default_factory=dict)
+    retired_instruments: set[str] = field(default_factory=set)
 
 
 @dataclass(frozen=True)
@@ -313,7 +315,7 @@ class PayClaim(Action):
 class ConfirmClaim(Action):
     claim_id: str
     amount: Decimal
-    pay_date: date
+    pay_date: date | None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -329,6 +331,15 @@ class SpinOff(Action):
     eligible_nominal_qty: Decimal | None = None
     legal_distribution_date: date | None = None
     ratio_precision: str = "exact"
+
+
+@dataclass(frozen=True, kw_only=True)
+class MandatoryMerger(Action):
+    predecessor_id: str
+    effective_date: date
+    successor_id: str | None = None
+    successor_ratio: Decimal = Decimal("0")
+    cash_per_old_share: Decimal = Decimal("0")
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -358,6 +369,7 @@ _RULES = {
     PayClaim: ("payment", Phase.PAYMENT),
     ConfirmClaim: ("claim_confirmation", Phase.BEFORE_OPEN),
     SpinOff: ("ex_separation", Phase.BEFORE_OPEN),
+    MandatoryMerger: ("mandatory_merger", Phase.BEFORE_OPEN),
     ReleaseShares: ("delivery_release", Phase.BEFORE_OPEN),
     Trade: ("trade", Phase.TRADE),
     SetMark: ("mark", Phase.MARK),
@@ -464,8 +476,8 @@ class Ledger:
         key = (action.event_id, stage)
         if key in self._state.applied_stages:
             raise DuplicateEvent(f"Already applied: {key}")
-        mark_at_close = type(action) is SetMark and action.when.phase is Phase.CLOSE
-        if action.when.phase is not phase and not mark_at_close:
+        close_phase_allowed = type(action) in (SetMark, MandatoryMerger) and action.when.phase is Phase.CLOSE
+        if action.when.phase is not phase and not close_phase_allowed:
             raise PhaseError(f"{type(action).__name__} requires {phase.name}")
         if self._state.last_moment is not None and action.when <= self._state.last_moment:
             raise TimeOrderError("Actions must have strictly increasing Moments")
@@ -515,6 +527,11 @@ class Ledger:
     def _require_instrument(self, instrument_id: str) -> None:
         if instrument_id not in self._instruments:
             raise ValidationError(f"Unregistered permanent instrument ID: {instrument_id}")
+
+    def _require_live_instrument(self, state: PortfolioState, instrument_id: str) -> None:
+        self._require_instrument(instrument_id)
+        if instrument_id in state.retired_instruments:
+            raise ValidationError("Instrument has been retired by a mandatory merger")
 
     def _check_evidence(self, evidence: Evidence, when: Moment | None) -> None:
         if not isinstance(evidence, Evidence):
@@ -581,7 +598,7 @@ class Ledger:
 
     def _dispatch(self, state: PortfolioState, action: Action) -> None:
         if isinstance(action, Split):
-            self._require_instrument(action.instrument_id)
+            self._require_live_instrument(state, action.instrument_id)
             self._check_effective_date(action.trading_effective_date, action.when, "split trading date")
             ratio = D(action.ratio)
             if ratio <= 0:
@@ -601,6 +618,7 @@ class Ledger:
             self._whole(self._nominal(state, key, state.sellable.get(key, D(0))))
 
         elif isinstance(action, DividendEntitlement):
+            self._require_live_instrument(state, action.instrument_id)
             self._check_effective_date(action.ex_date, action.when, "dividend ex-date")
             eligible = self._eligible(state, action.instrument_id, action.eligible_nominal_qty)
             rate = D(action.amount_per_nominal_share)
@@ -627,11 +645,16 @@ class Ledger:
 
         elif isinstance(action, ConfirmClaim):
             claim = self._get_claim(state, action.claim_id)
-            if claim.amount is not None:
-                raise ValidationError("Claim already has a known amount; revision needs reconciliation")
             amount = D(action.amount)
-            due = _date(action.pay_date)
-            if amount < 0 or due < action.when.day:
+            due = _date(action.pay_date) if action.pay_date is not None else None
+            merger_claim = (claim.source_event_id, "mandatory_merger") in state.applied_stages
+            if due is None and not merger_claim:
+                raise ValidationError("Legacy claim confirmation requires a payable date")
+            if claim.amount is not None:
+                fills_missing_date = merger_claim and claim.pay_date is None and due is not None and amount == claim.amount
+                if not fills_missing_date:
+                    raise ValidationError("Claim already has a known amount; revision needs reconciliation")
+            if amount < 0 or (due is not None and due < action.when.day):
                 raise ValidationError("Invalid confirmed proceeds or future payable date")
             state.receivables[action.claim_id] = replace(
                 claim, amount=amount, pay_date=due, evidence=action.evidence,
@@ -640,8 +663,11 @@ class Ledger:
         elif isinstance(action, SpinOff):
             self._spin_off(state, action)
 
+        elif isinstance(action, MandatoryMerger):
+            self._mandatory_merger(state, action)
+
         elif isinstance(action, ReleaseShares):
-            self._require_instrument(action.instrument_id)
+            self._require_live_instrument(state, action.instrument_id)
             quantity = D(action.quantity)
             key = action.instrument_id
             locked = state.positions.get(key, D(0)) - state.sellable.get(key, D(0))
@@ -654,13 +680,13 @@ class Ledger:
             self._trade(state, action)
 
         elif isinstance(action, SetMark):
-            self._require_instrument(action.instrument_id)
+            self._require_live_instrument(state, action.instrument_id)
             self._check_price(action.price, action.when, state, action.instrument_id, execution=False)
             state.marks[action.instrument_id] = action.price
 
     def _spin_off(self, state: PortfolioState, action: SpinOff) -> None:
-        self._require_instrument(action.parent_id)
-        self._require_instrument(action.child_id)
+        self._require_live_instrument(state, action.parent_id)
+        self._require_live_instrument(state, action.child_id)
         if action.parent_id == action.child_id:
             raise ValidationError("Distribution requires a different permanent child ID")
         if action.ratio_precision != "exact":
@@ -706,8 +732,49 @@ class Ledger:
         if action.child_price is not None:
             state.marks[action.child_id] = action.child_price
 
+    def _mandatory_merger(self, state: PortfolioState, action: MandatoryMerger) -> None:
+        if self.unit_mode is not UnitMode.NOMINAL:
+            raise UnsupportedConvention("Mandatory merger requires nominal units")
+        predecessor, successor = action.predecessor_id, action.successor_id
+        self._require_live_instrument(state, predecessor)
+        if _date(action.effective_date) > action.when.day:
+            raise ValidationError("Mandatory merger cannot be booked before it takes effect")
+        ratio, cash_rate = D(action.successor_ratio), D(action.cash_per_old_share)
+        if ratio < 0 or cash_rate < 0 or (ratio == 0 and cash_rate == 0):
+            raise ValidationError("Mandatory merger needs nonnegative terms and positive consideration")
+        if (successor is None) != (ratio == 0) or successor == predecessor:
+            raise ValidationError("Stock consideration needs a different successor and positive ratio")
+        if successor is not None:
+            self._require_live_instrument(state, successor)
+
+        quantity = state.positions.pop(predecessor, D(0))
+        state.sellable.pop(predecessor, None)
+        state.marks.pop(predecessor, None)
+        state.retired_instruments.add(predecessor)
+
+        if quantity and cash_rate:
+            cash_id = action.event_id + ":cash"
+            self._new_claim_id(state, cash_id)
+            state.receivables[cash_id] = Claim(
+                cash_id, "cash_merger", quantity * cash_rate, None,
+                predecessor, quantity, action.event_id, action.evidence,
+            )
+        if successor is not None and quantity:
+            entitlement = quantity * ratio
+            whole = entitlement.to_integral_value(rounding=ROUND_FLOOR)
+            fraction = entitlement - whole
+            if whole:
+                state.positions[successor] = state.positions.get(successor, D(0)) + whole
+            if fraction:
+                fraction_id = action.event_id + ":cash_in_lieu"
+                self._new_claim_id(state, fraction_id)
+                state.receivables[fraction_id] = Claim(
+                    fraction_id, "cash_in_lieu", None, None,
+                    successor, fraction, action.event_id, action.evidence,
+                )
+
     def _trade(self, state: PortfolioState, action: Trade) -> None:
-        self._require_instrument(action.instrument_id)
+        self._require_live_instrument(state, action.instrument_id)
         if action.trading_regime != "regular_way":
             raise UnsupportedConvention("Only regular_way trades are supported; WI/due-bill trades need another handler")
         key = action.instrument_id
@@ -767,6 +834,9 @@ class Ledger:
             self._require_instrument(key)
             if scale <= 0 or (self.unit_mode is UnitMode.NOMINAL and scale != D(1)):
                 raise ValidationError("Invalid accounting unit scale")
+        active_ids = state.positions.keys() | state.sellable.keys() | state.marks.keys()
+        if state.retired_instruments & active_ids:
+            raise ValidationError("Retired instruments cannot keep positions or marks")
         for key in set(state.positions) | set(state.sellable):
             self._require_instrument(key)
             held = state.positions.get(key, D(0))
@@ -838,4 +908,6 @@ class Ledger:
                 postings.append(Posting(account, key, deepcopy(first), deepcopy(second), delta))
         if before.detached_parent_ids != after.detached_parent_ids:
             postings.append(Posting("detached_rights", "parents", frozenset(before.detached_parent_ids), frozenset(after.detached_parent_ids), None))
+        for key in sorted(after.retired_instruments - before.retired_instruments):
+            postings.append(Posting("retired", key, False, True, None))
         return tuple(postings)
