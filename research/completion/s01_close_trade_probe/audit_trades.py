@@ -169,7 +169,7 @@ def match_day(root, raw, day, identifiers, conditional):
 
 
 def audit(root, raw):
-    from tools.s09.m06_october_rights import coverage
+    from tools.data_foundation.m02_reserved_roster import coverage
     from tools.stage_close.s03 import ROOT
 
     assert root.resolve() == ROOT.resolve()

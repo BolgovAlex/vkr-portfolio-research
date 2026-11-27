@@ -1,0 +1,81 @@
+{
+  "verification_date": "2026-11-27",
+  "calendar": {
+    "entry": "2023-10-02",
+    "entry_adjacent_witness": "2023-10-03",
+    "exit": "2023-11-01"
+  },
+  "consolidated_daily_taq": {
+    "source": "https://www.nyse.com/data-products/catalog/daily-taq/",
+    "public_directory": "https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/",
+    "public_directory_http": 200,
+    "dates_checked": ["20231002", "20231003", "20231101"],
+    "declared_file_templates": ["EQY_US_ALL_TRADE_{date}.gz", "EQY_US_ALL_ADMIN_CTS_{date}.gz", "EQY_US_ALL_ADMIN_UTP_{date}.gz"],
+    "ftp_size_response_for_these_templates_and_dates": 550,
+    "exit_additional_templates_ftp_550": ["EQY_US_ALL_TRADE_ADMIN_20231101.gz", "EQY_US_ALL_REF_MASTER_20231101.gz"]
+  },
+  "additional_venue_samples": {
+    "nyse_american": {
+      "public_directory": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20AMERICAN%20TRADES/",
+      "template": "EQY_US_TAQ_AMEX_TRADES_{date}.gz",
+      "entry_and_adjacent_http": 200,
+      "exit_ftp_size": 550
+    },
+    "nyse_national": {
+      "public_directory": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20NATIONAL%20TRADES/",
+      "template": "EQY_US_TAQ_NATIONAL_TRADES_{date}.gz",
+      "entry_and_adjacent_http": 200,
+      "exit_ftp_size": 550
+    },
+    "nyse_arca": {
+      "public_directory": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20ARCA%20TRADES/",
+      "templates": ["EQY_US_TAQ_ARCA_TRADES_{date}.gz", "EQY_US_TAQ_ARCA_TRADES_1_{date}.gz"],
+      "ftp_size_for_three_dates": 550
+    },
+    "nyse_chicago_texas": {
+      "public_directory": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20TEXAS%20TRADES/",
+      "templates": ["EQY_US_TAQ_CHICAGO_TRADES_{date}.gz", "EQY_US_TAQ_CHICAGO_TRADES_1_{date}.gz", "EQY_US_TAQ_TEXAS_TRADES_{date}.gz", "EQY_US_TAQ_TEXAS_TRADES_1_{date}.gz"],
+      "ftp_size_for_three_dates": 550
+    }
+  },
+  "nasdaq_itch": {
+    "public_directory": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/",
+    "public_directory_http": 200,
+    "dated_public_file_http": {
+      "10022023.NASDAQ_ITCH50.gz": 404,
+      "10032023.NASDAQ_ITCH50.gz": 404,
+      "11012023.NASDAQ_ITCH50.gz": 404,
+      "S110123-v50.txt.gz": 404
+    },
+    "subscriber_access": "https://nasdaqtrader.com/content/technicalSupport/specifications/dataproducts/ITCHFTP.pdf"
+  },
+  "nasdaq_nocp": {
+    "public_page": "https://www.nasdaq.com/market-activity/stocks/aapl/historical-nocp",
+    "page_timeframes": ["d5", "m1", "m3", "m6", "y1"],
+    "request": "https://api.nasdaq.com/api/company/AAPL/historical-nocp?timeframe=y1",
+    "control_http": 200,
+    "control_rows": 250,
+    "control_title_range": ["2025-11-28", "2026-11-24"],
+    "requested_target_dates_present": [],
+    "longer_queries": {
+      "timeframes": ["y3", "y5", "y10", "max"],
+      "http": 200,
+      "data": null
+    },
+    "scope": "The public response includes a trade date and official closing price. It supplies neither auction print volume nor security status."
+  },
+  "exit": {
+    "date": "2023-11-01",
+    "primary_execution_feed_available": false,
+    "confirmed_primary_venue_prints": null,
+    "nyse_trade_archive": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20TRADES/EQY_US_TAQ_NYSE_TRADES_20231101.gz",
+    "nyse_trade_archive_ftp_size": 550,
+    "cta_eodsum": {
+      "url": "https://ftp.nyse.com/cts_summary_files/CTA.Summary.EODSUM.20231101.csv",
+      "acquired_via": "anonymous FTP",
+      "bytes": 34156534,
+      "sha256": "44c416aaf97fd41b042643d385350c3e4de4beca2f3e7e05de3b34109afbfa4c"
+    },
+    "scope": "No primary auction trade feed for this date was recovered in the verified public paths. This is not a count of actual prints."
+  }
+}
