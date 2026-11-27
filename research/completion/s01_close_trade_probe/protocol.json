@@ -1,0 +1,43 @@
+{
+  "id": "s01-nys-close-trade-probe-2023-10",
+  "base_revision": "a43a09ea2daa9763eaf000ae57a514a9f3b15a17",
+  "s01_protocol_sha256": "d89580ffec2e4b1ca14bb8895ef416572f74290a778158fb6db3db74fdfa4f3f",
+  "s01_calendar_sha256": "ff24f80f99097b0ce409a28bce6ca82be44d2ce384436231f0b4c7778bb542c0",
+  "s02_sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+  "settlement_calendar_sha256": "dc7d8422de8f5fa43dfc61824d2218f67954477ba4b850c10f552ed4ff7fd14c",
+  "cta_parser_git_blob": "cbe9793b361ade64a00e5174cd39d15e850b203e",
+  "signal": "2023-09-29",
+  "scheduled_execution": "2023-10-02",
+  "adjacent_daily_check": "2023-10-03",
+  "settlement": "2023-10-04",
+  "first_spendable_open": "2023-10-05",
+  "cta_decoded_primary_venue": "NYSE",
+  "cash_posting_fixture": {
+    "ticker": "ABT",
+    "security_id": "CUSIP.002824100",
+    "side": "sell",
+    "shares_if_fully_filled": 100,
+    "commission_bps": 10,
+    "scope": "Fixed illustrative position and conditional full fill at the verified market closing print. This is a ledger check, not an observed strategy order."
+  },
+  "days": {
+    "2023-10-02": {
+      "trades_bytes": 100125513,
+      "trades_sha256": "dffdd864705ca350efc3144c3fb3ae347e9cbdd48955126571e4ff631e1e0827",
+      "cta_bytes": 34247436,
+      "cta_sha256": "74fc36c7a4cb79e3102f60605e3dcb0947a670370cc532689decd76f1fafe2ea"
+    },
+    "2023-10-03": {
+      "trades_bytes": 101573682,
+      "trades_sha256": "23359b119827cda589fe3bf152a93041430d991232202fa4c405950c3605a909",
+      "cta_bytes": 34608316,
+      "cta_sha256": "d24f10726ff159d8cb3125ce11d88b632a7bbd5c6658614a93dec3bb0a817960"
+    }
+  },
+  "cta_correction_files": {
+    "2023-10-02": {"bytes": 197319, "sha256": "a8bdbf5ce1652271cb02ccf8c765234128cfd87b9ed6bcc3421b6249740eb855"},
+    "2023-10-03": {"bytes": 105135, "sha256": "af6293e9a6670408887bd20e261a4fd36c93bbcc2ca6fc44ec11ec5919190f64"},
+    "2023-10-04": {"bytes": 126432, "sha256": "685c9300e86ea4526d7bc18b5542c93d052d4fcba1a932fea1b84f4370404695"}
+  },
+  "scope": "NYSE venue only. Join both dates to the same frozen S02 roster by unique literal ticker. An unamended 220 print with closing-trade flag 6 must have positive price and quantity; official-close M is a separate field. Require agreement with recipient venue's CTA closing mark. Analyze observed venue events and accounting only. Do not reselect, fit or evaluate S01 policies."
+}
