@@ -11,3 +11,7 @@ python -B -m tools.s09.fixed_cohort_validation_feasible_start \
   research/completion/m05_fixed_cohort_holdout/validation_feasible_start_lock.json \
   --checkpoints /path/to/new-run/paths --output /path/to/new-run/summary.json
 ```
+
+## Статус прогона
+
+На момент остановки зафиксированы 331 завершенных и 0 отклоненных путей из 440. Еще 109 путей без итоговой квитанции. В новом розыгрыше 268 метод Марковица после отказа прошел исходные проверки за два шага Франка-Вульфа. Состав прогона и сохраненные контрольные суммы позволяют продолжить ту же заморозку. Подтверждение годового VaR по этому набору требует полного прогона. [Статус и контрольные суммы](feasible_start_report.json)
