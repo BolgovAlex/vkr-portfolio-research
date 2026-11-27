@@ -251,6 +251,8 @@ class PortfolioState:
     price_valid_from: dict[str, Moment] = field(default_factory=dict)
     detached_event_ids: dict[str, set[str]] = field(default_factory=dict)
     retired_instruments: set[str] = field(default_factory=set)
+    deferred_share_delivery: dict[str, dict[str, Decimal]] = field(default_factory=dict)
+    deferred_claim_payment: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -484,6 +486,13 @@ class Ledger:
         self._check_evidence(action.evidence, action.when)
         before = self._state
         after = deepcopy(before)
+        trading_date = action.when.day.isoformat()
+        for instrument_id, deliveries in tuple(after.deferred_share_delivery.items()):
+            remaining = {day: quantity for day, quantity in deliveries.items() if day > trading_date}
+            if remaining:
+                after.deferred_share_delivery[instrument_id] = remaining
+            else:
+                del after.deferred_share_delivery[instrument_id]
         with localcontext() as context:
             context.prec = 50
             self._dispatch(after, action)
@@ -584,7 +593,9 @@ class Ledger:
 
     def _eligible(self, state: PortfolioState, instrument_id: str, explicit: Decimal | None) -> Decimal:
         self._require_instrument(instrument_id)
-        nominal = self._nominal(state, instrument_id, state.positions.get(instrument_id, D(0)))
+        held = state.positions.get(instrument_id, D(0))
+        not_yet_distributed = sum(state.deferred_share_delivery.get(instrument_id, {}).values(), D(0))
+        nominal = self._nominal(state, instrument_id, held - not_yet_distributed)
         eligible = nominal if explicit is None else D(explicit)
         if eligible < 0 or eligible > nominal:
             raise ValidationError("Eligible quantity must be within the held nominal position")
@@ -608,6 +619,10 @@ class Ledger:
             if self.unit_mode is UnitMode.NOMINAL:
                 state.positions[key] = state.positions.get(key, D(0)) * ratio
                 state.sellable[key] = state.sellable.get(key, D(0)) * ratio
+                if key in state.deferred_share_delivery:
+                    state.deferred_share_delivery[key] = {
+                        day: quantity * ratio for day, quantity in state.deferred_share_delivery[key].items()
+                    }
                 if key in state.marks:
                     state.marks[key] = replace(state.marks[key], value=state.marks[key].value / ratio, executable=False)
             else:
@@ -642,6 +657,7 @@ class Ledger:
                 raise PaymentNotDue("Claim is not payable at this date")
             state.cash += claim.amount
             del state.receivables[action.claim_id]
+            state.deferred_claim_payment.pop(action.claim_id, None)
 
         elif isinstance(action, ConfirmClaim):
             claim = self._get_claim(state, action.claim_id)
@@ -656,6 +672,9 @@ class Ledger:
                     raise ValidationError("Claim already has a known amount; revision needs reconciliation")
             if amount < 0 or (due is not None and due < action.when.day):
                 raise ValidationError("Invalid confirmed proceeds or future payable date")
+            minimum = state.deferred_claim_payment.get(action.claim_id)
+            if minimum is not None and due is not None and due.isoformat() < minimum:
+                raise PaymentNotDue("Cash-in-lieu cannot be payable before legal distribution")
             state.receivables[action.claim_id] = replace(
                 claim, amount=amount, pay_date=due, evidence=action.evidence,
             )
@@ -671,8 +690,9 @@ class Ledger:
             quantity = D(action.quantity)
             key = action.instrument_id
             locked = state.positions.get(key, D(0)) - state.sellable.get(key, D(0))
+            locked -= sum(state.deferred_share_delivery.get(key, {}).values(), D(0))
             if quantity <= 0 or quantity > locked:
-                raise UnavailableSale("Release exceeds the locked economic position")
+                raise UnavailableSale("Release exceeds holdings currently eligible for delivery")
             self._whole(self._nominal(state, key, quantity))
             state.sellable[key] = state.sellable.get(key, D(0)) + quantity
 
@@ -684,6 +704,12 @@ class Ledger:
             self._check_price(action.price, action.when, state, action.instrument_id, execution=False)
             state.marks[action.instrument_id] = action.price
 
+    @staticmethod
+    def _defer_share_delivery(state: PortfolioState, instrument_id: str, day: date, quantity: Decimal) -> None:
+        dates = state.deferred_share_delivery.setdefault(instrument_id, {})
+        trading_date = day.isoformat()
+        dates[trading_date] = dates.get(trading_date, D(0)) + quantity
+
     def _spin_off(self, state: PortfolioState, action: SpinOff) -> None:
         self._require_live_instrument(state, action.parent_id)
         self._require_live_instrument(state, action.child_id)
@@ -693,10 +719,12 @@ class Ledger:
             raise UnconfirmedData("An approximate distribution ratio cannot create exact holdings or cash-in-lieu")
         if _date(action.ex_date) != action.when.day:
             raise ValidationError("SpinOff must be applied on its ex-separation date")
-        if action.legal_distribution_date is not None and _date(action.legal_distribution_date) > action.when.day:
-            raise ValidationError("Legal distribution cannot follow this ex-separation in this handler")
         if not isinstance(action.delivered, bool):
             raise ValidationError("delivered must be an explicit boolean")
+        distribution = _date(action.legal_distribution_date) if action.legal_distribution_date is not None else None
+        deferred = distribution is not None and distribution > action.when.day
+        if deferred and action.delivered:
+            raise UnavailableSale("Shares cannot be delivered before legal distribution")
         ratio = D(action.ratio)
         if ratio <= 0:
             raise ValidationError("Distribution ratio must be positive")
@@ -720,6 +748,8 @@ class Ledger:
                 claim_id, "cash_in_lieu", None, None, action.child_id,
                 fraction, action.event_id, action.evidence,
             )
+            if deferred:
+                state.deferred_claim_payment[claim_id] = distribution.isoformat()
         if action.parent_ex_price is None:
             # Rights can be established before the opening ex-price is known.
             state.marks.pop(action.parent_id, None)
@@ -729,6 +759,8 @@ class Ledger:
         if whole:
             state.positions[action.child_id] = state.positions.get(action.child_id, D(0)) + whole
             state.sellable[action.child_id] = state.sellable.get(action.child_id, D(0)) + (whole if action.delivered else D(0))
+            if deferred:
+                self._defer_share_delivery(state, action.child_id, distribution, whole)
         if action.child_price is not None:
             state.marks[action.child_id] = action.child_price
 
@@ -737,6 +769,8 @@ class Ledger:
             raise UnsupportedConvention("Mandatory merger requires nominal units")
         predecessor, successor = action.predecessor_id, action.successor_id
         self._require_live_instrument(state, predecessor)
+        if predecessor in state.deferred_share_delivery:
+            raise UnconfirmedData("Merger needs separate terms for stock rights awaiting legal distribution")
         if _date(action.effective_date) > action.when.day:
             raise ValidationError("Mandatory merger cannot be booked before it takes effect")
         ratio, cash_rate = D(action.successor_ratio), D(action.cash_per_old_share)
@@ -845,6 +879,11 @@ class Ledger:
                 raise ValidationError("Position/saleable quantity violates long-only limits")
             self._whole(self._nominal(state, key, held))
             self._whole(self._nominal(state, key, available))
+        for key, deliveries in state.deferred_share_delivery.items():
+            self._require_live_instrument(state, key)
+            locked = state.positions.get(key, D(0)) - state.sellable.get(key, D(0))
+            if any(quantity <= 0 for quantity in deliveries.values()) or sum(deliveries.values(), D(0)) > locked:
+                raise ValidationError("Deferred delivery exceeds locked holdings")
         for claim in state.receivables.values():
             if claim.amount is not None and claim.amount < 0:
                 raise ValidationError("Negative receivable is forbidden")
@@ -887,6 +926,8 @@ class Ledger:
             ("positions", "position"), ("sellable", "sellable"),
             ("unit_scales", "unit_scale"), ("marks", "mark"),
             ("receivables", "receivable"),
+            ("deferred_share_delivery", "deferred_delivery"),
+            ("deferred_claim_payment", "deferred_claim_payment"),
             ("price_valid_from", "price_valid_from"),
             ("detached_event_ids", "detached_event_ids"),
         ):

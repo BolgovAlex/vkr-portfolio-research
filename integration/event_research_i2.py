@@ -48,14 +48,18 @@ class FractionalResearchLedger(B.Ledger):
         # by a fractional SECURITY entitlement in this research convention.
         if action.delivered:
             raise B.UnsupportedConvention('This research model requires locked delivery at ex-separation')
-        super()._spin_off(state, action)
         claim_id = action.fraction_claim_id or action.event_id + ':cash_in_lieu'
-        claim = state.receivables.get(claim_id)
+        already_present = claim_id in state.receivables
+        super()._spin_off(state, action)
+        claim = None if already_present else state.receivables.get(claim_id)
         if claim is not None:
             if claim.kind != 'cash_in_lieu' or claim.amount is not None:
                 raise B.UnsupportedConvention('Unexpected fractional entitlement')
             amount = claim.underlying_quantity
             state.positions[action.child_id] = state.positions.get(action.child_id, D(0)) + amount
+            minimum = state.deferred_claim_payment.pop(claim_id, None)
+            if minimum is not None:
+                self._defer_share_delivery(state, action.child_id, date.fromisoformat(minimum), amount)
             if action.delivered:
                 state.sellable[action.child_id] = state.sellable.get(action.child_id, D(0)) + amount
             del state.receivables[claim_id]
