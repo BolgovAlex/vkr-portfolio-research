@@ -1,0 +1,207 @@
+{
+  "status": "complete",
+  "paths": 440,
+  "joint_confidence": 0.95,
+  "per_configuration_confidence": 0.9875,
+  "upper_var_rank": 440,
+  "joint_limit_confirmed": true,
+  "bounds": {
+    "source_80/kelly": {
+      "confirmed": true,
+      "var_usd": -8894.756168419553,
+      "es_usd": -7074.072221852427,
+      "upper_var_usd": -4037.9448007790925,
+      "strict_exceedances": 0,
+      "upper_exceedance_probability": 0.009909723317199288,
+      "mean_net_log_growth": 0.29829927845171816,
+      "mean_max_drawdown": 0.05945415538068077,
+      "worst_max_drawdown": 0.1244551413807925,
+      "mean_fees_usd": 170.19553685454548,
+      "fills": 49609,
+      "refusals": {
+        "outside_presubmitted_limit": 953
+      }
+    },
+    "source_80/markowitz": {
+      "confirmed": true,
+      "var_usd": -13636.572851029225,
+      "es_usd": -11584.917576058113,
+      "upper_var_usd": -10047.11706321765,
+      "strict_exceedances": 0,
+      "upper_exceedance_probability": 0.009909723317199288,
+      "mean_net_log_growth": 0.3296934610827252,
+      "mean_max_drawdown": 0.05651184542166853,
+      "worst_max_drawdown": 0.14764450354229508,
+      "mean_fees_usd": 212.65004571136362,
+      "fills": 57811,
+      "refusals": {
+        "outside_presubmitted_limit": 854
+      }
+    },
+    "cap_20/kelly": {
+      "confirmed": true,
+      "var_usd": 775.773156455456,
+      "es_usd": 1775.44659994843,
+      "upper_var_usd": 3041.460715053894,
+      "strict_exceedances": 0,
+      "upper_exceedance_probability": 0.009909723317199288,
+      "mean_net_log_growth": 0.09726614255497293,
+      "mean_max_drawdown": 0.02932613606914651,
+      "worst_max_drawdown": 0.10906132887090836,
+      "mean_fees_usd": 59.86632111136364,
+      "fills": 13106,
+      "refusals": {
+        "outside_presubmitted_limit": 339
+      }
+    },
+    "cap_20/markowitz": {
+      "confirmed": true,
+      "var_usd": -123.34330869575206,
+      "es_usd": 768.9604381116844,
+      "upper_var_usd": 1880.8388360031822,
+      "strict_exceedances": 0,
+      "upper_exceedance_probability": 0.009909723317199288,
+      "mean_net_log_growth": 0.09990017074016476,
+      "mean_max_drawdown": 0.02645318804078833,
+      "worst_max_drawdown": 0.07094071833352888,
+      "mean_fees_usd": 58.408704259090904,
+      "fills": 17574,
+      "refusals": {
+        "outside_presubmitted_limit": 385
+      }
+    }
+  },
+  "paired": {
+    "cap_20/kelly - source_80/kelly": {
+      "mean_annual_net_log_growth_difference": -0.2010331358967452,
+      "paired_percentile_interval_95": [
+        -0.20953983762168976,
+        -0.19248144223243344
+      ],
+      "mean_terminal_loss_difference_usd": 25235.425477306588,
+      "es_difference_usd": 8849.518821800857
+    },
+    "cap_20/markowitz - source_80/markowitz": {
+      "mean_annual_net_log_growth_difference": -0.22979329034256044,
+      "paired_percentile_interval_95": [
+        -0.23733201630260387,
+        -0.2221744083103179
+      ],
+      "mean_terminal_loss_difference_usd": 29222.016376105465,
+      "es_difference_usd": 12353.878014169797
+    },
+    "source_80/kelly - source_80/markowitz": {
+      "mean_annual_net_log_growth_difference": -0.03139418263100704,
+      "paired_percentile_interval_95": [
+        -0.03844386999790888,
+        -0.0242606536828321
+      ],
+      "mean_terminal_loss_difference_usd": 4258.194946390084,
+      "es_difference_usd": 4510.845354205686
+    },
+    "cap_20/kelly - cap_20/markowitz": {
+      "mean_annual_net_log_growth_difference": -0.002634028185191833,
+      "paired_percentile_interval_95": [
+        -0.0051484997174658376,
+        -0.00010653978534094164
+      ],
+      "mean_terminal_loss_difference_usd": 271.6040475912158,
+      "es_difference_usd": 1006.4861618367456
+    }
+  },
+  "solver_retries_by_cap": {
+    "source_80": 96,
+    "cap_20": 34
+  },
+  "reserved_outcomes_read": false,
+  "lock_id": "f61e2f2aa44de5a7634b196a5af82a37abdeb0119714b632a7d9261435a6f415",
+  "original_summary_sha256": "ada09286f197be44ddd8a3035eb6a7ea9a4fdafdaaa7803e9740828743678e1c",
+  "correction_code": {
+    "path": "tools/s09/recover_fixed_cohort.py",
+    "sha256": "96ab36245fb22b3d6f0b9ee872a4c14e389370bbe49cf34093c497e80355f044",
+    "bytes": 9573
+  },
+  "recovery": [
+    {
+      "index": 147,
+      "original_error": "RuntimeError: markowitz allocation: solver_failed, Optimality gap 1.78e-07: Optimization terminated successfully",
+      "original_sha256": "242121d6175ae550e23feda34cc5b691802ce08868c022fb5c5622098b51e64b",
+      "recovered_sha256": "91fc331288969e9359876d9a5195f8f14c5ed9540536833f00de22d71350937a",
+      "status": "complete",
+      "repairs": [
+        {
+          "kind": "frank_wolfe",
+          "tighter_gap": 1.7812497100116214e-07,
+          "recovered_gap": 6.543231161597503e-08,
+          "certificate_tolerance": 1e-07,
+          "accepted": true,
+          "iterations": 1
+        }
+      ]
+    },
+    {
+      "index": 178,
+      "original_error": "RuntimeError: markowitz allocation: infeasible, Allocation violates cash, concentration, risky exposure or scenario gross limits",
+      "original_sha256": "0962c1e115f795a19df8be02cd2b2b2082abf1baa786afb3b93870669c4d5394",
+      "recovered_sha256": "77c2ddafaf138cccabbf30724f6a76be489425a20ab8fc5f81fe297b17cdcddf",
+      "status": "complete",
+      "repairs": [
+        {
+          "kind": "feasibility_rounding",
+          "max_box_error": 0.0,
+          "max_linear_error": 5.33091848442524e-09,
+          "fraction": 2.665559171165892e-08,
+          "original_gap": 0.0,
+          "recovered_gap": 1.6692453079503178e-09,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "index": 303,
+      "original_error": "RuntimeError: markowitz allocation: solver_failed, Optimality gap 1.47e-07: Optimization terminated successfully",
+      "original_sha256": "a83c719a69bc80c3f6c13832187b3a6a874336200c5b9e237861dcca7c5a6731",
+      "recovered_sha256": "d66769eb91d47f437fbfe97aeb3c80d3f980ff1268798a39e898567f59ecca9f",
+      "status": "complete",
+      "repairs": [
+        {
+          "kind": "frank_wolfe",
+          "tighter_gap": 1.4651527586312385e-07,
+          "recovered_gap": 7.289918690228658e-08,
+          "certificate_tolerance": 1e-07,
+          "accepted": true,
+          "iterations": 1
+        }
+      ]
+    },
+    {
+      "index": 361,
+      "original_error": "RuntimeError: markowitz allocation: solver_failed, Optimality gap 2.75e-07: Optimization terminated successfully",
+      "original_sha256": "8c8ce6f192c9e6ba694c4e01e236519ddea6bb3ce2809769d1df8c3d38ec5da1",
+      "recovered_sha256": "2da9a59501ea6ca916dfadca60b665d7a10f70a1a0c7b83e32d382394aee6f0d",
+      "status": "complete",
+      "repairs": [
+        {
+          "kind": "frank_wolfe",
+          "tighter_gap": 2.7471564541248217e-07,
+          "recovered_gap": 6.528890490742345e-09,
+          "certificate_tolerance": 1e-07,
+          "accepted": true,
+          "iterations": 1
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "full_path_receipts": 440,
+    "accounts": 1760,
+    "daily_marks": 445280,
+    "account_table_sha256": "9b5ec65e2863a59f2b68eeebc7779f5a3f0dc4b761b3d5dc2a8fe7f9203dea96",
+    "full_summary_sha256": "e369da5cd1351d84d336e8bc253eba82035673bfbffa6df2f6540aaa18f44499",
+    "distinct_draw_sequences": 440,
+    "numerical_corrections": {
+      "frank_wolfe": 3,
+      "feasibility_rounding": 1
+    }
+  }
+}
