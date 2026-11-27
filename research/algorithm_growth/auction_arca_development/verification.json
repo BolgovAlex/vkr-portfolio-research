@@ -1,0 +1,218 @@
+{
+  "download": {
+    "source": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20ARCA%20INTEGRATED%20FEED/EQY_US_ARCA_IBF_9_20210104.gz",
+    "date": "2021-01-04",
+    "channel": 9,
+    "bytes": 590250893,
+    "sha256": "44e973ce7f4d7ad4c0ccf729c837ec7ad0ff6df78e3edd6261e6cb4a5539ed48",
+    "download_verified_ranges": [
+      {
+        "first": 0,
+        "last": 569933981
+      },
+      {
+        "first": 569933982,
+        "last": 590250892
+      }
+    ]
+  },
+  "replay": {
+    "source": {
+      "file": "EQY_US_ARCA_IBF_9_20210104.gz",
+      "date": "2021-01-04",
+      "market": "NYSE Arca",
+      "channel": 9,
+      "complete_gzip_and_newline_read": true,
+      "spec": "https://www.nyse.com/publicdocs/nyse/data/TAQ_XDP_Products_Client_Spec_v2.2b.pdf"
+    },
+    "counts": {
+      "lines": 32784407,
+      "cross_111": 57,
+      "closing_111_6": 8,
+      "corrections_113": 0,
+      "corrections_unmatched": 0,
+      "positive_closing_crosses_after_correction": 8,
+      "positive_symbols_after_correction": 8
+    },
+    "positive_closing_totals": {
+      "volume_shares": 4798,
+      "notional_usd": "420116.16"
+    },
+    "targets": {
+      "SPY": {
+        "mapping_in_channel": false,
+        "positive_closing_cross": false
+      },
+      "IWM": {
+        "mapping_in_channel": false,
+        "positive_closing_cross": false
+      },
+      "DIA": {
+        "mapping_in_channel": false,
+        "positive_closing_cross": false
+      },
+      "IVV": {
+        "mapping_in_channel": false,
+        "positive_closing_cross": false
+      },
+      "VOO": {
+        "mapping_in_channel": false,
+        "positive_closing_cross": false
+      }
+    },
+    "selection_rule": "positive target symbols; if none, first five lexicographically sorted positive symbols in this channel and day",
+    "selection": [
+      "BSCO",
+      "EMB",
+      "MDXG",
+      "PKW",
+      "TLT"
+    ],
+    "selection_is_fallback": true,
+    "positive_by_symbol": [
+      {
+        "symbol": "BSCO",
+        "crosses": 1,
+        "volume": 600,
+        "notional": "13428.00",
+        "events": [
+          {
+            "cross_id": "89853",
+            "time": "16:00:00.083440384",
+            "price": "22.38",
+            "volume": 600,
+            "initial_volume": 600,
+            "corrections": 0
+          }
+        ]
+      },
+      {
+        "symbol": "EMB",
+        "crosses": 1,
+        "volume": 200,
+        "notional": "23072.00",
+        "events": [
+          {
+            "cross_id": "89236",
+            "time": "16:00:00.081869312",
+            "price": "115.36",
+            "volume": 200,
+            "initial_volume": 200,
+            "corrections": 0
+          }
+        ]
+      },
+      {
+        "symbol": "MDXG",
+        "crosses": 1,
+        "volume": 12,
+        "notional": "111.12",
+        "events": [
+          {
+            "cross_id": "74723",
+            "time": "16:00:00.037048576",
+            "price": "9.26",
+            "volume": 12,
+            "initial_volume": 12,
+            "corrections": 0
+          }
+        ]
+      },
+      {
+        "symbol": "PKW",
+        "crosses": 1,
+        "volume": 378,
+        "notional": "27359.64",
+        "events": [
+          {
+            "cross_id": "91091",
+            "time": "16:00:00.081306624",
+            "price": "72.38",
+            "volume": 378,
+            "initial_volume": 378,
+            "corrections": 0
+          }
+        ]
+      },
+      {
+        "symbol": "TLT",
+        "crosses": 1,
+        "volume": 1108,
+        "notional": "174565.40",
+        "events": [
+          {
+            "cross_id": "91217",
+            "time": "16:00:00.085385728",
+            "price": "157.55",
+            "volume": 1108,
+            "initial_volume": 1108,
+            "corrections": 0
+          }
+        ]
+      },
+      {
+        "symbol": "VGIT",
+        "crosses": 1,
+        "volume": 500,
+        "notional": "34720.00",
+        "events": [
+          {
+            "cross_id": "88369",
+            "time": "16:00:00.081994240",
+            "price": "69.44",
+            "volume": 500,
+            "initial_volume": 500,
+            "corrections": 0
+          }
+        ]
+      },
+      {
+        "symbol": "VGLT",
+        "crosses": 1,
+        "volume": 1000,
+        "notional": "95750.00",
+        "events": [
+          {
+            "cross_id": "88493",
+            "time": "16:00:00.082093824",
+            "price": "95.75",
+            "volume": 1000,
+            "initial_volume": 1000,
+            "corrections": 0
+          }
+        ]
+      },
+      {
+        "symbol": "VTIP",
+        "crosses": 1,
+        "volume": 1000,
+        "notional": "51110.00",
+        "events": [
+          {
+            "cross_id": "91591",
+            "time": "16:00:00.082849024",
+            "price": "51.11",
+            "volume": 1000,
+            "initial_volume": 1000,
+            "corrections": 0
+          }
+        ]
+      }
+    ],
+    "corrections": [],
+    "interpretation": "closing auction bulk reported volume, not an individual order or proof of a MOC fill"
+  },
+  "independent_confirmation": {
+    "matched_records": 8,
+    "matched_fields": [
+      "symbol",
+      "cross_id",
+      "source_time",
+      "price",
+      "shares"
+    ],
+    "counts_only_for_channel": 9,
+    "total_lines": 32784407,
+    "corrected_volume_shares": 4798
+  }
+}

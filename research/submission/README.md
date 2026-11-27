@@ -20,6 +20,8 @@ SHA-256 архива `b6356d26808c23deab88d36cc8b9c05ab2bc44baac6355e38a56389a1a
 
 [Предыдущая редакция R3](VKR_REVIEW_2026-11-27_R3.zip)
 
+Дополнительные проверки после сборки R4. [Аукционы закрытия NYSE Arca](../algorithm_growth/auction_arca_development/README.md) · [Проверка решателя М05 с допустимой начальной точкой](../completion/m05_fixed_cohort_holdout/FEASIBLE_START.md)
+
 ## Project Proposal и защита
 
 [Материалы Project Proposal и ВКР](defense/README.md) - английский текст, слайды для двух выступлений, проверенное демо М08 и ответы комиссии
