@@ -66,10 +66,16 @@ def markdown(core):
                  f"предел {num(risk['annual_loss_limit_pct'])}% и статусы относятся к {gate_horizon} сессиям\n\n"
                  f"Модель переиспользует блоки по {risk['block_sessions']} сессии из {risk['historical_sessions']} "
                  'наблюдаемых сессий. Отрицательный VaR означает рост в модельном квантиле')
+    fx = core.get('capital_input')
+    conversion = (f"\nСтартовый капитал {num(fx['amount'])} EUR пересчитан по справочному курсу ЕЦБ "
+                  f"{num(fx['usd_per_eur'], 4)} USD за EUR на {day(fx['rate_date'])}. "
+                  "Деньги, издержки и риск рассчитаны в USD\n" if fx else '')
+    tickers = core.get('selected_tickers')
+    selection = f"\nВыбранные тикеры {', '.join(tickers)}\n" if tickers else ''
     return f'''# М08. Сравнение портфелей
 
 Расчет {core['run_id']} · {day(core['signal_date'])} → {day(core['execution_date'])} · {money(core['capital_usd'])} USD
-
+{conversion}{selection}
 {scope}
 
 | Стратегия | NAV | Расчетные деньги | Комиссия | Исполнения | Условный VaR | Верхняя граница 95% | Статус |
@@ -85,6 +91,7 @@ def markdown(core):
 def archive(record, source_bytes):
     core = record['core']
     config = {key: core[key] for key in CONFIG}
+    config.update({key: core[key] for key in ('capital_input', 'selected_tickers') if key in core})
     parts = {'positions.csv': positions_csv(record), 'config.json': json_bytes(config), 'report.md': markdown(core)}
     manifest = {
         'export_version': 1, 'record_schema_version': record['schema_version'],

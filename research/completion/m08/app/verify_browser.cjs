@@ -16,6 +16,8 @@ async function run(page, values, expectedState = 'complete') {
   await page.locator('#profile').selectOption(values.profile);
   await page.locator('#max-loss').fill(values.limit ?? '');
   await page.locator('#horizon').selectOption(values.horizon ?? '252');
+  await page.locator('#currency').selectOption(values.currency ?? 'USD');
+  await page.locator('#tickers').fill(values.tickers ?? '');
   const created = page.waitForResponse(response => response.url() === `${base}/jobs`);
   const started = performance.now();
   await page.getByRole('button', { name: 'Рассчитать', exact: true }).click();
@@ -40,8 +42,10 @@ async function validateArchive(page, expected, entry = null) {
   await page.getByRole('link', { name: 'Сохраненные', exact: true }).click();
   const row = page.getByRole('listitem').filter({ hasText: '31.12.2019 · $100\u202f000,00 · Умеренный · 252 сессий' });
   const linkFilter = entry ? page.locator(`[href="/result/${entry}"]`) : row.getByRole('link', { name: 'Открыть расчет' }).first();
+  const started = performance.now();
   await linkFilter.click();
   assert.ok(await page.getByRole('heading', { name: 'Результат сравнения' }).isVisible());
+  const openMs = Math.round(performance.now() - started);
   const link = page.getByRole('link', { name: 'Скачать JSON' });
   const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
   const exported = await readFile(await download.path());
@@ -66,7 +70,7 @@ async function validateArchive(page, expected, entry = null) {
   const verification = execFileSync(process.env.VKR_M08_ZIP_PYTHON || 'python3', [
     '-B', path.join(__dirname, 'verify_export.py'), await download.path(), bundlePath,
   ], { encoding: 'utf8' });
-  return { record, zip: JSON.parse(verification) };
+  return { record, zip: JSON.parse(verification), open_ms: openMs };
 }
 
 function exportedFilename(payload) {
@@ -85,10 +89,17 @@ async function main() {
     const baseParams = { date: '2019-12-31', capital: '100000', profile: 'moderate' };
     if (repeat) {
       await page.goto(base);
-      const { record, zip } = await validateArchive(page, expected);
+      const { record, zip, open_ms } = await validateArchive(page, expected, process.env.VKR_M08_USD_RECORD);
       if (process.env.VKR_M08_PREVIEW) await page.screenshot({ path: process.env.VKR_M08_PREVIEW });
+      const eurId = process.env.VKR_M08_EUR_RECORD;
+      const eur = eurId ? await validateArchive(page, null, eurId) : null;
+      if (eur) {
+        assert.equal(await page.locator('#currency').inputValue(), 'EUR');
+        assert.equal(await page.locator('#tickers').inputValue(), 'AAPL, AMD, MSFT');
+      }
       assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ reopened: record.record_id, exported_bytes_match: true, zip }));
+      console.log(JSON.stringify({ reopened: record.record_id, open_ms, exported_bytes_match: true, zip,
+        eur_reopened: eur?.record.record_id, eur_open_ms: eur?.open_ms, eur_zip: eur?.zip }));
       return;
     }
 
@@ -147,10 +158,31 @@ async function main() {
       assert.equal(await page.locator('#horizon').inputValue(), horizon);
       assert.match(await page.locator('.context-note').innerText(), /253/);
     }
+    const unknownTicker = await run(page, { ...baseParams, tickers: 'AAPL,ZZZINVALID' }, 'refused');
+    assert.equal(unknownTicker.reason, 'unavailable_universe');
+    assert.match(await page.getByRole('alert').innerText(), /ZZZINVALID/);
+    assert.equal(await page.locator('#tickers').inputValue(), 'AAPL,ZZZINVALID');
+
+    const eur = await run(page, { ...baseParams, capital: '100000.01', currency: 'EUR', tickers: 'msft, aapl, amd' });
+    const eurEntry = eur.result_url.split('/').at(-1);
+    await page.getByRole('button', { name: 'Сохранить расчет' }).click();
+    const eurArchive = await validateArchive(page, null, eurEntry);
+    const eurCore = eurArchive.record.core;
+    assert.deepEqual(eurCore.capital_input, { amount: '100000.01', currency: 'EUR', usd_per_eur: '1.1234', rate_date: '2019-12-31' });
+    assert.equal(eurCore.capital_usd, '112340.01');
+    assert.equal(eurCore.currency, 'USD');
+    assert.equal(eurCore.eligible_securities, 3);
+    assert.deepEqual(eurCore.selected_tickers, ['AAPL', 'AMD', 'MSFT']);
+    assert.ok(Object.values(eurCore.books).every(book =>
+      book.fill_count > 0 && book.positions.every(position => eurCore.selected_tickers.includes(position.ticker))));
+    assert.equal(await page.locator('#currency').inputValue(), 'EUR');
+    assert.equal(await page.locator('#tickers').inputValue(), 'AAPL, AMD, MSFT');
+    assert.match(await page.getByText(/Деньги, издержки и риск рассчитаны в USD/).innerText(), /112\u202f340,01/);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({
       baseline, unsupported, rejection, tightened, small, incomplete, cancelled, mobile_width: 390, firstSave,
       archive_record_id: record.record_id, archive_sha256: record.record_sha256, exported_bytes_match: true, zip,
+      unknownTicker, eur, eur_archive_record_id: eurEntry, eur_zip: eurArchive.zip,
     }, null, 2));
   } finally {
     await browser.close();

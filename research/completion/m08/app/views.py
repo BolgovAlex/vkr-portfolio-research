@@ -53,7 +53,9 @@ def day(value):
 def values_from(record):
     core = record['core']
     limit = Decimal(core['risk']['annual_loss_limit_pct'])
-    return {'date': core['signal_date'], 'capital': core['capital_usd'], 'profile': core['profile'],
+    capital = core.get('capital_input', {'amount': core['capital_usd'], 'currency': 'USD'})
+    return {'date': core['signal_date'], 'capital': capital['amount'], 'currency': capital['currency'],
+            'tickers': ', '.join(core.get('selected_tickers', ())), 'profile': core['profile'],
             'max_loss': '' if limit == PROFILES[core['profile']][2] else str(limit),
             'horizon': str(core['risk']['horizon_sessions'])}
 
@@ -67,6 +69,14 @@ def refusal(report):
         return f'Этот горизонт недоступен. Поддерживаемые горизонты в торговых сессиях - {allowed}'
     if status == 'incompatible_horizon_protocol':
         return 'Параметры выпуска не поддерживают выбранный горизонт'
+    if status == 'unsupported_currency':
+        return 'Выберите USD или EUR'
+    if status == 'missing_exchange_rate':
+        return f"Нет справочного курса ЕЦБ за {day(report['signal_date'])}"
+    if status == 'unavailable_universe':
+        symbols = ', '.join(report['unavailable_tickers'])
+        return (f'В выпуске на эту дату нет однозначно допущенных бумаг для тикеров {symbols}' if symbols
+                else 'Укажите не менее двух разных тикеров из выпуска на эту дату')
     if status == 'signal_outside_supported_release':
         return f"Нет данных для сигнала {day(report['signal_date'])}. Укажите дату из выпуска"
     if status == 'missing_signal_history':
@@ -98,6 +108,8 @@ def form(values, available_dates, horizons, notice):
     alert = f'<div class="alert" role="alert">{h(notice)}</div>' if notice else ''
     profiles = ''.join(f'<option value="{key}"{" selected" if key == values["profile"] else ""}>'
                        f'{label} · {alpha}% / {limit}%</option>' for key, (label, alpha, limit) in PROFILES.items())
+    currencies = ''.join(f'<option value="{key}"{" selected" if key == values.get("currency") else ""}>{key}</option>'
+                         for key in ('USD', 'EUR'))
     return f'''
     <section class="panel controls" aria-labelledby="inputs-title">
       <h2 id="inputs-title">Параметры расчета</h2>
@@ -108,8 +120,12 @@ def form(values, available_dates, horizons, notice):
                    required value="{h(values['date'])}">
             <datalist id="signal-dates">{dates}</datalist>
           </label>
-          <label for="capital">Стартовый капитал, USD
+          <label for="capital">Стартовый капитал
             <input type="number" name="capital" id="capital" required min="0.01" step="0.01" value="{h(values['capital'])}">
+          </label>
+          <label for="currency">Валюта капитала<select name="currency" id="currency">{currencies}</select></label>
+          <label for="tickers">Тикеры
+            <input type="text" name="tickers" id="tickers" placeholder="Все допущенные акции" value="{h(values.get('tickers', ''))}">
           </label>
           <label for="profile">Профиль риска<select name="profile" id="profile" required>{profiles}</select></label>
           <label for="horizon">Горизонт VaR<select name="horizon" id="horizon" required>{options}</select></label>
@@ -117,7 +133,7 @@ def form(values, available_dates, horizons, notice):
             <input type="number" name="max_loss" id="max-loss" step="any" placeholder="По профилю" value="{h(values['max_loss'])}">
           </label>
         </div>
-        <p class="form-note" id="dates-note">Даты выпуска - {availability}</p>
+        <p class="form-note" id="dates-note">Даты выпуска - {availability}. Для своего списка введите минимум два тикера выпуска через запятую</p>
         <div class="calculation-actions">
           <button class="button primary" type="submit">Рассчитать</button>
           <button class="button" id="cancel-calculation" type="button" hidden>Отменить расчет</button>
@@ -224,6 +240,10 @@ def result(record, saved):
         '<button class="button" type="submit">Сохранить расчет</button></form>')
     state = 'Сохранен' if saved else 'Еще не сохранен'
     cards = ''.join(card(name, core['books'][name], risk) for name in METHODS)
+    fx = core.get('capital_input')
+    conversion = (f"<p class=\"context-note\">{num(fx['amount'])} EUR → {money(core['capital_usd'])} по курсу ЕЦБ "
+                  f"{num(fx['usd_per_eur'], 4)} USD за EUR на {day(fx['rate_date'])}. "
+                  "Деньги, издержки и риск рассчитаны в USD</p>" if fx else '')
     history = ''
     if risk['horizon_sessions'] != risk.get('gate_horizon_sessions', 252):
         history = (f" Модель переиспользует блоки по {risk['block_sessions']} сессии из {risk['historical_sessions']} "
@@ -237,6 +257,7 @@ def result(record, saved):
           <p>{day(core['signal_date'])} → {day(core['execution_date'])} · {core['eligible_securities']} выпусков</p></div>
         <div class="actions">{action}</div>
       </div>
+      {conversion}
       <div class="scope">VaR {num(Decimal(str(risk['var_confidence'])) * 100, 0)}% на {risk['horizon_sessions']}
         модельных сессиях · предел {num(risk['annual_loss_limit_pct'])}% на {risk.get('gate_horizon_sessions', 252)}
         сессиях · условное исполнение S04</div>
@@ -269,7 +290,9 @@ def archive(runs):
         href = f'/result/{run["record_id"]}'
         if 'signal_date' in run:
             profile = PROFILES[run['profile']][0]
-            details = (f'{day(run["signal_date"])} · {money(run["capital_usd"])} · {profile}'
+            fx = run.get('capital_input')
+            capital = f"{num(fx['amount'])} EUR" if fx else money(run['capital_usd'])
+            details = (f'{day(run["signal_date"])} · {capital} · {profile}'
                        f' · {run["risk"]["horizon_sessions"]} сессий')
         else:
             details = 'Проверка версии или контрольной суммы не прошла'

@@ -23,7 +23,8 @@ else:
 VERSION = 1
 HORIZONS = tuple(getattr(m08, 'SUPPORTED_HORIZONS', (252,)))
 PROFILE_NAMES = ('moderate', 'conservative')
-DEFAULTS = {'date': '2019-12-31', 'capital': '100000', 'profile': 'moderate', 'max_loss': '', 'horizon': '252'}
+DEFAULTS = {'date': '2019-12-31', 'capital': '100000', 'profile': 'moderate', 'max_loss': '', 'horizon': '252',
+            'currency': 'USD', 'tickers': ''}
 INTERFACE_FILES = ('server.py', 'worker.py', 'jobs.py', 'views.py', 'template.html', 'style.css', 'app.js')
 
 
@@ -51,12 +52,15 @@ def arguments(values):
         raise ValueError('Горизонт должен быть целым числом торговых сессий') from error
     capital = m08.positive_capital(values['capital'])
     max_loss = m08.number(values['max_loss']) if values['max_loss'] else None
-    return day, capital, profile, max_loss, horizon
+    currency = values.get('currency', 'USD')
+    text = values.get('tickers', '')
+    tickers = m08.selected_tickers(text) if text.strip() else ()
+    return day, capital, profile, max_loss, horizon, currency, tickers
 
 
 def evaluate(values):
     try:
-        day, capital, profile, max_loss, horizon = arguments(values)
+        day, capital, profile, max_loss, horizon, currency, tickers = arguments(values)
     except (argparse.ArgumentTypeError, ValueError) as error:
         return {'failure': 'refused', 'message': str(error)}
     if horizon not in HORIZONS:
@@ -77,6 +81,10 @@ def evaluate(values):
     try:
         with patch.object(m08, 'book_result', preserve_orders):
             kwargs = {'horizon_sessions': horizon} if horizon != 252 else {}
+            if currency != 'USD':
+                kwargs['currency'] = currency
+            if tickers:
+                kwargs['tickers'] = tickers
             report = m08.calculate(day, capital, profile, max_loss, **kwargs)
     except FileNotFoundError as error:
         name = Path(error.filename).name if error.filename else 'входной файл'

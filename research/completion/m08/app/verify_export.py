@@ -35,6 +35,7 @@ def verify(source, exported):
     config = json.loads(content['config.json'])
     fields = ('run_id', 'signal_date', 'execution_date', 'capital_usd', 'currency', 'universe', 'eligible_securities',
               'profile', 'coverage', 'fee_bps_per_side', 'limit_band', 'risk')
+    fields += tuple(name for name in ('capital_input', 'selected_tickers') if name in core)
     assert config == {name: core[name] for name in fields}
 
     stored = list(csv.DictReader(StringIO(content['positions.csv'].decode('utf-8'))))

@@ -2,11 +2,12 @@
 
 import argparse
 from datetime import date
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, InvalidOperation, ROUND_DOWN, localcontext
 from hashlib import sha256
 import json
 import math
 from pathlib import Path
+import re
 from unittest.mock import patch
 
 import pandas as pd
@@ -19,6 +20,9 @@ from tools.stage_close.s03 import ROOT, file_info, load_json
 METHODS = ('markowitz', 'kelly')
 ANNUAL_HORIZON = 252
 SUPPORTED_HORIZONS = (ANNUAL_HORIZON, 756, 1260)
+SUPPORTED_CURRENCIES = ('USD', 'EUR')
+FX_REFERENCE = ROOT / 'research/completion/m08/ecb_usd_eur.json'
+TICKER = re.compile(r'[A-Z0-9][A-Z0-9.\-]{0,14}')
 LABELS = {'markowitz': 'Марковиц', 'kelly': 'Келли'}
 GATE_PASSED = 'passed_design_and_independent_checks'
 BOOK_STATUSES = {
@@ -45,8 +49,20 @@ def positive_capital(text):
     value = number(text)
     _, digits, exponent = value.as_tuple()
     if value <= 0 or (exponent < -2 and any(digits[exponent + 2:])):
-        raise argparse.ArgumentTypeError('Капитал должен быть положительной суммой в долларах и центах')
+        raise argparse.ArgumentTypeError('Укажите положительный капитал с точностью до цента')
     return value
+
+
+def selected_tickers(text):
+    if not text.strip():
+        return ()
+    symbols = tuple(symbol.upper() for symbol in re.split(r'[,\s]+', text.strip()))
+    if not all(TICKER.fullmatch(symbol) for symbol in symbols):
+        raise argparse.ArgumentTypeError('Укажите тикеры через пробел или запятую')
+    distinct = tuple(sorted(set(symbols)))
+    if len(distinct) < 2:
+        raise argparse.ArgumentTypeError('Укажите не менее двух разных тикеров или оставьте поле пустым')
+    return distinct
 
 
 def book_result(run, day, raw_weights, symbols):
@@ -98,14 +114,16 @@ def book_result(run, day, raw_weights, symbols):
     }
 
 
-def calculate(day, capital, profile_name, max_loss, *, horizon_sessions=ANNUAL_HORIZON):
+def calculate(day, capital, profile_name, max_loss, *, horizon_sessions=ANNUAL_HORIZON, currency='USD', tickers=()):
     report = {'signal_date': day.isoformat(), 'capital_usd': str(capital), 'currency': 'USD',
               'universe': 'S02/S04 common US equities', 'profile': profile_name}
     if not isinstance(horizon_sessions, int) or horizon_sessions not in SUPPORTED_HORIZONS:
         return {**report, 'status': 'unsupported_horizon', 'requested_horizon_sessions': horizon_sessions,
                 'supported_horizon_sessions': list(SUPPORTED_HORIZONS)}
+    if currency not in SUPPORTED_CURRENCIES:
+        return {**report, 'status': 'unsupported_currency'}
     try:
-        return calculate_in_release(report, day, capital, profile_name, max_loss, horizon_sessions)
+        return calculate_in_release(report, day, capital, profile_name, max_loss, horizon_sessions, currency, tickers)
     except FileNotFoundError as error:
         missing = Path(error.filename or str(error))
         label = missing.relative_to(ROOT).as_posix() if missing.is_relative_to(ROOT) else missing.name
@@ -113,10 +131,22 @@ def calculate(day, capital, profile_name, max_loss, *, horizon_sessions=ANNUAL_H
                 'requested_horizon_sessions': horizon_sessions}
 
 
-def calculate_in_release(report, day, capital, profile_name, max_loss, horizon_sessions):
+def calculate_in_release(report, day, capital, profile_name, max_loss, horizon_sessions, currency, tickers):
     released = load_json(gate.OUT)['signal_coverage']
     if report['signal_date'] not in released:
         return {**report, 'status': 'signal_outside_supported_release', 'supported_dates': list(released)}
+    if currency == 'EUR':
+        rate = load_json(FX_REFERENCE)['usd_per_eur'].get(report['signal_date'])
+        if rate is None:
+            return {**report, 'status': 'missing_exchange_rate'}
+        with localcontext() as context:
+            context.prec = len(capital.as_tuple().digits) + max(capital.adjusted(), 0) + 8
+            converted = (capital * Decimal(rate)).quantize(Decimal('0.01'), rounding=ROUND_DOWN)
+        report.update(capital_usd=str(converted), capital_input={
+            'amount': str(capital), 'currency': currency, 'usd_per_eur': rate,
+            'rate_date': report['signal_date'],
+        })
+        capital = converted
     protocol = load_json(gate.PROTOCOL)
     replay_plan = load_json(gate.replay.PROTOCOL)
     s04_path, config_path, rule_path = (ROOT / replay_plan[key] for key in ('s04_protocol', 'path_protocol', 's06_protocol'))
@@ -139,6 +169,23 @@ def calculate_in_release(report, day, capital, profile_name, max_loss, horizon_s
         return {**report, 'status': 'missing_signal_history', 'expected_signal_history_sessions': rule['historical_sessions'],
                 'available_signal_history_sessions': len(windows[day][1])}
     signal = source[2][day]
+    symbols = signal.set_index('security_id')['source_symbol'].to_dict()
+    window = windows[day]
+    if tickers:
+        names, history = window
+        positions = []
+        unavailable = []
+        for ticker in tickers:
+            matches = [index for index, key in enumerate(names) if symbols[key].upper() == ticker]
+            if len(matches) == 1:
+                positions.extend(matches)
+            else:
+                unavailable.append(ticker)
+        if unavailable or len(set(positions)) < 2:
+            return {**report, 'status': 'unavailable_universe', 'unavailable_tickers': unavailable}
+        columns = sorted(set(positions))
+        window = (tuple(names[index] for index in columns), history[:, columns])
+        report['selected_tickers'] = list(tickers)
     execution = pd.Timestamp(signal.next_scheduled_session.iloc[0]).date()
     if execution not in source[3] or execution > end:
         return {**report, 'status': 'missing_execution_session', 'execution_date': execution.isoformat()}
@@ -152,9 +199,8 @@ def calculate_in_release(report, day, capital, profile_name, max_loss, horizon_s
 
     with localcontext() as context, threadpool_limits(limits=1):
         context.prec = 40
-        design = gate.design_for(windows[day], rule, config, selection_seed)
+        design = gate.design_for(window, rule, config, selection_seed)
         names, history, law, covariance, targets, _, draw_hash = design
-        symbols = signal.set_index('security_id')['source_symbol'].to_dict()
         books = {}
         held_states = {}
         with patch.object(gate, 'ORIGIN', day):
@@ -197,6 +243,8 @@ def calculate_in_release(report, day, capital, profile_name, max_loss, horizon_s
                               block_sessions=config['block_sessions'], scenario_blocks=horizon_sessions // config['block_sessions'],
                               horizon_model='joint_historical_blocks_with_replacement')
         report['source_receipts'].extend(file_info(Path(module.__file__)) for module in (wide, gate.replay.s06_paths))
+    if currency == 'EUR':
+        report['source_receipts'].append(file_info(FX_REFERENCE))
     if report['status'] == 'calculated':
         report['run_id'] = 'm08-' + gate.ledger_hash(report)[:20]
     return report
@@ -239,14 +287,17 @@ def print_summary(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', type=date.fromisoformat, required=True, help='дата сигнала YYYY-MM-DD')
-    parser.add_argument('--capital', type=positive_capital, required=True, help='стартовые деньги в USD')
+    parser.add_argument('--capital', type=positive_capital, required=True, help='стартовые деньги в выбранной валюте')
+    parser.add_argument('--currency', choices=SUPPORTED_CURRENCIES, default='USD')
+    parser.add_argument('--tickers', type=selected_tickers, default=(), help='тикеры из выпуска через запятую')
     parser.add_argument('--profile', choices=('moderate', 'conservative'), required=True)
     parser.add_argument('--max-loss-pct', type=number, help='ужесточить допустимый VaR в процентах')
     parser.add_argument('--horizon-sessions', type=int, default=ANNUAL_HORIZON,
                         help='срок риска фиксированной позиции, модельные сессии: 252, 756 или 1260')
     parser.add_argument('--json', action='store_true', help='вывести машинный отчет')
     args = parser.parse_args()
-    report = calculate(args.date, args.capital, args.profile, args.max_loss_pct, horizon_sessions=args.horizon_sessions)
+    report = calculate(args.date, args.capital, args.profile, args.max_loss_pct, horizon_sessions=args.horizon_sessions,
+                       currency=args.currency, tickers=args.tickers)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     else:

@@ -205,7 +205,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path in ('/jobs', '/calculate'):
             values = {key: fields.get(key, '') for key in DEFAULTS}
-            values['horizon'] = fields.get('horizon', DEFAULTS['horizon'])
+            for key in ('horizon', 'currency'):
+                values[key] = fields.get(key, DEFAULTS[key])
             job = self.server.jobs.start(values)
             if self.path == '/jobs':
                 if job is None:

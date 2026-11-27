@@ -16,7 +16,7 @@ from worker import APP, document
 IN_PROGRESS = ('running', 'cancelling')
 TECHNICAL_ERROR = 'Ядро остановило расчет. Техническая причина записана в терминале'
 INCOMPLETE = {'signal_outside_supported_release', 'missing_signal_history', 'missing_execution_session',
-              'execution_incomplete', 'missing_input_artifacts', 'missing_input_file'}
+              'execution_incomplete', 'missing_input_artifacts', 'missing_input_file', 'missing_exchange_rate'}
 
 
 @dataclass
