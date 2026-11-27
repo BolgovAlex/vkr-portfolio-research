@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-27",
+  "scope": "Проверка девяти ранее предположенных торговых дат, не полный календарь",
+  "sources": {
+    "nscc_2010_columbus": {"issued": "2010-09-27", "url": "https://www.dtcc.com/-/media/Files/pdf/2010/9/27/a7066.pdf", "section": "CNS; Central Delivery and Settlement", "access": "индексированная версия, прямой адрес возвращает 404", "claim": "11 октября 2010 отсутствуют расчеты CNS и услуги NSCC по поставке и расчетам"},
+    "nscc_2010_veterans": {"issued": "2010-10-28", "url": "https://www.dtcc.com/globals/pdfs/2010/october/28/a7088", "section": "CNS; Central Delivery, Settlement and Transfer", "access": "индексированная версия", "claim": "11 ноября 2010 отсутствуют расчеты CNS и услуги NSCC по поставке и расчетам"},
+    "nscc_2013_veterans": {"issued": "2013-10-30", "url": "https://www.dtcc.com/-/media/Files/pdf/2013/10/30/a7724.pdf", "section": "CNS; Central Delivery, Settlement and Transfer", "access": "индексированная версия, прямой адрес возвращает 404", "claim": "11 ноября 2013 отсутствуют расчеты CNS и услуги NSCC по поставке и расчетам"},
+    "nscc_2014_columbus": {"issued": "2014-09-16", "url": "https://www.dtcc.com/-/media/Files/pdf/2014/9/16/a7900.pdf", "section": "CNS; Central Delivery and Settlement", "access": "индексированная версия, прямой адрес возвращает 404", "claim": "13 октября 2014 отсутствуют расчеты CNS и услуги NSCC по поставке и расчетам"},
+    "expert_sec_2011": {"url": "https://www.sec.gov/files/litigation/apdocuments/3-15873-event-91.pdf", "section": "экспертное заключение, пункт 81, пример сделки ATP Oil & Gas", "claim": "10 октября 2011 не являлось расчетной датой, торговая запись дает расчет 12 октября по сделке 6 октября", "limit": "материал эксперта опубликован SEC, не первичное извещение NSCC и не позиция SEC"},
+    "dtc_mmi_2010_2015": {"issued": "2010-12-10", "url": "https://www.dtcc.com/-/media/Files/pdf/2010/12/10/7746-10.pdf", "section": "таблица, сноски 4 и 5", "claim": "датированный план исключает девять дат из услуг расчета MMI", "limit": "денежные инструменты MMI, не прямое подтверждение расчета обычных акций"}
+  },
+  "updates": {
+    "2010-10-11": {"basis": "dated_primary_notice", "source_ids": ["nscc_2010_columbus"]},
+    "2010-11-11": {"basis": "dated_primary_notice", "source_ids": ["nscc_2010_veterans"]},
+    "2011-10-10": {"basis": "expert_case_observation", "source_ids": ["expert_sec_2011"]},
+    "2013-11-11": {"basis": "dated_primary_notice", "source_ids": ["nscc_2013_veterans"]},
+    "2014-10-13": {"basis": "dated_primary_notice", "source_ids": ["nscc_2014_columbus"]}
+  },
+  "remaining_inferred_dates": ["2012-10-08", "2012-11-12", "2013-10-14", "2014-11-11"]
+}
