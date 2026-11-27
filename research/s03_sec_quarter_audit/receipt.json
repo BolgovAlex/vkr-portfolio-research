@@ -1,0 +1,287 @@
+{
+  "required_inputs": {
+    "repo_sha256": {
+      "data/long_history/fundamentals/companyfacts_cfo_versions.parquet": "8e1be64c6842b4243c97617fd0e4f269c78b6d8872fa81aa201593582e6c946e",
+      "research/s03_bridge/provenance_development.parquet": "2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9"
+    },
+    "zip_sha256": {
+      "2017q3": "5aa58d799c4fb3f5f98974eb713696d1aebe747a01a794e7ac58517631b5735d",
+      "2020q2": "bd796ea10c88e21205da013f9c3f6a20b2b14d3de94f0075e9f529e0ef9a3543",
+      "2021q4": "30d21449c0488e71dfb88ba8f85644a0e72194864e95111b3c1c120b3514c594"
+    },
+    "all_sha256_verified": true
+  },
+  "optional_raw_companyfacts": {
+    "description": "Read only when present at saved source_path under repo; SHA and facts reported independently in each comparison, missing files do not block SEC audit",
+    "by_quarter": {
+      "2017q3": {
+        "raw_sha_status": {
+          "missing": 45,
+          "match": 7
+        },
+        "raw_cfo_status": {
+          "source_missing": 45,
+          "match": 7
+        },
+        "raw_assets_status": {
+          "source_missing": 45,
+          "match": 7
+        }
+      },
+      "2020q2": {
+        "raw_sha_status": {
+          "match": 4,
+          "missing": 36
+        },
+        "raw_cfo_status": {
+          "match": 4,
+          "source_missing": 36
+        },
+        "raw_assets_status": {
+          "match": 4,
+          "source_missing": 36
+        }
+      },
+      "2021q4": {
+        "raw_sha_status": {
+          "missing": 81,
+          "match": 12
+        },
+        "raw_cfo_status": {
+          "source_missing": 81,
+          "match": 12
+        },
+        "raw_assets_status": {
+          "source_missing": 81,
+          "match": 12
+        }
+      }
+    }
+  },
+  "spec_url": "https://www.sec.gov/files/financial-statement-data-sets.pdf",
+  "dataset_url": "https://www.sec.gov/dera/data/financial-statement-data-sets.html",
+  "method": {
+    "scope": "File dates in the three fixed quarters, through 2021-12-31; versions at distinct CIK/accession/period_end grain",
+    "facts": "SEC primary statements, exact us-gaap Assets and NetCashProvidedByUsedInOperatingActivities; USD, no segments or coreg; qtrs 0 and 4",
+    "period_caveat": "SEC ddate rounded to nearest month-end and qtrs rounded to nearest quarter; NUM does not establish exact period boundaries",
+    "scope_caveat": "Selected saved versions only; not proof of selection completeness, market backtest or portfolio return",
+    "sec_reprocessing": "SEC reprocessed historical datasets in December 2024; these are not historical 2021 snapshots"
+  },
+  "quarters": {
+    "2017q3": {
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2017q3.zip",
+      "sha256": "5aa58d799c4fb3f5f98974eb713696d1aebe747a01a794e7ac58517631b5735d",
+      "versions_distinct_cik_accession_period": 52,
+      "bridge_rows": 79,
+      "bridge_distinct_cik_accession_period": 7,
+      "statuses": {
+        "_merge": {
+          "left_only": 45,
+          "both": 7
+        },
+        "sub_status": {
+          "match": 52
+        },
+        "bridge_status": {
+          "left_only": 45,
+          "match": 7
+        },
+        "sec_cfo_status": {
+          "match": 52
+        },
+        "sec_assets_status": {
+          "match": 52
+        },
+        "sec_pair_status": {
+          "match": 52
+        },
+        "ratio_status": {
+          "match": 52
+        },
+        "date_is_rounded": {
+          "False": 36,
+          "True": 16
+        }
+      },
+      "versions_accessions": 22,
+      "versions_ciks": 22,
+      "tag_definitions": [
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2015",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        },
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2015",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        },
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2016",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        },
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2016",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        },
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2017",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        },
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2017",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        }
+      ],
+      "bridge_accessions": 7,
+      "bridge_ciks": 7,
+      "bridge_sec_pair_status": {
+        "match": 7
+      }
+    },
+    "2020q2": {
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2020q2.zip",
+      "sha256": "bd796ea10c88e21205da013f9c3f6a20b2b14d3de94f0075e9f529e0ef9a3543",
+      "versions_distinct_cik_accession_period": 40,
+      "bridge_rows": 129,
+      "bridge_distinct_cik_accession_period": 12,
+      "statuses": {
+        "_merge": {
+          "left_only": 28,
+          "both": 12
+        },
+        "sub_status": {
+          "match": 40
+        },
+        "bridge_status": {
+          "left_only": 28,
+          "match": 12
+        },
+        "sec_cfo_status": {
+          "match": 40
+        },
+        "sec_assets_status": {
+          "match": 40
+        },
+        "sec_pair_status": {
+          "match": 40
+        },
+        "ratio_status": {
+          "match": 40
+        },
+        "date_is_rounded": {
+          "False": 25,
+          "True": 15
+        }
+      },
+      "versions_accessions": 19,
+      "versions_ciks": 18,
+      "tag_definitions": [
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2018",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        },
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2018",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        },
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2019",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        },
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2019",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        },
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2020",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        },
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2020",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        }
+      ],
+      "bridge_accessions": 12,
+      "bridge_ciks": 12,
+      "bridge_sec_pair_status": {
+        "match": 12
+      }
+    },
+    "2021q4": {
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q4.zip",
+      "sha256": "30d21449c0488e71dfb88ba8f85644a0e72194864e95111b3c1c120b3514c594",
+      "versions_distinct_cik_accession_period": 93,
+      "bridge_rows": 41,
+      "bridge_distinct_cik_accession_period": 24,
+      "statuses": {
+        "_merge": {
+          "left_only": 69,
+          "both": 24
+        },
+        "sub_status": {
+          "match": 93
+        },
+        "bridge_status": {
+          "left_only": 69,
+          "match": 24
+        },
+        "sec_cfo_status": {
+          "match": 93
+        },
+        "sec_assets_status": {
+          "match": 93
+        },
+        "sec_pair_status": {
+          "match": 93
+        },
+        "ratio_status": {
+          "match": 93
+        },
+        "date_is_rounded": {
+          "True": 34,
+          "False": 59
+        }
+      },
+      "versions_accessions": 41,
+      "versions_ciks": 41,
+      "tag_definitions": [
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2020",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        },
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2020",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        },
+        {
+          "tag": "Assets",
+          "version": "us-gaap/2021",
+          "doc": "Sum of the carrying amounts as of the balance sheet date of all assets that are recognized. Assets are probable future economic benefits obtained or controlled by an entity as a result of past transactions or events."
+        },
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "version": "us-gaap/2021",
+          "doc": "Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities."
+        }
+      ],
+      "bridge_accessions": 24,
+      "bridge_ciks": 24,
+      "bridge_sec_pair_status": {
+        "match": 24
+      }
+    }
+  }
+}
