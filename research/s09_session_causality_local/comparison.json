@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "signal": true,
+    "execution": true,
+    "security": true,
+    "gamma": true,
+    "fee_bps": true,
+    "roster_count": true,
+    "forecast_present_count": true,
+    "roster_hash": true,
+    "history_hash": true,
+    "market_features_hash": true,
+    "mature_label_matrix_hash": true,
+    "forecast_hash": true,
+    "recomputed_forecast_hash": true,
+    "law_hash": true,
+    "covariance_hash": true,
+    "draw_hash": true,
+    "mature_label_window": true,
+    "prior_marks": true,
+    "sources": true,
+    "target_weights": true,
+    "submitted_weights": true,
+    "submitted_orders": true,
+    "target_audit": true,
+    "risk_status": true,
+    "a_fill_present": true,
+    "b_original_fill_removed": true,
+    "independent_nav_error_zero": true,
+    "future_labels_changed": true,
+    "mutation_changed": true
+  },
+  "signal": "2017-03-31",
+  "execution": "2017-04-03",
+  "security": "CUSIP.02209S103",
+  "mark_prices": {
+    "A": 71.62,
+    "B": 85.944
+  },
+  "roster": 241,
+  "complete_forecasts": 177,
+  "mature_label_window": [
+    "2015-03-31",
+    "2017-03-31"
+  ],
+  "orders_count": 10,
+  "prior_mark_count": 1,
+  "future_label_rows_perturbed": 7797,
+  "risk_status": "passed_design_and_independent_checks",
+  "limit": "The 24-month label matrix and forecast are rebuilt from saved label snapshots; the optimizer uses the rebuilt forecast. Market features are recomputed from prepared past prices and audited separately. Upstream raw data preparation is not rerun. The probe uses one development signal and does not use reserved archives.",
+  "data_lineage_limit": "Mutation enters execution marks only; raw adjusted bars, admissions and cached label snapshots are not regenerated from a changed raw quote. These independent reruns cannot prove no leakage at their upstream preparation."
+}
