@@ -14,6 +14,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_FLOOR, localcontext
 from enum import Enum, IntEnum
+from fractions import Fraction
 from typing import Iterable, Mapping
 
 
@@ -231,7 +232,7 @@ class Claim:
     amount: Decimal | None
     pay_date: date | None
     underlying_id: str | None
-    underlying_quantity: Decimal | None
+    underlying_quantity: Decimal | Fraction | None
     source_event_id: str
     evidence: Evidence
 
@@ -324,7 +325,7 @@ class ConfirmClaim(Action):
 class SpinOff(Action):
     parent_id: str
     child_id: str
-    ratio: Decimal
+    ratio: Decimal | Fraction
     ex_date: date
     parent_ex_price: Price | None = None
     child_price: Price | None = None
@@ -467,6 +468,17 @@ class Ledger:
             raise IncompleteValuation(value)
         return value
 
+    def _state_for_action(self, day: date) -> PortfolioState:
+        after = deepcopy(self._state)
+        trading_date = day.isoformat()
+        for instrument_id, deliveries in tuple(after.deferred_share_delivery.items()):
+            remaining = {due: quantity for due, quantity in deliveries.items() if due > trading_date}
+            if remaining:
+                after.deferred_share_delivery[instrument_id] = remaining
+            else:
+                del after.deferred_share_delivery[instrument_id]
+        return after
+
     def apply(self, action: Action) -> JournalEntry:
         if type(action) not in _RULES:
             raise ValidationError("Unsupported action type")
@@ -485,14 +497,7 @@ class Ledger:
             raise TimeOrderError("Actions must have strictly increasing Moments")
         self._check_evidence(action.evidence, action.when)
         before = self._state
-        after = deepcopy(before)
-        trading_date = action.when.day.isoformat()
-        for instrument_id, deliveries in tuple(after.deferred_share_delivery.items()):
-            remaining = {day: quantity for day, quantity in deliveries.items() if day > trading_date}
-            if remaining:
-                after.deferred_share_delivery[instrument_id] = remaining
-            else:
-                del after.deferred_share_delivery[instrument_id]
+        after = self._state_for_action(action.when.day)
         with localcontext() as context:
             context.prec = 50
             self._dispatch(after, action)
@@ -672,9 +677,6 @@ class Ledger:
                     raise ValidationError("Claim already has a known amount; revision needs reconciliation")
             if amount < 0 or (due is not None and due < action.when.day):
                 raise ValidationError("Invalid confirmed proceeds or future payable date")
-            minimum = state.deferred_claim_payment.get(action.claim_id)
-            if minimum is not None and due is not None and due.isoformat() < minimum:
-                raise PaymentNotDue("Cash-in-lieu cannot be payable before legal distribution")
             state.receivables[action.claim_id] = replace(
                 claim, amount=amount, pay_date=due, evidence=action.evidence,
             )
@@ -725,7 +727,7 @@ class Ledger:
         deferred = distribution is not None and distribution > action.when.day
         if deferred and action.delivered:
             raise UnavailableSale("Shares cannot be delivered before legal distribution")
-        ratio = D(action.ratio)
+        ratio = action.ratio if isinstance(action.ratio, Fraction) else D(action.ratio)
         if ratio <= 0:
             raise ValidationError("Distribution ratio must be positive")
         if state.unit_scales[action.child_id] != D(1):
@@ -738,9 +740,14 @@ class Ledger:
             self._check_price(action.parent_ex_price, action.when, state, action.parent_id, execution=False)
         if action.child_price is not None:
             self._check_price(action.child_price, action.when, state, action.child_id, execution=False)
-        entitlement = eligible * ratio
-        whole = entitlement.to_integral_value(rounding=ROUND_FLOOR)
-        fraction = entitlement - whole
+        if isinstance(ratio, Fraction):
+            entitlement = Fraction(eligible) * ratio
+            whole = D(int(entitlement))
+            fraction = entitlement - int(whole)
+        else:
+            entitlement = eligible * ratio
+            whole = entitlement.to_integral_value(rounding=ROUND_FLOOR)
+            fraction = entitlement - whole
         if fraction:
             claim_id = action.fraction_claim_id or action.event_id + ":cash_in_lieu"
             self._new_claim_id(state, claim_id)
@@ -887,6 +894,10 @@ class Ledger:
         for claim in state.receivables.values():
             if claim.amount is not None and claim.amount < 0:
                 raise ValidationError("Negative receivable is forbidden")
+        for claim_id, minimum in state.deferred_claim_payment.items():
+            due = state.receivables[claim_id].pay_date
+            if due is not None and due.isoformat() < minimum:
+                raise PaymentNotDue("Cash-in-lieu cannot be payable before legal distribution")
 
     def _value(self, state: PortfolioState, *, at: Moment | None = None) -> Valuation:
         with localcontext() as context:

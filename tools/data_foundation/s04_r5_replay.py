@@ -4,7 +4,8 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from csv import DictReader, writer
 from datetime import date
-from decimal import Decimal as D, localcontext
+from decimal import Decimal as D, ROUND_HALF_EVEN, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 import pandas as pd
@@ -32,19 +33,28 @@ class FractionMarkLedger(L.Ledger):
     """Attach a contemporaneous reference to a CIL claim with no proved payment."""
 
     def _value(self, state, *, at=None):
-        valuation = super()._value(state, at=at)
-        moment = at or state.last_moment
-        residual = []
-        value = valuation.known_subtotal
-        for component in valuation.unknown_components:
-            prefix, _, key = component.partition(':')
-            claim = state.receivables.get(key) if prefix == 'claim' else None
-            mark = state.marks.get(claim.underlying_id) if claim and claim.kind == 'cash_in_lieu' else None
-            if mark is None or moment is None or mark.observed_at.day != moment.day:
-                residual.append(component)
-            else:
-                value += claim.underlying_quantity * mark.value
-        return L.Valuation(None if residual else value, value, tuple(residual))
+        with localcontext() as context:
+            if any(isinstance(claim.underlying_quantity, Fraction) for claim in state.receivables.values()):
+                context.prec = 50
+                context.rounding = ROUND_HALF_EVEN
+            valuation = super()._value(state, at=at)
+            moment = at or state.last_moment
+            residual = []
+            value = valuation.known_subtotal
+            for component in valuation.unknown_components:
+                prefix, _, key = component.partition(':')
+                claim = state.receivables.get(key) if prefix == 'claim' else None
+                mark = state.marks.get(claim.underlying_id) if claim and claim.kind == 'cash_in_lieu' else None
+                if mark is None or moment is None or mark.observed_at.day != moment.day:
+                    residual.append(component)
+                else:
+                    quantity = claim.underlying_quantity
+                    if isinstance(quantity, Fraction):
+                        marked_fraction = quantity * Fraction(mark.value)
+                        value += D(marked_fraction.numerator) / D(marked_fraction.denominator)
+                    else:
+                        value += quantity * mark.value
+            return L.Valuation(None if residual else value, value, tuple(residual))
 
 
 class FractionTerminalLedger(FractionMarkLedger, TerminalLedger):

@@ -5,6 +5,7 @@ account. A policy blackout prevents late exact event terms entering decisions.
 """
 from dataclasses import replace
 from datetime import date
+from fractions import Fraction
 from decimal import Decimal as D
 from pathlib import Path
 import csv
@@ -56,6 +57,11 @@ class FractionalResearchLedger(B.Ledger):
             if claim.kind != 'cash_in_lieu' or claim.amount is not None:
                 raise B.UnsupportedConvention('Unexpected fractional entitlement')
             amount = claim.underlying_quantity
+            if isinstance(amount, Fraction):
+                finite = D(amount.numerator) / D(amount.denominator)
+                if Fraction(finite) != amount:
+                    raise B.UnsupportedConvention('Research units require an exactly representable decimal fraction')
+                amount = finite
             state.positions[action.child_id] = state.positions.get(action.child_id, D(0)) + amount
             minimum = state.deferred_claim_payment.pop(claim_id, None)
             if minimum is not None:

@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
 from enum import Enum
+from fractions import Fraction
 
 from integration import corporate_events_i1 as B
 
@@ -77,7 +78,7 @@ class TerminalLedger(B.Ledger):
         self._check_evidence(action.evidence, action.when)
         with localcontext() as context:
             context.prec = 50
-            after = deepcopy(before)
+            after = self._state_for_action(action.when.day)
             proceed(after, action)
             after.applied_stages.add(key)
             after.last_moment = action.when
@@ -170,6 +171,12 @@ class TerminalLedger(B.Ledger):
             raise B.ValidationError('Fractional cash rate requires an explicit cent rounding rule') from exc
         if rate < 0:
             raise B.ValidationError('Fractional cash rate must be nonnegative')
+        if isinstance(quantity, Fraction):
+            cents = quantity * Fraction(rate) * 100
+            whole, remainder = divmod(cents.numerator, cents.denominator)
+            if rule is FractionRounding.NEAREST_CENT and 2 * remainder >= cents.denominator:
+                whole += 1
+            return Decimal(whole).scaleb(-2)
         mode = ROUND_FLOOR if rule is FractionRounding.DOWN_CENT else ROUND_HALF_UP
         return (quantity * rate).quantize(Decimal('0.01'), rounding=mode)
 
