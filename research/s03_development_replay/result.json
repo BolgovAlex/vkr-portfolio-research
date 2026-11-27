@@ -1,0 +1,144 @@
+{
+  "released_selection": [
+    {
+      "release": "s03_fundamental_expansion",
+      "signal_rows": 64566,
+      "monthly_dates": 264,
+      "version_rows": 64751,
+      "lineage_rows": 581094,
+      "observed_values": 214278,
+      "future_data_control_dates": [
+        "2001-06-29",
+        "2008-12-31",
+        "2009-12-31",
+        "2011-03-31",
+        "2016-09-30",
+        "2020-03-31",
+        "2021-06-30"
+      ],
+      "inputs": [
+        {
+          "path": "research/s03_fundamental_expansion/annual_versions.parquet",
+          "sha256": "2185654e62869bf643e0eb803d6b947feee902e59cf4599b6d43e6748ace9ade",
+          "bytes": 3414353
+        },
+        {
+          "path": "research/s03_fundamental_expansion/features_development.parquet",
+          "sha256": "7f94daf9ac000d4868a553c4f3e4543fff33628b548531dbd32daa267bb93f19",
+          "bytes": 360802
+        },
+        {
+          "path": "research/s03_fundamental_expansion/provenance_development.parquet",
+          "sha256": "fff2b73cbdc461f7e23874adad2a24b910cdd1d9e81ae40c47e285493b729910",
+          "bytes": 1375662
+        },
+        {
+          "path": "research/s03_fundamental_expansion/sources.json",
+          "sha256": "a89a487eb297ec02e7b23e8cfcf323e64c215ca5f2350863b53dae2b1666e839",
+          "bytes": 160745
+        }
+      ]
+    },
+    {
+      "release": "s03_fundamental_expansion_early",
+      "signal_rows": 64566,
+      "monthly_dates": 264,
+      "version_rows": 66655,
+      "lineage_rows": 581094,
+      "observed_values": 230453,
+      "future_data_control_dates": [
+        "2001-06-29",
+        "2008-12-31",
+        "2009-12-31",
+        "2011-03-31",
+        "2016-09-30",
+        "2020-03-31",
+        "2021-06-30"
+      ],
+      "inputs": [
+        {
+          "path": "research/s03_fundamental_expansion_early/annual_versions.parquet",
+          "sha256": "cc0c9e870c0a3fb45878b75ba4b3536b3979cc51dcc8c5d90f844d6bac88ecac",
+          "bytes": 3680251
+        },
+        {
+          "path": "research/s03_fundamental_expansion_early/features_development.parquet",
+          "sha256": "f6c4344866406fe4be60d7361909534ed0aca1ca0873400fc7db3c3e3fd4902e",
+          "bytes": 383668
+        },
+        {
+          "path": "research/s03_fundamental_expansion_early/provenance_development.parquet",
+          "sha256": "ba6fbc249bef795de8856ccfa6e944659825e4b6a66b862e09a0cb18efb8f81c",
+          "bytes": 1494784
+        },
+        {
+          "path": "research/s03_fundamental_expansion_early/sources.json",
+          "sha256": "a89a487eb297ec02e7b23e8cfcf323e64c215ca5f2350863b53dae2b1666e839",
+          "bytes": 160745
+        },
+        {
+          "path": "research/s03_fundamental_expansion_early/early_sources.json",
+          "sha256": "ff408bb4ff628d63e5582feeab0933724ff9810de6cdfd86401bc9158ed6c800",
+          "bytes": 683954
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "research/data_foundation/s03/provenance_development.parquet",
+      "sha256": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+      "bytes": 1919061
+    },
+    {
+      "path": "tools/data_foundation/s03_fundamental_expansion.py",
+      "sha256": "e5dc7f171a65b328fb082689b0f59e3e10e0e1a238ba7726c5cbca191702b3f1",
+      "bytes": 25107
+    },
+    {
+      "path": "research/s03_development_replay/sources.json",
+      "sha256": "c68a3e12137dd9bf1f5466a1995a10b868866918f1d32682d349aa6e96544039",
+      "bytes": 1086
+    },
+    {
+      "path": "research/s03_development_replay/repeat.py",
+      "sha256": "dcce069db1625d01b0d29eef254cab4a92051b6582806ae5d85cd4b2cd70f5f5",
+      "bytes": 5508
+    }
+  ],
+  "apple_primary_control": {
+    "cash_to_assets": 0.17506982213729236,
+    "liabilities_to_assets": 0.39629575187417315,
+    "capex_to_assets": 0.015728355137439365,
+    "free_cash_flow_to_assets": 0.10568866676466265
+  },
+  "compuware_primary_ratios": {
+    "cash_to_assets": 0.012616379686800858,
+    "liabilities_to_assets": 0.5016894276145564,
+    "capex_to_assets": 0.014455026621471771,
+    "free_cash_flow_to_assets": 0.054007459724236075
+  },
+  "compuware_additional_values_under_existing_join": [
+    {
+      "signal_date": "2001-08-31",
+      "security_id": "CUSIP.205638109",
+      "feature": "capex_to_assets"
+    },
+    {
+      "signal_date": "2001-08-31",
+      "security_id": "CUSIP.205638109",
+      "feature": "free_cash_flow_to_assets"
+    },
+    {
+      "signal_date": "2001-09-28",
+      "security_id": "CUSIP.205638109",
+      "feature": "capex_to_assets"
+    },
+    {
+      "signal_date": "2001-09-28",
+      "security_id": "CUSIP.205638109",
+      "feature": "free_cash_flow_to_assets"
+    }
+  ],
+  "scope": "Observed early financial statements and prepared development snapshots through 2021. Experimental addition isolated from released rows; no model fit, outcomes or execution."
+}

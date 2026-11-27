@@ -1,0 +1,288 @@
+{
+  "scope": "Released development inputs, fixed roster and adjusted close ratios. Risk applies to optimizer target weights before fees, fills, lot rounding and rights. The canonical S06 example and adaptive annual risk are outside the calculation.",
+  "inputs_and_code": [
+    {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "sha256": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+      "bytes": 12929595
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_signal_windows.parquet",
+      "sha256": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "bytes": 89489
+    },
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02_daily/manifest.json",
+      "sha256": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+      "bytes": 2087
+    },
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/completion/wide_2020_risk_gate.json",
+      "sha256": "97f753244881a1a4fe7798155b8c874ef7d9c9fa880333e9145163c99589b86d",
+      "bytes": 712505
+    },
+    {
+      "path": "research/completion/wide_2020_risk_gate_protocol.json",
+      "sha256": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373",
+      "bytes": 1905
+    },
+    {
+      "path": "research/s09_conditional_path_2020/protocol.json",
+      "sha256": "79965760b2fb1f137444c966306ca5b6f22fdc7b08f8af394a339bb4356013d0",
+      "bytes": 5332
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "research/path_allocation/protocol.json",
+      "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+      "bytes": 2334
+    },
+    {
+      "path": "tools/s09/wide_2020_risk_gate.py",
+      "sha256": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198",
+      "bytes": 24008
+    },
+    {
+      "path": "tools/s09/conditional_path_2020.py",
+      "sha256": "6302a7fed09fe32522ba7ca6ac9105dc8c7628c441ac0c0f69a9f4a5458cb931",
+      "bytes": 24580
+    },
+    {
+      "path": "tools/s06_paths.py",
+      "sha256": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd",
+      "bytes": 9683
+    },
+    {
+      "path": "research/s06_released_repeat/repeat.py",
+      "sha256": "cf1cdeadaa9f92e16f90d21e72bc6e6e7cc0e1a2dff10d05f884140b224ba872",
+      "bytes": 10702
+    }
+  ],
+  "results": [
+    {
+      "signal": "2019-12-31",
+      "signal_at_utc": "2019-12-31T23:00:00+00:00",
+      "first_session": "2018-12-31",
+      "last_session": "2019-12-31",
+      "history_closes": 253,
+      "eligible_securities": 268,
+      "historical_joint_blocks": 232,
+      "annual_blocks": 12,
+      "block_sessions": 21,
+      "selection_paths": 768,
+      "selection_seed": 81173,
+      "evaluation_paths": 4096,
+      "evaluation_seed": 21169,
+      "selection_draws_sha256": "40c4b2781e86384a1fc891a5a1aaeb41b32307a09f2276fc3709f82800a7e0a0",
+      "published_draw_hashes": [
+        "40c4b2781e86384a1fc891a5a1aaeb41b32307a09f2276fc3709f82800a7e0a0"
+      ],
+      "published_hash_match": true,
+      "shared_identical_terminal_matrix_for_all_methods": true,
+      "future_rows_perturbed": {
+        "admissions.parquet": 956,
+        "development_signal_windows.parquet": 956,
+        "development_warmup_closes.parquet": 27585
+      },
+      "history_law_and_market_features_unchanged": true,
+      "paths_with_rolling_feature_checks": 16,
+      "feature_checkpoints_per_path": 13,
+      "max_rolling_feature_absolute_error": 0.0,
+      "moderate_risk_for_unexecuted_target_weights": {
+        "kelly": {
+          "var": -0.15262994163531696,
+          "var_upper_95": -0.1444283928431493,
+          "expected_shortfall": -0.08752293504512905,
+          "tail_drawdown_constraint_value": 0.14127812285217706,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.14102566538235217,
+          "risky_weight": 0.7998080460689557,
+          "largest_weight": 0.09997600575861924
+        },
+        "markowitz": {
+          "var": -0.21576618442072995,
+          "var_upper_95": -0.20734330098581652,
+          "expected_shortfall": -0.15929948266999372,
+          "tail_drawdown_constraint_value": 0.08406663016829176,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.10582094589408399,
+          "risky_weight": 0.7998080460693253,
+          "largest_weight": 0.09997600575866201
+        }
+      }
+    },
+    {
+      "signal": "2020-01-31",
+      "signal_at_utc": "2020-01-31T23:00:00+00:00",
+      "first_session": "2019-01-31",
+      "last_session": "2020-01-31",
+      "history_closes": 253,
+      "eligible_securities": 268,
+      "historical_joint_blocks": 232,
+      "annual_blocks": 12,
+      "block_sessions": 21,
+      "selection_paths": 768,
+      "selection_seed": 81174,
+      "evaluation_paths": 4096,
+      "evaluation_seed": 21269,
+      "selection_draws_sha256": "cf9739a88a70eb96358614bf4d86e1e1f8ccf612df5202269dde8800d8d2450e",
+      "published_draw_hashes": [
+        "cf9739a88a70eb96358614bf4d86e1e1f8ccf612df5202269dde8800d8d2450e"
+      ],
+      "published_hash_match": true,
+      "shared_identical_terminal_matrix_for_all_methods": true,
+      "future_rows_perturbed": {
+        "admissions.parquet": 639,
+        "development_signal_windows.parquet": 639,
+        "development_warmup_closes.parquet": 18345
+      },
+      "history_law_and_market_features_unchanged": true,
+      "paths_with_rolling_feature_checks": 16,
+      "feature_checkpoints_per_path": 13,
+      "max_rolling_feature_absolute_error": 0.0,
+      "moderate_risk_for_unexecuted_target_weights": {
+        "kelly": {
+          "var": -0.15133291417317934,
+          "var_upper_95": -0.1440001485557958,
+          "expected_shortfall": -0.10347136778841902,
+          "tail_drawdown_constraint_value": 0.11545248285804476,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.11154469066035383,
+          "risky_weight": 0.7998080460689576,
+          "largest_weight": 0.09997600575861867
+        },
+        "markowitz": {
+          "var": -0.18245814053438897,
+          "var_upper_95": -0.17700975474231512,
+          "expected_shortfall": -0.1417523123582264,
+          "tail_drawdown_constraint_value": 0.0899549678107042,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.09550004436144222,
+          "risky_weight": 0.7998080460691713,
+          "largest_weight": 0.0999760057586381
+        }
+      }
+    },
+    {
+      "signal": "2020-02-28",
+      "signal_at_utc": "2020-02-28T23:00:00+00:00",
+      "first_session": "2019-02-28",
+      "last_session": "2020-02-28",
+      "history_closes": 253,
+      "eligible_securities": 268,
+      "historical_joint_blocks": 232,
+      "annual_blocks": 12,
+      "block_sessions": 21,
+      "selection_paths": 768,
+      "selection_seed": 81175,
+      "evaluation_paths": 4096,
+      "evaluation_seed": 21369,
+      "selection_draws_sha256": "e11a86912b197482d1b03cbe5e93d7d812d685ecb87519aa4ba8d7790f559f30",
+      "published_draw_hashes": [
+        "e11a86912b197482d1b03cbe5e93d7d812d685ecb87519aa4ba8d7790f559f30"
+      ],
+      "published_hash_match": true,
+      "shared_identical_terminal_matrix_for_all_methods": true,
+      "future_rows_perturbed": {
+        "admissions.parquet": 322,
+        "development_signal_windows.parquet": 322,
+        "development_warmup_closes.parquet": 9985
+      },
+      "history_law_and_market_features_unchanged": true,
+      "paths_with_rolling_feature_checks": 16,
+      "feature_checkpoints_per_path": 13,
+      "max_rolling_feature_absolute_error": 0.0,
+      "moderate_risk_for_unexecuted_target_weights": {
+        "kelly": {
+          "var": -0.1362308626408802,
+          "var_upper_95": -0.1293281282463373,
+          "expected_shortfall": -0.07912795621772023,
+          "tail_drawdown_constraint_value": 0.14982086394878485,
+          "drawdown_breach_frequency": 0.00048828125,
+          "annualized_volatility": 0.11095932803185157,
+          "risky_weight": 0.7998080460689727,
+          "largest_weight": 0.09997600575861795
+        },
+        "markowitz": {
+          "var": -0.15035934139378826,
+          "var_upper_95": -0.14157582493552992,
+          "expected_shortfall": -0.09557025355529403,
+          "tail_drawdown_constraint_value": 0.14191849276548807,
+          "drawdown_breach_frequency": 0.000244140625,
+          "annualized_volatility": 0.10176302615379951,
+          "risky_weight": 0.7998080460690834,
+          "largest_weight": 0.09997600575860191
+        }
+      }
+    },
+    {
+      "signal": "2020-03-31",
+      "signal_at_utc": "2020-03-31T23:00:00+00:00",
+      "first_session": "2019-04-01",
+      "last_session": "2020-03-31",
+      "history_closes": 253,
+      "eligible_securities": 273,
+      "historical_joint_blocks": 232,
+      "annual_blocks": 12,
+      "block_sessions": 21,
+      "selection_paths": 768,
+      "selection_seed": 81176,
+      "evaluation_paths": 4096,
+      "evaluation_seed": 21469,
+      "selection_draws_sha256": "2184ac5a89bfb21b50b48e850ac8603823528609bc599bd535dbfd8f59bf2baa",
+      "published_draw_hashes": [],
+      "published_hash_match": null,
+      "shared_identical_terminal_matrix_for_all_methods": true,
+      "future_rows_perturbed": {
+        "admissions.parquet": 0,
+        "development_signal_windows.parquet": 0,
+        "development_warmup_closes.parquet": 435
+      },
+      "history_law_and_market_features_unchanged": true,
+      "paths_with_rolling_feature_checks": 16,
+      "feature_checkpoints_per_path": 13,
+      "max_rolling_feature_absolute_error": 0.0,
+      "moderate_risk_for_unexecuted_target_weights": {
+        "kelly": {
+          "var": 0.21516793521753377,
+          "var_upper_95": 0.22807047959958118,
+          "expected_shortfall": 0.27851634346058757,
+          "tail_drawdown_constraint_value": 0.37532566966577935,
+          "drawdown_breach_frequency": 0.188232421875,
+          "annualized_volatility": 0.1908207325620437,
+          "risky_weight": 0.7998080460690478,
+          "largest_weight": 0.09997600575863094
+        },
+        "markowitz": {
+          "var": 0.13202901647291831,
+          "var_upper_95": 0.14007316749809096,
+          "expected_shortfall": 0.1758297614510331,
+          "tail_drawdown_constraint_value": 0.2637076261769801,
+          "drawdown_breach_frequency": 0.029541015625,
+          "annualized_volatility": 0.11988676770679821,
+          "risky_weight": 0.7998080460695297,
+          "largest_weight": 0.09997600575869413
+        }
+      }
+    }
+  ]
+}

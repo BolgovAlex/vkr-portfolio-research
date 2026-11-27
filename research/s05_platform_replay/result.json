@@ -1,0 +1,183 @@
+{
+  "comparison_platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "frozen_runtime_versions": {
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0",
+    "scikit_learn": "1.7.2",
+    "lightgbm": "4.6.0"
+  },
+  "evaluation_cutoff": "2021-12-31",
+  "reference": {
+    "path": "runs/s05_expanded/run01/run.json",
+    "sha256": "96d9a18d0f47d299de587f91563edbc231eecd86c26de192f63f273215594637",
+    "bytes": 12250
+  },
+  "repeat": {
+    "path": "runs/s05_expanded/repeatmacos/run.json",
+    "sha256": "de1072a9ae3bdc1534354f2ebe55d35df9fa632b8c9767db6e5dfefdf6ead046",
+    "bytes": 11948
+  },
+  "tables": {
+    "predictions.parquet": {
+      "rows": 41972,
+      "columns": 31,
+      "changed_columns_max_abs_error": {
+        "ridge_market": 9.367506770274758e-17,
+        "ridge_presence": 9.540979117872439e-17,
+        "ridge_age": 7.979727989493313e-17,
+        "ridge_cfo": 8.153200337090993e-17,
+        "ridge_age_common": 9.410874857174178e-17,
+        "ridge_cfo_common": 1.0375814790686277e-16,
+        "prob_vol": 1.1102230246251565e-16,
+        "prob_signals": 3.3306690738754696e-16,
+        "prob_oof": 4.440892098500626e-16
+      },
+      "max_absolute_error": 4.440892098500626e-16,
+      "input_files": [
+        {
+          "path": "runs/s05_expanded/run01/predictions.parquet",
+          "sha256": "9ca71e31fc6621498a32b39e15e700e2616df7b173bb68aba943d304ad5324df",
+          "bytes": 5883373
+        },
+        {
+          "path": "runs/s05_expanded/repeatmacos/predictions.parquet",
+          "sha256": "a7f6d54622007daca46812a46a55cb936af25d05c2a65046c670789eb8b366df",
+          "bytes": 5883373
+        }
+      ]
+    },
+    "downside_oof.parquet": {
+      "rows": 41972,
+      "columns": 13,
+      "changed_columns_max_abs_error": {
+        "prob_vol": 1.1102230246251565e-16,
+        "prob_signals": 3.3306690738754696e-16,
+        "prob_oof": 4.440892098500626e-16
+      },
+      "max_absolute_error": 4.440892098500626e-16,
+      "input_files": [
+        {
+          "path": "runs/s05_expanded/run01/downside_oof.parquet",
+          "sha256": "9927e857dfa10c8119050c0c439301770bc30857beda2603c092d4a7c4a57331",
+          "bytes": 1613822
+        },
+        {
+          "path": "runs/s05_expanded/repeatmacos/downside_oof.parquet",
+          "sha256": "163b621066fb818183f05cfd77d18af673898a3f00f6ee8d45437f25eb1e998f",
+          "bytes": 1613822
+        }
+      ]
+    },
+    "monthly.csv": {
+      "rows": 3040,
+      "columns": 23,
+      "changed_columns_max_abs_error": {
+        "mse_absolute": 1.3877787807814457e-17,
+        "mse_residual": 6.938893903907228e-18,
+        "brier": 1.1102230246251565e-16,
+        "log_loss": 4.440892098500626e-16,
+        "predicted_share": 1.249000902703301e-16,
+        "predicted_share_all_rows": 1.249000902703301e-16,
+        "share_error": 1.249000902703301e-16,
+        "share_sq_error": 8.326672684688674e-17
+      },
+      "max_absolute_error": 4.440892098500626e-16,
+      "input_files": [
+        {
+          "path": "runs/s05_expanded/run01/monthly.csv",
+          "sha256": "f0e788330fad73e3ff7b0dbbf34e3820776c100f839c5e09eec5aa560335165b",
+          "bytes": 545675
+        },
+        {
+          "path": "runs/s05_expanded/repeatmacos/monthly.csv",
+          "sha256": "5dbf38059fe70ca33156897514a4d09ae5e08dee3fcefd17b6627a570a245602",
+          "bytes": 542649
+        }
+      ]
+    },
+    "summary.csv": {
+      "rows": 32,
+      "columns": 23,
+      "changed_columns_max_abs_error": {
+        "mse_absolute": 8.673617379884035e-19,
+        "predicted_share_all_rows": 2.7755575615628914e-17,
+        "share_error": 8.673617379884035e-18
+      },
+      "max_absolute_error": 2.7755575615628914e-17,
+      "input_files": [
+        {
+          "path": "runs/s05_expanded/run01/summary.csv",
+          "sha256": "6d7c43bca75ec206585fe11427b0256c439091c207a34ed4c62250e8e60aaa67",
+          "bytes": 7652
+        },
+        {
+          "path": "runs/s05_expanded/repeatmacos/summary.csv",
+          "sha256": "07a7c7ee4c7d2bf515c2f8151251bd35df3136978e7291319609d8fdecb7954b",
+          "bytes": 7620
+        }
+      ]
+    },
+    "contrasts.csv": {
+      "rows": 20,
+      "columns": 13,
+      "changed_columns_max_abs_error": {
+        "candidate_mean": 8.673617379884035e-19,
+        "control_mean": 1.3877787807814457e-17,
+        "improvement": 3.144186300207963e-18,
+        "lower_95_familywise": 4.336808689942018e-18,
+        "upper_95_familywise": 6.938893903907228e-18,
+        "improvement_first_era": 2.168404344971009e-18,
+        "improvement_second_era": 3.903127820947816e-18
+      },
+      "max_absolute_error": 1.3877787807814457e-17,
+      "input_files": [
+        {
+          "path": "runs/s05_expanded/run01/contrasts.csv",
+          "sha256": "073f7472cb5007c100c6d42040d8227a2a8771e062f15e8a5ff741fb4caf0022",
+          "bytes": 4264
+        },
+        {
+          "path": "runs/s05_expanded/repeatmacos/contrasts.csv",
+          "sha256": "aaecb747caf80570a25641a0b987fa24c96da4e820a610ef6aacbb1e33bde0af",
+          "bytes": 4241
+        }
+      ]
+    },
+    "calibration.csv": {
+      "rows": 19,
+      "columns": 7,
+      "changed_columns_max_abs_error": {
+        "mean_predicted": 2.220446049250313e-16
+      },
+      "max_absolute_error": 2.220446049250313e-16,
+      "input_files": [
+        {
+          "path": "runs/s05_expanded/run01/calibration.csv",
+          "sha256": "e62bceaf8bf4b0e3e4dab9e98aa85ec97727219b33601ab8d7eb9cc181aa753c",
+          "bytes": 1792
+        },
+        {
+          "path": "runs/s05_expanded/repeatmacos/calibration.csv",
+          "sha256": "ddfd291d16985186518bb3f9995aeb8baec543ab06da4a3fe47eb4556fc53616",
+          "bytes": 1773
+        }
+      ]
+    }
+  },
+  "same_transfer_decision": {
+    "probability_statistical_gate_pass": false,
+    "probability_gate_tests_passed": 0,
+    "probability_gate_tests": 4,
+    "group_rank_statistical_gate_pass": false,
+    "group_rank_gate_tests_passed": 0,
+    "group_rank_gate_tests": 4,
+    "nominal_horizon_eligible": false
+  },
+  "fit_attempts": 129,
+  "absolute_tolerance_for_separate_diagnostic": 2e-15,
+  "identical_output_hashes": false,
+  "scope": "Numerical diagnostic on the same development inputs, separate from the existing bytewise verification."
+}
