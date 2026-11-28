@@ -1,0 +1,258 @@
+{
+  "source_url": "https://huggingface.co/datasets/erlenbusch/sec-edgar/resolve/75008a0c4943e108944d0bc3982a12ab699ad70a/sec_edgar.duckdb",
+  "source_commit": "75008a0c4943e108944d0bc3982a12ab699ad70a",
+  "source_lfs_sha256_reported_by_host": "fdfd9c5807dac4725a1fb0b84b42a547be75f9a70d3568280a45930d1776a044",
+  "source_accepted_type": "TIMESTAMP",
+  "source_fields": [
+    [
+      "adsh",
+      "VARCHAR"
+    ],
+    [
+      "cik",
+      "VARCHAR"
+    ],
+    [
+      "name",
+      "VARCHAR"
+    ],
+    [
+      "sic",
+      "VARCHAR"
+    ],
+    [
+      "countryba",
+      "VARCHAR"
+    ],
+    [
+      "stprba",
+      "VARCHAR"
+    ],
+    [
+      "cityba",
+      "VARCHAR"
+    ],
+    [
+      "zipba",
+      "VARCHAR"
+    ],
+    [
+      "bas1",
+      "VARCHAR"
+    ],
+    [
+      "bas2",
+      "VARCHAR"
+    ],
+    [
+      "baph",
+      "VARCHAR"
+    ],
+    [
+      "countryma",
+      "VARCHAR"
+    ],
+    [
+      "stprma",
+      "VARCHAR"
+    ],
+    [
+      "cityma",
+      "VARCHAR"
+    ],
+    [
+      "zipma",
+      "VARCHAR"
+    ],
+    [
+      "mas1",
+      "VARCHAR"
+    ],
+    [
+      "mas2",
+      "VARCHAR"
+    ],
+    [
+      "countryinc",
+      "VARCHAR"
+    ],
+    [
+      "stprinc",
+      "VARCHAR"
+    ],
+    [
+      "ein",
+      "VARCHAR"
+    ],
+    [
+      "former",
+      "VARCHAR"
+    ],
+    [
+      "changed",
+      "BIGINT"
+    ],
+    [
+      "afs",
+      "VARCHAR"
+    ],
+    [
+      "wksi",
+      "BIGINT"
+    ],
+    [
+      "fye",
+      "VARCHAR"
+    ],
+    [
+      "form",
+      "VARCHAR"
+    ],
+    [
+      "period",
+      "DATE"
+    ],
+    [
+      "fy",
+      "BIGINT"
+    ],
+    [
+      "fp",
+      "VARCHAR"
+    ],
+    [
+      "filed",
+      "DATE"
+    ],
+    [
+      "accepted",
+      "TIMESTAMP"
+    ],
+    [
+      "prevrpt",
+      "BIGINT"
+    ],
+    [
+      "detail",
+      "BIGINT"
+    ],
+    [
+      "instance",
+      "VARCHAR"
+    ],
+    [
+      "nciks",
+      "BIGINT"
+    ],
+    [
+      "aciks",
+      "VARCHAR"
+    ]
+  ],
+  "requested_accessions": 2587,
+  "found_submissions": 2581,
+  "missing_submissions": 6,
+  "missing_accessions": [
+    "0000106040-16-000033",
+    "0000896878-16-000286",
+    "0001104659-20-025360",
+    "0001193125-10-203886",
+    "0001193125-11-046928",
+    "0001558370-20-001334"
+  ],
+  "found_null_accepted": 0,
+  "found_seconds_distribution": {
+    "00": 2581
+  },
+  "matching_previous_sub": 2581,
+  "zip_control_summary": {
+    "2017q3": {
+      "overlap": 7,
+      "accepted_match": 7,
+      "accepted_mismatch": 0,
+      "control_count": 7,
+      "control_match": 7
+    },
+    "2020q2": {
+      "overlap": 12,
+      "accepted_match": 12,
+      "accepted_mismatch": 0,
+      "control_count": 12,
+      "control_match": 12
+    },
+    "2021q4": {
+      "overlap": 24,
+      "accepted_match": 24,
+      "accepted_mismatch": 0,
+      "control_count": 24,
+      "control_match": 24
+    }
+  },
+  "missing_control_keys": [],
+  "input_sha256": {
+    "provenance_development.parquet": "2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9",
+    "sub.csv": "31c12aab76b0636280ab54a3debada33cd70e6521e8ab5a10831f00723ce6621",
+    "2017q3.zip": "5aa58d799c4fb3f5f98974eb713696d1aebe747a01a794e7ac58517631b5735d",
+    "2020q2.zip": "bd796ea10c88e21205da013f9c3f6a20b2b14d3de94f0075e9f529e0ef9a3543",
+    "2021q4.zip": "30d21449c0488e71dfb88ba8f85644a0e72194864e95111b3c1c120b3514c594"
+  },
+  "output_files": {
+    "accepted.csv": {
+      "bytes": 193837,
+      "sha256": "86a8e029c98957a38bb3156b859a96b7d2cd0012794948a1d7312bf22733adeb"
+    },
+    "accepted.sql": {
+      "bytes": 283,
+      "sha256": "fcad2ce22720a5f380045bba67894d225e94f91992bf1e0a61608379b4481ecb"
+    },
+    "zip_accepted_checks.csv": {
+      "bytes": 3591,
+      "sha256": "37d4145072aea0f02300d57b111d04ab309bbca17034b376071c0a85471d7f88"
+    }
+  },
+  "python": "3.9.6",
+  "duckdb": "1.4.5",
+  "notes": [
+    "Accepted is the SEC filing acceptance clock, not proof of content publication time.",
+    "Source type TIMESTAMP has no timezone; output retains clock values without UTC conversion.",
+    "ZIP comparison parses both texts as timezone-naive datetimes; ZIP uses a .0 fractional-second suffix, CSV omits it where zero.",
+    "Rows absent from the copy retain only adsh; all SUB fields are blank, not a claim of no SEC submission.",
+    "The copy lacks archive-quarter provenance, and agreement with three quarters does not establish identity for other quarters.",
+    "The remote source file SHA-256 is host-reported and has not been independently checked by downloading it."
+  ],
+  "last_validation_phase_seconds": 7.4,
+  "last_validation_phase": "resume after initial extraction",
+  "precision_evidence": {
+    "found_submissions_with_seconds_00": 2581,
+    "statement": "All 2581 extracted values have seconds 00; all rows in three original ZIPs also have :00.0. This shows minute granularity but does not establish the universal rounding rule.",
+    "sample_sec_index_comparisons": [
+      {
+        "adsh": "0000008670-17-000010",
+        "sec_index": "2017-08-04 16:22:32",
+        "dataset": "2017-08-04 16:23:00",
+        "source": "https://www.sec.gov/Archives/edgar/data/8670/000000867017000010/0000008670-17-000010-index.htm"
+      },
+      {
+        "adsh": "0000006951-21-000043",
+        "sec_index": "2021-12-17 16:14:51",
+        "dataset": "2021-12-17 16:15:00",
+        "source": "https://www.sec.gov/Archives/edgar/data/6951/000000695121000043/0000006951-21-000043-index.htm"
+      },
+      {
+        "adsh": "0001574842-20-000021",
+        "sec_index": "2020-06-16 18:23:12",
+        "dataset": "2020-06-16 18:23:00",
+        "source": "https://www.sec.gov/Archives/edgar/data/12659/0001574842-20-000021-index.htm"
+      }
+    ],
+    "interpretation": "These examples are consistent with nearest-minute rounding, but do not prove that rule for all data. Dataset value may be in the minute after the filing was accepted."
+  },
+  "timezone_evidence": {
+    "stored_type": "timezone-naive TIMESTAMP, rendered without UTC conversion",
+    "interpretation": "SEC describes EDGAR acceptance time as EST and describes filing hours as Eastern time, standard or daylight as in effect. Three examples match the SEC filing-index local clock up to minute rounding. Do not treat the extracted values as UTC.",
+    "sources": [
+      "https://www.sec.gov/files/about/webmaster-faq.htm",
+      "https://www.sec.gov/rules-regulations/2002/05/mandated-edgar-filing-foreign-issuers"
+    ]
+  }
+}
