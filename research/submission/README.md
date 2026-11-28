@@ -36,6 +36,10 @@ SHA-256 архива `3129e2533602e42cb74ca3b50af51b01751c6a47db7f870aed6d0b21b2
 - [М08. Равенство браузера и ядра на трех горизонтах](../completion/m08/app/main_equivalence/README.md)
 - [S01. Проверка дополнительного источника рыночных лент](../completion/s01_48_source_admission/vendor_access.md)
 
+## Проверки после R7
+
+[Сверка 2 587 пар CFO и активов S03](../s03_sec_quarter_audit/public_mirror/README.md) · [Денежная неопределенность М04](../completion/m04_kelly_pair/net_growth_uncertainty.md) · [Контроль минутного OHLCV S02](../s02_extension_1990/finnhub_minute_probe.md)
+
 ## Project Proposal и защита
 
 [Материалы Project Proposal и ВКР](defense/README.md) - английский текст, слайды для двух выступлений, проверенное демо М08 и ответы комиссии

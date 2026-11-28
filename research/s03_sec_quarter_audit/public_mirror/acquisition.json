@@ -1,0 +1,180 @@
+{
+  "source_url": "https://huggingface.co/datasets/erlenbusch/sec-edgar/resolve/75008a0c4943e108944d0bc3982a12ab699ad70a/sec_edgar.duckdb",
+  "source_commit": "75008a0c4943e108944d0bc3982a12ab699ad70a",
+  "source_lfs_sha256_reported_by_host": "fdfd9c5807dac4725a1fb0b84b42a547be75f9a70d3568280a45930d1776a044",
+  "source_file_bytes_reported_by_host": 5276446720,
+  "source_metadata": [
+    [
+      "sec_edgar",
+      "SEC EDGAR Financial Statement Data Sets",
+      "U.S. Securities and Exchange Commission",
+      "https://www.sec.gov/dera/data/financial-statement-data-sets",
+      "2026-07-12 23:39:45",
+      231556569,
+      4,
+      "Public Domain",
+      "1.0.0"
+    ]
+  ],
+  "input_sha256": {
+    "research/s03_bridge/provenance_development.parquet": "2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9",
+    "data/long_history/fundamentals/companyfacts_cfo_versions.parquet": "8e1be64c6842b4243c97617fd0e4f269c78b6d8872fa81aa201593582e6c946e"
+  },
+  "python": "3.9.6",
+  "duckdb": "1.4.5",
+  "bridge_keys": 2587,
+  "bridge_rows": 27424,
+  "distinct_accessions": 2587,
+  "distinct_sub_accessions": 2581,
+  "sub_rows": 2581,
+  "num_rows": 47807,
+  "control_comparison": {
+    "2017q3": {
+      "keys": 7,
+      "all_fields_match": 7,
+      "by_field": {
+        "sub_status": {
+          "match": 7
+        },
+        "cfo_values_status": {
+          "match": 7
+        },
+        "cfo_candidate_count_status": {
+          "match": 7
+        },
+        "cfo_other_context_count_status": {
+          "match": 7
+        },
+        "cfo_versions_status": {
+          "match": 7
+        },
+        "cfo_contexts_status": {
+          "match": 7
+        },
+        "assets_values_status": {
+          "match": 7
+        },
+        "assets_candidate_count_status": {
+          "match": 7
+        },
+        "assets_other_context_count_status": {
+          "match": 7
+        },
+        "assets_versions_status": {
+          "match": 7
+        },
+        "assets_contexts_status": {
+          "match": 7
+        }
+      }
+    },
+    "2020q2": {
+      "keys": 12,
+      "all_fields_match": 12,
+      "by_field": {
+        "sub_status": {
+          "match": 12
+        },
+        "cfo_values_status": {
+          "match": 12
+        },
+        "cfo_candidate_count_status": {
+          "match": 12
+        },
+        "cfo_other_context_count_status": {
+          "match": 12
+        },
+        "cfo_versions_status": {
+          "match": 12
+        },
+        "cfo_contexts_status": {
+          "match": 12
+        },
+        "assets_values_status": {
+          "match": 12
+        },
+        "assets_candidate_count_status": {
+          "match": 12
+        },
+        "assets_other_context_count_status": {
+          "match": 12
+        },
+        "assets_versions_status": {
+          "match": 12
+        },
+        "assets_contexts_status": {
+          "match": 12
+        }
+      }
+    },
+    "2021q4": {
+      "keys": 24,
+      "all_fields_match": 24,
+      "by_field": {
+        "sub_status": {
+          "match": 24
+        },
+        "cfo_values_status": {
+          "match": 24
+        },
+        "cfo_candidate_count_status": {
+          "match": 24
+        },
+        "cfo_other_context_count_status": {
+          "match": 24
+        },
+        "cfo_versions_status": {
+          "match": 24
+        },
+        "cfo_contexts_status": {
+          "match": 24
+        },
+        "assets_values_status": {
+          "match": 24
+        },
+        "assets_candidate_count_status": {
+          "match": 24
+        },
+        "assets_other_context_count_status": {
+          "match": 24
+        },
+        "assets_versions_status": {
+          "match": 24
+        },
+        "assets_contexts_status": {
+          "match": 24
+        }
+      }
+    }
+  },
+  "files": {
+    "keys.csv": {
+      "bytes": 147030,
+      "sha256": "c5dbd3ee251a6379a18b0e67f4ad36460be5210ff1babe79d4c25b7240f89b94"
+    },
+    "sub.csv": {
+      "bytes": 142052,
+      "sha256": "31c12aab76b0636280ab54a3debada33cd70e6521e8ab5a10831f00723ce6621"
+    },
+    "num.csv": {
+      "bytes": 5902268,
+      "sha256": "6cae22e299336f098e692fe930c89584b6e00dce59b8447d1456701545b40ffe"
+    },
+    "control_checks.csv": {
+      "bytes": 4457,
+      "sha256": "8b323edf3a752e3ca289be9c76506ca4918501537cf527447f8465914932a7e3"
+    },
+    "extract.py": {
+      "bytes": 7762,
+      "sha256": "10080a982d7b47846ebe2428a947afb7ae22d2842b6f743419c72d66913d8ceb"
+    }
+  },
+  "limitations": [
+    "DuckDB is a transformed third-party dataset, not the SEC quarterly ZIP archives",
+    "Source NUM value type is DOUBLE; the original decimal precision cannot be recovered",
+    "No source quarter or archive membership is included; cannot prove boundary fallback or ZIP equivalence",
+    "Source file SHA-256 is reported by host and has not been independently checked by downloading full file",
+    "SEC data were reprocessed and do not prove point-in-time availability"
+  ],
+  "elapsed_seconds": 2194.1
+}
