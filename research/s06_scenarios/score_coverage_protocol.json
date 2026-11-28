@@ -1,0 +1,24 @@
+{
+  "id": "s06-original-score-coverage-v1",
+  "prior_result_known": "The original development report already chose uniform blocks using point scores. This is follow-up inference and sensitivity, not an independent confirmation.",
+  "dates": "All 138 original S06 signals ending 2021-12-31, including incomplete and censored targets. No new realization is read.",
+  "comparison": "Recency-weighted blocks minus uniform blocks in CRPS of equal-weight return and Brier score of the existing joint decline event. Positive loss difference favors uniform blocks.",
+  "observed_inference": {
+    "statistic": "Equal-weight mean of all 70 common observed date differences",
+    "bootstrap": "Circular six-date blocks over the uncompressed original calendar, with the shared unknown mask retained. Draw an equal number of calendar dates and average observed pairs in each resample.",
+    "resamples": 10000,
+    "block_dates": 6,
+    "seed": 2026112902,
+    "family_nominal_coverage": 0.95,
+    "tails_per_metric": [0.0125, 0.9875]
+  },
+  "unknown_outcomes": {
+    "statistic": "Equal-date mean on all 138 signals. For each missing date calculate independent worst-case extrema, then add the observed sums and divide by 138",
+    "crps": "The difference of two normalized finite-support empirical CRPS functions is piecewise linear in realized return and constant outside the combined support. Evaluate all combined knots to recover extremes over allowable returns greater than minus one",
+    "brier": "Evaluate both values of the binary outcome",
+    "coupling": "Bounds are calculated separately per metric over freely varying missing date outcomes. Joint attainability on one market path is not assumed"
+  },
+  "effect_rule": "Evidence of superiority requires a positive lower bound for the corresponding observed interval and a positive lower bound in the missing-outcome sensitivity. Otherwise retain the original practical control without strengthening the claim.",
+  "canonical_scores_sha256": "3b50a62136dfaaa614a9b729c4fab67ae48fbcc005cdc373a0b0028012260d87",
+  "scores_lf_sha256": "cac916500fa726805b80139d5a101b9e27aa5918fb6ccc512c05bf1778373e06"
+}
