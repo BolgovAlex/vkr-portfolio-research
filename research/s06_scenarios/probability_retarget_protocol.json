@@ -1,0 +1,29 @@
+{
+  "id": "s06-conditional-event-gross-retarget-v1",
+  "scope": "Historical development replay of every S06 v1 signal, through 2021-12-31. Shared source for baseline and candidate. No outcome after the cutoff is accessed.",
+  "inputs": [
+    "research/s06_scenarios/protocol.json",
+    "research/s06_scenarios/development_scores.csv"
+  ],
+  "baseline": "Uniform historical blocks from S06 v1, recentered to the original stock means",
+  "event": "At least a quarter of the scenario assets fall by at least 5% in 21 sessions, existing S06 rule",
+  "probability_forecast": {
+    "formula": "Fit b by penalized logistic likelihood on preceding forecasts, using logit((232*p+0.5)/233) as the offset and b^2/2 as penalty. Apply b to the unsmoothed current interior p: q=logistic(logit(p)+b). If b=0, there are no labels, or p is 0 or 1, retain p. Labels enter only when all 21 bar availability timestamps are strictly before the current signal timestamp. Unknown status never supplies a response.",
+    "label": "The original S06 observed development proxy. Unknown and censored rows remain unknown",
+    "tuning_trials": 0
+  },
+  "retarget": {
+    "probability_steps": "Try q_s=p+(q-p)/2^s for s=0,1,2,3,4,5,6 in this order, then retain p with unchanged scenarios and weights",
+    "rule": "Within the fixed event and non-event groups retain relative scenario weights. Multiply the gross-return column of each issue by one positive factor to restore the original expected gross return. Accept a trial only if every scenario retains its original event bit and all numerical checks pass.",
+    "mean_sum_and_probability_tolerance": 2e-12,
+    "no_application_or_trading_change": true,
+    "record_impact": "Keep fitted and attained probabilities, step, maximum scenario return movement, mean and mass errors. Preserve the adjusted-price return basis without adding dividends",
+    "numerical_fallback": "A numerically invalid attempt is counted and the next smaller change is tested. If every attempt is rejected, report the unchanged baseline."
+  },
+  "evaluation": {
+    "primary": "Mean paired Brier difference, uniform baseline minus candidate, over the same observed rows",
+    "interval": "Descriptive paired circular block bootstrap over all chronological signal dates with a missing-outcome indicator. Six-date blocks, 10000 replications, 95% percentile interval across nonempty resamples",
+    "seed": 20261129,
+    "candidate_rule": "Keep the current baseline unless the paired interval is strictly positive and every final scenario output satisfies the fixed numerical, fallback and time-prefix checks. The result stays within development data even if the candidate passes."
+  }
+}
