@@ -1,0 +1,72 @@
+{
+  "study": "M05-conditional-risk-and-market-transfer-identifiability",
+  "method": "one-sided exact Clopper-Pearson after zero breaches",
+  "conditional_simulation": {
+    "law": "fixed Q from frozen synchronized 21-session blocks",
+    "paths": 440,
+    "configurations": 4,
+    "joint_confidence": "0.95",
+    "per_configuration_confidence": "0.9875",
+    "strict_breaches_per_configuration": 0,
+    "upper_breach_probability": "0.009909723317",
+    "cap_20_upper_var99_usd": {
+      "kelly": "3385.34",
+      "markowitz": "1307.72"
+    },
+    "accounts": 1760,
+    "daily_marks": 445280,
+    "decision": "confirmed_within_fixed_Q"
+  },
+  "market_transfer": {
+    "confidence": "0.95",
+    "minimum_independent_zero_breach_years": {
+      "VaR95": 59,
+      "VaR99": 299
+    },
+    "rows": [
+      {
+        "independent_market_years": 2,
+        "zero_breach_upper_95_probability": "0.776393202250",
+        "certifies_VaR95": false,
+        "certifies_VaR99": false
+      },
+      {
+        "independent_market_years": 4,
+        "zero_breach_upper_95_probability": "0.527129195498",
+        "certifies_VaR95": false,
+        "certifies_VaR99": false
+      },
+      {
+        "independent_market_years": 59,
+        "zero_breach_upper_95_probability": "0.049507609888",
+        "certifies_VaR95": true,
+        "certifies_VaR99": false
+      },
+      {
+        "independent_market_years": 299,
+        "zero_breach_upper_95_probability": "0.009969146793",
+        "certifies_VaR95": true,
+        "certifies_VaR99": true
+      }
+    ],
+    "decision": "cannot_certify_market_transfer"
+  },
+  "support_audit": {
+    "historical_block_starts": 145,
+    "maximum_nonoverlapping_21_session_blocks": 8,
+    "complete_cta_sessions": 1004,
+    "priced_signal_issue_pairs": 10327,
+    "strict_reserved_months": 0,
+    "minimum_missing_boundary_issue_pairs": 9453,
+    "independent_market_year_complete": false,
+    "reserved_outcomes_read": false
+  },
+  "decision": "conditional_Q_confirmed_market_transfer_open",
+  "limits": [
+    "The 440 paths quantify Monte Carlo uncertainty inside one frozen law Q.",
+    "Resampled paths are not 440 independent realized market years.",
+    "The fixed-cohort result does not establish changing-universe market VaR.",
+    "S01 remains not evaluated because strict reserved admission is 0 of 48.",
+    "Expected shortfall is not distribution-free identifiable from a few market years."
+  ]
+}
