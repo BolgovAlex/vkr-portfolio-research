@@ -1,0 +1,79 @@
+{
+  "protocol": "s06-conditional-event-gross-retarget-v1",
+  "signal_count": 138,
+  "prefix_checks": 138,
+  "score": {
+    "observed_dates": 70,
+    "unknown_or_censored_dates": 68,
+    "baseline_brier": 0.19149025394937996,
+    "candidate_brier": 0.19271070024822717,
+    "paired_mean_improvement": -0.001220446298847201,
+    "paired_interval_95": [
+      -0.0029582613564775903,
+      0.000280009591750867
+    ],
+    "nonempty_bootstrap_samples": 10000
+  },
+  "status_counts": {
+    "no_requested_change": 1,
+    "retargeted": 134,
+    "rejected_all_steps": 3
+  },
+  "candidate_passes_development_rule": false,
+  "reserved_outcomes_read": false,
+  "inputs": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "research/s06_scenarios/development_scores.csv",
+      "sha256": "cac916500fa726805b80139d5a101b9e27aa5918fb6ccc512c05bf1778373e06",
+      "bytes": 29176
+    },
+    {
+      "path": "research/s06_scenarios/probability_retarget_protocol.json",
+      "sha256": "38f7181038b960294c9c3eed7d3f85e0e1bc2a1a490acf933070417621bb173f",
+      "bytes": 2685
+    },
+    {
+      "path": "tools/repro/s06_probability_retarget.py",
+      "sha256": "bd5d83ffe80a9eecf92863d84339aa87805c61949513208e0eaf7a60ec8728ae",
+      "bytes": 10237
+    }
+  ],
+  "max_stock_mean_error": 1.7832957333041577e-15,
+  "max_probability_mass_error": 4.440892098500626e-16,
+  "max_scenario_return_movement": 0.02173955202142075,
+  "largest_probability_change": 0.027787718224764002,
+  "event_attempt_rejections": 212,
+  "numerical_attempt_rejections": 0,
+  "full_report_uncompressed_sha256": "cd343abb95fcd1cd7552f9a36e33e9516b796c756c30769e056f39c64516cf43",
+  "freeze_commit": "ca78e051be99424b8edd3767233a10a37b7e4b58"
+}
