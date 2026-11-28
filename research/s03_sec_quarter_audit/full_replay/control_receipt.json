@@ -1,0 +1,83 @@
+{
+  "mode": "control",
+  "repository_inputs_sha256": {
+    "data/long_history/fundamentals/companyfacts_cfo_versions.parquet": "8e1be64c6842b4243c97617fd0e4f269c78b6d8872fa81aa201593582e6c946e",
+    "research/s03_bridge/provenance_development.parquet": "2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9"
+  },
+  "existing_audit_sha256": "dd425f8bfbc94ed0ed669cbd23a0829e9da300b04f269a950cc56e1f7545ac7b",
+  "audit_sha256": "fbbc0c91c941a5e213ca58c8344c71f2f7aef29d950cf18437e717aae20d278d",
+  "zip_sha256": {
+    "2017q3": "5aa58d799c4fb3f5f98974eb713696d1aebe747a01a794e7ac58517631b5735d",
+    "2020q2": "bd796ea10c88e21205da013f9c3f6a20b2b14d3de94f0075e9f529e0ef9a3543",
+    "2021q4": "30d21449c0488e71dfb88ba8f85644a0e72194864e95111b3c1c120b3514c594"
+  },
+  "required_quarters": [
+    "2017q3",
+    "2020q2",
+    "2021q4"
+  ],
+  "archive_read_errors": {},
+  "bridge_rows": 249,
+  "bridge_keys": 43,
+  "bridge_fundamental_statuses": {
+    "observed_asof_in_saved_snapshot": 249
+  },
+  "by_key": {
+    "version_status": {
+      "both": 43
+    },
+    "bridge_status": {
+      "match": 43
+    },
+    "sub_status": {
+      "match": 43
+    },
+    "sec_cfo_status": {
+      "match": 43
+    },
+    "sec_assets_status": {
+      "match": 43
+    },
+    "sec_pair_status": {
+      "match": 43
+    },
+    "ratio_status": {
+      "match": 43
+    }
+  },
+  "by_bridge_row": {
+    "version_status": {
+      "both": 249
+    },
+    "bridge_status": {
+      "match": 249
+    },
+    "sub_status": {
+      "match": 249
+    },
+    "sec_cfo_status": {
+      "match": 249
+    },
+    "sec_assets_status": {
+      "match": 249
+    },
+    "sec_pair_status": {
+      "match": 249
+    },
+    "ratio_status": {
+      "match": 249
+    }
+  },
+  "exception_keys": 0,
+  "limitations": [
+    "SEC data are reprocessed and are not proof of historical point-in-time availability",
+    "NUM ddate and qtrs are rounded; they do not establish the exact CFO period start",
+    "SUB period is reported as context and can differ from the fact period end",
+    "Boundary fallback checks the next archive only within the audit scope and for the same accession",
+    "Only the published bridge rows with a non-null accession are covered"
+  ],
+  "outputs_sha256": {
+    "comparisons.csv": "550729940ede9c31fd578139f22cabacfd7a8c725f056d377f5a40214cdcb20e",
+    "exceptions.csv": "99741a82416794582b32be2838b8ba6e89eb35d250813ce2fd20a7b21e707b8b"
+  }
+}
