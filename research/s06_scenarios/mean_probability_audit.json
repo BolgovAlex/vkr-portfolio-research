@@ -1,0 +1,103 @@
+{
+  "scope": "all S06 v1 development signals using each signal past prefix",
+  "inputs": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "tools/repro/s06_mean_probability.py",
+      "sha256": "4e98d0ed7a99250f09fd49ea0f73778a90b608a3dfef90c7439784aff018491f",
+      "bytes": 7100
+    }
+  ],
+  "prime": 2147483647,
+  "mean_and_mass_check_tolerance": 1e-09,
+  "status_counts": {
+    "varying_probability": 16,
+    "unique_weights": 260
+  },
+  "signal_count": 138,
+  "reserved_outcomes_read": false,
+  "elapsed_seconds": 6.525,
+  "full_report_uncompressed_sha256": "3cfea58854800a6c6b7028ad12fd279fc63d021b7d98f81cb31f0997821094ea",
+  "fixed_weight_signals": 130,
+  "varying_probability_signals": 8,
+  "min_singular_value_in_unique_cases": 0.003573352264579572,
+  "max_mean_or_mass_error": 2.3672175331057588e-12,
+  "probability_interval_width": {
+    "min": 0.009680014535791828,
+    "median": 0.02892973659846612,
+    "max": 0.08496236446768862
+  },
+  "examples": [
+    {
+      "signal_date": "2010-07-30",
+      "variant": "uniform_blocks",
+      "scenario_rows": 232,
+      "securities": 207,
+      "rank_a_mod_p": 208,
+      "rank_augmented_mod_p": 209,
+      "baseline_probability": 0.2543103448275862,
+      "scenario_return_sha256": "17217654475d90e16275378748f57f06b6b4d6dc2c888f473968b77792c44041",
+      "status": "varying_probability",
+      "lower": {
+        "probability": 0.21685805133786934,
+        "max_moment_error": 8.881784197001252e-16,
+        "minimum_weight": 0.0
+      },
+      "upper": {
+        "probability": 0.2934994352535498,
+        "max_moment_error": 1.4432899320127035e-15,
+        "minimum_weight": 0.0
+      }
+    },
+    {
+      "signal_date": "2010-07-30",
+      "variant": "recency_blocks",
+      "scenario_rows": 232,
+      "securities": 207,
+      "rank_a_mod_p": 208,
+      "rank_augmented_mod_p": 209,
+      "baseline_probability": 0.3069772803604319,
+      "scenario_return_sha256": "e50f16a54ed81ef271a5f2be0bc1580eafdb9f59e196792f61f9f8fed49de8eb",
+      "status": "varying_probability",
+      "lower": {
+        "probability": 0.2881461431039468,
+        "max_moment_error": 2.4424906541753444e-15,
+        "minimum_weight": 0.0
+      },
+      "upper": {
+        "probability": 0.32921880783838314,
+        "max_moment_error": 4.440892098500626e-16,
+        "minimum_weight": 0.0
+      }
+    }
+  ]
+}
