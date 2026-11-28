@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "core": {
+    "signal_date": "2019-12-31",
+    "capital_usd": "100000",
+    "currency": "USD",
+    "universe": "S02/S04 common US equities",
+    "profile": "moderate",
+    "status": "calculated",
+    "execution_date": "2020-01-02",
+    "eligible_securities": 268,
+    "coverage": "single_signal_development_conditional_close",
+    "fee_bps_per_side": "3",
+    "limit_band": "0.05",
+    "risk": {
+      "horizon_sessions": 756,
+      "var_confidence": 0.95,
+      "annual_loss_limit_pct": "25.00",
+      "scope": "fixed_achieved_positions_after_costs",
+      "drawdown_limit": 0.25,
+      "annual_volatility_limit": 0.2,
+      "max_equity_weight": 0.8,
+      "max_single_weight": 0.1,
+      "selection_paths": 768,
+      "evaluation_paths": 4096,
+      "selection_seed": 81173,
+      "evaluation_seed": 21169,
+      "selection_draws_sha256": "40c4b2781e86384a1fc891a5a1aaeb41b32307a09f2276fc3709f82800a7e0a0",
+      "gate_horizon_sessions": 252,
+      "historical_sessions": 253,
+      "block_sessions": 21,
+      "scenario_blocks": 36,
+      "horizon_model": "joint_historical_blocks_with_replacement"
+    },
+    "source_receipts": [
+      {
+        "path": "research/completion/wide_2020_risk_gate_protocol.json",
+        "sha256": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373",
+        "bytes": 1905
+      },
+      {
+        "path": "research/completion/wide_2020_risk_gate.json",
+        "sha256": "97f753244881a1a4fe7798155b8c874ef7d9c9fa880333e9145163c99589b86d",
+        "bytes": 712505
+      },
+      {
+        "path": "research/s04_joint_2020_r5/protocol.json",
+        "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+        "bytes": 2243
+      },
+      {
+        "path": "research/path_allocation/protocol.json",
+        "sha256": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+        "bytes": 2334
+      },
+      {
+        "path": "research/s06_scenarios/protocol.json",
+        "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+        "bytes": 2035
+      },
+      {
+        "path": "research/data_foundation/s02_daily/manifest.json",
+        "sha256": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+        "bytes": 2087
+      },
+      {
+        "path": "tools/s09/wide_2020_risk_gate.py",
+        "sha256": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198",
+        "bytes": 24008
+      },
+      {
+        "path": "tools/s09/m03_wide_development.py",
+        "sha256": "1039b4695969eaddb4d74ee092fa0c8c230a8eda61f80ef9996528d9b31c6af7",
+        "bytes": 12907
+      },
+      {
+        "path": "tools/s06_paths.py",
+        "sha256": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd",
+        "bytes": 9683
+      }
+    ],
+    "adapter_sha256": "3369fb51c979429fc2938c366ec31bf97b83c192c97d755c7f683db26bc0ce6d",
+    "books": {
+      "markowitz": {
+        "status": "conditional_fixed_target_passed",
+        "gate_status": "passed_design_and_independent_checks",
+        "stop": null,
+        "gate_fraction": 0.9,
+        "gate_trials": [
+          {
+            "fraction": 1.0,
+            "orders": 9,
+            "design_pass": false
+          },
+          {
+            "fraction": 0.9,
+            "orders": 9,
+            "design_pass": true
+          }
+        ],
+        "failed_independent_candidate_states": {},
+        "positions": [
+          {
+            "security_id": "CUSIP.037833100",
+            "ticker": "AAPL",
+            "raw_target_weight": 0.09997600575863744,
+            "submitted_target_weight": "0.0899784051827737",
+            "achieved_shares": 30,
+            "achieved_weight": 0.09012171095253473
+          },
+          {
+            "security_id": "CUSIP.007903107",
+            "ticker": "AMD",
+            "raw_target_weight": 0.09997600575863855,
+            "submitted_target_weight": "0.0899784051827747",
+            "achieved_shares": 0,
+            "achieved_weight": 0.0
+          },
+          {
+            "security_id": "CUSIP.169656105",
+            "ticker": "CMG",
+            "raw_target_weight": 0.09997600575863508,
+            "submitted_target_weight": "0.08997840518277157",
+            "achieved_shares": 10,
+            "achieved_weight": 0.08583491606720578
+          },
+          {
+            "security_id": "CUSIP.217204106",
+            "ticker": "CPRT",
+            "raw_target_weight": 0.09997600575863848,
+            "submitted_target_weight": "0.08997840518277463",
+            "achieved_shares": 98,
+            "achieved_weight": 0.0916273901453425
+          },
+          {
+            "security_id": "CUSIP.512807108",
+            "ticker": "LRCX",
+            "raw_target_weight": 0.09997600575864007,
+            "submitted_target_weight": "0.08997840518277607",
+            "achieved_shares": 30,
+            "achieved_weight": 0.08938357408240576
+          },
+          {
+            "security_id": "CUSIP.573284106",
+            "ticker": "MLM",
+            "raw_target_weight": 0.09997600575866201,
+            "submitted_target_weight": "0.08997840518279582",
+            "achieved_shares": 32,
+            "achieved_weight": 0.08853161610682872
+          },
+          {
+            "security_id": "CUSIP.761152107",
+            "ticker": "RMD",
+            "raw_target_weight": 0.04435922386020064,
+            "submitted_target_weight": "0.03992330147418058",
+            "achieved_shares": 25,
+            "achieved_weight": 0.039034738074469215
+          },
+          {
+            "security_id": "CUSIP.893641100",
+            "ticker": "TDG",
+            "raw_target_weight": 0.05561678189839804,
+            "submitted_target_weight": "0.050055103708558236",
+            "achieved_shares": 8,
+            "achieved_weight": 0.04540361903371072
+          },
+          {
+            "security_id": "CUSIP.87612E106",
+            "ticker": "TGT",
+            "raw_target_weight": 0.09997600575864093,
+            "submitted_target_weight": "0.08997840518277685",
+            "achieved_shares": 70,
+            "achieved_weight": 0.08826536673714264
+          }
+        ],
+        "order_count": 9,
+        "fill_count": 8,
+        "execution_refusals": {
+          "outside_presubmitted_limit": 1
+        },
+        "fees_usd": "18.542649",
+        "last_valuation": {
+          "date": "2020-01-02",
+          "nav_usd": "99981.457351",
+          "settled_cash_usd": "38172.627351",
+          "marked_positions_usd": "61808.83",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0"
+        },
+        "conditional_fixed_target_risk": {
+          "var": -0.99439601519425,
+          "var_upper_95": -0.9730912974904073,
+          "expected_shortfall": -0.8637091416914101,
+          "tail_drawdown_constraint_value": 0.061138136927742906,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.07452680320713552,
+          "risky_weight": 0.61820293119964,
+          "largest_weight": 0.0916273901453425
+        },
+        "annual_adaptive_policy_var": {
+          "status": "not_calculated_for_this_account"
+        },
+        "max_reconciliation_error_usd": "0",
+        "trace_sha256": {
+          "orders": "c1ede072bc94d1c72990e3b3ad687d87d3af62be838314ebb00439ec12142b5e",
+          "fills": "bdfb7134242a0a0b5aa8a592efe242b18959e0e4c8010bb8a47886610ec84ed8",
+          "daily_marks": "17b147aaa1969a5b8afb470da4a22fdd4c1284eb3d790c2cc8303be56d5c1cf4"
+        },
+        "annual_gate_fixed_target_risk": {
+          "var": -0.16664004233682,
+          "var_upper_95": -0.1610838138621939,
+          "expected_shortfall": -0.12668260404294063,
+          "tail_drawdown_constraint_value": 0.05879002739452224,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.07452680320713552,
+          "risky_weight": 0.61820293119964,
+          "largest_weight": 0.0916273901453425
+        }
+      },
+      "kelly": {
+        "status": "conditional_fixed_target_passed",
+        "gate_status": "passed_design_and_independent_checks",
+        "stop": null,
+        "gate_fraction": 0.9,
+        "gate_trials": [
+          {
+            "fraction": 1.0,
+            "orders": 10,
+            "design_pass": false
+          },
+          {
+            "fraction": 0.9,
+            "orders": 10,
+            "design_pass": true
+          }
+        ],
+        "failed_independent_candidate_states": {},
+        "positions": [
+          {
+            "security_id": "CUSIP.037833100",
+            "ticker": "AAPL",
+            "raw_target_weight": 0.09997600575861847,
+            "submitted_target_weight": "0.08997840518275663",
+            "achieved_shares": 30,
+            "achieved_weight": 0.09012201250984185
+          },
+          {
+            "security_id": "CUSIP.038222105",
+            "ticker": "AMAT",
+            "raw_target_weight": 0.09997600575861924,
+            "submitted_target_weight": "0.08997840518275732",
+            "achieved_shares": 147,
+            "achieved_weight": 0.09145126343515764
+          },
+          {
+            "security_id": "CUSIP.007903107",
+            "ticker": "AMD",
+            "raw_target_weight": 0.09997600575861833,
+            "submitted_target_weight": "0.0899784051827565",
+            "achieved_shares": 0,
+            "achieved_weight": 0.0
+          },
+          {
+            "security_id": "CUSIP.169656105",
+            "ticker": "CMG",
+            "raw_target_weight": 0.058234187671311895,
+            "submitted_target_weight": "0.052410768904180706",
+            "achieved_shares": 6,
+            "achieved_weight": 0.05150112196825116
+          },
+          {
+            "security_id": "CUSIP.217204106",
+            "ticker": "CPRT",
+            "raw_target_weight": 0.09997600575861824,
+            "submitted_target_weight": "0.08997840518275642",
+            "achieved_shares": 98,
+            "achieved_weight": 0.09162769674082033
+          },
+          {
+            "security_id": "CUSIP.512807108",
+            "ticker": "LRCX",
+            "raw_target_weight": 0.09997600575861784,
+            "submitted_target_weight": "0.08997840518275606",
+            "achieved_shares": 30,
+            "achieved_weight": 0.0893838731698245
+          },
+          {
+            "security_id": "CUSIP.55354G100",
+            "ticker": "MSCI",
+            "raw_target_weight": 0.012209912092812502,
+            "submitted_target_weight": "0.010988920883531253",
+            "achieved_shares": 4,
+            "achieved_weight": 0.010644009290602486
+          },
+          {
+            "security_id": "CUSIP.83088M102",
+            "ticker": "SWKS",
+            "raw_target_weight": 0.029531905994491205,
+            "submitted_target_weight": "0.026578715395042085",
+            "achieved_shares": 21,
+            "achieved_weight": 0.02555552416664132
+          },
+          {
+            "security_id": "CUSIP.893641100",
+            "ticker": "TDG",
+            "raw_target_weight": 0.099976005758618,
+            "submitted_target_weight": "0.0899784051827562",
+            "achieved_shares": 16,
+            "achieved_weight": 0.09080754191857883
+          },
+          {
+            "security_id": "CUSIP.87612E106",
+            "ticker": "TGT",
+            "raw_target_weight": 0.0999760057586186,
+            "submitted_target_weight": "0.08997840518275675",
+            "achieved_shares": 70,
+            "achieved_weight": 0.08826566208291474
+          }
+        ],
+        "order_count": 10,
+        "fill_count": 9,
+        "execution_refusals": {
+          "outside_presubmitted_limit": 1
+        },
+        "fees_usd": "18.877197",
+        "last_valuation": {
+          "date": "2020-01-02",
+          "nav_usd": "99981.122803",
+          "settled_cash_usd": "37057.132803",
+          "marked_positions_usd": "62923.99",
+          "unsettled_sales_usd": "0",
+          "dividend_receivables_usd": "0"
+        },
+        "conditional_fixed_target_risk": {
+          "var": -0.8992030692580113,
+          "var_upper_95": -0.8700598821278465,
+          "expected_shortfall": -0.7329355918412324,
+          "tail_drawdown_constraint_value": 0.12747235500100113,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.10456992093968126,
+          "risky_weight": 0.6293587052826328,
+          "largest_weight": 0.09162769674082033
+        },
+        "annual_adaptive_policy_var": {
+          "status": "not_calculated_for_this_account"
+        },
+        "max_reconciliation_error_usd": "0",
+        "trace_sha256": {
+          "orders": "e9d4ffc382882aaabbbe1e8a894814834e56e2f47c19626c20830348194c5cb0",
+          "fills": "c1106f1480f080db859bc2d1b3735febe257df6e528a8d5b45a75addd3561fea",
+          "daily_marks": "1f9b5a425ed2e5f5a429a4860e70919ca17a72a61a82203d5e6a9119ee3a9775"
+        },
+        "annual_gate_fixed_target_risk": {
+          "var": -0.12085543180473353,
+          "var_upper_95": -0.11293284298186826,
+          "expected_shortfall": -0.0706567391602004,
+          "tail_drawdown_constraint_value": 0.1064735646376037,
+          "drawdown_breach_frequency": 0.0,
+          "annualized_volatility": 0.10456992093968126,
+          "risky_weight": 0.6293587052826328,
+          "largest_weight": 0.09162769674082033
+        }
+      }
+    },
+    "run_id": "m08-aee766352ad4ddc61da7"
+  },
+  "submitted_orders": {
+    "markowitz": [
+      {
+        "security_id": "CUSIP.007903107",
+        "ticker": "AMD",
+        "shares": 196,
+        "limit_price_usd": "48.15"
+      },
+      {
+        "security_id": "CUSIP.037833100",
+        "ticker": "AAPL",
+        "shares": 30,
+        "limit_price_usd": "308.33"
+      },
+      {
+        "security_id": "CUSIP.169656105",
+        "ticker": "CMG",
+        "shares": 10,
+        "limit_price_usd": "878.96"
+      },
+      {
+        "security_id": "CUSIP.217204106",
+        "ticker": "CPRT",
+        "shares": 98,
+        "limit_price_usd": "95.48"
+      },
+      {
+        "security_id": "CUSIP.512807108",
+        "ticker": "LRCX",
+        "shares": 30,
+        "limit_price_usd": "307.02"
+      },
+      {
+        "security_id": "CUSIP.573284106",
+        "ticker": "MLM",
+        "shares": 32,
+        "limit_price_usd": "293.62"
+      },
+      {
+        "security_id": "CUSIP.761152107",
+        "ticker": "RMD",
+        "shares": 25,
+        "limit_price_usd": "162.71"
+      },
+      {
+        "security_id": "CUSIP.87612E106",
+        "ticker": "TGT",
+        "shares": 70,
+        "limit_price_usd": "134.62"
+      },
+      {
+        "security_id": "CUSIP.893641100",
+        "ticker": "TDG",
+        "shares": 8,
+        "limit_price_usd": "588.00"
+      }
+    ],
+    "kelly": [
+      {
+        "security_id": "CUSIP.007903107",
+        "ticker": "AMD",
+        "shares": 196,
+        "limit_price_usd": "48.15"
+      },
+      {
+        "security_id": "CUSIP.037833100",
+        "ticker": "AAPL",
+        "shares": 30,
+        "limit_price_usd": "308.33"
+      },
+      {
+        "security_id": "CUSIP.038222105",
+        "ticker": "AMAT",
+        "shares": 147,
+        "limit_price_usd": "64.09"
+      },
+      {
+        "security_id": "CUSIP.169656105",
+        "ticker": "CMG",
+        "shares": 6,
+        "limit_price_usd": "878.96"
+      },
+      {
+        "security_id": "CUSIP.217204106",
+        "ticker": "CPRT",
+        "shares": 98,
+        "limit_price_usd": "95.48"
+      },
+      {
+        "security_id": "CUSIP.512807108",
+        "ticker": "LRCX",
+        "shares": 30,
+        "limit_price_usd": "307.02"
+      },
+      {
+        "security_id": "CUSIP.55354G100",
+        "ticker": "MSCI",
+        "shares": 4,
+        "limit_price_usd": "271.08"
+      },
+      {
+        "security_id": "CUSIP.83088M102",
+        "ticker": "SWKS",
+        "shares": 21,
+        "limit_price_usd": "126.92"
+      },
+      {
+        "security_id": "CUSIP.87612E106",
+        "ticker": "TGT",
+        "shares": 70,
+        "limit_price_usd": "134.62"
+      },
+      {
+        "security_id": "CUSIP.893641100",
+        "ticker": "TDG",
+        "shares": 16,
+        "limit_price_usd": "588.00"
+      }
+    ]
+  },
+  "interface_sha256": {
+    "server.py": "d1873ebd27536a7aeccf72de4c327f0021809cb89dbd362142bd89145ec660c7",
+    "worker.py": "71cb6984fee6dd54c69557c3ac924c49d457dbf5d7b2624e076649f0f260c582",
+    "jobs.py": "1364c85850c8fdbe2468a5de57540737e8fc9576689844cfbe32283c12c88959",
+    "views.py": "15221fd761f2b393ec37e77f31b747ba52f0b45389cb6edf37b8e07690f2f5dc",
+    "template.html": "3324e57db0476ff95f8cfab83c44bc58e218b0a3f0825e906098c32955ba1e02",
+    "style.css": "96a9e53201496f8d22fd0e2c7ae4e5e326917c5b6b5413c4d13f5ebc6f199309",
+    "app.js": "e93f0b21bf3b556fd4085166e09b18e1b5783a1ac50a301ceca2a5016afbc85a"
+  },
+  "record_sha256": "ad494875516990addff68f20ac2cff1d1c9fd4a103f96aab23ead118d9448a62",
+  "record_id": "m08-aee766352ad4ddc61da7-ad4948755169"
+}

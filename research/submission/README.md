@@ -24,6 +24,15 @@ SHA-256 архива `a6cab7733ebd0490963724927d76568c1e7001ad8557ba1afbeba271f8
 
 В S06 на 130 из 138 дат исходные средние однозначно определили все веса неизмененных сценариев. Новый способ изменил вероятности и сохранил средние на 134 датах, но не прошел критерий Brier. В основном генераторе действуют равные веса. [Проверка ранга](../s06_scenarios/mean_probability.md) · [Сравнение вероятностей](../s06_scenarios/probability_retarget.md) · [Чистое открытие М08](../completion/m08/app/clean_u4/README.md)
 
+## Проверки после R6
+
+Новые квитанции доступны в репозитории
+
+- [S06. Неопределенность CRPS и Brier](../s06_scenarios/score_coverage.md)
+- [М04. Причинность прогнозов на 12 сигналах](../completion/m04_forecast_pair/forecast_prefixes.md)
+- [М08. Технический прогон показа на защите](defense/technical_rehearsal/README.md)
+- [S01. Проверка дополнительного источника рыночных лент](../completion/s01_48_source_admission/vendor_access.md)
+
 ## Project Proposal и защита
 
 [Материалы Project Proposal и ВКР](defense/README.md) - английский текст, слайды для двух выступлений, проверенное демо М08 и ответы комиссии

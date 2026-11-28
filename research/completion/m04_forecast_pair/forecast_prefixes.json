@@ -1,0 +1,177 @@
+{
+  "checks": [
+    {
+      "current_forecasts": 268,
+      "forecast_cfo_unknown": 11,
+      "later_feature_cells_changed": 12442,
+      "later_forecast_rows_changed": 3180,
+      "later_input_rows": 4245,
+      "prefix_forecasts_unchanged": 268,
+      "signal_date": "2019-12-31"
+    },
+    {
+      "current_forecasts": 268,
+      "forecast_cfo_unknown": 11,
+      "later_feature_cells_changed": 11519,
+      "later_forecast_rows_changed": 2912,
+      "later_input_rows": 3928,
+      "prefix_forecasts_unchanged": 536,
+      "signal_date": "2020-01-31"
+    },
+    {
+      "current_forecasts": 268,
+      "forecast_cfo_unknown": 5,
+      "later_feature_cells_changed": 10588,
+      "later_forecast_rows_changed": 2644,
+      "later_input_rows": 3611,
+      "prefix_forecasts_unchanged": 804,
+      "signal_date": "2020-02-28"
+    },
+    {
+      "current_forecasts": 273,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 9642,
+      "later_forecast_rows_changed": 2371,
+      "later_input_rows": 3289,
+      "prefix_forecasts_unchanged": 1077,
+      "signal_date": "2020-03-31"
+    },
+    {
+      "current_forecasts": 273,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 8699,
+      "later_forecast_rows_changed": 2098,
+      "later_input_rows": 2968,
+      "prefix_forecasts_unchanged": 1350,
+      "signal_date": "2020-04-30"
+    },
+    {
+      "current_forecasts": 273,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 7756,
+      "later_forecast_rows_changed": 1825,
+      "later_input_rows": 2647,
+      "prefix_forecasts_unchanged": 1623,
+      "signal_date": "2020-05-29"
+    },
+    {
+      "current_forecasts": 274,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 6808,
+      "later_forecast_rows_changed": 1551,
+      "later_input_rows": 2325,
+      "prefix_forecasts_unchanged": 1897,
+      "signal_date": "2020-06-30"
+    },
+    {
+      "current_forecasts": 274,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 5862,
+      "later_forecast_rows_changed": 1277,
+      "later_input_rows": 2003,
+      "prefix_forecasts_unchanged": 2171,
+      "signal_date": "2020-07-31"
+    },
+    {
+      "current_forecasts": 281,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 4896,
+      "later_forecast_rows_changed": 996,
+      "later_input_rows": 1675,
+      "prefix_forecasts_unchanged": 2452,
+      "signal_date": "2020-08-31"
+    },
+    {
+      "current_forecasts": 334,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 3668,
+      "later_forecast_rows_changed": 662,
+      "later_input_rows": 1255,
+      "prefix_forecasts_unchanged": 2786,
+      "signal_date": "2020-09-30"
+    },
+    {
+      "current_forecasts": 333,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 2443,
+      "later_forecast_rows_changed": 329,
+      "later_input_rows": 836,
+      "prefix_forecasts_unchanged": 3119,
+      "signal_date": "2020-10-30"
+    },
+    {
+      "current_forecasts": 329,
+      "forecast_cfo_unknown": 6,
+      "later_feature_cells_changed": 1231,
+      "later_forecast_rows_changed": 0,
+      "later_input_rows": 421,
+      "prefix_forecasts_unchanged": 3448,
+      "signal_date": "2020-11-30"
+    }
+  ],
+  "extra_future_cfo_unknown": 31,
+  "extra_future_date": "2020-12-31",
+  "extra_future_rows": 421,
+  "fit_cutoff_utc": "2019-12-31T00:00:00+00:00",
+  "forecast_cfo_unknown": 81,
+  "forecast_csv_byte_identical": true,
+  "forecast_feature_cohort_cfo_unknown": 274,
+  "forecast_feature_cohort_rows": 4142,
+  "forecast_rows_exact_keys_and_values": 3448,
+  "late_same_key_label_tests": 4,
+  "late_tests_identical_training_and_coefficients": true,
+  "limitations": [
+    "Last-date mutation uses the next observed feature cohort, but no later M04 forecast window exists to show a changed forecast",
+    "Tests operate on derived feature rows, not all possible source revisions, future universe or future outcomes",
+    "Conditional development-window check, not independent historical execution or full S09.2"
+  ],
+  "mutation": "Multiply reversal, cfo and blend by -1 only for dates strictly after the tested date, as in the original first-signal test",
+  "positive_control": {
+    "affected_forecast_rows_on_date": 268,
+    "available_date": "2019-02-26",
+    "later_forecasts_unchanged": true,
+    "max_abs_difference_by_model": {
+      "fixed_blend": 0.001975035584079986,
+      "ml_joint": 0.00021023557987229712
+    },
+    "original_cfo": 0.04283292736777631,
+    "replacement_cfo": 1.956163466219206,
+    "security_id": "CUSIP.001055102",
+    "selection": "first security_id with observed CFO; move outside observed range to opposite side of median",
+    "signal_date": "2019-12-31"
+  },
+  "reference_revision_for_verified_git_blobs": "1b38c2bc3ac427160d0902803cd57e9029532c50",
+  "reserved_outcomes_read": false,
+  "runtime": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "21.0.0",
+    "python": "3.12.14"
+  },
+  "sha256": {
+    "data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "research/completion/m04_forecast_pair/forecasts.csv": "92cd79066e65732ae4320fc3dbcfb19532ee96ce197a08e538e4a314283bc0d0",
+    "research/completion/m04_forecast_pair/protocol.json": "5a4143891fadc0512b070a2a3db6f9d417a7171d98da6580196a82e9f6366a00",
+    "research/data_foundation/s02/admissions.parquet": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+    "research/data_foundation/s02/price_features.parquet": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+    "research/data_foundation/s02_daily/development_warmup_closes.parquet": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+    "research/data_foundation/s02_daily/manifest.json": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+    "research/data_foundation/s03/provenance_development.parquet": "670226c9631db40d856cd9fa02a915275a4d296ddbb84741146f2df71e7e9653",
+    "research/s05_final/protocol.json": "1e73146f1cea519f73d77fd01a3c8682c1390e692e38b5cfcef39cec32fc989c",
+    "research/s05_final/transfer_contract.json": "e36d4fc7d9c8607aa34a11a10913ad121f1f45cdef745e58cbe480c7dbd8d6a8",
+    "tools/repro/m04_forecast_prefixes.py": "ec7eebfd65154f320dd899c5fed2fb89ce2b723c45e17733ebaa85051740fb83",
+    "tools/s05_final/run.py": "ff7d2791e7356c92b82311d47c37ab9f390940463fe0ba3eec44a49cada354e0",
+    "tools/s09/m04_forecast_pair.py": "f721aace8a4661bf8dad6076d31e03088a618a06255800bf2ef202ab251517d3",
+    "tools/s09/wide_2020_risk_gate.py": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198"
+  },
+  "training_candidate_rows": 18717,
+  "training_labels_unknown": 376,
+  "training_max_label_ready_utc": "2019-10-31T23:00:00+00:00",
+  "training_months": 60,
+  "training_rows": 18341,
+  "verified_git_blobs": {
+    "research/completion/m04_forecast_pair/forecasts.csv": "c00d971cf96548a15d8f387fa059430d8c0288fd",
+    "research/completion/m04_forecast_pair/protocol.json": "2dda40cc70d8d94d7c8edea593b073ecb286bfe7",
+    "tools/s09/m04_forecast_pair.py": "1d75961112ced1f4bb3ce6c2f8ea0d997a2bb8cf"
+  }
+}

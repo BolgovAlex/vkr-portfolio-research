@@ -1,0 +1,84 @@
+{
+  "protocol": "s06-original-score-coverage-v1",
+  "scores_in_use_sha256": "3b50a62136dfaaa614a9b729c4fab67ae48fbcc005cdc373a0b0028012260d87",
+  "status_counts": {
+    "observed_archive_proxy": 70,
+    "unknown_realization_for_at_least_one_constituent": 67,
+    "censored_at_development_end": 1
+  },
+  "inference": {
+    "observed_dates": 70,
+    "nonempty_resamples": 10000,
+    "metrics": {
+      "crps": {
+        "mean_difference_common_observed": 0.0003013910643999998,
+        "bonferroni_percentile_interval": [
+          -0.00041450206292424125,
+          0.001084155737549306
+        ],
+        "all_dates_missing_response_interval": [
+          -0.0012547771510690567,
+          0.001882695678875065
+        ],
+        "uniform_has_strict_support_under_both_checks": false
+      },
+      "joint_brier": {
+        "mean_difference_common_observed": 0.0060568480540285725,
+        "bonferroni_percentile_interval": [
+          -0.0016804204406403937,
+          0.014320796637133044
+        ],
+        "all_dates_missing_response_interval": [
+          -0.010280550277296841,
+          0.0269931240626578
+        ],
+        "uniform_has_strict_support_under_both_checks": false
+      }
+    }
+  },
+  "inputs": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    },
+    {
+      "path": "research/s06_scenarios/protocol.json",
+      "sha256": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+      "bytes": 2035
+    },
+    {
+      "path": "tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+      "bytes": 11594
+    },
+    {
+      "path": "research/s06_scenarios/score_coverage_protocol.json",
+      "sha256": "4f57159361e17802a6060a379df03bd3b2776506e7cbd6dcbe54357b1aab2a93",
+      "bytes": 2152
+    },
+    {
+      "path": "tools/repro/s06_score_coverage.py",
+      "sha256": "f03f5c153729fbb995f1f5341cdbd05f82001c863f53e7cd79ace3caf76a05b6",
+      "bytes": 8123
+    }
+  ],
+  "reserved_outcomes_read": false,
+  "freeze_commit": "677461a94f8689d112637a341331a7231ae3c1a3",
+  "full_report_uncompressed_sha256": "8939118755ffe6d1cca58153c853ba55eaabea3541e23d5220080ab1cf21afb9"
+}

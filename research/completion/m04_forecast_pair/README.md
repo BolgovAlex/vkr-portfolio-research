@@ -9,3 +9,5 @@
 ```sh
 python3 -B -m tools.repro.m04_forecast_uncertainty --output /tmp/m04_forecast_uncertainty.json
 ```
+
+[Проверка причинности прогнозов на всех 12 сигналах](forecast_prefixes.md)
