@@ -30,7 +30,9 @@ SHA-256 архива `a6cab7733ebd0490963724927d76568c1e7001ad8557ba1afbeba271f8
 
 - [S06. Неопределенность CRPS и Brier](../s06_scenarios/score_coverage.md)
 - [М04. Причинность прогнозов на 12 сигналах](../completion/m04_forecast_pair/forecast_prefixes.md)
+- [М03. Причинность накопленных состояний двух книг](../s09_holding_prefix/README.md)
 - [М08. Технический прогон показа на защите](defense/technical_rehearsal/README.md)
+- [М08. Равенство браузера и ядра на трех горизонтах](../completion/m08/app/main_equivalence/README.md)
 - [S01. Проверка дополнительного источника рыночных лент](../completion/s01_48_source_admission/vendor_access.md)
 
 ## Project Proposal и защита
