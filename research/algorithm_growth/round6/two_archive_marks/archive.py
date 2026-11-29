@@ -24,21 +24,24 @@ def scope():
     return {row['ticker']: row for row in rows}
 
 
+def capture(raw, ticker, nominal_from):
+    body = (raw / f'{ticker}.csv').read_bytes()
+    records = csv.reader(body.decode('utf-8-sig').splitlines())
+    assert next(records) == COLUMNS
+    retained = []
+    for number, row in enumerate(records, start=2):
+        day = datetime.strptime(row[0], '%m/%d/%Y').date().isoformat()
+        if nominal_from <= day <= '2021-12-31':
+            retained.append([number, day, row[1].removeprefix('$'), row[2].replace(',', '')])
+    assert len(retained) == len({row[1] for row in retained})
+    return {'ticker': ticker, 'url': URL + ticker + '.csv', 'bytes': len(body),
+            'sha256': sha256(body).hexdigest(), 'close_and_volume': retained}
+
+
 def pack(raw):
-    lines = []
-    for ticker, identity in scope().items():
-        body = (raw / f'{ticker}.csv').read_bytes()
-        records = csv.reader(body.decode('utf-8-sig').splitlines())
-        assert next(records) == COLUMNS
-        retained = []
-        for number, row in enumerate(records, start=2):
-            day = datetime.strptime(row[0], '%m/%d/%Y').date().isoformat()
-            if identity['nominal_from'] <= day <= '2021-12-31':
-                retained.append([number, day, row[1].removeprefix('$'), row[2].replace(',', '')])
-        assert len(retained) == len({row[1] for row in retained})
-        packet = {'ticker': ticker, 'url': URL + ticker + '.csv', 'bytes': len(body),
-                  'sha256': sha256(body).hexdigest(), 'close_and_volume': retained}
-        lines.append(json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n')
+    lines = [json.dumps(capture(raw, ticker, identity['nominal_from']), ensure_ascii=False,
+                        sort_keys=True, separators=(',', ':')) + '\n'
+             for ticker, identity in scope().items()]
     return gzip.compress(''.join(lines).encode('utf-8'), mtime=0)
 
 
