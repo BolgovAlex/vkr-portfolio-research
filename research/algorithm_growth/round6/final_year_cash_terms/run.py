@@ -36,18 +36,23 @@ def clearing_extension():
     return tuple(tail), boundary.observed_cns_rows.to_dict()
 
 
-def audit():
-    added_sessions, observed_cns_rows = clearing_extension()
-    checked = terms_check.check_terms(TERMS, additional_sessions=added_sessions)
-    count = sum(checked.values())
-    assert count == 17
+def coverage_inputs():
     aon = baseline.aon
     protocol, prior_marks, native_moves, parameters = aon.coverage_inputs()
     inputs = {**parameters, 'include_missing_hold_marks': False,
               'valuation_paths': (*prior_marks, aon.MARKS, baseline.early.MARKS,
                                   baseline.late.MARKS, baseline.latest.MARKS),
               'identity_path': (native_moves, aon.MOVE_TERMS)}
-    coverage = aon.coverage
+    return protocol, inputs
+
+
+def audit():
+    added_sessions, observed_cns_rows = clearing_extension()
+    checked = terms_check.check_terms(TERMS, additional_sessions=added_sessions)
+    count = sum(checked.values())
+    assert count == 17
+    protocol, inputs = coverage_inputs()
+    coverage = baseline.aon.coverage
     before = coverage.run(ROOT, protocol, **inputs)
     after = coverage.run(ROOT, protocol, **{**inputs, 'additional_terms': (*inputs['additional_terms'], TERMS)})
     assert before['identity_transfers'] == after['identity_transfers']

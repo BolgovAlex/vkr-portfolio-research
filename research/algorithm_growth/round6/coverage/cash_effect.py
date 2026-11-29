@@ -31,6 +31,7 @@ def compare(before, after, added_sources, expected_restorations):
         'scheduled_payments_restored': expected_restorations,
         'windows': len(after['windows']),
         'affected_origins': affected,
-        'unique_unresolved_rights': {k: {'before': before_missing[k], 'after': after_missing[k]} for k in RIGHTS},
+        'unique_unresolved_rights': {k: {'before': before_missing.get(k, 0), 'after': after_missing.get(k, 0)}
+                                     for k in RIGHTS},
         'window_gates': {k: {'before': prior[k], 'after': current[k]} for k in gates},
     }

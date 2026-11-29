@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from research.algorithm_growth.round6.component_cash_terms import run
+from research.algorithm_growth.round6.coverage.cash_effect import compare, LAYER
 
 
 class ComponentCashTermsTest(unittest.TestCase):
@@ -21,3 +22,15 @@ class ComponentCashTermsTest(unittest.TestCase):
             source.write_text(fields + regular + special.replace('2021-07-06', '2021-07-07'))
             with self.assertRaises(AssertionError):
                 run.component_terms(source)
+
+    def test_last_resolved_right_removes_reporting_key(self):
+        gates = dict.fromkeys(('entry_support_complete', 'optimistic_own_roster_support_complete',
+                              'conservative_inventory_support_complete'), 0)
+        key = 'possible_off_roster_unresolved_right'
+        before = {'source_sha256': {}, 'cash_counts_full_release': {'cash_terms_applied': 0}, 'windows': [],
+                  'counts_by_layers': {LAYER: {**gates, 'unique_missing_keys': {key: 1}}}}
+        after = {**before, 'source_sha256': {'terms.csv': 'digest'},
+                 'cash_counts_full_release': {'cash_terms_applied': 1},
+                 'counts_by_layers': {LAYER: {**gates, 'unique_missing_keys': {}}}}
+        result = compare(before, after, ('terms.csv',), 1)
+        self.assertEqual(result['unique_unresolved_rights'][key], {'before': 1, 'after': 0})
