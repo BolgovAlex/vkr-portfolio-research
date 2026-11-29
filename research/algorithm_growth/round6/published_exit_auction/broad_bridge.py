@@ -29,14 +29,17 @@ ORDINARY = {'COM', 'COM NEW', 'SHS', 'REG SHS'}
 NASDAQ_MANIFEST = HERE.parent / 'nasdaq_exit_volume/sources.json'
 
 
-def read_brackets(raw, cusips):
+def read_brackets(raw, cusips, reports=REPORTS, table_names=None):
     positions, sources = {}, {}
-    for day, (accession, amendment) in REPORTS.items():
+    for day, (accession, amendment) in reports.items():
         cover, table = (raw / f'{day}-{suffix}.xml' for suffix in ('cover', 'positions'))
         filing = ET.parse(cover).getroot()
         rows = ET.parse(table).getroot().findall('{*}infoTable')
         date = datetime.strptime(filing.findtext('.//{*}reportCalendarOrQuarter'), '%m-%d-%Y').date()
         if (str(date) != day or filing.findtext('.//{*}credentials/{*}cik') != '0000102909'
+                or filing.findtext('.//{*}submissionType') != ('13F-HR/A' if amendment else '13F-HR')
+                or filing.findtext('.//{*}isAmendment') not in ({'true'} if amendment else {'false', None})
+                or filing.findtext('.//{*}reportType') not in {'13F HOLDINGS REPORT', '13F COMBINATION REPORT'}
                 or filing.findtext('.//{*}amendmentNo') != amendment
                 or filing.findtext('.//{*}amendmentType') != ('RESTATEMENT' if amendment else None)
                 or int(filing.findtext('.//{*}tableEntryTotal')) != len(rows)):
@@ -53,7 +56,8 @@ def read_brackets(raw, cusips):
         url = SEC + accession.replace('-', '') + '/'
         sources[day] = {'accession': accession, 'amendment_number': amendment,
                         'cover': {'url': url + 'primary_doc.xml', 'sha256': run.digest(cover)},
-                        'positions': {'url': url + 'form13fInfoTable.xml', 'sha256': run.digest(table)},
+                        'positions': {'url': url + (table_names or {}).get(day, 'form13fInfoTable.xml'),
+                                      'sha256': run.digest(table)},
                         'rows': len(rows), 'known_issues': len(listed)}
     return positions, sources
 
@@ -84,6 +88,8 @@ def bracketed_matches(mapped, positions):
     dates = sorted(positions)
     for key, row in mapped.items():
         cursor = bisect_left(dates, row['date'])
+        if not 0 < cursor < len(dates) or dates[cursor] == row['date']:
+            raise ValueError(f'No two strictly surrounding 13F reports on {row["date"]}')
         before, after = dates[cursor - 1:cursor + 1]
         cusip = row['security_id'].removeprefix('CUSIP.')
         labels = positions[before].get(cusip, set()) & positions[after].get(cusip, set())
