@@ -114,6 +114,24 @@ def cash_supplement(repo, actions, additional_terms=()):
     return {'cash_terms_applied': restored, 'cash_terms_already_resolved': already, 'cash_terms_absent_from_tape': absent}
 
 
+def split_supplement(actions, terms_path, valuation):
+    terms = pd.read_csv(terms_path, parse_dates=['date'])
+    assert not terms.duplicated(['date', 'security_id']).any()
+    for row in terms.itertuples(index=False):
+        day = row.date.date()
+        assert row.security_id in valuation.get(day, set())
+        assert np.isfinite(row.ratio) and row.ratio == int(row.ratio) and row.ratio > 1
+        assert str(row.source_url).startswith('https://')
+        original = actions[day][row.security_id]
+        assert original.source_symbol == row.symbol and original.event_type == 'splits'
+        assert original.basis_failure and not original.cash_failure and original.cash_usd == 0
+        assert original.split_ratio == 1
+        actions[day][row.security_id] = original._replace(
+            basis_failure=False, split_ratio=row.ratio, event_evidence=row.source_url,
+            event_status='confirmed_forward_split_for_holdings',
+        )
+
+
 @dataclass
 class Layer:
     marks: dict
@@ -255,7 +273,7 @@ def disjoint(windows):
 
 
 def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False,
-        identity_path=None, observe_hold=None):
+        identity_path=None, observe_hold=None, split_terms=None):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -285,11 +303,13 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
 
         identity = IdentityBridge.read(identity_path)
         assert all(pd.Timestamp(move.first_session) in sessions for move in identity.moves)
-        diagnostics = identity.check_inputs(expanded, actions, nominations)
         extended_nominations = identity.day_sets(nominations)
-    extended = layer_of(expanded, actions, buy, trade, halts, identity)
     valuation = valuation_days(valuation_paths)
+    if split_terms is not None:
+        split_supplement(actions, split_terms, valuation)
+    extended = layer_of(expanded, actions, buy, trade, halts, identity)
     if identity is not None:
+        diagnostics = identity.check_inputs(expanded, actions, nominations)
         assert valuation == identity.day_sets(valuation)
 
     unique_gap_keys = {'s04': defaultdict(set), 'continuity_and_cash': defaultdict(set)}
@@ -328,6 +348,8 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
                 Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
     selected.extend(additional_terms)
     selected.extend(valuation_paths)
+    if split_terms is not None:
+        selected.append(split_terms)
     if identity_path is not None:
         selected.append(identity_path)
         evidence['identity_transfers'] = diagnostics
