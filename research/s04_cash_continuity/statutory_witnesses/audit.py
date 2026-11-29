@@ -1,4 +1,4 @@
-"""Read selected equity dispositions from two Farmers statutory statements."""
+"""Read selected equity dispositions from Farmers statutory statements."""
 
 from argparse import ArgumentParser
 from datetime import datetime
@@ -20,6 +20,13 @@ REPORTS = {
         'bytes': 12506391,
         'sha256': '0de308b56e8c16328da9d51d0788690a90e6cde5265121f6d6de1626db3b2ad0',
     },
+    2021: {
+        'file': 'Farmers-2021.pdf',
+        'url': ('https://filecache.investorroom.com/mr5ir_farmers/113/'
+                'FIE%202021%20-%20Investment%20Annual%20Statement%20Pages.pdf'),
+        'bytes': 10745226,
+        'sha256': '3c7515e82ba8e92ef0a3e57434bb63ed0a10e3bb258e9f376d8b2732d17e2fc0',
+    },
     2023: {
         'file': 'Farmers-2023.pdf',
         'url': 'https://filecache.investorroom.com/mr5ir_farmers/286/2023%20Inv%20Ann%20Stmt%20Pg%20-%20FIE.pdf',
@@ -30,6 +37,8 @@ REPORTS = {
 SECURITIES = (
     (2020, 'VTRS', '92556V-10-6', 'VIATRIS INC', 81, 51),
     (2020, 'VNT', '928881-10-1', 'VONTIER CORP', 81, 51),
+    (2021, 'OGN', '68622V-10-6', 'ORGANON & CO', 72, None),
+    (2021, 'RJF', '754730-10-9', 'RAYMOND JAMES FINANCIAL INC', 73, None),
     (2023, 'ATVI', '00507V-10-9', 'ACTIVISION BLIZZARD INC', 80, None),
     (2023, 'KLG', '92942W-10-7', 'WK KELLOGG CO', 90, None),
 )
@@ -38,6 +47,8 @@ DATE = r'\d{2}/\d{2}/\d{4}'
 DISPOSAL = re.compile(rf'(?P<day>{DATE})(?:\s+\.)? (?P<counterparty>[A-Za-z &/]+?) '
                       r'(?P<quantity>[\d,]+\.\d{3}) (?P<consideration>[\d,]+)\b')
 ATVI_TERMS = 'https://www.sec.gov/Archives/edgar/data/718877/000110465923108985/tm2328253d1_8k.htm'
+KRS = HERE.parents[1] / 'algorithm_growth/round6/krs_custody/result.json'
+CENTS = Decimal('0.01')
 
 
 def read_equity(page, part, cusip, name):
@@ -54,6 +65,29 @@ def read_equity(page, part, cusip, name):
 
 def date_string(value):
     return datetime.strptime(value, '%m/%d/%Y').date().isoformat()
+
+
+def custody_comparison(rows):
+    body = KRS.read_bytes()
+    report = json.loads(body)
+    by_symbol = {row['symbol']: row for row in rows}
+    ogn_rate, = set(report['implied_rates_if_account_records_match']['MRK'].values())
+    rjf_amount, = set(row['base_amount'] for row in report['cash_in_lieu_by_parent']['RJF'])
+    rjf_date, = set(row['trade_date'] for row in report['cash_in_lieu_by_parent']['RJF'])
+    quantity = Decimal(by_symbol['RJF']['quantity_shares'])
+    conditional = report['rjf_ledger']['odd_conditional']
+    if quantity != Decimal(conditional['fraction_shares']) or rjf_amount != conditional['conditional_claim_usd']:
+        raise ValueError('RJF example and independent KRS amount differ')
+    return {
+        'krs_result_sha256': sha256(body).hexdigest(),
+        'ogn_implied_krs_dollars_per_share_if_records_match': ogn_rate,
+        'ogn_implied_at_farmers_quantity_usd': str(
+            (Decimal(ogn_rate) * Decimal(by_symbol['OGN']['quantity_shares'])).quantize(CENTS)),
+        'rjf_krs_trade_date_as_reported': rjf_date,
+        'rjf_krs_observed_amount_usd': rjf_amount,
+        'rjf_farmers_reported_minus_krs_observed_usd': str(
+            (Decimal(by_symbol['RJF']['consideration_usd_whole_dollars']) - Decimal(rjf_amount)).quantize(CENTS)),
+    }
 
 
 def audit(raw):
@@ -100,6 +134,7 @@ def audit(raw):
             'implied_consideration_usd': int(implied),
             'reported_minus_implied_usd': activision['consideration_usd_whole_dollars'] - int(implied),
         },
+        'conditional_cross_account_comparison': custody_comparison(rows),
         'model_account_entries_added': 0,
     }
 
