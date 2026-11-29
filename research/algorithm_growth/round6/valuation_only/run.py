@@ -26,8 +26,9 @@ GATES = ('entry_support_complete', 'optimistic_own_roster_support_complete',
          'conservative_inventory_support_complete')
 
 
-def compare_marks(before, after, source):
-    assert {key: value for key, value in after['source_sha256'].items() if key != source} == before['source_sha256']
+def compare_marks(before, after, *sources):
+    assert set(sources) <= after['source_sha256'].keys()
+    assert {key: value for key, value in after['source_sha256'].items() if key not in sources} == before['source_sha256']
     for key in ('origin_windows', 'roster_inputs', 'session_overlap', 'maximum_disjoint_return_windows',
                 'continuity_counts_full_release', 'cash_counts_full_release'):
         assert before[key] == after[key]
