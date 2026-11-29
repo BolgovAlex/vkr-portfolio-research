@@ -23,3 +23,5 @@ Kellanova сохранила K, распределив KLG в отношении
 ```bash
 PYTHONPATH="$PWD" python -B research/completion/s01_oct23/rights_audit.py --raw "$rights_raw_dir" --check
 ```
+
+Отчет KRS за IV квартал 2023 содержит распределения Veralto и WK Kellogg с договорной датой 02.10 и пять позднейших денежных записей по дробям. В пяти записях договорная дата отсутствует. [Депозитарные выписки и повтор](../s01_krs_custody/README.md)
