@@ -151,7 +151,20 @@ def witness_missing(counters, examples, all_keys, name, day, missing):
         examples[name] = {'date': str(day), 'security_id': min(missing)}
 
 
-def inspect(sessions, nominations, layer, releases, universal_gaps):
+def valuation_days(paths):
+    if not paths:
+        return {}
+    columns = ['date', 'security_id', 'nominal_close_usd', 'scope', 'execution_allowed']
+    marks = pd.concat([pd.read_csv(path, usecols=columns, parse_dates=['date']) for path in paths],
+                      ignore_index=True)
+    assert not marks.duplicated(['date', 'security_id']).any()
+    assert marks.date.notna().all() and marks.security_id.notna().all()
+    assert marks.scope.eq('valuation_only').all() and marks.execution_allowed.eq(False).all()
+    assert (np.isfinite(marks.nominal_close_usd) & marks.nominal_close_usd.gt(0)).all()
+    return day_groups(zip(marks.date.dt.date, marks.security_id, strict=True))
+
+
+def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=None):
     counts = Counter(dict.fromkeys([
         'new_roster_missing_trade_state', 'new_roster_missing_execution_mark', 'new_roster_unresolved_execution_right',
         'new_roster_candidate_close_checks', 'new_roster_missing_daily_mark',
@@ -165,6 +178,7 @@ def inspect(sessions, nominations, layer, releases, universal_gaps):
     widths, switches = [], []
     for day in sessions:
         fresh = layer.marks.get(day, set())
+        valued = fresh | valuation.get(day, set()) if valuation else fresh
         bad = layer.bad_rights.get(day, set())
         if day in nominations:
             old, active = active, nominations[day]
@@ -192,14 +206,14 @@ def inspect(sessions, nominations, layer, releases, universal_gaps):
         else:
             new = set()
         counts['new_roster_candidate_close_checks'] += len(active)
-        witness_missing(counts, examples, universal_gaps, 'new_roster_missing_daily_mark', day, active - fresh)
+        witness_missing(counts, examples, universal_gaps, 'new_roster_missing_daily_mark', day, active - valued)
         witness_missing(counts, examples, universal_gaps, 'new_roster_unresolved_daily_right', day, active & bad)
         counts['possible_hold_close_checks'] += len(ever_openable)
-        witness_missing(counts, examples, universal_gaps, 'possible_hold_missing_mark', day, ever_openable - fresh)
+        witness_missing(counts, examples, universal_gaps, 'possible_hold_missing_mark', day, ever_openable - valued)
         witness_missing(counts, examples, universal_gaps, 'possible_hold_unresolved_right', day, ever_openable & bad)
         carry = ever_openable - active
         counts['possible_off_roster_checks'] += len(carry)
-        witness_missing(counts, examples, universal_gaps, 'possible_off_roster_missing_mark', day, carry - fresh)
+        witness_missing(counts, examples, universal_gaps, 'possible_off_roster_missing_mark', day, carry - valued)
         witness_missing(counts, examples, universal_gaps, 'possible_off_roster_unresolved_right', day, carry & bad)
         ever_openable |= new
     execution_complete = bool(widths and min(widths) and not any(counts[name] for name in (
@@ -229,7 +243,7 @@ def disjoint(windows):
     return chosen
 
 
-def run(repo, protocol, additional_terms=()):
+def run(repo, protocol, additional_terms=(), valuation_paths=()):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -252,6 +266,7 @@ def run(repo, protocol, additional_terms=()):
     expanded, continuity_counts = continuity.extend_positions(base_marks, actions, tape, halts, trade)
     extras = cash_supplement(repo, actions, additional_terms)
     extended = layer_of(expanded, actions, buy, trade, halts)
+    valuation = valuation_days(valuation_paths)
     unique_gap_keys = {'s04': defaultdict(set), 'continuity_and_cash': defaultdict(set)}
     rows, session_uses = [], Counter()
     for i in np.flatnonzero(calendar.is_month_end & calendar.session_date.ge(start)):
@@ -260,8 +275,11 @@ def run(repo, protocol, additional_terms=()):
         interval = sessions[i + 1:i + 1 + horizon].date.tolist()
         assert len(interval) == horizon and interval[0] in nominations
         session_uses.update(interval)
-        stats = {name: inspect(interval, nominations, layer, releases, unique_gap_keys[name])
-                 for name, layer in (('s04', base), ('continuity_and_cash', extended))}
+        stats = {
+            's04': inspect(interval, nominations, base, releases, unique_gap_keys['s04']),
+            'continuity_and_cash': inspect(interval, nominations, extended, releases,
+                                           unique_gap_keys['continuity_and_cash'], valuation),
+        }
         rows.append({'origin': str(sessions[i].date()), 'terminal': str(interval[-1]), 'layers': stats})
     evidence = {'origin_windows': len(rows),
                 'maximum_disjoint_return_windows': disjoint([(x['origin'], x['terminal']) for x in rows]),
@@ -284,6 +302,7 @@ def run(repo, protocol, additional_terms=()):
                 repo / DAILY / 'development_warmup_closes.parquet', Path(continuity.MARKS), Path(continuity.EVENTS),
                 Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
     selected.extend(additional_terms)
+    selected.extend(valuation_paths)
     return {'study': protocol['id'], **evidence, 'roster_inputs': widths,
             'continuity_counts_full_release': continuity_counts, 'cash_counts_full_release': extras,
             'source_sha256': {f.relative_to(repo).as_posix(): digest(f) for f in selected}, 'windows': rows}
