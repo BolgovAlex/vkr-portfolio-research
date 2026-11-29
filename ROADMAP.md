@@ -28,7 +28,7 @@ flowchart TD
 | --- | --- | --- |
 | М01-М04. Постановка, данные, модели | Есть паспорт S01, разработочная панель и денежный счет. Модели S05 на 95 месяцах не прошли допуск. Есть отдельная замена прогноза на техническом 2020 | Сохранить сравнение ML и простого прогноза с фактическими ограничениями. Для нового расчета заморозить версию учета, входы и календарный контроль |
 | М05. Годовой риск | Строгий потолок 20% прошел на трех разработочных календарях у обоих методов. Аукцион и время доступности признаков проверены на открытых примерах NYSE | Получить полный слой по замороженному окну до 04.01.2027, включая номинальный учет и данные исполнения. Независимый год остается непроверенным |
-| М06-М07. Допуск и оценка | Для октября 2023 подтверждены 23 дневные отметки и вход NYSE для 221 из 313 условных выпусков. Строгий допуск резерва 0 из 48, кандидат S01 не выбран | Получить первичное исполнение и статус на выходе, дополнить покрытие Nasdaq и BZX и подтвердить полноту прав. Кандидата и контроль зафиксировать до просмотра результатов |
+| М06-М07. Допуск и оценка | Для S01 дополнительно сверены сделки закрытия NYSE на двух сессиях для 305 из 437 выпусков. Строгий допуск резерва 0 из 48, кандидат S01 не выбран | Достроить совместный слой исполнения, дневного учета и прав на полном календаре и составе. Кандидата и контроль зафиксировать до просмотра результатов |
 | М08. Локальное приложение | Повторены 252, 756 и 1260 сессий, отмена, отсутствующий файл, мобильный экран и экспорт. VaR относится к фиксированным позициям | Для очного показа нужен доступ к сохраненному результату или резервным кадрам. Интеграция адаптивного годового риска остается отдельным расширением |
 | М09-М10. Рукопись и защита | Собрана редакция для проверяющего с доказательством, результатами трех календарей, слайдами и проверенным демо | Согласовать окончательный текст и аннотации, сверить официальный титул, пройти практику, подачу и защиту. [Карта приемки](research/submission/ACCEPTANCE.md) |
 <!-- roadmap-summary:end -->
@@ -81,7 +81,7 @@ flowchart TD
 - [М05. Перенос годового допуска между тремя календарями](research/algorithm_growth/annual_joint_caps/transfer/README.md)
 - [М05. Аукционы закрытия и допуск независимого года](research/algorithm_growth/auction_execution_holdout/README.md)
 - [М06. Замороженный протокол](research/completion/m06_freeze/README.md) · [Допуск 0 из 48](research/completion/m06_reserved_release_review/README.md) · [Первичные статусы NYSE](research/completion/m06_october_admin/README.md) · [М07. Разработочное сравнение](research/completion/m07_development/README.md)
-- [S01. Первичные цены, статусы и права в резерве](research/completion/s01_reserved_recovery/README.md) · [Сделки закрытия NYSE и проводка](research/completion/s01_close_trade_probe/README.md) · [Аудит октября 2023](research/completion/s01_oct23/README.md) · [Дневные цены на границах календаря](research/completion/s01_calendar_evidence/README.md) · [Июнь 2024 и архив остановок NYSE](research/completion/s01_t1_open_inputs/README.md) · [Тикеры, переходы площадок и права по позициям](research/completion/s01_identity_continuity/README.md) · [Дневные ряды восьми интервалов и изменения состава](research/completion/s01_monthly_paths/README.md) · [Проводки слияний и сроки депозитария](research/completion/s01_reorg_ledger/README.md) · [Дневная оценка первых 24 интервалов](research/completion/s01_primary_price_panel/README.md) · [Цены, биржевые сделки и права по 48 сигналам](research/completion/s01_48_source_admission/README.md)
+- [S01. Первичные цены, статусы и права в резерве](research/completion/s01_reserved_recovery/README.md) · [Сделки закрытия NYSE и проводка](research/completion/s01_close_trade_probe/README.md)
 - [М08. Приложение и проверки](research/completion/m08/app/README.md) · [Отдельное сравнение 5-летней цели на SPY](research/algorithm_growth/goal_yearly_replay/README.md) · [Пакет защиты](research/submission/defense/README.md)
 - [М08. Глубина недобора и цена срыва цели](research/algorithm_growth/goal_exit_shortfall/README.md)
 
@@ -101,13 +101,13 @@ flowchart TD
 | Компонент | Контракт или проверенный результат |
 | --- | --- |
 | <a id="s01"></a>S01. Постановка | [Паспорт главного сравнения](research/stage_close/s01/README.md) |
-| <a id="s02"></a>S02. Допуск и состав | [Историческая совокупность](research/data_foundation/README.md) |
+| <a id="s02"></a>S02. Допуск и состав | [Историческая совокупность](research/data_foundation/README.md) · [Срез 2026](research/s02_2026_public_window/README.md) |
 | <a id="s03"></a>S03. Признаки | [Выпуск признаков](research/s03_feature_release/README.md) |
 | <a id="s04"></a>S04. Исполнение и учет | [Контракт S04](research/acceptance_criteria.md#s04) |
 | <a id="s05"></a>S05. Прогнозы | [Сравнение на расширенной панели](research/s05_expanded/README.md) |
 | <a id="s06"></a>S06. Совместные сценарии | [Сценарный генератор](research/s06_scenarios/README.md) |
 | <a id="s07"></a>S07. Аллокация | [Контракт S07](research/acceptance_criteria.md#s07) |
-| <a id="s08"></a>S08. Годовой риск | [Границы риска М05](research/algorithm_growth/annual_execution_dependence/README.md) |
+| <a id="s08"></a>S08. Годовой риск | [Границы риска М05](research/algorithm_growth/annual_execution_dependence/README.md) · [Две годовые сверки S08](research/s08/independent_ledgers/README.md) |
 | <a id="s09"></a>S09. Разработка | [Номинальный прогон 2020](research/s09_conditional_path_2020/README.md) |
 | <a id="s10"></a>S10. Итоговая оценка | [Заморозка](research/completion/m06_freeze/README.md) |
 | <a id="s11"></a>S11. Приложение | [Сценарии приемки](research/completion/m08/app/README.md) |
