@@ -1,6 +1,7 @@
 """Check issuer-hosted daily bars against the early S02 nominal price gate."""
 
 from argparse import ArgumentParser
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -17,11 +18,11 @@ HERE = Path(__file__).resolve().parent
 TARGETS = pd.DatetimeIndex(['1992-06-30', '1992-07-31', '1992-08-31', '1992-09-30'])
 
 
-def load_view(path, symbol, source, price_factor):
+def load_view(path, symbol, source, provider, adjustment, price_factor):
     raw = path.read_bytes()
     view = json.loads(raw)
     if (view['symbol'], view['source'], view['provider'], view['adjustment_mode']) != (
-        symbol, source, 'QuoteMedia', 'Unadjusted',
+        symbol, source, provider, adjustment,
     ):
         raise ValueError(f'Unexpected view for {symbol}')
     bars = pd.DataFrame(view['data'])
@@ -31,10 +32,11 @@ def load_view(path, symbol, source, price_factor):
     volume = bars.volume_display.str.extract(r'^([0-9.]+)([km]?)$')
     bars['volume'] = pd.to_numeric(volume[0], errors='coerce') * volume[1].map({'': 1, 'k': 1000, 'm': 1000000})
     for field in ('open', 'high', 'low', 'close'):
-        bars[field] = pd.to_numeric(bars[field], errors='coerce') * price_factor
+        values = pd.to_numeric(bars[field], errors='coerce')
+        bars[field] = values * price_factor.numerator / price_factor.denominator
     bars['coherent'] = ordered_bars(bars)
     receipt = {'source': source, 'bytes': len(raw), 'sha256': sha256(raw).hexdigest(),
-               'rows': len(bars), 'coherent_bars': int(bars.coherent.sum()), 'price_factor': price_factor}
+               'rows': len(bars), 'coherent_bars': int(bars.coherent.sum()), 'price_factor': float(price_factor)}
     return bars.set_index('date'), receipt
 
 
@@ -57,16 +59,20 @@ def compare(bars, anchor, sessions):
 
 def audit(inputs, replay, raw):
     sources = {
-        'AMD': (61241, 'https://ir.amd.com/stock-data/price-history', 1),
-        'PNC': (60442, 'https://investor.pnc.com/shareholder-info/historical-data', 2),
+        'AMD': (61241, 'amd-issuer-qmod.json', 'https://ir.amd.com/stock-data/price-history',
+                'QuoteMedia', 'Unadjusted', Fraction(1)),
+        'PNC': (60442, 'pnc-issuer-qmod.json', 'https://investor.pnc.com/shareholder-info/historical-data',
+                'QuoteMedia', 'Unadjusted', Fraction(2)),
+        'UIS': (10890, 'uis-issuer-ir.json', 'https://ir.unisys.com/stock-information/historic-stock-lookup',
+                'Unisys Historic Stock Price Lookup', 'Split-adjusted', Fraction(1, 10)),
     }
     days, plan = candidates(inputs, replay, TARGETS)
     plan = plan.loc[plan.aliases.isin(sources) & plan.ticker.eq(plan.aliases)]
     anchor = kibot.independent_closes(inputs, plan, days)
     prior = json.loads((yahoo.OUT / 'result.json').read_text())
     receipts, series = {}, {}
-    for symbol, (_, url, factor) in sources.items():
-        series[symbol], receipts[symbol] = load_view(raw / f'{symbol.lower()}-issuer-qmod.json', symbol, url, factor)
+    for symbol, (_, filename, url, provider, adjustment, factor) in sources.items():
+        series[symbol], receipts[symbol] = load_view(raw / filename, symbol, url, provider, adjustment, factor)
     windows = {}
     for signal in TARGETS:
         end = days.get_loc(signal)
@@ -75,7 +81,7 @@ def audit(inputs, replay, raw):
         results = {}
         for row in plan.loc[plan.date.eq(signal)].itertuples(index=False):
             symbol = row.aliases
-            permno, _, _ = sources[symbol]
+            permno = sources[symbol][0]
             if row.permno != permno or symbol in results:
                 raise ValueError(f'Unexpected dated security linkage for {symbol}')
             results[symbol] = {'permno': permno, **compare(series[symbol], anchor[permno], sessions)}
