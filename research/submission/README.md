@@ -6,6 +6,13 @@
 
 [Состав и повтор R19](r19/README.md) · [Внешние снимки](r19/EXTERNAL.md) · [Квитанция](r19/verification.json)
 
+Ссылки `../post_r19` в описаниях R19 действуют внутри распакованного архива. Для просмотра в репозитории доступны те же материалы
+
+- S01 - [аудит остановок Cboe](../completion/s01_cboe_bzx_halts/README.md) · [квитанция источников](../completion/s01_cboe_bzx_halts/evidence.json)
+- S02 - [сверка Yahoo](../s02_extension_1990/yahoo_historical_symbols/README.md) · [квитанция Yahoo](../s02_extension_1990/yahoo_historical_symbols/quotes.json) · [аудит ранней панели](../s02_extension_1990/dated_candle_audit.md) · [источники дневных цен](../s02_extension_1990/daily_price_sources.md) · [предыдущий выпуск Kibot](../s02_extension_1990/kibot_daily_expansion/README.md)
+- S03 - [выпуск Yahoo](../s03_market_features/yahoo_historical/README.md) · [предыдущий выпуск Kibot и Yahoo](../s03_market_features/verified_early/README.md)
+- S09 - [расчет HSIC](../algorithm_growth/round6/hsic_nominal_scale/README.md) · [источники HSIC](../algorithm_growth/round6/hsic_nominal_scale/sources.json) · [расчет APA](../algorithm_growth/round6/apa_march_mark/README.md) · [источники APA](../algorithm_growth/round6/apa_march_mark/sources.json)
+
 В R19 1 063 файла на зафиксированной ревизии. Включены ранний допуск S02 87 из 120, признаки S03 по 885 новым окнам Yahoo, оценки HSIC и APA на данных разработки и аудит публичных остановок Cboe. Из чистой распаковки без сети повторены эти проверки с указанными внешними входами
 
 Независимая сборка совпала побайтно. Проверены 1 062 контрольные суммы, 61 исходник и 70 локальных ссылок. SHA-256 25e4ef169e12504f7bb8df1d004ce673fc3f1ff290e902a4b4d2bb3e851b7389

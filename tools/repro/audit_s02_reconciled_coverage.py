@@ -18,6 +18,11 @@ OUT = RESEARCH / "s02_reconciled_coverage"
 ARCHIVE_MONTHS = RESEARCH / "data_coverage_1990/monthly_source_coverage.csv"
 ARCHIVE_MANIFEST = RESEARCH / "data_coverage_1990/manifest.json"
 EARLY_CANDLES = RESEARCH / "s02_extension_1990/monthly_dated_candles.csv"
+EARLY_RELEASES = tuple(
+    EARLY_CANDLES.parent / name / "result.json"
+    for name in ("yahoo_1996_expansion", "kibot_daily_expansion", "yahoo_historical_symbols")
+)
+EARLY_WIDTH_COLUMNS = ("after_yahoo_1996", "after_kibot", "after_yahoo_symbols")
 KEY = ["signal_date", "security_id"]
 IDENTITY = ["membership_accession", "issuer_name", "ticker", "provider_ticker"]
 OUTCOMES = ["observed_archive_proxy", "unknown", "right_censored"]
@@ -89,6 +94,32 @@ def checksum(path):
         return file_digest(source, "sha256").hexdigest()
 
 
+def append_early_releases(early, width):
+    yahoo_1996, kibot, yahoo_symbols = (json.loads(path.read_text()) for path in EARLY_RELEASES)
+    assert kibot["prior_yahoo_result_sha256"] == checksum(EARLY_RELEASES[0])
+    assert yahoo_symbols["previous_result_sha256"] == checksum(EARLY_RELEASES[1])
+    counts = early.set_index("date").union_253.copy()
+    members = early.set_index("date").members
+    for column, release, old, new, total_before, total_after in (
+        (EARLY_WIDTH_COLUMNS[0], yahoo_1996, "original_count", "augmented_count",
+         "admitted_months_original", "admitted_months_augmented"),
+        (EARLY_WIDTH_COLUMNS[1], kibot, "before", "after", "admitted_months_before", "admitted_months_after"),
+        (EARLY_WIDTH_COLUMNS[2], yahoo_symbols, "before", "after", "admitted_months_before", "admitted_months_after"),
+    ):
+        windows = pd.DataFrame.from_dict(release["windows"], orient="index")
+        windows.index = pd.to_datetime(windows.index)
+        assert release["months"] == len(early) and release["minimum_names"] == width
+        assert counts.ge(width).sum() == release[total_before]
+        if release is not yahoo_1996:
+            assert set(windows.index) == set(counts.index[counts.lt(width)])
+        assert windows[old].eq(counts.loc[windows.index]).all()
+        assert windows[new].ge(windows[old]).all() and windows[new].le(members.loc[windows.index]).all()
+        counts.loc[windows.index] = windows[new]
+        assert counts.ge(width).sum() == release[total_after]
+        early[column] = counts.array
+    early["reaches_width_after_yahoo_symbols"] = counts.ge(width).array
+
+
 def calendar_coverage(analytical, width):
     archive = pd.read_csv(ARCHIVE_MONTHS, parse_dates=["as_of"]).set_index("month")
     archive_manifest = json.loads(ARCHIVE_MANIFEST.read_text())
@@ -112,6 +143,7 @@ def calendar_coverage(analytical, width):
     assert analytical.index.is_unique and early.union_253.le(early.members).all()
     early["reaches_width"] = early.union_253.ge(width)
     early = early.astype({"members": "Int64", "union_253": "Int64", "reaches_width": "boolean"})
+    append_early_releases(early, width)
     columns = ["outcome_scope", "expected_cohort_positions", "analytical_admitted",
                "passes_analytical_width", *OUTCOMES]
     analytical = analytical[columns].astype({"expected_cohort_positions": "Int64"})
@@ -221,6 +253,7 @@ def reconcile():
         BASE / "protocol.json", BASE / "coverage_by_month.csv", BASE / "admissions.parquet",
         BASE / "development_outcomes.parquet", BASE / "development_quote_receipts.parquet", ROUND3, AON,
         *ADMISSION_QUARANTINES, *LABEL_QUARANTINES, *ADDITIONS, ARCHIVE_MONTHS, ARCHIVE_MANIFEST, EARLY_CANDLES,
+        *EARLY_RELEASES,
     )
     receipt = {
         "source_commit": "24bef5519cc6a684aa3d687bd92b0bd2b6b6847b",
@@ -234,6 +267,10 @@ def reconcile():
         "archive_partial_month_as_of": calendar.archive_as_of.iloc[-1].date().isoformat(),
         "early_candle_months": int(calendar.early_candle_union_253.notna().sum()),
         "early_candle_months_reaching_width": int(calendar.early_candle_reaches_width.sum()),
+        "early_candle_months_reaching_width_by_release": {
+            column: int(calendar[f"early_candle_{column}"].ge(width).sum())
+            for column in EARLY_WIDTH_COLUMNS
+        },
         "thresholds": {"analytical_width": width, "mature_proxy_fraction": min_fraction},
         "admissions_before": len(admissions), "admission_quarantine": len(denied),
         "label_quarantine_to_unknown": len(labels),
