@@ -102,7 +102,7 @@ flowchart TD
 | --- | --- |
 | <a id="s01"></a>S01. Постановка | [Паспорт главного сравнения](research/stage_close/s01/README.md) |
 | <a id="s02"></a>S02. Допуск и состав | [Историческая совокупность](research/data_foundation/README.md) · [Сводный календарь](research/s02_reconciled_coverage/README.md#календарная-карта-19902026) · [Срез 2026](research/s02_2026_public_window/README.md) |
-| <a id="s03"></a>S03. Признаки | [Выпуск признаков](research/s03_feature_release/README.md) |
+| <a id="s03"></a>S03. Признаки | [Выпуск признаков](research/s03_feature_release/README.md) · [Полный повтор по 49 архивам SEC](research/s03_sec_quarter_audit/full_replay/wayback/README.md) |
 | <a id="s04"></a>S04. Исполнение и учет | [Контракт S04](research/acceptance_criteria.md#s04) |
 | <a id="s05"></a>S05. Прогнозы | [Сравнение на расширенной панели](research/s05_expanded/README.md) |
 | <a id="s06"></a>S06. Совместные сценарии | [Сценарный генератор](research/s06_scenarios/README.md) |
