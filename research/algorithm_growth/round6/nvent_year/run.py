@@ -54,12 +54,14 @@ def cents(value):
     return value.quantize(CENT, rounding=ROUND_HALF_UP)
 
 
-def read_raw(kind, path, archives=ARCHIVES):
+def read_raw(kind, path, archives=ARCHIVES, *, days=None):
     spec = archives[kind]
     assert digest(path) == spec['sha256']
     parsed = {}
     for line, row in enumerate(rows(path), 2):
         day = datetime.strptime(row['Date'], spec['date_format']).date()
+        if days is not None and day not in days:
+            continue
         close = decimal_field(row['Close'])
         low, high = decimal_field(row['Low']), decimal_field(row['High'])
         volume = int(decimal_field(row['Volume']))
