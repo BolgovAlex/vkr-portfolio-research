@@ -1,0 +1,117 @@
+"""Measure conditional 253-session coverage of the early minute archive."""
+
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+import sys
+
+import exchange_calendars as xcals
+import numpy as np
+import pandas as pd
+import pyarrow.parquet as pq
+
+from tools.repro.s02_finnhub_minute_probe import CONTROL_SHA, sha
+
+
+ROOT = Path(__file__).resolve().parents[2]
+AUDIT = ROOT / 'research/s02_extension_1990'
+sys.path.insert(0, str(AUDIT))
+from audit_dated_candles import CLOSE_REL_TOL, read_compressed_csv, read_mapping
+
+
+OFFSETS = (0, 1, 5, 15, 30)
+WINDOW = 253
+CATALOG_SHA = '4366065df7b26ffff0ff02dedfa3746e96eccb29e1171d2ee02186011f70981a'
+PINNED = {**{key: CONTROL_SHA[key] for key in ('crsp-kaggle-meliodaz.zip', 'community-pre1996-pit.csv')},
+          'crsp_permnos.csv': 'e05aed933a8e671eff7d3c14b9a54e452e24d244c0164a80238fd01bd4ada220',
+          'wrds_sp500_changes.csv': 'd92eebe8a68309fa3879e256eb3b07c4d18bb5bdec70b678246be1d31a489420',
+          'members_19960102.csv': 'be49384b56f0ddf39ae7b2808321dfe2bec5113f5cc6e4b07dffae2eca804ceb',
+          'membership_intervals.parquet': '1e22ffca5e15d52872912413c55e64ead85bbb835e2148f5bbaaf84f33ea7cd0'}
+
+
+def daily_hits(path, prices, aliases, index):
+    rows = pq.read_table(path, filters=[('ticker', 'in', aliases.ticker.unique().tolist())]).to_pandas()
+    assert str(rows.timestamp.dt.tz) == 'UTC'
+    rows['date'] = rows.timestamp.dt.tz_convert('America/New_York').dt.tz_localize(None).dt.normalize()
+    rows = rows.merge(index, on='date', validate='m:1')
+    valid = rows.eval('0 < low <= open <= high & low <= close <= high & volume > 0')
+    daily_keys = ['date', 'ticker']
+    rows = rows.loc[valid & ~rows.duplicated(['ticker', 'timestamp'], keep=False)]
+    rth = rows.loc[(rows.timestamp >= rows.open_at) & (rows.timestamp < rows.close_at), daily_keys]
+    rows = rows.merge(rth.drop_duplicates(), on=daily_keys, validate='m:1', sort=False)
+    rows = rows.merge(aliases, on='ticker').merge(prices, on=['date', 'permno'], validate='m:1').sort_values('timestamp')
+    close_ok = ((rows.close - rows.PRC).abs() / rows.PRC <= CLOSE_REL_TOL)
+    rows['close_ok'] = close_ok
+    keys = ['date', 'pair']
+    yield rows.loc[close_ok, keys].drop_duplicates()
+    from_open = rows.timestamp >= rows.open_at
+    for offset in OFFSETS:
+        before_cutoff = rows.timestamp < rows[f'cutoff_{offset}']
+        last = rows.loc[from_open & before_cutoff, [*keys, 'close_ok']].drop_duplicates(keys, keep='last')
+        yield last.loc[last.close_ok, keys]
+
+
+def run(folder, references):
+    for name, expected in PINNED.items():
+        assert sha(references / name) == expected, name
+    calendar = xcals.get_calendar('XNYS', start='1991-12-01', end='1996-03-01')
+    session_index = calendar.sessions_in_range('1992-01-01', '1996-02-29')
+    dates = session_index.tz_localize(None)
+    sessions = pd.DataFrame({'date': dates, 'open_at': list(map(calendar.session_open, session_index)),
+                             'close_at': list(map(calendar.session_close, session_index))})
+    for offset in OFFSETS:
+        sessions[f'cutoff_{offset}'] = sessions.close_at + pd.to_timedelta(offset, unit='m')
+    baseline = pd.read_csv(AUDIT / 'diagnostic_253_monthly.csv', parse_dates=['date']).set_index('date')
+    baseline = baseline.loc[dates[WINDOW-1]:dates[-1]]
+    assert len(baseline) == 39 and (baseline.shortfall_200 > 0).all()
+    membership = pd.read_parquet(references / 'membership_intervals.parquet')
+    links = read_mapping(references, membership, baseline.index)
+    roster = links.dropna(subset='permno')[['date', 'permno', 'aliases']].explode('aliases')
+    roster = roster.rename(columns={'aliases': 'ticker'})
+    roster.permno = roster.permno.astype('int64')
+    pairs = roster[['permno', 'ticker']].drop_duplicates().reset_index(drop=True).rename_axis('pair').reset_index()
+    roster = roster.merge(pairs, on=['permno', 'ticker'], validate='m:1')
+    crsp = read_compressed_csv(references / 'crsp-kaggle-meliodaz.zip', dates, 'PERMNO', set(pairs.permno),
+                               ['date', 'PERMNO', 'PRC']).rename(columns={'PERMNO': 'permno'})
+    crsp = crsp.loc[~crsp.duplicated(['date', 'permno'], keep=False) & (crsp.PRC > 0)]
+    months = sorted(set(dates.strftime('%Y-%m')))
+    prices_by_month = dict(tuple(crsp.groupby(crsp.date.dt.strftime('%Y-%m'))))
+    assert len(months) == 50 and sorted(prices_by_month) == months
+    catalog = folder / 'catalog.json'
+    assert sha(catalog) == CATALOG_SHA
+    manifest = {row['path']: row['lfs'] for row in json.loads(catalog.read_bytes()) if 'lfs' in row}
+    cases = ('any_valid_minute_close', *(f'last_before_close_plus_{offset}m' for offset in OFFSETS))
+    hits = np.zeros((len(cases), len(dates), len(pairs)), dtype=bool)
+    minute_files = {}
+    for month in months:
+        path = folder / f'ohlcv_{month}.parquet'
+        expected = manifest[f'data/{path.name}']
+        digest = sha(path)
+        assert digest == expected['oid'] and path.stat().st_size == expected['size'], path.name
+        minute_files[month] = digest
+        for case, keys in enumerate(daily_hits(path, prices_by_month[month], pairs, sessions)):
+            hits[case, dates.get_indexer(keys.date), keys.pair] = True
+        print(month, file=sys.stderr, flush=True)
+
+    windows = []
+    for signal, entrants in roster.groupby('date'):
+        final = dates.get_loc(signal)
+        coverage = hits[:, final - WINDOW + 1:final + 1, :].all(axis=1)
+        record = {'signal': signal.date().isoformat(), 'existing_admitted': int(baseline.at[signal, 'admitted_union']),
+                  'shortfall': int(baseline.at[signal, 'shortfall_200']), 'candidate_counts': {}}
+        for label, mask in zip(cases, coverage):
+            matches = entrants.loc[mask[entrants.pair]].groupby('permno').size()
+            record['candidate_counts'][label] = {'with_any_matching_alias': len(matches),
+                                                  'with_one_matching_alias': int((matches == 1).sum())}
+        windows.append(record)
+    return {'source_revision': '776328445b7ac6e7815ef3a483e9c8ded1eb6d56', 'catalog_sha256': CATALOG_SHA,
+            'source_sha256_by_month': minute_files,
+            'window_sessions': WINDOW, 'close_relative_tolerance': CLOSE_REL_TOL, 'windows': windows}
+
+
+if __name__ == '__main__':
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--minutes', type=Path, required=True, help='Pinned Parquet files and matching catalog.json')
+    parser.add_argument('--inputs', type=Path, required=True, help='Pinned S02 membership and CRSP inputs')
+    args = parser.parse_args()
+    print(json.dumps(run(args.minutes, args.inputs), indent=2))
