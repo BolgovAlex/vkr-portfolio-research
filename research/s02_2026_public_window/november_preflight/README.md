@@ -34,3 +34,20 @@ python3.12 -B -m research.s02_2026_public_window.november_preflight.audit --chec
 python3.12 -B -m research.s02_2026_public_window.november_preflight.price_probe \
   "$capture_dir" "$johnbrick_file" "$cta_file" | cmp - research/s02_2026_public_window/november_preflight/price_probe.json
 ```
+
+## Свежий отчет для тикеров
+
+Нашли исходный NPORT-P фонда Shelton S&P 500 Index Fund за 31.08.2026, серия S000016022. SEC приняла его 30.10 в 12:32:54 по Нью-Йорку. Правило доступности со следующего календарного дня дает 31.10 в 04:00 UTC. Отчет нельзя использовать в октябрьском сигнале и можно использовать к плановому сигналу 30.11, через 91 день после даты отчета при лимите 160. [Индекс SEC](https://www.sec.gov/Archives/edgar/data/778206/000200032426006000/0002000324-26-006000-index.htm) · [Квитанции оригиналов](shelton_sources.json)
+
+Штатный парсер Shelton дал 499 уникальных пар действительного CUSIP и прямого тикера обыкновенной акции в USD. Из 503 позиций именно SPY для 464 найдена однозначная пара с проверкой ISIN при наличии в обоих отчетах. Из оставшихся 39 у 29 только ISIN, у десяти действительный CUSIP без пары в Shelton. [Повтор подбора](shelton_refresh.json) · [Правила для отчетов Shelton](../../stage_close/s02_recent/protocol.json)
+
+418 пар совпадают с предыдущим планом проверки цен, еще 46 появляются в свежем отчете. Шесть других пар из прежнего плана имеют отдельные датированные источники и в свежем отчете Shelton не подтверждены. Например, замена выпуска OKE произошла после даты отчета Shelton. В предыдущий ценовой план также не входили четыре пары для изменившихся тикеров VMRK, MRSH, BNY и FISV. [Смена EQR на VMRK и CUSIP](https://www.miaxglobal.com/sites/default/files/alert-files/EQR_Name_Symbol__Change_59578.pdf) · [Объявление MRSH](https://www.marsh.com/en/corp/about/news/marsh-mclennan-to-change-nyse-symbol-to-mrsh.html) · [Объявление BNY](https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/bny-announces-planned-change-of-stock-ticker-symbol-to-bny-130465.html) · [10-K Fiserv](https://www.sec.gov/Archives/edgar/data/798354/000079835426000009/fi-20251231.htm)
+
+Для выпуска 69932A204 в августовском отчете оставлен исходный тикер PSKY. По 8-K эмитента и извещению OCC с 06.10 та же акция класса B торгуется на NYSE под тикером SKYD. Для проверки ноябрьской цены нужен SKYD, история и скорректированные цены проверяются отдельно. [8-K Skydance](https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_8k.htm) · [Извещение OCC 59894](https://www.miaxglobal.com/sites/default/files/alert-files/PSKY_merger_symbol_change_59894_0.pdf)
+
+Эта проверка связывает источники на датах их срезов. Для применения на сигнале нужны отдельные проверки непрерывности выпуска, свежих котировок и ценовых якорей
+
+```sh
+python3.12 -B -m research.s02_2026_public_window.november_preflight.shelton_refresh \
+  | cmp - research/s02_2026_public_window/november_preflight/shelton_refresh.json
+```
