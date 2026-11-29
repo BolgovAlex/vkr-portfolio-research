@@ -47,6 +47,19 @@ class IdentityBridgeTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             BRIDGE.check_inputs(tape, {}, {})
 
+    def test_successor_without_a_native_series_is_supported_only_for_valuation(self):
+        tape = marks([(BEFORE, 'old', 12), (MOVE, 'old', None)])
+        valuation = {MOVE: {'successor'}}
+        proof = BRIDGE.check_inputs(tape, {}, {}, valuation)
+        self.assertTrue(proof['Example']['successor_supported_only_by_valuation'])
+        self.assertEqual(BRIDGE.apply_at_open(MOVE, {'old'}), {'successor'})
+        with self.assertRaises(AssertionError):
+            BRIDGE.check_inputs(tape, {}, {})
+        with self.assertRaises(AssertionError):
+            BRIDGE.check_inputs(tape, {}, {}, valuation, {(MOVE, 'old')})
+        with self.assertRaises(AssertionError):
+            BRIDGE.check_inputs(tape, {}, {AFTER: {'successor'}}, valuation)
+
 
 if __name__ == '__main__':
     unittest.main()

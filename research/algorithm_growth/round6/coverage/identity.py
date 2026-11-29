@@ -54,12 +54,23 @@ class IdentityBridge:
                 issues = (issues - {move.old_id}) | {move.new_id}
         return issues
 
-    def check_inputs(self, marks, actions, nominations):
+    def check_inputs(self, marks, actions, nominations, valuation=None, market_keys=()):
         result = {}
+        native_ids = set(marks.index.get_level_values('security_id'))
         for move in self.moves:
             old = marks.xs(move.old_id, level='security_id')[PRICE]
-            new = marks.xs(move.new_id, level='security_id')[PRICE]
             start = pd.Timestamp(move.first_session)
+            if move.new_id in native_ids:
+                new = marks.xs(move.new_id, level='security_id')[PRICE]
+            else:
+                assert move.new_id in (valuation or {}).get(move.first_session, set()), move
+                assert not old.loc[old.index >= start].notna().any(), move
+                assert all(move.old_id not in issues and move.new_id not in issues
+                           for day, issues in nominations.items() if day >= move.first_session), move
+                assert not any(day >= move.first_session and issue in (move.old_id, move.new_id)
+                               for day, issue in market_keys), move
+                new = old.iloc[:0]
+
             joined = pd.concat([old.loc[old.index >= start], new.loc[new.index >= start]],
                                axis=1, join='inner', keys=['old', 'new'])
             quoted = joined.dropna()
@@ -92,4 +103,6 @@ class IdentityBridge:
                 'old_nomination_dates_remapped': sorted(str(day) for day, issues in nominations.items()
                                                        if day >= move.first_session and move.old_id in issues),
             }
+            if move.new_id not in native_ids:
+                result[move.ticker]['successor_supported_only_by_valuation'] = True
         return result

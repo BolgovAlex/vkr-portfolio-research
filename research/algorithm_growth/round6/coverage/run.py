@@ -298,10 +298,11 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
     identity = None
     diagnostics = {}
     extended_nominations = nominations
-    if identity_path is not None:
+    identity_paths = (identity_path,) if isinstance(identity_path, Path) else tuple(identity_path or ())
+    if identity_paths:
         from research.algorithm_growth.round6.coverage.identity import IdentityBridge
 
-        identity = IdentityBridge.read(identity_path)
+        identity = IdentityBridge(move for path in identity_paths for move in IdentityBridge.read(path).moves)
         assert all(pd.Timestamp(move.first_session) in sessions for move in identity.moves)
         extended_nominations = identity.day_sets(nominations)
     valuation = valuation_days(valuation_paths)
@@ -310,7 +311,7 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
         split_supplement(actions, path, valuation)
     extended = layer_of(expanded, actions, buy, trade, halts, identity)
     if identity is not None:
-        diagnostics = identity.check_inputs(expanded, actions, nominations)
+        diagnostics = identity.check_inputs(expanded, actions, nominations, valuation, buy | trade | halts)
         assert valuation == identity.day_sets(valuation)
 
     unique_gap_keys = {'s04': defaultdict(set), 'continuity_and_cash': defaultdict(set)}
@@ -350,8 +351,8 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
     selected.extend(additional_terms)
     selected.extend(valuation_paths)
     selected.extend(split_paths)
-    if identity_path is not None:
-        selected.append(identity_path)
+    if identity_paths:
+        selected.extend(identity_paths)
         evidence['identity_transfers'] = diagnostics
     if include_missing_hold_marks:
         evidence['missing_hold_marks'] = [(str(day), issue) for day, issue in
