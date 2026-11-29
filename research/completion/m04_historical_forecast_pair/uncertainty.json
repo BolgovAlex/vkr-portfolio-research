@@ -1,0 +1,88 @@
+{
+  "analysis": "descriptive_paired_circular_block_bootstrap_after_original_evaluation",
+  "analysis_date": "2026-11-29",
+  "input_protocol_id": "M04-2020-historical-mean-forecast-pair-v1",
+  "signal_dates": [
+    "2019-12-31",
+    "2020-01-31",
+    "2020-02-28",
+    "2020-03-31",
+    "2020-04-30",
+    "2020-05-29",
+    "2020-06-30",
+    "2020-07-31",
+    "2020-08-31",
+    "2020-09-30",
+    "2020-10-30",
+    "2020-11-30"
+  ],
+  "months": 12,
+  "common_signal_security_outcomes": 2543,
+  "weighting": "equal weight for each monthly paired difference, not each outcome",
+  "quantile_method": "linear interpolation at (n-1)*p in sorted full distribution",
+  "resampling": "ordered independent circular block starting positions with replacement",
+  "results": {
+    "historical_minus_ml_centered_mse": {
+      "equal_month_mean": "0.0001023896138233038825",
+      "months_favoring_ml": 7,
+      "primary": {
+        "block_months": 6,
+        "blocks_per_resample": 2,
+        "equal_probability_ordered_resamples": 144,
+        "percentile_interval_95": [
+          "-0.00001093087316965608204166666666",
+          "0.0002157101008162638470416666666"
+        ],
+        "interval_includes_zero": true
+      },
+      "sensitivity": {
+        "block_months": 3,
+        "blocks_per_resample": 4,
+        "equal_probability_ordered_resamples": 20736,
+        "percentile_interval_95": [
+          "-0.0001689939525689241258333333333",
+          "0.000360391575027081615000"
+        ],
+        "interval_includes_zero": true
+      }
+    },
+    "ml_minus_historical_rank_ic": {
+      "equal_month_mean": "-0.08644037558058787208333333333",
+      "months_favoring_ml": 6,
+      "primary": {
+        "block_months": 6,
+        "blocks_per_resample": 2,
+        "equal_probability_ordered_resamples": 144,
+        "percentile_interval_95": [
+          "-0.19760371837994245778125",
+          "0.02472296721876671361458333333"
+        ],
+        "interval_includes_zero": true
+      },
+      "sensitivity": {
+        "block_months": 3,
+        "blocks_per_resample": 4,
+        "equal_probability_ordered_resamples": 20736,
+        "percentile_interval_95": [
+          "-0.3143217305307936958333333333",
+          "0.1078617991574693391666666667"
+        ],
+        "interval_includes_zero": true
+      }
+    }
+  },
+  "scope": "exploratory 2020 development period, complete-history common subset; no refit, portfolio execution or independent reserved period",
+  "s05_main_gate_passed": false,
+  "not_s05_gate_test": true,
+  "code_sha256": {
+    "tools/repro/m04_historical_pair_uncertainty.py": "4920dbc0428717bf544ac8a986f78c958efa1c69345902526c13b349a463ef49",
+    "tools/repro/m04_forecast_uncertainty.py": "09f2f21bde7deec8ef2760eaa1b1fcb85087ccb87155408ae76f6d5bdda721b9"
+  },
+  "inputs_sha256": {
+    "research/completion/m04_historical_forecast_pair/metrics_by_month.csv": "3b436e17ed457d31311e8c16ee55f9311a864a2c780743d5f4a58714805df807",
+    "research/completion/m04_historical_forecast_pair/protocol.json": "184ce10d2e606f1a693bc7514590a9108c3f17dc2de3ec90342ba41e8dd63510",
+    "research/completion/m04_historical_forecast_pair/summary.json": "ae68025add64240bbb308a3c5d40fc6ad238f9372830bb20d7e16eeb5fb5e4c5",
+    "research/s05_final/protocol.json": "1e73146f1cea519f73d77fd01a3c8682c1390e692e38b5cfcef39cec32fc989c",
+    "research/s05_final/transfer_contract.json": "e36d4fc7d9c8607aa34a11a10913ad121f1f45cdef745e58cbe480c7dbd8d6a8"
+  }
+}

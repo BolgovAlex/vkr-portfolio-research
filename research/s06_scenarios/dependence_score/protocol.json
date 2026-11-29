@@ -1,0 +1,31 @@
+{
+  "id": "s06-variogram-filtered-versus-raw-20261129",
+  "question": "Does the frozen per-issue volatility filter improve the 21-session joint forecast under equal means and on paired support?",
+  "method_reference": "research/depth_review/risk_policy.md",
+  "input_sha256": {
+    "research/scenario_risk_comparison/protocol.json": "304288312f709cbf100c19875f830ce973ef3752f9f0c997847bd5d23207bd15",
+    "research/scenario_risk_comparison/scores.csv": "110f324af7b3e3074d3055fa7d03fe6ff88e4694b48ca85054e977322d71ed8f",
+    "data/release_v1/market_inputs/benchmark_daily.csv": "907c321eccb99865784779d3776e6e69718456b877464d7933b1c858a5bf2f01"
+  },
+  "contrast": "filtered_joint minus raw_joint; reuse frozen forecast law, dates, names, synchronous equally weighted blocks and mean targets",
+  "primary_support": "Full 21-session vector on the frozen diagnostic support; no realized values used for forecast, scaling or admission",
+  "secondary_support": "At each date with a complete 21-session calendar, score all unordered pairs of names with every future close observed; preserve original full forecasts and give every date equal weight. This changes the evaluable pair population",
+  "primary_metric": "Equal-weight variogram score, p=0.5. Both forecasts and the realization are divided per name by its 252 past daily log-return sample SD times sqrt(21), floored at 1e-8",
+  "secondary_metrics": "Original equally weighted basket CRPS and joint-decline Brier on full dates; fraction and count of full-date basket returns strictly below the empirical 5% left quantile",
+  "seed": 2026112903,
+  "bootstrap_draws": 10000,
+  "primary_calendar_block": 6,
+  "sensitivity_calendar_blocks": [
+    3,
+    12
+  ],
+  "drawdown_regime": "SPY adjusted-close drawdown from maximum of last 252 closes available at signal; threshold >= 10%, descriptive only, adopting S09 definition",
+  "shock_diagnostic": {
+    "signal": "2020-03-31",
+    "shock_selector": "Earliest day attaining minimum equally weighted daily log return on the fixed signal roster in the 253-close history",
+    "comparison": "Omit every original raw block containing the selected shock, renormalize, and recenter retained draws to the original positive-gross-return mean vector",
+    "limits": "Diagnostic of influence only; baseline retains the real shock. Compare independent SPY and fraction of negative stocks to flag a common market move"
+  },
+  "interpretation": "Observed development adjusted-close proxies only. No pure correlation attribution, independent confirmation, live trade or annual risk claim",
+  "promotion_rule": "Promote only if primary 95% paired interval upper endpoint < 0 and both full-date CRPS and Brier differences <= 0. Diagnose without retuning or using the reserve"
+}
