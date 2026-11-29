@@ -54,8 +54,8 @@ def cents(value):
     return value.quantize(CENT, rounding=ROUND_HALF_UP)
 
 
-def read_raw(kind, path):
-    spec = ARCHIVES[kind]
+def read_raw(kind, path, archives=ARCHIVES):
+    spec = archives[kind]
     assert digest(path) == spec['sha256']
     parsed = {}
     for line, row in enumerate(rows(path), 2):
