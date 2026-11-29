@@ -9,6 +9,7 @@ from pathlib import Path
 from integration import corporate_events_i1 as ledger
 from research.algorithm_growth.round6.coverage.identity import IdentityBridge
 from research.algorithm_growth.round6.extended_exits_2020 import run as previous
+from research.algorithm_growth.round6.valuation_only.run import compare_marks
 
 
 HERE = Path(__file__).resolve().parent
@@ -129,9 +130,7 @@ def retain_one_share(move, prices):
             'covered_dividend_terms': len(terms), 'cash_available_usd': '0'}
 
 
-def audit(raw=None):
-    move, prices, by_issue = check_prices(raw)
-    replay = retain_one_share(move, prices)
+def coverage_inputs():
     group = previous.prior
     components = group.kohls.components
     intuitive = components.intuitive
@@ -145,9 +144,16 @@ def audit(raw=None):
                  bridge.dated.MARKS, group.kohls.MARKS, group.MARKS, previous.MARKS)
     settings = {'additional_terms': cash, 'include_missing_hold_marks': True,
                 'split_terms': (intuitive.TERMS, components.SPLIT)}
-    before = coverage.run(ROOT, protocol, valuation_paths=valuation, identity_path=bridge.MOVES, **settings)
+    return protocol, valuation, bridge.MOVES, settings
+
+
+def audit(raw=None):
+    move, prices, by_issue = check_prices(raw)
+    replay = retain_one_share(move, prices)
+    protocol, valuation, native_moves, settings = coverage_inputs()
+    before = coverage.run(ROOT, protocol, valuation_paths=valuation, identity_path=native_moves, **settings)
     after = coverage.run(ROOT, protocol, valuation_paths=(*valuation, MARKS),
-                         identity_path=(bridge.MOVES, MOVE_TERMS), **settings)
+                         identity_path=(native_moves, MOVE_TERMS), **settings)
 
     reference = json.loads(BEFORE.read_text())
     assert len(before['missing_hold_marks']) == reference['unique_missing_marks']['possible_hold_missing_mark']['after']
@@ -158,11 +164,11 @@ def audit(raw=None):
     added_marks = MARKS.relative_to(ROOT).as_posix()
     added_move = MOVE_TERMS.relative_to(ROOT).as_posix()
     without_move = {key: val for key, val in after['source_sha256'].items() if key != added_move}
-    changes = prior.compare_marks(before, {**after, 'source_sha256': without_move}, added_marks)
+    changes = compare_marks(before, {**after, 'source_sha256': without_move}, added_marks)
     return {
         'previous_result_sha256': coverage.digest(BEFORE),
         'source_sha256': {path.relative_to(ROOT).as_posix(): coverage.digest(path)
-                          for path in (MOVE_TERMS, DIVIDENDS, ANCHORS, MARKS, bridge.two_archives.YAHOO)},
+                          for path in (MOVE_TERMS, DIVIDENDS, ANCHORS, MARKS, dated.two_archives.YAHOO)},
         'successor_cusip_source': CUSIP_SOURCE,
         'nasdaq_archive': ARCHIVE,
         'identity_move': after['identity_transfers']['AON'],

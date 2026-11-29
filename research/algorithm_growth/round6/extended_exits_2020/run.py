@@ -28,34 +28,45 @@ LAST = '2020-10-30'
 AON_EXCHANGE = 'https://www.sec.gov/Archives/edgar/data/315293/000087666120000277/ruleprovisionnotice.htm'
 
 
-def validate_anchor_basis(scope):
+def validate_lineage(scope, signal, first, last, exit_first, exit_last, exit_sessions):
     ticks = {item['ticker'] for item in scope}
     pairs = {(item['ticker'], item['security_id']) for item in scope}
     by_ticker = {item['ticker']: item for item in scope}
-    assert len(pairs) == len(scope) and 'AON' not in ticks
+    assert len(pairs) == len(scope)
     admission = pd.read_parquet(ADMISSIONS, columns=['signal_date', 'security_id', 'ticker', 'provider_ticker'])
-    admitted = admission.loc[admission.signal_date.eq(SIGNAL) & admission.ticker.isin(ticks)]
+    admitted = admission.loc[admission.signal_date.eq(signal) & admission.ticker.isin(ticks)]
     assert set(zip(admitted.ticker, admitted.security_id, strict=True)) == pairs
     assert admitted.ticker.eq(admitted.provider_ticker).all()
-    assert all(item['nominal_from'] == FIRST and item['nominal_through'] == LAST for item in scope)
+    assert all(item['nominal_from'] == first and item['nominal_through'] == last for item in scope)
 
     physical = pd.read_csv(EXITS)
-    exits = physical.loc[physical.signal_date.eq(SIGNAL) & physical.source_symbol.isin(ticks)]
+    exits = physical.loc[physical.signal_date.eq(signal) & physical.source_symbol.isin(ticks)]
     for ticker, rows in exits.groupby('source_symbol'):
         item = by_ticker[ticker]
-        assert rows.date.nunique() == len(rows) == 42
-        assert rows.date.min() == '2019-12-03' and rows.date.max() == '2020-02-03'
+        assert rows.date.nunique() == len(rows) == exit_sessions
+        assert rows.date.min() == exit_first and rows.date.max() == exit_last
         assert rows.security_id.eq(item['security_id']).all() and rows.v1_security_id.eq(item['panel_id']).all()
         assert rows.identity_for_exit.all()
     assert exits.source_symbol.nunique() == len(ticks)
 
-    identities = prior.archival.rows(IDENTITIES)
+    events = pd.read_csv(EVENTS, usecols=['source_symbol', 'event_date', 'event_type'])
+    splits = events.loc[events.source_symbol.isin(ticks) & events.event_date.between(first, last)
+                        & events.event_type.eq('splits')]
+    assert splits.empty
+    return {'signal': signal, 'original_exit_sessions_per_issue': exit_sessions,
+            'stored_split_indicators_during_gap': len(splits)}
+
+
+def count_identity_controls(scope, path, year):
+    by_ticker = {item['ticker']: item for item in scope}
+    ticks = set(by_ticker)
+    identities = prior.archival.rows(path)
     by_quarter = defaultdict(set)
     for row in identities:
         item = by_ticker[row['ticker']]
         assert 'CUSIP.' + row['cusip'] == item['security_id']
         assert row['quarter'] in ('1', '2', '3', '4') and int(row['page']) > 0
-        assert row['source_url'] == f"https://www.sec.gov/divisions/investment/13f/13flist2020q{row['quarter']}.pdf"
+        assert row['source_url'] == f"https://www.sec.gov/divisions/investment/13f/13flist{year}q{row['quarter']}.pdf"
         assert re.fullmatch('[0-9a-f]{64}', row['source_sha256'])
         line = row['source_line'].split()
         assert ''.join(line[:3]) == row['cusip']
@@ -63,7 +74,14 @@ def validate_anchor_basis(scope):
         assert row['ticker'] not in by_quarter[row['quarter']]
         by_quarter[row['quarter']].add(row['ticker'])
     assert set(by_quarter) == {'1', '2', '3', '4'} and all(t == ticks for t in by_quarter.values())
+    return len(identities)
 
+
+def validate_anchor_basis(scope):
+    ticks = {item['ticker'] for item in scope}
+    assert 'AON' not in ticks
+    lineage = validate_lineage(scope, SIGNAL, FIRST, LAST, '2019-12-03', '2020-02-03', 42)
+    identities = count_identity_controls(scope, IDENTITIES, 2020)
     fund = prior.archival.rows(ANCHORS)
     by_date = defaultdict(set)
     for rec in fund:
@@ -75,13 +93,9 @@ def validate_anchor_basis(scope):
         assert re.fullmatch('[0-9a-f]{64}', rec['source_sha256'])
     assert set(by_date) == {'2020-03-31', '2020-06-30', '2020-09-30'} and all(t == ticks for t in by_date.values())
 
-    events = pd.read_csv(EVENTS, usecols=['source_symbol', 'event_date', 'event_type'])
-    splits = events.loc[events.source_symbol.isin(ticks) & events.event_date.between(FIRST, LAST)
-                        & events.event_type.eq('splits')]
-    assert splits.empty
-    return {'signal': SIGNAL, 'original_exit_sessions_per_issue': 42,
-            'identity_controls': len(identities), 'fund_valuation_controls': len(fund),
-            'stored_split_indicators_during_gap': len(splits)}
+    return {'signal': lineage['signal'], 'original_exit_sessions_per_issue': lineage['original_exit_sessions_per_issue'],
+            'identity_controls': identities, 'fund_valuation_controls': len(fund),
+            'stored_split_indicators_during_gap': lineage['stored_split_indicators_during_gap']}
 
 
 def audit(raw_root=None):
