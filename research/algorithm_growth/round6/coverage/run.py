@@ -116,6 +116,28 @@ def cash_supplement(repo, actions, additional_terms=()):
     return {'cash_terms_applied': restored, 'cash_terms_already_resolved': already, 'cash_terms_absent_from_tape': absent}
 
 
+def reject_unresolved_cash_flags(actions, paths):
+    reviewed = pd.concat([pd.read_csv(path, parse_dates=['date']) for path in paths], ignore_index=True)
+    if reviewed.duplicated(['date', 'security_id']).any():
+        raise ValueError('Duplicate reviewed cash flags')
+    corrections = []
+    for row in reviewed.itertuples(index=False):
+        entries = actions.get(row.date.date(), {})
+        event = entries.get(row.security_id)
+        if (event is None or event.source_symbol != row.symbol or event.event_type != 'dividends'
+                or not event.cash_failure or event.basis_failure or event.split_ratio != 1
+                or event.cash_usd != 0 or not pd.isna(event.payable_on)
+                or not str(row.source_url).startswith('https://')):
+            raise ValueError(f'Cash flag is not a standalone unresolved dividend: {row.date} {row.security_id}')
+        corrections.append((entries, row.security_id, event._replace(
+            cash_failure=False, event_status='rejected_vendor_dividend', event_evidence=row.source_url,
+            cash_source_grade='issuer_statement_reconciliation',
+        )))
+    for entries, issue, correction in corrections:
+        entries[issue] = correction
+    return len(corrections)
+
+
 def split_supplement(actions, terms_path, valuation):
     terms = pd.read_csv(terms_path, parse_dates=['date'])
     assert not terms.duplicated(['date', 'security_id']).any()
@@ -283,7 +305,7 @@ def disjoint(windows):
 
 def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False,
         identity_path=None, observe_hold=None, split_terms=None, include_missing_trade_states=False,
-        include_all_gap_keys=False):
+        include_all_gap_keys=False, rejected_cash_flags=()):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -305,6 +327,8 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
     base = layer_of(base_marks, actions, buy, trade, halts)
     expanded, continuity_counts = continuity.extend_positions(base_marks, actions, tape, halts, trade)
     extras = cash_supplement(repo, actions, additional_terms)
+    if rejected_cash_flags:
+        rejected_count = reject_unresolved_cash_flags(actions, rejected_cash_flags)
     identity = None
     diagnostics = {}
     extended_nominations = nominations
@@ -359,6 +383,9 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
                 repo / DAILY / 'development_warmup_closes.parquet', Path(continuity.MARKS), Path(continuity.EVENTS),
                 Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
     selected.extend(additional_terms)
+    if rejected_cash_flags:
+        selected.extend(rejected_cash_flags)
+        evidence['rejected_unresolved_cash_flags'] = rejected_count
     selected.extend(valuation_paths)
     selected.extend(split_paths)
     if identity_paths:
