@@ -61,5 +61,49 @@ class IdentityBridgeTest(unittest.TestCase):
             BRIDGE.check_inputs(tape, {}, {AFTER: {'successor'}}, valuation)
 
 
+class ValuationOnlyIdentityTest(unittest.TestCase):
+    def test_legacy_rows_require_exact_archive_and_do_not_create_trading_rights(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'archive.csv'
+            path.write_text('date,close_usd\n2020-01-03,13.00\n')
+            sha = hashlib.sha256(path.read_bytes()).hexdigest()
+            bridge = IdentityBridge([Move('Example', 'old', 'successor', MOVE, 'valuation_only',
+                                          path, sha, 'https://example.org/proof')])
+            tape = marks([(BEFORE, 'old', 12), (MOVE, 'old', 13)])
+            trade = {(BEFORE, 'old'), (MOVE, 'old')}
+            self.assertEqual(bridge.check_inputs(tape, {}, {}, {MOVE: {'successor'}}, trade)
+                             ['Example']['legacy_archive_checked_rows'], 1)
+            layer = coverage.layer_of(tape, {}, trade, trade, set(), bridge)
+            self.assertEqual(layer.marks.get(MOVE), set())
+            self.assertNotIn(MOVE, layer.buy_eligible)
+            self.assertNotIn(MOVE, layer.sell_eligible)
+            self.assertEqual(layer.buy_eligible[BEFORE], {'old'})
+            self.assertEqual(bridge.day_sets({MOVE: {'old'}}), {MOVE: {'successor'}})
+            observed = coverage.inspect([BEFORE, MOVE, AFTER], {BEFORE: {'old'}}, layer, {BEFORE: AFTER},
+                                        defaultdict(set), {MOVE: {'successor'}}, bridge,
+                                        ({MOVE, AFTER}, 'successor'))['possible_hold_before_open']
+            self.assertEqual(observed, {str(MOVE): True, str(AFTER): True})
+            with self.assertRaises(AssertionError):
+                bridge.check_inputs(marks([(MOVE, 'old', 13.01)]), {}, {}, {MOVE: {'successor'}}, trade)
+            with self.assertRaises(AssertionError):
+                bridge.check_inputs(tape, {}, {}, {}, trade)
+            with self.assertRaises(AssertionError):
+                bridge.check_inputs(marks([(MOVE, 'old', 13), (AFTER, 'old', 14)]), {}, {},
+                                    {MOVE: {'successor'}}, trade)
+            with self.assertRaises(AssertionError):
+                bridge.check_inputs(marks([(MOVE, 'old', 13), (MOVE, 'successor', 13)]), {}, {},
+                                    {MOVE: {'successor'}}, trade)
+            no_proof = IdentityBridge([Move('Example', 'old', 'successor', MOVE, 'valuation_only', path, sha)])
+            with self.assertRaises(AssertionError):
+                no_proof.check_inputs(tape, {}, {}, {MOVE: {'successor'}}, trade)
+            path.write_text('date,close_usd\n2020-01-03,13.01\n')
+            with self.assertRaises(AssertionError):
+                bridge.check_inputs(tape, {}, {}, {MOVE: {'successor'}}, trade)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -160,8 +160,9 @@ def layer_of(marks, actions, buy, trade, halts, identity=None):
             if event.split_ratio != 1:
                 blocked[day].add(issue)
     if identity is not None:
-        fresh, bad, blocked = (identity.day_sets(table) for table in (fresh, bad, blocked))
-        buy, trade, halts = (identity.keys(keys) for keys in (buy, trade, halts))
+        fresh = identity.market_days(fresh)
+        bad, blocked = (identity.day_sets(table) for table in (bad, blocked))
+        buy, trade, halts = (identity.market_keys(keys) for keys in (buy, trade, halts))
     return Layer(fresh, dict(bad), day_groups(buy - halts), day_groups(trade - halts), day_groups(halts), dict(blocked))
 
 
@@ -200,13 +201,16 @@ def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=No
     ], 0))
     active, ever_openable, examples = set(), set(), {}
     widths, switches = [], []
-    observed = None
+    observed = {} if observe_hold is not None and isinstance(observe_hold[0], (set, frozenset)) else None
     for day in sessions:
         if identity is not None:
             active = identity.apply_at_open(day, active)
             ever_openable = identity.apply_at_open(day, ever_openable)
-        if observe_hold is not None and day == observe_hold[0]:
-            observed = observe_hold[1] in ever_openable
+        if observe_hold is not None:
+            if isinstance(observe_hold[0], (set, frozenset)) and day in observe_hold[0]:
+                observed[str(day)] = observe_hold[1] in ever_openable
+            elif day == observe_hold[0]:
+                observed = observe_hold[1] in ever_openable
         fresh = layer.marks.get(day, set())
         valued = fresh | valuation.get(day, set()) if valuation else fresh
         bad = layer.bad_rights.get(day, set())
@@ -275,7 +279,8 @@ def disjoint(windows):
 
 
 def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False,
-        identity_path=None, observe_hold=None, split_terms=None, include_missing_trade_states=False):
+        identity_path=None, observe_hold=None, split_terms=None, include_missing_trade_states=False,
+        include_all_gap_keys=False):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -363,6 +368,12 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
         evidence['missing_off_roster_trade_states'] = [
             (str(day), issue) for day, issue in sorted(unique_gap_keys['continuity_and_cash']['off_roster_missing_trade_state'])
         ]
+    if include_all_gap_keys:
+        evidence['all_gap_keys'] = {
+            layer: {kind: [(str(day), issue) for day, issue in sorted(keys)]
+                    for kind, keys in sorted(gaps.items())}
+            for layer, gaps in unique_gap_keys.items()
+        }
     return {'study': protocol['id'], **evidence, 'roster_inputs': widths,
             'continuity_counts_full_release': continuity_counts, 'cash_counts_full_release': extras,
             'source_sha256': {f.relative_to(repo).as_posix(): digest(f) for f in selected}, 'windows': rows}
