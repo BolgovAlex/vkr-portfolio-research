@@ -25,6 +25,17 @@
 
 Дневная цена и объем аукциона относятся к одному выпуску, площадке и сессии. Для цены отдельной аукционной сделки, торгового статуса перед закрытием и исхода заявки по-прежнему требуется первичная запись. Допуск не меняется
 
+## Проверка двух выходов HON по дневным ценам
+
+Обыкновенные акции Honeywell в 2018 году торговались на NYSE под тикером HON. Отчеты 13F дают CUSIP 438516106 и до, и после двух дат выхода. Для каждой даты взяты закрытие и два предыдущих закрытия. На каждой из шести сессий текущая сводная цена CTA совпала с ценой участника NYSE. После округления до цента единственным совпадением среди всех положительных закрытий в сохраненном файле CRSP был PERMNO 10145. Эта проверка подтверждает ценовое соответствие, а прямой датированный ключ CUSIP–PERMNO остается недоступен. [10-K Honeywell](https://www.sec.gov/Archives/edgar/data/773840/000093041319000366/c92779_10k.htm) · [13F на 30.09.2018](https://www.sec.gov/Archives/edgar/data/1568289/000156828918000005/PPSG_13F_09_30_2018.xml) · [13F на 31.12.2018](https://www.sec.gov/Archives/edgar/data/883803/000088380319000001/InfoTable-2018-12-31.xml) · [Шесть сверок](hon_identity.json)
+
+| Дата выхода | Дневное закрытие NYSE, USD | Объем аукциона для PERMNO 10145, акций |
+| --- | ---: | ---: |
+| 01.11.2018 | 144,45 | 262 078 |
+| 03.12.2018 | 148,98 | 391 787 |
+
+Объемы приведены как дополнительная сверка по найденному ценовому соответствию. Основная выборка из 14 записей, 668 пропусков торгового статуса и строгий допуск 0 из 46 сохраняются
+
 ## Повтор
 
 Для повтора нужен [архив авторов](https://www.dropbox.com/s/q6cccdk5vbbqg2a/auction_data.zip?dl=1) с SHA-256 eef83d35706d175e98498d0b3bdc17f84f068768bb0cbfc73515b563a7428fd3. Снимок WRDS и исходные входы описаны в [повторе ранней панели](../../../s02_extension_1990/REPRODUCTION_2026_11_27.md) и [протоколе S09](../coverage/README.md)
@@ -39,4 +50,12 @@ python -B -m research.algorithm_growth.round6.published_exit_auction.run \
 ```sh
 python -B -m research.algorithm_growth.round6.published_exit_auction.nyse_prices \
   --raw /path/to/cta-files --check
+```
+
+Для повтора HON нужны шесть исходных CTA из hon_identity.json, [зафиксированный CSV CRSP в ZIP](../../../s02_extension_1990/dated_candle_audit.md) и архив авторов. Файлы CTA сохранены в VKR_S09_CTA_HON_2018_2026-11-29.zip
+
+```sh
+python -B -m research.algorithm_growth.round6.published_exit_auction.hon_identity \
+  --raw /path/to/hon-cta-files --crsp /path/to/crsp-kaggle-meliodaz.zip \
+  --source /path/to/auction_data.zip --check
 ```
