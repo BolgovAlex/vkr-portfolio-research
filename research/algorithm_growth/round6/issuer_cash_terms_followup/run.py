@@ -25,8 +25,8 @@ BEFORE = bridge.HERE / 'result.json'
 NO_SETTLEMENT = HERE / 'no_settlement.csv'
 
 
-def check_terms():
-    table = pd.read_csv(TERMS, dtype={'amount_usd': str}, parse_dates=['date', 'record_date', 'pay_date'])
+def check_terms(terms_path=TERMS):
+    table = pd.read_csv(terms_path, dtype={'amount_usd': str}, parse_dates=['date', 'record_date', 'pay_date'])
     dates = pd.DatetimeIndex(pd.read_csv(SESSIONS, usecols=['session_date'], parse_dates=['session_date']).session_date)
     assert dates.is_unique and dates.is_monotonic_increasing
     closed = pd.read_csv(NO_SETTLEMENT, parse_dates=['date'])
