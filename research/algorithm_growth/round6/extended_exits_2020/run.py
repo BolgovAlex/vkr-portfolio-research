@@ -57,23 +57,29 @@ def validate_lineage(scope, signal, first, last, exit_first, exit_last, exit_ses
             'stored_split_indicators_during_gap': len(splits)}
 
 
-def count_identity_controls(scope, path, year):
+def count_identity_controls(scope, path, year, quarters=None):
     by_ticker = {item['ticker']: item for item in scope}
     ticks = set(by_ticker)
+    expected = {(year, quarter) for quarter in range(1, 5)} if quarters is None else set(quarters)
     identities = prior.archival.rows(path)
     by_quarter = defaultdict(set)
     for row in identities:
         item = by_ticker[row['ticker']]
         assert 'CUSIP.' + row['cusip'] == item['security_id']
-        assert row['quarter'] in ('1', '2', '3', '4') and int(row['page']) > 0
-        assert row['source_url'] == f"https://www.sec.gov/divisions/investment/13f/13flist{year}q{row['quarter']}.pdf"
+        period = int(row.get('year', year)), int(row['quarter'])
+        assert period in expected and int(row['page']) > 0
+        filename = f'13flist{period[0]}q{period[1]}.pdf'
+        assert row['source_url'] in (
+            f'https://www.sec.gov/divisions/investment/13f/{filename}',
+            f'https://www.sec.gov/files/investment/{filename}',
+        )
         assert re.fullmatch('[0-9a-f]{64}', row['source_sha256'])
         line = row['source_line'].split()
         assert ''.join(line[:3]) == row['cusip']
         assert not {'DELETED', 'CALL', 'PUT'}.intersection(line[3:])
-        assert row['ticker'] not in by_quarter[row['quarter']]
-        by_quarter[row['quarter']].add(row['ticker'])
-    assert set(by_quarter) == {'1', '2', '3', '4'} and all(t == ticks for t in by_quarter.values())
+        assert row['ticker'] not in by_quarter[period]
+        by_quarter[period].add(row['ticker'])
+    assert set(by_quarter) == expected and all(t == ticks for t in by_quarter.values())
     return len(identities)
 
 

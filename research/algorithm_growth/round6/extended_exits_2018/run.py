@@ -25,27 +25,48 @@ LAST = '2018-10-31'
 QUARTERS = {'2018-03-29': '2018-03-31', '2018-06-29': '2018-06-30', '2018-09-28': '2018-09-30'}
 
 
-def count_anchors(scope):
+def count_anchors(scope, path=ANCHORS, dates=QUARTERS, direct_prices=None):
+    if direct_prices is None:
+        direct_prices = {('PPG', day): 'issuer_close' for day in dates}
     ticks = {row['ticker'] for row in scope}
     by_date = defaultdict(set)
     counts = Counter()
-    for row in archives.archival.rows(ANCHORS):
+    for row in archives.archival.rows(path):
         ticker, day = row['ticker'], row['date']
         assert ticker in ticks and ticker not in by_date[day]
         by_date[day].add(ticker)
         assert re.fullmatch('[0-9a-f]{64}', row['source_sha256'])
-        if ticker == 'PPG':
-            assert row['source_type'] == 'issuer_close' and row['reported_date'] == day
-            assert not row['shares'] and not row['value_usd'] and int(row['page']) > 0
-            assert row['source_url'].endswith('/closing-prices-07-16-2020.pdf')
+        expected = direct_prices.get((ticker, day), 'fund_position')
+        assert row['source_type'] == expected
+        if expected == 'issuer_close':
+            assert row['reported_date'] == day and not row['shares'] and not row['value_usd']
+            assert int(row['page']) > 0 and row['source_url'].endswith('/closing-prices-07-16-2020.pdf')
+        elif expected == 'sec_closing_price':
+            assert row['reported_date'] == day and not row['shares'] and not row['value_usd']
+            assert row['source_url'].startswith('https://www.sec.gov/Archives/edgar/data/')
         else:
-            assert row['source_type'] == 'fund_position' and row['reported_date'] == QUARTERS[day]
+            assert expected == 'fund_position' and row['reported_date'] == dates[day]
             assert row['source_url'].startswith('https://www.sec.gov/Archives/edgar/data/')
             close = Decimal(row['value_usd']) / Decimal(row['shares'])
             assert archives.archival.cents(close) == Decimal(row['nominal_close_usd'])
         counts[row['source_type']] += 1
-    assert set(by_date) == set(QUARTERS) and all(t == ticks for t in by_date.values())
+    assert set(by_date) == set(dates) and all(t == ticks for t in by_date.values())
     return dict(sorted(counts.items()))
+
+
+def compare_followup(prices, before_result, earlier_marks, added_marks):
+    protocol, previous_valuations, native_moves, settings = aon.coverage_inputs()
+    baseline = (*previous_valuations, aon.MARKS, *earlier_marks)
+    moves = (native_moves, aon.MOVE_TERMS)
+    coverage = archives.coverage
+    before = coverage.run(ROOT, protocol, valuation_paths=baseline, identity_path=moves, **settings)
+    after = coverage.run(ROOT, protocol, valuation_paths=(*baseline, added_marks), identity_path=moves, **settings)
+    prior_gaps, after_gaps = (set(snapshot['missing_hold_marks']) for snapshot in (before, after))
+    reference = json.loads(before_result.read_text())
+    assert len(prior_gaps) == reference['unique_missing_marks']['possible_hold_missing_mark']['after']
+    assert prior_gaps - after_gaps == prices.keys() and not (after_gaps - prior_gaps)
+    assert before['identity_transfers'] == after['identity_transfers']
+    return compare_marks(before, after, added_marks.relative_to(ROOT).as_posix())
 
 
 def audit(raw_root=None):
@@ -55,22 +76,10 @@ def audit(raw_root=None):
     anchor_counts = count_anchors(scope)
     added = dict(sorted(Counter(issue for _, issue in prices).items()))
     assert len(added) == 6 and set(added.values()) == {189}
-
-    protocol, previous_valuations, native_moves, settings = aon.coverage_inputs()
-    baseline = (*previous_valuations, aon.MARKS)
-    moves = (native_moves, aon.MOVE_TERMS)
-    coverage = archives.coverage
-    before = coverage.run(ROOT, protocol, valuation_paths=baseline, identity_path=moves, **settings)
-    after = coverage.run(ROOT, protocol, valuation_paths=(*baseline, MARKS), identity_path=moves, **settings)
-    prior_gaps, after_gaps = (set(snapshot['missing_hold_marks']) for snapshot in (before, after))
-    reference = json.loads(BEFORE.read_text())
-    assert len(prior_gaps) == reference['unique_missing_marks']['possible_hold_missing_mark']['after']
-    assert prior_gaps - after_gaps == prices.keys() and not (after_gaps - prior_gaps)
-    assert before['identity_transfers'] == after['identity_transfers']
-    changes = compare_marks(before, after, MARKS.relative_to(ROOT).as_posix())
+    changes = compare_followup(prices, BEFORE, (), MARKS)
     return {
-        'previous_result_sha256': coverage.digest(BEFORE),
-        'source_sha256': {path.relative_to(ROOT).as_posix(): coverage.digest(path) for path in
+        'previous_result_sha256': archives.coverage.digest(BEFORE),
+        'source_sha256': {path.relative_to(ROOT).as_posix(): archives.coverage.digest(path) for path in
                           (HERE / 'scope.csv', MARKS, ANCHORS, IDENTITIES, continuity.EXITS,
                            continuity.ADMISSIONS, continuity.EVENTS, archives.dated.two_archives.YAHOO)},
         'controls': {**lineage, 'identity_controls': identity_controls, 'valuation_controls': anchor_counts},
