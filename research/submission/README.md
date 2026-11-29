@@ -2,14 +2,20 @@
 
 29 ноября 2026 года
 
-[Скачать редакцию R7](VKR_REVIEW_2026-11-29_R7.zip) · [Карта приемки](ACCEPTANCE.md) · [Сводка проверок](STAGE_UPDATE.md)
+[Скачать редакцию R8](VKR_REVIEW_2026-11-29_R8.zip) · [Карта приемки](ACCEPTANCE.md) · [Сводка проверок](STAGE_UPDATE.md)
 
-В архиве 178 файлов, включая SHA256SUMS. В PDF 19 страниц. Добавлены проверка денежного результата по режимам SPY и датам, проверки причинности М03 и М04, неопределенность S06 и сверка М08 на трех горизонтах. [Дополнение к рукописи](M09_APPENDIX_R7.md)
+В архиве 220 файлов, включая SHA256SUMS. В PDF 20 страниц. Добавлен автономный повтор чисел, точных периодов и времени принятия 2 587 подач S03. Для отдельной проверки исторической выдачи нужны два дневных ZIP SEC. [Дополнение к рукописи](M09_APPENDIX_R8.md)
 
 Проверка содержимого из распакованной папки
 
 ```sh
 python3 -B checks/verify_review.py
+```
+
+Повтор S03 на Python 3.12 с pandas 2.2.3 и PyArrow 21.0.0
+
+```sh
+python -B checks/s03_replay/verify_s03.py
 ```
 
 В проверке М05 с допустимым стартом завершены все 440 зафиксированных путей. Лимит потери 10 000 USD прошел в четырех конфигурациях внутри сценарного закона. При потолке 20% верхние границы VaR99 составили 3 385,34 USD у Келли и 1 307,72 USD у Марковица. Отдельный рыночный год и допуск S01 остаются открытыми. [Полная проверка](../completion/m05_fixed_cohort_holdout/FEASIBLE_START.md) · [Численный отказ предыдущей серии](../completion/m05_fixed_cohort_holdout/DIAGNOSTIC.md)
@@ -18,9 +24,9 @@ python3 -B checks/verify_review.py
 
 [Титульный лист по шаблону ПМИ](formal/README.md) · [Данные NYSE Arca](../algorithm_growth/auction_arca_development/README.md) · [Контроль моста SEC](../s03_sec_quarter_audit/full_replay/README.md)
 
-SHA-256 архива `3129e2533602e42cb74ca3b50af51b01751c6a47db7f870aed6d0b21b2d65d61`
+SHA-256 архива `d5b30bf0fd16f0f0b6db021b06f899d13810b0e76ec641834422a2821bba303a`
 
-[Предыдущая редакция R6](VKR_REVIEW_2026-11-29_R6.zip) · [Редакция R5](VKR_REVIEW_2026-11-28_R5.zip)
+[Предыдущая редакция R7](VKR_REVIEW_2026-11-29_R7.zip) · [Редакция R6](VKR_REVIEW_2026-11-29_R6.zip) · [Редакция R5](VKR_REVIEW_2026-11-28_R5.zip)
 
 В S06 на 130 из 138 дат исходные средние однозначно определили все веса неизмененных сценариев. Новый способ изменил вероятности и сохранил средние на 134 датах, но не прошел критерий Brier. В основном генераторе действуют равные веса. [Проверка ранга](../s06_scenarios/mean_probability.md) · [Сравнение вероятностей](../s06_scenarios/probability_retarget.md) · [Чистое открытие М08](../completion/m08/app/clean_u4/README.md)
 
@@ -36,7 +42,7 @@ SHA-256 архива `3129e2533602e42cb74ca3b50af51b01751c6a47db7f870aed6d0b21b2
 - [М08. Равенство браузера и ядра на трех горизонтах](../completion/m08/app/main_equivalence/README.md)
 - [S01. Проверка дополнительного источника рыночных лент](../completion/s01_48_source_admission/vendor_access.md)
 
-## Проверки после R7
+## Проверки S03 и дополнительные результаты
 
 [Сверка 2 587 пар CFO и активов S03](../s03_sec_quarter_audit/public_mirror/README.md) · [Время EDGAR по всем подачам S03](../s03_sec_quarter_audit/filing_time/README.md) · [Точные периоды CFO S03](../s03_sec_quarter_audit/companyfacts_contexts/README.md) · [Историческая выдача EDGAR](../s03_sec_quarter_audit/public_edgar_logs/README.md) · [Денежная неопределенность М04](../completion/m04_kelly_pair/net_growth_uncertainty.md) · [Контроль минутного OHLCV S02](../s02_extension_1990/finnhub_minute_probe.md)
 
