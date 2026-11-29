@@ -56,11 +56,11 @@ def capture(scope, missing, raw_root):
     return entries
 
 
-def check_marks(raw_root=None):
-    scope = archival.rows(SCOPE)
+def check_marks(raw_root=None, directory=HERE):
+    scope = archival.rows(directory / SCOPE.name)
     panel = frozen_panel(scope)
     by_issue = {row['security_id']: row for row in scope}
-    records = archival.rows(MARKS)
+    records = archival.rows(directory / MARKS.name)
     prices = {}
     for row in records:
         day, issue, ticker = row['date'], row['security_id'], row['ticker']
@@ -77,7 +77,7 @@ def check_marks(raw_root=None):
         expected = [dict(zip(FIELDS, map(str, row), strict=True)) for row in capture(scope, prices, raw_root)]
         assert records == expected
     by_ticker = {row['ticker']: row for row in scope}
-    for row in archival.rows(ANCHORS):
+    for row in archival.rows(directory / ANCHORS.name):
         identity = by_ticker[row['ticker']]
         assert prices[row['date'], identity['security_id']] == Decimal(row['nominal_close_usd'])
     return scope, prices
