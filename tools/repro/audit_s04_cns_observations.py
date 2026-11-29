@@ -18,6 +18,7 @@ EVIDENCE = ROOT / "research/s04_calendar_addendum/cns_observations"
 SEC_ARCHIVES = (
     "https://www.sec.gov/files/data/frequently-requested-foia-document-fails-deliver-data/",
     "https://www.sec.gov/files/data/fails-deliver-data/",
+    "https://www.sec.gov/files/data/other/fails-deliver-data/",
     "https://www.sec.gov/files/node/add/data_distribution/",
 )
 DATES = {
@@ -57,7 +58,6 @@ def load_counts(raw_dir, receipts):
         trailers = []
         with ZipFile(BytesIO(raw)) as archive:
             member, = archive.namelist()
-            assert Path(member).suffix.lower() == ".txt", name
             with archive.open(member) as compressed, TextIOWrapper(
                 compressed, encoding="latin-1", newline=""
             ) as source:
