@@ -19,6 +19,15 @@ MARKS = HERE.parent / 'valuation_only/hsic_wiki_close.csv'
 KEY = ('2017-09-15', 'CUSIP.806407102')
 
 
+def coverage_inputs():
+    protocol, settings = previous.apa.disputed.coverage_inputs(include_receipts=True)
+    settings['valuation_paths'] += (previous.apa.MARKS, previous.hsic.MARKS, previous.prior.MARKS,
+                                    previous.MARKS, HPE / 'valuation_marks.csv')
+    settings['identity_path'] += (previous.apa.MOVES,)
+    settings.update(include_missing_hold_marks=True, include_missing_trade_states=True, include_all_gap_keys=True)
+    return protocol, settings
+
+
 def run():
     term, = rows(TERMS)
     ex_date, record_date, distribution_date = (date.fromisoformat(term[name])
@@ -29,11 +38,7 @@ def run():
     if witness['shares_before'] != '1' or witness['shares_after'] != '2':
         raise ValueError('Unexpected change in share count')
 
-    protocol, settings = previous.apa.disputed.coverage_inputs(include_receipts=True)
-    settings['valuation_paths'] += (previous.apa.MARKS, previous.hsic.MARKS, previous.prior.MARKS,
-                                    previous.MARKS, HPE / 'valuation_marks.csv')
-    settings['identity_path'] += (previous.apa.MOVES,)
-    settings.update(include_missing_hold_marks=True, include_missing_trade_states=True, include_all_gap_keys=True)
+    protocol, settings = coverage_inputs()
     before = COVERAGE.run(ROOT, protocol, **settings)
     after = COVERAGE.run(ROOT, protocol, **{**settings, 'split_terms': (*settings['split_terms'], TERMS)})
     changes = compare(before, after, (TERMS.relative_to(ROOT).as_posix(),), 0)

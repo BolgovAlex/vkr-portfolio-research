@@ -144,6 +144,12 @@ class Layer:
     not_openable: dict
 
 
+def unresolved_right(day, event):
+    return (event.cash_failure or event.basis_failure or not np.isfinite(event.split_ratio)
+            or event.split_ratio <= 0 or
+            (event.cash_usd > 0 and (pd.isna(event.payable_on) or pd.Timestamp(event.payable_on).date() < day)))
+
+
 def layer_of(marks, actions, buy, trade, halts, identity=None):
     quotes = marks.nominal_close_candidate_usd
     quotes = quotes.loc[np.isfinite(quotes) & quotes.gt(0)]
@@ -151,10 +157,7 @@ def layer_of(marks, actions, buy, trade, halts, identity=None):
     bad, blocked = defaultdict(set), defaultdict(set)
     for day, entries in actions.items():
         for issue, event in entries.items():
-            if (event.cash_failure or event.basis_failure or not np.isfinite(event.split_ratio)
-                    or event.split_ratio <= 0 or
-                    (event.cash_usd > 0 and (pd.isna(event.payable_on) or
-                                          pd.Timestamp(event.payable_on).date() < day))):
+            if unresolved_right(day, event):
                 bad[day].add(issue)
                 blocked[day].add(issue)
             if event.split_ratio != 1:
