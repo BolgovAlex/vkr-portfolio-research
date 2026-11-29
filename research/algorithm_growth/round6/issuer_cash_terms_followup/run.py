@@ -37,7 +37,7 @@ def check_terms(terms_path=TERMS, *, additional_sessions=()):
     clearing = tuple(d.date() for d in dates[~dates.isin(closed.date)])
     assert not table.duplicated(['date', 'legal_security_id']).any()
     assert table.pay_date.ge(table.record_date).all() and table.source_url.str.startswith('https://').all()
-    assert table.date.isin(dates).all() and table.record_date.isin(dates).all() and table.date.lt(table.record_date).all()
+    assert table.date.isin(dates).all() and table.date.lt(table.record_date).all()
     nasdaq_dates = {}
     if table.symbol.eq('AVGO').any():
         raw = json.loads(NASDAQ.read_text())

@@ -5,9 +5,21 @@ import unittest
 
 from research.algorithm_growth.round6.component_cash_terms import run
 from research.algorithm_growth.round6.coverage.cash_effect import compare, LAYER
+from research.algorithm_growth.round6.issuer_cash_terms_followup import run as terms_check
 
 
 class ComponentCashTermsTest(unittest.TestCase):
+    def test_record_date_on_market_holiday_still_requires_the_correct_ex_date(self):
+        fields = 'date,security_id,symbol,pay_date,amount_usd,source_url,evidence_grade,record_date,legal_security_id\n'
+        row = '2021-12-22,CUSIP.751212101,RL,2022-01-07,0.6875,https://example.com/terms,issuer,2021-12-24,CUSIP.751212101\n'
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / 'terms.csv'
+            source.write_text(fields + row)
+            self.assertEqual(terms_check.check_terms(source), {'RL': 1})
+            source.write_text(fields + row.replace('2021-12-22', '2021-12-23'))
+            with self.assertRaises(AssertionError):
+                terms_check.check_terms(source)
+
     def test_one_right_requires_a_shared_payment_date(self):
         fields = 'date,security_id,symbol,record_date,pay_date,component,amount_usd,source_url\n'
         regular = '2021-06-24,CUSIP.084423102,WRB,2021-06-25,2021-07-06,regular,0.13,https://example.com/terms\n'
