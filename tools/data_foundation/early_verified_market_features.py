@@ -77,11 +77,14 @@ def aligned_sources(source, symbol, dates, raw_dir, adj_dir, yahoo_dir, nominal,
             scales = other[PRICES].div(raw[PRICES])
             same_scale = np.isclose(scales, scales[['close']], rtol=PATH_TOL, atol=0).all(axis=1)
         return raw, other.close.where(same_scale), pd.Series(np.nan, index=dates)
-    quote = verified_path(yahoo_dir / f'{symbol}.json', quotes[symbol]['sha256'])
+    return aligned_yahoo(verified_path(yahoo_dir / f'{symbol}.json', quotes[symbol]['sha256']), dates)
+
+
+def aligned_yahoo(quote, dates):
     payload = read_json(quote)['chart']['result'][0]
     dates_from_source = local_days(payload['timestamp'])
     if payload['meta']['currency'] != 'USD' or payload['meta']['exchangeTimezoneName'] != 'America/New_York':
-        raise ValueError(f'Unexpected currency or time zone: {symbol}')
+        raise ValueError(f'Unexpected currency or time zone: {quote}')
     _, raw, corrections = nominal_quote(quote, dates)
     series = pd.Series(payload['indicators']['adjclose'][0]['adjclose'], index=dates_from_source, dtype=float)
     split = pd.Series(0., index=dates_from_source).reindex(dates)
@@ -148,25 +151,21 @@ def feature_rows(group, raw, adjusted, split, reference, dates, blocked):
     return pd.DataFrame(records)
 
 
-def build(raw_dir, adj_dir, yahoo_dir, crsp):
-    keys = accepted_windows()
-    dates = xcals.get_calendar('XNYS', start='1989-01-01', end='1996-03-01').sessions_in_range(
+def assemble_features(keys, crsp, load_history, prefixes=PREFIXES):
+    dates = xcals.get_calendar('XNYS', start='1989-01-01', end=keys.date.max()).sessions_in_range(
         keys.first_session.min(), keys.date.max()).tz_localize(None)
     blocked = barrier_days(dates, dates[-1])
-    nominal = read_json(KIBOT / 'receipts.json') | read_json(KIBOT / 'alias_receipts.json')
-    adjusted = read_json(adj_dir / 'receipts.json')
-    quotes = read_json(YAHOO / 'sources.json')['quotes']
     ref = read_compressed_csv(verified_path(crsp, PINNED[CRSP]), dates, 'PERMNO', set(keys.permno),
                               ['date', 'PERMNO', 'PRC', 'RET'])
     ref['RET'] = pd.to_numeric(ref.RET, errors='coerce')
     reference = ref.drop_duplicates(['date', 'PERMNO'], keep=False).set_index(['PERMNO', 'date']).sort_index()
     frames = []
-    compared = dict.fromkeys(PREFIXES, 0)
+    compared = dict.fromkeys(prefixes, 0)
     for (source, symbol, permno), group in keys.groupby(['source', 'source_symbol', 'permno']):
-        inputs = aligned_sources(source, symbol, dates, raw_dir, adj_dir, yahoo_dir, nominal, adjusted, quotes)
+        inputs = load_history(source, symbol, dates)
         history = (*inputs, reference.loc[permno])
         full = feature_rows(group, *history, dates, blocked)
-        for prefix in PREFIXES:
+        for prefix in prefixes:
             cutoff = pd.Timestamp(prefix)
             past = group.loc[group.date.le(cutoff)]
             if len(past):
@@ -180,21 +179,40 @@ def build(raw_dir, adj_dir, yahoo_dir, crsp):
     return features, compared
 
 
-def compare_coverage(features):
+def build(raw_dir, adj_dir, yahoo_dir, crsp):
+    nominal = read_json(KIBOT / 'receipts.json') | read_json(KIBOT / 'alias_receipts.json')
+    adjusted = read_json(adj_dir / 'receipts.json')
+    quotes = read_json(YAHOO / 'sources.json')['quotes']
+
+    def load_history(source, symbol, dates):
+        return aligned_sources(source, symbol, dates, raw_dir, adj_dir, yahoo_dir, nominal, adjusted, quotes)
+
+    return assemble_features(accepted_windows(), crsp, load_history)
+
+
+def compare_coverage(features, earlier_supplements=()):
     previous_paths = [OUT / 'broad_development_features.parquet', OUT / 'early_dated_candle_features.parquet']
     start, end = pd.Timestamp('1990-01-01'), pd.Timestamp('1999-12-31')
     broad = pd.read_parquet(previous_paths[0],
                             filters=[('signal_date', '>=', start), ('signal_date', '<=', end)]).set_index(KEY)
     early = pd.read_parquet(previous_paths[1], columns=[*KEY, 'permno', *CANDLE_FIELDS, *VOLUME_FIELDS]).set_index(KEY)
     addition = features.set_index(KEY)
-    if not broad.index.is_unique or not early.index.is_unique or not addition.index.is_unique:
+    if not broad.index.is_unique or not addition.index.is_unique:
         raise ValueError('Duplicate monthly issue key')
-    if not addition.index.isin(broad.index).all() or not early.index.isin(broad.index).all():
+    if not addition.index.isin(broad.index).all():
         raise ValueError('Feature key outside frozen broad roster')
-    overlap = addition.index.intersection(early.index)
-    if not addition.loc[overlap, 'permno'].eq(early.loc[overlap, 'permno']).all():
-        raise ValueError('PERMNO conflict with published early features')
-    prior = broad[FIELDS].combine_first(early.drop(columns='permno'))[FIELDS]
+    supplements = [early, *(pd.read_parquet(path, columns=[*KEY, 'permno', *FIELDS]).set_index(KEY)
+                            for path in earlier_supplements)]
+    known_ids = addition['permno']
+    prior = broad[FIELDS]
+    for source in supplements:
+        if not source.index.is_unique or not source.index.isin(broad.index).all():
+            raise ValueError('Invalid monthly key in earlier supplement')
+        overlap = known_ids.index.intersection(source.index)
+        if not known_ids.loc[overlap].eq(source.loc[overlap, 'permno']).all():
+            raise ValueError('PERMNO conflict with published early features')
+        known_ids = known_ids.combine_first(source['permno'])
+        prior = prior.combine_first(source.drop(columns='permno'))[FIELDS]
     proposed = prior.combine_first(addition[FIELDS])[FIELDS]
     month_index = 'signal_date'
     prior_coverage = prior.notna().groupby(level=month_index).sum().add_prefix('prior_')
@@ -206,7 +224,7 @@ def compare_coverage(features):
     gains = (new_coverage.sum().to_numpy() - prior_coverage.sum().to_numpy()).astype(int)
     merged = broad.copy()
     merged[FIELDS] = proposed
-    return merged.reset_index(), coverage, dict(zip(FIELDS, map(int, gains))), previous_paths
+    return merged.reset_index(), coverage, dict(zip(FIELDS, map(int, gains))), previous_paths + list(earlier_supplements)
 
 
 def run(raw_dir, adj_dir, yahoo_dir, crsp, output, check, merged_output=None):
