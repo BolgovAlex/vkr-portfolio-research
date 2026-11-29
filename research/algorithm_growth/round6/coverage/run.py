@@ -107,9 +107,11 @@ def cash_supplement(repo, actions, additional_terms=()):
             continue
         assert original.event_type == 'dividends' and original.split_ratio == 1 and not original.basis_failure
         assert row.pay_date >= row.date and row.amount_usd > 0 and str(row.source_url).startswith('https://')
+        status = ('confirmed_nominal_cash_from_exchange' if str(row.evidence_grade).startswith('exchange_')
+                  else 'confirmed_nominal_cash_from_issuer')
         entries[row.security_id] = original._replace(cash_failure=False, payable_on=row.pay_date, cash_usd=row.amount_usd,
                                                      event_evidence=row.source_url, cash_source_grade=row.evidence_grade,
-                                                     event_status='confirmed_nominal_cash_from_issuer')
+                                                     event_status=status)
         restored += 1
     return {'cash_terms_applied': restored, 'cash_terms_already_resolved': already, 'cash_terms_absent_from_tape': absent}
 

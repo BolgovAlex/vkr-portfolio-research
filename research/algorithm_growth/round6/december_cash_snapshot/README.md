@@ -1,0 +1,11 @@
+# S09. Денежные права на границе 2021 года
+
+Подтверждены 20 денежных прав. Для 12 ставок использованы сохраненные ответы Nasdaq, для 8 - объявления эмитентов. Проверены ключ выпуска, дата права, реестр, дата выплаты и сумма на тогдашнюю акцию. Пропусков по возможным удержаниям осталось 86 вместо 106, улучшены два годовых окна. Пропусков прав вне текущего состава по-прежнему 0, полных годовых окон 0 из 46. Даты объявления в таблице наблюдений приведены по Nasdaq. [Ответы Nasdaq](nasdaq_catalog.json) · [Условия 12 событий](terms.csv) · [Условия 8 событий](issuer_terms.csv) · [Сравнение окон](result.json)
+
+Для WMT и LRCX восстановлены номинальные $0,55 и $1,50 до последующих дроблений. Для Xcel подтверждены $0,4575 на акцию. В CH Robinson дата реестра перенесена с 13 на 15 декабря. Ставка CME $3,25 относится к отдельной годовой переменной выплате. [Walmart](https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-21-000033/wmt-20210131.htm/wmtexhibit21fy21q4.htm) · [Lam Research](https://newsroom.lamresearch.com/2021-11-11-Lam-Research-Corporation-Declares-Quarterly-Dividend) · [Xcel](https://investors.xcelenergy.com/stock-info/dividend-history/default.aspx) · [CH Robinson](https://www.businesswire.com/news/home/20211210005497/en/) · [CME](https://investor.cmegroup.com/index.php/news-releases/news-release-details/cme-group-declares-annual-variable-dividend-1)
+
+ADP и Northern Trust объявили выплаты на субботу 01.01.2022. Сохранены объявленные даты. Дни фактических брокерских зачислений этим расчетом не устанавливаются. Для проверки экс-сессии Micron 31.12 используются ранее сверенные расчетные даты 3 и 4 января. Они подтверждают право при реестре 03.01 без продления окон разработки. [ADP](https://investors.adp.com/news/news-details/2021/ADP-Increases-Cash-Dividend-Marks-47th-Consecutive-Year-of-Dividend-Increases/default.aspx) · [Northern Trust](https://www.nasdaq.com/press-release/northern-trust-declares-quarterly-dividends-on-common-and-preferred-stock-2021-10-19) · [Micron](https://www.sec.gov/Archives/edgar/data/723125/000072312521000086/a2022q1ex991-pressrelease.htm) · [Сверка T+2](../final_year_cash_terms/README.md)
+
+```sh
+python -m research.algorithm_growth.round6.december_cash_snapshot.run --check
+```
