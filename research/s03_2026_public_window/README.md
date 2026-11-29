@@ -39,6 +39,8 @@ python3.12 -B -m research.s03_2026_public_window.listing_events \
 
 Из 357 выбранных годовых отчетов по 340 оба числа совпали с отдельными таблицами SEC по тому же accession и дате, округленной до ближайшего конца месяца. Длительность в таблице округлена до числа кварталов, точные даты периода и время приема получены из CompanyFacts и Submissions. Из 17 отчетов вне пяти табличных архивов 16 поданы в ноябре 2026, один подан в сентябре 2025. Например, Apple подала годовой 10-K 03.11.2026 с CFO 145,097 млрд USD и активами 404,548 млрд USD. Этот отчет входит в основной расчет по открытым API и отсутствует в наборе таблиц по октябрь. [Сверка 357 отчетов](fsds_comparison.json) · [10-K Apple](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm) · [Таблицы SEC](https://www.sec.gov/dera/data/financial-statement-data-sets.html)
 
+Для всех 17 отчетов вне таблиц обе суммы сверены с оригинальным iXBRL SEC. Проверены CIK, USD, точные даты периода CFO и дата активов, отсутствие сегментных измерений, знак и масштаб опубликованного числа. Итого обе суммы подтверждены для всех 357 выбранных отчетов. [Проверка 17 оригиналов](originals_comparison.json)
+
 Показатель относится к эмитенту в раскрытии. У WBD и KVUE есть годовой CFO/Assets на дату проверки, хотя их акции прекратили торги. Для общего счета остаются условия рыночного и исполнительного допуска. Ноябрьский сигнал и исходы стратегий здесь не рассчитывались
 
 Для повтора нужны зафиксированные `companyfacts.zip`, `submissions.zip` и пять табличных архивов из `.research_work/s03_2026_november_sec`. Их размеры, время сохранения и SHA-256 приведены в обеих квитанциях. В SEC массовые архивы обновляются, точный повтор читает сохраненные версии. [Описание массовых выгрузок SEC](https://www.sec.gov/search-filings/edgar-application-programming-interfaces#bulk-data)
@@ -49,4 +51,13 @@ gzip -dc research/s03_2026_public_window/fundamentals.json.gz | cmp - "$result_f
 python3.12 -B -m research.s03_2026_public_window.compare_fsds \
   "$capture_dir" research/s03_2026_public_window/fundamentals.json.gz \
   | cmp - research/s03_2026_public_window/fsds_comparison.json
+```
+
+Оригиналы 17 отчетов и квитанции сохранены в `.research_work/s03_2026_november_sec/annual_originals_sources.zip`, SHA-256 `607b369fd41d329c889e43eb030fd2741046a3b0e7b7b16d1a09b53e627da16b`
+
+```sh
+python3.12 -B -m research.s03_2026_public_window.compare_originals \
+  "$original_filings_dir" research/s03_2026_public_window/fundamentals.json.gz \
+  research/s03_2026_public_window/fsds_comparison.json \
+  | cmp - research/s03_2026_public_window/originals_comparison.json
 ```
