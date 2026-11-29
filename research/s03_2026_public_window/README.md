@@ -16,3 +16,17 @@
 python3.12 -B -m research.s03_2026_public_window.identity "$capture_dir" > "$result_file"
 gzip -dc research/s03_2026_public_window/identity.json.gz | cmp - "$result_file"
 ```
+
+## Состояние выпуска после сентябрьского среза
+
+В полном индексе четвертого квартала до 27.11 отобраны формы 25, 25-NSE, 15-12B, 15-12G, 8-K12B и их поправки по 366 CIK из состава. Найдены 15 документов по 12 CIK. Шесть документов по четырем CIK относятся в том числе к обыкновенному классу. Остальные девять касаются долговых или привилегированных бумаг. Например, форма Apple относится к Senior Notes. В одной из форм по Warner Bros. Discovery эмитент двух снятых выпусков облигаций - Discovery Global Holdings, а Warner Bros. Discovery выступает гарантом. Результат хранит названия классов, использованные для классификации. Формы 15-12G Warner Bros. Discovery и Kenvue охватывают и другие обязательства. [Полный индекс SEC](https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/master.idx) · [Проверенные классы](listing_events.json)
+
+Для GM и Hilton формы относятся к переносу котирования обыкновенных акций с NYSE на Nasdaq с сохранением CUSIP и тикера. В уведомлениях Nasdaq указаны 17.11 для GM и 05.11 для HLT. В сохраненных котировках Yahoo на 25 и 27.11 по обеим акциям указан Nasdaq. Для WBD и KVUE формы относятся к прекращению торгов после поглощений. По одной форме 25 нельзя различить эти случаи или определить класс бумаги по одному CIK. [GM в Nasdaq](https://www.nasdaqtrader.com/TraderNews.aspx?id=DTN2026-27) · [Hilton в Nasdaq](https://www.nasdaqtrader.com/TraderNews.aspx?id=DTN2026-24) · [Источники прекращения торгов WBD и KVUE](../s02_2026_public_window/november_preflight/README.md#дневные-цены-до-сигнала)
+
+Граница проверки - найденные формы в выбранном индексе. Для общей оценки непрерывности нужны также другие виды раскрытий и даты между концом архива и сигналом. Торговые статусы заявок и исполнение остаются отдельными условиями. Исходные формы, индекс и уведомления сохранены в `.research_work/s03_2026_november_sec/listing_event_sources.zip`, SHA-256 `6839618efff74a7e4a19bfda3ed26d24df45aa211d2ec143a0336a47e349af2e`
+
+```sh
+python3.12 -B -m research.s03_2026_public_window.listing_events \
+  "$listing_capture_dir" research/s03_2026_public_window/identity.json.gz \
+  | cmp - research/s03_2026_public_window/listing_events.json
+```
