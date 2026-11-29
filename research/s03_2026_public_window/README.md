@@ -30,3 +30,23 @@ python3.12 -B -m research.s03_2026_public_window.listing_events \
   "$listing_capture_dir" research/s03_2026_public_window/identity.json.gz \
   | cmp - research/s03_2026_public_window/listing_events.json
 ```
+
+## Годовой CFO/Assets до сигнала
+
+Годовой CFO/Assets восстановлен для 358 из 503 позиций SPY, включая 357 разных эмитентов. Числитель - годовой `NetCashProvidedByUsedInOperatingActivities` в USD, знаменатель - `Assets` в USD на конец того же периода. Оба значения относятся к одному CIK и одному 10-K или 10-K/A. Требуется период денежного потока от 330 до 400 дней и давность отчетной даты до 550 дней. Время приема проверено в SEC Submissions, доступность определяется с начала следующего календарного дня Нью-Йорка или после приема, если он произошел позже. [Построчный результат](fundamentals.json.gz) · [Правила основного выпуска](../stage_close/s03/README.md)
+
+Из 367 выпусков с найденным CIK у девяти нет точного показателя в сохраненных входах. У семи есть поле CFO от продолжающейся деятельности без точного тега общего CFO. У ExxonMobil Holdings и Honeywell Aerospace не найден годовой отчет нового CIK. У нового ExxonMobil квартальный CFO за девять месяцев составляет 57,910 млрд USD, а годовой 10-K за 2025 год подан прежним CIK. Эти значения не подставлялись. [10-Q нового ExxonMobil](https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm) · [10-K прежнего ExxonMobil](https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm)
+
+Из 357 выбранных годовых отчетов по 340 оба числа совпали с отдельными таблицами SEC по тому же accession и дате, округленной до ближайшего конца месяца. Длительность в таблице округлена до числа кварталов, точные даты периода и время приема получены из CompanyFacts и Submissions. Из 17 отчетов вне пяти табличных архивов 16 поданы в ноябре 2026, один подан в сентябре 2025. Например, Apple подала годовой 10-K 03.11.2026 с CFO 145,097 млрд USD и активами 404,548 млрд USD. Этот отчет входит в основной расчет по открытым API и отсутствует в наборе таблиц по октябрь. [Сверка 357 отчетов](fsds_comparison.json) · [10-K Apple](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm) · [Таблицы SEC](https://www.sec.gov/dera/data/financial-statement-data-sets.html)
+
+Показатель относится к эмитенту в раскрытии. У WBD и KVUE есть годовой CFO/Assets на дату проверки, хотя их акции прекратили торги. Для общего счета остаются условия рыночного и исполнительного допуска. Ноябрьский сигнал и исходы стратегий здесь не рассчитывались
+
+Для повтора нужны зафиксированные `companyfacts.zip`, `submissions.zip` и пять табличных архивов из `.research_work/s03_2026_november_sec`. Их размеры, время сохранения и SHA-256 приведены в обеих квитанциях. В SEC массовые архивы обновляются, точный повтор читает сохраненные версии. [Описание массовых выгрузок SEC](https://www.sec.gov/search-filings/edgar-application-programming-interfaces#bulk-data)
+
+```sh
+python3.12 -B -m research.s03_2026_public_window.fundamentals "$capture_dir" > "$result_file"
+gzip -dc research/s03_2026_public_window/fundamentals.json.gz | cmp - "$result_file"
+python3.12 -B -m research.s03_2026_public_window.compare_fsds \
+  "$capture_dir" research/s03_2026_public_window/fundamentals.json.gz \
+  | cmp - research/s03_2026_public_window/fsds_comparison.json
+```
