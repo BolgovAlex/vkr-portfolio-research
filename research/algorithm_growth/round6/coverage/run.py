@@ -167,7 +167,8 @@ def valuation_days(paths):
     return day_groups(zip(marks.date.dt.date, marks.security_id, strict=True))
 
 
-def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=None, identity=None):
+def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=None, identity=None,
+            observe_hold=None):
     counts = Counter(dict.fromkeys([
         'new_roster_missing_trade_state', 'new_roster_missing_execution_mark', 'new_roster_unresolved_execution_right',
         'new_roster_candidate_close_checks', 'new_roster_missing_daily_mark',
@@ -179,10 +180,13 @@ def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=No
     ], 0))
     active, ever_openable, examples = set(), set(), {}
     widths, switches = [], []
+    observed = None
     for day in sessions:
         if identity is not None:
             active = identity.apply_at_open(day, active)
             ever_openable = identity.apply_at_open(day, ever_openable)
+        if observe_hold is not None and day == observe_hold[0]:
+            observed = observe_hold[1] in ever_openable
         fresh = layer.marks.get(day, set())
         valued = fresh | valuation.get(day, set()) if valuation else fresh
         bad = layer.bad_rights.get(day, set())
@@ -237,7 +241,8 @@ def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=No
             'max_dated_candidates': max(widths, default=0), 'roster_changes': sum(switches),
             'distinct_potential_holdings': len(ever_openable), 'entry_support_complete': execution_complete,
             'optimistic_own_roster_support_complete': optimistic, 'conservative_inventory_support_complete': conservative,
-            'counts': dict(counts), 'first_failure_witnesses': examples}
+            'counts': dict(counts), 'first_failure_witnesses': examples,
+            **({'possible_hold_before_open': observed} if observe_hold is not None else {})}
 
 
 def disjoint(windows):
@@ -250,7 +255,7 @@ def disjoint(windows):
 
 
 def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False,
-        identity_path=None):
+        identity_path=None, observe_hold=None):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -298,7 +303,7 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
         stats = {
             's04': inspect(interval, nominations, base, releases, unique_gap_keys['s04']),
             'continuity_and_cash': inspect(interval, extended_nominations, extended, releases,
-                                           unique_gap_keys['continuity_and_cash'], valuation, identity),
+                                           unique_gap_keys['continuity_and_cash'], valuation, identity, observe_hold),
         }
         rows.append({'origin': str(sessions[i].date()), 'terminal': str(interval[-1]), 'layers': stats})
     evidence = {'origin_windows': len(rows),
