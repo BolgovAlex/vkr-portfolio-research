@@ -1,0 +1,251 @@
+{
+  "protocol": {
+    "path": "research/s08/independent_ledgers/protocol.json",
+    "sha256": "46672d742525bcbd03d4c9ec12c20c163823eeae0934c97d59359ca0d1fe8944",
+    "bytes": 1332
+  },
+  "scope": "Two nominal accounting controls with synthetic events on independent archived validation draws from the same frozen conditional law. Tail verification is separate and uses the original event-free scenario wealth.",
+  "inputs": [
+    {
+      "path": "data/long_history/market/sessions.csv",
+      "sha256": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+      "bytes": 1209536
+    },
+    {
+      "path": "research/stage_close/s02/local/eligibility.parquet",
+      "sha256": "1fc57553e36ce95507ab1fbab9ee794a45c7b94551e4984add90ac3c70e9c3ab",
+      "bytes": 827320
+    },
+    {
+      "path": ".research_work/long_history/prices/johnbrick_prices.parquet",
+      "sha256": "42c80e69b854c85d7133d32d9cd43836a64aa8de7c8b4738d62986220527040f",
+      "bytes": 235889476
+    },
+    {
+      "path": ".research_work/long_history/universe/source/johnbrick_no_trade_days.csv",
+      "sha256": "e6ce9efaeea91b3e3e8198a6a3b20bf56d217e82fe83c83b133fab27492de2f1",
+      "bytes": 203145
+    }
+  ],
+  "supporting_code": [
+    {
+      "path": "tools/s08/verify.py",
+      "sha256": "9be60ff3f73bab23eed86856d19376284c946205c37470da7c423cf9d4f7382b",
+      "bytes": 10856
+    },
+    {
+      "path": "tools/s08/verify_grid.py",
+      "sha256": "8eeebeb341876d3b523acd79d719eb425e450464dde60f595a0320e92f5cde2b",
+      "bytes": 4375
+    },
+    {
+      "path": "tools/s08/simulation.py",
+      "sha256": "197a8b41965a60a062662c3f3cc60115596bfbd28e80e1026b632c8fe497b324",
+      "bytes": 8357
+    },
+    {
+      "path": "tools/s08/replay_event_control.py",
+      "sha256": "1fb446a40ad574b5fea4ba386d841ddeeea2ec0adec8fd4433924c643a4cc00a",
+      "bytes": 3242
+    },
+    {
+      "path": "tools/s07/execution.py",
+      "sha256": "9ff48cd2c37d651078dc4319a47aaf3be9f5eba71a837b97b344ae39a0c2795b",
+      "bytes": 5742
+    },
+    {
+      "path": "integration/ledger_adapter.py",
+      "sha256": "036347840557e0681c8f7ce1240069e870382c79b08e026441be8f981d85f8ad",
+      "bytes": 10748
+    },
+    {
+      "path": "integration/corporate_events_i1.py",
+      "sha256": "4362b350527c289a0e21ae930a0f16f2b657d2d01be02c46c9583ec5dfb056c0",
+      "bytes": 43804
+    }
+  ],
+  "event_free_tail_verification": {
+    "status": "passed",
+    "phases": [
+      {
+        "phase": "pilot",
+        "distinct_seeds": [
+          80820,
+          80821
+        ],
+        "metric_checks": 270,
+        "n_total_paths": 256
+      },
+      {
+        "phase": "acceptance",
+        "distinct_seeds": [
+          80830,
+          80831
+        ],
+        "metric_checks": 270,
+        "n_total_paths": 768
+      }
+    ],
+    "code": {
+      "path": "tools/s08/verify_grid.py",
+      "sha256": "8eeebeb341876d3b523acd79d719eb425e450464dde60f595a0320e92f5cde2b",
+      "bytes": 4375
+    },
+    "reserved_outcomes_read": false
+  },
+  "nominal_controls": [
+    {
+      "phase": "pilot",
+      "validation_seed": 80821,
+      "path_index": 0,
+      "archive": {
+        "path": "runs/s08/pilot/paths_80821.npz",
+        "sha256": "a15516521db970600e3b265ee9896e8544cc54123a58b2577a277095100a923f",
+        "bytes": 593959
+      },
+      "source_blocks": [
+        35,
+        85,
+        116,
+        89,
+        48,
+        61,
+        81,
+        84,
+        41,
+        138,
+        226,
+        94
+      ],
+      "event_instrument": "CUSIP.086516101",
+      "decision_count": 12,
+      "daily_marks": 253,
+      "state_check_sessions": 15,
+      "event_cash": [
+        {
+          "session": 9,
+          "event": "split",
+          "shares_before": "74.947536724293",
+          "shares_after": "149.895073448586"
+        },
+        {
+          "session": 12,
+          "event": "accrual",
+          "claim_usd": "89.93704406915160",
+          "active_cash_usd": "22484.261017288195200"
+        },
+        {
+          "session": 16,
+          "event": "payment",
+          "claim_usd": "0",
+          "active_cash_usd": "22574.198061357346800"
+        }
+      ],
+      "max_abs_reconciled_state_error_usd": "8.75041139809858026092E-25",
+      "max_abs_independent_nav_error_usd": 0.0,
+      "max_abs_event_free_nav_error_usd": 2.0372681319713593e-10,
+      "nominal_terminal_nav_usd": 94538.15958685381,
+      "event_free_terminal_nav_usd": 94546.66602936907,
+      "nominal_nav_sha256": "1fa66b7ba7eb2b1f1ca1386c80b2768336f84eb66b491479ca1c99da51c03000",
+      "causality_daily_marks": 127,
+      "causality_decisions": 7,
+      "causality_unchanged_order_sessions": [
+        1,
+        22,
+        43,
+        64,
+        85,
+        106,
+        127
+      ],
+      "causality_submitted_orders": 46,
+      "causality_order_payload_sha256": "be0299c1c14720864d354b6564302fe0de8d14d07a907f85ad5409217f9c9d7f",
+      "future_shock_first_changed_close_session": 127,
+      "future_shock_changed_order_sessions": [
+        148,
+        169,
+        190,
+        211,
+        232
+      ],
+      "future_shocked_terminal_nav_usd": 84938.94288911816
+    },
+    {
+      "phase": "acceptance",
+      "validation_seed": 80831,
+      "path_index": 0,
+      "archive": {
+        "path": "runs/s08/acceptance/paths_80831.npz",
+        "sha256": "3533897c442e6602b7aa9ce8e8535ba833a33835a5fb31bb6230db0cabbb99cd",
+        "bytes": 1901299
+      },
+      "source_blocks": [
+        121,
+        73,
+        96,
+        230,
+        193,
+        220,
+        211,
+        156,
+        206,
+        50,
+        58,
+        13
+      ],
+      "event_instrument": "CUSIP.086516101",
+      "decision_count": 12,
+      "daily_marks": 253,
+      "state_check_sessions": 15,
+      "event_cash": [
+        {
+          "session": 9,
+          "event": "split",
+          "shares_before": "74.947536724293",
+          "shares_after": "149.895073448586"
+        },
+        {
+          "session": 12,
+          "event": "accrual",
+          "claim_usd": "89.93704406915160",
+          "active_cash_usd": "22484.261017288195200"
+        },
+        {
+          "session": 16,
+          "event": "payment",
+          "claim_usd": "0",
+          "active_cash_usd": "22574.198061357346800"
+        }
+      ],
+      "max_abs_reconciled_state_error_usd": "2.297146426343730558874E-24",
+      "max_abs_independent_nav_error_usd": 0.0,
+      "max_abs_event_free_nav_error_usd": 1.8917489796876907e-10,
+      "nominal_terminal_nav_usd": 85359.65941040555,
+      "event_free_terminal_nav_usd": 85367.32068191488,
+      "nominal_nav_sha256": "1acd1c616410c3b51eb1eb720b466194ddda5792166175416aa125084bb39851",
+      "causality_daily_marks": 127,
+      "causality_decisions": 7,
+      "causality_unchanged_order_sessions": [
+        1,
+        22,
+        43,
+        64,
+        85,
+        106,
+        127
+      ],
+      "causality_submitted_orders": 47,
+      "causality_order_payload_sha256": "be871a85f2b47c332d81ef89e0a3840e68230954e8d378e231916ecea120b8ac",
+      "future_shock_first_changed_close_session": 127,
+      "future_shock_changed_order_sessions": [
+        148,
+        169,
+        190,
+        211,
+        232
+      ],
+      "future_shocked_terminal_nav_usd": 76984.68477439194
+    }
+  ],
+  "reserved_outcomes_read": false
+}

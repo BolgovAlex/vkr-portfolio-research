@@ -1,0 +1,19 @@
+{
+  "source_revision": "0586ee33207a9e36b7b8d5a58ad798ee3ace36b6",
+  "phase": ["pilot", "acceptance"],
+  "path_selection": "Path index zero from each phase's frozen validation seed",
+  "draws": [
+    {"phase": "pilot", "validation_seed": 80821, "path_index": 0},
+    {"phase": "acceptance", "validation_seed": 80831, "path_index": 0}
+  ],
+  "policy_protocol": "research/s08/protocol.json",
+  "event_protocol": "research/s08/ledger_protocol.json",
+  "event_instrument": "First permanent key in lexicographic order among initial Kelly weights within 1e-12 of the maximum",
+  "event_replay_fraction": 0.75,
+  "cash_reconciliation_tolerance_usd": "1e-18",
+  "day_mark_float_tolerance_usd": 1e-8,
+  "paired_no_event_tolerance_usd": 0.05,
+  "future_mark_control": "Reuse the existing S08 ledger protocol's cutoff and shock on each event path; compare earlier NAV, decisions and submitted orders by session, instrument, signed quantity and fee rate; require a later NAV response",
+  "tail_replay": "Repeat the published order-statistic verifier on both full no-event grids without writing its original report",
+  "scope": "Two nominal accounting controls with synthetic events on independent archived validation draws from the same frozen conditional law. Tail verification is separate and uses the original event-free scenario wealth."
+}
