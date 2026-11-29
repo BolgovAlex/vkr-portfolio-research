@@ -19,6 +19,8 @@
 
 Дата PVH 19.03.2020 из исходной ленты расходится с раскрытием PVH о реестре 04.03.2020 и выплате 31.03.2020. Дополнительно 11 событий 2017–2019 сохраняют прежний статус. Годовые отчеты дают сумму, а для каждой записи еще нужны первичные даты. [10-K PVH](https://www.sec.gov/Archives/edgar/data/78239/000007823920000023/pvh10k2019.htm) · [Годовой отчет PVH за 2017](https://www.pvh.com/-/media/Files/pvh/investor-relations/PVH-Annual-Report-2017.pdf) · [Годовой отчет за 2020](https://www.pvh.com/-/media/Files/pvh/investor-relations/PVH-Annual-Report-2020.pdf)
 
+На 29.11.2026 открытая карточка дивидендов Nasdaq вернула для PVH HTTP 200 с пустой таблицей и пояснением, что история дивидендов для бумаг вне Nasdaq недоступна. Условия выплат 2017-2019 из этой карточки не получены. [Квитанция ответа](pvh_nasdaq_receipt.json) · [Запрос Nasdaq](https://api.nasdaq.com/api/quote/PVH/dividends?assetclass=stocks)
+
 ```sh
 python -m research.algorithm_growth.round6.issuer_cash_terms_followup.run --check
 ```
