@@ -38,11 +38,12 @@ def check_terms(terms_path=TERMS, *, additional_sessions=()):
     assert not table.duplicated(['date', 'legal_security_id']).any()
     assert table.pay_date.ge(table.record_date).all() and table.source_url.str.startswith('https://').all()
     assert table.date.isin(dates).all() and table.record_date.isin(dates).all() and table.date.lt(table.record_date).all()
-    raw = json.loads(NASDAQ.read_text())
     nasdaq_dates = {}
-    for row in raw['data']['dividends']['rows']:
-        day = datetime.strptime(row['exOrEffDate'], '%m/%d/%Y').date()
-        nasdaq_dates.setdefault(day, []).append(row)
+    if table.symbol.eq('AVGO').any():
+        raw = json.loads(NASDAQ.read_text())
+        for row in raw['data']['dividends']['rows']:
+            day = datetime.strptime(row['exOrEffDate'], '%m/%d/%Y').date()
+            nasdaq_dates.setdefault(day, []).append(row)
 
     moves = IdentityBridge.read(bridge.MOVES)
     for row in table.itertuples(index=False):
