@@ -243,7 +243,7 @@ def disjoint(windows):
     return chosen
 
 
-def run(repo, protocol, additional_terms=(), valuation_paths=()):
+def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -303,6 +303,9 @@ def run(repo, protocol, additional_terms=(), valuation_paths=()):
                 Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
     selected.extend(additional_terms)
     selected.extend(valuation_paths)
+    if include_missing_hold_marks:
+        evidence['missing_hold_marks'] = [(str(day), issue) for day, issue in
+                                          sorted(unique_gap_keys['continuity_and_cash']['possible_hold_missing_mark'])]
     return {'study': protocol['id'], **evidence, 'roster_inputs': widths,
             'continuity_counts_full_release': continuity_counts, 'cash_counts_full_release': extras,
             'source_sha256': {f.relative_to(repo).as_posix(): digest(f) for f in selected}, 'windows': rows}
