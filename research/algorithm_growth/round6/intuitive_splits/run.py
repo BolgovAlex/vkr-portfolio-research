@@ -2,7 +2,7 @@
 
 from argparse import ArgumentParser
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 import json
 from pathlib import Path
 
@@ -20,12 +20,12 @@ TERMS = HERE / 'terms.csv'
 ROOT = later.ROOT
 
 
-def arithmetic_witnesses(terms_path=TERMS):
+def arithmetic_witnesses(terms_path=TERMS, *, archive_path=None):
     bridge = later.followup.bridge
     events = pd.read_csv(terms_path, dtype=str).to_dict('records')
     days = tuple(pd.read_csv(native.SESSIONS, usecols=['session_date'], parse_dates=['session_date']).session_date.dt.date)
     native_marks, actions, *_ = native.load_inputs(False)
-    archive = pd.read_csv(bridge.dated.MARKS, dtype=str).to_dict('records')
+    archive = pd.read_csv(archive_path or bridge.dated.MARKS, dtype=str).to_dict('records')
     dated_marks = {(row['date'], row['security_id']): row for row in archive}
     witness = []
     for row in events:
@@ -48,7 +48,11 @@ def arithmetic_witnesses(terms_path=TERMS):
         book.apply(ledger.Split(event_id=f'split:{day}', when=moment, instrument_id=issue, ratio=ratio,
                                 evidence=ledger.Evidence(ledger.EvidenceStatus.VERIFIED, row['source_url'], moment)))
         assert book.state.positions[issue] == ratio
-        assert book.valuation().total == before
+        with localcontext() as context:
+            context.prec = 50  # Точность проводок и оценки Ledger
+            assert book.state.marks[issue].value == before / ratio
+            # Деление цены при дроблении 3:1 округляет последний разряд Decimal
+            assert before.next_minus() <= book.valuation().total <= before.next_plus()
         close = ledger.Moment(day, ledger.Phase.CLOSE)
         market_evidence = ledger.Evidence(ledger.EvidenceStatus.SYNTHETIC, 'archival nominal mark', close)
         new_mark = ledger.Price(following, ledger.PriceBasis.NOMINAL, market_evidence, observed_at=close)
