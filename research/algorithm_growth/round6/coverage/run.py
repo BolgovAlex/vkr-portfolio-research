@@ -273,7 +273,7 @@ def disjoint(windows):
 
 
 def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False,
-        identity_path=None, observe_hold=None, split_terms=None):
+        identity_path=None, observe_hold=None, split_terms=None, include_missing_trade_states=False):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -357,6 +357,10 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
     if include_missing_hold_marks:
         evidence['missing_hold_marks'] = [(str(day), issue) for day, issue in
                                           sorted(unique_gap_keys['continuity_and_cash']['possible_hold_missing_mark'])]
+    if include_missing_trade_states:
+        evidence['missing_off_roster_trade_states'] = [
+            (str(day), issue) for day, issue in sorted(unique_gap_keys['continuity_and_cash']['off_roster_missing_trade_state'])
+        ]
     return {'study': protocol['id'], **evidence, 'roster_inputs': widths,
             'continuity_counts_full_release': continuity_counts, 'cash_counts_full_release': extras,
             'source_sha256': {f.relative_to(repo).as_posix(): digest(f) for f in selected}, 'windows': rows}
