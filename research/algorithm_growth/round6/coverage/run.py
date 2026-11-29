@@ -124,7 +124,7 @@ class Layer:
     not_openable: dict
 
 
-def layer_of(marks, actions, buy, trade, halts):
+def layer_of(marks, actions, buy, trade, halts, identity=None):
     quotes = marks.nominal_close_candidate_usd
     quotes = quotes.loc[np.isfinite(quotes) & quotes.gt(0)]
     fresh = day_groups((stamp.date(), issue) for stamp, issue in quotes.index)
@@ -139,6 +139,9 @@ def layer_of(marks, actions, buy, trade, halts):
                 blocked[day].add(issue)
             if event.split_ratio != 1:
                 blocked[day].add(issue)
+    if identity is not None:
+        fresh, bad, blocked = (identity.day_sets(table) for table in (fresh, bad, blocked))
+        buy, trade, halts = (identity.keys(keys) for keys in (buy, trade, halts))
     return Layer(fresh, dict(bad), day_groups(buy - halts), day_groups(trade - halts), day_groups(halts), dict(blocked))
 
 
@@ -164,7 +167,7 @@ def valuation_days(paths):
     return day_groups(zip(marks.date.dt.date, marks.security_id, strict=True))
 
 
-def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=None):
+def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=None, identity=None):
     counts = Counter(dict.fromkeys([
         'new_roster_missing_trade_state', 'new_roster_missing_execution_mark', 'new_roster_unresolved_execution_right',
         'new_roster_candidate_close_checks', 'new_roster_missing_daily_mark',
@@ -177,6 +180,9 @@ def inspect(sessions, nominations, layer, releases, universal_gaps, valuation=No
     active, ever_openable, examples = set(), set(), {}
     widths, switches = [], []
     for day in sessions:
+        if identity is not None:
+            active = identity.apply_at_open(day, active)
+            ever_openable = identity.apply_at_open(day, ever_openable)
         fresh = layer.marks.get(day, set())
         valued = fresh | valuation.get(day, set()) if valuation else fresh
         bad = layer.bad_rights.get(day, set())
@@ -243,7 +249,8 @@ def disjoint(windows):
     return chosen
 
 
-def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False):
+def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False,
+        identity_path=None):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -265,8 +272,21 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
     base = layer_of(base_marks, actions, buy, trade, halts)
     expanded, continuity_counts = continuity.extend_positions(base_marks, actions, tape, halts, trade)
     extras = cash_supplement(repo, actions, additional_terms)
-    extended = layer_of(expanded, actions, buy, trade, halts)
+    identity = None
+    diagnostics = {}
+    extended_nominations = nominations
+    if identity_path is not None:
+        from research.algorithm_growth.round6.coverage.identity import IdentityBridge
+
+        identity = IdentityBridge.read(identity_path)
+        assert all(pd.Timestamp(move.first_session) in sessions for move in identity.moves)
+        diagnostics = identity.check_inputs(expanded, actions, nominations)
+        extended_nominations = identity.day_sets(nominations)
+    extended = layer_of(expanded, actions, buy, trade, halts, identity)
     valuation = valuation_days(valuation_paths)
+    if identity is not None:
+        assert valuation == identity.day_sets(valuation)
+
     unique_gap_keys = {'s04': defaultdict(set), 'continuity_and_cash': defaultdict(set)}
     rows, session_uses = [], Counter()
     for i in np.flatnonzero(calendar.is_month_end & calendar.session_date.ge(start)):
@@ -277,8 +297,8 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
         session_uses.update(interval)
         stats = {
             's04': inspect(interval, nominations, base, releases, unique_gap_keys['s04']),
-            'continuity_and_cash': inspect(interval, nominations, extended, releases,
-                                           unique_gap_keys['continuity_and_cash'], valuation),
+            'continuity_and_cash': inspect(interval, extended_nominations, extended, releases,
+                                           unique_gap_keys['continuity_and_cash'], valuation, identity),
         }
         rows.append({'origin': str(sessions[i].date()), 'terminal': str(interval[-1]), 'layers': stats})
     evidence = {'origin_windows': len(rows),
@@ -303,6 +323,9 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
                 Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
     selected.extend(additional_terms)
     selected.extend(valuation_paths)
+    if identity_path is not None:
+        selected.append(identity_path)
+        evidence['identity_transfers'] = diagnostics
     if include_missing_hold_marks:
         evidence['missing_hold_marks'] = [(str(day), issue) for day, issue in
                                           sorted(unique_gap_keys['continuity_and_cash']['possible_hold_missing_mark'])]
