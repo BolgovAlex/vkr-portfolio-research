@@ -136,6 +136,9 @@ class EvidenceStatus(str, Enum):
     UNCONFIRMED = "unconfirmed"
 
 
+SPLIT_CASH_IN_LIEU = "split_cash_in_lieu"
+
+
 class PriceBasis(str, Enum):
     NOMINAL = "nominal"
     NORMALIZED = "normalized"
@@ -297,6 +300,7 @@ class Split(Action):
     instrument_id: str
     ratio: Decimal
     trading_effective_date: date | None = None
+    fraction_claim_id: str | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -620,10 +624,28 @@ class Ledger:
             if ratio <= 0:
                 raise ValidationError("Split ratio must be positive")
             key = action.instrument_id
+            if action.fraction_claim_id is not None:
+                if self.unit_mode is not UnitMode.NOMINAL or self._fractional_nominal:
+                    raise UnsupportedConvention("Split cash-in-lieu requires whole nominal shares")
+                if (state.positions.get(key, D(0)) != state.sellable.get(key, D(0))
+                        or state.deferred_share_delivery.get(key)):
+                    raise UnavailableSale("Split cash-in-lieu requires fully delivered, sellable holdings")
+                self._new_claim_id(state, action.fraction_claim_id)
             state.price_valid_from[key] = action.when
             if self.unit_mode is UnitMode.NOMINAL:
                 state.positions[key] = state.positions.get(key, D(0)) * ratio
                 state.sellable[key] = state.sellable.get(key, D(0)) * ratio
+                if action.fraction_claim_id is not None:
+                    whole = state.positions[key].to_integral_value(rounding=ROUND_FLOOR)
+                    fraction = state.positions[key] - whole
+                    state.positions[key] = state.sellable[key] = whole
+                    if fraction:
+                        state.receivables[action.fraction_claim_id] = Claim(
+                            action.fraction_claim_id, SPLIT_CASH_IN_LIEU, None, None, key,
+                            fraction, action.event_id, action.evidence,
+                        )
+                    else:
+                        state.used_claim_ids.remove(action.fraction_claim_id)
                 if key in state.deferred_share_delivery:
                     state.deferred_share_delivery[key] = {
                         day: quantity * ratio for day, quantity in state.deferred_share_delivery[key].items()
@@ -666,6 +688,8 @@ class Ledger:
 
         elif isinstance(action, ConfirmClaim):
             claim = self._get_claim(state, action.claim_id)
+            if claim.kind == SPLIT_CASH_IN_LIEU:
+                raise ValidationError("Split cash-in-lieu requires confirmed cash credit")
             amount = D(action.amount)
             due = _date(action.pay_date) if action.pay_date is not None else None
             merger_claim = (claim.source_event_id, "mandatory_merger") in state.applied_stages

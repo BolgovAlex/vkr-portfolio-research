@@ -182,7 +182,7 @@ class TerminalLedger(B.Ledger):
 
     def _value_fraction(self, state, action):
         claim = self._get_claim(state, action.claim_id)
-        if claim.kind != 'cash_in_lieu' or claim.amount is not None or claim.pay_date is not None:
+        if claim.kind not in {'cash_in_lieu', B.SPLIT_CASH_IN_LIEU} or claim.amount is not None or claim.pay_date is not None:
             raise B.ValidationError('Valuation requires an unresolved fraction claim')
         if action.amount is None:
             amount = self._fraction_amount(claim.underlying_quantity, action.cash_per_share, action.rounding)
@@ -196,10 +196,18 @@ class TerminalLedger(B.Ledger):
 
     def _confirm_cash(self, state, action):
         claim = self._get_claim(state, action.claim_id)
-        if claim.kind not in {'cash_in_lieu', 'merger_cash', 'special_dividend'} or claim.pay_date is not None:
+        credit_kinds = {'cash_in_lieu', B.SPLIT_CASH_IN_LIEU, 'merger_cash', 'special_dividend'}
+        if claim.kind not in credit_kinds or claim.pay_date is not None:
             raise B.ValidationError('A single documented terminal cash receipt is required')
         if action.credit_date > action.when.day:
             raise B.TimeOrderError('Cash receipt cannot be confirmed before credit date')
+        if claim.kind == B.SPLIT_CASH_IN_LIEU:
+            origin = next(entry for entry in self._journal
+                          if entry.stage == 'split' and entry.event_id == claim.source_event_id)
+            if action.credit_date < origin.when.day:
+                raise B.TimeOrderError('Split cash credit cannot precede the split posting')
+            if action.evidence.available_at is not None and action.credit_date > action.evidence.available_at.day:
+                raise B.TimeOrderError('Split cash evidence predates the claimed credit date')
         credited = B.D(action.credited_amount)
         if credited < 0:
             raise B.ValidationError('Receipt must be nonnegative')
