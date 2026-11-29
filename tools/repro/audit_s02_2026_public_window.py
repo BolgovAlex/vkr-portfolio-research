@@ -119,7 +119,10 @@ def load_positions(raw_dir, temp, parser, last_signal):
 
 
 def calendar():
-    schedule = xcals.get_calendar("XNYS").schedule.loc["2024-01-01":END].copy()
+    month_end = END + pd.offsets.MonthEnd(0)
+    exchange_schedule = xcals.get_calendar("XNYS").schedule.loc["2024-01-01":month_end]
+    schedule = exchange_schedule.loc[:END].copy()
+    assert schedule.index[-1] == END
     utc_days = schedule.index.strftime("%Y-%m-%d")
     schedule["daily_bar_available_at_utc"] = pd.to_datetime(utc_days + "T22:00:00Z", utc=True)
     schedule["signal_at_utc"] = pd.to_datetime(utc_days + "T23:00:00Z", utc=True)
@@ -131,9 +134,9 @@ def calendar():
     for field in ("signal_at_utc", "daily_bar_available_at_utc"):
         assert (schedule.loc[controls.date, field].to_numpy()
                 == pd.to_datetime(controls[field], utc=True, format="mixed").to_numpy()).all()
-    ends = schedule.loc["2026"].groupby(schedule.loc["2026"].index.to_period("M")).tail(1)
-    assert ends.index[-1] == END
-    return schedule, ends.index[:-1]
+    year = exchange_schedule.loc["2026"]
+    month_ends = year.groupby(year.index.to_period("M")).tail(1).index
+    return schedule, month_ends[month_ends <= END]
 
 
 def dated_proxies():
@@ -193,7 +196,8 @@ def run(raw_dir):
                 "prefix_replay_agrees": True, "status_counts": dict(sorted(counts.items())),
                 "records": clean_records(rows),
             })
-    return {"through": END.date().isoformat(), "partial_month": "2026-11",
+    partial_month = None if END in signals else END.strftime("%Y-%m")
+    return {"through": END.date().isoformat(), "partial_month": partial_month,
             "project_inputs_sha256": hashes, "official_inputs_sha256": FRESH,
             "published_reports": sources, "signals": months}
 
