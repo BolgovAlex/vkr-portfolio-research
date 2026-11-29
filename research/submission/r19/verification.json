@@ -1,0 +1,164 @@
+{
+  "archive": {
+    "name": "VKR_REVIEW_2026-11-29_R19.zip",
+    "bytes": 152970088,
+    "files": 1063,
+    "sha256": "25e4ef169e12504f7bb8df1d004ce673fc3f1ff290e902a4b4d2bb3e851b7389"
+  },
+  "owner_frozen_inputs_archive": {
+    "name": "VKR_R19_FROZEN_INPUTS_2026-11-29.zip",
+    "bytes": 17067,
+    "files": 3,
+    "sha256": "0bfb7e5c4118eb3348ab3a0c6939c18ef4c97751b6992e17f9f0f34448e702b2"
+  },
+  "base_archive": {
+    "name": "VKR_REVIEW_2026-11-29_R18.zip",
+    "bytes": 120293564,
+    "files": 988,
+    "sha256": "922476538d133d39faa79e2fad630d5825de9d932b1b11d8e617581c7d1cd2f3"
+  },
+  "source_revision": "65f8e203917c66a68ee231c3af6f638132f44ff8",
+  "source_git_blobs_confirmed": 61,
+  "byte_identical_builds": 2,
+  "independent_build_identical": true,
+  "clean_unpack": {
+    "python": "3.12.14",
+    "pandas": {
+      "s09_and_cboe": "2.2.3",
+      "s02_and_s03": "2.3.3"
+    },
+    "archive_checksums_verified": 1062,
+    "r19_local_links_verified": 70,
+    "base_payload_files_unchanged": 984,
+    "base_navigation_documents_extended": 3,
+    "owner_frozen_files_excluded_from_r19": 3,
+    "owner_frozen_files_match_manifest": true,
+    "network_policy": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)"
+    ],
+    "network_denial_probe": "EPERM",
+    "pythonpath": "",
+    "source_checkout_in_import_paths": false,
+    "replays": {
+      "s09_and_cboe": {
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-p",
+          "(version 1) (allow default) (deny network*)",
+          "/private/tmp/vkr-r16-clean-env/bin/python",
+          "-B",
+          "checks/r19_build/package.py",
+          "verify",
+          "--replay-s09",
+          "--frozen-inputs",
+          "/private/tmp/vkr-r19-frozen-local",
+          "--cboe-raw",
+          "/private/tmp/vkr-r19-cboe-raw"
+        ],
+        "exit_code": 0,
+        "module_exit_codes": {
+          "research.algorithm_growth.round6.hsic_nominal_scale.run": 0,
+          "research.algorithm_growth.round6.apa_march_mark.run": 0,
+          "research.completion.s01_cboe_bzx_halts.audit": 0
+        }
+      },
+      "s02_and_s03": {
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-p",
+          "(version 1) (allow default) (deny network*)",
+          "/private/tmp/vkr-r19-early-env/bin/python",
+          "-B",
+          "checks/r19_build/package.py",
+          "replay-early",
+          "--inputs",
+          "/private/tmp/vkr-s02-early-replay.J3HAWB/inputs",
+          "--audit-output",
+          "/private/tmp/vkr-s02-early-replay.J3HAWB/output",
+          "--quotes",
+          "/private/tmp/vkr-r19-yahoo-raw",
+          "--frozen-inputs",
+          "/private/tmp/vkr-r19-frozen-local"
+        ],
+        "exit_code": 0,
+        "module_exit_codes": {
+          "tools.repro.s02_yahoo_historical_symbols": 0,
+          "tools.data_foundation.early_yahoo_market_features": 0
+        }
+      }
+    },
+    "predecessor_replays": {
+      "tools.repro.s02_kibot_daily_expansion": {
+        "exit_code": 0,
+        "arguments": [
+          "--inputs",
+          "/private/tmp/vkr-s02-early-replay.J3HAWB/inputs",
+          "--audit-output",
+          "/private/tmp/vkr-s02-early-replay.J3HAWB/output",
+          "--quotes",
+          "/private/tmp/vkr-r19-kibot-nominal",
+          "--check"
+        ]
+      },
+      "tools.data_foundation.early_verified_market_features": {
+        "exit_code": 0,
+        "arguments": [
+          "--kibot-nominal",
+          "/private/tmp/vkr-r19-kibot-nominal",
+          "--kibot-adjusted",
+          "/private/tmp/vkr-r19-kibot-adjusted",
+          "--yahoo",
+          "/private/tmp/vkr-r19-yahoo-1996",
+          "--crsp",
+          "/private/tmp/vkr-s02-early-replay.J3HAWB/inputs/crsp-kaggle-meliodaz.zip",
+          "--check"
+        ]
+      }
+    },
+    "missing_frozen_inputs_cli_exit_code": 2,
+    "modified_frozen_snapshot_rejected_before_copy": true
+  },
+  "results": {
+    "S01": {
+      "archive_rows": 1590,
+      "archive_unique_rows": 896,
+      "boundary_dates": 49,
+      "boundary_dates_with_any_notice": 19,
+      "boundary_dates_with_cboe_notice": 0
+    },
+    "S02": {
+      "months": 120,
+      "admitted_months_before": 54,
+      "admitted_months_after": 87,
+      "confirmed_new_pairs": 885
+    },
+    "S03": {
+      "recomputed_pairs": 885,
+      "coverage_denominator": {
+        "months": 120,
+        "member_rows": 60000
+      },
+      "net_gains": {
+        "atr_14_pct": 640,
+        "momentum_252": 284,
+        "intraday_range_21_mean": 197,
+        "relative_volume_20": 281
+      }
+    },
+    "S09": {
+      "windows": 46,
+      "hsic_marks_added": 53,
+      "hsic_conditional_marks": 52,
+      "missing_hold_marks_chain": [
+        72,
+        19,
+        18
+      ],
+      "missing_exit_trade_states": 668,
+      "complete_windows": 0,
+      "added_execution_keys": 0
+    }
+  }
+}
