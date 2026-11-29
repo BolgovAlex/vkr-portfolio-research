@@ -305,7 +305,7 @@ def disjoint(windows):
 
 def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing_hold_marks=False,
         identity_path=None, observe_hold=None, split_terms=None, include_missing_trade_states=False,
-        include_all_gap_keys=False, rejected_cash_flags=()):
+        include_all_gap_keys=False, rejected_cash_flags=(), window_gap_kinds=()):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -349,6 +349,7 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
         assert valuation == identity.day_sets(valuation)
 
     unique_gap_keys = {'s04': defaultdict(set), 'continuity_and_cash': defaultdict(set)}
+    combined_gaps = unique_gap_keys['continuity_and_cash']
     rows, session_uses = [], Counter()
     for i in np.flatnonzero(calendar.is_month_end & calendar.session_date.ge(start)):
         if i + horizon >= len(sessions):
@@ -356,12 +357,24 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
         interval = sessions[i + 1:i + 1 + horizon].date.tolist()
         assert len(interval) == horizon and interval[0] in nominations
         session_uses.update(interval)
+        window_gaps = defaultdict(set) if window_gap_kinds else combined_gaps
         stats = {
             's04': inspect(interval, nominations, base, releases, unique_gap_keys['s04']),
             'continuity_and_cash': inspect(interval, extended_nominations, extended, releases,
-                                           unique_gap_keys['continuity_and_cash'], valuation, identity, observe_hold),
+                                           window_gaps, valuation, identity, observe_hold),
         }
-        rows.append({'origin': str(sessions[i].date()), 'terminal': str(interval[-1]), 'layers': stats})
+        row = {'origin': str(sessions[i].date()), 'terminal': str(interval[-1]), 'layers': stats}
+        if window_gap_kinds:
+            for kind, keys in window_gaps.items():
+                combined_gaps[kind].update(keys)
+            counts = stats['continuity_and_cash']['counts']
+            if not all(kind in counts for kind in window_gap_kinds):
+                raise ValueError('Unknown per-window gap kind')
+            row['continuity_and_cash_gap_keys'] = {
+                kind: [(str(day), issue) for day, issue in sorted(window_gaps[kind])]
+                for kind in window_gap_kinds
+            }
+        rows.append(row)
     evidence = {'origin_windows': len(rows),
                 'maximum_disjoint_return_windows': disjoint([(x['origin'], x['terminal']) for x in rows]),
                 'session_overlap': {'unique_return_sessions': len(session_uses),

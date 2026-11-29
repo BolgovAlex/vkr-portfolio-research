@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from research.algorithm_growth.round6.published_exit_auction import broad_bridge as bridge
+from research.algorithm_growth.round6.published_exit_auction import nonmember_identity
 
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +25,8 @@ HALT_SHA256 = '7fcc5e794e5414fb38828ebb443b5894d6d76ffae5755f28acb0b22c90d50d4a'
 HALT_COLUMNS = ['Halt Date', 'Halt Time', 'Symbol', 'Name', 'Exchange', 'Reason',
                 'Resume Date', 'NYSE Resume Time']
 SUCCESSIONS = (HERE.parent / 'aon_continuity/move.csv', HERE.parent / 'apa_identity/moves.csv')
+STATUS_GAP = 'off_roster_missing_trade_state'
+RIGHT_GAP = 'possible_hold_unresolved_right'
 
 
 def dated_successors(gaps, selected):
@@ -77,7 +80,31 @@ def halt_overlap(path, gaps, symbols):
     }
 
 
-def audit(wrds, raw_13f, raw_crossstats, raw_halts):
+def exact_window_gaps(windows, observed):
+    counts, shortages = [], {}
+    for window in windows:
+        layer = window['layers']['continuity_and_cash']
+        if not layer['entry_support_complete']:
+            continue
+        keys = window['continuity_and_cash_gap_keys']
+        statuses = set(map(tuple, keys[STATUS_GAP]))
+        rights = keys[RIGHT_GAP]
+        if len(statuses) != layer['counts'][STATUS_GAP] or len(rights) != layer['counts'][RIGHT_GAP]:
+            raise ValueError('Per-window keys and audit counts disagree')
+        remaining = statuses - observed
+        origin = window['origin']
+        counts.append({'origin': origin, 'terminal': window['terminal'],
+                       'strict_status_gaps': len(statuses),
+                       'observed_positive_volume_on_those_keys': len(statuses & observed),
+                       'status_gaps_even_if_volumes_prove_status': len(remaining),
+                       'unresolved_holding_rights': len(rights)})
+        shortages[origin] = {'strict_status_gap_keys': sorted(statuses),
+                             'status_gap_keys_even_if_volumes_prove_status': sorted(remaining),
+                             'unresolved_holding_right_keys': rights}
+    return counts, shortages
+
+
+def audit(wrds, raw_13f, raw_crossstats, raw_halts, raw_listed):
     run, hsic = bridge.run, bridge.hsic
     broad_path = HERE / 'broad_bridge.json'
     early = json.loads(broad_path.read_text())
@@ -86,7 +113,7 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts):
 
     protocol, inputs = hsic.coverage_inputs()
     inputs['split_terms'] += (hsic.TERMS,)
-    snapshot = hsic.COVERAGE.run(hsic.ROOT, protocol, **inputs)
+    snapshot = hsic.COVERAGE.run(hsic.ROOT, protocol, **inputs, window_gap_kinds=(STATUS_GAP, RIGHT_GAP))
     gaps = set(map(tuple, snapshot['missing_off_roster_trade_states']))
     late = {key for key in gaps if key[0] > run.END}
     if len(gaps) != early['unresolved_statuses'] or len(gaps - late) != early['study_date_range_statuses']:
@@ -99,6 +126,9 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts):
     positions, sec = bridge.read_brackets(raw_13f, cusips, filings, dict.fromkeys(QUARTERS, 'infotable.xml'))
     confirmed = bridge.bracketed_matches(mapped, positions)
     confirmed_successors = bridge.bracketed_matches(successors, positions)
+    portfolios, xel_range = nonmember_identity.read_sources(raw_listed)
+    listed = nonmember_identity.match(selected, mapped, portfolios, xel_range)
+    confirmed_listed = bridge.bracketed_matches(listed, positions)
 
     targets = {day for day, _ in late}
     receipts = [r for r in json.loads(bridge.NASDAQ_MANIFEST.read_text()) if r['date'] in targets]
@@ -106,7 +136,7 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts):
         raise ValueError('Nasdaq receipt missing or duplicated for an exit session')
     crosses, _ = bridge.reports_from_raw(raw_crossstats, receipts)
     rows = []
-    for row in sorted((*confirmed.values(), *confirmed_successors.values()),
+    for row in sorted((*confirmed.values(), *confirmed_successors.values(), *confirmed_listed.values()),
                       key=lambda item: (item['date'], item['symbol'])):
         day, symbol = row['date'], row['symbol']
         cross = crosses[day].get(symbol)
@@ -128,23 +158,36 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts):
     if not observed <= gaps:
         raise ValueError('Observed volume outside the frozen S09 gap population')
     bounds = bridge.exits.state_gap_lower_bounds(snapshot['windows'], observed)
+    by_window, shortages = exact_window_gaps(snapshot['windows'], observed)
+    if bounds.keys() != shortages.keys() or any(
+            row['status_gaps_even_if_volumes_prove_status'] < bounds[row['origin']] for row in by_window):
+        raise ValueError('Exact gap counts disagree with relaxed lower bounds')
+    strict_first = min(by_window, key=lambda r: (r['strict_status_gaps'], r['origin']))
+    conditional_first = min(by_window, key=lambda r: (r['status_gaps_even_if_volumes_prove_status'], r['origin']))
     return {
         'scope': 'retrospective_exchange_observations_no_trading_state_or_fills_updated',
         'source_13f': sec,
         'reference_sha256': {path.relative_to(hsic.ROOT).as_posix(): run.digest(path) for path in
-                             (bridge.ADMISSIONS, broad_path, narrow_path, bridge.NASDAQ_MANIFEST, *SUCCESSIONS)},
+                             (bridge.ADMISSIONS, broad_path, narrow_path, bridge.NASDAQ_MANIFEST,
+                              nonmember_identity.SOURCES, *SUCCESSIONS)},
         'wrds_sha256': run.digest(wrds),
         'unresolved_statuses': len(gaps), 'later_unresolved_statuses': len(late), 'later_dates': len(targets),
         'prior_signal_matches': len(selected), 'dated_wrds_matches': len(mapped),
         'bracketed_13f_wrds_matches': len(confirmed), 'successor_symbol_matches': len(successors),
         'bracketed_13f_successor_matches': len(confirmed_successors),
+        'bracketed_13f_matches_without_wrds': len(confirmed_listed),
         'positive_later_nasdaq_matches': len(positive),
         'positive_later_nasdaq_matches_from_successions': sum('succession_source' in r for r in rows),
+        'positive_later_nasdaq_matches_without_wrds': sum('listed_identity_source' in r for r in rows),
         'prior_narrow_later_nasdaq_matches': len({key for key in narrow if key in late}),
         'shared_later_narrow_matches': len(positive.keys() & narrow.keys()),
         'unique_positive_volume_keys_all_years': len(observed),
         'remaining_if_all_positive_volumes_resolve_status': len(gaps - observed),
-        'min_remaining_in_entry_supported_windows': min(bounds.values()), 'entry_supported_windows': len(bounds),
+        'min_remaining_in_entry_supported_windows': conditional_first['status_gaps_even_if_volumes_prove_status'],
+        'min_relaxed_date_only_remaining': min(bounds.values()), 'entry_supported_windows': len(by_window),
+        'entry_supported_gap_counts_by_window': by_window,
+        'fewest_strict_status_gaps_window': {**strict_first, **shortages[strict_first['origin']]},
+        'fewest_conditional_status_gaps_window': {**conditional_first, **shortages[conditional_first['origin']]},
         'strict_policy_windows': snapshot['counts_by_layers']['continuity_and_cash'][
             'conservative_inventory_support_complete'],
         'nyse_halt_archive': halt_overlap(raw_halts, late, {**selected, **successors}),
@@ -154,13 +197,13 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    for name in ('wrds', 'raw-13f', 'raw-crossstats', 'raw-halts'):
+    for name in ('wrds', 'raw-13f', 'raw-crossstats', 'raw-halts', 'raw-listed'):
         parser.add_argument(f'--{name}', required=True, type=Path)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--check', action='store_true')
     modes.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    data = audit(args.wrds, args.raw_13f, args.raw_crossstats, args.raw_halts)
+    data = audit(args.wrds, args.raw_13f, args.raw_crossstats, args.raw_halts, args.raw_listed)
     payload = json.dumps(data, indent=2, ensure_ascii=False) + '\n'
     output = HERE / 'late_crossstats.json'
     if args.check:
