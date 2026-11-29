@@ -1,0 +1,344 @@
+{
+  "protocol": {
+    "cutoff_signal": "2018-03-29",
+    "cutoff_utc": "2018-03-29T23:00:00+00:00",
+    "challenge_last_session": "2018-06-05",
+    "price_session": "2018-04-02",
+    "price_security": "CUSIP.00287Y109",
+    "price_ticker": "ABBV",
+    "price_multiplier": "1.20",
+    "removed_membership_signal": "2018-05-31",
+    "removed_membership_security": "CUSIP.009158106",
+    "synthetic_cash_ex_date": "2018-04-12",
+    "cash_security": "CUSIP.00287Y109",
+    "synthetic_cash_per_share_increment_usd": "0.10",
+    "cash_pay_date": "2018-05-15",
+    "reference_archive_sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd"
+  },
+  "baseline_common_months": 24,
+  "baseline_common_marks": 503,
+  "baseline_methods_exact": [
+    "cash",
+    "equal",
+    "kelly",
+    "markowitz",
+    "markowitz_quarterly"
+  ],
+  "input_mutations": {
+    "removed_s02_membership": {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "signal": "2018-05-31",
+      "security_id": "CUSIP.009158106",
+      "ticker": "APD",
+      "available_at_utc": "2018-05-30T04:00:00+00:00"
+    },
+    "released_adjusted_close": {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "session": "2018-04-02",
+      "ticker": "ABBV",
+      "available_at_utc": "2018-04-02T22:00:00+00:00",
+      "before_usd": "63.52819720888979",
+      "after_usd": "76.2338366506677480"
+    },
+    "nominal_close": {
+      "before_usd": "91.46",
+      "after_usd": "109.7520"
+    },
+    "dividend_per_share": {
+      "before_usd": "0.96",
+      "after_usd": "1.06"
+    }
+  },
+  "same_design_by_signal": {
+    "2017-03-31": {
+      "eligible": 241,
+      "roster_sha256": "384ef373736fe9f175b2184ef1b003b35742823c400fbf354c8dd952c0c1cb7f",
+      "window_sha256": "3025ef492beaf9244f39f1906fde3312838332fd2c59365fdbbc009e5dd1dee6",
+      "block_law_sha256": "b04975361bf024a02b20017d9f38853cc497f6d8c6ef3157d71bbc580483a530",
+      "covariance_sha256": "c4879d2ca65d745c70f342ee56d393db0dc584cf1bfbaf9f0df6179208a29183",
+      "targets_sha256": {
+        "equal": "ef816c621d5b9aa8fa66ad2cbc78ce27584ac262902e50d119578f6682350d74",
+        "cash": "59f4c13183ac051510c1eea1127c45540085a860875b07d4987d64ddbf46acbe",
+        "markowitz": "009b0543a81ff158ebb2c055b8619258a0f2b511c95175f59d30ef6cfcaf2eb7",
+        "kelly": "478da297a64973722e2481bcaffe6a206fe18c855d08a149a652aeccfdf64e03"
+      },
+      "selection_draws_sha256": "40c4b2781e86384a1fc891a5a1aaeb41b32307a09f2276fc3709f82800a7e0a0"
+    },
+    "2017-04-28": {
+      "eligible": 240,
+      "roster_sha256": "4fd03a491de8153345de4ad6b16669a4169da94931ddd6b9939a636727d28b7f",
+      "window_sha256": "e39c6067b21ddf021582d272f4f7c3fbe6b70fd321855adfd3c5b1f43aa4e025",
+      "block_law_sha256": "59547eaa5e6653faf48bee12334426ea66c4e779e3c5b0ec1a3b88360900494b",
+      "covariance_sha256": "f4b98e79c9dd641ce346d95b6c75f21e45505505aa66bf51187a6815832c2d04",
+      "targets_sha256": {
+        "equal": "2960c7d2df982efdc600df377f67a785e5fd3c7d3d1394f1ed422351437e2968",
+        "cash": "155e437b946ac82ae591ff382b8d19efda9397b2282672dbabd91ec31ce8a651",
+        "markowitz": "68cf1aedcf3385896b4dce8173eb5e7bfe50b2c25aa898173736393203c732a8",
+        "kelly": "cd3a9957d5b5734ee0214fe5d29fd8d954a8a988f7af5e9f19463a6e83aaabc4"
+      },
+      "selection_draws_sha256": "cf9739a88a70eb96358614bf4d86e1e1f8ccf612df5202269dde8800d8d2450e"
+    },
+    "2017-05-31": {
+      "eligible": 239,
+      "roster_sha256": "ea7a3b26b70f5041375a281ad9dd7e9c9556fe53e426ce9cac72f7a45cdc7222",
+      "window_sha256": "b9034164514d879202625c0927c63c8445606389c59c2583735f35e7745181f6",
+      "block_law_sha256": "24b2b1c99b0951d33a7647da8c57f906ce380702d04ae3baf2490dbe9752aa93",
+      "covariance_sha256": "c6016ab37b8988db6c84f133c51b311c01314525bb7265110989f1c840e45b45",
+      "targets_sha256": {
+        "equal": "769443c1880a57943e36a021d20594fead2caa79454b4bbbc39b465d554bd0c2",
+        "cash": "ece032a357c722fa7c6668d9c340622242ffd32e52ee96cb3179f6c24b07e550",
+        "markowitz": "bec47ba48570cd97e1bb464fc79e10e519bd7d9f4845fe9219d9f9e52d0a7ed5",
+        "kelly": "80b5d766ea424c21e747117ed75fd4a57d83c32bd269dace4cac97e7b3ca15d9"
+      },
+      "selection_draws_sha256": "e11a86912b197482d1b03cbe5e93d7d812d685ecb87519aa4ba8d7790f559f30"
+    },
+    "2017-06-30": {
+      "eligible": 239,
+      "roster_sha256": "ea7a3b26b70f5041375a281ad9dd7e9c9556fe53e426ce9cac72f7a45cdc7222",
+      "window_sha256": "66e136ffccf0c7f2f6f3d4c93e5c58676c14f8e4cad492bbbbab0425431606d4",
+      "block_law_sha256": "f4791840665dd00ad547686e3925be05ae14ec255d33bc3d6d7da2f5496ba839",
+      "covariance_sha256": "106c9bd9716c434468a8986197f195a03fe45731b75799d698907ea58d7555bb",
+      "targets_sha256": {
+        "equal": "769443c1880a57943e36a021d20594fead2caa79454b4bbbc39b465d554bd0c2",
+        "cash": "ece032a357c722fa7c6668d9c340622242ffd32e52ee96cb3179f6c24b07e550",
+        "markowitz": "33140b27e4f32fb5e206bd617a40a9a4ec02c51c0d36f77f94a2973ab3ba5244",
+        "kelly": "fd36a0784cd557c0d0cd4e1bdf632f43a7926922fc425273f74b0b6f1bbb4541"
+      },
+      "selection_draws_sha256": "2184ac5a89bfb21b50b48e850ac8603823528609bc599bd535dbfd8f59bf2baa"
+    },
+    "2017-07-31": {
+      "eligible": 239,
+      "roster_sha256": "ea7a3b26b70f5041375a281ad9dd7e9c9556fe53e426ce9cac72f7a45cdc7222",
+      "window_sha256": "d00d172831ef8fd7a05c7937448034c3022839be14ef519aefb51ac70751f388",
+      "block_law_sha256": "5cc89fcad2b1c20fd4c005b86d7f912f29b669125072bdc1dab6e3bb733a7c90",
+      "covariance_sha256": "1766679124fa4c8624f0b6edac1af37215d26763d87d8c40a810aaaa8fae7600",
+      "targets_sha256": {
+        "equal": "769443c1880a57943e36a021d20594fead2caa79454b4bbbc39b465d554bd0c2",
+        "cash": "ece032a357c722fa7c6668d9c340622242ffd32e52ee96cb3179f6c24b07e550",
+        "markowitz": "39590a85d435473d65ce4e6f1500c4af0ffc608bb2945e12089aadc34c62ad5a",
+        "kelly": "9fa09e0330e5896e831a182aadafadfc636dbaf91185e8a2d18347a1fe6d8551"
+      },
+      "selection_draws_sha256": "43682583e251714c4f2197550d69bf53531d9c1b2f8272412441bf97250ceadb"
+    },
+    "2017-08-31": {
+      "eligible": 240,
+      "roster_sha256": "21c05a2d403091a3351b5bac18835e716bea1919802e9865929f0ca33143a2c9",
+      "window_sha256": "cd92bbb930597b848b58edce5e0471d083ed0591ab84647fd50e92c8165764ef",
+      "block_law_sha256": "bcb786c388a1b257b60460a04ab439d632b02f2799d7f3938cb1dc9c6f2b6ccb",
+      "covariance_sha256": "f47f8b5651f2189e91a3398a5dc9861c8f4960281562f96028cf4876472a5987",
+      "targets_sha256": {
+        "equal": "2960c7d2df982efdc600df377f67a785e5fd3c7d3d1394f1ed422351437e2968",
+        "cash": "155e437b946ac82ae591ff382b8d19efda9397b2282672dbabd91ec31ce8a651",
+        "markowitz": "b1b05108cd6792e98850954e0a57c591baf4abf951f402addded16ae68925f94",
+        "kelly": "acd187e4c0bb62e619af04b5620d7411f4b0b941c07e988a22493ef8b0777149"
+      },
+      "selection_draws_sha256": "2eccbe2fdfcc9f636139f70280b047819d0888252f9ae23f2b048a115a7ef740"
+    },
+    "2017-09-29": {
+      "eligible": 239,
+      "roster_sha256": "cb96e14044b289afebf536260ecb96f0c0c4f759f64166f7b6ccaa998e3f4d81",
+      "window_sha256": "075fe4b754a6058f557ba19b66b2c380d05b3fbb31ae4ac64771e7c5c89d4249",
+      "block_law_sha256": "44365f9f6d713b29fb6f140e0f3d2059d315e9fd65d86733bd212b5544e5ef8a",
+      "covariance_sha256": "67939b1a5e2d8bec89c37a008f4a1b4fbe189caaaa63c3faf07095a3ebb20433",
+      "targets_sha256": {
+        "equal": "769443c1880a57943e36a021d20594fead2caa79454b4bbbc39b465d554bd0c2",
+        "cash": "ece032a357c722fa7c6668d9c340622242ffd32e52ee96cb3179f6c24b07e550",
+        "markowitz": "0807cdff449430962be0e3eabfda98b78878da5b9e315b124b1bde8671955540",
+        "kelly": "2d58e504f8477311eea25cb6e2165a996616842bde7c718f6e8cf2070e0e5e4b"
+      },
+      "selection_draws_sha256": "5adb52c9f0edae0a7b83b0d5b28da70434b9d15cfd647afd41585e684ccde28a"
+    },
+    "2017-10-31": {
+      "eligible": 251,
+      "roster_sha256": "6e31787134827ee78db10e14a66b6d600da315ff8ce89f4db2e74cf0d24287ba",
+      "window_sha256": "febc800d292851170f78703b7f9a2a561e0956de75682245201f10fa36630ba3",
+      "block_law_sha256": "6a96105b42209e923221f579e0e0b739b78ebe47a144d56f69c609838957948b",
+      "covariance_sha256": "351baa79528e775ff6f71d519e061dc18b08d2fa155883311264cbcd00bbc0d5",
+      "targets_sha256": {
+        "equal": "ba6762df7fee9dc066c3f7c61ad68bc7a7f09ac837e70be27bf9f4e8e3fb3003",
+        "cash": "e991c0a37471f8f9fe6763f2427c9b16725ba1401c9b8be930840c14a5feb9a9",
+        "markowitz": "ec2c897ab68a158f7634793481a8abbcc1a2f4999e31dc1867e6ae21f2a70c62",
+        "kelly": "268979755f09689bdb6c9cc153ed4e608192cbdff4efb10c21a4d2d9aa90d3bf"
+      },
+      "selection_draws_sha256": "7c57660930d76cc4eee18733bfbd9c43cd13c7c1d7fc2cf979620da125ad33e1"
+    },
+    "2017-11-30": {
+      "eligible": 245,
+      "roster_sha256": "ff014b203cf9fd34c72a653a77afbe78d1b2b1332743c4a08a49397046a5bfbd",
+      "window_sha256": "19b296a2efa525fb9c25ab83260fd257ffea0eb3767b43f927de8427d2aabf19",
+      "block_law_sha256": "5cd171c3a4fb8364a041adc6c6e0c2be1fd229fab576f52c9d03f9c4f3507ff3",
+      "covariance_sha256": "ccf29cac9ef84d73de2a0ae792203024a8f4e7ac7d1076c661e7bb360a76f968",
+      "targets_sha256": {
+        "equal": "771e778f8ef03dcd3ff570b9862dfa428d6fa38685fd0a243c92673c9074ce3d",
+        "cash": "255c3a22d46b57e3f291eac23e404ce7b331400041930a0b43eb777bf8ed06fb",
+        "markowitz": "2ac71c3b09e6c09b5fcc7a7456c35252a6806f7e59067e9e07b3dd323e921902",
+        "kelly": "b55cd166b30d4a33d2b2ca6112ebe4412a6465efc43d303d4f57a04f22b92792"
+      },
+      "selection_draws_sha256": "ae1df2e336c77632e0806591d92d89ba9b9e68b9789685a7c6bc4391550532ff"
+    },
+    "2017-12-29": {
+      "eligible": 244,
+      "roster_sha256": "2bb065062bee4e01127e308ddcf11389e72e517818c60ae84fe272e71838143c",
+      "window_sha256": "05171755bbef8a44471c06b0df163c450a90e3c23af84af6122d82e2b2232e06",
+      "block_law_sha256": "df415cc11140c8bcc7730cc841d94559f8f256cc1ea7e28a7a465b3813d8da7a",
+      "covariance_sha256": "d3dd7ac4f5ee5cfbd664f5c482ea7dd08a9d48006f6c256d910feab40a508784",
+      "targets_sha256": {
+        "equal": "53f5b16e183048ec436225f572ce3473c5f1933de89c96006566640dd7b17800",
+        "cash": "77917b9816677102d29f8d1da6bf584cfaea16ff2df7b1645bd7c8a9ff1202b0",
+        "markowitz": "96c612e8021f1fc5a592aed151d416d133bfe4b54c2f35c522136264ec6b2584",
+        "kelly": "4ac8a33a4a4ed98648901e37cb8ad6e311ad78162c96aeda6bf85508152c73b8"
+      },
+      "selection_draws_sha256": "3668b02b031211b2cf792f05f6c36ef306852acf2acd7fe36806f164e5fcd86b"
+    },
+    "2018-01-31": {
+      "eligible": 244,
+      "roster_sha256": "2bb065062bee4e01127e308ddcf11389e72e517818c60ae84fe272e71838143c",
+      "window_sha256": "9d96b8e90e428e59be68f90d55807bfb238913929fcaa623a790f66b2bd40312",
+      "block_law_sha256": "efed17714ecb95662d9921faf3c4857501dae7a8a4e0722ead6cc69c5f28fbdb",
+      "covariance_sha256": "51c217c3576ea17af34cd8a919964651d2f13f4202599c8ea32c1af381214a28",
+      "targets_sha256": {
+        "equal": "53f5b16e183048ec436225f572ce3473c5f1933de89c96006566640dd7b17800",
+        "cash": "77917b9816677102d29f8d1da6bf584cfaea16ff2df7b1645bd7c8a9ff1202b0",
+        "markowitz": "dc696f223a5d2e8b89ab2e43005cd47729cb367c50a870694e742999d1205ee9",
+        "kelly": "9f635b4c875eab907b222353a7cf395bea871f2f5f6b3dab19bc513691646469"
+      },
+      "selection_draws_sha256": "f12adb960ae77ae23e66e054feb27f76b373de7919df96e943bbb02bab15f3c7"
+    },
+    "2018-02-28": {
+      "eligible": 244,
+      "roster_sha256": "2bb065062bee4e01127e308ddcf11389e72e517818c60ae84fe272e71838143c",
+      "window_sha256": "b42f3b38ac44f9295cab95cda7efb18b4f2cb3b8d67a6eda48530a973590d092",
+      "block_law_sha256": "42448d01f6680e7dc129cd8e46a5935b14e81611887707198309c729d612e078",
+      "covariance_sha256": "79d420c307659edaff356da49eb3312d7a772875bc7616217199ff7f7091df62",
+      "targets_sha256": {
+        "equal": "53f5b16e183048ec436225f572ce3473c5f1933de89c96006566640dd7b17800",
+        "cash": "77917b9816677102d29f8d1da6bf584cfaea16ff2df7b1645bd7c8a9ff1202b0",
+        "markowitz": "c6758a4ec059d8ed6b2e963875184992abb71aab4048e47dd046927a14881c97",
+        "kelly": "d177080a009f8c062875df172d6355b78ac5403a53779caa0dc0c8c19ee402c7"
+      },
+      "selection_draws_sha256": "8aa77a001df7de709dd867fffb150221e9a8c34d0162393a64ab1cf5eff1cf13"
+    },
+    "2018-03-29": {
+      "eligible": 243,
+      "roster_sha256": "dab0abdcc1530c9a0a2a3de422d1adbb4af0d2284840964d33057697e24faa54",
+      "window_sha256": "22d5e55cd540164c5e1e2a2e147e7dc50bdf407893058cb1504a86c782b65767",
+      "block_law_sha256": "e15405a26fa56506f6d2091eba28fddb3b0dc30c5ef07ea44984d6aae809ef46",
+      "covariance_sha256": "b5319c99cc3580238e757c9a0ec396a51560d1bbc1f5006c5b2667720074b2a5",
+      "targets_sha256": {
+        "equal": "1da2f5268948d73d2dda916a9d3ff91f5f2b17589e089130b637840c43b79a18",
+        "cash": "46be13d2dc57d15a3505198ac0dcc7da2f1ec2f739e73f9789e9cb5bebfa34ab",
+        "markowitz": "8d8e729a6fea559b108cc8d3d8b3114ae573574e8c2f5b8707c113a27e45e184",
+        "kelly": "6ae4425fbceb4964160080828073ea50a9a5c1129c2d336df6953f42c858ecb6"
+      },
+      "selection_draws_sha256": "361804cb92ec8b4f6bee7e7a75611adc6a1644d77184bedc3992eb1ee59ccc51"
+    }
+  },
+  "methods": {
+    "equal": {
+      "order_batches": 13,
+      "fills": 1042,
+      "ledger_marks": 251,
+      "independent_daily_rows": 251,
+      "decisions_and_submitted_weights": 13,
+      "challenge_independent_nav_error_usd": "0"
+    },
+    "cash": {
+      "order_batches": 13,
+      "fills": 0,
+      "ledger_marks": 251,
+      "independent_daily_rows": 251,
+      "decisions_and_submitted_weights": 13,
+      "challenge_independent_nav_error_usd": "0"
+    },
+    "markowitz": {
+      "order_batches": 13,
+      "fills": 138,
+      "ledger_marks": 251,
+      "independent_daily_rows": 251,
+      "decisions_and_submitted_weights": 13,
+      "challenge_independent_nav_error_usd": "0",
+      "price_control_original_buy_shares": "16",
+      "price_control_stressed_buy_shares": "0"
+    },
+    "kelly": {
+      "order_batches": 13,
+      "fills": 125,
+      "ledger_marks": 251,
+      "independent_daily_rows": 251,
+      "decisions_and_submitted_weights": 13,
+      "challenge_independent_nav_error_usd": "0",
+      "price_control_original_buy_shares": "26",
+      "price_control_stressed_buy_shares": "0"
+    },
+    "markowitz_quarterly": {
+      "order_batches": 13,
+      "fills": 64,
+      "ledger_marks": 251,
+      "independent_daily_rows": 251,
+      "decisions_and_submitted_weights": 13,
+      "challenge_independent_nav_error_usd": "0"
+    }
+  },
+  "challenge_last_session": "2018-06-05",
+  "positive_controls": {
+    "adjusted_price_changed_april_warmup": true,
+    "membership_may_before_width": 246,
+    "membership_may_after_width": 245,
+    "cash_only_branch_markowitz": {
+      "held_shares": "78",
+      "additional_receivable_and_nav_usd": "7.80"
+    }
+  },
+  "files": [
+    {
+      "path": "research/s09_multiinput_ledger_prefix/protocol.json",
+      "sha256": "8b51fa889ac089cd971d1cef31453ff3544efcefc6faec04453fc8d104a0fdb7",
+      "bytes": 611
+    },
+    {
+      "path": "research/completion/m03_long_common/holding_edition.json.gz",
+      "sha256": "cda3ab071d8091688673f5c8bcde7f13824492dc5e4c1a221445f121890e7fcd",
+      "bytes": 355902
+    },
+    {
+      "path": "research/data_foundation/s02_daily/manifest.json",
+      "sha256": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+      "bytes": 2087
+    },
+    {
+      "path": "research/data_foundation/s02/admissions.parquet",
+      "sha256": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+      "bytes": 500744
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_warmup_closes.parquet",
+      "sha256": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+      "bytes": 12929595
+    },
+    {
+      "path": "research/data_foundation/s02_daily/development_signal_windows.parquet",
+      "sha256": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+      "bytes": 89489
+    },
+    {
+      "path": "tools/s09/m03_long_common.py",
+      "sha256": "1741956cc9112a8dcb1f7bf620b3239e0322dd2b7f5dc90e7d4055c6c7d8b78e",
+      "bytes": 10500
+    },
+    {
+      "path": "tools/s09/wide_2020_risk_gate.py",
+      "sha256": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198",
+      "bytes": 24008
+    },
+    {
+      "path": "tools/s09/m03_long_holding_edition.py",
+      "sha256": "5475f82bd71cdeb41ab82f378428fc6a4e081a4de507200a92ee881cc10b0e26",
+      "bytes": 3686
+    },
+    {
+      "path": "tools/repro/m03_multiinput_ledger_prefix.py",
+      "sha256": "2caa0108e8fb1d449906e6d5c152f6fa829519dede3b953f51cb2ee1645334af",
+      "bytes": 14512
+    }
+  ]
+}
