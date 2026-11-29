@@ -7,7 +7,8 @@ if (form) {
   const alert = document.querySelector('#calculation-alert');
   const fields = form.querySelectorAll('input, select');
   const initial = status.textContent;
-  let cancelRequested = false;
+  /** @type {AbortController | null} */
+  let activeRun = null;
 
   async function request(url, options) {
     const response = await fetch(url, options);
@@ -24,18 +25,54 @@ if (form) {
     alert.replaceChildren(content);
   }
 
+  /** @returns {Promise<void>} */
+  function waitForPoll(signal) {
+    return new Promise(resolve => {
+      function resume() {
+        clearTimeout(timer);
+        signal?.removeEventListener('abort', resume);
+        resolve();
+      }
+      const timer = setTimeout(resume, 250);
+      signal?.addEventListener('abort', resume, { once: true });
+    });
+  }
+
+  async function track(job, signal) {
+    const endpoint = `/jobs/${job.job_id}`;
+    let pollSignal = signal;
+    for (;;) {
+      if (job.state !== 'running' && job.state !== 'cancelling') return job;
+      if (pollSignal?.aborted) {
+        pollSignal = undefined;
+        job = await request(`${endpoint}/cancel`, { method: 'POST' });
+        continue;
+      }
+
+      await waitForPoll(pollSignal);
+      if (pollSignal?.aborted) continue;
+      try {
+        job = await request(endpoint, { signal: pollSignal });
+      } catch (error) {
+        if (!pollSignal?.aborted) throw error;
+      }
+    }
+  }
+
   cancel.addEventListener('click', () => {
-    cancelRequested = true;
     cancel.disabled = true;
     status.textContent = 'Останавливаем расчет…';
+    activeRun?.abort();
   });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (activeRun) return;
+    const run = new AbortController();
+    activeRun = run;
     const body = new URLSearchParams(new FormData(form));
     document.querySelector('.results')?.remove();
     alert.replaceChildren();
-    cancelRequested = false;
     cancel.hidden = false;
     cancel.disabled = false;
     submit.disabled = true;
@@ -43,20 +80,17 @@ if (form) {
     status.textContent = 'Идет расчет двух портфелей…';
 
     try {
-      let job = await request('/jobs', { method: 'POST', body });
-      const endpoint = `/jobs/${job.job_id}`;
-      let cancelSent = false;
-      while (job.state === 'running' || job.state === 'cancelling') {
-        if (cancelRequested && !cancelSent) {
-          job = await request(`${endpoint}/cancel`, { method: 'POST' });
-          cancelSent = true;
-        } else {
-          await new Promise((resolve) => setTimeout(resolve, 250));
-          job = await request(endpoint);
-        }
-      }
+      const started = await request('/jobs', { method: 'POST', body });
+      const job = await track(started, run.signal);
       if (job.state === 'complete') {
-        window.location.assign(job.result_url);
+        if (run.signal.aborted) {
+          const link = document.createElement('a');
+          link.href = job.result_url;
+          link.textContent = 'Открыть результат';
+          status.replaceChildren('Расчет завершился до отмены. ', link);
+        } else {
+          window.location.assign(job.result_url);
+        }
       } else if (job.state === 'cancelled') {
         status.textContent = job.message;
       } else {
@@ -67,6 +101,7 @@ if (form) {
       status.textContent = initial;
       showError(error.message || 'Не удалось проверить статус расчета');
     } finally {
+      activeRun = null;
       fields.forEach((field) => { field.disabled = false; });
       submit.disabled = false;
       cancel.hidden = true;
