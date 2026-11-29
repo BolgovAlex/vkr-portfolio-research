@@ -20,14 +20,14 @@ AMD = 61241
 AMD_SPLIT_FACTOR = 2
 
 
-def candidates(inputs, replay):
+def candidates(inputs, replay, signals=TARGET):
     _, days, plan = kibot.source_plan(inputs, replay)
     accepted = pd.concat([
         pd.read_csv(kibot.OUT / 'added_issues.csv', parse_dates=['date']),
         pd.read_csv(yahoo.OUT / 'added_issues.csv', parse_dates=['date']),
     ])
     keys = ['date', 'permno']
-    plan = plan.loc[plan.date.isin(TARGET)]
+    plan = plan.loc[plan.date.isin(signals)]
     plan = plan.loc[~pd.MultiIndex.from_frame(plan[keys]).isin(pd.MultiIndex.from_frame(accepted[keys]))]
     plan = plan.explode('aliases').dropna(subset=['aliases'])
     return days, plan
