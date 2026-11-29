@@ -2,6 +2,7 @@
 
 from bisect import bisect_left
 from decimal import Decimal
+import html
 import json
 from pathlib import Path
 import re
@@ -11,6 +12,45 @@ from research.algorithm_growth.round6.published_exit_auction import run
 
 
 SOURCES = Path(__file__).with_name('nonmember_sources.json')
+EARLY_SOURCES = Path(__file__).with_name('early_proxy_sources.json')
+
+PROXY_CHECKS = {
+    'FSLR-npx-2017.html': r'First Solar, Inc\. FSLR 336433107 05/17/2017',
+    'FSLR-npx-2018.txt': r'Security: 336433107 Meeting Type: Annual Meeting Date: 16-May-2018 Ticker: FSLR',
+    'FSLR-13g-2017.txt': (
+        r'FIRST SOLAR, INC -* \(Name of Issuer\) Common Stock -* \(Title of Class of Securities\) '
+        r'336433107 -* \(CUSIP Number\) December 31, 2017'
+    ),
+    'URBN-npx-2017.html': r'Urban Outfitters, Inc\. Ticker Symbol: URBN CUSIP: 917047102 Record Date: 3/17/2017',
+    'URBN-npx-2018.html': (
+        r'Urban Outfitters, Inc\. Meeting Date: 06/05/2018 Country: USA Primary Security ID: 917047102 '
+        r'Record Date: 04/06/2018 Meeting Type: Annual Ticker: URBN'
+    ),
+    'URBN-13g-2017.html': (
+        r'Name of issuer: Urban Outfitters Inc Title of Class of Securities: Common Stock CUSIP Number: 917047102 '
+        r'Date of Event Which Requires Filing of this Statement: December 31, 2017'
+    ),
+}
+
+
+def read_early_ranges(raw, xel_range):
+    receipts = json.loads(EARLY_SOURCES.read_text())
+    if len(receipts) != len(PROXY_CHECKS) or {r['file'] for r in receipts} != PROXY_CHECKS.keys():
+        raise ValueError('Early proxy and common-share source list differs')
+    for receipt in receipts:
+        path = raw / receipt['file']
+        if run.digest(path) != receipt['sha256'] or path.stat().st_size != receipt['bytes']:
+            raise ValueError(f'Early identifier source differs: {path.name}')
+        plain = path.read_bytes().decode('utf-8', errors='replace')
+        if path.suffix == '.html':
+            plain = html.unescape(re.sub(r'<[^>]*>', ' ', plain))
+        if not re.search(PROXY_CHECKS[path.name], ' '.join(plain.split()), flags=re.IGNORECASE):
+            raise ValueError(f'Early symbol, CUSIP or date differs: {path.name}')
+    return {
+        ('FSLR', 'CUSIP.336433107'): ('2017-05-17', '2018-05-16', 'sec_proxy_and_13g'),
+        ('URBN', 'CUSIP.917047102'): ('2017-03-17', '2018-04-06', 'sec_proxy_and_13g'),
+        ('XEL', 'CUSIP.98389B100'): (*xel_range, 'nasdaq_listing_and_sec_proxy'),
+    }
 
 
 def read_sources(raw):

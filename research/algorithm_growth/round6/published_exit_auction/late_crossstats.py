@@ -1,4 +1,4 @@
-"""Check 2019-2021 S09 exits against exchange volumes and NYSE halt events."""
+"""Check S09 exits against exchange volumes and NYSE halt events."""
 
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
@@ -104,7 +104,26 @@ def exact_window_gaps(windows, observed):
     return counts, shortages
 
 
-def audit(wrds, raw_13f, raw_crossstats, raw_halts, raw_listed):
+def early_crosses(selected, reports, ranges, prior):
+    rows, unknown = [], []
+    for (day, symbol), signal in sorted(selected.items()):
+        issue = signal['security_id']
+        cross = reports[day].get(symbol)
+        if (day, issue) in prior or not cross or cross[1] != 'Q' or cross[2] <= 0:
+            continue
+        interval = ranges.get((symbol, issue))
+        if interval is None or not interval[0] < day < interval[1]:
+            unknown.append((day, issue))
+            continue
+        before, after, source = interval
+        rows.append({'date': day, 'security_id': issue, 'symbol': symbol, 'prior_signal': signal['signal_date'],
+                     'listed_identity_before': before, 'listed_identity_after': after,
+                     'listed_identity_source': source, 'crossstats_line': cross[0],
+                     'listing_market': cross[1], 'closing_cross_shares': cross[2]})
+    return rows, unknown
+
+
+def audit(wrds, raw_13f, raw_crossstats, raw_halts, raw_listed, raw_early):
     run, hsic = bridge.run, bridge.hsic
     broad_path = HERE / 'broad_bridge.json'
     early = json.loads(broad_path.read_text())
@@ -131,8 +150,9 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts, raw_listed):
     confirmed_listed = bridge.bracketed_matches(listed, positions)
 
     targets = {day for day, _ in late}
-    receipts = [r for r in json.loads(bridge.NASDAQ_MANIFEST.read_text()) if r['date'] in targets]
-    if {r['date'] for r in receipts} != targets or len(receipts) != len(targets):
+    all_dates = {day for day, _ in gaps}
+    receipts = json.loads(bridge.NASDAQ_MANIFEST.read_text())
+    if {r['date'] for r in receipts} != all_dates or len(receipts) != len(all_dates):
         raise ValueError('Nasdaq receipt missing or duplicated for an exit session')
     crosses, _ = bridge.reports_from_raw(raw_crossstats, receipts)
     rows = []
@@ -154,7 +174,11 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts, raw_listed):
         raise ValueError('Duplicate issue or differing volume on a previously matched CrossStats row')
     early_positive = {(r['date'], r['security_id']) for r in early['rows']
                       if r['author_auction_shares'] or r['nasdaq_crossstats_shares']}
-    observed = early_positive | narrow.keys() | positive.keys()
+    prior = early_positive | narrow.keys() | positive.keys()
+    early_selected = bridge.last_known_symbols(gaps - late)
+    early_ranges = nonmember_identity.read_early_ranges(raw_early, xel_range)
+    early_rows, early_unknown = early_crosses(early_selected, crosses, early_ranges, prior)
+    observed = prior | {(row['date'], row['security_id']) for row in early_rows}
     if not observed <= gaps:
         raise ValueError('Observed volume outside the frozen S09 gap population')
     bounds = bridge.exits.state_gap_lower_bounds(snapshot['windows'], observed)
@@ -169,8 +193,10 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts, raw_listed):
         'source_13f': sec,
         'reference_sha256': {path.relative_to(hsic.ROOT).as_posix(): run.digest(path) for path in
                              (bridge.ADMISSIONS, broad_path, narrow_path, bridge.NASDAQ_MANIFEST,
-                              nonmember_identity.SOURCES, *SUCCESSIONS)},
+                              nonmember_identity.SOURCES, nonmember_identity.EARLY_SOURCES, *SUCCESSIONS)},
         'wrds_sha256': run.digest(wrds),
+        'additional_early_nasdaq_matches': len(early_rows),
+        'early_nasdaq_q_keys_without_identity_bridge': early_unknown,
         'unresolved_statuses': len(gaps), 'later_unresolved_statuses': len(late), 'later_dates': len(targets),
         'prior_signal_matches': len(selected), 'dated_wrds_matches': len(mapped),
         'bracketed_13f_wrds_matches': len(confirmed), 'successor_symbol_matches': len(successors),
@@ -191,19 +217,19 @@ def audit(wrds, raw_13f, raw_crossstats, raw_halts, raw_listed):
         'strict_policy_windows': snapshot['counts_by_layers']['continuity_and_cash'][
             'conservative_inventory_support_complete'],
         'nyse_halt_archive': halt_overlap(raw_halts, late, {**selected, **successors}),
-        'status_or_fills_added': 0, 'rows': rows,
+        'status_or_fills_added': 0, 'rows': rows, 'additional_early_rows': early_rows,
     }
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    for name in ('wrds', 'raw-13f', 'raw-crossstats', 'raw-halts', 'raw-listed'):
+    for name in ('wrds', 'raw-13f', 'raw-crossstats', 'raw-halts', 'raw-listed', 'raw-early'):
         parser.add_argument(f'--{name}', required=True, type=Path)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--check', action='store_true')
     modes.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    data = audit(args.wrds, args.raw_13f, args.raw_crossstats, args.raw_halts, args.raw_listed)
+    data = audit(args.wrds, args.raw_13f, args.raw_crossstats, args.raw_halts, args.raw_listed, args.raw_early)
     payload = json.dumps(data, indent=2, ensure_ascii=False) + '\n'
     output = HERE / 'late_crossstats.json'
     if args.check:
