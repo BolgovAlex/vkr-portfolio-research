@@ -21,6 +21,7 @@ MIN_NAMES = 200
 
 
 def original_admission(inputs, replay, links, days):
+    signals = pd.DatetimeIndex(links.date.unique()).sort_values()
     labels = links.ticker.unique().tolist()
     prices = pd.read_parquet(checked(inputs / 'prices.parquet', ORIGINAL_PRICES_SHA),
                              columns=['date', 'ticker', *BAR],
@@ -29,16 +30,16 @@ def original_admission(inputs, replay, links, days):
     base = bars.reindex(columns=labels, fill_value=False).rolling(WINDOW).sum().eq(WINDOW)
     baseline = pd.read_csv(S02 / 'monthly_dated_candles.csv', parse_dates=['date']).set_index('date')
     assert len(baseline) == 120 and baseline.members.eq(500).all()
-    admitted = {day: set(base.loc[day].loc[lambda s: s].index) for day in SIGNALS}
+    active = {day: set(group.ticker) for day, group in links.groupby('date')}
+    admitted = {day: set(base.loc[day].loc[lambda s: s].index) & active[day] for day in signals}
     for source, expected in REPLAY_SHA.items():
         path = checked(replay / f'{source}_monthly_pairs.parquet', expected)
-        pairs = pd.read_parquet(path, filters=[('date', 'in', SIGNALS.tolist())])
+        pairs = pd.read_parquet(path, filters=[('date', 'in', signals.tolist())])
         for day, group in pairs.loc[pairs.valid_253].groupby('date'):
             one_alias = group.groupby('ticker').size().eq(1)
             admitted[day].update(one_alias.loc[one_alias].index)
     for day, names in admitted.items():
-        active = set(links.loc[links.date.eq(day), 'ticker'])
-        assert names <= active and len(names) == baseline.at[day, 'union_253']
+        assert names <= active[day] and len(names) == baseline.at[day, 'union_253']
     return baseline, admitted
 
 
