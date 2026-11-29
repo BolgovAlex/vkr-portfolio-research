@@ -66,3 +66,19 @@ python3.12 -B -m research.s02_2026_public_window.november_preflight.shelton_refr
 python3.12 -B -m research.s02_2026_public_window.november_preflight.adjustment_vintage \
   "$capture_dir" "$johnbrick_file" | cmp - research/s02_2026_public_window/november_preflight/adjustment_vintage.json
 ```
+
+## Цена на всех сессиях до сигнала
+
+Для планового сигнала 30.11 нужны 253 сессии с его датой. Из них 252 прошли между 26.11.2025 и 27.11.2026. Для 470 из 503 позиций были датированные тикеры, для 468 из этих 470 получены бары на последнюю прошедшую сессию. После восстановления четырех сессий SNDK у 466 текущих ключей есть ряды тикеров со строками на всех 252 прошлых датах. У 353 текущих ключей с такими рядами также найден годовой CFO/Assets. Для истории конкретного выпуска нужно отдельно проверить постоянство CUSIP. Например, архивные ряды XOM и OKE начинаются до смены их выпусков 02.07 и 11.09.2026. Доходность и допуск в проверке не рассчитывались. [Проверка наличия цен](warmup_probe.json) · [Сверка CFO/Assets](../../s03_2026_public_window/README.md)
+
+У FedEx Freight и Honeywell Aerospace первые строки Johnbrick совпадают с датами начала when-issued. Обычные торги FDXF начались 01.06.2026, HONA - 29.06.2026. У выпусков нет требуемой годовой истории. Совпадение первых дат не позволяет определить, какие сделки поставщик включил в ранние строки. [10-K FedEx Freight](https://ir.fedexfreight.com/financial-information/sec-filings/content/0001628280-26-053359/fdxf-20260531.htm) · [Извещение Nasdaq по HONA](https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-399)
+
+Для SNDK восстановлены 20, 23, 24 и 25 ноября 2026, остальные 247 общих нескорректированных закрытий отличаются от Johnbrick не более чем на 0,01 USD. На 252 прошлые сессии есть одна версия Yahoo. В сентябрьском составе SPY 2025 выпуска еще нет. SNDK вошла в S&P 500 28.11.2025, на два календарных дня позже начала прогрева. Для прохождения проверки S02 по-прежнему нужен ранний якорь SPY. [Объявление о включении SNDK](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251124-1480959/1480959_ipg-pinc-hbi-56.pdf) · [Сентябрьский отчет SPY 2025](https://www.sec.gov/Archives/edgar/data/884394/000141036825031962/primary_doc.xml)
+
+Для повтора нужны локальные архивы `yahoo_capture.zip`, `shelton_extra_yahoo_capture.zip`, снимок Johnbrick и папка `sandisk` в `.research_work/s02_nov27_2026`, а также опубликованный отчет S03. Дата 30.11 остается за границей наблюдавшихся цен
+
+```sh
+python3.12 -B -m research.s02_2026_public_window.november_preflight.warmup_probe \
+  "$capture_dir" research/s03_2026_public_window/fundamentals.json.gz \
+  | cmp - research/s02_2026_public_window/november_preflight/warmup_probe.json
+```
