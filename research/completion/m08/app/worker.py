@@ -58,7 +58,7 @@ def arguments(values):
     return day, capital, profile, max_loss, horizon, currency, tickers
 
 
-def evaluate(values):
+def evaluate(values, progress_path=None):
     try:
         day, capital, profile, max_loss, horizon, currency, tickers = arguments(values)
     except (argparse.ArgumentTypeError, ValueError) as error:
@@ -76,7 +76,12 @@ def evaluate(values):
             {'security_id': key, 'ticker': symbols[key], 'shares': int(quantity), 'limit_price_usd': str(limit)}
             for _, _, batch in batches for key, quantity, limit in batch
         ]
-        return original(run, signal_day, raw_weights, symbols)
+        result = original(run, signal_day, raw_weights, symbols)
+        if progress_path is not None:
+            next_progress = progress_path.with_suffix('.tmp')
+            next_progress.write_text(str(len(orders)))
+            next_progress.replace(progress_path)
+        return result
 
     try:
         with patch.object(m08, 'book_result', preserve_orders):
@@ -102,6 +107,7 @@ def evaluate(values):
 
 if __name__ == '__main__':
     values = json.load(sys.stdin)
+    progress_path = Path(sys.argv[1]) if len(sys.argv) == 2 else None
     with redirect_stdout(sys.stderr):
-        result = evaluate(values)
+        result = evaluate(values, progress_path)
     sys.stdout.buffer.write(document(result))

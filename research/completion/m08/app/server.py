@@ -178,8 +178,10 @@ class Handler(BaseHTTPRequestHandler):
         if snapshot is None:
             self.json({'message': 'Расчет не найден'}, status=404)
             return
-        state, outcome = snapshot
+        state, outcome, portfolios_ready = snapshot
         payload = {'job_id': job_id, 'state': state}
+        if state == 'running':
+            payload['portfolios_ready'] = portfolios_ready
         if state == 'complete':
             payload['result_url'] = f"/result/{outcome['record']['record_id']}"
         if 'report' in outcome:

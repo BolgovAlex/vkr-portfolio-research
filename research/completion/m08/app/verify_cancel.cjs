@@ -85,11 +85,39 @@ async function verifyFinishedFirst(page) {
   assert.equal(page.url(), `${base}/`);
 }
 
+async function verifyProgressStages(page) {
+  let portfoliosReady = 0;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route(`${base}/jobs`, route => route.fulfill({ status: 202, json: {
+    ...running, portfolios_ready: 0,
+  } }));
+  await page.route(jobURL, route => route.fulfill({ json: {
+    ...running, portfolios_ready: portfoliosReady,
+  } }));
+  await prepare(page, '1260');
+  await submit(page);
+  const progress = page.locator('#form-status');
+  const stages = [
+    'Готовим входы и рассчитываем первый портфель…',
+    'Первый портфель рассчитан. Рассчитываем второй…',
+    'Оба портфеля рассчитаны. Собираем отчет о риске…',
+  ];
+  for (const [count, message] of stages.entries()) {
+    portfoliosReady = count;
+    await page.getByText(message, { exact: true }).waitFor();
+    assert.equal(await progress.textContent(), message);
+    const box = await progress.boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= 390);
+    assert.ok(await page.getByRole('button', { name: 'Отменить расчет' }).isEnabled());
+  }
+}
+
 async function verifyRealCancelAndRestart(page) {
   await prepare(page, '1260');
   const started = page.waitForResponse(`${base}/jobs`);
   await submit(page);
   const job = await (await started).json();
+  assert.equal(job.portfolios_ready, 0);
   const duplicate = await page.request.post(`${base}/jobs`, {
     form: { date: '2019-12-31', capital: '100000', profile: 'moderate', horizon: '252', currency: 'USD' },
   });
@@ -98,8 +126,8 @@ async function verifyRealCancelAndRestart(page) {
   await page.getByText('Расчет отменен', { exact: true }).waitFor();
   const stopped = await (await page.request.get(`${base}/jobs/${job.job_id}`)).json();
   assert.equal(stopped.state, 'cancelled');
+  assert.equal(stopped.portfolios_ready, undefined);
   assert.equal(stopped.result_url, undefined);
-  await page.locator('#horizon').selectOption('252');
   await submit(page);
   await page.getByRole('heading', { name: 'Результат сравнения' }).waitFor({ timeout: 90_000 });
 }
@@ -107,7 +135,7 @@ async function verifyRealCancelAndRestart(page) {
 async function main() {
   const browser = await chromium.launch({ executablePath: process.env.VKR_M08_CHROMIUM_PATH });
   try {
-    const checks = [verifyPendingPoll, verifyFinishedFirst, verifyRealCancelAndRestart];
+    const checks = [verifyProgressStages, verifyPendingPoll, verifyFinishedFirst, verifyRealCancelAndRestart];
     for (const check of checks) {
       const page = await browser.newPage();
       try {

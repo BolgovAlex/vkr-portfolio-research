@@ -1,13 +1,16 @@
 """Выполнение и отмена одного активного расчета М08."""
 
+from contextlib import ExitStack
 from dataclasses import dataclass, field
 import json
 import logging
 import os
+from pathlib import Path
 from secrets import token_hex
 import signal
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from threading import Event, Lock, Thread, Timer
 
 from worker import APP, document
@@ -26,6 +29,13 @@ class Job:
     process: subprocess.Popen | None = None
     finished: Event = field(default_factory=Event)
     outcome: dict = field(default_factory=dict)
+    progress_path: Path | None = None
+
+    def snapshot(self):
+        ready = 0
+        if self.state == 'running' and self.progress_path is not None:
+            ready = int(self.progress_path.read_text())
+        return self.state, self.outcome, ready
 
 
 class Jobs:
@@ -52,7 +62,7 @@ class Jobs:
             job = self.entries.get(job_id)
             if job is None:
                 return None
-            return job.state, job.outcome
+            return job.snapshot()
 
     @staticmethod
     def signal(process, code):
@@ -74,7 +84,7 @@ class Jobs:
                     escalation = Timer(1, self.signal, args=(job.process, signal.SIGKILL))
                     escalation.daemon = True
                     escalation.start()
-            return job.state, job.outcome
+            return job.snapshot()
 
     def close(self):
         if self.current is not None:
@@ -82,11 +92,19 @@ class Jobs:
             self.current.finished.wait()
 
     def run(self, job, values):
+        with ExitStack() as scratch:
+            self.run_with_progress(job, values, scratch)
+
+    def run_with_progress(self, job, values, scratch):
         try:
             with self.lock:
                 if job.state == 'running':
+                    folder = Path(scratch.enter_context(TemporaryDirectory(prefix='m08-progress-')))
+                    progress = folder / 'portfolios_ready'
+                    progress.write_text('0')
+                    job.progress_path = progress
                     job.process = subprocess.Popen(
-                        [sys.executable, '-B', str(APP / 'worker.py')], stdin=subprocess.PIPE,
+                        [sys.executable, '-B', str(APP / 'worker.py'), str(progress)], stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
             outcome = {}
             if job.process is not None:

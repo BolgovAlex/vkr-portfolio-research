@@ -7,6 +7,11 @@ if (form) {
   const alert = document.querySelector('#calculation-alert');
   const fields = form.querySelectorAll('input, select');
   const initial = status.textContent;
+  const progress = [
+    'Готовим входы и рассчитываем первый портфель…',
+    'Первый портфель рассчитан. Рассчитываем второй…',
+    'Оба портфеля рассчитаны. Собираем отчет о риске…',
+  ];
   /** @type {AbortController | null} */
   let activeRun = null;
 
@@ -48,6 +53,10 @@ if (form) {
         job = await request(`${endpoint}/cancel`, { method: 'POST' });
         continue;
       }
+      const message = progress[job.portfolios_ready];
+      if (job.state === 'running' && message && status.textContent !== message) {
+        status.textContent = message;
+      }
 
       await waitForPoll(pollSignal);
       if (pollSignal?.aborted) continue;
@@ -77,7 +86,7 @@ if (form) {
     cancel.disabled = false;
     submit.disabled = true;
     fields.forEach((field) => { field.disabled = true; });
-    status.textContent = 'Идет расчет двух портфелей…';
+    status.textContent = progress[0];
 
     try {
       const started = await request('/jobs', { method: 'POST', body });
