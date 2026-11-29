@@ -86,11 +86,11 @@ def roster_by_execution(repo, signals, sessions, start, cutoff, history_count):
     return nominations, source_counts
 
 
-def cash_supplement(repo, actions, additional_terms=None):
+def cash_supplement(repo, actions, additional_terms=()):
     overrides = pd.read_csv(repo / CON / 'cash_overlay.csv', parse_dates=['date', 'pay_date'])
-    if additional_terms is not None:
-        extra = pd.read_csv(additional_terms, parse_dates=['date', 'pay_date'])
-        overrides = pd.concat([overrides, extra], ignore_index=True)
+    if additional_terms:
+        extra = [pd.read_csv(path, parse_dates=['date', 'pay_date']) for path in additional_terms]
+        overrides = pd.concat([overrides, *extra], ignore_index=True)
     assert not overrides.duplicated(['date', 'security_id']).any()
     restored, absent, already = 0, 0, 0
     for row in overrides.itertuples(index=False):
@@ -229,7 +229,7 @@ def disjoint(windows):
     return chosen
 
 
-def run(repo, protocol, additional_terms=None):
+def run(repo, protocol, additional_terms=()):
     sys.path.insert(0, str(repo))
     from tools.data_foundation import s04_close_replay as native
     from tools.data_foundation import s04_replay_continuity as continuity
@@ -283,8 +283,7 @@ def run(repo, protocol, additional_terms=None):
     selected = [*native_inputs, repo / S02 / 'admissions.parquet', repo / DAILY / 'development_signal_windows.parquet',
                 repo / DAILY / 'development_warmup_closes.parquet', Path(continuity.MARKS), Path(continuity.EVENTS),
                 Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
-    if additional_terms is not None:
-        selected.append(additional_terms)
+    selected.extend(additional_terms)
     return {'study': protocol['id'], **evidence, 'roster_inputs': widths,
             'continuity_counts_full_release': continuity_counts, 'cash_counts_full_release': extras,
             'source_sha256': {f.relative_to(repo).as_posix(): digest(f) for f in selected}, 'windows': rows}

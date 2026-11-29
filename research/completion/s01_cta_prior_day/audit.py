@@ -48,10 +48,12 @@ def read_raw(raw, report):
     return name, contents, rows
 
 
-def audit(raw):
+def audit(raw, boundary_reports=None):
+    if boundary_reports is None:
+        boundary_reports = report_dates().items()
     receipts, found = [], []
     day_summary = Counter()
-    for boundary, report in report_dates().items():
+    for boundary, report in boundary_reports:
         name, contents, rows = read_raw(raw, report)
         stamp = date.fromisoformat(boundary).strftime('%m/%d/%Y')
         counts = Counter()
