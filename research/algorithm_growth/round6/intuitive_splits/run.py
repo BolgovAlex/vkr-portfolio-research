@@ -20,9 +20,9 @@ TERMS = HERE / 'terms.csv'
 ROOT = later.ROOT
 
 
-def arithmetic_witnesses():
+def arithmetic_witnesses(terms_path=TERMS):
     bridge = later.followup.bridge
-    events = pd.read_csv(TERMS, dtype=str).to_dict('records')
+    events = pd.read_csv(terms_path, dtype=str).to_dict('records')
     days = tuple(pd.read_csv(native.SESSIONS, usecols=['session_date'], parse_dates=['session_date']).session_date.dt.date)
     native_marks, actions, *_ = native.load_inputs(False)
     archive = pd.read_csv(bridge.dated.MARKS, dtype=str).to_dict('records')

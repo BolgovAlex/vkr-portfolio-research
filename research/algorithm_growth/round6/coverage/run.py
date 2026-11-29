@@ -305,8 +305,9 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
         assert all(pd.Timestamp(move.first_session) in sessions for move in identity.moves)
         extended_nominations = identity.day_sets(nominations)
     valuation = valuation_days(valuation_paths)
-    if split_terms is not None:
-        split_supplement(actions, split_terms, valuation)
+    split_paths = (split_terms,) if isinstance(split_terms, Path) else tuple(split_terms or ())
+    for path in split_paths:
+        split_supplement(actions, path, valuation)
     extended = layer_of(expanded, actions, buy, trade, halts, identity)
     if identity is not None:
         diagnostics = identity.check_inputs(expanded, actions, nominations)
@@ -348,8 +349,7 @@ def run(repo, protocol, additional_terms=(), valuation_paths=(), include_missing
                 Path(continuity.EXECUTIONS), repo / CON / 'cash_overlay.csv']
     selected.extend(additional_terms)
     selected.extend(valuation_paths)
-    if split_terms is not None:
-        selected.append(split_terms)
+    selected.extend(split_paths)
     if identity_path is not None:
         selected.append(identity_path)
         evidence['identity_transfers'] = diagnostics
