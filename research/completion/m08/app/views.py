@@ -3,6 +3,7 @@
 from datetime import date
 from decimal import Decimal
 from html import escape
+import json
 from pathlib import Path
 from string import Template
 
@@ -229,6 +230,53 @@ def table(core, orders):
     '''
 
 
+def holding_history(core):
+    reference_path = Path(__file__).with_name('holding_control') / 'result.json'
+    if core['signal_date'] != '2019-12-31' or core['risk']['horizon_sessions'] != 252 or not reference_path.is_file():
+        return ''
+    reference = json.loads(reference_path.read_text())
+    signature = reference['signature']
+    common_fields = ('signal_date', 'execution_date', 'capital_usd', 'profile', 'universe', 'fee_bps_per_side')
+    if any(core[key] != signature[key] for key in common_fields):
+        return ''
+    rows = []
+    for method, label in METHODS.items():
+        book = core['books'][method]
+        mark = book['last_valuation']
+        positions = {row['security_id']: row['achieved_shares'] for row in book['positions']
+                     if row['achieved_shares']}
+        if signature['books'][method] != {'positions': positions, 'cash_usd': mark['settled_cash_usd'],
+                                          'nav_usd': mark['nav_usd']}:
+            return ''
+        conditional = book['conditional_fixed_target_risk'] or {}
+        if 'var' not in conditional or any(Decimal(mark[key]) for key in
+                                          ('unsettled_sales_usd', 'dividend_receivables_usd')):
+            return ''
+        observed = reference['books'][method]
+        rows.append(f"<tr><th scope='row'>{label}</th>"
+                    f"<td>{num(observed['historical_growth_pct'])}%</td>"
+                    f"<td>{percent(conditional['var'])}</td>"
+                    f"<td>{money(observed['terminal_nav_usd'])}</td></tr>")
+    confidence = num(Decimal(str(core['risk']['var_confidence'])) * 100, 0) + '%'
+    return f'''
+    <section class="panel holdings holding-history" aria-labelledby="holding-history-title">
+      <h2 id="holding-history-title">Удержание позиций на исторических ценах</h2>
+      <p>{day(core['execution_date'])} → {day(reference['last_session'])} · 252 сессии после исполнения · USD</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Исторический результат и сценарный риск">
+        <table>
+          <thead><tr><th scope="col">Метод</th><th scope="col">Изменение NAV</th>
+            <th scope="col">Сценарный VaR {confidence}</th><th scope="col">Итоговый NAV</th></tr></thead>
+          <tbody>{''.join(rows)}</tbody>
+        </table>
+      </div>
+      <p class="context-note">После условной покупки позиции удерживаются без ребалансировки.
+        Историческое изменение NAV учитывает сплит и дивиденды, которые поступают в денежный остаток.
+        В сценариях полная доходность приближена скорректированными ценами. Отрицательный VaR означает рост
+        в модельном квантиле. Для обеих величин база - NAV после исполнения</p>
+    </section>
+    '''
+
+
 def result(record, saved):
     core = record['core']
     risk = core['risk']
@@ -264,6 +312,7 @@ def result(record, saved):
       <div class="strategies">{cards}</div>
       <p class="context-note">Риск рассчитан для достигнутых фиксированных позиций от NAV после исполнения.
         Годовой VaR адаптивной стратегии для этого счета не рассчитан.{history}</p>
+      {holding_history(core)}
       {table(core, record['submitted_orders'])}
       <details class="panel provenance"><summary>Версия расчета и контрольные суммы</summary>
         <dl><div><dt>Идентификатор ядра</dt><dd>{run_id}</dd></div>
