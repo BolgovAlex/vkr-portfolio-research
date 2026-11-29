@@ -38,7 +38,7 @@ SHA-256 архива `3129e2533602e42cb74ca3b50af51b01751c6a47db7f870aed6d0b21b2
 
 ## Проверки после R7
 
-[Сверка 2 587 пар CFO и активов S03](../s03_sec_quarter_audit/public_mirror/README.md) · [Время EDGAR по всем подачам S03](../s03_sec_quarter_audit/filing_time/README.md) · [Денежная неопределенность М04](../completion/m04_kelly_pair/net_growth_uncertainty.md) · [Контроль минутного OHLCV S02](../s02_extension_1990/finnhub_minute_probe.md)
+[Сверка 2 587 пар CFO и активов S03](../s03_sec_quarter_audit/public_mirror/README.md) · [Время EDGAR по всем подачам S03](../s03_sec_quarter_audit/filing_time/README.md) · [Точные периоды CFO S03](../s03_sec_quarter_audit/companyfacts_contexts/README.md) · [Историческая выдача EDGAR](../s03_sec_quarter_audit/public_edgar_logs/README.md) · [Денежная неопределенность М04](../completion/m04_kelly_pair/net_growth_uncertainty.md) · [Контроль минутного OHLCV S02](../s02_extension_1990/finnhub_minute_probe.md)
 
 ## Project Proposal и защита
 
