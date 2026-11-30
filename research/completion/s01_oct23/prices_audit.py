@@ -52,7 +52,7 @@ def daily_inputs(folder, sessions, symbols):
     return tables, receipts
 
 
-def archive_marks(sessions, dated_roster):
+def archive_marks(sessions, dated_roster, *, by_signature=False):
     """Только диагностические котировки поставщика и объявленные в снимке сплиты."""
     records = archive_records()
     decoded = {}
@@ -78,7 +78,8 @@ def archive_marks(sessions, dated_roster):
             ratio = Decimal(str(event['numerator'])) / Decimal(str(event['denominator']))
             assert ratio.is_finite() and ratio > 0
             factors.append((day(event['date']), ratio))
-        decoded[ticker] = {}
+        key = (ticker, provider_ticker, expected_digest) if by_signature else ticker
+        decoded[key] = {}
         for session in sessions:
             value = closes.get(session)
             if value is None or not isfinite(value) or not bars.valid_bar.get(session, False):
@@ -88,7 +89,7 @@ def archive_marks(sessions, dated_roster):
             for effective, ratio in factors:
                 if session < effective:
                     multiplier *= ratio
-            decoded[ticker][session] = (normalized, multiplier, normalized * multiplier)
+            decoded[key][session] = (normalized, multiplier, normalized * multiplier)
     return decoded
 
 
