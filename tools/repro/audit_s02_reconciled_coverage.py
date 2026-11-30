@@ -20,9 +20,10 @@ ARCHIVE_MANIFEST = RESEARCH / "data_coverage_1990/manifest.json"
 EARLY_CANDLES = RESEARCH / "s02_extension_1990/monthly_dated_candles.csv"
 EARLY_RELEASES = tuple(
     EARLY_CANDLES.parent / name / "result.json"
-    for name in ("yahoo_1996_expansion", "kibot_daily_expansion", "yahoo_historical_symbols")
+    for name in ("yahoo_1996_expansion", "kibot_daily_expansion", "yahoo_historical_symbols",
+                 "issuer_price_lookup", "eodhd_aapl")
 )
-EARLY_WIDTH_COLUMNS = ("after_yahoo_1996", "after_kibot", "after_yahoo_symbols")
+EARLY_WIDTH_COLUMNS = ("after_yahoo_1996", "after_kibot", "after_yahoo_symbols", "after_issuer_lookup", "after_eodhd")
 KEY = ["signal_date", "security_id"]
 IDENTITY = ["membership_accession", "issuer_name", "ticker", "provider_ticker"]
 OUTCOMES = ["observed_archive_proxy", "unknown", "right_censored"]
@@ -95,9 +96,12 @@ def checksum(path):
 
 
 def append_early_releases(early, width):
-    yahoo_1996, kibot, yahoo_symbols = (json.loads(path.read_text()) for path in EARLY_RELEASES)
+    yahoo_1996, kibot, yahoo_symbols, issuer_lookup, eodhd = (json.loads(path.read_text()) for path in EARLY_RELEASES)
     assert kibot["prior_yahoo_result_sha256"] == checksum(EARLY_RELEASES[0])
     assert yahoo_symbols["previous_result_sha256"] == checksum(EARLY_RELEASES[1])
+    assert eodhd["yahoo_result_sha256"] == checksum(EARLY_RELEASES[2])
+    assert eodhd["previous_result_sha256"] == checksum(EARLY_RELEASES[3])
+    assert eodhd["added_issue_months"] == sum(row["added_aapl"] for row in eodhd["windows"].values())
     counts = early.set_index("date").union_253.copy()
     members = early.set_index("date").members
     for column, release, old, new, total_before, total_after in (
@@ -105,19 +109,26 @@ def append_early_releases(early, width):
          "admitted_months_original", "admitted_months_augmented"),
         (EARLY_WIDTH_COLUMNS[1], kibot, "before", "after", "admitted_months_before", "admitted_months_after"),
         (EARLY_WIDTH_COLUMNS[2], yahoo_symbols, "before", "after", "admitted_months_before", "admitted_months_after"),
+        (EARLY_WIDTH_COLUMNS[3], issuer_lookup, "before", "after", "admitted_months_before", "admitted_months_after"),
+        (EARLY_WIDTH_COLUMNS[4], eodhd, "before", "after", "admitted_months_before", "admitted_months_after"),
     ):
         windows = pd.DataFrame.from_dict(release["windows"], orient="index")
         windows.index = pd.to_datetime(windows.index)
-        assert release["months"] == len(early) and release["minimum_names"] == width
+        assert release["minimum_names"] == width
+        if release is not issuer_lookup:
+            assert release["months"] == len(early)
         assert counts.ge(width).sum() == release[total_before]
-        if release is not yahoo_1996:
+        if release is kibot or release is yahoo_symbols:
             assert set(windows.index) == set(counts.index[counts.lt(width)])
+        if release is eodhd:
+            assert windows[new].sub(windows[old]).eq(windows.added_aapl.astype(int)).all()
         assert windows[old].eq(counts.loc[windows.index]).all()
         assert windows[new].ge(windows[old]).all() and windows[new].le(members.loc[windows.index]).all()
         counts.loc[windows.index] = windows[new]
         assert counts.ge(width).sum() == release[total_after]
         early[column] = counts.array
-    early["reaches_width_after_yahoo_symbols"] = counts.ge(width).array
+    early["reaches_width_after_yahoo_symbols"] = early.after_yahoo_symbols.ge(width)
+    early["reaches_width_after_eodhd"] = counts.ge(width).array
 
 
 def calendar_coverage(analytical, width):
