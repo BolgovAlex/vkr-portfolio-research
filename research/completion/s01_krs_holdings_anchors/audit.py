@@ -35,7 +35,10 @@ def holdings(path, profile):
     if len(report.pages) != profile['pdf']['pages']:
         raise ValueError('Не совпало число страниц KRS')
     selected, marks = [], defaultdict(lambda: defaultdict(set))
-    older = profile['portfolio'] == 'S&P 500 INDEX'
+    layout = profile.get('position_layout', 'legacy' if profile['portfolio'] == 'S&P 500 INDEX' else 'current')
+    if layout not in ('legacy', 'current'):
+        raise ValueError('Неизвестный формат строк отчета KRS')
+    older = layout == 'legacy'
     date_text = date.fromisoformat(profile['holdings_as_of']).strftime('%-m/%-d/%Y')
     for i, page in enumerate(report.pages, 1):
         lines = page.extract_text(extraction_mode='layout').splitlines()
