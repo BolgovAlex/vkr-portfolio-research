@@ -102,3 +102,11 @@ python -B -m research.algorithm_growth.round6.published_exit_auction.late_crosss
   --raw-crossstats /path/to/crossstats --raw-halts /path/to/nyse-trade-halts.csv \
   --raw-listed /path/to/mdy-and-xel --raw-early /path/to/early-proxy --check
 ```
+
+Дополнительно получены пять годовых CSV Cboe BZX за 2017–2021. В них 1 680 уведомлений. Девять уведомлений пересекают шесть из 52 проверяемых дат выхода, совпадений по тикеру и дате среди всех 668 пропусков S09 нет. Пустое пересечение относится к опубликованным уведомлениям BZX и оставляет строгие статусы неизвестными. [Квитанции BZX](cboe_bzx_sources.json) · [Результат сверки](cboe_bzx.json) · [Каталог уведомлений](https://www.cboe.com/us/equities/market_statistics/halts/)
+
+Повтор из корня снимка с сохраненными исходными файлами BZX и [входами S09](../coverage/README.md#воспроизведение)
+
+```sh
+python -B -m research.algorithm_growth.round6.published_exit_auction.cboe_bzx --raw /path/to/cboe-csv --check
+```
