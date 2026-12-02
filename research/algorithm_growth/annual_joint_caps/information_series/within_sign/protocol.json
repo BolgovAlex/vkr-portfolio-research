@@ -1,0 +1,23 @@
+{
+  "base_revision": "1785df06c5d6db31cc0beedafccc9ca2d68a3fdf",
+  "design": "Post-R27 development sensitivity on previously examined paths. The endpoint results and two analytic controls were known before implementation.",
+  "question": "How large a difference in refusal probability between the two negative-first-return regimes is consistent with the R27 common target ceiling?",
+  "scope": "Three development calendars, Kelly and Markowitz, caps 0/20/40/60/80, terminal haircuts 0 and 1/5, series and separated pairs. Use the fixed R27 books, regime weights and equiprobable pairs.",
+  "event": "Terminal loss strictly above 10000 USD; robust acceptance requires the maximum probability to be at most 1/100 on each calendar. Select the maximum cap in the intersection of full passing sets.",
+  "law": "For each calendar keep sum(m_i*r_i)=q, 0<=r_i<=1 and abs(r_a-r_b)<=delta for the two regimes with negative first SPY return. Keep both q and delta continuous on [0,1].",
+  "endpoints": "delta=0 recovers the first-sign information class; delta=1 recovers the full-path information class on these three distinct regimes. Compare their complete upper-probability curves with R27.",
+  "outputs": "Exact statewise upper-probability surfaces, complete phase map of the common maximum ceiling, threshold inclusion rules, separating examples and input hashes. Distinguish the upper probability from the actual market law.",
+  "verification": "Use rational arithmetic. Verify the decision map on all faces of the arrangement of risk-threshold lines, including vertices and open edges. Compare with the endpoint curves on their full domains. Use a distinct LP vertex calculation for the two controls and their boundary cases.",
+  "controls": [
+    "With haircut 1/5 and series at q=1/20, the 80% Kelly ceiling passes through delta=9/80 inclusive",
+    "With haircut 1/5 and series at q=97/100, the 60% Kelly ceiling passes through delta=9/200 inclusive"
+  ],
+  "limitations": "delta is a scenario restriction on conditional refusal probabilities, without market calibration. The choice of refusal family is made once. The existing portfolios adapt their orders on each path. The earlier admission status of an independent market year is outside this calculation.",
+  "sha256_relative_to_annual_joint_caps": {
+    "calibration.json": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85",
+    "paths.json.gz": "392b61a7a54295722c022f91d16b745cd0f17deed7b2124869f664b0bd2ffccb",
+    "transfer/paths.json.gz": "a0d5a7377d1cf136aa4a31bff7735b3a4487e475b0c1e0443c99a32ff8fe8e73",
+    "information_series/protocol.json": "3d59868419d78c67b126d6ba65568fcd98101dc7e775812ed7e6d3c98542d3d9",
+    "information_series/result.json.gz": "b7049bf11eadf6f30be9af2add2e43d80e3c6e374706ff51790b9c1563b8c665"
+  }
+}
