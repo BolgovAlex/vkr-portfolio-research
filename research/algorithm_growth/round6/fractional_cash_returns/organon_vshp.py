@@ -64,11 +64,31 @@ def audit():
             Fraction(organon["disposal_consideration_usd"]) - Fraction(organon["disposal_cost_usd"])
             != Fraction(organon["realized_gain_usd"])):
         raise ValueError("The compared disposal date or the reported gain differs")
+    position = source["merck_year_end"]
+    year_end_shares = Fraction(position["shares"])
+    year_end_carrying_value = Fraction(position["carrying_value_usd"])
+    if (year_end_shares != Fraction(merck["disposed_shares"]) or
+            year_end_carrying_value != Fraction(merck["disposal_prior_year_carrying_value_usd"])):
+        raise ValueError("The prior-year Merck amount and carrying value differ across the two reports")
+    if (Fraction(merck["disposal_consideration_usd"]) - Fraction(merck["disposal_carrying_value_usd"])
+            != Fraction(merck["disposal_realized_gain_usd"])):
+        raise ValueError("The Merck disposal gain fails to reconcile")
+    unchanged_position_entitlement = ratio * year_end_shares
+    position_checkpoint = {
+        "year_end_quantity_equals_q2_disposal_quantity": True,
+        "year_end_carrying_value_equals_q2_prior_year_carrying_value": True,
+        "hypothetical_entitlement_if_all_year_end_shares_retained_rights": str(unchanged_position_entitlement),
+        "hypothetical_entitlement_minus_reported_organon_acquisition": str(unchanged_position_entitlement - acquired),
+        "merck_equivalent_of_entitlement_difference": str(year_end_shares - origin_quantity),
+        "record_date_shares": None,
+        "settled_cash_availability_date": None,
+    }
     fractions = sorted({(count * ratio) % 1 for count in range(1, ratio.denominator)})
     return {
         "sha256": {path.name: sha256(path.read_bytes()).hexdigest() for path in (SOURCES, PRIOR, ISSUER)},
         "reported_acquisition_quantities_reproduce_issuer_ratio": True,
         "organon_acquired_minus_disposed_as_reported_shares": str(acquired - disposed),
+        "merck_position_checkpoint": position_checkpoint,
         "possible_irs_fractions_from_whole_merck_shares": [str(fraction) for fraction in fractions],
         "cases_irs_nearest_dollar": {
             "direct_report_rounding": scenarios(organon, farmer, irs, fractions, Fraction(0)),
