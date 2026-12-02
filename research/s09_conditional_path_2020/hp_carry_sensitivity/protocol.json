@@ -1,0 +1,36 @@
+{
+  "id": "m04-annual-pair-hp-carry-post-hoc-v1",
+  "pre_run_date": "2026-12-02",
+  "publication_reference": "1d728eb",
+  "parent_hashes": {
+    "protocol.json": "4419418fee899e2c16f850b18d847644427c98bbb0fb02d78437e5987a9860fb",
+    "primary_summary.json": "a116bb2eab2d616e6d649e1afee01ae5e0bcf687f0db543e71282c47aa2ab950",
+    "sensitivity_summary.json": "3c82814a360a3236973d72aedcb80d0c8541712f08349ab5a2ad4538bc9ce321",
+    "sensitivity_verification.json": "6ce2fdb2bcf55dda47fe9165a0969ce4226aedb405f21ddef7823e2fb25b34f8",
+    "mask_receipt.json": "fb21f6a5f5cb7eabc2046b3aa6c6c9f6d51de30cf13686359cff05b3a13d6c78"
+  },
+  "parent_runner_sha256": "0c7f0f3e9a99d2d7fa8c02e347a3837eb1861672a8cea6105cbfdcc76a4f1ee9",
+  "market_input_contract": "Require exact supplied SHA-256; accept only date-keyed positive two-place USD nominal XNYS closes, no execution authorization.",
+  "security_id": "CUSIP.423452101",
+  "symbol": "HP",
+  "currency": "USD",
+  "primary_mic": "XNYS",
+  "first_added_date": "2020-11-03",
+  "last_added_date": "2020-12-30",
+  "added_market_sessions": 40,
+  "dividend": {
+    "ex_date": "2020-11-12",
+    "record_date": "2020-11-13",
+    "payable_date": "2020-12-01",
+    "usd_per_share": "0.25",
+    "issuer": "https://www.sec.gov/Archives/edgar/data/46765/000004676520000030/q4fy20earningsrelease.htm"
+  },
+  "scope": "Only the six incomplete separated_1 accounts and two independently specified variants. Retain all 24 completed published books and weights. Same frozen M04 forecasts, signal seeds, nominal ledger, model factor scaling, risk gates, events other than the explicit HP dividend and existing security-level trade_keys.",
+  "variants": {
+    "price_only": "40 new valuation-only closes; no event changes.",
+    "price_and_dividend": "Same 40 valuation-only closes. Record gross HP dividend on unchanged nominal units at ex date, release exactly once at the model PAYMENT phase on payable date after that day's fills; no assertion of historical custody or cash availability."
+  },
+  "validation": "Check original 213 dates, orders, fills and NAV of each truncated tape through 02.11 inclusive. All 12 forecast target weights/draw digests must match original certificates for each market. Verify HP has no eligible trade key during the extension. Compare price-only and cash variants on entitlement and settlement, reconcile all daily marks independently and count unmatched mass honestly.",
+  "tail": "Use the previous separated mixture weights and substitute only the six NULL terminal losses with completed new accounts for each variant. Previously missing mass is 1/4 per arm, so there is no previous separated point VaR or ES. Preserve unchanged primary and series metrics.",
+  "claims": "Post hoc sensitivity on 2020 development data; no market execution or settlement validation, no change to the published R26 scope or S01/S10 admission."
+}

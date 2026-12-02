@@ -9,6 +9,8 @@ const paper = path.resolve(process.argv[2]);
 const out = path.resolve(process.argv[3]);
 const revision = process.env.VKR_SOURCE_REVISION;
 if (revision && !/^[0-9a-f]{40}$/.test(revision)) throw new Error('Ожидается полный SHA ревизии для ссылок');
+const edition = process.env.VKR_EDITION;
+if (edition && !/^R\d+$/.test(edition)) throw new Error('Ожидается номер редакции вида R27');
 const source = fs.readFileSync(paper, 'utf8');
 const boundary = source.indexOf('## Аннотация');
 if (boundary < 0) throw new Error('Не найдена аннотация');
@@ -106,10 +108,10 @@ const html = [
   '.figure-caption { display: block; margin-top: 2mm; font-size: 10pt; }',
   '.katex { font-size: 1em; } .katex-display { margin: 4mm 0; break-inside: avoid; }',
   '</style></head><body>',
-  '<header class="cover"><div class="cover-top">Национальный исследовательский университет<br>«Высшая школа экономики»<br>Факультет компьютерных наук · Прикладная математика и информатика</div>',
+  '<header class="cover"><div class="cover-top">Национальный исследовательский университет<br>«Высшая школа экономики»<br>Факультет компьютерных наук, Прикладная математика и информатика</div>',
   '<div><h1>Формирование и оптимизация<br>инвестиционного портфеля</h1><p class="cover-subtitle">Application of Kelly criterion to Portfolio Management</p></div>',
   '<p class="cover-author">Александр Сергеевич Болгов</p>',
-  '<p class="cover-date">Исследовательская ВКР · Версия для проверяющего<br>2 декабря 2026 года</p></header>',
+  '<p class="cover-date">Исследовательская ВКР, версия для проверяющего' + (edition ? ' ' + edition : '') + '<br>2 декабря 2026 года</p></header>',
   contents,
   body,
   '</body></html>',
