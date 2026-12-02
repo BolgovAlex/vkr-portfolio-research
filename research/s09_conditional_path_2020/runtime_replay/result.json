@@ -1,0 +1,158 @@
+{
+  "source": {
+    "date": "2026-11-21",
+    "input_sha_match": "45/45",
+    "code_sha_match": "18/18",
+    "result_sha256": "67756b683c958405de70b0d327616d6496ced4948f1965fca03ef18e00eeaa4e",
+    "original_binary_provenance_observed": false
+  },
+  "arm64": {
+    "strict_checks": [
+      {
+        "variant": "VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "exit_code": 1,
+        "first_failed_check": "weights.csv",
+        "native_check": true
+      },
+      {
+        "variant": "VECLIB unset, OPENBLAS_NUM_THREADS=1",
+        "exit_code": 1,
+        "first_failed_check": "weights.csv",
+        "native_check": true
+      }
+    ],
+    "diagnostic_only_memory_csv_comparison": {
+      "note": "Bypassed only weights.csv string equality in memory to reach scenario_diagnostics.csv; the generated strings were not written and this is not acceptance.",
+      "VECLIB_1_run_1": {
+        "weights_generated_sha256": "ebbeb757132f7c0ac93fe68dc42fce167c6cda2c77d142c44d7adc3cf6dc7519",
+        "scenario_diagnostics_generated_sha256": "51f7604bf0c0c457a37a7ca6fb626ccceb5a6e3c09acba5347053f7695a5d872"
+      },
+      "VECLIB_1_run_2": {
+        "weights_generated_sha256": "ebbeb757132f7c0ac93fe68dc42fce167c6cda2c77d142c44d7adc3cf6dc7519",
+        "scenario_diagnostics_generated_sha256": "51f7604bf0c0c457a37a7ca6fb626ccceb5a6e3c09acba5347053f7695a5d872"
+      },
+      "VECLIB_unset_run_1": {
+        "weights_generated_sha256": "ebbeb757132f7c0ac93fe68dc42fce167c6cda2c77d142c44d7adc3cf6dc7519",
+        "scenario_diagnostics_generated_sha256": "51f7604bf0c0c457a37a7ca6fb626ccceb5a6e3c09acba5347053f7695a5d872"
+      },
+      "within_mode_deterministic": true,
+      "cap_changed_output": false,
+      "delta_vs_saved": {
+        "weights_rows": 1335,
+        "weights_max_abs_delta": 4.5410897264730465e-13,
+        "diagnostic_rows": 107,
+        "diagnostic_cells": 508,
+        "counter_row": "path_log_recent_mean 2020-05-29: cut_rounds 16->15, cuts 17->16"
+      }
+    },
+    "saved_outputs_after_tests": {
+      "weights.csv": "287d752b7763cf732d630cc0c3be7ebafdab5e911d3ef20f6e370c58a56bcf16",
+      "scenario_diagnostics.csv": "7fb4b557b8563d0f93a2d1aed7e9d81fc0e0560be88fa397b1166ce7443764d5"
+    }
+  },
+  "x86_64": {
+    "python": "3.13.2 (main, Feb 12 2025, 15:13:57) [Clang 19.1.6 ]",
+    "platform": "macOS-26.5.1-x86_64-i386-64bit-Mach-O",
+    "versions": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "pyarrow": "21.0.0",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "native_check_exit_code": 1,
+    "first_difference": "AssertionError: weights.csv",
+    "numpy_blas": "0.3.30",
+    "scipy_blas": "Accelerate",
+    "wheels": [
+      {
+        "filename": "scipy-1.17.0-cp313-cp313-macosx_14_0_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/fd/0e/9eeeb5357a64fd157cbe0302c213517c541cc16b8486d82de251f3c68ede/scipy-1.17.0-cp313-cp313-macosx_14_0_x86_64.whl",
+        "pypi_sha256": "423ca1f6584fc03936972b5f7c06961670dbba9f234e71676a7c7ccf938a0d61",
+        "download_sha256": "423ca1f6584fc03936972b5f7c06961670dbba9f234e71676a7c7ccf938a0d61",
+        "sha_verified": true,
+        "wheel_tag": "cp313-cp313-macosx_14_0_x86_64"
+      },
+      {
+        "filename": "threadpoolctl-3.6.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/32/d5/f9a850d79b0851d1d4ef6456097579a9005b31fea68726a4ae5f2d82ddd9/threadpoolctl-3.6.0-py3-none-any.whl",
+        "pypi_sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb",
+        "download_sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb",
+        "sha_verified": true,
+        "wheel_tag": "py3-none-any"
+      }
+    ],
+    "extension_hashes": {
+      "numpy._core._multiarray_umath": "b9d587ed61e73195cd4507b328fdb79b303244e1f59c26f744e15f27c15de338",
+      "scipy.optimize._slsqplib": "d4220305cb866eae5e1f2bf735cd8750e20818f41248ce8c6a4ca188a8edaafc",
+      "scipy.optimize._highspy._core": "f62d19ad7aa7b8bb647567fcfcff5c263929ce1c7a351404062011c3c92cc764",
+      "scipy.linalg._fblas": "7c23dbbe4ee014dbee068fbfbee2fa1cb967126701dc96286c73c77d23a45ced"
+    },
+    "diagnostic_only_table_status": {
+      "daily.csv": {
+        "byte_identical": true,
+        "saved_sha256": "15eaac3991b89f7cbfec4ba15b140e3e3f906b143b1bd7dad258249b4400aee1",
+        "generated_sha256": "15eaac3991b89f7cbfec4ba15b140e3e3f906b143b1bd7dad258249b4400aee1",
+        "saved_rows": 2794,
+        "generated_rows": 2794,
+        "changed_rows": 0,
+        "changed_cells": 0
+      },
+      "fills.csv": {
+        "byte_identical": true,
+        "saved_sha256": "4e37d3cbae738d2f00a9632a4e5122cdb5bf94f399e09617bb586cd0a0ca65cd",
+        "generated_sha256": "4e37d3cbae738d2f00a9632a4e5122cdb5bf94f399e09617bb586cd0a0ca65cd",
+        "saved_rows": 956,
+        "generated_rows": 956,
+        "changed_rows": 0,
+        "changed_cells": 0
+      },
+      "orders.csv": {
+        "byte_identical": true,
+        "saved_sha256": "957de148f1ad028c0dd0bc197550ef688d3543ea0c892fc213252426e7967dd2",
+        "generated_sha256": "957de148f1ad028c0dd0bc197550ef688d3543ea0c892fc213252426e7967dd2",
+        "saved_rows": 1013,
+        "generated_rows": 1013,
+        "changed_rows": 0,
+        "changed_cells": 0
+      },
+      "pairs.csv": {
+        "byte_identical": true,
+        "saved_sha256": "7677e26ed1e736c474018d3f241190df02ef72771dc65579dfcc999d38b2c093",
+        "generated_sha256": "7677e26ed1e736c474018d3f241190df02ef72771dc65579dfcc999d38b2c093",
+        "saved_rows": 9,
+        "generated_rows": 9,
+        "changed_rows": 0,
+        "changed_cells": 0
+      },
+      "scenario_diagnostics.csv": {
+        "byte_identical": false,
+        "saved_sha256": "7fb4b557b8563d0f93a2d1aed7e9d81fc0e0560be88fa397b1166ce7443764d5",
+        "generated_sha256": "2dc7bef3e65e355c4cefecca13a19129cf3b463c0624c97c5ff12279ffaa13fa",
+        "saved_rows": 132,
+        "generated_rows": 132,
+        "changed_rows": 104,
+        "changed_cells": 461
+      },
+      "summary.csv": {
+        "byte_identical": true,
+        "saved_sha256": "4e92516a0ae2576f24173b59139df7f5ae7243cdd2ee3e811561f78c2e312298",
+        "generated_sha256": "4e92516a0ae2576f24173b59139df7f5ae7243cdd2ee3e811561f78c2e312298",
+        "saved_rows": 11,
+        "generated_rows": 11,
+        "changed_rows": 0,
+        "changed_cells": 0
+      },
+      "weights.csv": {
+        "byte_identical": false,
+        "saved_sha256": "287d752b7763cf732d630cc0c3be7ebafdab5e911d3ef20f6e370c58a56bcf16",
+        "generated_sha256": "a6cc0bb93505bfba2e169c5950132f4fd928257abc9da001917c6acc5ae7a21e",
+        "saved_rows": 1984,
+        "generated_rows": 1984,
+        "changed_rows": 1338,
+        "changed_cells": 1338
+      }
+    }
+  },
+  "limit": "Diagnostic CSV captures were in memory only. Neither native check passed. The checked environments do not identify the original binaries."
+}

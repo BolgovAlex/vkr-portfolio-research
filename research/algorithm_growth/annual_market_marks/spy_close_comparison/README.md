@@ -36,7 +36,7 @@ python3 research/algorithm_growth/annual_market_marks/spy_close_comparison/audit
 Для независимого расчета передать тот же ZIP
 
 ```sh
-python3 -B research/algorithm_growth/annual_market_marks/spy_close_comparison/verify_independent.py \
+python3.12 -B research/algorithm_growth/annual_market_marks/spy_close_comparison/verify_independent.py \
   --archive '/Users/asbolgov/Documents/ChatGPT/вкр/VKR_S08_ANNUAL_CTA_2026-12-02.zip'
 ```
 
