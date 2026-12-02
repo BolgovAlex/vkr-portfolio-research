@@ -1,0 +1,111 @@
+{
+  "capture_cutoff_moscow": "2026-12-03 01:45:00 MSK",
+  "capture_cutoff_utc": "2026-12-02T22:45:00Z",
+  "capture_session": "2026-12-02",
+  "captured_fields": {
+    "data": [
+      "symbol",
+      "companyName",
+      "stockType",
+      "exchange",
+      "assetClass",
+      "marketStatus",
+      "primaryData",
+      "secondaryData"
+    ],
+    "primaryData": [
+      "lastSalePrice",
+      "netChange",
+      "percentageChange",
+      "lastTradeTimestamp",
+      "isRealTime",
+      "bidPrice",
+      "askPrice",
+      "bidSize",
+      "askSize",
+      "volume",
+      "currency"
+    ],
+    "secondaryData": [
+      "lastSalePrice",
+      "netChange",
+      "percentageChange",
+      "lastTradeTimestamp",
+      "isRealTime",
+      "bidPrice",
+      "askPrice",
+      "bidSize",
+      "askSize",
+      "volume",
+      "currency"
+    ],
+    "top_level": [
+      "status",
+      "message",
+      "data"
+    ]
+  },
+  "inputs": {
+    "after_0110_sha256": "66f3aae89d9cc29160fde0f3e81c9c010091ae3b46f6d1339dc62bf59e14dc8a",
+    "dec01_prices_sha256": "8e299cda1bae21a997b0d0d0a9f46d5b06a85c8f5170757c28b1cff215791d11"
+  },
+  "question": "One timestamped Nasdaq quote-info snapshot for the frozen December 2 2026 150-symbol USD universe; compare inferred previous close to the frozen December 1 daily references",
+  "reference_comparison": {
+    "DASH_price_usd": "169.16",
+    "DASH_source": "research/algorithm_growth/annual_market_marks/dec02_observations/after_0110.json",
+    "DASH_source_sha256": "66f3aae89d9cc29160fde0f3e81c9c010091ae3b46f6d1339dc62bf59e14dc8a",
+    "comparison": "Exact Decimal: implied previous close = secondary close - secondary netChange; compare to the 2026-12-01 reference and report exact differences/mismatches and maximum absolute/relative error",
+    "official_149_sha256": "8e299cda1bae21a997b0d0d0a9f46d5b06a85c8f5170757c28b1cff215791d11",
+    "official_149_source": "research/algorithm_growth/annual_market_marks/dec01_prices.csv",
+    "official_previous_date": "2026-12-01"
+  },
+  "required_validity": {
+    "assetClass": "STOCKS",
+    "implied_previous_close": "secondaryData.lastSalePrice - secondaryData.netChange, must be positive",
+    "marketStatus": "After-Hours",
+    "secondaryData.lastSalePrice": "positive Decimal USD",
+    "secondaryData.lastTradeTimestamp": "Closed at Dec 2, 2026 4:00 PM ET",
+    "secondaryData.netChange": "valid signed Decimal USD",
+    "status_rCode": 200,
+    "symbol_matches_request": true
+  },
+  "roster": {
+    "added_reference": {
+      "date": "2026-12-01",
+      "price_usd": "169.16",
+      "source": "Nasdaq DASH historical daily captured in dec02_observations/after_0110.json",
+      "symbol": "DASH"
+    },
+    "canonical_symbol_price_sha256": "28831e8b4e1136b1649521b6616aa0eb151ff6e0bc7f3a967c11cb9367b899d5",
+    "count": 150,
+    "currency_scope": "USD US-listed tickers; quote currency fields preserved as returned and may be null",
+    "ordered_symbols_sha256": "397b9f1e96b1456f9fc894778bf16eac800d738948126a71b8a48c8e8b51d4d5",
+    "pilot_symbols": [
+      "AAPL",
+      "ABNB",
+      "ADBE",
+      "ADI"
+    ],
+    "source_file": "research/algorithm_growth/annual_market_marks/dec01_prices.csv",
+    "source_rows": 149,
+    "source_sha256": "8e299cda1bae21a997b0d0d0a9f46d5b06a85c8f5170757c28b1cff215791d11",
+    "unique_symbols": 150
+  },
+  "route_template": "https://api.nasdaq.com/api/quote/{symbol}/info?assetclass=stocks",
+  "scope": "Retrospective daily estimate with observed capture time; not NOCP evidence, not execution price/condition, and point-in-time meaning of quote fields is unknown. Do not replace the preserved 150x231 source-price series",
+  "scratch_archive": "/private/tmp/vkr-s08-quote-snapshot-20261202/quotes.zip",
+  "transport": {
+    "attempts_per_symbol": 1,
+    "bulk_gate": "All first four roster symbols return parseable matching symbol, rCode 200, STOCKS, After-Hours, and exact regular-close secondary timestamp",
+    "max_concurrent": 4,
+    "on_429": "Stop scheduling all new requests immediately; let only already-in-flight requests finish and preserve their responses",
+    "pilot_before_bulk": true,
+    "retries": 0,
+    "stop_after_cutoff": true,
+    "stop_on_status": [
+      401,
+      403,
+      429
+    ]
+  }
+}
