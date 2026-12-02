@@ -1,0 +1,60 @@
+{
+  "base_revision": "bc360c113a4994f7d592d98b9c38ed41db46a7de",
+  "question": "How do information available before assignment and adjacency of two refusals separately affect the upper annual exceedance probability and the admitted stock cap on the same saved books?",
+  "annual_sessions": 252,
+  "initial_usd": 100000,
+  "commission_bps_per_side": "3",
+  "profile": "conservative",
+  "loss_event_strictly_greater_than_usd": 10000,
+  "maximum_exceedance_probability": "1/100",
+  "methods": [
+    "kelly",
+    "markowitz"
+  ],
+  "ceiling_percent": [
+    0,
+    20,
+    40,
+    60,
+    80
+  ],
+  "terminal_equity_haircuts": [
+    "0",
+    "1/5"
+  ],
+  "calendar_origins": [
+    "2017-03-31",
+    "2018-04-30",
+    "2020-12-31"
+  ],
+  "information": {
+    "independent": "All regimes in one observable group",
+    "first_sign": "Sign of the first SPY factor return after the origin close, available only after the next close and before the first possible assigned refusal",
+    "full_path": "Each distinct full SPY factor path in its own group; ex-post upper benchmark"
+  },
+  "evidence": {
+    "assess.py": "a58f335a2ac4a7d10c5d23487c611c6b435c009813d07021616797de0a4fa2af",
+    "assess_transfer.py": "697fe4e1779886e04e53f79858c52e4499854dde66fd35fa6c48b1ab75087e6f",
+    "protocol.json": "1832e3164d758b5af9d9dd8ea4a8c9a3c1a86548cab8a87e12e4ace6588f36a7",
+    "paths.json.gz": "392b61a7a54295722c022f91d16b745cd0f17deed7b2124869f664b0bd2ffccb",
+    "evidence.json": "46237a07473375d5d1dc0e7d602e2830c01fed323825053bab200ca485860719",
+    "transfer/protocol.json": "c1afffac6a4e55dc678c9f310c27f4cd2c50861c283b005ec6a5321cf17a6337",
+    "transfer/paths.json.gz": "a0d5a7377d1cf136aa4a31bff7735b3a4487e475b0c1e0443c99a32ff8fe8e73",
+    "transfer/evidence.json": "39d79448462549817968372734b46d4215ca790e78f404b87a8ad240f57d636a",
+    "calibration.json": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85"
+  },
+  "allocation": "For each fixed q in [0,1], preserve each market group mass. Allocate x_g to the family within [0,m_g] with sum x_g=q. Keep both pairs within a family equiprobable independently of the market regime conditional on that family. A group uses one conditional probability x_g/m_g.",
+  "series_comparison": "Compare series minus separated under the same conditional family probabilities group by group. Separately report the difference of the two independently optimized upper bounds.",
+  "risk_output": "Exact piecewise-affine lower and upper exceedance bounds and attaining group allocations. At allocation breakpoints and admission thresholds preserve VaR99 under the displayed extremizing laws. Keep q=1/2 as the baseline check. Preserve all grid points passing within each calendar and their intersection for each q.",
+  "acceptance_tolerance": "1e-8",
+  "causal_checks": "Replay frozen account prefix receipts; verify the first sign precedes assignment, uses factor levels through the first close only and is invariant to changes after that close and to relabeling scenario IDs. Full path assignment is deliberately ex post.",
+  "scope": "A one-time scenario mass assignment on developmental books with adaptive account actions and fixed existing milestones. Source books are provided as captured receipts. No new generation of the cash ledgers, transfer to realized market frequencies, or access to reserved 2022–2025 outcomes.",
+  "primary_information_contrast": {
+    "family": "series",
+    "difference": "Worst-calendar upper exceedance probability with full path minus worst-calendar upper exceedance probability with first sign at the same cap, haircut and q",
+    "report": "Exact regions over the full q range for every method, cap and haircut without selecting one q from observed outcomes",
+    "decision_difference": "Largest cap in the intersection of individually admitted calendars with first sign minus its counterpart with full path",
+    "minimum_effect_probability": "1/100",
+    "minimum_effect_cap_percentage_points": 5
+  }
+}
