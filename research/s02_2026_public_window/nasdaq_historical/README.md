@@ -26,3 +26,5 @@
 python3.12 -B -m research.s02_2026_public_window.nasdaq_historical.audit \
   --raw /path/to/nasdaq --reference /path/to/november-observation --check
 ```
+
+Номинальные цены до и после всех пяти событий дополнительно проверены по CTA. Для четырех выделений рассчитана общая оценка акции и права по условиям эмитентов. [Отдельная сверка](../cta_event_marks/README.md)
