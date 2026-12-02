@@ -1,0 +1,47 @@
+{
+  "question": "Do deterministic terminal price marking errors change admitted Kelly or calendar Markowitz caps in the frozen M05 books?",
+  "scope": "Developmental sensitivity only. Existing books, quantities, cash, orders, fills, rights, regime masses, conditional q and delta, and admission rule are fixed. No S criterion is changed.",
+  "controls": [
+    {"family": "series", "q": "1/20", "delta": "0", "source_control": "branch_mass_imbalance and R28 planes, series q=1/20 delta=0"},
+    {"family": "series", "q": "1/20", "delta": "9/200", "source_control": "branch_mass_imbalance and R28 planes, series q=1/20 delta=9/200"},
+    {"family": "series", "q": "97/100", "delta": "9/200", "source_control": "branch_mass_imbalance and R28 planes, series q=97/100 delta=9/200"},
+    {"family": "separated", "q": "1/50", "delta": "0", "source_control": "branch_mass_imbalance and R28 planes, separated q=1/50 delta=0"}
+  ],
+  "policies": ["kelly", "markowitz"],
+  "calendar_origins": ["2017-03-31", "2018-04-30", "2020-12-31"],
+  "ceiling_percent": [0, 20, 40, 60, 80],
+  "haircut": ["0", "1/5"],
+  "terminal_mark_error_fraction": ["0", "1/10000", "1/1000", "1/200", "1/100"],
+  "equal_mask_parameter_eta": "0",
+  "loss_event": "L_pre + h E +/- (1-h) epsilon E > 10000 USD; strict exceedance",
+  "upper_sign": "plus sign is lower marked terminal value and adverse to loss; minus sign is higher marked terminal value",
+  "baseline": "epsilon=0, identical to R28 risk planes and the branch_mass_imbalance eta=0 aggregate at the same h; the q=1/20, delta=9/200 control is taken from that accepted branch/R28 grid, not continuous_haircut controls",
+  "admission": "For each policy, control and scenario, take maximum exact upper conditional risk over the three calendars for each cap; pass if at most 1/100; report all passing caps and their maximum.",
+  "first_boundary": "For adverse mark error, enumerate exact Fraction event thresholds over epsilon in [0,1/100]; find the first threshold after which the selected cap changes. Equality at the strict loss threshold remains non-exceeding.",
+  "acceptance": [
+    "Use the complete frozen books and all five caps, both policies, and all three calendars.",
+    "Hold q, delta, eta, regime weights and every execution/accounting input fixed.",
+    "Use exact rational arithmetic; cross-check epsilon=0 risks against R28 planes, branch_mass_imbalance eta=0 aggregates, and independently enumerate feasible rate vertices.",
+    "Report adverse and favorable valuation polarities, baseline, complete passing cap sets, and exact first adverse boundary if present.",
+    "State that this tests terminal residual valuation for already-computed accounts only; it does not calibrate pre-signal prices, status, execution, or cash eligibility."
+  ],
+  "sha256_relative_to_annual_joint_caps": {
+    "assess.py": "a58f335a2ac4a7d10c5d23487c611c6b435c009813d07021616797de0a4fa2af",
+    "protocol.json": "1832e3164d758b5af9d9dd8ea4a8c9a3c1a86548cab8a87e12e4ace6588f36a7",
+    "calibration.json": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85",
+    "paths.json.gz": "392b61a7a54295722c022f91d16b745cd0f17deed7b2124869f664b0bd2ffccb",
+    "transfer/paths.json.gz": "a0d5a7377d1cf136aa4a31bff7735b3a4487e475b0c1e0443c99a32ff8fe8e73",
+    "information_series/protocol.json": "3d59868419d78c67b126d6ba65568fcd98101dc7e775812ed7e6d3c98542d3d9",
+    "information_series/study.py": "c984afa5171d29f9532e8d0531ce0844bcd11bbbe68ccbbd7b2ea2b99ed2b302",
+    "information_series/curves.py": "edce36cbd0444752f7d8f0d4cd4ba2b635cb846fb86071943b7ff4929ebd2508",
+    "information_series/within_sign/risk.py": "96d7b9c42fe400e0beee50fceafb29751ab96eda66ed8a92f867b7bec20d7006",
+    "information_series/within_sign/result.json": "feddc0c6cc7c4a3183cb662ee7a37ec0ae4a3c1ff9deb5971609bcce275a4e91",
+    "information_series/continuous_haircut/protocol.json": "213f6be9be4a1c84d5ecf40f3b81ce2c1c58e9c68ba212103b5519cf38fc93b1",
+    "information_series/continuous_haircut/run.py": "2f005324681b1e2ac7c325ff39bf2da5e6b767611cef6546b9e93222e0a63c89",
+    "information_series/continuous_haircut/result.json": "12d795fd48a2443c09db1209eb379ca967cdfc327640bf23187a5669844621ff",
+    "information_series/branch_mass_imbalance/protocol.json": "82d27fbf77be2a2b8b72ac6cf8db6d64d117f606bbc81301fe075f1ea1597134",
+    "information_series/branch_mass_imbalance/run.py": "1f1a450d0dd49cf71cec1e3ab748c0147bc8fcf28566160dc1085ac33be66557",
+    "information_series/branch_mass_imbalance/result.json": "d157163d34b76754b1a8ff4676bff3d7f56b73af0cc51bda9c998747bd3d03a9"
+  },
+  "run_source_sha256": "recorded in result.json from the frozen run.py bytes"
+}
