@@ -1,0 +1,1051 @@
+{
+  "date": "2020-08-03",
+  "scope": "Only public Arca channels 9, 10, 11; this is not Nasdaq listing-market data",
+  "target_selection": "Four prior CrossStats-matched keys plus five keys from the fewest-strict-gap window; overlap is two",
+  "targets": {
+    "AMG": "CUSIP.008252108",
+    "CCL": "CUSIP.143658300",
+    "CHD": "CUSIP.171340102",
+    "EXPE": "CUSIP.30212P303",
+    "GRMN": "CUSIP.H2906T109",
+    "NKTR": "CUSIP.640268108",
+    "TRIP": "CUSIP.896945201"
+  },
+  "contract_admission": {
+    "source_kind": null,
+    "sell_reference_supported": false,
+    "observation": "venue_execution_diagnostic_only",
+    "reason": "103/110 lack sale-condition fields; Arca is not the Nasdaq listing market and these rows do not identify the strategy order"
+  },
+  "mapping_provenance": "research/algorithm_growth/round6/published_exit_auction/late_crossstats.json and round6 documented dated CUSIP matches",
+  "method": "Type 103 and 110 printable=1 in [15:59:00,16:00:00), exclude all subsequent type 112 with the same symbol/trade ID. Types 103 and 110 do not include sale condition, so no regular-sale classification is asserted.",
+  "status_interpretation": "Raw 34 fields and session markers are shown; SSR events are not halt transitions. This is Arca venue data, not Nasdaq primary status or proof of a strategy order. Gap causes are unresolved, so no complete upstream coverage is asserted.",
+  "time_interpretation": "Eastern clock inferred from observed market-state transitions at 04:00 and 09:30, not independently established by the cited CSV specification",
+  "specification": "https://www.nyse.com/publicdocs/nyse/data/TAQ_XDP_Products_Client_Spec_v2.2a.pdf",
+  "script_sha256": "bd5b246bcb98538e2059204dc8e5392f1b7cf9e2ece7389a6114a397560f8f9c",
+  "channels": [
+    {
+      "channel": 9,
+      "file": "arca_9.gz",
+      "bytes": 373475466,
+      "sha256": "7b2565fa281a5e0cfa0acb98af9552b7323380b02598bfb9d0956e49bb74489d",
+      "url": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20ARCA%20INTEGRATED%20FEED/EQY_US_ARCA_IBF_9_20200803.gz",
+      "source_format": "NYSE TAQ XDP Integrated, CSV gzip",
+      "records": 20523867,
+      "unique_mapped_symbols": 1118,
+      "get_probe_headers": "get_9.headers",
+      "gzip_crc_and_eof_verified": true,
+      "sequence_backwards_count": 0,
+      "sequence_gap_events": 57874,
+      "sequence_missing_values": 57874,
+      "first_sequence_gaps": [
+        {
+          "line": 2,
+          "previous": 2,
+          "current": 4
+        },
+        {
+          "line": 4,
+          "previous": 5,
+          "current": 7
+        },
+        {
+          "line": 6,
+          "previous": 8,
+          "current": 10
+        },
+        {
+          "line": 8,
+          "previous": 11,
+          "current": 13
+        },
+        {
+          "line": 10,
+          "previous": 14,
+          "current": 16
+        }
+      ],
+      "sequence_note": "Missing channel sequence numbers are recorded; omitted control messages versus data loss was not established",
+      "message_type_counts": {
+        "100": 8482302,
+        "101": 397211,
+        "102": 7887828,
+        "103": 720451,
+        "104": 859751,
+        "105": 383604,
+        "110": 125332,
+        "111": 27,
+        "114": 1659442,
+        "3": 1118,
+        "34": 6801
+      },
+      "symbols": {
+        "AMG": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "CCL": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "CHD": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "EXPE": {
+          "mapping": [
+            {
+              "line": 93,
+              "raw": "3,140,EXPE,3,59,Q,C,100,81.01,0,0,N,.0001,1"
+            }
+          ],
+          "status_messages": [
+            {
+              "line": 94,
+              "raw": "34,142,00:24:24.856696320,EXPE,1,P,~,,,,,,~,P",
+              "time": "00:24:24.856696320",
+              "security_status": "P",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 5195,
+              "raw": "34,6314,03:58:00.013268480,EXPE,5,D,~,,,,,,~,P",
+              "time": "03:58:00.013268480",
+              "security_status": "D",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 8913,
+              "raw": "34,10033,04:00:00.018374912,EXPE,8,E,~,,,,,,~,E",
+              "time": "04:00:00.018374912",
+              "security_status": "E",
+              "halt_condition": "~",
+              "market_state": "E"
+            },
+            {
+              "line": 554272,
+              "raw": "34,574888,09:30:00.010081792,EXPE,686,O,~,,,,,,~,O",
+              "time": "09:30:00.010081792",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            {
+              "line": 20211651,
+              "raw": "34,20255667,16:00:00.012090368,EXPE,65710,L,~,,,,,,~,L",
+              "time": "16:00:00.012090368",
+              "security_status": "L",
+              "halt_condition": "~",
+              "market_state": "L"
+            },
+            {
+              "line": 20522246,
+              "raw": "34,20580121,20:00:00.008831744,EXPE,66337,X,~,,,,,,~,X",
+              "time": "20:00:00.008831744",
+              "security_status": "X",
+              "halt_condition": "~",
+              "market_state": "X"
+            }
+          ],
+          "last_status_before_1600": {
+            "line": 554272,
+            "raw": "34,574888,09:30:00.010081792,EXPE,686,O,~,,,,,,~,O",
+            "time": "09:30:00.010081792",
+            "security_status": "O",
+            "halt_condition": "~",
+            "market_state": "O"
+          },
+          "state_just_before_1600": {
+            "session": "O",
+            "halted": false,
+            "session_origin": {
+              "line": 554272,
+              "raw": "34,574888,09:30:00.010081792,EXPE,686,O,~,,,,,,~,O",
+              "time": "09:30:00.010081792",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            "halt_state_origin": {
+              "line": 554272,
+              "raw": "34,574888,09:30:00.010081792,EXPE,686,O,~,,,,,,~,O",
+              "time": "09:30:00.010081792",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            }
+          },
+          "first_status_at_or_after_1600": {
+            "line": 20211651,
+            "raw": "34,20255667,16:00:00.012090368,EXPE,65710,L,~,,,,,,~,L",
+            "time": "16:00:00.012090368",
+            "security_status": "L",
+            "halt_condition": "~",
+            "market_state": "L"
+          },
+          "last_minute_printed_events": 42,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [
+            {
+              "line": 20192506,
+              "raw": "103,20236519,15:59:57.260387840,EXPE,65603,16607036554903411,15410279,79.97,1,1,0,0",
+              "time": "15:59:57.260387840",
+              "msg_type": "103",
+              "trade_id": "15410279",
+              "price": "79.97",
+              "shares": "1",
+              "printable": "1"
+            },
+            {
+              "line": 20202217,
+              "raw": "103,20246231,15:59:58.638166016,EXPE,65620,16607036554908388,15416879,79.95,100,1,0,0",
+              "time": "15:59:58.638166016",
+              "msg_type": "103",
+              "trade_id": "15416879",
+              "price": "79.95",
+              "shares": "100",
+              "printable": "1"
+            },
+            {
+              "line": 20208250,
+              "raw": "103,20252265,15:59:59.630998528,EXPE,65645,16607036554917703,15417979,79.94,100,1,0,0",
+              "time": "15:59:59.630998528",
+              "msg_type": "103",
+              "trade_id": "15417979",
+              "price": "79.94",
+              "shares": "100",
+              "printable": "1"
+            }
+          ],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {
+            "100": 27698,
+            "101": 345,
+            "102": 24424,
+            "103": 3957,
+            "104": 1286,
+            "105": 1422,
+            "110": 503,
+            "114": 6696,
+            "34": 6
+          }
+        },
+        "GRMN": {
+          "mapping": [
+            {
+              "line": 215,
+              "raw": "3,323,GRMN,3,59,Q,C,100,98.59,0,0,N,.0001,1"
+            }
+          ],
+          "status_messages": [
+            {
+              "line": 216,
+              "raw": "34,325,00:24:24.857916160,GRMN,1,P,~,,,,,,~,P",
+              "time": "00:24:24.857916160",
+              "security_status": "P",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 5512,
+              "raw": "34,6631,03:58:00.017539584,GRMN,4,D,~,,,,,,~,P",
+              "time": "03:58:00.017539584",
+              "security_status": "D",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 9705,
+              "raw": "34,10825,04:00:00.019700736,GRMN,8,E,~,,,,,,~,E",
+              "time": "04:00:00.019700736",
+              "security_status": "E",
+              "halt_condition": "~",
+              "market_state": "E"
+            },
+            {
+              "line": 554664,
+              "raw": "34,575280,09:30:00.020107264,GRMN,121,O,~,,,,,,~,O",
+              "time": "09:30:00.020107264",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            {
+              "line": 20212564,
+              "raw": "34,20256580,16:00:00.024592896,GRMN,26799,L,~,,,,,,~,L",
+              "time": "16:00:00.024592896",
+              "security_status": "L",
+              "halt_condition": "~",
+              "market_state": "L"
+            },
+            {
+              "line": 20522343,
+              "raw": "34,20580218,20:00:00.012399616,GRMN,27162,X,~,,,,,,~,X",
+              "time": "20:00:00.012399616",
+              "security_status": "X",
+              "halt_condition": "~",
+              "market_state": "X"
+            }
+          ],
+          "last_status_before_1600": {
+            "line": 554664,
+            "raw": "34,575280,09:30:00.020107264,GRMN,121,O,~,,,,,,~,O",
+            "time": "09:30:00.020107264",
+            "security_status": "O",
+            "halt_condition": "~",
+            "market_state": "O"
+          },
+          "state_just_before_1600": {
+            "session": "O",
+            "halted": false,
+            "session_origin": {
+              "line": 554664,
+              "raw": "34,575280,09:30:00.020107264,GRMN,121,O,~,,,,,,~,O",
+              "time": "09:30:00.020107264",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            "halt_state_origin": {
+              "line": 554664,
+              "raw": "34,575280,09:30:00.020107264,GRMN,121,O,~,,,,,,~,O",
+              "time": "09:30:00.020107264",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            }
+          },
+          "first_status_at_or_after_1600": {
+            "line": 20212564,
+            "raw": "34,20256580,16:00:00.024592896,GRMN,26799,L,~,,,,,,~,L",
+            "time": "16:00:00.024592896",
+            "security_status": "L",
+            "halt_condition": "~",
+            "market_state": "L"
+          },
+          "last_minute_printed_events": 10,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [
+            {
+              "line": 20154619,
+              "raw": "103,20198625,15:59:50.121937152,GRMN,26694,16607036549506685,9241877,99.99,34,1,0,0",
+              "time": "15:59:50.121937152",
+              "msg_type": "103",
+              "trade_id": "9241877",
+              "price": "99.99",
+              "shares": "34",
+              "printable": "1"
+            },
+            {
+              "line": 20156999,
+              "raw": "103,20201005,15:59:50.476417792,GRMN,26701,16607036548989491,9243977,99.96,100,1,0,0",
+              "time": "15:59:50.476417792",
+              "msg_type": "103",
+              "trade_id": "9243977",
+              "price": "99.96",
+              "shares": "100",
+              "printable": "1"
+            },
+            {
+              "line": 20179499,
+              "raw": "110,20223510,15:59:55.110951424,GRMN,26733,9257577,99.94,26,1,0",
+              "time": "15:59:55.110951424",
+              "msg_type": "110",
+              "trade_id": "9257577",
+              "price": "99.94",
+              "shares": "26",
+              "printable": "1"
+            }
+          ],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {
+            "100": 10111,
+            "101": 44,
+            "102": 8886,
+            "103": 1685,
+            "104": 911,
+            "105": 841,
+            "110": 122,
+            "111": 1,
+            "114": 4555,
+            "34": 6
+          }
+        },
+        "NKTR": {
+          "mapping": [
+            {
+              "line": 449,
+              "raw": "3,674,NKTR,3,59,Q,C,100,22.16,0,0,N,.0001,1"
+            }
+          ],
+          "status_messages": [
+            {
+              "line": 450,
+              "raw": "34,676,00:24:24.860265728,NKTR,1,P,~,,,,,,~,P",
+              "time": "00:24:24.860265728",
+              "security_status": "P",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 4924,
+              "raw": "34,6043,03:58:00.007513344,NKTR,4,D,~,,,,,,~,P",
+              "time": "03:58:00.007513344",
+              "security_status": "D",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 11678,
+              "raw": "34,12798,04:00:00.023217408,NKTR,6,E,~,,,,,,~,E",
+              "time": "04:00:00.023217408",
+              "security_status": "E",
+              "halt_condition": "~",
+              "market_state": "E"
+            },
+            {
+              "line": 555524,
+              "raw": "34,576140,09:30:00.029995776,NKTR,268,O,~,,,,,,~,O",
+              "time": "09:30:00.029995776",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            {
+              "line": 20214491,
+              "raw": "34,20258507,16:00:00.030704128,NKTR,22332,L,~,,,,,,~,L",
+              "time": "16:00:00.030704128",
+              "security_status": "L",
+              "halt_condition": "~",
+              "market_state": "L"
+            },
+            {
+              "line": 20522478,
+              "raw": "34,20580353,20:00:00.026431744,NKTR,22789,X,~,,,,,,~,X",
+              "time": "20:00:00.026431744",
+              "security_status": "X",
+              "halt_condition": "~",
+              "market_state": "X"
+            }
+          ],
+          "last_status_before_1600": {
+            "line": 555524,
+            "raw": "34,576140,09:30:00.029995776,NKTR,268,O,~,,,,,,~,O",
+            "time": "09:30:00.029995776",
+            "security_status": "O",
+            "halt_condition": "~",
+            "market_state": "O"
+          },
+          "state_just_before_1600": {
+            "session": "O",
+            "halted": false,
+            "session_origin": {
+              "line": 555524,
+              "raw": "34,576140,09:30:00.029995776,NKTR,268,O,~,,,,,,~,O",
+              "time": "09:30:00.029995776",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            "halt_state_origin": {
+              "line": 555524,
+              "raw": "34,576140,09:30:00.029995776,NKTR,268,O,~,,,,,,~,O",
+              "time": "09:30:00.029995776",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            }
+          },
+          "first_status_at_or_after_1600": {
+            "line": 20214491,
+            "raw": "34,20258507,16:00:00.030704128,NKTR,22332,L,~,,,,,,~,L",
+            "time": "16:00:00.030704128",
+            "security_status": "L",
+            "halt_condition": "~",
+            "market_state": "L"
+          },
+          "last_minute_printed_events": 12,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [
+            {
+              "line": 20156087,
+              "raw": "110,20200093,15:59:50.339412224,NKTR,22263,9242477,22.09,31,1,0",
+              "time": "15:59:50.339412224",
+              "msg_type": "110",
+              "trade_id": "9242477",
+              "price": "22.09",
+              "shares": "31",
+              "printable": "1"
+            },
+            {
+              "line": 20188738,
+              "raw": "103,20232750,15:59:56.674205184,NKTR,22296,16607036549536745,9260977,22.11,19,1,0,0",
+              "time": "15:59:56.674205184",
+              "msg_type": "103",
+              "trade_id": "9260977",
+              "price": "22.11",
+              "shares": "19",
+              "printable": "1"
+            },
+            {
+              "line": 20205111,
+              "raw": "103,20249126,15:59:59.061861120,NKTR,22303,16607036549544989,9271977,22.11,100,1,0,0",
+              "time": "15:59:59.061861120",
+              "msg_type": "103",
+              "trade_id": "9271977",
+              "price": "22.11",
+              "shares": "100",
+              "printable": "1"
+            }
+          ],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {
+            "100": 10061,
+            "101": 742,
+            "102": 8537,
+            "103": 2012,
+            "104": 525,
+            "105": 797,
+            "110": 109,
+            "34": 6
+          }
+        },
+        "TRIP": {
+          "mapping": [
+            {
+              "line": 785,
+              "raw": "3,1178,TRIP,3,59,Q,C,100,20.23,0,0,N,.0001,1"
+            }
+          ],
+          "status_messages": [
+            {
+              "line": 786,
+              "raw": "34,1180,00:24:24.863516928,TRIP,1,P,~,,,,,,~,P",
+              "time": "00:24:24.863516928",
+              "security_status": "P",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 5395,
+              "raw": "34,6514,03:58:00.016094208,TRIP,4,D,~,,,,,,~,P",
+              "time": "03:58:00.016094208",
+              "security_status": "D",
+              "halt_condition": "~",
+              "market_state": "P"
+            },
+            {
+              "line": 16551,
+              "raw": "34,17671,04:00:00.030342656,TRIP,7,E,~,,,,,,~,E",
+              "time": "04:00:00.030342656",
+              "security_status": "E",
+              "halt_condition": "~",
+              "market_state": "E"
+            },
+            {
+              "line": 556706,
+              "raw": "34,577322,09:30:00.038114560,TRIP,440,O,~,,,,,,~,O",
+              "time": "09:30:00.038114560",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            {
+              "line": 20220879,
+              "raw": "34,20264895,16:00:00.038114816,TRIP,34805,L,~,,,,,,~,L",
+              "time": "16:00:00.038114816",
+              "security_status": "L",
+              "halt_condition": "~",
+              "market_state": "L"
+            },
+            {
+              "line": 20522656,
+              "raw": "34,20580531,20:00:00.043857664,TRIP,35255,X,~,,,,,,~,X",
+              "time": "20:00:00.043857664",
+              "security_status": "X",
+              "halt_condition": "~",
+              "market_state": "X"
+            }
+          ],
+          "last_status_before_1600": {
+            "line": 556706,
+            "raw": "34,577322,09:30:00.038114560,TRIP,440,O,~,,,,,,~,O",
+            "time": "09:30:00.038114560",
+            "security_status": "O",
+            "halt_condition": "~",
+            "market_state": "O"
+          },
+          "state_just_before_1600": {
+            "session": "O",
+            "halted": false,
+            "session_origin": {
+              "line": 556706,
+              "raw": "34,577322,09:30:00.038114560,TRIP,440,O,~,,,,,,~,O",
+              "time": "09:30:00.038114560",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            },
+            "halt_state_origin": {
+              "line": 556706,
+              "raw": "34,577322,09:30:00.038114560,TRIP,440,O,~,,,,,,~,O",
+              "time": "09:30:00.038114560",
+              "security_status": "O",
+              "halt_condition": "~",
+              "market_state": "O"
+            }
+          },
+          "first_status_at_or_after_1600": {
+            "line": 20220879,
+            "raw": "34,20264895,16:00:00.038114816,TRIP,34805,L,~,,,,,,~,L",
+            "time": "16:00:00.038114816",
+            "security_status": "L",
+            "halt_condition": "~",
+            "market_state": "L"
+          },
+          "last_minute_printed_events": 9,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [
+            {
+              "line": 20149114,
+              "raw": "103,20193118,15:59:48.770269440,TRIP,34697,16607036546310826,10144881,20.35,10,1,0,0",
+              "time": "15:59:48.770269440",
+              "msg_type": "103",
+              "trade_id": "10144881",
+              "price": "20.35",
+              "shares": "10",
+              "printable": "1"
+            },
+            {
+              "line": 20176751,
+              "raw": "103,20220761,15:59:54.680922368,TRIP,34729,16607036546135146,10155181,20.36,10,1,0,0",
+              "time": "15:59:54.680922368",
+              "msg_type": "103",
+              "trade_id": "10155181",
+              "price": "20.36",
+              "shares": "10",
+              "printable": "1"
+            },
+            {
+              "line": 20176752,
+              "raw": "103,20220762,15:59:54.680922368,TRIP,34730,16607036546328601,10155281,20.36,90,1,0,0",
+              "time": "15:59:54.680922368",
+              "msg_type": "103",
+              "trade_id": "10155281",
+              "price": "20.36",
+              "shares": "90",
+              "printable": "1"
+            }
+          ],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {
+            "100": 16015,
+            "101": 1640,
+            "102": 14878,
+            "103": 1237,
+            "104": 456,
+            "105": 841,
+            "110": 132,
+            "114": 50,
+            "34": 6
+          }
+        }
+      }
+    },
+    {
+      "channel": 10,
+      "file": "arca_10.gz",
+      "bytes": 401461491,
+      "sha256": "23258250425ba2cb14b9ed3aad46d9c1757dae028b4a8a0ca435a2fa96f93180",
+      "url": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20ARCA%20INTEGRATED%20FEED/EQY_US_ARCA_IBF_10_20200803.gz",
+      "source_format": "NYSE TAQ XDP Integrated, CSV gzip",
+      "records": 21815385,
+      "unique_mapped_symbols": 1230,
+      "get_probe_headers": "get_10.headers",
+      "gzip_crc_and_eof_verified": true,
+      "sequence_backwards_count": 0,
+      "sequence_gap_events": 58162,
+      "sequence_missing_values": 58162,
+      "first_sequence_gaps": [
+        {
+          "line": 2,
+          "previous": 2,
+          "current": 4
+        },
+        {
+          "line": 4,
+          "previous": 5,
+          "current": 7
+        },
+        {
+          "line": 6,
+          "previous": 8,
+          "current": 10
+        },
+        {
+          "line": 8,
+          "previous": 11,
+          "current": 13
+        },
+        {
+          "line": 10,
+          "previous": 14,
+          "current": 16
+        }
+      ],
+      "sequence_note": "Missing channel sequence numbers are recorded; omitted control messages versus data loss was not established",
+      "message_type_counts": {
+        "100": 8866889,
+        "101": 367136,
+        "102": 8212427,
+        "103": 801068,
+        "104": 1103952,
+        "105": 416127,
+        "110": 141396,
+        "111": 36,
+        "114": 1897684,
+        "3": 1230,
+        "34": 7440
+      },
+      "symbols": {
+        "AMG": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "CCL": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "CHD": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "EXPE": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "GRMN": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "NKTR": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "TRIP": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        }
+      }
+    },
+    {
+      "channel": 11,
+      "file": "arca_11.gz",
+      "bytes": 411228024,
+      "sha256": "0ec07643023a3a1159660eec63ec56bd271a7c4fd2b3136c0845a4edda13b6ee",
+      "url": "https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20ARCA%20INTEGRATED%20FEED/EQY_US_ARCA_IBF_11_20200803.gz",
+      "source_format": "NYSE TAQ XDP Integrated, CSV gzip",
+      "records": 22335458,
+      "unique_mapped_symbols": 1241,
+      "get_probe_headers": "get_11.headers",
+      "gzip_crc_and_eof_verified": true,
+      "sequence_backwards_count": 0,
+      "sequence_gap_events": 58148,
+      "sequence_missing_values": 58148,
+      "first_sequence_gaps": [
+        {
+          "line": 2,
+          "previous": 2,
+          "current": 4
+        },
+        {
+          "line": 4,
+          "previous": 5,
+          "current": 7
+        },
+        {
+          "line": 6,
+          "previous": 8,
+          "current": 10
+        },
+        {
+          "line": 8,
+          "previous": 11,
+          "current": 13
+        },
+        {
+          "line": 10,
+          "previous": 14,
+          "current": 16
+        }
+      ],
+      "sequence_note": "Missing channel sequence numbers are recorded; omitted control messages versus data loss was not established",
+      "message_type_counts": {
+        "100": 9220721,
+        "101": 526701,
+        "102": 8569552,
+        "103": 781413,
+        "104": 979895,
+        "105": 421989,
+        "110": 143821,
+        "111": 31,
+        "114": 1682569,
+        "3": 1241,
+        "34": 7525
+      },
+      "symbols": {
+        "AMG": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "CCL": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "CHD": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "EXPE": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "GRMN": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "NKTR": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        },
+        "TRIP": {
+          "mapping": [],
+          "status_messages": [],
+          "last_status_before_1600": null,
+          "state_just_before_1600": {
+            "session": null,
+            "halted": null,
+            "session_origin": null,
+            "halt_state_origin": null
+          },
+          "first_status_at_or_after_1600": null,
+          "last_minute_printed_events": 0,
+          "cancelled_printed_events": 0,
+          "last_minute_uncancelled_examples": [],
+          "cancel_messages_all_day": 0,
+          "counts_by_message_type": {}
+        }
+      }
+    }
+  ]
+}
