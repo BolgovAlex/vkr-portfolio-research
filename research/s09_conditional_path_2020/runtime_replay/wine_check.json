@@ -1,0 +1,77 @@
+{
+  "date_msk": "2026-12-03",
+  "python": "CPython 3.13.2 win-amd64",
+  "wine": "11.21 x86_64 under Rosetta",
+  "source_result": "research/s09_conditional_path_2020/result.json",
+  "manifest_checks": {
+    "inputs_sha_and_bytes": "45/45",
+    "code_sha_and_bytes": "18/18"
+  },
+  "libraries": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0",
+    "scipy": "1.17.0",
+    "lxml": "6.0.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "added_wheels": [
+    {
+      "project": "scipy",
+      "version": "1.17.0",
+      "filename": "scipy-1.17.0-cp313-cp313-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/b9/b6/8ac583d6da79e7b9e520579f03007cb006f063642afd6b2eeb16b890bf93/scipy-1.17.0-cp313-cp313-win_amd64.whl",
+      "size": 36287211,
+      "sha256_pypi": "87b411e42b425b84777718cc41516b8a7e0795abfa8e8e1d573bf0ef014f0812",
+      "sha256_download": "87b411e42b425b84777718cc41516b8a7e0795abfa8e8e1d573bf0ef014f0812",
+      "tags": "cp313-cp313-win_amd64"
+    },
+    {
+      "project": "lxml",
+      "version": "6.0.2",
+      "filename": "lxml-6.0.2-cp313-cp313-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/fe/0a/4643ccc6bb8b143e9f9640aa54e38255f9d3b45feb2cbe7ae2ca47e8782e/lxml-6.0.2-cp313-cp313-win_amd64.whl",
+      "size": 4010347,
+      "sha256_pypi": "b30d46379644fbfc3ab81f8f82ae4de55179414651f110a1514f0b1f8f6cb2d7",
+      "sha256_download": "b30d46379644fbfc3ab81f8f82ae4de55179414651f110a1514f0b1f8f6cb2d7",
+      "tags": "cp313-cp313-win_amd64"
+    },
+    {
+      "project": "threadpoolctl",
+      "version": "3.6.0",
+      "filename": "threadpoolctl-3.6.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/32/d5/f9a850d79b0851d1d4ef6456097579a9005b31fea68726a4ae5f2d82ddd9/threadpoolctl-3.6.0-py3-none-any.whl",
+      "size": 18638,
+      "sha256_pypi": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb",
+      "sha256_download": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb",
+      "tags": "py3-none-any"
+    }
+  ],
+  "command_template": "WINEPREFIX=/path/to/isolated-prefix WINEARCH=win64 WINEDEBUG=-all arch -x86_64 /path/to/wine 'C:\\python\\python.exe' -B 'Z:\\path\\to\\frozen\\repo\\tools\\s09\\conditional_path_2020.py' --check",
+  "runs": [
+    {
+      "stderr_sha256": "2967d1ff386f1521b7c757e5744e9c1ed7f0d4c16d342f6d16444ff5b025fb17",
+      "exit_code": 1,
+      "first_strict_check": "weights.csv",
+      "trace_tail": [
+        "  File \"Z:\\private\\tmp\\vkr-conditional-2020-clean-812an2od\\repo\\tools\\s09\\conditional_path_2020.py\", line 402, in run",
+        "    assert generated == output.read_text(encoding='utf-8'), name",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: weights.csv"
+      ]
+    },
+    {
+      "stderr_sha256": "2967d1ff386f1521b7c757e5744e9c1ed7f0d4c16d342f6d16444ff5b025fb17",
+      "exit_code": 1,
+      "first_strict_check": "weights.csv",
+      "trace_tail": [
+        "  File \"Z:\\private\\tmp\\vkr-conditional-2020-clean-812an2od\\repo\\tools\\s09\\conditional_path_2020.py\", line 402, in run",
+        "    assert generated == output.read_text(encoding='utf-8'), name",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: weights.csv"
+      ]
+    }
+  ],
+  "repeated_stdout_sha256": "54c2651ebc287aaae1804934c12ebdaf43de482f3863d1e00b6f5213039f9452",
+  "scope_limit": "This test used Windows Python and wheels under Wine on Apple Silicon. The original November binary runtime is still unknown."
+}
