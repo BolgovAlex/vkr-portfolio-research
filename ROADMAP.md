@@ -108,7 +108,7 @@ flowchart TD
 | <a id="s06"></a>S06. Совместные сценарии | [Сценарный генератор](research/s06_scenarios/README.md) |
 | <a id="s07"></a>S07. Аллокация | [Контракт S07](research/acceptance_criteria.md#s07) |
 | <a id="s08"></a>S08. Годовой риск | [Границы риска М05](research/algorithm_growth/annual_execution_dependence/README.md) · [Две годовые сверки S08](research/s08/independent_ledgers/README.md) |
-| <a id="s09"></a>S09. Разработка | [Номинальный прогон 2020](research/s09_conditional_path_2020/README.md) · [Предел восстановления дневными оценками](research/algorithm_growth/round6/coverage/valuation_ceiling.md) · [Актуальное покрытие, 0 полных окон из 46](research/algorithm_growth/round6/coverage/README.md) |
+| <a id="s09"></a>S09. Разработка | [Номинальный прогон 2020](research/s09_conditional_path_2020/README.md) · [Проверка общей ставки по дробям](research/algorithm_growth/round6/fractional_cash_returns/README.md) · [Предел восстановления дневными оценками](research/algorithm_growth/round6/coverage/valuation_ceiling.md) · [Актуальное покрытие, 0 полных окон из 46](research/algorithm_growth/round6/coverage/README.md) |
 | <a id="s10"></a>S10. Итоговая оценка | [Заморозка](research/completion/m06_freeze/README.md) |
 | <a id="s11"></a>S11. Приложение | [Сценарии приемки](research/completion/m08/app/README.md) |
 | <a id="s12"></a>S12. Выпуск | [Комплект для проверяющего](research/submission/README.md) |
