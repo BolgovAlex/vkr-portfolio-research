@@ -1,0 +1,89 @@
+{
+  "question": "Robust E[NAV_ML]-E[NAV_fixed] and E[ln(NAV_ML/NAV_fixed)] under different conditional execution laws within each fixed S09 regime, with total variation at most epsilon",
+  "frozen_revision": "6af437f396e2ea4f747ba5030994091a21378961",
+  "panels": [
+    "series_R26",
+    "separated_price_only",
+    "separated_price_and_dividend"
+  ],
+  "forecasts": {
+    "fixed": "relative_fixed_blend",
+    "candidate": "relative_ml_joint"
+  },
+  "regime_masses": {
+    "0": "1/9",
+    "1": "4/9",
+    "2": "4/9"
+  },
+  "conditional_support": [
+    "published",
+    "family_0",
+    "family_1"
+  ],
+  "tv_definition": "TV(P_ML,P_fixed)=0.5*sum_i|P_ML(i)-P_fixed(i)|; per regime, cap epsilon in [0,1]. Equivalently a coupling can match at least 1-epsilon mass. Marginal laws may differ.",
+  "epsilon_domain": "[0,1], shared cap separately imposed within each of the three fixed regimes",
+  "metrics": {
+    "nav": "sum_regime mass * (E_P_ML[NAV_ML]-E_P_fixed[NAV_fixed]), with arbitrary separate conditional marginals under TV cap",
+    "log": "sum_regime mass * (E_P_ML[ln NAV_ML]-E_P_fixed[ln NAV_fixed]); positive exact NAV ratios order extrema, Decimal ln intervals verify signs",
+    "coupling_witness": "For each regime mix a selected diagonal pair (same support leaf) with an off-diagonal pair (different leaves); mismatch mass t<=epsilon. Exact extrema use t=epsilon only when the off-diagonal reward improves the relevant diagonal extremum; otherwise t=0."
+  },
+  "initial_nav_usd": "100000",
+  "decimal_precision": 115,
+  "source_sha256_relative_to_s09_root": {
+    "forecast_growth_robustness/run.py": "44f6c5ef2a673fb4009310d2588ea47bc316f3633bfa24f80ffda4293de4f79c",
+    "forecast_growth_robustness/protocol.json": "50423f7ada3eb246d7d3806729885206c492cd92a2d904b38255f870abfcd525",
+    "forecast_growth_robustness/result.json": "b60a034dff7b205e67585d1c5cf229f3fdf79e748cfc40d2d0efe21fea9c1a44",
+    "forecast_growth_robustness/verify_independent.py": "5f31644f49ad993d8e796e4da10808b6b2a434fdde42cf58d1704988c74eb6d6",
+    "forecast_tail_robustness/audit.py": "69ada8abe45045ab1f4f64a34d258b38f6da7ada9b6e21e4234d30d848615396",
+    "forecast_tail_robustness/protocol.json": "3f01b80752a9247c6aeb3d282024556de3083b549903397cbe508f78bf0e6e04",
+    "annual_forecast_pair/sensitivity_summary.json": "3c82814a360a3236973d72aedcb80d0c8541712f08349ab5a2ad4538bc9ce321",
+    "hp_carry_sensitivity/checkpoints/summary.json": "e43752d83068163c6b630858243eb94bac275a2ffed94500600816dcfe912498"
+  },
+  "book_sha256_relative_to_s09_root": {
+    "annual_forecast_pair/checkpoints_certified/regime_0-published-relative_fixed_blend.json.gz": "61816e969387b8271472b600ab724d0951618a8d9808149c8602a7fe7ef52fe0",
+    "annual_forecast_pair/checkpoints_certified/regime_0-published-relative_ml_joint.json.gz": "f08d874c92b727432cf01a758257bc0496206f157848eabac8f2aa70180b4a26",
+    "annual_forecast_pair/checkpoints_certified/regime_0-separated_0-relative_fixed_blend.json.gz": "302cc7562096f81973c7dab8eb243e30ba96dc259c8d34c96c066c334fb9b1f4",
+    "annual_forecast_pair/checkpoints_certified/regime_0-separated_0-relative_ml_joint.json.gz": "d600abd24d4f697afd0bad86887579eb34d5d8725ee8c8e43d4516674899d733",
+    "annual_forecast_pair/checkpoints_certified/regime_0-series_0-relative_fixed_blend.json.gz": "328aa2a139e54a1676ec870b8af052b1a86850e639d61fba34761393653ced08",
+    "annual_forecast_pair/checkpoints_certified/regime_0-series_0-relative_ml_joint.json.gz": "af00f02e43314cfa03a5c83baaa997d04c9a5a82a7087cb644ff126c6790fad0",
+    "annual_forecast_pair/checkpoints_certified/regime_0-series_1-relative_fixed_blend.json.gz": "becf9e76a08091f9b6339b721ffac2ad0d5f74b6ee1290b81589c75ecad21750",
+    "annual_forecast_pair/checkpoints_certified/regime_0-series_1-relative_ml_joint.json.gz": "e9e4899756e19a1d2ae093ee006f81c25ed1c00b2fcd06e48d70a54fc6165b78",
+    "annual_forecast_pair/checkpoints_certified/regime_1-published-relative_fixed_blend.json.gz": "cd49bf77a83662e59831e844e5f35e94658be3fb6e3e97cde38abf242dae76d4",
+    "annual_forecast_pair/checkpoints_certified/regime_1-published-relative_ml_joint.json.gz": "98803b6322d13fdfc6756d0fb003e795af1c2d5632ab475a9b6f48bde8540da5",
+    "annual_forecast_pair/checkpoints_certified/regime_1-separated_0-relative_fixed_blend.json.gz": "887c12318f831df45b15b769be2473e7805423280b73b7a42647743a60acd2a9",
+    "annual_forecast_pair/checkpoints_certified/regime_1-separated_0-relative_ml_joint.json.gz": "38df03d5cf514d6cd6aa691bdb1658ac9a7813cc7c75dafd26a6a2350907142c",
+    "annual_forecast_pair/checkpoints_certified/regime_1-series_0-relative_fixed_blend.json.gz": "aba1fb075dece66cd99bd41237ea60052f50b573859121139b9dbf1e990b8ee9",
+    "annual_forecast_pair/checkpoints_certified/regime_1-series_0-relative_ml_joint.json.gz": "c139badc03463cde7907561e1e915436c0cc475d7d2a8cbc87a8dd7564647565",
+    "annual_forecast_pair/checkpoints_certified/regime_1-series_1-relative_fixed_blend.json.gz": "31df8d0097e73041ed0e567a10866e8f04f867b2a711916792feaec15cadaf99",
+    "annual_forecast_pair/checkpoints_certified/regime_1-series_1-relative_ml_joint.json.gz": "978d4982daa6c21393858cfdd6b31793b706f1b17f7c2e1c430ebfcc73b376eb",
+    "annual_forecast_pair/checkpoints_certified/regime_2-published-relative_fixed_blend.json.gz": "3d38762460fe1b55e3ff79629141f8b364f2c306e56272391be9d5b203cd7272",
+    "annual_forecast_pair/checkpoints_certified/regime_2-published-relative_ml_joint.json.gz": "5eba6bb401789eb7522f4f6bb70d8cb2ca551b7d070b0efc31a8d1da4536a79b",
+    "annual_forecast_pair/checkpoints_certified/regime_2-separated_0-relative_fixed_blend.json.gz": "21f7e567aa9107ec0cfb418872360099975f9d0edd9d1da0d1b7edd664cb7709",
+    "annual_forecast_pair/checkpoints_certified/regime_2-separated_0-relative_ml_joint.json.gz": "d6b47bb23bb718c9f1e23a4048f6c888d6e43d046106fcc0e024ac0ebcfb956c",
+    "annual_forecast_pair/checkpoints_certified/regime_2-series_0-relative_fixed_blend.json.gz": "e827dc3463ee99b5635f8a6c92a5726d5faa0e5117fc09e21ee19a5a65184a4a",
+    "annual_forecast_pair/checkpoints_certified/regime_2-series_0-relative_ml_joint.json.gz": "d29d9ded9bc03c589a67437986738630ee0e84c207c9c3ea23f9a392cfd07bc7",
+    "annual_forecast_pair/checkpoints_certified/regime_2-series_1-relative_fixed_blend.json.gz": "abca395f632be2958dc85f8043f600f050de611db38c8d6ce0752ac90289313f",
+    "annual_forecast_pair/checkpoints_certified/regime_2-series_1-relative_ml_joint.json.gz": "1f3425e8e6320e4186e83279e015a378a29ad766ace55926d71dafde4e165f4a",
+    "hp_carry_sensitivity/checkpoints/regime_0-relative_fixed_blend-price_and_dividend.json.gz": "52a482e84314fba256c8ee7bdb26caac160c83a61f4909c42cd3c41dc32e7605",
+    "hp_carry_sensitivity/checkpoints/regime_0-relative_fixed_blend-price_only.json.gz": "88ff599372ce9be4d78a7bc0c3e19d7397ad0c26c30badebbe6150f1088d83e3",
+    "hp_carry_sensitivity/checkpoints/regime_0-relative_ml_joint-price_and_dividend.json.gz": "0407ccb51753b4b6880bc6c728091551d8846af5cc840142735530155cf3a537",
+    "hp_carry_sensitivity/checkpoints/regime_0-relative_ml_joint-price_only.json.gz": "5e0990edd773d39a311d04b90d5f1481a6cfa3030bd2bd60e42b4f247977e6ee",
+    "hp_carry_sensitivity/checkpoints/regime_1-relative_fixed_blend-price_and_dividend.json.gz": "56a5c0b133e2f7aaddfb55cffa5b6ce80a0aa44928e4514eb3c0126a1b18f0d3",
+    "hp_carry_sensitivity/checkpoints/regime_1-relative_fixed_blend-price_only.json.gz": "87fdc2017f730ea30af6e6a9884431a17dc9d4143f2aba276224163ed190c832",
+    "hp_carry_sensitivity/checkpoints/regime_1-relative_ml_joint-price_and_dividend.json.gz": "7f43b929fbf61c4ad961071b6b5015ffa62c4c4a526ed6b5b36ce89e0b6a793b",
+    "hp_carry_sensitivity/checkpoints/regime_1-relative_ml_joint-price_only.json.gz": "0492044aaede0abd482bc54944da38895e6b18e3fac89080bf89df2b36746c58",
+    "hp_carry_sensitivity/checkpoints/regime_2-relative_fixed_blend-price_and_dividend.json.gz": "be7b4f7fe459798648ebe880c76b0fb1ea87d3714e14399388f10f68347c225a",
+    "hp_carry_sensitivity/checkpoints/regime_2-relative_fixed_blend-price_only.json.gz": "f4169c14c68b5de700bbb2f4a323801144c8d51c8b4135a28f2d22db18763836",
+    "hp_carry_sensitivity/checkpoints/regime_2-relative_ml_joint-price_and_dividend.json.gz": "14640860d8a9e8c88dad8ccfe76cd09548884cb248aab267ab88960198ec28cc",
+    "hp_carry_sensitivity/checkpoints/regime_2-relative_ml_joint-price_only.json.gz": "c289453c51eba6ec588a11fd799c0b55bdcf026025fdad36327a3534ba91515f"
+  },
+  "acceptance": [
+    "Use forecast_tail_robustness/audit.load_inputs and audit.verify_arm to verify every panel and all 36 unique frozen books, exact paths, SHA-256 digests, identity, terminal session, reconciled marks, and ledger losses",
+    "Compute exact NAV lower and upper bounds from regime-specific coupling mixtures, with exact diagonal/off-diagonal attaining pairs and rational zero-crossing thresholds",
+    "Compute log bounds from exact positive rational NAV ratios; use Decimal precision 115, retain exact ratio witnesses, construct an explicit conservative enclosure and check its sign at epsilon 0 and 1",
+    "Check strict regime-1 separation from regimes 0 and 2 for both policies, then report sharp VaR and ES difference bounds only at epsilon=1 (TV cap 1) and tail probabilities 5% and 1%",
+    "Do not claim VaR or ES tightness for epsilon below 1 without a separate proof"
+  ],
+  "scope": "Retrospective frozen conditional 2020 books. Bounds compare possibly different conditional laws, not paired causal ML effect; no independent-market validation.",
+  "log_enclosure_method": "At precision 115, rational ratios are converted to Decimal, natural logarithms use Decimal.ln, and weighted endpoint sums are rounded at the same precision. Exact cross-policy ratios are asserted inside [1/2,2], bounding log sensitivity to division error by 2. Radius 1e-100 in unscaled log expectation is deliberately wider than the accumulated 115-digit rounding error."
+}
