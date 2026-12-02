@@ -22,6 +22,7 @@ BRIDGE = 'research/algorithm_growth/annual_market_marks/listing_bridge'
 WITHIN_SIGN = 'research/algorithm_growth/annual_joint_caps/information_series/within_sign'
 FORECAST_TAIL = 'research/s09_conditional_path_2020/forecast_tail_robustness'
 MEDTRONIC = 'research/s04_calendar_addendum/medtronic_drip'
+S02 = 'research/s02_extension_1990/near_threshold_reconciliation/threshold_sensitivity'
 
 
 def helpers():
@@ -82,8 +83,12 @@ def build(base, repository, pdf, market_archive, output, manifest):
     protocol = json.loads(payload[f'{OVERLAY}/{BRIDGE}/protocol.json'])
     payload[SUPPORT] = bridge_support(market_archive, protocol, helper)
     payload['VKR.pdf'] = helper.checked_file(pdf, manifest['pdf']['sha256'])
-    for name in ('README.md', 'manifest.json', 'package.py'):
+    for name in ('manifest.json', 'package.py'):
         payload[f'{BUILD}/{name}'] = (HERE / name).read_bytes()
+    guide = (HERE / 'README.md').read_text()
+    for name in ('STAGE_UPDATE.md', 'formal/README.md'):
+        guide = guide.replace(f'](../{name})', f'](../../{name})')
+    payload[f'{BUILD}/README.md'] = guide.encode()
     for name, target in (('README.md', f'{BUILD}/README.md'),
                          ('STAGE_UPDATE.md', f'{OVERLAY}/research/submission/STAGE_UPDATE.md')):
         payload[name] = f'# Редакция R28\n\n[Изменения и проверка]({target})\n\n'.encode() + payload[name]
@@ -124,7 +129,7 @@ def verify(root, manifest):
     links = {ref.get_object().get('/A', {}).get('/URI') for page in pages for ref in page.get('/Annots', [])}
     if not set(manifest['pdf']['required_links']) <= links:
         raise ValueError('В PDF отсутствуют ссылки на новые расчеты')
-    for name in ('M09_MANUSCRIPT.md', 'defense/DEFENSE_QA.md'):
+    for name in ('M09_MANUSCRIPT.md', 'defense/DEFENSE_QA.md', f'{BUILD}/README.md'):
         for match in helper.LINK.finditer((root / name).read_text()):
             link = match.group(1).partition('#')[0]
             if link and not link.startswith('mailto:') and '://' not in link:
@@ -162,7 +167,7 @@ def verify_research(root):
             output = subprocess.check_output([sys.executable, '-B', f'{path}/verify_independent.py', '.'], cwd=replay)
             if output != (replay / path / 'independent_result.txt').read_bytes():
                 raise ValueError(f'Независимый расчет отличается: {path}')
-        for path in (FORECAST_TAIL, MEDTRONIC):
+        for path in (FORECAST_TAIL, MEDTRONIC, S02):
             subprocess.run([sys.executable, '-B', f'{path}/audit.py', '--check'], cwd=replay, check=True)
         subprocess.run([sys.executable, '-B', f'{BRIDGE}/audit.py', '--source-archive', str(root / SUPPORT),
                         '--check'], cwd=replay, check=True)

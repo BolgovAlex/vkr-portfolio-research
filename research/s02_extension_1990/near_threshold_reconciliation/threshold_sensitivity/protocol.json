@@ -1,0 +1,28 @@
+{
+  "base_revision": "1785df06c5d6db31cc0beedafccc9ca2d68a3fdf",
+  "scope": "Ретроспективная проверка только выбранных полных рядов. Меняется только порог сравнения Close с положительным CRSP PRC. Прежняя приемка и состав сохраняются",
+  "signals": ["1992-06-30", "1992-09-30"],
+  "window_sessions": 253,
+  "minimum_names": 200,
+  "tolerance_percent": ["0.50", "0.54", "0.75", "0.97"],
+  "selected": [
+    {"symbol": "CMCSA", "permno": 25022, "source": "WIKI", "signals": ["1992-06-30", "1992-09-30"]},
+    {"symbol": "MAS", "permno": 34032, "source": "Kibot", "signals": ["1992-06-30", "1992-09-30"]},
+    {"symbol": "AAPL", "permno": 14593, "source": "EODHD", "signals": ["1992-09-30"]}
+  ],
+  "candidate_projection": {
+    "source_name": "vkr-s02-yahoo-remaining-candidates.parquet",
+    "source_sha256": "059985252d60ef4010a9bb29a83d3896e79949fae7a25771deda0b344d6b8a67",
+    "source_unique_keys": 21153,
+    "file": "remaining_after_kibot.csv",
+    "sha256": "c4c4714c1e2a19eeede8f07aece68e00f72f16b824b465111e77d2ae727feb0e"
+  },
+  "inputs": {
+    "candles": ["research/s02_extension_1990/near_threshold_reconciliation/result.json", "56e6514d28704d8b8f1f1e3aca6d29055c42a70d7f50d6c9fbeda5c381223abd"],
+    "eodhd": ["research/s02_extension_1990/eodhd_aapl/result.json", "5fc8c69a9512be97c71a93b631b3584e85939ef9b9105c88b580a3df707a87da"],
+    "issuer": ["research/s02_extension_1990/issuer_price_lookup/result.json", "f612fedb59bd74383e0627a72e98017c3dabd5130e5c496564a7d5c0f4c58d20"],
+    "yahoo_added": ["research/s02_extension_1990/yahoo_historical_symbols/added_issues.csv", "7a7222672deb48cac711496408a6fafaa43932e6ffa41b6ea3c5c8340e5e5e8a"],
+    "kibot_added": ["research/s02_extension_1990/kibot_daily_expansion/added_issues.csv", "0b5adc0140a2af217d8e2f0fa38475560678e02e8e4aa7cf15b86ed756e3af08"],
+    "coverage": ["research/s02_reconciled_coverage/calendar_coverage.csv", "2ce3849b9b95f1a12e951b20c2a84ac1e3c59ac387c236ecfd21ec1c8243dfca"]
+  }
+}
