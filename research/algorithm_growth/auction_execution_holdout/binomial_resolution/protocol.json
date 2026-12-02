@@ -1,0 +1,36 @@
+{
+  "id": "m05-one-sided-binomial-resolution",
+  "question": "Какую верхнюю годовую частоту превышения можно исключить при нуле превышений в одном, трех и четырех независимых полных годах, и сколько лет нужно для целевых частот 1% и 5% при 95% и 99% односторонней доверительной вероятности?",
+  "scope": "Отделить частотный вывод по независимо наблюденным годовым исходам от условной вероятности в сценарной модели. Не изменять M05, его допуск, модельные ограничения или рыночные входы.",
+  "model": "X ~ Binomial(n,p), where each trial is one fully classified annual loss outcome and all n trials are independent with the same exceedance probability p.",
+  "event": "Strict annual loss exceedance of the pre-fixed USD 10000 threshold; equality is not an exceedance.",
+  "one_sided_exact_test": {
+    "target_probability_p": ["1/100", "1/20"],
+    "confidence": ["95/100", "99/100"],
+    "alpha": ["1/20", "1/100"],
+    "observed_event_count_k": [0, 1, 2],
+    "acceptance_condition": "Find the smallest integer n >= 1 for which sum(i=0..k) binom(n,i) * p^i * (1-p)^(n-i) <= alpha. Evaluate p and alpha as exact rational numbers. Verify this n and verify n-1 fails the inequality.",
+    "unknown_outcomes": "For a fixed, pre-specified n, count every unresolved annual outcome as an exceedance in the worst case; k = observed exceedances + unresolved outcomes. Do not assume missing outcomes are random or missing at random. The IID assumption applies to the annual outcomes themselves.",
+    "zero_event_upper_limit": "For k=0 and fixed n, solve (1-p_upper)^n=alpha, so p_upper=1-alpha^(1/n). Report n=1,3,4 for both alpha values. Compute the root at high precision and round the displayed percentage to 2 decimal places; retain the exact defining equation in the result."
+  },
+  "small_sample_n": [1, 3, 4],
+  "maximum_unresolved_outcomes_to_show": 2,
+  "upper_limit_rounding": "Use deterministic decimal bisection and round percentages to 2 decimal places with ROUND_HALF_UP. Preserve the defining binomial equation and a 30-place probability approximation.",
+  "dependence_counterexample": "Let all annual indicators equal one common Bernoulli(p) variable. Then P(X=0)=1-p for every n, so zero events only give the one-sided upper limit p=1-alpha; adding perfectly dependent years does not improve the bound.",
+  "project_context": {
+    "m05_reserved_window_protocol": "The reserved 2025-12-31 to 2027-01-04 annual window is not yet a completed observed outcome; no strategy outcome was opened at registration.",
+    "m05_coverage": "The development coverage map has zero fully supported full windows among 46 monthly starts; it reports at most four non-overlapping return windows, which are not thereby proven IID.",
+    "s09_conditional_year": "S09 has a conditional development-year analysis. A conditional scenario guarantee is conditional on its unchanged scenario law and does not become an empirical annual-frequency confidence claim."
+  },
+  "sources": {
+    "nist_exact_binomial": "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm",
+    "kupiec_small_sample_power": "https://fraser.stlouisfed.org/files/docs/publications/bog_feds/feds_1995-024.pdf#page=10"
+  },
+  "input_sha256": {
+    "research/algorithm_growth/round6/coverage/result.json": "c9c8620de77d29ef78fb172a3caa202ffec6e589c57a695ab58b5ba839a67aba",
+    "research/algorithm_growth/round6/coverage/README.md": "a16e7e16e00cb968cebc9036f0709708a2f39ad3663ea666438d24d6ad95a94d",
+    "research/algorithm_growth/auction_execution_holdout/protocol.json": "6fa61e487bd683836ca9dc0d255a05ca579cf531c578eea83f9da378ec8dfa83",
+    "research/algorithm_growth/auction_execution_holdout/README.md": "9abebe7e362500700986f26551020a76bcc44523a6fc1a807f33862e76cc4dbd",
+    "research/s09_conditional_path_2020/README.md": "c8e77407d11dbe3138a38bd3353dc9e4535dbd23c14b93263afa9e90a5d0864a"
+  }
+}
