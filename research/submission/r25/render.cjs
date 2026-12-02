@@ -11,6 +11,7 @@ const revision = process.env.VKR_SOURCE_REVISION;
 if (revision && !/^[0-9a-f]{40}$/.test(revision)) throw new Error('Ожидается полный SHA ревизии для ссылок');
 const edition = process.env.VKR_EDITION;
 if (edition && !/^R\d+$/.test(edition)) throw new Error('Ожидается номер редакции вида R27');
+const releaseDate = process.env.VKR_RELEASE_DATE || '2 декабря 2026 года';
 const targetMap = process.env.VKR_LINK_TARGETS
   ? JSON.parse(fs.readFileSync(process.env.VKR_LINK_TARGETS, 'utf8'))
   : { repository: {}, archive: [] };
@@ -125,7 +126,8 @@ const html = [
   '<header class="cover"><div class="cover-top">Национальный исследовательский университет<br>«Высшая школа экономики»<br>Факультет компьютерных наук, Прикладная математика и информатика</div>',
   '<div><h1>Формирование и оптимизация<br>инвестиционного портфеля</h1><p class="cover-subtitle">Application of Kelly criterion to Portfolio Management</p></div>',
   '<p class="cover-author">Александр Сергеевич Болгов</p>',
-  '<p class="cover-date">Исследовательская ВКР, версия для проверяющего' + (edition ? ' ' + edition : '') + '<br>2 декабря 2026 года</p></header>',
+  '<p class="cover-date">Исследовательская ВКР, версия для проверяющего' + (edition ? ' ' + edition : '') +
+    '<br>' + md.utils.escapeHtml(releaseDate) + '</p></header>',
   contents,
   body,
   '</body></html>',
