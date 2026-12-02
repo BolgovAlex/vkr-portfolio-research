@@ -1,0 +1,36 @@
+{
+  "question": "How does terminal-mark uncertainty move the first failure boundary for each specified Kelly cap under restricted and full-path access laws?",
+  "scope": "Fixed developmental books, positions, terminal accounts, regime masses, conditional q and delta, and strict USD 10,000 loss event. No S criterion or book changes. Recompute crossings from the frozen books through h=1 when necessary, so the effective adverse mark at actual h=1/5 and epsilon=1/100 is covered.",
+  "price_error_fraction": ["1/10000", "1/1000", "1/200", "1/100"],
+  "effective_haircut": "h_eff = h +/- (1-h)*epsilon; plus is adverse lower terminal mark, minus is favorable higher terminal mark",
+  "boundary_mapping": {
+    "all_prices_pass_through": "(h_star-epsilon)/(1-epsilon)",
+    "some_prices_pass_through": "(h_star+epsilon)/(1+epsilon)",
+    "strict_event": "L_pre+h_eff*E > 10000 USD; equality is non-exceeding, so both boundary equalities pass for the corresponding extreme"
+  },
+  "controls": [
+    {"id":"kelly-series-q05-d0-cap60", "method":"kelly", "family":"series", "q":"1/20", "delta":"0", "cap_pct":60, "source":"continuous_haircut and terminal_mark_accuracy", "check_mark_source":true},
+    {"id":"kelly-series-q05-d9_200-cap60", "method":"kelly", "family":"series", "q":"1/20", "delta":"9/200", "cap_pct":60, "source":"terminal_mark_accuracy and branch_mass_imbalance/R28; this delta is not a continuous_haircut control", "check_mark_source":true},
+    {"id":"kelly-series-q97-d9_200-cap60", "method":"kelly", "family":"series", "q":"97/100", "delta":"9/200", "cap_pct":60, "source":"continuous_haircut and terminal_mark_accuracy", "check_mark_source":true},
+    {"id":"kelly-separated-q02-d0-cap80", "method":"kelly", "family":"separated", "q":"1/50", "delta":"0", "cap_pct":80, "source":"continuous_haircut and terminal_mark_accuracy", "check_mark_source":true},
+    {"id":"kelly-series-q05-d1-cap60", "method":"kelly", "family":"series", "q":"1/20", "delta":"1", "cap_pct":60, "source":"continuous_haircut", "check_mark_source":false},
+    {"id":"kelly-series-q97-d1-cap60", "method":"kelly", "family":"series", "q":"97/100", "delta":"1", "cap_pct":60, "source":"continuous_haircut", "check_mark_source":false},
+    {"id":"kelly-separated-q02-d1-cap80", "method":"kelly", "family":"separated", "q":"1/50", "delta":"1", "cap_pct":80, "source":"continuous_haircut", "check_mark_source":false}
+  ],
+  "haircut_boundary_search": {"domain":"[0,1] over frozen books", "method":"enumerate every exact terminal-account event Fraction, evaluate exact risk at each event and each open interval, find first event whose right interval exceeds 1/100; verify event itself passes"},
+  "at_20_percent": "Recompute exact risks at h=1/5 and all effective endpoints through h=1/5+(4/5)*(1/100)=26/125. For the four controls present in terminal_mark_accuracy, compare all five caps in every calendar for epsilon 0, 1, 10, 50 and 100 bps. Full-path controls are computed directly from the frozen books and their baseline and in-domain endpoints are cross-checked against continuous_haircut.",
+  "source_hashes_relative_to_annual_joint_caps": {
+    "information_series/continuous_haircut/protocol.json":"213f6be9be4a1c84d5ecf40f3b81ce2c1c58e9c68ba212103b5519cf38fc93b1",
+    "information_series/continuous_haircut/run.py":"2f005324681b1e2ac7c325ff39bf2da5e6b767611cef6546b9e93222e0a63c89",
+    "information_series/continuous_haircut/result.json":"12d795fd48a2443c09db1209eb379ca967cdfc327640bf23187a5669844621ff",
+    "information_series/terminal_mark_accuracy/protocol.json":"1840c46dd5a0357dd9e644620c1661fb87b1922a30a4d9eabd2308e87bbc5d95",
+    "information_series/terminal_mark_accuracy/run.py":"c4ad0d081de888684afbafda5021bbe4cfcee6ce88156d1a497fe8606095d7a9",
+    "information_series/terminal_mark_accuracy/result.json":"a228248a43f867f48a51c8b98674503b5c64a4bbe0cab8bd5a6d9e9527177c21"
+  },
+  "acceptance": [
+    "Validate all declared source hashes and every upstream input SHA recorded by both accepted protocols.",
+    "Use exact Fraction arithmetic, full frozen books and all three calendars; cross-check each h_star against adjacent exact risk evaluations.",
+    "At h=20%, verify both adverse and favorable effective endpoints for all eps values and all five caps against the corresponding accepted source where it covers the control and evaluate remaining cases from the frozen books.",
+    "Report that the result assesses residual terminal valuation for fixed saved accounts only, not pre-signal price calibration, position status, execution, or cash eligibility."
+  ]
+}

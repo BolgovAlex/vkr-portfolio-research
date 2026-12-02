@@ -1,0 +1,31 @@
+{
+  "question": "Does a retrospective change of SPY price definition change the sign used to distinguish information states, and how much independent error in the two endpoint closes could erase that sign?",
+  "status": "retrospective_price_definition_sensitivity",
+  "ticker": "SPY",
+  "first_session": "2025-12-31",
+  "last_session": "2026-12-01",
+  "expected_sessions": 231,
+  "reference": {
+    "relative_path": "../spy_close_comparison/marks.csv",
+    "field": "primary_close_usd",
+    "sha256": "c424b49667ca7e7453d59f089a61d44875f4e0360c54c973f614d15a8f6bc7b2"
+  },
+  "issuer_nav": {
+    "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-spy.xlsx",
+    "sha256": "d94ed8eaf72d1b9d5f4ac9370760bbb4ee611be9ecf3a7816f3b8dbd8a8463c7",
+    "bytes": 279538,
+    "response_date_utc": "2026-12-02T21:47:46Z",
+    "response_last_modified_utc": "2026-12-02T06:40:20Z",
+    "sheet": "navhist",
+    "fields": ["Date", "NAV"],
+    "snapshot_csv_sha256": "9c78467f3ae05a15f9a127db2da19c9ebfc73407bdddb78c06bf8108d0971cf3"
+  },
+  "rules": {
+    "join": "Require exactly the same ordered session dates in the frozen interval, no missing values and no filling",
+    "sign": "Sign of consecutive changes in unadjusted USD per share, with zero distinct",
+    "gap": "Absolute NAV minus primary close divided by primary close",
+    "error": "Perturb prior and current primary marks independently by relative errors in [-epsilon, epsilon]. The critical epsilon for losing the original strict sign is abs(current - prior) / (current + prior). Equality permits a tie and a larger epsilon permits strict reversal",
+    "error_grid_bps": [1, 5, 10, 25, 50, 100],
+    "first_transition": "Record separately because the information experiment uses the first change"
+  }
+}
