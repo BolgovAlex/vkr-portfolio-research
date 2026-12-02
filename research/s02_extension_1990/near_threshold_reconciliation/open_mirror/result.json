@@ -1,0 +1,162 @@
+{
+  "crsp_archive_sha256": "0aaf4f22aca6525ddf8500314b019dda65f4a21649a0b57b602dc244d2985ecc",
+  "crsp_rows_scanned": "PERMNO 14593, 1991-07-02 through 1992-09-30; positive PRC required",
+  "identity": {
+    "crsp_archive_has_security_name_history": false,
+    "dated_candidate_signal": "1992-09-30",
+    "limitation": "Daily archive confirms PERMNO prices, not a dated name/issuer link; the dated AAPL mapping is inherited from the frozen S02 candidate record",
+    "matches_previous_eodhd_aapl_record": true,
+    "permno": 14593,
+    "symbol": "AAPL"
+  },
+  "mirror": {
+    "provenance_is_single_source": false,
+    "provenance_limitation": "Both Yahoo and legacy are named at payload level; no per-row attribution is supplied",
+    "provider_metadata_by_year": {
+      "1991": {
+        "period": "day",
+        "provenance": [
+          {
+            "at": "2026-06-27T03:02:17.649Z",
+            "source": "yahoo"
+          },
+          {
+            "source": "legacy"
+          }
+        ],
+        "rows": 253,
+        "symbol": "AAPL",
+        "year": "1991"
+      },
+      "1992": {
+        "period": "day",
+        "provenance": [
+          {
+            "at": "2026-06-27T03:02:17.649Z",
+            "source": "yahoo"
+          },
+          {
+            "source": "legacy"
+          }
+        ],
+        "rows": 254,
+        "symbol": "AAPL",
+        "year": "1992"
+      }
+    },
+    "request_summary": {
+      "aapl_1991_1992_http_200": 2,
+      "extra_aapl_2024_http_200": 1,
+      "request_count": 9,
+      "unavailable": [
+        "CMCSA/1991",
+        "CMCSA/1992",
+        "MAS/1991",
+        "MAS/1992",
+        "GWW/1991",
+        "GWW/1992"
+      ],
+      "unavailable_ticker_year_404": 6
+    }
+  },
+  "previous_eodhd_check": {
+    "crsp_prc": "46.0",
+    "difference_from_open_mirror_close": "0.002",
+    "eodhd_close": "45.752",
+    "exception_date": "1992-07-10",
+    "passing_sessions": 252,
+    "relative_error_percent_exact": "62/115",
+    "signal": "1992-09-30",
+    "valid_bars": 253
+  },
+  "receipt_sha256": "9512b2d157bd9b7f013c1d8d0e198d46d714bc171af1e133c176f4daf47961a6",
+  "repo_revision": "f0bfef2238f8210581ef277a79b1b8643e5f356b",
+  "strict_increase": false,
+  "unavailable_attempts": {
+    "attempts": 6,
+    "network_retries_performed": 0,
+    "status": 404,
+    "unblock_condition": "The source publishes a complete historical series for the ticker-year with dated issuer/issue identity and a consistent one-source nominal OHLCV provenance, or an allowed equivalent source supplies the same and passes the strict CRSP rule"
+  },
+  "windows": [
+    {
+      "close_errors_over_0_50_percent": 0,
+      "coherent_ohlcv_rows": 252,
+      "crsp_positive_prc_rows": 253,
+      "failing_rows": [],
+      "first_session": "1991-07-02",
+      "incoherent_ohlcv_rows": [
+        {
+          "date": "1992-02-18",
+          "missing_or_nonpositive_fields": [
+            "open"
+          ],
+          "values": {
+            "close": "62.75",
+            "hi": "64.5",
+            "lo": "62.75",
+            "open": null,
+            "volume": "2442000"
+          }
+        }
+      ],
+      "matched_date_sets": true,
+      "maximum_relative_close_error": {
+        "crsp_prc": "48.12500",
+        "date": "1991-10-07",
+        "percent_decimal": "0.0002077922077922077922077922078",
+        "percent_exact": "2/9625",
+        "provider_close": "48.1251"
+      },
+      "passes_numeric_strict_threshold": true,
+      "passes_single_origin_requirement": false,
+      "provider_rows": 253,
+      "reason": "Mirror payload declares Yahoo and legacy together and has no row-level provenance; one-source OHLCV cannot be established",
+      "signal": "1992-06-30",
+      "strict_admission_increase_supported": false
+    },
+    {
+      "close_errors_over_0_50_percent": 1,
+      "coherent_ohlcv_rows": 252,
+      "crsp_positive_prc_rows": 253,
+      "failing_rows": [
+        {
+          "crsp_prc": "46.00000",
+          "date": "1992-07-10",
+          "relative_error_percent_exact": "25/46",
+          "source_close": "45.75"
+        }
+      ],
+      "first_session": "1991-10-02",
+      "incoherent_ohlcv_rows": [
+        {
+          "date": "1992-02-18",
+          "missing_or_nonpositive_fields": [
+            "open"
+          ],
+          "values": {
+            "close": "62.75",
+            "hi": "64.5",
+            "lo": "62.75",
+            "open": null,
+            "volume": "2442000"
+          }
+        }
+      ],
+      "matched_date_sets": true,
+      "maximum_relative_close_error": {
+        "crsp_prc": "46.00000",
+        "date": "1992-07-10",
+        "percent_decimal": "0.5434782608695652173913043478",
+        "percent_exact": "25/46",
+        "provider_close": "45.75"
+      },
+      "passes_numeric_strict_threshold": false,
+      "passes_single_origin_requirement": false,
+      "provider_rows": 253,
+      "reason": "Mirror payload declares Yahoo and legacy together and has no row-level provenance; one-source OHLCV cannot be established",
+      "signal": "1992-09-30",
+      "strict_admission_increase_supported": false
+    }
+  ]
+}

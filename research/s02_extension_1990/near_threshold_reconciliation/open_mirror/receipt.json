@@ -1,0 +1,187 @@
+{
+  "attempts_and_unblock": {
+    "attempts_per_ticker_year": 1,
+    "attempts_total": 6,
+    "no_network_retry": true,
+    "observed_status": "404",
+    "unavailable_tickers": [
+      "CMCSA",
+      "MAS",
+      "GWW"
+    ],
+    "unblock_when": "The source publishes a complete historical series for the ticker-year with dated issuer/issue identity and a consistent one-source nominal OHLCV provenance, or an allowed equivalent source supplies the same and passes the strict CRSP rule",
+    "years": [
+      "1991",
+      "1992"
+    ]
+  },
+  "crsp_archive": {
+    "member": "crsp_data_dump_daily.csv",
+    "member_uncompressed_bytes": 5263006843,
+    "path": "/private/tmp/vkr-s02-1992-exact.fppGSW/crsp-kaggle-meliodaz.zip",
+    "permno": "14593"
+  },
+  "input_sha256": {
+    "AAPL_1991.body": "d30e2caff958501853d92b08827bb24dc284b114a05144045b3ad3922e20f50d",
+    "AAPL_1992.body": "d50ae047242541e17a1f005632120697fa015906e2bed3a19fb05cd642f6bcbb",
+    "crsp_archive": "0aaf4f22aca6525ddf8500314b019dda65f4a21649a0b57b602dc244d2985ecc",
+    "dated_candidate_identity": "c4c4714c1e2a19eeede8f07aece68e00f72f16b824b465111e77d2ae727feb0e",
+    "prior_eodhd_result": "5fc8c69a9512be97c71a93b631b3584e85939ef9b9105c88b580a3df707a87da",
+    "prior_threshold_result": "b53e8625339df8c7e062c07e9f9b7104b76375e7479fac409eec536d68981e9b"
+  },
+  "method": {
+    "ohlcv_rule": "single-origin row must satisfy positive low/open/high/close/volume and low <= min(open,close) <= max(open,close) <= high",
+    "origin_rule": "use only one source for complete OHLCV; a response with mixed provenance and no row-level origin is not eligible for strict increase",
+    "price_rule": "nominal positive provider close against positive CRSP PRC; strict exclusion if relative absolute error > 0.50%",
+    "window_sessions": 253,
+    "windows": [
+      {
+        "first_session": "1991-07-02",
+        "signal": "1992-06-30"
+      },
+      {
+        "first_session": "1991-10-02",
+        "signal": "1992-09-30"
+      }
+    ]
+  },
+  "mirror": {
+    "directory": "/private/tmp/vkr-s02-open-mirror.cGarNO1p",
+    "license_claim": "CC-BY",
+    "raw_body_policy": "raw JSON bodies remain in scratch and are not copied into Git",
+    "receipt_path": "/private/tmp/vkr-s02-open-mirror.cGarNO1p/receipt.json",
+    "receipt_sha256": "7ca07ca3660af9e7990be1e79c56c83d5c2b9d940c0aac604c36efd778a0197e",
+    "request_count": 9,
+    "requests": [
+      {
+        "bytes": 30758,
+        "content_type": "application/json; charset=utf-8",
+        "json_type": "dict",
+        "keys": [
+          "period",
+          "prices",
+          "provenance",
+          "symbol",
+          "year"
+        ],
+        "requested_utc": "2026-12-02T21:58:44.008994+00:00",
+        "sha256": "d30e2caff958501853d92b08827bb24dc284b114a05144045b3ad3922e20f50d",
+        "status": 200,
+        "ticker": "AAPL",
+        "url": "https://securities-js.github.io/market-data/us/symbol/AAPL/prices/1991.json",
+        "year": "1991"
+      },
+      {
+        "bytes": 30868,
+        "content_type": "application/json; charset=utf-8",
+        "json_type": "dict",
+        "keys": [
+          "period",
+          "prices",
+          "provenance",
+          "symbol",
+          "year"
+        ],
+        "requested_utc": "2026-12-02T21:58:44.009212+00:00",
+        "sha256": "d50ae047242541e17a1f005632120697fa015906e2bed3a19fb05cd642f6bcbb",
+        "status": 200,
+        "ticker": "AAPL",
+        "url": "https://securities-js.github.io/market-data/us/symbol/AAPL/prices/1992.json",
+        "year": "1992"
+      },
+      {
+        "bytes": 9379,
+        "content_type": "text/html; charset=utf-8",
+        "requested_utc": "2026-12-02T21:58:44.009297+00:00",
+        "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+        "status": 404,
+        "ticker": "CMCSA",
+        "url": "https://securities-js.github.io/market-data/us/symbol/CMCSA/prices/1991.json",
+        "year": "1991"
+      },
+      {
+        "bytes": 9379,
+        "content_type": "text/html; charset=utf-8",
+        "requested_utc": "2026-12-02T21:58:44.009364+00:00",
+        "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+        "status": 404,
+        "ticker": "CMCSA",
+        "url": "https://securities-js.github.io/market-data/us/symbol/CMCSA/prices/1992.json",
+        "year": "1992"
+      },
+      {
+        "bytes": 9379,
+        "content_type": "text/html; charset=utf-8",
+        "requested_utc": "2026-12-02T21:58:44.009422+00:00",
+        "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+        "status": 404,
+        "ticker": "MAS",
+        "url": "https://securities-js.github.io/market-data/us/symbol/MAS/prices/1991.json",
+        "year": "1991"
+      },
+      {
+        "bytes": 9379,
+        "content_type": "text/html; charset=utf-8",
+        "requested_utc": "2026-12-02T21:58:44.326081+00:00",
+        "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+        "status": 404,
+        "ticker": "MAS",
+        "url": "https://securities-js.github.io/market-data/us/symbol/MAS/prices/1992.json",
+        "year": "1992"
+      },
+      {
+        "bytes": 9379,
+        "content_type": "text/html; charset=utf-8",
+        "requested_utc": "2026-12-02T21:58:44.330449+00:00",
+        "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+        "status": 404,
+        "ticker": "GWW",
+        "url": "https://securities-js.github.io/market-data/us/symbol/GWW/prices/1991.json",
+        "year": "1991"
+      },
+      {
+        "bytes": 9379,
+        "content_type": "text/html; charset=utf-8",
+        "requested_utc": "2026-12-02T21:58:44.350489+00:00",
+        "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+        "status": 404,
+        "ticker": "GWW",
+        "url": "https://securities-js.github.io/market-data/us/symbol/GWW/prices/1992.json",
+        "year": "1992"
+      },
+      {
+        "bytes": 32482,
+        "content_type": "application/json; charset=utf-8",
+        "json_type": "dict",
+        "keys": [
+          "period",
+          "prices",
+          "provenance",
+          "symbol",
+          "year"
+        ],
+        "requested_utc": "2026-12-02T21:58:44.356831+00:00",
+        "sha256": "c91f91ea4368b58db9553fc8e540b9a5d019817d71631cc28d9ae065d54af9ed",
+        "status": 200,
+        "ticker": "AAPL",
+        "url": "https://securities-js.github.io/market-data/us/symbol/AAPL/prices/2024.json",
+        "year": "2024"
+      }
+    ]
+  },
+  "prior_checked_eodhd": {
+    "crsp_prc": "46.0",
+    "exception_date": "1992-07-10",
+    "first_session": "1991-10-02",
+    "passing_sessions": 252,
+    "permno": 14593,
+    "relative_error_percent": "0.5391304347826086956521739130",
+    "signal": "1992-09-30",
+    "source": "EODHD",
+    "source_close": "45.752",
+    "symbol": "AAPL",
+    "valid_bars": 253
+  },
+  "question": "Check Securities-JS AAPL 1991-1992 open mirror as a single-origin nominal OHLCV source against the frozen CRSP daily archive for the two 253-session S02 windows",
+  "repo_revision": "f0bfef2238f8210581ef277a79b1b8643e5f356b"
+}
