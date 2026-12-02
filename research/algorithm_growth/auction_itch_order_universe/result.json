@@ -1,0 +1,205 @@
+{
+  "source": {
+    "archive": "12302019.NASDAQ_ITCH50.gz",
+    "bytes": 3524013057,
+    "sha256": "ef03df46a27e6bda4dead017f84c2e3979df7211f02c7868b51d53fceb99c689",
+    "prior_table": "research/algorithm_growth/auction_itch_cutoff_coverage/selected.csv.gz",
+    "prior_table_sha256": "8c009e3fe42de801b44f19b075746952d0e5bfad59d008984bc9b4086d16ee4e",
+    "prior_result": "research/algorithm_growth/auction_itch_cutoff_coverage/result.json",
+    "prior_linkage_result": "research/algorithm_growth/auction_itch_order_linkage/result.json"
+  },
+  "method": {
+    "date": "2019-12-30",
+    "cohort": "unbroken positive Closing Q for Nasdaq Q/G/S, authenticity P",
+    "window_ET": "[15:59:00,16:01:00)",
+    "same_time_price": "exact Q timestamp and execution price, displayed order side, excluding execution match IDs with B anywhere in day; no claim of equal Q match or total cross volume",
+    "unknown_E": "at exact Q timestamp unlinked E has unknown execution price and is counted separately",
+    "E_printable": "E has no printable field",
+    "price_units": "1/10000 USD",
+    "audit_cpp_sha256": "dd4258dfd80a4aaf511431efc942121d7c1160e8f0ff59a5d1800c0d6f4fcafc",
+    "runner_sha256": "827ce588c695a633d0a11fc10357c970939021262848361671cd7e5024ffb2c7"
+  },
+  "checks": {
+    "process_and_gzip_ok": true,
+    "end_of_messages_final": true,
+    "full_day_matches_previous": true,
+    "universe_counts_match_previous": true,
+    "universe_members_and_Q_values_match_previous": true,
+    "directory_consistent": true,
+    "all_closing_Q_inside_window": true,
+    "prior_three_symbol_results_match": true
+  },
+  "run": {
+    "kind": "run",
+    "records": 268744780,
+    "uncompressed_bytes": 8251407909,
+    "gzip_status": 0,
+    "errors": 0,
+    "error": "",
+    "start_count": 1,
+    "end_count": 1,
+    "after_end": 0,
+    "last": "S",
+    "last_code": "C",
+    "all_Q": 17836,
+    "closing_Q": 8906,
+    "all_B": 0,
+    "broken_Q": 0,
+    "missing_directory_Q": 0,
+    "other_Q": 5395,
+    "eligible_Q": 3511,
+    "zero_Q": 1051,
+    "positive_Q": 2460,
+    "q_mismatch": 0,
+    "selected_without_unique_Q": 0,
+    "directory_conflict": 0,
+    "order_before_directory_all_symbols": 0,
+    "peak_active_orders": 1236479
+  },
+  "summary": {
+    "symbols": 2460,
+    "match_q_E": 0,
+    "match_q_C": 0,
+    "match_q_excluded_B": 0,
+    "symbols_match_q_E": 0,
+    "symbols_match_q_C": 0,
+    "same_time_unknown_price_E_count": 0,
+    "same_time_unknown_price_E_shares": 0,
+    "same_time_unknown_price_E_excluded_B": 0,
+    "same_time_price_invalid_balance_count": 0,
+    "same_time_price_invalid_balance_shares": 0,
+    "same_time_invalid_printable": 0,
+    "symbols_C_N_buy_only": 616,
+    "symbols_C_N_sell_only": 317,
+    "symbols_C_N_both": 0,
+    "symbols_C_N_neither": 1527,
+    "same_time_price": {
+      "E": {
+        "buy": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "sell": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "unknown": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        }
+      },
+      "C_Y": {
+        "buy": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "sell": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "unknown": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        }
+      },
+      "C_N": {
+        "buy": {
+          "count": 1882,
+          "shares": 1897217,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "sell": {
+          "count": 723,
+          "shares": 678211,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "unknown": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        }
+      },
+      "C_other": {
+        "buy": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "sell": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        },
+        "unknown": {
+          "count": 0,
+          "shares": 0,
+          "excluded_B_count": 0,
+          "excluded_B_shares": 0
+        }
+      }
+    },
+    "unlinked_by_type": {
+      "A": 0,
+      "F": 0,
+      "U": 0,
+      "E": 0,
+      "C": 0,
+      "X": 0,
+      "D": 0
+    },
+    "unlinked_window_by_type": {
+      "A": 0,
+      "F": 0,
+      "U": 0,
+      "E": 0,
+      "C": 0,
+      "X": 0,
+      "D": 0
+    },
+    "overdraw_by_type": {
+      "A": 0,
+      "F": 0,
+      "U": 0,
+      "E": 0,
+      "C": 0,
+      "X": 0,
+      "D": 0
+    },
+    "duplicate_active_id_by_type": {
+      "A": 0,
+      "F": 0,
+      "U": 0,
+      "E": 0,
+      "C": 0,
+      "X": 0,
+      "D": 0
+    },
+    "symbols_with_unlinked": 0,
+    "symbols_with_unlinked_window": 0,
+    "symbols_with_overdraw": 0,
+    "invalid_side": 0,
+    "symbol_mismatch": 0
+  },
+  "symbol_evidence": {
+    "file": "symbols.jsonl",
+    "sha256": "c5fd60ef10e4e18b3dd9d298cf292726be716bd5b943c2487ca4c5edc71cde2b",
+    "rows": 2460
+  }
+}
