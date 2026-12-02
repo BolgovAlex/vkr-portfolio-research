@@ -18,6 +18,8 @@
 
 В публичном каталоге ROIC есть месячный файл за октябрь 1991. Прямой запрос каталога API без ключа вернул HTTP 401, загрузка требует доступа. OHLC.io также вернул 401, бесплатный план ограничен пятью годами. WRDS описывает исторические сделки Nasdaq за оба нужных года в ISSM. Строки пропусков из этих трех источников не получены [ROIC](https://www.roic.ai/api/docs/bulk/stock-prices), [OHLC.io](https://ohlc.io/data/historical-stock-prices), [ISSM](https://wrds-www.wharton.upenn.edu/pages/about/data-vendors/issm/)
 
+Форма эмитента GWW ограничивает выбор 2016-2026 годами. Контроль 04.01.2016 дал открытие $199,55, максимум $202,13, минимум $197,77, закрытие $202,12 и объем 705 059. Запросить нужные даты через эту форму нельзя. Формы MAS и ADSK в рабочем контуре вернули HTTP 403 до выбора даты. В опубликованной странице поставщика Devyara для MAS недельные данные идут с 1980 года, дневные начинаются 14.08.2023. Из проверенных маршрутов новых дневных рядов за 1991-1992 годы пока нет [Форма GWW](https://invest.grainger.com/stock-information/stock-info/default.aspx/1000/), [Форма MAS](https://investor.masco.com/stock-info/stock-quote/default.aspx), [Форма ADSK](https://investors.autodesk.com/stock-information/historical-price-lookup), [Диапазоны MAS](https://devyara.com/en-us/nyse/mas/price-history/)
+
 ## Повтор
 
 Из корня проекта с Python 3.12 и зависимостями раннего аудита. Нужны закрепленные ZIP CRSP и WIKI и пять исходных CSV Kibot. Сценарий проверяет хеши и извлекает только ключи в двух ранних окнах
