@@ -26,7 +26,10 @@ WINDOW_DAYS = 45
 DECIMAL_PREFIX = re.compile(r"^\s*(\d*\.\d+)\s+")
 
 
-def matching_rows(data, object_id):
+def matching_rows(
+    data, object_id, *, sold_year="2018", events=EVENTS,
+    row_marker=ROW_MARKER, cash_label=CASH_IN_LIEU, quantity_prefix=DECIMAL_PREFIX,
+):
     root = ElementTree.fromstring(data)
     for row in root.findall(TRANSACTION, IRS_NAMESPACE):
         def read(name):
@@ -34,14 +37,14 @@ def matching_rows(data, object_id):
 
         sold = read("SoldDt")
         description = read("PropertyDesc")
-        if not sold or not sold.startswith("2018-") or not description:
+        if not sold or not sold.startswith(f"{sold_year}-") or not description:
             continue
         upper = description.upper()
-        if not ROW_MARKER.search(upper):
+        if not row_marker.search(upper):
             continue
         sale_date = date.fromisoformat(sold)
-        written = DECIMAL_PREFIX.match(description)
-        for symbol, (distribution, _, pattern) in EVENTS.items():
+        written = quantity_prefix.match(description)
+        for symbol, (distribution, _, pattern) in events.items():
             if not pattern.search(upper):
                 continue
             yield {
@@ -50,7 +53,7 @@ def matching_rows(data, object_id):
                 "gross_sales_price_usd": read("GrossSalesPriceAmt"),
                 "basis_usd": read("CostOrOtherBasisAmt"),
                 "days_from_distribution": (sale_date - distribution).days,
-                "cash_in_lieu_label": bool(CASH_IN_LIEU.search(upper)),
+                "cash_in_lieu_label": bool(cash_label.search(upper)),
                 "decimal_quantity_as_written": written.group(1) if written else None,
             }
 
@@ -63,11 +66,19 @@ def verify(path, receipt):
             raise ValueError(f"{path.name}: SHA-256 differs")
 
 
-def bounds_using_written_quantities(comparable, residuals):
+def bounds_using_written_quantities(comparable, residuals, *, rounded_quantities=False):
     overlap = None
     for row, amount in comparable:
         written = row["decimal_quantity_as_written"]
-        allowed = residuals if written is None else [q for q in residuals if q == Fraction(written)]
+        allowed = residuals
+        if written is not None:
+            stated = Fraction(written)
+            if rounded_quantities:
+                precision = len(written.split(".")[1])
+                half_step = Fraction(1, 2 * 10**precision)
+                allowed = [q for q in residuals if stated - half_step <= q < stated + half_step]
+            else:
+                allowed = [q for q in residuals if q == stated]
         if not allowed:
             return []
         current = bounded_rate_set([amount], allowed, Fraction(0))
@@ -82,9 +93,9 @@ def bounds_using_written_quantities(comparable, residuals):
     return [interval(low, high) for low, high in overlap]
 
 
-def summarize(rows, filings):
+def summarize(rows, filings, *, events=EVENTS, rounded_quantities=False):
     summary = {}
-    for symbol, (distribution, denominator, _) in EVENTS.items():
+    for symbol, (distribution, denominator, _) in events.items():
         event_rows = [row for row in rows if row["symbol"] == symbol]
         dates = {}
         for sold in sorted({row["date_sold"] for row in event_rows}):
@@ -105,7 +116,7 @@ def summarize(rows, filings):
                 "common_rate_usd_per_share_if_one_residual_and_nearest_dollar": None,
                 "common_rate_also_respecting_exact_written_quantities": None,
             }
-            if len(comparable) >= 2:
+            if denominator is not None and len(comparable) >= 2:
                 residuals = [Fraction(k, denominator) for k in range(1, denominator)]
                 bounds = bounded_rate_set([amount for _, amount in comparable], residuals, Fraction(0))
                 entry["common_rate_usd_per_share_if_one_residual_and_nearest_dollar"] = [
@@ -114,6 +125,10 @@ def summarize(rows, filings):
                 entry["common_rate_also_respecting_exact_written_quantities"] = bounds_using_written_quantities(
                     comparable, residuals,
                 )
+                if rounded_quantities:
+                    entry["common_rate_also_respecting_rounded_written_quantities"] = (
+                        bounds_using_written_quantities(comparable, residuals, rounded_quantities=True)
+                    )
             dates[sold] = entry
         summary[symbol] = {
             "distribution_date": distribution.isoformat(),
