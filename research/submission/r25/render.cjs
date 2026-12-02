@@ -54,7 +54,7 @@ md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
     if (archiveTargets.has(linkPath)) {
       token.attrs = token.attrs.filter(([name]) => name !== 'href');
       token.attrSet('class', 'archive-ref visible-archive-path');
-      token.attrSet('data-file', href);
+      token.attrSet('data-file', linkPath);
       return defaultLink(tokens, index, options, env, renderer);
     }
     const repositoryPath = (Object.hasOwn(targetMap.repository, linkPath)

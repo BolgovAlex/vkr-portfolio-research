@@ -6,6 +6,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import posixpath
+import re
 from shutil import copyfile, copytree
 import subprocess
 import sys
@@ -153,6 +154,8 @@ def verify(root, manifest):
     targets = json.loads((HERE / 'link_targets.json').read_bytes())
     if not all(name in words and name in sums for name in targets['archive']):
         raise ValueError('Архивная ссылка в PDF не читается или ведет к отсутствующему файлу')
+    if re.search(r'%D[01]%[0-9A-F]{2}', words, re.IGNORECASE):
+        raise ValueError('В PDF напечатан кодированный якорь вместо имени архивного файла')
     for name in ('M09_MANUSCRIPT.md', 'defense/DEFENSE_QA.md', f'{BUILD}/README.md'):
         for match in helper.LINK.finditer((root / name).read_text()):
             link = match.group(1).partition('#')[0]
