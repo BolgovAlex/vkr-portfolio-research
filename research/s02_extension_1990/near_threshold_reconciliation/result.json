@@ -1,0 +1,537 @@
+{
+  "receipts": {
+    "crsp": {
+      "bytes": 1124381503,
+      "sha256": "0aaf4f22aca6525ddf8500314b019dda65f4a21649a0b57b602dc244d2985ecc"
+    },
+    "wiki": {
+      "bytes": 463184323,
+      "sha256": "adfd226694c6f3ec2c56b585d973764180a39a3ec516601721e90096dc1de94f"
+    },
+    "kibot": {
+      "ADSK": {
+        "bytes": 70087,
+        "sha256": "58305cb4cdfb54e159b4e4fd76c04bc5de18fa543b7cbb7a1d5e385e231ec173"
+      },
+      "AMD": {
+        "bytes": 80600,
+        "sha256": "150a906bb42e387170c6f4d2395946a35fba3c9e392fc71410f110daca309fe8"
+      },
+      "CMCSA": {
+        "bytes": 95927,
+        "sha256": "8a619106e0994003eace6ce17db0d3a89b6a450266c51b1c97363793e6077316"
+      },
+      "GWW": {
+        "bytes": 71058,
+        "sha256": "df763e1258f7c118f0da20fe8fb95e030f2725125e28c2f02ebf61e7325991c7"
+      },
+      "MAS": {
+        "bytes": 72735,
+        "sha256": "d33989a177735995dfc4b65b6e86ba9d9608bd8f7c4574139af24b7d51eac322"
+      }
+    }
+  },
+  "tolerance": 0.005,
+  "scope": "Per-source diagnosis only, no mixed OHLCV window and no change to the admission registry",
+  "factor_scope": {
+    "AMD": "Scenario for pure split adjustment using the issuer's 2:1, not a confirmed Kibot basis",
+    "CMCSA": "Formal ratio product, not an accepted nominal conversion across different share classes"
+  },
+  "signals": {
+    "1992-06-30": {
+      "first_session": "1991-07-02",
+      "sessions": 253
+    },
+    "1992-09-30": {
+      "first_session": "1991-10-02",
+      "sessions": 253
+    }
+  },
+  "windows": [
+    {
+      "symbol": "ADSK",
+      "permno": 85631,
+      "source": "WIKI",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-01",
+              "coherent_ohlcv": true,
+              "source_close": 51.75,
+              "comparison_close": 51.75,
+              "crsp_prc": 51.25,
+              "relative_error": 0.00975609756097561
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 253,
+          "failed_sessions": []
+        }
+      }
+    },
+    {
+      "symbol": "ADSK",
+      "permno": 85631,
+      "source": "Kibot",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-01",
+              "coherent_ohlcv": true,
+              "source_close": 51.75,
+              "comparison_close": 51.75,
+              "crsp_prc": 51.25,
+              "relative_error": 0.00975609756097561
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 253,
+          "failed_sessions": []
+        }
+      }
+    },
+    {
+      "symbol": "AMD",
+      "permno": 61241,
+      "source": "WIKI",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 251,
+          "failed_sessions": [
+            {
+              "date": "1991-08-16",
+              "coherent_ohlcv": true,
+              "source_close": 11.38,
+              "comparison_close": 11.38,
+              "crsp_prc": 11.125,
+              "relative_error": 0.02292134831460681
+            },
+            {
+              "date": "1992-01-09",
+              "coherent_ohlcv": true,
+              "source_close": 18.75,
+              "comparison_close": 18.75,
+              "crsp_prc": 18.875,
+              "relative_error": 0.006622516556291391
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1992-01-09",
+              "coherent_ohlcv": true,
+              "source_close": 18.75,
+              "comparison_close": 18.75,
+              "crsp_prc": 18.875,
+              "relative_error": 0.006622516556291391
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "AMD",
+      "permno": 61241,
+      "source": "Kibot",
+      "price_factor_for_comparison": 2,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-18",
+              "coherent_ohlcv": true,
+              "source_close": 5.5625,
+              "comparison_close": 11.125,
+              "crsp_prc": 11.0,
+              "relative_error": 0.011363636363636364
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-18",
+              "coherent_ohlcv": true,
+              "source_close": 5.5625,
+              "comparison_close": 11.125,
+              "crsp_prc": 11.0,
+              "relative_error": 0.011363636363636364
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "CMCSA",
+      "permno": 25022,
+      "source": "WIKI",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-12-13",
+              "coherent_ohlcv": true,
+              "source_close": 16.12,
+              "comparison_close": 16.12,
+              "crsp_prc": 16.0,
+              "relative_error": 0.007500000000000062
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-12-13",
+              "coherent_ohlcv": true,
+              "source_close": 16.12,
+              "comparison_close": 16.12,
+              "crsp_prc": 16.0,
+              "relative_error": 0.007500000000000062
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "CMCSA",
+      "permno": 25022,
+      "source": "Kibot",
+      "price_factor_for_comparison": 9,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-12-13",
+              "coherent_ohlcv": true,
+              "source_close": 1.791667,
+              "comparison_close": 16.125003,
+              "crsp_prc": 16.0,
+              "relative_error": 0.00781268749999997
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-12-13",
+              "coherent_ohlcv": true,
+              "source_close": 1.791667,
+              "comparison_close": 16.125003,
+              "crsp_prc": 16.0,
+              "relative_error": 0.00781268749999997
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "CSC",
+      "permno": 40125,
+      "source": "WIKI",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1992-02-13",
+              "coherent_ohlcv": true,
+              "source_close": 84.87,
+              "comparison_close": 84.87,
+              "crsp_prc": 79.75,
+              "relative_error": 0.0642006269592477
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1992-02-13",
+              "coherent_ohlcv": true,
+              "source_close": 84.87,
+              "comparison_close": 84.87,
+              "crsp_prc": 79.75,
+              "relative_error": 0.0642006269592477
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "DOW",
+      "permno": 20626,
+      "source": "WIKI",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-14",
+              "coherent_ohlcv": true,
+              "source_close": 50.5,
+              "comparison_close": 50.5,
+              "crsp_prc": 52.5,
+              "relative_error": 0.0380952380952381
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-14",
+              "coherent_ohlcv": true,
+              "source_close": 50.5,
+              "comparison_close": 50.5,
+              "crsp_prc": 52.5,
+              "relative_error": 0.0380952380952381
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "GWW",
+      "permno": 52695,
+      "source": "WIKI",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-14",
+              "coherent_ohlcv": true,
+              "source_close": 43.75,
+              "comparison_close": 43.75,
+              "crsp_prc": 44.875,
+              "relative_error": 0.025069637883008356
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-14",
+              "coherent_ohlcv": true,
+              "source_close": 43.75,
+              "comparison_close": 43.75,
+              "crsp_prc": 44.875,
+              "relative_error": 0.025069637883008356
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "GWW",
+      "permno": 52695,
+      "source": "Kibot",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1992-03-05",
+              "coherent_ohlcv": true,
+              "source_close": 52.75,
+              "comparison_close": 52.75,
+              "crsp_prc": 53.5,
+              "relative_error": 0.014018691588785047
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1992-03-05",
+              "coherent_ohlcv": true,
+              "source_close": 52.75,
+              "comparison_close": 52.75,
+              "crsp_prc": 53.5,
+              "relative_error": 0.014018691588785047
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "MAS",
+      "permno": 34032,
+      "source": "WIKI",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 250,
+          "failed_sessions": [
+            {
+              "date": "1991-07-11",
+              "coherent_ohlcv": true,
+              "source_close": 23.0,
+              "comparison_close": 23.0,
+              "crsp_prc": 23.25,
+              "relative_error": 0.010752688172043012
+            },
+            {
+              "date": "1991-07-15",
+              "coherent_ohlcv": true,
+              "source_close": 23.0,
+              "comparison_close": 23.0,
+              "crsp_prc": 22.875,
+              "relative_error": 0.00546448087431694
+            },
+            {
+              "date": "1991-10-14",
+              "coherent_ohlcv": true,
+              "source_close": 21.5,
+              "comparison_close": 21.5,
+              "crsp_prc": 22.25,
+              "relative_error": 0.033707865168539325
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1991-10-14",
+              "coherent_ohlcv": true,
+              "source_close": 21.5,
+              "comparison_close": 21.5,
+              "crsp_prc": 22.25,
+              "relative_error": 0.033707865168539325
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "MAS",
+      "permno": 34032,
+      "source": "Kibot",
+      "price_factor_for_comparison": 1,
+      "windows": {
+        "1992-06-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1992-01-29",
+              "coherent_ohlcv": true,
+              "source_close": 26.25,
+              "comparison_close": 26.25,
+              "crsp_prc": 26.0,
+              "relative_error": 0.009615384615384616
+            }
+          ]
+        },
+        "1992-09-30": {
+          "valid_ohlcv": 253,
+          "positive_crsp_closes": 253,
+          "passing_sessions": 252,
+          "failed_sessions": [
+            {
+              "date": "1992-01-29",
+              "coherent_ohlcv": true,
+              "source_close": 26.25,
+              "comparison_close": 26.25,
+              "crsp_prc": 26.0,
+              "relative_error": 0.009615384615384616
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wiki_columbus_day_1991": {
+    "DOW": {
+      "wiki_prior_session_close": 50.5,
+      "wiki_close": 50.5,
+      "wiki_high": 50.75,
+      "crsp_prc": 52.5,
+      "kibot_close": null
+    },
+    "GWW": {
+      "wiki_prior_session_close": 43.75,
+      "wiki_close": 43.75,
+      "wiki_high": 44.38,
+      "crsp_prc": 44.875,
+      "kibot_close": 44.88
+    },
+    "MAS": {
+      "wiki_prior_session_close": 21.5,
+      "wiki_close": 21.5,
+      "wiki_high": 21.63,
+      "crsp_prc": 22.25,
+      "kibot_close": 22.25
+    }
+  }
+}

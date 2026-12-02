@@ -1,0 +1,2058 @@
+{
+  "source": {
+    "date": "2020-03-02",
+    "archive": "S030220-v50-bx.txt.gz",
+    "bytes": 1503031926,
+    "sha256": "e331739ab0345c8183fde1a465f2935477fa569c3943ee012df1207831a35d94",
+    "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20BX%20ITCH/March%2020/S030220-v50-bx.txt.gz",
+    "receipt": "bx_20200302.headers",
+    "specification": "https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/BXTVITCHSpecification.pdf",
+    "framing": "https://nasdaqtrader.com/content/technicalSupport/specifications/dataproducts/binaryfile.pdf",
+    "binaryfile_empty_terminator_present": false,
+    "completeness": "The gzip object was read to EOF; the required BinaryFILE empty end record is absent, so session completeness is unverified"
+  },
+  "method": {
+    "targets": "23 development gap keys recovered from frozen S09; latest known S02 signal ticker, not necessarily an exit-date identity",
+    "cutoff_ET": "16:00:00 exclusive for H and P; full file read for later B",
+    "H": "H/P denote halt or pause across SRO; Q quote only; T explicitly means trading on BX. Source does not assert SIP publication or listing-market trading status",
+    "h": "operational action on the identified market only, separately from H",
+    "P": "non-cross trade involving nondisplayed orders on BX; side is fixed B and is not direction; reference number zero; no sale condition or strategy order identity",
+    "broken": "exclude a P match if B references the same match on the symbol anywhere in the file",
+    "timestamp": "BX message timestamp in ns since midnight; source timestamp is not independent SIP publication time",
+    "source_kind": null,
+    "sell_reference_supported": false,
+    "diagnostic_only": true,
+    "audit_cpp_sha256": "5ac35b85b4cb53966583cebf4490a82159a3f43b71902efebc81d0ce1981fded",
+    "driver_sha256": "32df331b47b649be62ce8ca9fd31bfc6c451af84abf584755a652a40ff7df58c",
+    "targets_sha256": "5394e80cba61854a91a9a7e942935f3b8d2ae9e702beb37ff3a6fd4f2fde0175",
+    "identity_sha256": "e012da585c658c1acb79ab1e0df50b74310460fef158bd29a82b3d98e38a808a",
+    "gap_replay_sha256": "23ea81d55e6f0329c596be741fa76af4122d7c44364e27e8abf68fc90a6fa1e9"
+  },
+  "checks": {
+    "sample_gzip_and_observed_record_framing_ok": true,
+    "end_of_messages_final": true,
+    "sample_record_and_bytes_match_first_run": true,
+    "sample_ends_without_empty_frame": true,
+    "23_directory_symbols_and_no_conflicts": true
+  },
+  "run": {
+    "kind": "run",
+    "records": 109386091,
+    "uncompressed_bytes": 3280036325,
+    "errors": 0,
+    "error": "",
+    "gzip_status": 0,
+    "start_count": 1,
+    "system_start_count": 1,
+    "end_count": 1,
+    "after_end": 0,
+    "system_start_ts_ns": 25200000104508,
+    "market_open_ts_ns": 34200000076782,
+    "market_end_ts_ns": 57600000051913,
+    "last": "S",
+    "last_code": "C",
+    "last_system_frame_hex": "000c53000000003e7b7718ba3a43",
+    "empty_frames_seen": 0,
+    "system_start_ts_ns_ET": "07:00:00.000104508",
+    "market_open_ts_ns_ET": "09:30:00.000076782",
+    "market_end_ts_ns_ET": "16:00:00.000051913"
+  },
+  "summary": {
+    "targets": 23,
+    "initial_H_T_before_system_start": 23,
+    "H_transition_after_initial_before_cutoff": 0,
+    "h_messages_total": 0,
+    "symbols_with_P_in_last_minute": 22,
+    "symbols_without_P_in_last_minute": [
+      "PNR"
+    ],
+    "P_cancelled_in_last_minute": 0,
+    "same_issuer_class_13f_both_sides": 22,
+    "without_same_13f_issuer_class": [
+      "ALLE"
+    ],
+    "prior_dated_identity_count": 5,
+    "prior_dated_identity_symbols": [
+      "BHF",
+      "EXPE",
+      "FAST",
+      "MAT",
+      "GRMN"
+    ]
+  },
+  "targets": [
+    {
+      "kind": "target",
+      "symbol": "BHF",
+      "security_id": "CUSIP.10922N103",
+      "prior_signal": "2019-07-31",
+      "locate": 862,
+      "mismatch": 0,
+      "P_in_last_minute": 2,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427605300312,
+          "offset": 54082,
+          "raw_hex": "52035e00000a64b25ac4584248462020202020514e000000644e435a20504e4e314e000000014e",
+          "value": "Q",
+          "reason": "",
+          "ts_ET": "03:10:27.605300312"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427692454560,
+          "offset": 263644,
+          "raw_hex": "48035e00000a64b78ca2a04248462020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.692454560"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57584550326044,
+          "offset": 3252273945,
+          "raw_hex": "50035e0002345f72aaaf1c0000000000000000420000006442484620202020200005b93c0000000000199887",
+          "value": "P",
+          "reason": "",
+          "match": 1677447,
+          "shares": 100,
+          "price_1e4": 375100,
+          "ts_ET": "15:59:44.550326044"
+        },
+        {
+          "ts_ns": 57591841266001,
+          "offset": 3255528109,
+          "raw_hex": "50035e00023461253d99510000000000000000420000001642484620202020200005b93c000000000019b659",
+          "value": "P",
+          "reason": "",
+          "match": 1685081,
+          "shares": 22,
+          "price_1e4": 375100,
+          "ts_ET": "15:59:51.841266001"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-07-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": true
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427692454560,
+        "offset": 263644,
+        "raw_hex": "48035e00000a64b78ca2a04248462020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.692454560"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 2
+    },
+    {
+      "kind": "target",
+      "symbol": "EXPE",
+      "security_id": "CUSIP.30212P303",
+      "prior_signal": "2019-08-30",
+      "locate": 2703,
+      "mismatch": 0,
+      "P_in_last_minute": 8,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427642004299,
+          "offset": 142254,
+          "raw_hex": "520a8f00000a64b48ad34b4558504520202020514e000000644e435a20504e4e314e000000004e",
+          "value": "Q",
+          "reason": "",
+          "ts_ET": "03:10:27.642004299"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427792247825,
+          "offset": 497289,
+          "raw_hex": "480a8f00000a64bd7f5c114558504520202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.792247825"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57563104530962,
+          "offset": 3242991661,
+          "raw_hex": "500a8f0002345a7465d212000000000000000042000000644558504520202020000ec2840000000000194e18",
+          "value": "P",
+          "reason": "",
+          "match": 1658392,
+          "shares": 100,
+          "price_1e4": 967300,
+          "ts_ET": "15:59:23.104530962"
+        },
+        {
+          "ts_ns": 57568446899808,
+          "offset": 3244696087,
+          "raw_hex": "500a8f0002345bb2d3e660000000000000000042000000324558504520202020000ec2840000000000195a56",
+          "value": "P",
+          "reason": "",
+          "match": 1661526,
+          "shares": 50,
+          "price_1e4": 967300,
+          "ts_ET": "15:59:28.446899808"
+        },
+        {
+          "ts_ns": 57571822823037,
+          "offset": 3246379834,
+          "raw_hex": "500a8f0002345c7c0c667d000000000000000042000000644558504520202020000ec2e800000000001965d8",
+          "value": "P",
+          "reason": "",
+          "match": 1664472,
+          "shares": 100,
+          "price_1e4": 967400,
+          "ts_ET": "15:59:31.822823037"
+        },
+        {
+          "ts_ns": 57591220992208,
+          "offset": 3255265381,
+          "raw_hex": "500a8f000234610044f8d0000000000000000042000000644558504520202020000ec284000000000019b41b",
+          "value": "P",
+          "reason": "",
+          "match": 1684507,
+          "shares": 100,
+          "price_1e4": 967300,
+          "ts_ET": "15:59:51.220992208"
+        },
+        {
+          "ts_ns": 57591932303770,
+          "offset": 3255570519,
+          "raw_hex": "500a8f000234612aaab99a000000000000000042000000304558504520202020000ec2e8000000000019b6b0",
+          "value": "P",
+          "reason": "",
+          "match": 1685168,
+          "shares": 48,
+          "price_1e4": 967400,
+          "ts_ET": "15:59:51.932303770"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-08-30",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": true
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427792247825,
+        "offset": 497289,
+        "raw_hex": "480a8f00000a64bd7f5c114558504520202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.792247825"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 8
+    },
+    {
+      "kind": "target",
+      "symbol": "FAST",
+      "security_id": "CUSIP.311900104",
+      "prior_signal": "2019-07-31",
+      "locate": 2741,
+      "mismatch": 0,
+      "P_in_last_minute": 2,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427642727058,
+          "offset": 144008,
+          "raw_hex": "520ab500000a64b495da924641535420202020514e000000644e435a20504e4e314e000000004e",
+          "value": "Q",
+          "reason": "",
+          "ts_ET": "03:10:27.642727058"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427793261738,
+          "offset": 499151,
+          "raw_hex": "480ab500000a64bd8ed4aa4641535420202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.793261738"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57555179553986,
+          "offset": 3240198810,
+          "raw_hex": "500ab5000234589c0844c200000000000000004200000064464153542020202000055cda00000000001939d0",
+          "value": "P",
+          "reason": "",
+          "match": 1653200,
+          "shares": 100,
+          "price_1e4": 351450,
+          "ts_ET": "15:59:15.179553986"
+        },
+        {
+          "ts_ns": 57573969146731,
+          "offset": 3247538350,
+          "raw_hex": "500ab50002345cfbfab36b0000000000000000420000001c464153542020202000055c760000000000196d6e",
+          "value": "P",
+          "reason": "",
+          "match": 1666414,
+          "shares": 28,
+          "price_1e4": 351350,
+          "ts_ET": "15:59:33.969146731"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-07-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": true
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427793261738,
+        "offset": 499151,
+        "raw_hex": "480ab500000a64bd8ed4aa4641535420202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.793261738"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 2
+    },
+    {
+      "kind": "target",
+      "symbol": "FLR",
+      "security_id": "CUSIP.343412102",
+      "prior_signal": "2019-07-31",
+      "locate": 2972,
+      "mismatch": 0,
+      "P_in_last_minute": 6,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427647092979,
+          "offset": 154557,
+          "raw_hex": "520b9c00000a64b4d878f3464c5220202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.647092979"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427798705786,
+          "offset": 510470,
+          "raw_hex": "480b9c00000a64bde1e67a464c522020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.798705786"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57579870927950,
+          "offset": 3250125425,
+          "raw_hex": "500b9c0002345e5bc0bc4e00000000000000004200000064464c522020202020000187fe0000000000198178",
+          "value": "P",
+          "reason": "",
+          "match": 1671544,
+          "shares": 100,
+          "price_1e4": 100350,
+          "ts_ET": "15:59:39.870927950"
+        },
+        {
+          "ts_ns": 57579911483413,
+          "offset": 3250162378,
+          "raw_hex": "500b9c0002345e5e2b901500000000000000004200000064464c522020202020000187fe00000000001981aa",
+          "value": "P",
+          "reason": "",
+          "match": 1671594,
+          "shares": 100,
+          "price_1e4": 100350,
+          "ts_ET": "15:59:39.911483413"
+        },
+        {
+          "ts_ns": 57582078435908,
+          "offset": 3251317875,
+          "raw_hex": "500b9c0002345edf54a24400000000000000004200000064464c5220202020200001879a0000000000198e96",
+          "value": "P",
+          "reason": "",
+          "match": 1674902,
+          "shares": 100,
+          "price_1e4": 100250,
+          "ts_ET": "15:59:42.078435908"
+        },
+        {
+          "ts_ns": 57582866234045,
+          "offset": 3251675780,
+          "raw_hex": "500b9c0002345f0e497abd00000000000000004200000064464c522020202020000187fe00000000001991d5",
+          "value": "P",
+          "reason": "",
+          "match": 1675733,
+          "shares": 100,
+          "price_1e4": 100350,
+          "ts_ET": "15:59:42.866234045"
+        },
+        {
+          "ts_ns": 57582996194700,
+          "offset": 3251728668,
+          "raw_hex": "500b9c0002345f1608858c00000000000000004200000064464c522020202020000187fe0000000000199265",
+          "value": "P",
+          "reason": "",
+          "match": 1675877,
+          "shares": 100,
+          "price_1e4": 100350,
+          "ts_ET": "15:59:42.996194700"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-07-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427798705786,
+        "offset": 510470,
+        "raw_hex": "480b9c00000a64bde1e67a464c522020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.798705786"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 6
+    },
+    {
+      "kind": "target",
+      "symbol": "KMI",
+      "security_id": "CUSIP.49456B101",
+      "prior_signal": "2019-10-31",
+      "locate": 4622,
+      "mismatch": 0,
+      "P_in_last_minute": 20,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427677808099,
+          "offset": 228528,
+          "raw_hex": "52120e00000a64b6ad25e34b4d4920202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.677808099"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427834936343,
+          "offset": 591271,
+          "raw_hex": "48120e00000a64c00abc174b4d492020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.834936343"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57577492008162,
+          "offset": 3249242739,
+          "raw_hex": "50120e0002345dcdf54ce2000000000000000042000000644b4d4920202020200003166e0000000000197963",
+          "value": "P",
+          "reason": "",
+          "match": 1669475,
+          "shares": 100,
+          "price_1e4": 202350,
+          "ts_ET": "15:59:37.492008162"
+        },
+        {
+          "ts_ns": 57578351003456,
+          "offset": 3249557597,
+          "raw_hex": "50120e0002345e01288740000000000000000042000000644b4d4920202020200003166e0000000000197c1e",
+          "value": "P",
+          "reason": "",
+          "match": 1670174,
+          "shares": 100,
+          "price_1e4": 202350,
+          "ts_ET": "15:59:38.351003456"
+        },
+        {
+          "ts_ns": 57581603486431,
+          "offset": 3251125398,
+          "raw_hex": "50120e0002345ec3057adf000000000000000042000000644b4d4920202020200003166e0000000000198c78",
+          "value": "P",
+          "reason": "",
+          "match": 1674360,
+          "shares": 100,
+          "price_1e4": 202350,
+          "ts_ET": "15:59:41.603486431"
+        },
+        {
+          "ts_ns": 57584851138959,
+          "offset": 3252388789,
+          "raw_hex": "50120e0002345f8498b98f000000000000000042000000644b4d4920202020200003166e00000000001999aa",
+          "value": "P",
+          "reason": "",
+          "match": 1677738,
+          "shares": 100,
+          "price_1e4": 202350,
+          "ts_ET": "15:59:44.851138959"
+        },
+        {
+          "ts_ns": 57595930545769,
+          "offset": 3257874956,
+          "raw_hex": "50120e0002346218fb0e69000000000000000042000000644b4d4920202020200003160a000000000019d14b",
+          "value": "P",
+          "reason": "",
+          "match": 1691979,
+          "shares": 100,
+          "price_1e4": 202250,
+          "ts_ET": "15:59:55.930545769"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427834936343,
+        "offset": 591271,
+        "raw_hex": "48120e00000a64c00abc174b4d492020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.834936343"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 20
+    },
+    {
+      "kind": "target",
+      "symbol": "MAT",
+      "security_id": "CUSIP.577081102",
+      "prior_signal": "2019-07-31",
+      "locate": 4967,
+      "mismatch": 0,
+      "P_in_last_minute": 7,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427684080942,
+          "offset": 244192,
+          "raw_hex": "52136700000a64b70cdd2e4d41542020202020514e000000644e435a20504e4e314e000000014e",
+          "value": "Q",
+          "reason": "",
+          "ts_ET": "03:10:27.684080942"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427842833175,
+          "offset": 608127,
+          "raw_hex": "48136700000a64c0833b174d41542020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.842833175"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57555654992148,
+          "offset": 3240425193,
+          "raw_hex": "50136700023458b85ee1140000000000000000420000000a4d415420202020200001d3c60000000000193aff",
+          "value": "P",
+          "reason": "",
+          "match": 1653503,
+          "shares": 10,
+          "price_1e4": 119750,
+          "ts_ET": "15:59:15.654992148"
+        },
+        {
+          "ts_ns": 57566353111717,
+          "offset": 3244084891,
+          "raw_hex": "5013670002345b36073aa5000000000000000042000000644d415420202020200001d3c6000000000019558e",
+          "value": "P",
+          "reason": "",
+          "match": 1660302,
+          "shares": 100,
+          "price_1e4": 119750,
+          "ts_ET": "15:59:26.353111717"
+        },
+        {
+          "ts_ns": 57567190329840,
+          "offset": 3244376755,
+          "raw_hex": "5013670002345b67ee29f0000000000000000042000000644d415420202020200001d3c600000000001957dd",
+          "value": "P",
+          "reason": "",
+          "match": 1660893,
+          "shares": 100,
+          "price_1e4": 119750,
+          "ts_ET": "15:59:27.190329840"
+        },
+        {
+          "ts_ns": 57570050050020,
+          "offset": 3245272310,
+          "raw_hex": "5013670002345c126207e4000000000000000042000000644d415420202020200001d3c60000000000195e01",
+          "value": "P",
+          "reason": "",
+          "match": 1662465,
+          "shares": 100,
+          "price_1e4": 119750,
+          "ts_ET": "15:59:30.050050020"
+        },
+        {
+          "ts_ns": 57593696028390,
+          "offset": 3256465761,
+          "raw_hex": "5013670002346193cb06e60000000000000000420000001d4d415420202020200001d2fe000000000019bee4",
+          "value": "P",
+          "reason": "",
+          "match": 1687268,
+          "shares": 29,
+          "price_1e4": 119550,
+          "ts_ET": "15:59:53.696028390"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-07-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": true
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427842833175,
+        "offset": 608127,
+        "raw_hex": "48136700000a64c0833b174d41542020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.842833175"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 7
+    },
+    {
+      "kind": "target",
+      "symbol": "PCG",
+      "security_id": "CUSIP.69331C108",
+      "prior_signal": "2019-04-30",
+      "locate": 6046,
+      "mismatch": 0,
+      "P_in_last_minute": 11,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427704087050,
+          "offset": 293135,
+          "raw_hex": "52179e00000a64b83e220a50434720202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.704087050"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427867811753,
+          "offset": 660851,
+          "raw_hex": "48179e00000a64c2005fa95043472020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.867811753"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57568523380862,
+          "offset": 3244721288,
+          "raw_hex": "50179e0002345bb762e87e000000000000000042000000c85043472020202020000252240000000000195a84",
+          "value": "P",
+          "reason": "",
+          "match": 1661572,
+          "shares": 200,
+          "price_1e4": 152100,
+          "ts_ET": "15:59:28.523380862"
+        },
+        {
+          "ts_ns": 57573210810070,
+          "offset": 3247120835,
+          "raw_hex": "50179e0002345ccec766d6000000000000000042000000c85043472020202020000251c00000000000196acc",
+          "value": "P",
+          "reason": "",
+          "match": 1665740,
+          "shares": 200,
+          "price_1e4": 152000,
+          "ts_ET": "15:59:33.210810070"
+        },
+        {
+          "ts_ns": 57573210816557,
+          "offset": 3247120881,
+          "raw_hex": "50179e0002345ccec7802d000000000000000042000001905043472020202020000251c00000000000196acd",
+          "value": "P",
+          "reason": "",
+          "match": 1665741,
+          "shares": 400,
+          "price_1e4": 152000,
+          "ts_ET": "15:59:33.210816557"
+        },
+        {
+          "ts_ns": 57581103756832,
+          "offset": 3250897562,
+          "raw_hex": "50179e0002345ea53c3620000000000000000042000000645043472020202020000250300000000000198a16",
+          "value": "P",
+          "reason": "",
+          "match": 1673750,
+          "shares": 100,
+          "price_1e4": 151600,
+          "ts_ET": "15:59:41.103756832"
+        },
+        {
+          "ts_ns": 57581104294834,
+          "offset": 3250898132,
+          "raw_hex": "50179e0002345ea5446bb2000000000000000042000002585043472020202020000250300000000000198a1a",
+          "value": "P",
+          "reason": "",
+          "match": 1673754,
+          "shares": 600,
+          "price_1e4": 151600,
+          "ts_ET": "15:59:41.104294834"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-04-30",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427867811753,
+        "offset": 660851,
+        "raw_hex": "48179e00000a64c2005fa95043472020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.867811753"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 11
+    },
+    {
+      "kind": "target",
+      "symbol": "PG",
+      "security_id": "CUSIP.742718109",
+      "prior_signal": "2019-10-31",
+      "locate": 6154,
+      "mismatch": 0,
+      "P_in_last_minute": 6,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427705981050,
+          "offset": 297857,
+          "raw_hex": "52180a00000a64b85b087a50472020202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.705981050"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427870251188,
+          "offset": 666143,
+          "raw_hex": "48180a00000a64c22598b45047202020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.870251188"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57540288856504,
+          "offset": 3234413768,
+          "raw_hex": "50180a00043455247a41b800000000000000004200000064504720202020202000123c5c00000000001912c9",
+          "value": "P",
+          "reason": "",
+          "match": 1643209,
+          "shares": 100,
+          "price_1e4": 1195100,
+          "ts_ET": "15:59:00.288856504"
+        },
+        {
+          "ts_ns": 57569382661449,
+          "offset": 3244961768,
+          "raw_hex": "50180a0002345bea9a7d4900000000000000004200000064504720202020202000123b940000000000195c40",
+          "value": "P",
+          "reason": "",
+          "match": 1662016,
+          "shares": 100,
+          "price_1e4": 1194900,
+          "ts_ET": "15:59:29.382661449"
+        },
+        {
+          "ts_ns": 57580009113650,
+          "offset": 3250211703,
+          "raw_hex": "50180a0002345e63fd48320000000000000000420000002b50472020202020200012393c0000000000198225",
+          "value": "P",
+          "reason": "",
+          "match": 1671717,
+          "shares": 43,
+          "price_1e4": 1194300,
+          "ts_ET": "15:59:40.009113650"
+        },
+        {
+          "ts_ns": 57591125001409,
+          "offset": 3255178966,
+          "raw_hex": "50180a00023460fa8c44c100000000000000004200000064504720202020202000123acc000000000019b35f",
+          "value": "P",
+          "reason": "",
+          "match": 1684319,
+          "shares": 100,
+          "price_1e4": 1194700,
+          "ts_ET": "15:59:51.125001409"
+        },
+        {
+          "ts_ns": 57598435509090,
+          "offset": 3259399207,
+          "raw_hex": "50180a00023462ae49c3620000000000000000420000001a504720202020202000123bf8000000000019d9be",
+          "value": "P",
+          "reason": "",
+          "match": 1694142,
+          "shares": 26,
+          "price_1e4": 1195000,
+          "ts_ET": "15:59:58.435509090"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427870251188,
+        "offset": 666143,
+        "raw_hex": "48180a00000a64c22598b45047202020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.870251188"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 6
+    },
+    {
+      "kind": "target",
+      "symbol": "VFC",
+      "security_id": "CUSIP.918204108",
+      "prior_signal": "2019-07-31",
+      "locate": 8337,
+      "mismatch": 0,
+      "P_in_last_minute": 8,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427746025745,
+          "offset": 394661,
+          "raw_hex": "52209100000a64babe111156464320202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.746025745"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427924250906,
+          "offset": 773012,
+          "raw_hex": "48209100000a64c55d911a5646432020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.924250906"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57541347093599,
+          "offset": 3235146999,
+          "raw_hex": "50209100023455638dac5f000000000000000042000000645646432020202020000b61480000000000191767",
+          "value": "P",
+          "reason": "",
+          "match": 1644391,
+          "shares": 100,
+          "price_1e4": 745800,
+          "ts_ET": "15:59:01.347093599"
+        },
+        {
+          "ts_ns": 57559168906179,
+          "offset": 3241593776,
+          "raw_hex": "5020910002345989d0f3c3000000000000000042000000645646432020202020000b63a0000000000019442b",
+          "value": "P",
+          "reason": "",
+          "match": 1655851,
+          "shares": 100,
+          "price_1e4": 746400,
+          "ts_ET": "15:59:19.168906179"
+        },
+        {
+          "ts_ns": 57559168906179,
+          "offset": 3241593822,
+          "raw_hex": "5020910004345989d0f3c3000000000000000042000000375646432020202020000b63a0000000000019442c",
+          "value": "P",
+          "reason": "",
+          "match": 1655852,
+          "shares": 55,
+          "price_1e4": 746400,
+          "ts_ET": "15:59:19.168906179"
+        },
+        {
+          "ts_ns": 57573770982243,
+          "offset": 3247304925,
+          "raw_hex": "5020910002345cf02af363000000000000000042000000325646432020202020000b63a00000000000196c5b",
+          "value": "P",
+          "reason": "",
+          "match": 1666139,
+          "shares": 50,
+          "price_1e4": 746400,
+          "ts_ET": "15:59:33.770982243"
+        },
+        {
+          "ts_ns": 57577423419633,
+          "offset": 3249219473,
+          "raw_hex": "5020910002345dc9deb8f1000000000000000042000000045646432020202020000b6404000000000019792a",
+          "value": "P",
+          "reason": "",
+          "match": 1669418,
+          "shares": 4,
+          "price_1e4": 746500,
+          "ts_ET": "15:59:37.423419633"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-07-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427924250906,
+        "offset": 773012,
+        "raw_hex": "48209100000a64c55d911a5646432020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.924250906"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 8
+    },
+    {
+      "kind": "target",
+      "symbol": "XYL",
+      "security_id": "CUSIP.98419M100",
+      "prior_signal": "2019-10-31",
+      "locate": 8806,
+      "mismatch": 0,
+      "P_in_last_minute": 2,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427754267981,
+          "offset": 414821,
+          "raw_hex": "52226600000a64bb3bd54d58594c20202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.754267981"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427934885447,
+          "offset": 795993,
+          "raw_hex": "48226600000a64c5ffd64758594c2020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.934885447"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57542585902899,
+          "offset": 3235666528,
+          "raw_hex": "50226600023455ad6467330000000000000000420000001058594c2020202020000c90040000000000191abc",
+          "value": "P",
+          "reason": "",
+          "match": 1645244,
+          "shares": 16,
+          "price_1e4": 823300,
+          "ts_ET": "15:59:02.585902899"
+        },
+        {
+          "ts_ns": 57564776554421,
+          "offset": 3243543183,
+          "raw_hex": "5022660002345ad80edfb50000000000000000420000006458594c2020202020000c91f8000000000019521d",
+          "value": "P",
+          "reason": "",
+          "match": 1659421,
+          "shares": 100,
+          "price_1e4": 823800,
+          "ts_ET": "15:59:24.776554421"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427934885447,
+        "offset": 795993,
+        "raw_hex": "48226600000a64c5ffd64758594c2020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.934885447"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 2
+    },
+    {
+      "kind": "target",
+      "symbol": "ALLE",
+      "security_id": "CUSIP.G0176J109",
+      "prior_signal": "2019-10-31",
+      "locate": 298,
+      "mismatch": 0,
+      "P_in_last_minute": 2,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427589408620,
+          "offset": 20423,
+          "raw_hex": "52012a00000a64b168476c414c4c45202020204e20000000644e4f5a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.589408620"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427599165446,
+          "offset": 39659,
+          "raw_hex": "48012a00000a64b1fd2806414c4c4520202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.599165446"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57591228586870,
+          "offset": 3255269958,
+          "raw_hex": "50012a0002346100b8db76000000000000000042000000c8414c4c452020202000126880000000000019b428",
+          "value": "P",
+          "reason": "",
+          "match": 1684520,
+          "shares": 200,
+          "price_1e4": 1206400,
+          "ts_ET": "15:59:51.228586870"
+        },
+        {
+          "ts_ns": 57591228586870,
+          "offset": 3255270004,
+          "raw_hex": "50012a0004346100b8db7600000000000000004200000064414c4c45202020200012681c000000000019b429",
+          "value": "P",
+          "reason": "",
+          "match": 1684521,
+          "shares": 100,
+          "price_1e4": 1206300,
+          "ts_ET": "15:59:51.228586870"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": false,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427599165446,
+        "offset": 39659,
+        "raw_hex": "48012a00000a64b1fd2806414c4c4520202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.599165446"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 2
+    },
+    {
+      "kind": "target",
+      "symbol": "AON",
+      "security_id": "CUSIP.G0408V102",
+      "prior_signal": "2019-10-31",
+      "locate": 428,
+      "mismatch": 0,
+      "P_in_last_minute": 1,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427594366345,
+          "offset": 28595,
+          "raw_hex": "5201ac00000a64b1b3ed89414f4e20202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.594366345"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427608944748,
+          "offset": 62757,
+          "raw_hex": "4801ac00000a64b292606c414f4e2020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.608944748"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57595210931572,
+          "offset": 3257430837,
+          "raw_hex": "5001ac00023461ee169d7400000000000000004200000060414f4e20202020200021bcb8000000000019ce79",
+          "value": "P",
+          "reason": "",
+          "match": 1691257,
+          "shares": 96,
+          "price_1e4": 2211000,
+          "ts_ET": "15:59:55.210931572"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427608944748,
+        "offset": 62757,
+        "raw_hex": "4801ac00000a64b292606c414f4e2020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.608944748"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 1
+    },
+    {
+      "kind": "target",
+      "symbol": "ETN",
+      "security_id": "CUSIP.G29183103",
+      "prior_signal": "2019-10-31",
+      "locate": 2593,
+      "mismatch": 0,
+      "P_in_last_minute": 3,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427639886718,
+          "offset": 137254,
+          "raw_hex": "520a2100000a64b46a837e45544e20202020204e20000000644e4f5a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.639886718"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427789723420,
+          "offset": 491899,
+          "raw_hex": "480a2100000a64bd58d71c45544e2020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.789723420"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57573012326776,
+          "offset": 3247033233,
+          "raw_hex": "500a210002345cc2f2c9780000000000000000420000006445544e2020202020000e94d00000000000196a34",
+          "value": "P",
+          "reason": "",
+          "match": 1665588,
+          "shares": 100,
+          "price_1e4": 955600,
+          "ts_ET": "15:59:33.012326776"
+        },
+        {
+          "ts_ns": 57577044976382,
+          "offset": 3249062831,
+          "raw_hex": "500a210002345db35022fe0000000000000000420000006445544e2020202020000e96c400000000001977fe",
+          "value": "P",
+          "reason": "",
+          "match": 1669118,
+          "shares": 100,
+          "price_1e4": 956100,
+          "ts_ET": "15:59:37.044976382"
+        },
+        {
+          "ts_ns": 57596065101185,
+          "offset": 3257984593,
+          "raw_hex": "500a2100023462210035810000000000000000420000005245544e2020202020000e9854000000000019d228",
+          "value": "P",
+          "reason": "",
+          "match": 1692200,
+          "shares": 82,
+          "price_1e4": 956500,
+          "ts_ET": "15:59:56.065101185"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427789723420,
+        "offset": 491899,
+        "raw_hex": "480a2100000a64bd58d71c45544e2020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.789723420"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 3
+    },
+    {
+      "kind": "target",
+      "symbol": "IVZ",
+      "security_id": "CUSIP.G491BT108",
+      "prior_signal": "2019-10-31",
+      "locate": 4320,
+      "mismatch": 0,
+      "P_in_last_minute": 3,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427672185308,
+          "offset": 215019,
+          "raw_hex": "5210e000000a64b65759dc49565a20202020204e20000000644e435420504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.672185308"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427828245788,
+          "offset": 576473,
+          "raw_hex": "4810e000000a64bfa4a51c49565a2020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.828245788"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57578501481954,
+          "offset": 3249599281,
+          "raw_hex": "5010e00002345e0a20a5e20000000000000000420000006449565a2020202020000240c20000000000197c8c",
+          "value": "P",
+          "reason": "",
+          "match": 1670284,
+          "shares": 100,
+          "price_1e4": 147650,
+          "ts_ET": "15:59:38.501481954"
+        },
+        {
+          "ts_ns": 57594160072544,
+          "offset": 3256733442,
+          "raw_hex": "5010e000023461af73c7600000000000000000420000002a49565a2020202020000241ee000000000019c45f",
+          "value": "P",
+          "reason": "",
+          "match": 1688671,
+          "shares": 42,
+          "price_1e4": 147950,
+          "ts_ET": "15:59:54.160072544"
+        },
+        {
+          "ts_ns": 57594925730882,
+          "offset": 3257117356,
+          "raw_hex": "5010e000023461dd16cc420000000000000000420000006449565a2020202020000241ee000000000019cb40",
+          "value": "P",
+          "reason": "",
+          "match": 1690432,
+          "shares": 100,
+          "price_1e4": 147950,
+          "ts_ET": "15:59:54.925730882"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427828245788,
+        "offset": 576473,
+        "raw_hex": "4810e000000a64bfa4a51c49565a2020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.828245788"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 3
+    },
+    {
+      "kind": "target",
+      "symbol": "JCI",
+      "security_id": "CUSIP.G51502105",
+      "prior_signal": "2019-10-31",
+      "locate": 4379,
+      "mismatch": 0,
+      "P_in_last_minute": 2,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427673264000,
+          "offset": 217585,
+          "raw_hex": "52111b00000a64b667cf804a434920202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.673264000"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427829589034,
+          "offset": 579364,
+          "raw_hex": "48111b00000a64bfb9242a4a43492020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.829589034"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57559251169748,
+          "offset": 3241613960,
+          "raw_hex": "50111b000234598eb831d4000000000000000042000000134a434920202020200005cfb2000000000019444a",
+          "value": "P",
+          "reason": "",
+          "match": 1655882,
+          "shares": 19,
+          "price_1e4": 380850,
+          "ts_ET": "15:59:19.251169748"
+        },
+        {
+          "ts_ns": 57580191361470,
+          "offset": 3250353502,
+          "raw_hex": "50111b0002345e6eda29be0000000000000000420000003f4a434920202020200005cfb200000000001983e6",
+          "value": "P",
+          "reason": "",
+          "match": 1672166,
+          "shares": 63,
+          "price_1e4": 380850,
+          "ts_ET": "15:59:40.191361470"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427829589034,
+        "offset": 579364,
+        "raw_hex": "48111b00000a64bfb9242a4a43492020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.829589034"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 2
+    },
+    {
+      "kind": "target",
+      "symbol": "MDT",
+      "security_id": "CUSIP.G5960L103",
+      "prior_signal": "2019-10-31",
+      "locate": 5035,
+      "mismatch": 0,
+      "P_in_last_minute": 6,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427685291205,
+          "offset": 247127,
+          "raw_hex": "5213ab00000a64b71f54c54d445420202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.685291205"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427844627164,
+          "offset": 611459,
+          "raw_hex": "4813ab00000a64c09e9adc4d44542020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.844627164"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57543739196161,
+          "offset": 3236028703,
+          "raw_hex": "5013ab00063455f2224301000000000000000042000000644d44542020202020000fa9c40000000000191d74",
+          "value": "P",
+          "reason": "",
+          "match": 1645940,
+          "shares": 100,
+          "price_1e4": 1026500,
+          "ts_ET": "15:59:03.739196161"
+        },
+        {
+          "ts_ns": 57575287239675,
+          "offset": 3248122927,
+          "raw_hex": "5013ab0002345d4a8b33fb000000000000000042000000094d44542020202020000fa8340000000000197177",
+          "value": "P",
+          "reason": "",
+          "match": 1667447,
+          "shares": 9,
+          "price_1e4": 1026100,
+          "ts_ET": "15:59:35.287239675"
+        },
+        {
+          "ts_ns": 57579402293443,
+          "offset": 3249944758,
+          "raw_hex": "5013ab0002345e3fd1f0c30000000000000000420000000a4d44542020202020000fa8fc0000000000197fd2",
+          "value": "P",
+          "reason": "",
+          "match": 1671122,
+          "shares": 10,
+          "price_1e4": 1026300,
+          "ts_ET": "15:59:39.402293443"
+        },
+        {
+          "ts_ns": 57580362421874,
+          "offset": 3250476553,
+          "raw_hex": "5013ab0002345e790c5672000000000000000042000000c84d44542020202020000fa7080000000000198551",
+          "value": "P",
+          "reason": "",
+          "match": 1672529,
+          "shares": 200,
+          "price_1e4": 1025800,
+          "ts_ET": "15:59:40.362421874"
+        },
+        {
+          "ts_ns": 57585008702705,
+          "offset": 3252508240,
+          "raw_hex": "5013ab0002345f8dfcf4f1000000000000000042000000644d44542020202020000fa6400000000000199aa9",
+          "value": "P",
+          "reason": "",
+          "match": 1677993,
+          "shares": 100,
+          "price_1e4": 1025600,
+          "ts_ET": "15:59:45.008702705"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427844627164,
+        "offset": 611459,
+        "raw_hex": "4813ab00000a64c09e9adc4d44542020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.844627164"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 6
+    },
+    {
+      "kind": "target",
+      "symbol": "APTV",
+      "security_id": "CUSIP.G6095L109",
+      "prior_signal": "2019-10-31",
+      "locate": 460,
+      "mismatch": 0,
+      "P_in_last_minute": 5,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427595168742,
+          "offset": 30495,
+          "raw_hex": "5201cc00000a64b1c02be641505456202020204e20000000644e4f5a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.595168742"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427612571895,
+          "offset": 71623,
+          "raw_hex": "4801cc00000a64b2c9b8f74150545620202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.612571895"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57546072971333,
+          "offset": 3236931934,
+          "raw_hex": "5001cc000234567d3cd8450000000000000000420000002e4150545620202020000c7f9c0000000000192324",
+          "value": "P",
+          "reason": "",
+          "match": 1647396,
+          "shares": 46,
+          "price_1e4": 819100,
+          "ts_ET": "15:59:06.072971333"
+        },
+        {
+          "ts_ns": 57547849486287,
+          "offset": 3237495947,
+          "raw_hex": "5001cc00023456e7204fcf000000000000000042000000644150545620202020000c7ed40000000000192766",
+          "value": "P",
+          "reason": "",
+          "match": 1648486,
+          "shares": 100,
+          "price_1e4": 818900,
+          "ts_ET": "15:59:07.849486287"
+        },
+        {
+          "ts_ns": 57548963138786,
+          "offset": 3237835418,
+          "raw_hex": "5001cc0002345729814ce2000000000000000042000000144150545620202020000c7ed400000000001929ef",
+          "value": "P",
+          "reason": "",
+          "match": 1649135,
+          "shares": 20,
+          "price_1e4": 818900,
+          "ts_ET": "15:59:08.963138786"
+        },
+        {
+          "ts_ns": 57548963138786,
+          "offset": 3237835464,
+          "raw_hex": "5001cc0004345729814ce2000000000000000042000000504150545620202020000c7ed400000000001929f0",
+          "value": "P",
+          "reason": "",
+          "match": 1649136,
+          "shares": 80,
+          "price_1e4": 818900,
+          "ts_ET": "15:59:08.963138786"
+        },
+        {
+          "ts_ns": 57550700852722,
+          "offset": 3238558177,
+          "raw_hex": "5001cc000234579114b5f2000000000000000042000000224150545620202020000c80000000000000192e26",
+          "value": "P",
+          "reason": "",
+          "match": 1650214,
+          "shares": 34,
+          "price_1e4": 819200,
+          "ts_ET": "15:59:10.700852722"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427612571895,
+        "offset": 71623,
+        "raw_hex": "4801cc00000a64b2c9b8f74150545620202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.612571895"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 5
+    },
+    {
+      "kind": "target",
+      "symbol": "NCLH",
+      "security_id": "CUSIP.G66721104",
+      "prior_signal": "2019-07-31",
+      "locate": 5436,
+      "mismatch": 0,
+      "P_in_last_minute": 3,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427693103804,
+          "offset": 265283,
+          "raw_hex": "52153c00000a64b7968abc4e434c48202020204e20000000644e4f5a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.693103804"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427854012103,
+          "offset": 631108,
+          "raw_hex": "48153c00000a64c12dcec74e434c4820202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.854012103"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57564489235016,
+          "offset": 3243402278,
+          "raw_hex": "50153c0002345ac6eeba48000000000000000042000000234e434c4820202020000568c40000000000195130",
+          "value": "P",
+          "reason": "",
+          "match": 1659184,
+          "shares": 35,
+          "price_1e4": 354500,
+          "ts_ET": "15:59:24.489235016"
+        },
+        {
+          "ts_ns": 57573749947200,
+          "offset": 3247285961,
+          "raw_hex": "50153c0002345ceee9fb40000000000000000042000000644e434c4820202020000567340000000000196c4b",
+          "value": "P",
+          "reason": "",
+          "match": 1666123,
+          "shares": 100,
+          "price_1e4": 354100,
+          "ts_ET": "15:59:33.749947200"
+        },
+        {
+          "ts_ns": 57597638651871,
+          "offset": 3258892188,
+          "raw_hex": "50153c000234627ecaafdf0000000000000000420000001b4e434c482020202000056dd8000000000019d771",
+          "value": "P",
+          "reason": "",
+          "match": 1693553,
+          "shares": 27,
+          "price_1e4": 355800,
+          "ts_ET": "15:59:57.638651871"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-07-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427854012103,
+        "offset": 631108,
+        "raw_hex": "48153c00000a64c12dcec74e434c4820202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.854012103"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 3
+    },
+    {
+      "kind": "target",
+      "symbol": "PNR",
+      "security_id": "CUSIP.G7S00T104",
+      "prior_signal": "2019-10-31",
+      "locate": 6291,
+      "mismatch": 0,
+      "P_in_last_minute": 0,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427708388908,
+          "offset": 303866,
+          "raw_hex": "52189300000a64b87fc62c504e5220202020204e20000000644e4f5a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.708388908"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427873252774,
+          "offset": 672807,
+          "raw_hex": "48189300000a64c25365a6504e522020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.873252774"
+        }
+      ],
+      "h": [],
+      "P_examples": [],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427873252774,
+        "offset": 672807,
+        "raw_hex": "48189300000a64c25365a6504e522020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.873252774"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 0
+    },
+    {
+      "kind": "target",
+      "symbol": "CB",
+      "security_id": "CUSIP.H1467J104",
+      "prior_signal": "2019-10-31",
+      "locate": 1227,
+      "mismatch": 0,
+      "P_in_last_minute": 3,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427613127614,
+          "offset": 72967,
+          "raw_hex": "5204cb00000a64b2d233be43422020202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.613127614"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427759304299,
+          "offset": 425308,
+          "raw_hex": "4804cb00000a64bb88ae6b4342202020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.759304299"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57559728631880,
+          "offset": 3241741732,
+          "raw_hex": "5004cb00023459ab2db0480000000000000000420000006443422020202020200017311c000000000019454b",
+          "value": "P",
+          "reason": "",
+          "match": 1656139,
+          "shares": 100,
+          "price_1e4": 1519900,
+          "ts_ET": "15:59:19.728631880"
+        },
+        {
+          "ts_ns": 57561372998459,
+          "offset": 3242350597,
+          "raw_hex": "5004cb0002345a0d30bb3b0000000000000000420000000a434220202020202000172f280000000000194947",
+          "value": "P",
+          "reason": "",
+          "match": 1657159,
+          "shares": 10,
+          "price_1e4": 1519400,
+          "ts_ET": "15:59:21.372998459"
+        },
+        {
+          "ts_ns": 57593039629327,
+          "offset": 3256145154,
+          "raw_hex": "5004cb000234616cab2c0f000000000000000042000000324342202020202020001732ac000000000019bc03",
+          "value": "P",
+          "reason": "",
+          "match": 1686531,
+          "shares": 50,
+          "price_1e4": 1520300,
+          "ts_ET": "15:59:53.039629327"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427759304299,
+        "offset": 425308,
+        "raw_hex": "4804cb00000a64bb88ae6b4342202020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.759304299"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 3
+    },
+    {
+      "kind": "target",
+      "symbol": "GRMN",
+      "security_id": "CUSIP.H2906T109",
+      "prior_signal": "2019-10-31",
+      "locate": 3501,
+      "mismatch": 0,
+      "P_in_last_minute": 1,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427657016162,
+          "offset": 178304,
+          "raw_hex": "520dad00000a64b56fe36247524d4e20202020514e000000644e435a20504e4e314e000000004e",
+          "value": "Q",
+          "reason": "",
+          "ts_ET": "03:10:27.657016162"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427810301438,
+          "offset": 536391,
+          "raw_hex": "480dad00000a64be92d5fe47524d4e20202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.810301438"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57554109537496,
+          "offset": 3239756529,
+          "raw_hex": "500dad000234585c411cd80000000000000000420000005e47524d4e20202020000e432c000000000019371e",
+          "value": "P",
+          "reason": "",
+          "match": 1652510,
+          "shares": 94,
+          "price_1e4": 934700,
+          "ts_ET": "15:59:14.109537496"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": true
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427810301438,
+        "offset": 536391,
+        "raw_hex": "480dad00000a64be92d5fe47524d4e20202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.810301438"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 1
+    },
+    {
+      "kind": "target",
+      "symbol": "TEL",
+      "security_id": "CUSIP.H84989104",
+      "prior_signal": "2019-10-31",
+      "locate": 7759,
+      "mismatch": 0,
+      "P_in_last_minute": 3,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427735904090,
+          "offset": 369689,
+          "raw_hex": "521e4f00000a64ba239f5a54454c20202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.735904090"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427911423539,
+          "offset": 744739,
+          "raw_hex": "481e4f00000a64c499d63354454c2020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.911423539"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57544573114202,
+          "offset": 3236328225,
+          "raw_hex": "501e4f0002345623d6d75a0000000000000000420000006454454c2020202020000d00e80000000000191f98",
+          "value": "P",
+          "reason": "",
+          "match": 1646488,
+          "shares": 100,
+          "price_1e4": 852200,
+          "ts_ET": "15:59:04.573114202"
+        },
+        {
+          "ts_ns": 57548650185375,
+          "offset": 3237736819,
+          "raw_hex": "501e4f0002345716da029f0000000000000000420000006454454c2020202020000d014c0000000000192947",
+          "value": "P",
+          "reason": "",
+          "match": 1648967,
+          "shares": 100,
+          "price_1e4": 852300,
+          "ts_ET": "15:59:08.650185375"
+        },
+        {
+          "ts_ns": 57587097522439,
+          "offset": 3253385505,
+          "raw_hex": "501e4f000234600a7dd107000000000000000042000000c854454c2020202020000d02dc000000000019a37c",
+          "value": "P",
+          "reason": "",
+          "match": 1680252,
+          "shares": 200,
+          "price_1e4": 852700,
+          "ts_ET": "15:59:47.097522439"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427911423539,
+        "offset": 744739,
+        "raw_hex": "481e4f00000a64c499d63354454c2020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.911423539"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 3
+    },
+    {
+      "kind": "target",
+      "symbol": "RCL",
+      "security_id": "CUSIP.V7780T103",
+      "prior_signal": "2019-10-31",
+      "locate": 6640,
+      "mismatch": 0,
+      "P_in_last_minute": 8,
+      "P_cancelled": 0,
+      "broken_match_count": 0,
+      "R": [
+        {
+          "ts_ns": 11427715352457,
+          "offset": 320037,
+          "raw_hex": "5219f000000a64b8ea078952434c20202020204e20000000644e435a20504e20314e000000004e",
+          "value": "N",
+          "reason": "",
+          "ts_ET": "03:10:27.715352457"
+        }
+      ],
+      "H": [
+        {
+          "ts_ns": 11427881499363,
+          "offset": 689908,
+          "raw_hex": "4819f000000a64c2d13ae352434c2020202020542020202020",
+          "value": "T",
+          "reason": "",
+          "ts_ET": "03:10:27.881499363"
+        }
+      ],
+      "h": [],
+      "P_examples": [
+        {
+          "ts_ns": 57580875622098,
+          "offset": 3250759084,
+          "raw_hex": "5019f00002345e97a326d20000000000000000420000006452434c2020202020000c3e2e00000000001988c0",
+          "value": "P",
+          "reason": "",
+          "match": 1673408,
+          "shares": 100,
+          "price_1e4": 802350,
+          "ts_ET": "15:59:40.875622098"
+        },
+        {
+          "ts_ns": 57584395204480,
+          "offset": 3252208873,
+          "raw_hex": "5019f00002345f696bb7800000000000000000420000006452434c2020202020000c3e6000000000001997c8",
+          "value": "P",
+          "reason": "",
+          "match": 1677256,
+          "shares": 100,
+          "price_1e4": 802400,
+          "ts_ET": "15:59:44.395204480"
+        },
+        {
+          "ts_ns": 57590858656870,
+          "offset": 3254913525,
+          "raw_hex": "5019f000043460eaac2c660000000000000000420000003752434c2020202020000c41e4000000000019b11d",
+          "value": "P",
+          "reason": "",
+          "match": 1683741,
+          "shares": 55,
+          "price_1e4": 803300,
+          "ts_ET": "15:59:50.858656870"
+        },
+        {
+          "ts_ns": 57594481371740,
+          "offset": 3256930449,
+          "raw_hex": "5019f000023461c29a6a5c0000000000000000420000006452434c2020202020000c4694000000000019c97d",
+          "value": "P",
+          "reason": "",
+          "match": 1689981,
+          "shares": 100,
+          "price_1e4": 804500,
+          "ts_ET": "15:59:54.481371740"
+        },
+        {
+          "ts_ns": 57594481371740,
+          "offset": 3256930495,
+          "raw_hex": "5019f000043461c29a6a5c0000000000000000420000025852434c2020202020000c4694000000000019c97e",
+          "value": "P",
+          "reason": "",
+          "match": 1689982,
+          "shares": 600,
+          "price_1e4": 804500,
+          "ts_ET": "15:59:54.481371740"
+        }
+      ],
+      "identity": {
+        "prior_signal": "2019-10-31",
+        "bracketed_13f_same_issuer_class": true,
+        "prior_dated_identity": false
+      },
+      "last_H_before_cutoff": {
+        "ts_ns": 11427881499363,
+        "offset": 689908,
+        "raw_hex": "4819f000000a64c2d13ae352434c2020202020542020202020",
+        "value": "T",
+        "reason": "",
+        "ts_ET": "03:10:27.881499363"
+      },
+      "H_transition_after_initial_before_cutoff": false,
+      "last_minute_uncancelled_P": 8
+    }
+  ]
+}
