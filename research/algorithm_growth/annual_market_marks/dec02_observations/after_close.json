@@ -1,0 +1,129 @@
+{
+  "probe_started_utc": "2026-12-02T21:01:07.673709+00:00",
+  "probe_completed_utc": "2026-12-02T21:01:13.222491+00:00",
+  "controls": {
+    "cta_2026-12-01": {
+      "available": true,
+      "member": "source/CTA.Summary.EODSUM.20261201.csv.gz",
+      "compressed_sha256": "d841abcc5a9b188a0444b1336c273a92530d93ee915fd7d218d6aa27eb301915",
+      "compressed_bytes": 5119348,
+      "source": "VKR_S08_ANNUAL_CTA_2026-12-02.zip"
+    },
+    "crossstats_2026-12-01": {
+      "available": true,
+      "sha256": "f70ffea37219dff6ec0655c3c82d990d3041a1abba97fd92353250b812ab4866",
+      "source": "https://www.nasdaqtrader.com/files/crosses/CrossStats20261201.txt"
+    },
+    "aapl_nocp_2026-12-01": {
+      "available": true,
+      "row": {
+        "date": "2026-12-01",
+        "ticker": "AAPL",
+        "returned_nocp_usd": "351.19"
+      },
+      "source": "research/algorithm_growth/annual_market_marks/dec01_prices.csv"
+    },
+    "dash_historical_2026-12-01": {
+      "available": true,
+      "sha256": "76ccaa026451cd69ed0d60f20f0d65a32f62d2d0e0499a1960d5809e47cbe0e2",
+      "source": "research/algorithm_growth/annual_market_marks/dash_alternate/nasdaq_historical_response.json"
+    }
+  },
+  "responses": [
+    {
+      "name": "cta",
+      "url": "https://ftp.nyse.com/cts_summary_files/CTA.Summary.EODSUM.20261202.csv",
+      "requested_at_utc": "2026-12-02T21:01:07.673709+00:00",
+      "completed_at_utc": "2026-12-02T21:01:08.266096+00:00",
+      "http_status": 404,
+      "content_type": "text/html",
+      "content_length_header": "548",
+      "response_bytes": 548,
+      "response_sha256": "d465172175d35d493fb1633e237700022bd849fa123164790b168b8318acb090",
+      "last_modified": null,
+      "server_date": "Wed, 02 Dec 2026 21:01:08 GMT",
+      "etag": null,
+      "source_banner": "<html>",
+      "last_date": null,
+      "returned_valid_2026_12_02_data": false
+    },
+    {
+      "name": "crossstats",
+      "url": "https://www.nasdaqtrader.com/files/crosses/CrossStats20261202.txt",
+      "requested_at_utc": "2026-12-02T21:01:08.266297+00:00",
+      "completed_at_utc": "2026-12-02T21:01:08.803403+00:00",
+      "http_status": 200,
+      "content_type": "text/html",
+      "content_length_header": "212",
+      "response_bytes": 212,
+      "response_sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+      "last_modified": null,
+      "server_date": null,
+      "etag": null,
+      "last_date": null,
+      "date_count": 0,
+      "columns": [],
+      "total_rows": [],
+      "spy_rows": [],
+      "returned_valid_2026_12_02_data": false
+    },
+    {
+      "name": "aapl_nocp",
+      "url": "https://api.nasdaq.com/api/company/AAPL/historical-nocp?timeframe=y1",
+      "requested_at_utc": "2026-12-02T21:01:08.803602+00:00",
+      "completed_at_utc": "2026-12-02T21:01:10.037583+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_length_header": "36918",
+      "response_bytes": 36918,
+      "response_sha256": "9d55e2d964f6d8a925ff5f9e1400135eaf69202d155929f8e05ea51a776fe7cc",
+      "last_modified": null,
+      "server_date": "Wed, 02 Dec 2026 21:01:10 GMT",
+      "etag": null,
+      "api_status": {
+        "rCode": 200,
+        "bCodeMessage": null,
+        "developerMessage": null
+      },
+      "last_date": "12/01/2026",
+      "last_row": {
+        "date": "12/01/2026",
+        "price": "$351.19"
+      },
+      "rows_returned": 252,
+      "returned_valid_2026_12_02_data": false
+    },
+    {
+      "name": "dash_historical",
+      "url": "https://api.nasdaq.com/api/quote/DASH/historical?assetclass=stocks&fromdate=2025-12-31&todate=2026-12-02&limit=500",
+      "requested_at_utc": "2026-12-02T21:01:10.040071+00:00",
+      "completed_at_utc": "2026-12-02T21:01:13.222283+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_length_header": "26054",
+      "response_bytes": 26054,
+      "response_sha256": "76ccaa026451cd69ed0d60f20f0d65a32f62d2d0e0499a1960d5809e47cbe0e2",
+      "last_modified": null,
+      "server_date": "Wed, 02 Dec 2026 21:01:13 GMT",
+      "etag": null,
+      "api_status": {
+        "rCode": 200,
+        "bCodeMessage": null,
+        "developerMessage": null
+      },
+      "last_date": "12/01/2026",
+      "last_row": {
+        "date": "12/01/2026",
+        "close": "$169.16",
+        "volume": "4,086,496",
+        "open": "$166.75",
+        "high": "$170.425",
+        "low": "$163.25"
+      },
+      "rows_returned": 231,
+      "returned_valid_2026_12_02_data": false
+    }
+  ],
+  "crossstats_comparison": null,
+  "limit": "The observations describe the actual responses at the listed times. An HTML challenge is not evidence that the underlying file was unpublished."
+}
