@@ -1,0 +1,1122 @@
+{
+  "source": {
+    "file": "12302019.NASDAQ_ITCH50.gz",
+    "bytes": 3524013057,
+    "sha256": "ef03df46a27e6bda4dead017f84c2e3979df7211f02c7868b51d53fceb99c689",
+    "download_url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/12302019.NASDAQ_ITCH50.gz",
+    "itch_5_spec": "https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification_5.0.pdf",
+    "binaryfile_spec": "https://nasdaqtrader.com/content/technicalSupport/specifications/dataproducts/binaryfile.pdf"
+  },
+  "audit": {
+    "source_cpp_sha256": "3da2e3430ab7ba8769793dba89116b8c8990bf3e99de6c6043f60f65d05478ab",
+    "runner_sha256": "761f6a7e28ebcb5f5566b649cd42f824ac860df90188aa29e2d87bff858c1dc3",
+    "window_ET": "[15:59:00,16:01:00)",
+    "sample_selection_ET": "[15:59:55,16:00:10), first two per symbol and E/C printable category",
+    "example_events_scope": "Add or replace descriptor, selected execution and later tracked events. Intervening events before selection may be absent from the example.",
+    "price_units": "1/10000 USD",
+    "match_scope": "All E/C messages for each selected symbol in the window",
+    "same_time_price_scope": "E/C linked to displayed orders at the exact Q time and execution price, separately per order side, excluding execution match IDs with B anywhere in the day",
+    "dash_printable": "E has no printable field",
+    "offset_units": "byte offset of the two-byte frame prefix in the uncompressed stream"
+  },
+  "previous_run_comparison": {
+    "path": "research/algorithm_growth/auction_itch_imbalance/verification.json",
+    "scope": "Same trading day and same gzip bytes; Q time, qty, price and match",
+    "q": {
+      "AAPL": {
+        "ts_ns": 57600473145631,
+        "qty": 1335177,
+        "price_1e4": 2915200,
+        "match": 7275128
+      },
+      "MSFT": {
+        "ts_ns": 57600797339836,
+        "qty": 2279904,
+        "price_1e4": 1575900,
+        "match": 7283846
+      }
+    }
+  },
+  "checks": {
+    "gzip_read_and_close_without_error": true,
+    "one_final_end_of_messages": true,
+    "three_symbols_located": true,
+    "order_balance_and_linkage_clean": true,
+    "matches_prior_full_day_record_and_byte_counts": true,
+    "one_closing_cross_per_symbol_in_window": true,
+    "same_time_price_classified": true,
+    "prior_q_fields_match": true
+  },
+  "evidence": [
+    {
+      "kind": "run",
+      "records": 268744780,
+      "uncompressed_bytes": 8251407909,
+      "end_of_messages_count": 1,
+      "end_of_messages_ts_ns": 72300000040070,
+      "records_after_end": 0,
+      "last_type": "S",
+      "last_system_code": "C",
+      "gzip_close_code": 0,
+      "errors": 0,
+      "error_reason": "",
+      "end_of_messages_ts_ns_ET": "20:05:00.000040070"
+    },
+    {
+      "kind": "stats",
+      "symbol": "AAPL",
+      "locate": 13,
+      "missing_order": 0,
+      "invalid_quantity": 0,
+      "duplicate_active_order_id": 0,
+      "invalid_printable": 0,
+      "symbol_locate_mismatch": 0,
+      "window_exec": {
+        "E": 1086,
+        "E_shares": 117673,
+        "C_Y": 5,
+        "C_Y_shares": 616,
+        "C_N": 19,
+        "C_N_shares": 23197
+      },
+      "counts_day": {
+        "A": 695972,
+        "F": 2772,
+        "U": 96968,
+        "E": 60203,
+        "C": 340,
+        "X": 1467,
+        "D": 654457,
+        "B": 0,
+        "Q": 2
+      },
+      "counts_window": {
+        "A": 4077,
+        "F": 11,
+        "U": 796,
+        "E": 1086,
+        "C": 24,
+        "X": 4,
+        "D": 28759,
+        "B": 0,
+        "Q": 1
+      }
+    },
+    {
+      "kind": "stats",
+      "symbol": "AMD",
+      "locate": 344,
+      "missing_order": 0,
+      "invalid_quantity": 0,
+      "duplicate_active_order_id": 0,
+      "invalid_printable": 0,
+      "symbol_locate_mismatch": 0,
+      "window_exec": {
+        "E": 293,
+        "E_shares": 93559,
+        "C_Y": 0,
+        "C_Y_shares": 0,
+        "C_N": 0,
+        "C_N_shares": 0
+      },
+      "counts_day": {
+        "A": 685574,
+        "F": 1423,
+        "U": 46508,
+        "E": 36922,
+        "C": 867,
+        "X": 77641,
+        "D": 657865,
+        "B": 0,
+        "Q": 2
+      },
+      "counts_window": {
+        "A": 3070,
+        "F": 5,
+        "U": 113,
+        "E": 293,
+        "C": 0,
+        "X": 136,
+        "D": 13338,
+        "B": 0,
+        "Q": 1
+      }
+    },
+    {
+      "kind": "stats",
+      "symbol": "MSFT",
+      "locate": 5291,
+      "missing_order": 0,
+      "invalid_quantity": 0,
+      "duplicate_active_order_id": 0,
+      "invalid_printable": 0,
+      "symbol_locate_mismatch": 0,
+      "window_exec": {
+        "E": 1046,
+        "E_shares": 169503,
+        "C_Y": 11,
+        "C_Y_shares": 1495,
+        "C_N": 13,
+        "C_N_shares": 29039
+      },
+      "counts_day": {
+        "A": 573851,
+        "F": 2175,
+        "U": 54873,
+        "E": 34739,
+        "C": 576,
+        "X": 840,
+        "D": 548858,
+        "B": 0,
+        "Q": 2
+      },
+      "counts_window": {
+        "A": 4732,
+        "F": 7,
+        "U": 802,
+        "E": 1046,
+        "C": 24,
+        "X": 9,
+        "D": 25162,
+        "B": 0,
+        "Q": 1
+      }
+    },
+    {
+      "kind": "closing_cross",
+      "symbol": "AAPL",
+      "ts_ns": 57600473145631,
+      "offset": 8193270604,
+      "qty": 1335177,
+      "price_1e4": 2915200,
+      "match": 7275128,
+      "type": "C",
+      "in_window": true,
+      "equal_match_in_window_E": 0,
+      "equal_match_in_window_C_printable_Y": 0,
+      "equal_match_in_window_C_printable_N": 0,
+      "broken_later_or_earlier": false,
+      "ts_ns_ET": "16:00:00.473145631"
+    },
+    {
+      "kind": "closing_cross",
+      "symbol": "AMD",
+      "ts_ns": 57600524270752,
+      "offset": 8194433947,
+      "qty": 586079,
+      "price_1e4": 455200,
+      "match": 7276920,
+      "type": "C",
+      "in_window": true,
+      "equal_match_in_window_E": 0,
+      "equal_match_in_window_C_printable_Y": 0,
+      "equal_match_in_window_C_printable_N": 0,
+      "broken_later_or_earlier": false,
+      "ts_ns_ET": "16:00:00.524270752"
+    },
+    {
+      "kind": "closing_cross",
+      "symbol": "MSFT",
+      "ts_ns": 57600797339836,
+      "offset": 8200255151,
+      "qty": 2279904,
+      "price_1e4": 1575900,
+      "match": 7283846,
+      "type": "C",
+      "in_window": true,
+      "equal_match_in_window_E": 0,
+      "equal_match_in_window_C_printable_Y": 0,
+      "equal_match_in_window_C_printable_N": 0,
+      "broken_later_or_earlier": false,
+      "ts_ns_ET": "16:00:00.797339836"
+    },
+    {
+      "kind": "same_time_and_price",
+      "symbol": "AAPL",
+      "q_match": 7275128,
+      "q_ts_ns": 57600473145631,
+      "q_price_1e4": 2915200,
+      "groups": {
+        "E": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_Y": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_N": {
+          "buy": {
+            "count": 19,
+            "shares": 23197,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_other": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        }
+      },
+      "q_ts_ns_ET": "16:00:00.473145631"
+    },
+    {
+      "kind": "same_time_and_price",
+      "symbol": "AMD",
+      "q_match": 7276920,
+      "q_ts_ns": 57600524270752,
+      "q_price_1e4": 455200,
+      "groups": {
+        "E": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_Y": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_N": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_other": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        }
+      },
+      "q_ts_ns_ET": "16:00:00.524270752"
+    },
+    {
+      "kind": "same_time_and_price",
+      "symbol": "MSFT",
+      "q_match": 7283846,
+      "q_ts_ns": 57600797339836,
+      "q_price_1e4": 1575900,
+      "groups": {
+        "E": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_Y": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_N": {
+          "buy": {
+            "count": 10,
+            "shares": 28539,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        },
+        "C_other": {
+          "buy": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "sell": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          },
+          "unknown": {
+            "count": 0,
+            "shares": 0,
+            "excluded_broken_count": 0,
+            "excluded_broken_shares": 0
+          }
+        }
+      },
+      "q_ts_ns_ET": "16:00:00.797339836"
+    },
+    {
+      "kind": "example",
+      "symbol": "AAPL",
+      "selected_type": "E",
+      "selected_printable": "-",
+      "selected_match": 7240225,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57535654129357,
+          "offset": 8052167228,
+          "order_id": 251012169,
+          "previous_order_id": 0,
+          "root_add_order_id": 251012169,
+          "root_add_offset": 8052167228,
+          "side": "S",
+          "qty": 1400,
+          "price_1e4": 2916900,
+          "ts_ns_ET": "15:58:55.654129357"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595000227261,
+          "offset": 8161696089,
+          "order_id": 251012169,
+          "before": 200,
+          "qty": 100,
+          "after": 100,
+          "match": 7240225,
+          "printable": "-",
+          "execution_price_1e4": 2916900,
+          "ts_ns_ET": "15:59:55.000227261"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595001543402,
+          "offset": 8161717109,
+          "order_id": 251012169,
+          "before": 100,
+          "qty": 100,
+          "after": 0,
+          "match": 7240280,
+          "printable": "-",
+          "execution_price_1e4": 2916900,
+          "ts_ns_ET": "15:59:55.001543402"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "MSFT",
+      "selected_type": "E",
+      "selected_printable": "-",
+      "selected_match": 7240229,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57594999846086,
+          "offset": 8161690917,
+          "order_id": 285644051,
+          "previous_order_id": 0,
+          "root_add_order_id": 285644051,
+          "root_add_offset": 8161690917,
+          "side": "B",
+          "qty": 200,
+          "price_1e4": 1576500,
+          "ts_ns_ET": "15:59:54.999846086"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595000429631,
+          "offset": 8161698315,
+          "order_id": 285644051,
+          "before": 200,
+          "qty": 1,
+          "after": 199,
+          "match": 7240229,
+          "printable": "-",
+          "execution_price_1e4": 1576500,
+          "ts_ns_ET": "15:59:55.000429631"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595002135079,
+          "offset": 8161729606,
+          "order_id": 285644051,
+          "before": 199,
+          "qty": 199,
+          "after": 0,
+          "match": 7240312,
+          "printable": "-",
+          "execution_price_1e4": 1576500,
+          "ts_ns_ET": "15:59:55.002135079"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "AMD",
+      "selected_type": "E",
+      "selected_printable": "-",
+      "selected_match": 7240257,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57594993643587,
+          "offset": 8161551409,
+          "order_id": 253772801,
+          "previous_order_id": 0,
+          "root_add_order_id": 253772801,
+          "root_add_offset": 8161551409,
+          "side": "B",
+          "qty": 100,
+          "price_1e4": 455200,
+          "ts_ns_ET": "15:59:54.993643587"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595001191165,
+          "offset": 8161710810,
+          "order_id": 253772801,
+          "before": 100,
+          "qty": 1,
+          "after": 99,
+          "match": 7240257,
+          "printable": "-",
+          "execution_price_1e4": 455200,
+          "ts_ns_ET": "15:59:55.001191165"
+        },
+        {
+          "type": "D",
+          "ts_ns": 57595013764035,
+          "offset": 8161942887,
+          "order_id": 253772801,
+          "before": 99,
+          "after": 0,
+          "ts_ns_ET": "15:59:55.013764035"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "MSFT",
+      "selected_type": "E",
+      "selected_printable": "-",
+      "selected_match": 7240277,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57438592790332,
+          "offset": 7938532016,
+          "order_id": 280136343,
+          "previous_order_id": 0,
+          "root_add_order_id": 280136343,
+          "root_add_offset": 7938532016,
+          "side": "S",
+          "qty": 100,
+          "price_1e4": 1576700,
+          "ts_ns_ET": "15:57:18.592790332"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595001426142,
+          "offset": 8161715249,
+          "order_id": 280136343,
+          "before": 100,
+          "qty": 25,
+          "after": 75,
+          "match": 7240277,
+          "printable": "-",
+          "execution_price_1e4": 1576700,
+          "ts_ns_ET": "15:59:55.001426142"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57597898461737,
+          "offset": 8171267335,
+          "order_id": 280136343,
+          "before": 75,
+          "qty": 75,
+          "after": 0,
+          "match": 7252477,
+          "printable": "-",
+          "execution_price_1e4": 1576700,
+          "ts_ns_ET": "15:59:57.898461737"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "AAPL",
+      "selected_type": "E",
+      "selected_printable": "-",
+      "selected_match": 7240280,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57535654129357,
+          "offset": 8052167228,
+          "order_id": 251012169,
+          "previous_order_id": 0,
+          "root_add_order_id": 251012169,
+          "root_add_offset": 8052167228,
+          "side": "S",
+          "qty": 1400,
+          "price_1e4": 2916900,
+          "ts_ns_ET": "15:58:55.654129357"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595001543402,
+          "offset": 8161717109,
+          "order_id": 251012169,
+          "before": 100,
+          "qty": 100,
+          "after": 0,
+          "match": 7240280,
+          "printable": "-",
+          "execution_price_1e4": 2916900,
+          "ts_ns_ET": "15:59:55.001543402"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "AMD",
+      "selected_type": "E",
+      "selected_printable": "-",
+      "selected_match": 7241641,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57595051834805,
+          "offset": 8162250416,
+          "order_id": 253789341,
+          "previous_order_id": 0,
+          "root_add_order_id": 253789341,
+          "root_add_offset": 8162250416,
+          "side": "B",
+          "qty": 172,
+          "price_1e4": 455200,
+          "ts_ns_ET": "15:59:55.051834805"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595148908810,
+          "offset": 8162745522,
+          "order_id": 253789341,
+          "before": 172,
+          "qty": 100,
+          "after": 72,
+          "match": 7241641,
+          "printable": "-",
+          "execution_price_1e4": 455200,
+          "ts_ns_ET": "15:59:55.148908810"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595149450232,
+          "offset": 8162748519,
+          "order_id": 253789341,
+          "before": 72,
+          "qty": 14,
+          "after": 58,
+          "match": 7241644,
+          "printable": "-",
+          "execution_price_1e4": 455200,
+          "ts_ns_ET": "15:59:55.149450232"
+        },
+        {
+          "type": "E",
+          "ts_ns": 57595149551605,
+          "offset": 8162749924,
+          "order_id": 253789341,
+          "before": 58,
+          "qty": 58,
+          "after": 0,
+          "match": 7241646,
+          "printable": "-",
+          "execution_price_1e4": 455200,
+          "ts_ns_ET": "15:59:55.149551605"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "MSFT",
+      "selected_type": "C",
+      "selected_printable": "Y",
+      "selected_match": 7253194,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57598023508500,
+          "offset": 8171769601,
+          "order_id": 285909267,
+          "previous_order_id": 0,
+          "root_add_order_id": 285909267,
+          "root_add_offset": 8171769601,
+          "side": "B",
+          "qty": 185,
+          "price_1e4": 1576000,
+          "ts_ns_ET": "15:59:58.023508500"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57598024204893,
+          "offset": 8171775075,
+          "order_id": 285909267,
+          "before": 185,
+          "qty": 185,
+          "after": 0,
+          "match": 7253194,
+          "printable": "Y",
+          "execution_price_1e4": 1576100,
+          "ts_ns_ET": "15:59:58.024204893"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "MSFT",
+      "selected_type": "C",
+      "selected_printable": "Y",
+      "selected_match": 7253869,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57598100370017,
+          "offset": 8172431987,
+          "order_id": 285924559,
+          "previous_order_id": 0,
+          "root_add_order_id": 285924559,
+          "root_add_offset": 8172431987,
+          "side": "S",
+          "qty": 200,
+          "price_1e4": 1576600,
+          "ts_ns_ET": "15:59:58.100370017"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57598131985327,
+          "offset": 8172644429,
+          "order_id": 285924559,
+          "before": 200,
+          "qty": 100,
+          "after": 100,
+          "match": 7253869,
+          "printable": "Y",
+          "execution_price_1e4": 1576500,
+          "ts_ns_ET": "15:59:58.131985327"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57598132035910,
+          "offset": 8172644563,
+          "order_id": 285924559,
+          "before": 100,
+          "qty": 100,
+          "after": 0,
+          "match": 7253870,
+          "printable": "Y",
+          "execution_price_1e4": 1576500,
+          "ts_ns_ET": "15:59:58.132035910"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "AAPL",
+      "selected_type": "C",
+      "selected_printable": "Y",
+      "selected_match": 7260187,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57599321340814,
+          "offset": 8177851212,
+          "order_id": 254145681,
+          "previous_order_id": 0,
+          "root_add_order_id": 254145681,
+          "root_add_offset": 8177851212,
+          "side": "S",
+          "qty": 70,
+          "price_1e4": 2916400,
+          "ts_ns_ET": "15:59:59.321340814"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57599321404610,
+          "offset": 8177851953,
+          "order_id": 254145681,
+          "before": 70,
+          "qty": 4,
+          "after": 66,
+          "match": 7260187,
+          "printable": "Y",
+          "execution_price_1e4": 2916300,
+          "ts_ns_ET": "15:59:59.321404610"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57599342923756,
+          "offset": 8177945177,
+          "order_id": 254145681,
+          "before": 66,
+          "qty": 66,
+          "after": 0,
+          "match": 7260291,
+          "printable": "Y",
+          "execution_price_1e4": 2916300,
+          "ts_ns_ET": "15:59:59.342923756"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "AAPL",
+      "selected_type": "C",
+      "selected_printable": "Y",
+      "selected_match": 7260291,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57599321340814,
+          "offset": 8177851212,
+          "order_id": 254145681,
+          "previous_order_id": 0,
+          "root_add_order_id": 254145681,
+          "root_add_offset": 8177851212,
+          "side": "S",
+          "qty": 70,
+          "price_1e4": 2916400,
+          "ts_ns_ET": "15:59:59.321340814"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57599342923756,
+          "offset": 8177945177,
+          "order_id": 254145681,
+          "before": 66,
+          "qty": 66,
+          "after": 0,
+          "match": 7260291,
+          "printable": "Y",
+          "execution_price_1e4": 2916300,
+          "ts_ns_ET": "15:59:59.342923756"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "AAPL",
+      "selected_type": "C",
+      "selected_printable": "N",
+      "selected_match": 7275109,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57599502896038,
+          "offset": 8178526133,
+          "order_id": 254161713,
+          "previous_order_id": 0,
+          "root_add_order_id": 254161713,
+          "root_add_offset": 8178526133,
+          "side": "B",
+          "qty": 5547,
+          "price_1e4": 2916300,
+          "ts_ns_ET": "15:59:59.502896038"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57600473145631,
+          "offset": 8193269882,
+          "order_id": 254161713,
+          "before": 5328,
+          "qty": 5328,
+          "after": 0,
+          "match": 7275109,
+          "printable": "N",
+          "execution_price_1e4": 2915200,
+          "ts_ns_ET": "16:00:00.473145631"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "AAPL",
+      "selected_type": "C",
+      "selected_printable": "N",
+      "selected_match": 7275110,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57599642039197,
+          "offset": 8179393919,
+          "order_id": 254179633,
+          "previous_order_id": 0,
+          "root_add_order_id": 254179633,
+          "root_add_offset": 8179393919,
+          "side": "B",
+          "qty": 1700,
+          "price_1e4": 2916300,
+          "ts_ns_ET": "15:59:59.642039197"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57600473145631,
+          "offset": 8193269920,
+          "order_id": 254179633,
+          "before": 1700,
+          "qty": 1700,
+          "after": 0,
+          "match": 7275110,
+          "printable": "N",
+          "execution_price_1e4": 2915200,
+          "ts_ns_ET": "16:00:00.473145631"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "MSFT",
+      "selected_type": "C",
+      "selected_printable": "N",
+      "selected_match": 7283836,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57599641890654,
+          "offset": 8179393114,
+          "order_id": 286084047,
+          "previous_order_id": 0,
+          "root_add_order_id": 286084047,
+          "root_add_offset": 8179393114,
+          "side": "B",
+          "qty": 3100,
+          "price_1e4": 1576300,
+          "ts_ns_ET": "15:59:59.641890654"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57600797339836,
+          "offset": 8200254771,
+          "order_id": 286084047,
+          "before": 3100,
+          "qty": 3100,
+          "after": 0,
+          "match": 7283836,
+          "printable": "N",
+          "execution_price_1e4": 1575900,
+          "ts_ns_ET": "16:00:00.797339836"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "symbol": "MSFT",
+      "selected_type": "C",
+      "selected_printable": "N",
+      "selected_match": 7283837,
+      "trade_break_anytime": false,
+      "events_truncated": false,
+      "events": [
+        {
+          "type": "A",
+          "ts_ns": 57598123075747,
+          "offset": 8172592176,
+          "order_id": 285927723,
+          "previous_order_id": 0,
+          "root_add_order_id": 285927723,
+          "root_add_offset": 8172592176,
+          "side": "B",
+          "qty": 200,
+          "price_1e4": 1576200,
+          "ts_ns_ET": "15:59:58.123075747"
+        },
+        {
+          "type": "C",
+          "ts_ns": 57600797339836,
+          "offset": 8200254809,
+          "order_id": 285927723,
+          "before": 200,
+          "qty": 200,
+          "after": 0,
+          "match": 7283837,
+          "printable": "N",
+          "execution_price_1e4": 1575900,
+          "ts_ns_ET": "16:00:00.797339836"
+        }
+      ]
+    }
+  ]
+}

@@ -26,7 +26,9 @@ EVENTS = {
     'KD': (date(2021, 11, 3), ('KYNDRYL',)),
     'ONL': (date(2021, 11, 12), ('ORION OFFICE',)),
 }
-CASH = re.compile(r'\b(?:CASH(?:[ -]+IN)?[ -]+(?:LIE[UY]|LEIU)|C[ ./-]*I[ ./-]*L|FRACTIONAL[ -]+SHARES?)\b')
+CASH_LABEL = r"(?:CASH(?:[ -]+IN)?[ -]+(?:LIE[UY]|LEIU)|C[ ./-]*I[ ./-]*L)"
+CASH_IN_LIEU = re.compile(rf"\b{CASH_LABEL}\b")
+ROW_MARKER = re.compile(rf"\b(?:{CASH_LABEL}|FRACTIONAL[ -]+SHARES?)\b")
 MATCH = {
     symbol: re.compile(r'\b(?:' + '|'.join(re.escape(alias) for alias in aliases) + r')\b')
     for symbol, (_, aliases) in EVENTS.items()
@@ -43,7 +45,7 @@ def selected_rows(data, object_id):
             return row.findtext(f'irs:{name}', namespaces=IRS_NAMESPACE)
 
         description = read('PropertyDesc')
-        if not description or not CASH.search(description.upper()):
+        if not description or not ROW_MARKER.search(description.upper()):
             continue
         sold = read('SoldDt')
         for symbol, regex in MATCH.items():
@@ -171,8 +173,8 @@ def compare_viatris(near):
     }
 
 
-def scan(path, index):
-    for source, pinned in ((path, ARCHIVE_SHA256), (index, INDEX_SHA256)):
+def scan_rows(path, index, *, archive_sha256, index_sha256, expected_missing_index_ids=0):
+    for source, pinned in ((path, archive_sha256), (index, index_sha256)):
         with source.open("rb") as stream:
             if file_digest(stream, "sha256").hexdigest() != pinned:
                 raise ValueError(f"Different source SHA-256 for {source.name}")
@@ -209,14 +211,38 @@ def scan(path, index):
                 }
                 rows.extend(filing)
 
-    if seen != by_id.keys():
-        raise ValueError("The archive does not cover all indexed Form 990-PF filings")
+    missing = by_id.keys() - seen
+    if len(missing) != expected_missing_index_ids:
+        raise ValueError(f"Unexpected indexed Form 990-PF coverage: {len(missing)} missing")
 
-    near = [
+    return rows, by_id, files, dict(counts)
+
+
+def rows_near_distribution(rows):
+    return [
         row for row in rows
         if row["days_after_distribution_to_reported_sale"] is not None
         and 0 <= row["days_after_distribution_to_reported_sale"] <= 45
     ]
+
+
+def summarize_events(near, by_id):
+    return {
+        symbol: {
+            "matched_rows": sum(row["symbol"] == symbol for row in near),
+            "different_reporting_eins": len({by_id[row["object_id"]] for row in near if row["symbol"] == symbol}),
+            "counts_by_reported_date_sold": dict(sorted(Counter(
+                row["date_sold"] for row in near if row["symbol"] == symbol
+            ).items())),
+        } for symbol in EVENTS
+    }
+
+
+def scan(path, index):
+    rows, by_id, files, counts = scan_rows(
+        path, index, archive_sha256=ARCHIVE_SHA256, index_sha256=INDEX_SHA256
+    )
+    near = rows_near_distribution(rows)
     return {
         "archive": {
             "url": "https://apps.irs.gov/pub/epostcard/990/xml/2021/2021_TEOS_XML_01A.zip",
@@ -228,20 +254,12 @@ def scan(path, index):
             "bytes": index.stat().st_size,
             "sha256": INDEX_SHA256,
         },
-        "counts": dict(counts),
+        "counts": counts,
         "events": {
             symbol: {"distribution_date": anchor.isoformat(), "aliases": list(aliases)}
             for symbol, (anchor, aliases) in EVENTS.items()
         },
-        "counts_in_first_45_calendar_days_after_distribution_inclusive": {
-            symbol: {
-                "matched_rows": sum(row["symbol"] == symbol for row in near),
-                "different_reporting_eins": len({by_id[row["object_id"]] for row in near if row["symbol"] == symbol}),
-                "counts_by_reported_date_sold": dict(sorted(Counter(
-                    row["date_sold"] for row in near if row["symbol"] == symbol
-                ).items())),
-            } for symbol in EVENTS
-        },
+        "counts_in_first_45_calendar_days_after_distribution_inclusive": summarize_events(near, by_id),
         "vontier_same_date_common_rate_test": compare_vontier(near, by_id),
         "viatris_option_reference_test": compare_viatris(near),
         "primary_xml_members": files,
