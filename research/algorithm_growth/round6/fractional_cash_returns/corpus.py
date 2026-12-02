@@ -173,21 +173,10 @@ def compare_viatris(near):
     }
 
 
-def scan_rows(path, index, *, archive_sha256, index_sha256, expected_missing_index_ids=0):
-    for source, pinned in ((path, archive_sha256), (index, index_sha256)):
-        with source.open("rb") as stream:
-            if file_digest(stream, "sha256").hexdigest() != pinned:
-                raise ValueError(f"Different source SHA-256 for {source.name}")
-    with index.open(encoding="utf-8-sig", newline="") as source:
-        by_id = {
-            row["OBJECT_ID"]: row["EIN"]
-            for row in csv.DictReader(source)
-            if row["RETURN_TYPE"] in ("990PF", "990-PF")
-        }
+def scan_archive(path, by_id, seen, row_selector):
     rows = []
-    counts = Counter(index_990pf_ids=len(by_id))
+    counts = Counter()
     files = {}
-    seen = set()
     with ZipFile(path) as archive:
         counts["archive_entries"] = len(archive.infolist())
         for member in archive.infolist():
@@ -202,7 +191,7 @@ def scan_rows(path, index, *, archive_sha256, index_sha256, expected_missing_ind
             seen.add(object_id)
             data = archive.read(member)
             counts["scanned_990pf_archive_entries"] += 1
-            filing = list(selected_rows(data, object_id))
+            filing = list(row_selector(data, object_id))
             if filing:
                 files[object_id] = {
                     "archive_member": member.filename,
@@ -210,12 +199,28 @@ def scan_rows(path, index, *, archive_sha256, index_sha256, expected_missing_ind
                     "sha256": sha256(data).hexdigest(),
                 }
                 rows.extend(filing)
+    return rows, files, counts
 
+
+def scan_rows(path, index, *, archive_sha256, index_sha256, expected_missing_index_ids=0):
+    for source, pinned in ((path, archive_sha256), (index, index_sha256)):
+        with source.open("rb") as stream:
+            if file_digest(stream, "sha256").hexdigest() != pinned:
+                raise ValueError(f"Different source SHA-256 for {source.name}")
+    with index.open(encoding="utf-8-sig", newline="") as source:
+        by_id = {
+            row["OBJECT_ID"]: row["EIN"]
+            for row in csv.DictReader(source)
+            if row["RETURN_TYPE"] in ("990PF", "990-PF")
+        }
+    seen = set()
+    rows, files, archive_counts = scan_archive(path, by_id, seen, selected_rows)
+    counts = {"index_990pf_ids": len(by_id), **archive_counts}
     missing = by_id.keys() - seen
     if len(missing) != expected_missing_index_ids:
         raise ValueError(f"Unexpected indexed Form 990-PF coverage: {len(missing)} missing")
 
-    return rows, by_id, files, dict(counts)
+    return rows, by_id, files, counts
 
 
 def rows_near_distribution(rows):
