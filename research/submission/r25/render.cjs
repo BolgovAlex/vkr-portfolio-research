@@ -7,6 +7,8 @@ const katex = require('katex');
 
 const paper = path.resolve(process.argv[2]);
 const out = path.resolve(process.argv[3]);
+const revision = process.env.VKR_SOURCE_REVISION;
+if (revision && !/^[0-9a-f]{40}$/.test(revision)) throw new Error('Ожидается полный SHA ревизии для ссылок');
 const source = fs.readFileSync(paper, 'utf8');
 const boundary = source.indexOf('## Аннотация');
 if (boundary < 0) throw new Error('Не найдена аннотация');
@@ -25,13 +27,32 @@ const markdown = source.slice(boundary)
 const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
 const headings = [];
 const defaultLink = (tokens, index, options, env, renderer) => renderer.renderToken(tokens, index, options);
+const defaultImage = md.renderer.rules.image;
+md.renderer.rules.image = (tokens, index, options, env, renderer) => {
+  const token = tokens[index];
+  const figure = token.attrGet('src');
+  if (!figure || !figure.endsWith('.png') || /^(https?:|file:|data:|\/)/.test(figure)) {
+    throw new Error('В рукописи ожидается относительный путь к рисунку PNG');
+  }
+  const png = fs.readFileSync(path.resolve(path.dirname(paper), figure));
+  if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('Некорректный PNG: ' + figure);
+  token.attrSet('src', 'data:image/png;base64,' + png.toString('base64'));
+  const image = defaultImage(tokens, index, options, env, renderer);
+  return image + '<span class="figure-caption">' + md.utils.escapeHtml(token.attrGet('alt')) + '</span>';
+};
 md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
   const href = token.attrGet('href');
   if (href && !/^(https?:|mailto:|#)/.test(href)) {
-    token.attrs = token.attrs.filter(([name]) => name !== 'href');
-    token.attrSet('class', 'archive-ref');
-    token.attrSet('data-file', href);
+    const repositoryPath = href.match(/^checks\/post_r\d+\/(research\/.*)$/)?.[1]
+      ?? path.posix.normalize(path.posix.join('research/submission', href));
+    if (revision && repositoryPath.startsWith('research/')) {
+      token.attrSet('href', 'https://github.com/BolgovAlex/vkr-portfolio-research/blob/' + revision + '/' + repositoryPath);
+    } else {
+      token.attrs = token.attrs.filter(([name]) => name !== 'href');
+      token.attrSet('class', 'archive-ref');
+      token.attrSet('data-file', href);
+    }
   }
   return defaultLink(tokens, index, options, env, renderer);
 };
@@ -80,6 +101,9 @@ const html = [
   '.archive-ref { color: #344c5e; }',
   'nav { break-after: page; } nav ul { list-style: none; padding-left: 0; } nav li { margin: 0 0 3mm; }',
   '.ai-disclosure { break-before: page; }',
+  'p:has(> img) { break-inside: avoid; margin: 4mm 0; text-align: center; }',
+  'p > img { display: block; max-width: 100%; max-height: 132mm; margin: 0 auto; }',
+  '.figure-caption { display: block; margin-top: 2mm; font-size: 10pt; }',
   '.katex { font-size: 1em; } .katex-display { margin: 4mm 0; break-inside: avoid; }',
   '</style></head><body>',
   '<header class="cover"><div class="cover-top">Национальный исследовательский университет<br>«Высшая школа экономики»<br>Факультет компьютерных наук · Прикладная математика и информатика</div>',
@@ -105,6 +129,9 @@ fs.writeFileSync(htmlPath, html);
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(pathToFileURL(htmlPath).href, {waitUntil: 'load'});
     await page.evaluate(() => document.fonts.ready);
+    if (await page.locator('img').evaluateAll(images => images.some(image => !image.naturalWidth))) {
+      throw new Error('Рисунок не отрисован');
+    }
     const found = await page.locator('.katex').count();
     if (found !== math.length || errors.length) throw new Error(JSON.stringify({ found, wanted: math.length, errors }));
     await page.pdf({

@@ -1,0 +1,101 @@
+{
+  "receipt": {
+    "protocol_sha256": "4419418fee899e2c16f850b18d847644427c98bbb0fb02d78437e5987a9860fb",
+    "runner_sha256": "0c7f0f3e9a99d2d7fa8c02e347a3837eb1861672a8cea6105cbfdcc76a4f1ee9",
+    "price_model_sha256": "c48fb510e2f1c97545fa8ea55d551728aaa05fa1b3efd1f6cb2fe63308b9f864",
+    "calibration_sha256": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85",
+    "tail_sha256": "a58f335a2ac4a7d10c5d23487c611c6b435c009813d07021616797de0a4fa2af",
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0"
+  },
+  "primary": {
+    "arms": {
+      "relative_fixed_blend": {
+        "complete_mass": "1",
+        "unresolved_mass": "0",
+        "cases": [
+          {
+            "regime": "0",
+            "access": "published",
+            "weight": "1/9",
+            "loss_usd": "394377823/100000",
+            "checkpoint_sha256": "61816e969387b8271472b600ab724d0951618a8d9808149c8602a7fe7ef52fe0"
+          },
+          {
+            "regime": "1",
+            "access": "published",
+            "weight": "4/9",
+            "loss_usd": "142054193/12500",
+            "checkpoint_sha256": "cd49bf77a83662e59831e844e5f35e94658be3fb6e3e97cde38abf242dae76d4"
+          },
+          {
+            "regime": "2",
+            "access": "published",
+            "weight": "4/9",
+            "loss_usd": "-1857775633/250000",
+            "checkpoint_sha256": "3d38762460fe1b55e3ff79629141f8b364f2c306e56272391be9d5b203cd7272"
+          }
+        ],
+        "tail": {
+          "19/20": {
+            "VaR_usd": "142054193/12500",
+            "ES_usd": "142054193/12500"
+          },
+          "99/100": {
+            "VaR_usd": "142054193/12500",
+            "ES_usd": "142054193/12500"
+          }
+        }
+      },
+      "relative_ml_joint": {
+        "complete_mass": "1",
+        "unresolved_mass": "0",
+        "cases": [
+          {
+            "regime": "0",
+            "access": "published",
+            "weight": "1/9",
+            "loss_usd": "479724243/125000",
+            "checkpoint_sha256": "f08d874c92b727432cf01a758257bc0496206f157848eabac8f2aa70180b4a26"
+          },
+          {
+            "regime": "1",
+            "access": "published",
+            "weight": "4/9",
+            "loss_usd": "2654556387/200000",
+            "checkpoint_sha256": "98803b6322d13fdfc6756d0fb003e795af1c2d5632ab475a9b6f48bde8540da5"
+          },
+          {
+            "regime": "2",
+            "access": "published",
+            "weight": "4/9",
+            "loss_usd": "-993594847/200000",
+            "checkpoint_sha256": "5eba6bb401789eb7522f4f6bb70d8cb2ca551b7d070b0efc31a8d1da4536a79b"
+          }
+        ],
+        "tail": {
+          "19/20": {
+            "VaR_usd": "2654556387/200000",
+            "ES_usd": "2654556387/200000"
+          },
+          "99/100": {
+            "VaR_usd": "2654556387/200000",
+            "ES_usd": "2654556387/200000"
+          }
+        }
+      }
+    },
+    "candidate_minus_control": {
+      "19/20": {
+        "VaR_usd": "381689299/200000",
+        "ES_usd": "381689299/200000"
+      },
+      "99/100": {
+        "VaR_usd": "381689299/200000",
+        "ES_usd": "381689299/200000"
+      }
+    }
+  }
+}
