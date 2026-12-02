@@ -141,7 +141,7 @@ def nyse_quotes(raw, manifest, day, primary):
     return plan, data, statuses, len(entries), entries[-1].get('retry_after') if entries else None
 
 
-def observations(raw, manifest, day, cohort, cross_rows, holdout):
+def observations(raw, manifest, day, cohort, cross_rows, holdout, signal_context):
     primary = primary_rows(raw, manifest, day, cohort)
     nyse_plan, nyse, access, attempted, retry_after = nyse_quotes(raw, manifest, day, primary)
     separate = nyse_controls(raw, manifest, day, nyse_plan, nyse)
@@ -174,7 +174,7 @@ def observations(raw, manifest, day, cohort, cross_rows, holdout):
                      'nyse_source_scope': 'batch' if issue in nyse else ('separate' if final else None),
                      'nasdaq_crossstats_symbol': symbol if found else None, 'nasdaq_crossstats_line': found[0] if found else None,
                      'nasdaq_listing_market': listing, 'nasdaq_closing_cross_shares': nasdaq})
-    return {'day': day, 'signal_context': SIGNALS[day], 'scheduled_execution': day in holdout['scheduled_exec'],
+    return {'day': day, 'signal_context': signal_context, 'scheduled_execution': day in holdout['scheduled_exec'],
             'cohort_keys': len(cohort), 'cta_nyse_eligible': len(nyse_plan), 'nyse_requests': attempted,
             'nyse_unattempted': len(nyse_plan) - attempted, 'nyse_access': dict(sorted(access.items())),
             'nyse_separate_controls': len(separate),
@@ -233,7 +233,7 @@ def audit(raw):
     cross, totals = reports_from_raw(raw, manifest['crossstats'])
     evidence, rows, separate_controls = [], [], []
     for day in sorted(selected):
-        result, table, controls = observations(raw, manifest, day, selected[day], cross[day], holdout)
+        result, table, controls = observations(raw, manifest, day, selected[day], cross[day], holdout, SIGNALS[day])
         evidence.append(result)
         rows.extend(table)
         separate_controls.extend(controls)
