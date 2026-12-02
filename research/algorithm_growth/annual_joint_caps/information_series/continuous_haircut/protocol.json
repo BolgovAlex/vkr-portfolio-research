@@ -1,0 +1,25 @@
+{
+  "base_revision": "c8944c83ec963ec64f0088babd0e47b5ea4568c4",
+  "design": "Post-R28 development sensitivity. The controls fix the three published conditional-law boundaries before computing any interior haircut results.",
+  "question": "As the terminal haircut increases continuously from 0 to 20%, where does the common robust cap change on the existing Kelly and Markowitz books?",
+  "controls": [
+    {"family": "series", "family_mass_q": "1/20", "delta": ["0", "9/80", "1"]},
+    {"family": "series", "family_mass_q": "97/100", "delta": ["0", "9/200", "1"]},
+    {"family": "separated", "family_mass_q": "1/50", "delta": ["0", "27/400", "1"]}
+  ],
+  "haircut_domain": ["0", "1/5"],
+  "scope": "Use the same three developmental calendars, both policies, the entire cap grid and the original regime probabilities. A haircut changes only the terminal valuation of the original retained equity. No new portfolio is optimized.",
+  "threshold": "An outcome is counted only if loss plus haircut times retained equity is strictly greater than 10000 USD. Robust admission is based on the maximum probability at most 1/100 on every calendar. Preserve all passing grid values and their intersection.",
+  "verification": "Evaluate all breakpoints and adjacent intervals with exact fractions, preserving equality at a strict loss threshold. Cross-check all upper probabilities at both haircut endpoints against the saved R28 surfaces. Independently enumerate feasible original conditional-rate vertices for every case and verify that probabilities are nondecreasing in haircut.",
+  "sha256_relative_to_annual_joint_caps": {
+    "protocol.json": "1832e3164d758b5af9d9dd8ea4a8c9a3c1a86548cab8a87e12e4ace6588f36a7",
+    "calibration.json": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85",
+    "paths.json.gz": "392b61a7a54295722c022f91d16b745cd0f17deed7b2124869f664b0bd2ffccb",
+    "transfer/paths.json.gz": "a0d5a7377d1cf136aa4a31bff7735b3a4487e475b0c1e0443c99a32ff8fe8e73",
+    "information_series/protocol.json": "3d59868419d78c67b126d6ba65568fcd98101dc7e775812ed7e6d3c98542d3d9",
+    "information_series/study.py": "c984afa5171d29f9532e8d0531ce0844bcd11bbbe68ccbbd7b2ea2b99ed2b302",
+    "information_series/curves.py": "edce36cbd0444752f7d8f0d4cd4ba2b635cb846fb86071943b7ff4929ebd2508",
+    "information_series/within_sign/risk.py": "96d7b9c42fe400e0beee50fceafb29751ab96eda66ed8a92f867b7bec20d7006",
+    "information_series/within_sign/result.json": "feddc0c6cc7c4a3183cb662ee7a37ec0ae4a3c1ff9deb5971609bcce275a4e91"
+  }
+}

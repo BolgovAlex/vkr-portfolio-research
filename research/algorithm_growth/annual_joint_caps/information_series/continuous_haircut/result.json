@@ -1,0 +1,817 @@
+{
+  "protocol_sha256": "213f6be9be4a1c84d5ecf40f3b81ce2c1c58e9c68ba212103b5519cf38fc93b1",
+  "alpha": "1/100",
+  "terminal_loss_usd": "10000",
+  "haircut_axes": [
+    "0",
+    "1/5"
+  ],
+  "risk_event_thresholds": {
+    "kelly/series": [
+      {
+        "haircut": "177208621/1034220000",
+        "books": [
+          {
+            "calendar_origin": "2018-04-30",
+            "cap_pct": 40,
+            "regime": 0,
+            "branch": "base",
+            "loss_without_haircut_usd": "1072791379/125000",
+            "retained_equity_usd": "206844/25"
+          }
+        ]
+      },
+      {
+        "haircut": "1583177449/8289430000",
+        "books": [
+          {
+            "calendar_origin": "2018-04-30",
+            "cap_pct": 60,
+            "regime": 0,
+            "branch": "base",
+            "loss_without_haircut_usd": "8416822551/1000000",
+            "retained_equity_usd": "828943/100"
+          }
+        ]
+      }
+    ],
+    "markowitz/series": [
+      {
+        "haircut": "5015754361/36925140000",
+        "books": [
+          {
+            "calendar_origin": "2020-12-31",
+            "cap_pct": 80,
+            "regime": 1,
+            "branch": "pair_34",
+            "loss_without_haircut_usd": "4984245639/1000000",
+            "retained_equity_usd": "1846257/50"
+          }
+        ]
+      },
+      {
+        "haircut": "3024428123/18594245000",
+        "books": [
+          {
+            "calendar_origin": "2020-12-31",
+            "cap_pct": 60,
+            "regime": 1,
+            "branch": "pair_34",
+            "loss_without_haircut_usd": "1975571877/500000",
+            "retained_equity_usd": "3718849/100"
+          }
+        ]
+      }
+    ],
+    "kelly/separated": [
+      {
+        "haircut": "3030577/29381250",
+        "books": [
+          {
+            "calendar_origin": "2018-04-30",
+            "cap_pct": 80,
+            "regime": 0,
+            "branch": "pair_13",
+            "loss_without_haircut_usd": "228785961/25000",
+            "retained_equity_usd": "32907/4"
+          }
+        ]
+      },
+      {
+        "haircut": "177208621/1034220000",
+        "books": [
+          {
+            "calendar_origin": "2018-04-30",
+            "cap_pct": 40,
+            "regime": 0,
+            "branch": "base",
+            "loss_without_haircut_usd": "1072791379/125000",
+            "retained_equity_usd": "206844/25"
+          }
+        ]
+      },
+      {
+        "haircut": "1436455781/7540872500",
+        "books": [
+          {
+            "calendar_origin": "2020-12-31",
+            "cap_pct": 60,
+            "regime": 1,
+            "branch": "pair_24",
+            "loss_without_haircut_usd": "1063544219/250000",
+            "retained_equity_usd": "3016349/100"
+          },
+          {
+            "calendar_origin": "2020-12-31",
+            "cap_pct": 80,
+            "regime": 1,
+            "branch": "pair_24",
+            "loss_without_haircut_usd": "1063544219/250000",
+            "retained_equity_usd": "3016349/100"
+          }
+        ]
+      },
+      {
+        "haircut": "1583177449/8289430000",
+        "books": [
+          {
+            "calendar_origin": "2018-04-30",
+            "cap_pct": 60,
+            "regime": 0,
+            "branch": "base",
+            "loss_without_haircut_usd": "8416822551/1000000",
+            "retained_equity_usd": "828943/100"
+          }
+        ]
+      }
+    ],
+    "markowitz/separated": [
+      {
+        "haircut": "75963753/2460190000",
+        "books": [
+          {
+            "calendar_origin": "2018-04-30",
+            "cap_pct": 80,
+            "regime": 0,
+            "branch": "pair_13",
+            "loss_without_haircut_usd": "4924036247/500000",
+            "retained_equity_usd": "246019/50"
+          }
+        ]
+      },
+      {
+        "haircut": "991092383/21419775000",
+        "books": [
+          {
+            "calendar_origin": "2020-12-31",
+            "cap_pct": 60,
+            "regime": 1,
+            "branch": "pair_24",
+            "loss_without_haircut_usd": "4008907617/500000",
+            "retained_equity_usd": "856791/20"
+          }
+        ]
+      },
+      {
+        "haircut": "9447782147/48310120000",
+        "books": [
+          {
+            "calendar_origin": "2020-12-31",
+            "cap_pct": 80,
+            "regime": 1,
+            "branch": "pair_13",
+            "loss_without_haircut_usd": "552217853/1000000",
+            "retained_equity_usd": "1207753/25"
+          }
+        ]
+      },
+      {
+        "haircut": "2845756327/14449760000",
+        "books": [
+          {
+            "calendar_origin": "2017-03-31",
+            "cap_pct": 80,
+            "regime": 1,
+            "branch": "pair_24",
+            "loss_without_haircut_usd": "2154243673/500000",
+            "retained_equity_usd": "722488/25"
+          }
+        ]
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "method": "kelly",
+      "family": "series",
+      "q": "1/20",
+      "delta": "0",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "177208621/1034220000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": []
+        },
+        {
+          "from": "177208621/1034220000",
+          "from_inclusive": false,
+          "through": "1583177449/8289430000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 40,
+              "prior_upper_risk": "0",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        },
+        {
+          "from": "1583177449/8289430000",
+          "from_inclusive": false,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 60,
+              "prior_upper_risk": "0",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "series",
+      "q": "1/20",
+      "delta": "9/80",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "177208621/1034220000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": []
+        },
+        {
+          "from": "177208621/1034220000",
+          "from_inclusive": false,
+          "through": "1583177449/8289430000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 40,
+              "prior_upper_risk": "0",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        },
+        {
+          "from": "1583177449/8289430000",
+          "from_inclusive": false,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 60,
+              "prior_upper_risk": "0",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "series",
+      "q": "1/20",
+      "delta": "1",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1583177449/8289430000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60
+            ],
+            "selected_pct": 60
+          },
+          "new_failures": []
+        },
+        {
+          "from": "1583177449/8289430000",
+          "from_inclusive": false,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 60,
+              "prior_upper_risk": "0",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "series",
+      "q": "1/20",
+      "delta": "0",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "series",
+      "q": "1/20",
+      "delta": "9/80",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "series",
+      "q": "1/20",
+      "delta": "1",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "series",
+      "q": "97/100",
+      "delta": "0",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60
+            ],
+            "selected_pct": 60
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "series",
+      "q": "97/100",
+      "delta": "9/200",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60
+            ],
+            "selected_pct": 60
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "series",
+      "q": "97/100",
+      "delta": "1",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1583177449/8289430000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60
+            ],
+            "selected_pct": 60
+          },
+          "new_failures": []
+        },
+        {
+          "from": "1583177449/8289430000",
+          "from_inclusive": false,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 60,
+              "prior_upper_risk": "0",
+              "upper_risk_after_break": "3/100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "series",
+      "q": "97/100",
+      "delta": "0",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "series",
+      "q": "97/100",
+      "delta": "9/200",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "series",
+      "q": "97/100",
+      "delta": "1",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "separated",
+      "q": "1/50",
+      "delta": "0",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "177208621/1034220000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": []
+        },
+        {
+          "from": "177208621/1034220000",
+          "from_inclusive": false,
+          "through": "1583177449/8289430000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 40,
+              "prior_upper_risk": "1/250",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        },
+        {
+          "from": "1583177449/8289430000",
+          "from_inclusive": false,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 60,
+              "prior_upper_risk": "1/250",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "separated",
+      "q": "1/50",
+      "delta": "27/400",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "177208621/1034220000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": []
+        },
+        {
+          "from": "177208621/1034220000",
+          "from_inclusive": false,
+          "through": "1583177449/8289430000",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              60,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 40,
+              "prior_upper_risk": "1/100",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        },
+        {
+          "from": "1583177449/8289430000",
+          "from_inclusive": false,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 60,
+              "prior_upper_risk": "1/100",
+              "upper_risk_after_break": "1/9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "kelly",
+      "family": "separated",
+      "q": "1/50",
+      "delta": "1",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "3030577/29381250",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20,
+              80
+            ],
+            "selected_pct": 80
+          },
+          "new_failures": []
+        },
+        {
+          "from": "3030577/29381250",
+          "from_inclusive": false,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": [
+            {
+              "calendar_origin": "2018-04-30",
+              "cap_pct": 80,
+              "prior_upper_risk": "1/100",
+              "upper_risk_after_break": "1/50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "separated",
+      "q": "1/50",
+      "delta": "0",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "separated",
+      "q": "1/50",
+      "delta": "27/400",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    },
+    {
+      "method": "markowitz",
+      "family": "separated",
+      "q": "1/50",
+      "delta": "1",
+      "phases": [
+        {
+          "from": "0",
+          "from_inclusive": true,
+          "through": "1/5",
+          "admission": {
+            "passing_caps_pct": [
+              0,
+              20
+            ],
+            "selected_pct": 20
+          },
+          "new_failures": []
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "slices_by_method": 18,
+    "risk_values_checked_with_vertices": 2250,
+    "calendar_cap_endpoint_checks_against_r28": 540
+  }
+}
