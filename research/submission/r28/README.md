@@ -16,7 +16,7 @@ python3.12 -B checks/r28_build/package.py verify --research
 
 ## Пересборка
 
-Манифест указывает хеши входного R27, версии исходников и готового PDF. PDF печатается исходным скриптом R25 с `VKR_EDITION=R28` и `VKR_SOURCE_REVISION` из манифеста. Из корня распаковки повторите сборку с сохраненным R27
+Манифест указывает хеши входного R27, версии исходников и готового PDF. PDF печатается скриптом `checks/post_r28/research/submission/r25/render.cjs` с `VKR_EDITION=R28`, `VKR_SOURCE_REVISION` из манифеста и `VKR_LINK_TARGETS=checks/r28_build/link_targets.json`. PDF содержит ссылки на проверенные пути в Git и названия файлов, доступных внутри архива. Из корня распаковки повторите сборку с сохраненным R27
 
 ```sh
 snapshot=$(mktemp -d)

@@ -5,6 +5,7 @@ import importlib.util
 from io import BytesIO
 import json
 from pathlib import Path
+import posixpath
 from shutil import copyfile, copytree
 import subprocess
 import sys
@@ -58,12 +59,27 @@ def bridge_support(market_archive, protocol, helper):
     return data.getvalue()
 
 
+def rebase_links(text, source, destination, manifest, known, layers, repository, helper, archive_links):
+    def replace(match):
+        relative, separator, fragment = match.group(1).partition('#')
+        if source == MANUSCRIPT and relative in archive_links:
+            if relative not in known:
+                raise ValueError(f'В архиве отсутствует ссылка рукописи: {relative}')
+            path = posixpath.relpath(relative, posixpath.dirname(destination) or '.')
+            return f']({path}{separator}{fragment})'
+        return helper.rebased(match.group(0), source, destination, manifest, known, layers, repository)
+
+    return helper.LINK.sub(replace, text)
+
+
 def build(base, repository, pdf, market_archive, output, manifest):
     if output.exists():
         raise ValueError(f'Выходной архив уже существует: {output}')
     helper, archive, layers = helpers()
     payload = archive.read_base(base, manifest['base_archive'])
     known = payload.keys() | {f'{OVERLAY}/{name}' for name in manifest['sources']}
+    targets = json.loads((HERE / 'link_targets.json').read_bytes())
+    archive_links = set(targets['archive']) | targets['repository'].keys()
     for name, digest in manifest['sources'].items():
         if not helper.safe_relative(name):
             raise ValueError(f'Некорректный исходный путь: {name}')
@@ -73,7 +89,8 @@ def build(base, repository, pdf, market_archive, output, manifest):
         if name.endswith('.md'):
             payload[f'{BUILD}/original/{name}'] = data
             for path in filter(None, (destination, front)):
-                text = helper.rebased(data.decode(), name, path, manifest, known, layers, archive.REPOSITORY)
+                text = rebase_links(data.decode(), name, path, manifest, known, layers, archive.REPOSITORY,
+                                    helper, archive_links)
                 payload[path] = text.encode()
         else:
             payload[destination] = data
@@ -83,7 +100,7 @@ def build(base, repository, pdf, market_archive, output, manifest):
     protocol = json.loads(payload[f'{OVERLAY}/{BRIDGE}/protocol.json'])
     payload[SUPPORT] = bridge_support(market_archive, protocol, helper)
     payload['VKR.pdf'] = helper.checked_file(pdf, manifest['pdf']['sha256'])
-    for name in ('manifest.json', 'package.py'):
+    for name in ('manifest.json', 'package.py', 'link_targets.json'):
         payload[f'{BUILD}/{name}'] = (HERE / name).read_bytes()
     guide = (HERE / 'README.md').read_text()
     for name in ('STAGE_UPDATE.md', 'formal/README.md'):
@@ -129,6 +146,13 @@ def verify(root, manifest):
     links = {ref.get_object().get('/A', {}).get('/URI') for page in pages for ref in page.get('/Annots', [])}
     if not set(manifest['pdf']['required_links']) <= links:
         raise ValueError('В PDF отсутствуют ссылки на новые расчеты')
+    project_links = {link for link in links if link and
+                     link.startswith('https://github.com/BolgovAlex/vkr-portfolio-research/')}
+    if project_links != set(manifest['pdf']['repository_links']):
+        raise ValueError('Ссылки на проект отличаются от проверенного списка')
+    targets = json.loads((HERE / 'link_targets.json').read_bytes())
+    if not all(name in words and name in sums for name in targets['archive']):
+        raise ValueError('Архивная ссылка в PDF не читается или ведет к отсутствующему файлу')
     for name in ('M09_MANUSCRIPT.md', 'defense/DEFENSE_QA.md', f'{BUILD}/README.md'):
         for match in helper.LINK.finditer((root / name).read_text()):
             link = match.group(1).partition('#')[0]

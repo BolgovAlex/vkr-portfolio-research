@@ -11,6 +11,10 @@ const revision = process.env.VKR_SOURCE_REVISION;
 if (revision && !/^[0-9a-f]{40}$/.test(revision)) throw new Error('Ожидается полный SHA ревизии для ссылок');
 const edition = process.env.VKR_EDITION;
 if (edition && !/^R\d+$/.test(edition)) throw new Error('Ожидается номер редакции вида R27');
+const targetMap = process.env.VKR_LINK_TARGETS
+  ? JSON.parse(fs.readFileSync(process.env.VKR_LINK_TARGETS, 'utf8'))
+  : { repository: {}, archive: [] };
+const archiveTargets = new Set(targetMap.archive);
 const source = fs.readFileSync(paper, 'utf8');
 const boundary = source.indexOf('## Аннотация');
 if (boundary < 0) throw new Error('Не найдена аннотация');
@@ -46,7 +50,16 @@ md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
   const href = token.attrGet('href');
   if (href && !/^(https?:|mailto:|#)/.test(href)) {
-    const repositoryPath = href.match(/^checks\/post_r\d+\/(research\/.*)$/)?.[1]
+    const [linkPath] = href.split('#', 1);
+    if (archiveTargets.has(linkPath)) {
+      token.attrs = token.attrs.filter(([name]) => name !== 'href');
+      token.attrSet('class', 'archive-ref visible-archive-path');
+      token.attrSet('data-file', href);
+      return defaultLink(tokens, index, options, env, renderer);
+    }
+    const repositoryPath = (Object.hasOwn(targetMap.repository, linkPath)
+      ? targetMap.repository[linkPath] + href.slice(linkPath.length)
+      : href.match(/^checks\/post_r\d+\/(research\/.*)$/)?.[1])
       ?? path.posix.normalize(path.posix.join('research/submission', href));
     if (revision && repositoryPath.startsWith('research/')) {
       token.attrSet('href', 'https://github.com/BolgovAlex/vkr-portfolio-research/blob/' + revision + '/' + repositoryPath);
@@ -101,6 +114,7 @@ const html = [
   'td, th { border-bottom: 0.5pt solid #c8d2db; padding: 1.5mm 1.4mm; vertical-align: top; overflow-wrap: break-word; }',
   'a { color: #164c75; text-decoration: underline; text-decoration-thickness: 0.45pt; }',
   '.archive-ref { color: #344c5e; }',
+  '.visible-archive-path::after { content: " (" attr(data-file) ")"; font-size: .84em; overflow-wrap: anywhere; }',
   'nav { break-after: page; } nav ul { list-style: none; padding-left: 0; } nav li { margin: 0 0 3mm; }',
   '.ai-disclosure { break-before: page; }',
   'p:has(> img) { break-inside: avoid; margin: 4mm 0; text-align: center; }',
