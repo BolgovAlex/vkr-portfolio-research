@@ -173,7 +173,7 @@ def compare_viatris(near):
     }
 
 
-def scan_archive(path, by_id, seen, row_selector):
+def scan_archive(path, by_id, seen, row_selector, *, read_member=None, repeat_checks=None):
     rows = []
     counts = Counter()
     files = {}
@@ -186,19 +186,32 @@ def scan_archive(path, by_id, seen, row_selector):
             object_id = name.removesuffix("_public.xml")
             if object_id not in by_id:
                 continue
-            if object_id in seen:
+            repeated = object_id in seen
+            if repeated and repeat_checks is None:
                 raise ValueError(f"Duplicate Form 990-PF archive member: {object_id}")
-            seen.add(object_id)
-            data = archive.read(member)
-            counts["scanned_990pf_archive_entries"] += 1
+            data = archive.read(member) if read_member is None else read_member(member)
             filing = list(row_selector(data, object_id))
+            digest = sha256(data).hexdigest() if repeat_checks is not None or filing else None
+            if repeat_checks is not None:
+                selection = sorted(json.dumps(row, sort_keys=True) for row in filing)
+            if repeated:
+                first_digest, first_selection = repeat_checks[object_id]
+                if selection != first_selection:
+                    raise ValueError(f"Different selected rows for repeated Form 990-PF: {object_id}")
+                counts["repeated_990pf_archive_entries_checked"] += 1
+                counts["repeated_with_different_xml_same_selection"] += digest != first_digest
+            else:
+                seen.add(object_id)
+                counts["scanned_990pf_archive_entries"] += 1
+                if repeat_checks is not None:
+                    repeat_checks[object_id] = (digest, selection)
+                rows.extend(filing)
             if filing:
                 files[object_id] = {
                     "archive_member": member.filename,
                     "crc32": f"{member.CRC:08x}",
-                    "sha256": sha256(data).hexdigest(),
+                    "sha256": digest,
                 }
-                rows.extend(filing)
     return rows, files, counts
 
 
