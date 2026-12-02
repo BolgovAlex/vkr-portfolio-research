@@ -18,13 +18,13 @@ PRIOR_RESULT_SHA = "5eec953f62726e477f55bd5e95693e0dae88135fc181b0dd3332e7e5cf19
 SUPPLEMENT = ["2018_TEOS_XML_CT1.zip", *(f"download990xml_2018_{part}.zip" for part in range(1, 8))]
 
 
-def filing_index(directory, name, receipt):
+def filing_index(directory, name, receipt, *, return_types=("990PF", "990-PF")):
     path = directory / name
     verify(path, receipt)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return {
             row["OBJECT_ID"]: row for row in csv.DictReader(stream)
-            if row["RETURN_TYPE"] in ("990PF", "990-PF")
+            if row["RETURN_TYPE"] in return_types
         }
 
 

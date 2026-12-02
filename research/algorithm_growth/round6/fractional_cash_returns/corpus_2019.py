@@ -24,13 +24,21 @@ EVENTS = {
 ARCHIVES = [f"download990xml_2019_{part}.zip" for part in range(1, 9)]
 WINDOW_DAYS = 45
 DECIMAL_PREFIX = re.compile(r"^\s*(\d*\.\d+)\s+")
+EXTENDED_CASH_LABEL = re.compile(rf"{CASH_IN_LIEU.pattern}|\bCASH\s*/\s*LIE[UY]\b")
+EXTENDED_ROW_MARKER = re.compile(rf"{EXTENDED_CASH_LABEL.pattern}|\bFRAC(?:T(?:ION(?:AL|S)?)?)?\b")
+EXTENDED_QUANTITY_PREFIX = re.compile(r"^\s*(\d*\.\d+)(?:\s+|(?=SH(?:S|ARES?)?\b))", re.I)
 
 
-def matching_rows(
-    data, object_id, *, sold_year="2018", events=EVENTS,
+def matching_rows(data, object_id, **options):
+    return matching_xml_rows(ElementTree.fromstring(data), object_id, **options)
+
+
+def matching_xml_rows(
+    root, object_id, *, sold_year="2018", events=EVENTS,
     row_marker=ROW_MARKER, cash_label=CASH_IN_LIEU, quantity_prefix=DECIMAL_PREFIX,
+    quantity_near_share_label=None,
+    include_unlabelled_fractional_quantities=False,
 ):
-    root = ElementTree.fromstring(data)
     for row in root.findall(TRANSACTION, IRS_NAMESPACE):
         def read(name):
             return row.findtext(f"irs:{name}", namespaces=IRS_NAMESPACE)
@@ -40,22 +48,33 @@ def matching_rows(
         if not sold or not sold.startswith(f"{sold_year}-") or not description:
             continue
         upper = description.upper()
-        if not row_marker.search(upper):
+        labelled = bool(row_marker.search(upper))
+        if not labelled and not include_unlabelled_fractional_quantities:
+            continue
+        prefix = quantity_prefix.match(description)
+        written = prefix.group(1) if prefix else None
+        if written is None and quantity_near_share_label is not None:
+            stated = quantity_near_share_label.findall(description)
+            if len(stated) == 1:
+                written = stated[0]
+        if not labelled and not (written and 0 < Fraction(written) < 1):
             continue
         sale_date = date.fromisoformat(sold)
-        written = quantity_prefix.match(description)
         for symbol, (distribution, _, pattern) in events.items():
             if not pattern.search(upper):
                 continue
-            yield {
+            result = {
                 "object_id": object_id, "symbol": symbol, "description": description,
                 "date_acquired": read("AcquiredDt"), "date_sold": sold,
                 "gross_sales_price_usd": read("GrossSalesPriceAmt"),
                 "basis_usd": read("CostOrOtherBasisAmt"),
                 "days_from_distribution": (sale_date - distribution).days,
                 "cash_in_lieu_label": bool(cash_label.search(upper)),
-                "decimal_quantity_as_written": written.group(1) if written else None,
+                "decimal_quantity_as_written": written,
             }
+            if include_unlabelled_fractional_quantities:
+                result["matched_by_fractional_quantity_only"] = not labelled
+            yield result
 
 
 def verify(path, receipt):

@@ -8,8 +8,11 @@ import json
 from pathlib import Path
 import re
 
-from .corpus import CASH_IN_LIEU, scan_archive
-from .corpus_2019 import ARCHIVES, WINDOW_DAYS, matching_rows, summarize, verify
+from .corpus import scan_archive
+from .corpus_2019 import (
+    ARCHIVES, EXTENDED_CASH_LABEL, EXTENDED_QUANTITY_PREFIX, EXTENDED_ROW_MARKER,
+    WINDOW_DAYS, matching_rows, summarize, verify,
+)
 from .supplement_2018 import SUPPLEMENT, filing_index, read_deflate64
 
 
@@ -18,9 +21,6 @@ EVENTS = {
     "DXC": (date(2017, 3, 31), None, re.compile(r"\b(?:DXC|EVERETT[ -]+SPIN[ -]*CO)\b")),
     "BHF": (date(2017, 8, 4), 11, re.compile(r"\b(?:BRIGHTHOUSE|BHF)\b")),
 }
-CASH_LABEL_2017 = re.compile(rf"{CASH_IN_LIEU.pattern}|\bCASH\s*/\s*LIE[UY]\b")
-ROW_MARKER_2017 = re.compile(rf"{CASH_LABEL_2017.pattern}|\bFRAC(?:T(?:ION(?:AL|S)?)?)?\b")
-QUANTITY_PREFIX_2017 = re.compile(r"^\s*(\d*\.\d+)(?:\s+|(?=SH(?:S|ARES?)?\b))", re.I)
 ARCHIVES_2017 = ["2017_TEOS_XML_CT1.zip", *(f"download990xml_2017_{part}.zip" for part in range(1, 8))]
 SOURCE_RECIPES = (
     (2019, "corpus_2019_sources.json", ARCHIVES),
@@ -67,7 +67,7 @@ def scan(directory):
     seen, seen_before_2017_archives, repeat_checks = set(), set(), {}
     selector = partial(
         matching_rows, sold_year="2017", events=EVENTS,
-        row_marker=ROW_MARKER_2017, cash_label=CASH_LABEL_2017, quantity_prefix=QUANTITY_PREFIX_2017,
+        row_marker=EXTENDED_ROW_MARKER, cash_label=EXTENDED_CASH_LABEL, quantity_prefix=EXTENDED_QUANTITY_PREFIX,
     )
     for year, _, archives in SOURCE_RECIPES:
         if year == 2017:
