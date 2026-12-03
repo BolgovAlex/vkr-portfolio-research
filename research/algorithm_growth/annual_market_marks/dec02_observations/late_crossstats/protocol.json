@@ -1,0 +1,34 @@
+{
+  "purpose": "Read-only aggregate cross-volume observation against the frozen Dec 2 quote roster; not a price, fill, execution condition, cash amount, or strict-evidence upgrade",
+  "protocol_frozen_before_calculation": true,
+  "dates": ["2026-12-01", "2026-12-02"],
+  "capture": {
+    "url": "https://www.nasdaqtrader.com/files/crosses/CrossStats20261202.txt",
+    "observed_at_utc": "2026-12-03T00:35:14.758942Z",
+    "last_modified": "Thu, 03 Dec 2026 00:00:08 GMT",
+    "sha256": "0e6a2b4dc997ce50ef7b5316fa49476fc55b04c7ba4ab48aa0e7b3384097e002",
+    "bytes": 365264,
+    "earlier_probe_utc": "2026-12-02T23:04:51.819260Z",
+    "earlier_probe_result": "HTTP 200 text/html, Page Not Available; retained as timing/status evidence only"
+  },
+  "inputs": {
+    "quote_roster": "../quote_snapshot/results.csv",
+    "quote_roster_sha256": "ebd985bb3762573e0ea7cfd539c4a02b7c1f2d528fd69a966bcab1e521558a25",
+    "classified_marks": "../corporate_actions_crosscheck/classified_marks.csv",
+    "classified_marks_sha256": "bcfbece602242f03926ac602b41d33bc438da031a559e8649ee717868346b4a1"
+  },
+  "metric_definition": {
+    "grain": "one roster symbol per session, exact symbol match",
+    "field": "CrossStats ClosingCross; integer share-volume field",
+    "coverage": "count positive ClosingCross entries / exact symbol matches; absent symbol is missing, never zero-imputed",
+    "totals": "sum ClosingCross for the exact intersection of each date with the roster; report the 149-symbol common cohort delta separately",
+    "layout": "header row, separator row, data rows, terminal TOTAL row; strip whitespace, retain only date rows and TOTAL separately",
+    "deduplication": "reject duplicate date-symbol keys; report row and unique-key counts",
+    "scope": "external comparison only; cross volume does not establish a closing price, a user order, an execution, or proceeds"
+  },
+  "frozen_source_sha256": {
+    "dec01_crossstats": "f70ffea37219dff6ec0655c3c82d990d3041a1abba97fd92353250b812ab4866",
+    "dec02_0205_html": "6ca7f67febb39be964375ae237a56ae0eb0eb8b2f2c3867aa16630830c0843a6",
+    "dec02_0335_text": "0e6a2b4dc997ce50ef7b5316fa49476fc55b04c7ba4ab48aa0e7b3384097e002"
+  }
+}
