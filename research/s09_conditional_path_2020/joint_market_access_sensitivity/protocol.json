@@ -1,0 +1,31 @@
+{
+  "question": "Совместная верхняя граница ожидаемого эффекта прогноза при массе режима 1 w, произвольном распределении остатка между режимами 0 и 2 и разных условных законах доступа ML/fixed с TV<=eps в каждом режиме",
+  "frozen_revision": "6af437f396e2ea4f747ba5030994091a21378961",
+  "regimes": [
+    "0",
+    "1",
+    "2"
+  ],
+  "epsilon_domain": "[0,1]",
+  "metrics": {
+    "nav": "E[NAV_ML]-E[NAV_fixed], USD",
+    "expected_log": "E[ln NAV_ML]-E[ln NAV_fixed], log percentage points after multiplication by 100"
+  },
+  "outside_mass": "w on regime 1; remaining mass can be any split over regimes 0 and 2",
+  "conditional_tv": "Per regime, TV(P_ML,P_fixed)=0.5*sum_i|P_ML(i)-P_fixed(i)|<=epsilon; three constraints are imposed separately",
+  "input_sha256": {
+    "growth_regime_mass/protocol.json": "4e35d71ecd01dbd1084b1454aa9063e425eb85b06a179211da13605181e191b6",
+    "growth_regime_mass/result.json": "dcc74aa6f4c9c667dc15b82ea2c8918095e9e5d7942aaecb6ee0a5910831392e",
+    "growth_regime_mass/run.py": "b776a133cf424ce74ac6b124ef8c2f141cc6db6f5f5b18d57bcdd1606152bcab",
+    "access_law_sensitivity/protocol.json": "0671e4d4dae76d45d041d2d5785f00f62242857a7e098142aa6342533ba60dbd",
+    "access_law_sensitivity/result.json": "3dde6507bad5a87ba3503f30e25e3c12a0b37ef6dcc552adb53ccd6a8621413d",
+    "access_law_sensitivity/run.py": "2e2959227fc5390e3112ef3e3c69603c447de08c3e1307c1016601be9db4874f"
+  },
+  "acceptance": [
+    "Recompute and verify both accepted S09 sensitivity artifacts and the 36-book audit through their existing scripts",
+    "Compute exact NAV envelope and w boundary, Decimal log envelope with 1e-40 rational sign brackets",
+    "Cross-check epsilon=0 against growth_regime_mass for free outside mass and w=4/9 outside ratio 1:4 against access_law_sensitivity",
+    "Prove sharp attainment and the 5% tail implication from exact support separations"
+  ],
+  "scope": "Frozen retrospective conditional books for 2020; not independent-market validation"
+}
