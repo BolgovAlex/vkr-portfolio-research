@@ -1,0 +1,2968 @@
+{
+  "protocol_sha256": "19708981ecc7c716410c94013ad7f38cb21c815adc8171f82da772903f7d4c2a",
+  "inputs_sha256": "86626a2c3e492d5f3ebef3a348e1c266d8089d3e37d930337f6ee399bf0d79f6",
+  "paths_sha256": "80b5ef012978520bf5a14242d304374a77fa4fa8ff80f50d40812820dc4d6d81",
+  "checked_causal_pairs": [
+    {
+      "signal": "2021-08-31",
+      "cases": [
+        "pair_12",
+        "pair_13"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "base",
+      "signal": "2021-08-31",
+      "branch": "base",
+      "known_unsold_excess": true,
+      "missing_return_support": [
+        "CUSIP.67066G104"
+      ],
+      "risk_basis": "upper_bound_over_missing_nonnegative_payoffs",
+      "sample_counts": {
+        "design": 768,
+        "evaluation": 4096
+      },
+      "design": {
+        "status": "selected",
+        "reason": "sell_only_fallback",
+        "known_unsold_excess": true,
+        "selected": {
+          "label": "buy_0_pct",
+          "action": "sell_only",
+          "buy_fraction": 0.0,
+          "orders": [
+            [
+              "CUSIP.35671D857",
+              -42,
+              "27.61"
+            ],
+            [
+              "CUSIP.67066G104",
+              -8,
+              "169.86"
+            ]
+          ],
+          "turnover_at_limits": "2518.5",
+          "cash": {
+            "settled_cash": "95351.611819",
+            "purchase_notional_at_limits": "0",
+            "purchase_fees_at_limits": "0",
+            "required_for_purchases": "0",
+            "settled_cash_less_purchase_reserve": "95351.611819",
+            "passes": true
+          },
+          "risk": {
+            "status": "evaluated",
+            "loss_threshold": 0.1,
+            "path_count": 768,
+            "allowed_exceedance_paths": 7,
+            "max_loss_fraction": 0.022607641566307117,
+            "definite_exceedance_paths": 0,
+            "uncertain_paths": 0,
+            "exceedance_paths": 0,
+            "transition_nav_positive": true,
+            "passes": true
+          },
+          "masks": {
+            "all_fills": {
+              "fill_mask": [
+                true,
+                true
+              ],
+              "max_loss_fraction": 0.0,
+              "expected_log_delta": 0.0
+            },
+            "no_sales": {
+              "fill_mask": [
+                false,
+                false
+              ],
+              "max_loss_fraction": 0.022607641566307117,
+              "expected_log_delta": 0.0
+            },
+            "no_buys": {
+              "fill_mask": [
+                true,
+                true
+              ],
+              "max_loss_fraction": 0.0,
+              "expected_log_delta": 0.0
+            },
+            "no_fills": {
+              "fill_mask": [
+                false,
+                false
+              ],
+              "max_loss_fraction": 0.022607641566307117,
+              "expected_log_delta": 0.0
+            }
+          },
+          "nominal_score": 0.0,
+          "robust_score": 0.0,
+          "growth_passes": null,
+          "admissible": true
+        },
+        "candidates": [
+          {
+            "label": "buy_0_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.0,
+            "orders": [
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ]
+            ],
+            "turnover_at_limits": "2518.5",
+            "cash": {
+              "settled_cash": "95351.611819",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "95351.611819",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.022607641566307117,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_25_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.25,
+            "orders": [
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ]
+            ],
+            "turnover_at_limits": "2518.5",
+            "cash": {
+              "settled_cash": "95351.611819",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "95351.611819",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.022607641566307117,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_50_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.5,
+            "orders": [
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ]
+            ],
+            "turnover_at_limits": "2518.5",
+            "cash": {
+              "settled_cash": "95351.611819",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "95351.611819",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.022607641566307117,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_75_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.75,
+            "orders": [
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ]
+            ],
+            "turnover_at_limits": "2518.5",
+            "cash": {
+              "settled_cash": "95351.611819",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "95351.611819",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.022607641566307117,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_100_pct",
+            "action": "sell_only",
+            "buy_fraction": 1.0,
+            "orders": [
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ]
+            ],
+            "turnover_at_limits": "2518.5",
+            "cash": {
+              "settled_cash": "95351.611819",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "95351.611819",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.022607641566307117,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 0.0,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "hold",
+            "action": "hold",
+            "buy_fraction": 0.0,
+            "orders": [],
+            "turnover_at_limits": "0",
+            "cash": {
+              "settled_cash": "95351.611819",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "95351.611819",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.022607641566307117,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.022607641566307117,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          }
+        ]
+      },
+      "evaluation_of_fixed_action": {
+        "label": "buy_0_pct",
+        "action": "sell_only",
+        "buy_fraction": 0.0,
+        "orders": [
+          [
+            "CUSIP.35671D857",
+            -42,
+            "27.61"
+          ],
+          [
+            "CUSIP.67066G104",
+            -8,
+            "169.86"
+          ]
+        ],
+        "turnover_at_limits": "2518.5",
+        "cash": {
+          "settled_cash": "95351.611819",
+          "purchase_notional_at_limits": "0",
+          "purchase_fees_at_limits": "0",
+          "required_for_purchases": "0",
+          "settled_cash_less_purchase_reserve": "95351.611819",
+          "passes": true
+        },
+        "risk": {
+          "status": "evaluated",
+          "loss_threshold": 0.1,
+          "path_count": 4096,
+          "allowed_exceedance_paths": 40,
+          "max_loss_fraction": 0.024638287296104386,
+          "definite_exceedance_paths": 0,
+          "uncertain_paths": 0,
+          "exceedance_paths": 0,
+          "transition_nav_positive": true,
+          "passes": true
+        },
+        "masks": {
+          "all_fills": {
+            "fill_mask": [
+              true,
+              true
+            ],
+            "max_loss_fraction": 0.0,
+            "expected_log_delta": 0.0
+          },
+          "no_sales": {
+            "fill_mask": [
+              false,
+              false
+            ],
+            "max_loss_fraction": 0.024638287296104382,
+            "expected_log_delta": 0.0
+          },
+          "no_buys": {
+            "fill_mask": [
+              true,
+              true
+            ],
+            "max_loss_fraction": 0.0,
+            "expected_log_delta": 0.0
+          },
+          "no_fills": {
+            "fill_mask": [
+              false,
+              false
+            ],
+            "max_loss_fraction": 0.024638287296104382,
+            "expected_log_delta": 0.0
+          }
+        },
+        "nominal_score": 0.0,
+        "robust_score": 0.0,
+        "growth_passes": null,
+        "admissible": true
+      }
+    },
+    {
+      "id": "pair_12",
+      "signal": "2021-08-31",
+      "branch": "pair_12",
+      "known_unsold_excess": true,
+      "missing_return_support": [
+        "CUSIP.67066G104"
+      ],
+      "risk_basis": "upper_bound_over_missing_nonnegative_payoffs",
+      "sample_counts": {
+        "design": 768,
+        "evaluation": 4096
+      },
+      "design": {
+        "status": "selected",
+        "reason": "sell_only_fallback",
+        "known_unsold_excess": true,
+        "selected": {
+          "label": "buy_0_pct",
+          "action": "sell_only",
+          "buy_fraction": 0.0,
+          "orders": [
+            [
+              "CUSIP.14040H105",
+              -14,
+              "125.94"
+            ],
+            [
+              "CUSIP.23355L106",
+              -55,
+              "27.87"
+            ],
+            [
+              "CUSIP.345370860",
+              -146,
+              "9.89"
+            ],
+            [
+              "CUSIP.35671D857",
+              -42,
+              "27.61"
+            ],
+            [
+              "CUSIP.37045V100",
+              -5,
+              "37.19"
+            ],
+            [
+              "CUSIP.552953101",
+              -19,
+              "32.34"
+            ],
+            [
+              "CUSIP.670346105",
+              -22,
+              "89.2"
+            ],
+            [
+              "CUSIP.67066G104",
+              -8,
+              "169.86"
+            ],
+            [
+              "CUSIP.74762E102",
+              -1,
+              "77.48"
+            ],
+            [
+              "CUSIP.876030107",
+              -50,
+              "30.59"
+            ],
+            [
+              "CUSIP.87612E106",
+              -6,
+              "187.4"
+            ]
+          ],
+          "turnover_at_limits": "12752.64",
+          "cash": {
+            "settled_cash": "83858.445845",
+            "purchase_notional_at_limits": "0",
+            "purchase_fees_at_limits": "0",
+            "required_for_purchases": "0",
+            "settled_cash_less_purchase_reserve": "83858.445845",
+            "passes": true
+          },
+          "risk": {
+            "status": "evaluated",
+            "loss_threshold": 0.1,
+            "path_count": 768,
+            "allowed_exceedance_paths": 7,
+            "max_loss_fraction": 0.05711557720477426,
+            "definite_exceedance_paths": 0,
+            "uncertain_paths": 0,
+            "exceedance_paths": 0,
+            "transition_nav_positive": true,
+            "passes": true
+          },
+          "masks": {
+            "all_fills": {
+              "fill_mask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_loss_fraction": 2.7949213922060174e-17,
+              "expected_log_delta": 0.0
+            },
+            "no_sales": {
+              "fill_mask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "max_loss_fraction": 0.05157639898626919,
+              "expected_log_delta": 0.0
+            },
+            "no_buys": {
+              "fill_mask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_loss_fraction": 2.7949213922060174e-17,
+              "expected_log_delta": 0.0
+            },
+            "no_fills": {
+              "fill_mask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "max_loss_fraction": 0.05157639898626919,
+              "expected_log_delta": 0.0
+            }
+          },
+          "nominal_score": 0.0,
+          "robust_score": 0.0,
+          "growth_passes": null,
+          "admissible": true
+        },
+        "candidates": [
+          {
+            "label": "buy_0_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.0,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_25_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.25,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_50_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.5,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_75_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.75,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_100_pct",
+            "action": "sell_only",
+            "buy_fraction": 1.0,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "hold",
+            "action": "hold",
+            "buy_fraction": 0.0,
+            "orders": [],
+            "turnover_at_limits": "0",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05157639898626919,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          }
+        ]
+      },
+      "evaluation_of_fixed_action": {
+        "label": "buy_0_pct",
+        "action": "sell_only",
+        "buy_fraction": 0.0,
+        "orders": [
+          [
+            "CUSIP.14040H105",
+            -14,
+            "125.94"
+          ],
+          [
+            "CUSIP.23355L106",
+            -55,
+            "27.87"
+          ],
+          [
+            "CUSIP.345370860",
+            -146,
+            "9.89"
+          ],
+          [
+            "CUSIP.35671D857",
+            -42,
+            "27.61"
+          ],
+          [
+            "CUSIP.37045V100",
+            -5,
+            "37.19"
+          ],
+          [
+            "CUSIP.552953101",
+            -19,
+            "32.34"
+          ],
+          [
+            "CUSIP.670346105",
+            -22,
+            "89.2"
+          ],
+          [
+            "CUSIP.67066G104",
+            -8,
+            "169.86"
+          ],
+          [
+            "CUSIP.74762E102",
+            -1,
+            "77.48"
+          ],
+          [
+            "CUSIP.876030107",
+            -50,
+            "30.59"
+          ],
+          [
+            "CUSIP.87612E106",
+            -6,
+            "187.4"
+          ]
+        ],
+        "turnover_at_limits": "12752.64",
+        "cash": {
+          "settled_cash": "83858.445845",
+          "purchase_notional_at_limits": "0",
+          "purchase_fees_at_limits": "0",
+          "required_for_purchases": "0",
+          "settled_cash_less_purchase_reserve": "83858.445845",
+          "passes": true
+        },
+        "risk": {
+          "status": "evaluated",
+          "loss_threshold": 0.1,
+          "path_count": 4096,
+          "allowed_exceedance_paths": 40,
+          "max_loss_fraction": 0.06776464890086221,
+          "definite_exceedance_paths": 0,
+          "uncertain_paths": 0,
+          "exceedance_paths": 0,
+          "transition_nav_positive": true,
+          "passes": true
+        },
+        "masks": {
+          "all_fills": {
+            "fill_mask": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "max_loss_fraction": 5.589842784412035e-17,
+            "expected_log_delta": 0.0
+          },
+          "no_sales": {
+            "fill_mask": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "max_loss_fraction": 0.06559824431022444,
+            "expected_log_delta": 0.0
+          },
+          "no_buys": {
+            "fill_mask": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "max_loss_fraction": 5.589842784412035e-17,
+            "expected_log_delta": 0.0
+          },
+          "no_fills": {
+            "fill_mask": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "max_loss_fraction": 0.06559824431022444,
+            "expected_log_delta": 0.0
+          }
+        },
+        "nominal_score": 0.0,
+        "robust_score": 0.0,
+        "growth_passes": null,
+        "admissible": true
+      }
+    },
+    {
+      "id": "pair_13",
+      "signal": "2021-08-31",
+      "branch": "pair_13",
+      "known_unsold_excess": true,
+      "missing_return_support": [
+        "CUSIP.67066G104"
+      ],
+      "risk_basis": "upper_bound_over_missing_nonnegative_payoffs",
+      "sample_counts": {
+        "design": 768,
+        "evaluation": 4096
+      },
+      "design": {
+        "status": "selected",
+        "reason": "sell_only_fallback",
+        "known_unsold_excess": true,
+        "selected": {
+          "label": "buy_0_pct",
+          "action": "sell_only",
+          "buy_fraction": 0.0,
+          "orders": [
+            [
+              "CUSIP.14040H105",
+              -14,
+              "125.94"
+            ],
+            [
+              "CUSIP.23355L106",
+              -55,
+              "27.87"
+            ],
+            [
+              "CUSIP.345370860",
+              -146,
+              "9.89"
+            ],
+            [
+              "CUSIP.35671D857",
+              -42,
+              "27.61"
+            ],
+            [
+              "CUSIP.37045V100",
+              -5,
+              "37.19"
+            ],
+            [
+              "CUSIP.552953101",
+              -19,
+              "32.34"
+            ],
+            [
+              "CUSIP.670346105",
+              -22,
+              "89.2"
+            ],
+            [
+              "CUSIP.67066G104",
+              -8,
+              "169.86"
+            ],
+            [
+              "CUSIP.74762E102",
+              -1,
+              "77.48"
+            ],
+            [
+              "CUSIP.876030107",
+              -50,
+              "30.59"
+            ],
+            [
+              "CUSIP.87612E106",
+              -6,
+              "187.4"
+            ]
+          ],
+          "turnover_at_limits": "12752.64",
+          "cash": {
+            "settled_cash": "83858.445845",
+            "purchase_notional_at_limits": "0",
+            "purchase_fees_at_limits": "0",
+            "required_for_purchases": "0",
+            "settled_cash_less_purchase_reserve": "83858.445845",
+            "passes": true
+          },
+          "risk": {
+            "status": "evaluated",
+            "loss_threshold": 0.1,
+            "path_count": 768,
+            "allowed_exceedance_paths": 7,
+            "max_loss_fraction": 0.05711557720477426,
+            "definite_exceedance_paths": 0,
+            "uncertain_paths": 0,
+            "exceedance_paths": 0,
+            "transition_nav_positive": true,
+            "passes": true
+          },
+          "masks": {
+            "all_fills": {
+              "fill_mask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_loss_fraction": 2.7949213922060174e-17,
+              "expected_log_delta": 0.0
+            },
+            "no_sales": {
+              "fill_mask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "max_loss_fraction": 0.05157639898626919,
+              "expected_log_delta": 0.0
+            },
+            "no_buys": {
+              "fill_mask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "max_loss_fraction": 2.7949213922060174e-17,
+              "expected_log_delta": 0.0
+            },
+            "no_fills": {
+              "fill_mask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "max_loss_fraction": 0.05157639898626919,
+              "expected_log_delta": 0.0
+            }
+          },
+          "nominal_score": 0.0,
+          "robust_score": 0.0,
+          "growth_passes": null,
+          "admissible": true
+        },
+        "candidates": [
+          {
+            "label": "buy_0_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.0,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_25_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.25,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_50_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.5,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_75_pct",
+            "action": "sell_only",
+            "buy_fraction": 0.75,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "buy_100_pct",
+            "action": "sell_only",
+            "buy_fraction": 1.0,
+            "orders": [
+              [
+                "CUSIP.14040H105",
+                -14,
+                "125.94"
+              ],
+              [
+                "CUSIP.23355L106",
+                -55,
+                "27.87"
+              ],
+              [
+                "CUSIP.345370860",
+                -146,
+                "9.89"
+              ],
+              [
+                "CUSIP.35671D857",
+                -42,
+                "27.61"
+              ],
+              [
+                "CUSIP.37045V100",
+                -5,
+                "37.19"
+              ],
+              [
+                "CUSIP.552953101",
+                -19,
+                "32.34"
+              ],
+              [
+                "CUSIP.670346105",
+                -22,
+                "89.2"
+              ],
+              [
+                "CUSIP.67066G104",
+                -8,
+                "169.86"
+              ],
+              [
+                "CUSIP.74762E102",
+                -1,
+                "77.48"
+              ],
+              [
+                "CUSIP.876030107",
+                -50,
+                "30.59"
+              ],
+              [
+                "CUSIP.87612E106",
+                -6,
+                "187.4"
+              ]
+            ],
+            "turnover_at_limits": "12752.64",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05711557720477426,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "max_loss_fraction": 2.7949213922060174e-17,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          },
+          {
+            "label": "hold",
+            "action": "hold",
+            "buy_fraction": 0.0,
+            "orders": [],
+            "turnover_at_limits": "0",
+            "cash": {
+              "settled_cash": "83858.445845",
+              "purchase_notional_at_limits": "0",
+              "purchase_fees_at_limits": "0",
+              "required_for_purchases": "0",
+              "settled_cash_less_purchase_reserve": "83858.445845",
+              "passes": true
+            },
+            "risk": {
+              "status": "evaluated",
+              "loss_threshold": 0.1,
+              "path_count": 768,
+              "allowed_exceedance_paths": 7,
+              "max_loss_fraction": 0.05157639898626919,
+              "definite_exceedance_paths": 0,
+              "uncertain_paths": 0,
+              "exceedance_paths": 0,
+              "transition_nav_positive": true,
+              "passes": true
+            },
+            "masks": {
+              "all_fills": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_sales": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_buys": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              },
+              "no_fills": {
+                "fill_mask": [],
+                "max_loss_fraction": 0.05157639898626919,
+                "expected_log_delta": 0.0
+              }
+            },
+            "nominal_score": 0.0,
+            "robust_score": 0.0,
+            "growth_passes": null,
+            "admissible": true
+          }
+        ]
+      },
+      "evaluation_of_fixed_action": {
+        "label": "buy_0_pct",
+        "action": "sell_only",
+        "buy_fraction": 0.0,
+        "orders": [
+          [
+            "CUSIP.14040H105",
+            -14,
+            "125.94"
+          ],
+          [
+            "CUSIP.23355L106",
+            -55,
+            "27.87"
+          ],
+          [
+            "CUSIP.345370860",
+            -146,
+            "9.89"
+          ],
+          [
+            "CUSIP.35671D857",
+            -42,
+            "27.61"
+          ],
+          [
+            "CUSIP.37045V100",
+            -5,
+            "37.19"
+          ],
+          [
+            "CUSIP.552953101",
+            -19,
+            "32.34"
+          ],
+          [
+            "CUSIP.670346105",
+            -22,
+            "89.2"
+          ],
+          [
+            "CUSIP.67066G104",
+            -8,
+            "169.86"
+          ],
+          [
+            "CUSIP.74762E102",
+            -1,
+            "77.48"
+          ],
+          [
+            "CUSIP.876030107",
+            -50,
+            "30.59"
+          ],
+          [
+            "CUSIP.87612E106",
+            -6,
+            "187.4"
+          ]
+        ],
+        "turnover_at_limits": "12752.64",
+        "cash": {
+          "settled_cash": "83858.445845",
+          "purchase_notional_at_limits": "0",
+          "purchase_fees_at_limits": "0",
+          "required_for_purchases": "0",
+          "settled_cash_less_purchase_reserve": "83858.445845",
+          "passes": true
+        },
+        "risk": {
+          "status": "evaluated",
+          "loss_threshold": 0.1,
+          "path_count": 4096,
+          "allowed_exceedance_paths": 40,
+          "max_loss_fraction": 0.06776464890086221,
+          "definite_exceedance_paths": 0,
+          "uncertain_paths": 0,
+          "exceedance_paths": 0,
+          "transition_nav_positive": true,
+          "passes": true
+        },
+        "masks": {
+          "all_fills": {
+            "fill_mask": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "max_loss_fraction": 5.589842784412035e-17,
+            "expected_log_delta": 0.0
+          },
+          "no_sales": {
+            "fill_mask": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "max_loss_fraction": 0.06559824431022444,
+            "expected_log_delta": 0.0
+          },
+          "no_buys": {
+            "fill_mask": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "max_loss_fraction": 5.589842784412035e-17,
+            "expected_log_delta": 0.0
+          },
+          "no_fills": {
+            "fill_mask": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "max_loss_fraction": 0.06559824431022444,
+            "expected_log_delta": 0.0
+          }
+        },
+        "nominal_score": 0.0,
+        "robust_score": 0.0,
+        "growth_passes": null,
+        "admissible": true
+      }
+    }
+  ]
+}
