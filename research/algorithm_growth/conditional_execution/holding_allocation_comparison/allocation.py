@@ -157,7 +157,7 @@ def _candidate(covariance, initial, caps, marks, lot_caps, target, names):
     }
 
 
-def allocate(covariance, names, marks, original_lots, baseline_lots):
+def allocate(covariance, names, marks, original_lots, baseline_lots, *, compare_shrinkage=True):
     """Сравнить два распределения по выборочной ковариации и ее сжатию к диагонали.
 
     Ковариация берется с настройки. Все входные векторы и выходные лоты
@@ -189,14 +189,14 @@ def allocate(covariance, names, marks, original_lots, baseline_lots):
     caps = np.array([float(min(1, quantity * mark / target))
                      for quantity, mark in zip(lot_caps, marks, strict=True)])
     initial = np.array([float(value / target) for value in baseline_marked])
-    shrunk = (covariance + np.diag(np.diag(covariance))) / 2
     with threadpool_limits(limits=1, user_api="blas"):
-        sample = _candidate(covariance, initial, caps, marks, lot_caps, target, names)
-        stabilized = _candidate(shrunk, initial, caps, marks, lot_caps, target, names)
+        solutions = {"sample_covariance": _candidate(covariance, initial, caps, marks, lot_caps, target, names)}
+        if compare_shrinkage:
+            shrunk = (covariance + np.diag(np.diag(covariance))) / 2
+            solutions["shrunk_covariance"] = _candidate(shrunk, initial, caps, marks, lot_caps, target, names)
     return {
         "target_marked_notional": str(target),
         "maximum_name_marked_exposure": str(maximum),
         "lot_caps": dict(zip(names, lot_caps, strict=True)),
-        "sample_covariance": sample,
-        "shrunk_covariance": stabilized,
+        **solutions,
     }
