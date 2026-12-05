@@ -29,3 +29,5 @@ python -B -m research.algorithm_growth.conditional_execution.holding_allocation_
 SHA256 выбранных целых лотов `d82044ce6acc5a2103b2fb4dcaedd3439583a6b2740493e57643277e6dca170a`
 
 SHA256 результата `ffb6ca4bab679dbc14e7b6c29591486ca06f14f6f0466a4d7c60d4e3b1c9a159`
+
+[Чистый повтор трех состояний из опубликованных входов](OFFLINE_REPLAY.md)
