@@ -51,9 +51,11 @@ P19a завершил три ветки на двух последователь
 
 В P22 и переносе P23 точный поиск изменил первый пакет, а на вторых сигналах при точных групповых бюджетах осталось по одному вектору на группу. Повторный и разовый поиск дали одинаковые книги. Разрыв до штатной книги составил −12,939864 USD и −17,554657 USD. Оба учета повторены независимо [P22](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_replay/README.md), [P23](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/README.md)
 
-Для P22 исходные исполнения и знаки контрастов сохраняются в совместном ценовом диапазоне до 32,5027 б.п. Следующий опыт проверяет, помогает ли на втором сигнале ограниченный перевод между группами при сохранении полного бюджета, потолков, кассы и риска [Точность цен P24](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_price_sensitivity/README.md)
+Для P22 исходные исполнения и знаки контрастов сохраняются в совместном ценовом диапазоне до 32,5027 б.п. [Точность цен P24](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_price_sensitivity/README.md)
 
 В P25 при точном общем номинале 362,52 USD существует только один отличный вектор. Он требует перенести 34,81 USD между группами и ухудшает проектный рост во всех трех проверках. Следующий шаг - проверить малый недобор полного номинала и сравнивать составы только при одинаковой фактической сумме покупок [P25](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_group_slack/README.md)
+
+На свежих путях фиксированных условных законов P26 первые пакеты дали +1,205 и +1,605 б.п. у полного исполнения и меньший ES99. Результат относится к удержанию на 252 сессии. Перед переносом вывода проверяем короткий горизонт до следующего сигнала и разлагаем этапы денежной разности [P26](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/fresh_growth_validation/README.md)
 
 ### Первый опыт новой политики
 
