@@ -59,7 +59,9 @@ P19a завершил три ветки на двух последователь
 
 В P29 оба равнобюджетных пакета прошли проверку риска и дали разные позиции. Разность NAV на самом закрытии сделки −0,000237 USD целиком состоит из комиссии. Следующий сравнимый результат - удержание этих трех книг до следующего сигнала без новых заявок [P29](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/matched_budget_replay/README.md)
 
-Исходный прогон удержания P31 совпал в независимом учете до 07.04. На 08.04 остановилось уже подтвержденное дивидендное право с суммой и датой выплаты в ленте. Дальше нужно признать его исходный статус в номинальном учете [Исходная остановка P31](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/hold_matched_positions/README.md)
+После признания уже подтвержденного статуса права AT&T повтор P31a завершил все 20 сессий удержания до 30.04. Кандидат дал +4,454763 USD к ближайшему контролю того же номинала и −2,115108 USD к прежней заявке. Независимо сверены три книги и весь апрельский префикс. Цены, суммы и даты источника сохранены [Исходная остановка P31](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/hold_matched_positions/README.md), [завершенный повтор P31a](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/supported_cash_hold/README.md)
+
+Все пять проектных равнобюджетных пар на 31.03 дают один и тот же вектор разностей лотов. В P32 худшая общая отмена снижает условное ожидание с +0,233327 до −0,384001 USD у каждой пары. На 28.05 сравнимых пар нет. Проверяем, есть ли устойчивая пара среди вариантов, ранее отсеянных только годовым требованием роста [P32](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/fill_robust_candidate/README.md)
 
 ### Первый опыт новой политики
 
