@@ -65,14 +65,18 @@ def check_pretrade(replay, day):
         assert {name: F(q) for name, q in decision["signal_positions"].items()} == {
             name: F(q) for name, q in point["positions"].items()
         }
-    marks_a, marks_b = (book["decisions"][day]["signal_marks_usd"] for book in (left, right))
+    marks_a, marks_b = (
+        book["decisions"][day]["signal_marks_usd"] for book in (left, right)
+    )
     assert all(F(marks_a[name]) == F(marks_b[name]) for name in a["positions"])
     return {"same_nav_and_cash_components": True, "same_positions": True}
 
 
 def order_key(row):
     if row["status"] == "filled":
-        assert F(row["fee_usd"]) == abs(F(row["lots"])) * F(row["modeled_close_usd"]) * FEE
+        assert (
+            F(row["fee_usd"]) == abs(F(row["lots"])) * F(row["modeled_close_usd"]) * FEE
+        )
     return (
         row["security_id"],
         F(row["lots"]),
