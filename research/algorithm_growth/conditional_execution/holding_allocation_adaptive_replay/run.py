@@ -40,6 +40,7 @@ ROOT = HERE.parents[3]
 ANNUAL = cash_prefix.annual
 GATE = cash_prefix.GATE
 PROTOCOL_SHA256 = "78615936164d2b9f1a34d76c1bc07f9c2c938fc7e3410b7fce9d911c2c2e02ee"
+DVN_CASH_SHA256 = "b2d2019aaff4f20ce564f525202af8cbc4816a0fec959ec94c89097ea6b2bbe4"
 CASH_FIELDS = (
     "settled_cash_usd",
     "unsettled_sales_usd",
@@ -253,7 +254,91 @@ def compare_requests(left, right, day):
     ]
 
 
-def run():
+def load_dvn_cash():
+    correction = second.checked_json(HERE / "dvn_cash.json", DVN_CASH_SHA256)
+    assert correction["protocol_sha256"] == PROTOCOL_SHA256
+    blocked = second.checked_json(
+        HERE / "result.json", correction["blocked_result_sha256"]
+    )
+    assert blocked["status"] == "blocked_ledger"
+    event = correction["event"]
+    assert set(blocked["stops"]) == set(blocked["books"])
+    assert all(
+        row["day"] == event["ex_date"]
+        and row["key"] == event["security_id"]
+        and row["reason"] == correction["source_row"]["prior_status"]
+        for row in blocked["stops"].values()
+    )
+    return correction, blocked
+
+
+def correct_dvn_cash(tape, correction):
+    marks, events, *rest = tape
+    event = correction["event"]
+    old = correction["source_row"]
+    day, key = date.fromisoformat(event["ex_date"]), event["security_id"]
+    action = events[day][key]
+    assert action.event_type == "dividends" and action.split_ratio == 1
+    assert (action.source_symbol, action.v1_security_id) == (
+        event["ticker"],
+        event["issuer_id"],
+    )
+    assert action.event_status == old["prior_status"]
+    assert bool(action.cash_failure) == old["cash_failure_before"]
+    assert bool(action.basis_failure) == old["basis_failure_before"]
+    assert D(str(action.cash_usd)) == D(old["prior_placeholder_usd"]) and pd.isna(
+        action.payable_on
+    )
+    assert not action.event_evidence and not action.cash_source_grade
+    rows = pd.read_parquet(
+        Path.cwd() / "research/data_foundation/s04/development_path_events.parquet",
+        columns=["security_id", "date"],
+        filters=[("security_id", "=", key)],
+    )
+    assert rows.date.eq(pd.Timestamp(day)).sum() == old["source_rows_on_ex_date"]
+    cash = D(event["cash_per_share_usd"])
+    assert cash == D(event["fixed_cash_per_share_usd"]) + D(
+        event["variable_cash_per_share_usd"]
+    )
+    assert (
+        day
+        < date.fromisoformat(event["record_date"])
+        <= date.fromisoformat(event["payable_on"])
+    )
+    updated = action._replace(
+        cash_failure=False,
+        cash_usd=float(cash),
+        payable_on=pd.Timestamp(event["payable_on"]),
+        event_status="verified_cash_issuer_2021",
+        event_evidence=correction["sources"]["issuer_variable"],
+        cash_source_grade="issuer_primary",
+    )
+    return (marks, {**events, day: {**events[day], key: updated}}, *rest)
+
+
+def verify_prefix_before_amendment(books, correction, blocked):
+    day = date.fromisoformat(correction["event"]["ex_date"])
+    checks = {}
+    for arm, book in books.items():
+        before = blocked["books"][arm]
+        daily = [row for row in book["daily"] if row["date"] < day]
+        fills = [row for row in book["fills"] if row[0] < day]
+        assert settlement.plain(daily) == before["daily"]
+        assert settlement.plain(fills) == before["fills"]
+        for key in before["decisions"]:
+            assert settlement.plain(book["decisions"][key]) == before["decisions"][key]
+            assert settlement.plain(book["execution"][key]) == before["execution"][key]
+        for key, point in before["checkpoints"].items():
+            assert settlement.plain(book["checkpoints"][key]) == point
+        checks[arm] = {
+            "daily_marks": len(daily),
+            "fills": len(fills),
+            "batches": len(before["decisions"]),
+        }
+    return checks
+
+
+def run(dvn_cash=False):
     protocol, accepted, pairs = load_protocol()
     first, next_signal = pairs
     end = pairs[next_signal]
@@ -278,6 +363,9 @@ def run():
             design_seed,
             evaluation_seed,
         ) = inputs(protocol, accepted, pairs)
+        if dvn_cash:
+            correction, blocked = load_dvn_cash()
+            tape = correct_dvn_cash(tape, correction)
         seed_to_day = {seed: day for day, seed in evaluation_seed.items()}
         native_choose = ANNUAL.bounded_orders(profile, config, seed_to_day, cap, grid)
         retries, scenarios, books, cash_receipts = [], {}, {}, {}
@@ -418,6 +506,11 @@ def run():
                 arm: values[1] for arm, values in cash_receipts.items()
             },
         }
+        if dvn_cash:
+            result["cash_amendment_sha256"] = DVN_CASH_SHA256
+            result["prefix_before_amendment"] = verify_prefix_before_amendment(
+                books, correction, blocked
+            )
         stops = {
             arm: book["engine"]["unknown"]
             for arm, book in books.items()
@@ -513,14 +606,22 @@ def main():
     parser.add_argument(
         "--check", action="store_true", help="Сверить замороженный результат побайтно"
     )
+    parser.add_argument(
+        "--dvn-cash",
+        action="store_true",
+        help="Повторить с подтвержденным правом Devon",
+    )
     args = parser.parse_args()
     body = (
         json.dumps(
-            settlement.plain(run()), ensure_ascii=False, indent=2, allow_nan=False
+            settlement.plain(run(args.dvn_cash)),
+            ensure_ascii=False,
+            indent=2,
+            allow_nan=False,
         )
         + "\n"
     )
-    path = HERE / "result.json"
+    path = HERE / ("result_dvn.json" if args.dvn_cash else "result.json")
     if args.check:
         assert path.read_bytes() == body.encode()
     else:
