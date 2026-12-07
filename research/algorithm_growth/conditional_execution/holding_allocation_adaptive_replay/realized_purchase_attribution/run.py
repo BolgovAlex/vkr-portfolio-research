@@ -13,7 +13,7 @@ from .. import run as p19
 from ..hold_matched_positions import run as p31
 
 HERE = Path(__file__).resolve().parent
-PROTOCOL_SHA256 = "322333301f4cc818299eecfdb590dab4dfa88b99e186029edb5d6fbe1af240b2"
+PROTOCOL_SHA256 = "4e67310fbb7574407da716eddb0b8344b3d74177d11bc91678a52131b027001a"
 BRANCHES = ("candidate", "matched_control")
 SIGNAL = "2021-03-31"
 FEE = F(3, 10000)
@@ -34,6 +34,12 @@ def verify_inputs(*, require_implementation):
         p19.settlement.checked_bytes(HERE.parent / name, digest)
     p19.settlement.checked_bytes(
         Path(getfile(p31)), protocol["inputs_sha256"]["hold_matched_positions/run.py"]
+    )
+    p19.settlement.checked_bytes(
+        Path(getfile(p18)).resolve(),
+        protocol["inputs_sha256"][
+            "../holding_allocation_group_budget_cash_price_sensitivity/run.py"
+        ],
     )
     for directory in ("supported_cash_hold", "short_horizon_replay"):
         independent = p19.second.checked_json(
