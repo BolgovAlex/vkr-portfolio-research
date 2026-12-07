@@ -55,7 +55,7 @@ P19a завершил три ветки на двух последователь
 
 В P25 при точном общем номинале 362,52 USD существует только один отличный вектор. Он требует перенести 34,81 USD между группами и ухудшает проектный рост во всех трех проверках. В P27 малый недобор номинала дал пять проектных альтернатив на 31.03 при одинаковой сумме кандидата и ближайшего контроля. На 28.05 ни у одного номинала не оказалось двух составов. Для найденной мартовской пары проверяем риск и условное денежное исполнение [P25](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_group_slack/README.md), [P27](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/marked_budget_frontier/README.md)
 
-На свежих путях фиксированных условных законов P26 первые пакеты дали +1,205 и +1,605 б.п. у полного исполнения и меньший ES99. Результат относится к удержанию на 252 сессии. Перед переносом вывода проверяем короткий горизонт до следующего сигнала и разлагаем этапы денежной разности [P26](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/fresh_growth_validation/README.md)
+На свежих путях условных законов P26 преимущество первых пакетов составило +1,205 и +1,605 б.п. за 252 сессии. На сопоставимых коротких горизонтах до следующего сигнала в P28 средние разрывы +0,036 и +0,048 б.п., а в архивных книгах отставание уже составляло 11,26 и 10,90 USD. Для столь малой условной выгоды проверяем устойчивость к общим отменам по именам [P26](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/fresh_growth_validation/README.md), [P28](research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/holding_horizon_bridge/README.md)
 
 ### Первый опыт новой политики
 
