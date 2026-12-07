@@ -14,6 +14,5 @@
 stage=research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.hold_matched_positions
 "$PYTHON" -B -m "$stage.run" --preflight
 "$PYTHON" -B -m "$stage.run" --check
-"$PYTHON" -B -m "$stage.verify_independent" --check \
-  --result-sha256 8fcb30834f320f4dc07d04095b651e5c5a26592caef05006a452e13e91676dee
+"$PYTHON" -B -m "$stage.verify_independent" --check
 ```
