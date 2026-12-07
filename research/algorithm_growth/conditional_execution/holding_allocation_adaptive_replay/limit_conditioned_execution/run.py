@@ -317,7 +317,10 @@ def evaluate(source, history, vectors, horizon, sample, previous):
         per_path = refused[:, selected].mean(axis=1)
         exact_rate = float((1 - exact["fill_probability_by_name"])[selected].mean())
         rates[side] = {
-            "modeled_mean_canceled_name_share": mc_compare(per_path, exact_rate),
+            "modeled_mean_canceled_name_share": {
+                key.replace("_usd", "_fraction"): value
+                for key, value in mc_compare(per_path, exact_rate).items()
+            },
             "all_orders_reserved_usd": vectors["reserves_usd"][side],
             "maximum_simulated_spend_usd": max_paid[side],
             "cash_overdraft_paths": 0,
