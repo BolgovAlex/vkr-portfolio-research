@@ -15,6 +15,13 @@ python -B -m research.mop_dynamic_policy.joint_rank_pilot.verify --check
 python -B -m research.mop_dynamic_policy.nominal_forecast_tape.verify --check
 ```
 
+[Калибровка q05](quantile_calibration/README.md) использует опубликованные исторические прогнозы S05. Выгрузка воспроизводится без доступа к резерву
+
+```sh
+python -B -m research.mop_dynamic_policy.quantile_ml.verify --check --predictions forecasts_m.csv
+python -B -m research.mop_dynamic_policy.quantile_calibration.verify --predictions forecasts_m.csv --check
+```
+
 [Ранги для счета 2020](monthly_rank_tape/README.md) и модели сохранены в Git. Чтобы пересобрать ранги из сырых цен, нужен исходный ZIP с указанными SHA-256. Воспроизведение запускается тем же Python с сохраненным ZIP
 
 ```sh
