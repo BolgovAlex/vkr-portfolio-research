@@ -1,10 +1,10 @@
 # Работа с проектом с другого устройства
 
-По результатам, состоянию и следующей задаче начни с [README](README.md) и [ближайшего цикла](ROADMAP.md#ближайший-цикл). Данные и код текущих расчетов распределены между закрытым Git, двумя архивами в GitHub Release и личной копией зафиксированного широкого снимка.
+По результатам, состоянию и следующей задаче начни с [README](README.md) и [ближайшего цикла](ROADMAP.md#ближайший-цикл). Данные и код текущих расчетов распределены между публичным репозиторием, архивами в GitHub Release и личной копией зафиксированного широкого снимка.
 
 ## Получить рабочую копию
 
-Войди в свой GitHub и клонируй закрытый репозиторий через свою среду разработки или GitHub Desktop. Для командной строки:
+Клонируй репозиторий через свою среду разработки или GitHub Desktop. Для командной строки:
 
 ```sh
 git clone -c core.longpaths=true https://github.com/BolgovAlex/vkr-portfolio-research.git
@@ -13,7 +13,23 @@ cd vkr-portfolio-research
 
 Параметр `core.longpaths` нужен для длинных имен исходных пакетов на Windows. Обычная загрузка ZIP из GitHub годится для чтения, но для совместной разработки с разных устройств удобнее клон с историей Git.
 
-Если работаешь в облачной среде, подключи к ней этот закрытый репозиторий. Нужны Git и Python; старые пути `C:\Users\bolgo\...` из исходных отчетов не являются обязательными рабочими путями на новом устройстве. Платные облачные сервисы для проекта не включались.
+Если работаешь в облачной среде, подключи к ней этот репозиторий. Нужны Git и Python; старые пути `C:\Users\bolgo\...` из исходных отчетов не являются обязательными рабочими путями на новом устройстве. Платные облачные сервисы для проекта не включались.
+
+## Первый повтор цикла МОП
+
+Из корня клона установи DuckDB версии, указанной в [инструкции префлайта](research/mop_dynamic_policy/panel_preflight/README.md), затем запусти проверку панели признаков и меток. Входы префлайта уже есть в Git
+
+```sh
+python -B research/mop_dynamic_policy/panel_preflight/verify.py --check
+```
+
+Для двух базовых прогнозов установи версии библиотек из [инструкции расчета](research/mop_dynamic_policy/forecast_benchmark/README.md) и запусти проверку на тех же входах
+
+```sh
+python -B research/mop_dynamic_policy/forecast_benchmark/verify.py --check
+```
+
+[Постановка](research/mop_dynamic_policy/README.md) и [протокол прогноза](research/mop_dynamic_policy/forecast_benchmark/PROTOCOL.md) описывают задачу и правила проверки
 
 ## Текущие расчеты S02-S09
 
@@ -34,7 +50,7 @@ $python = ".venv/Scripts/python.exe"
 
 | Где взять | Что скачать | Что восстанавливается |
 | --- | --- | --- |
-| [Закрытый GitHub Release](https://github.com/BolgovAlex/vkr-portfolio-research/releases/tag/repro-data-2026-11-22) | `VKR_S02_admission_20261122.zip` и `VKR_US_public_input_snapshots_20261122.zip` | Датированный допуск S02 и исходные снимки iShares, State Street, FRED, FINRA и NYSE |
+| [GitHub Release](https://github.com/BolgovAlex/vkr-portfolio-research/releases/tag/repro-data-2026-11-22) | `VKR_S02_admission_20261122.zip` и `VKR_US_public_input_snapshots_20261122.zip` | Датированный допуск S02 и исходные снимки iShares, State Street, FRED, FINRA и NYSE |
 | [Личный Google Диск](https://drive.google.com/drive/folders/1TE7JBQWZHRkbJdD5qbUD6uqM27wVoEH0) | Три файла `VKR_personal_wide_1990_2026.zip.part01` … `.part03` по отдельности | Точная версия 235 889 476 байт цен Johnbrick и три сопровождающих файла. Доступ через личный аккаунт владельца |
 
 Восстановление проверяет SHA-256 архивов и частей. Три части берутся в заданном порядке. Файлы с отличающимися байтами защищены от перезаписи. [Реестр загрузок и хешей](research/portable_inputs.json).

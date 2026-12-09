@@ -1,0 +1,132 @@
+{
+  "inputs": {
+    "features": {
+      "path": "research/s03_feature_release/development_features.parquet",
+      "sha256": "f5dd6b7a54cd9a19d5a898c0f2cd4a5988a8d988433350893c3cae549947ed67",
+      "rows": 64386,
+      "distinct_keys": 64386,
+      "null_keys": 0
+    },
+    "labels": {
+      "path": "research/s03_feature_release/development_labels.parquet",
+      "sha256": "856de6a06b8754e8c4c2fe4fbabde91840867d9b7b61a83adcc00d71d8e97d9e",
+      "rows": 64386,
+      "distinct_keys": 64386,
+      "null_keys": 0
+    }
+  },
+  "market_features": [
+    "momentum_21",
+    "volatility_21_annualized",
+    "relative_volume_20",
+    "atr_14_pct"
+  ],
+  "fundamental_feature": "reported_operating_cashflow_total_to_assets_end",
+  "summary": {
+    "paired_rows": 64386,
+    "dates": 264,
+    "issues": 835,
+    "observed_labels": 63447,
+    "censored_labels": 418,
+    "other_unknown_labels": 521,
+    "status_value_mismatches": 0,
+    "invalid_observed_label_dates": 0
+  },
+  "label_statuses": [
+    {
+      "status": "dated_conflict_public_by_assumed_cutoff",
+      "rows": 39
+    },
+    {
+      "status": "flagged_nontrade",
+      "rows": 8
+    },
+    {
+      "status": "invalid_quote_or_source",
+      "rows": 167
+    },
+    {
+      "status": "known_conflicting_13f_identity_at_horizon",
+      "rows": 2
+    },
+    {
+      "status": "missing_endpoint_quote",
+      "rows": 120
+    },
+    {
+      "status": "missing_interior_quote",
+      "rows": 1
+    },
+    {
+      "status": "missing_or_invalid_path_close",
+      "rows": 162
+    },
+    {
+      "status": "observed_archive_proxy",
+      "rows": 7119
+    },
+    {
+      "status": "observed_saved_snapshot_proxy",
+      "rows": 56328
+    },
+    {
+      "status": "primary_terminal_rights_unvalued",
+      "rows": 6
+    },
+    {
+      "status": "quarantine_issue_boundary",
+      "rows": 16
+    },
+    {
+      "status": "right_censored_development_boundary",
+      "rows": 418
+    }
+  ],
+  "development_parts": [
+    {
+      "first_date": "2000-01-01",
+      "cutoff_utc": "2014-01-01",
+      "rows": 32691,
+      "dates": 168,
+      "issues": 606,
+      "observed_labels": 32308,
+      "censored_labels": 0,
+      "labels_available_on_or_after_cutoff": 306,
+      "labels_available_before_cutoff": 32002,
+      "market_rows_before_cutoff": 26084,
+      "market_rows_on_joint_dates_before_cutoff": 26055,
+      "joint_market_cfo_rows_before_cutoff": 16308,
+      "joint_dates_before_cutoff": 156
+    },
+    {
+      "first_date": "2014-01-01",
+      "cutoff_utc": "2018-01-01",
+      "rows": 14888,
+      "dates": 48,
+      "issues": 450,
+      "observed_labels": 14809,
+      "censored_labels": 0,
+      "labels_available_on_or_after_cutoff": 309,
+      "labels_available_before_cutoff": 14500,
+      "market_rows_before_cutoff": 14361,
+      "market_rows_on_joint_dates_before_cutoff": 14361,
+      "joint_market_cfo_rows_before_cutoff": 11347,
+      "joint_dates_before_cutoff": 47
+    },
+    {
+      "first_date": "2018-01-01",
+      "cutoff_utc": "2022-01-01",
+      "rows": 16807,
+      "dates": 48,
+      "issues": 509,
+      "observed_labels": 16330,
+      "censored_labels": 418,
+      "labels_available_on_or_after_cutoff": 0,
+      "labels_available_before_cutoff": 16330,
+      "market_rows_before_cutoff": 16276,
+      "market_rows_on_joint_dates_before_cutoff": 16276,
+      "joint_market_cfo_rows_before_cutoff": 14705,
+      "joint_dates_before_cutoff": 47
+    }
+  ]
+}
