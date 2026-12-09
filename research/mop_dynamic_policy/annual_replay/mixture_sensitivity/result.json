@@ -1,0 +1,156 @@
+{
+  "input_sha256": {
+    "annual_replay/result.json": "43e129dd158b6434f1796f1a1a195393579c6545c92d8cd4245d86061782a948",
+    "nominal_backtest/result.json": "99873c97ceb3b88ba49b83c26ba9443a7ad805855af1d8bc84bc813a41ec0e9d",
+    "nominal_backtest/slippage_sensitivity/result.json": "3be95916ea29b9d03cdd0ca01e98904caa4c141be57b1c8d3a27449986fa933c",
+    "annual_replay/mixture_sensitivity/PROTOCOL.md": "ec5350c0a8042b3db3247db9a6136d04426a3700866fba517195c10b23511bf4"
+  },
+  "end": "2020-12-30",
+  "market_weights": {
+    "0": "1/9",
+    "1": "4/9",
+    "2": "4/9"
+  },
+  "outcomes": {
+    "historical_standard": {
+      "stress": [
+        "8820723021/125000",
+        "8971618179/100000",
+        "647417437/6250"
+      ],
+      "nominal": "71900631/625"
+    },
+    "boosted_standard": {
+      "stress": [
+        "36229647917/500000",
+        "19112968297/200000",
+        "105192788531/1000000"
+      ],
+      "nominal": "23773129401/200000"
+    },
+    "boosted_risk_10bp": {
+      "stress": [
+        "74879446859/1000000",
+        "9848554947/100000",
+        "1072081771/10000"
+      ],
+      "nominal": "53175419941/500000"
+    }
+  },
+  "contrasts": {
+    "forecast": {
+      "first": "boosted_standard",
+      "second": "historical_standard",
+      "nav_usd": {
+        "on_stress_paths": [
+          "946755833/500000",
+          "1169731939/200000",
+          "1605998611/1000000"
+        ],
+        "stress_mix": "3171214489/900000",
+        "nominal_path": "764927481/200000",
+        "native_mass_at_crossing": null,
+        "native_mass_crossing_range_arbitrary_stress_weights": null
+      },
+      "log_growth": {
+        "on_stress_paths": [
+          "0.0264795839147520967163704702132302126342454149398",
+          "0.0631538337297575727036990984912618053713926834393",
+          "0.0153849365978667316789437997062246799021131042774"
+        ],
+        "stress_mix": "0.0378482961361388126941046736670195726364742850895",
+        "nominal_path": "0.0327051685151652104731996647814864257316339549928",
+        "native_mass_at_crossing": null,
+        "native_mass_crossing_range_arbitrary_stress_weights": null
+      }
+    },
+    "orders": {
+      "first": "boosted_risk_10bp",
+      "second": "boosted_standard",
+      "nav_usd": {
+        "on_stress_paths": [
+          "96806041/40000",
+          "584141597/200000",
+          "2015388569/1000000"
+        ],
+        "stress_mix": "22164537241/9000000",
+        "nominal_path": "-12514807123/1000000",
+        "native_mass_at_crossing": "3166362463/19256828764",
+        "native_mass_crossing_range_arbitrary_stress_weights": [
+          "2015388569/14530195692",
+          "224669845/1187347316"
+        ]
+      },
+      "log_growth": {
+        "on_stress_paths": [
+          "0.0328544776858915337907546946763745107314779726559",
+          "0.0301048460061356559946164981220855561704375558803",
+          "0.0189777767771296759658267581039932073954340367163"
+        ],
+        "stress_mix": "0.0254649965354392068480586355089655072216627047825",
+        "nominal_path": "-0.111250399573240712986540941408587179641497089421",
+        "native_mass_at_crossing": "0.186262829646458965411004607651305654816122354544",
+        "native_mass_crossing_range_arbitrary_stress_weights": [
+          "0.145727117655945738438397535582416279867771921555",
+          "0.227990046629802548353124519643795988334703560936"
+        ]
+      }
+    }
+  },
+  "risk": {
+    "historical_standard": {
+      "10000": {
+        "stress_exceedance": "5/9",
+        "nominal_exceedance": 0,
+        "min_nominal_mass": {
+          "1/20": "91/100",
+          "1/100": "491/500"
+        }
+      },
+      "25000": {
+        "stress_exceedance": "1/9",
+        "nominal_exceedance": 0,
+        "min_nominal_mass": {
+          "1/20": "11/20",
+          "1/100": "91/100"
+        }
+      }
+    },
+    "boosted_standard": {
+      "10000": {
+        "stress_exceedance": "1/9",
+        "nominal_exceedance": 0,
+        "min_nominal_mass": {
+          "1/20": "11/20",
+          "1/100": "91/100"
+        }
+      },
+      "25000": {
+        "stress_exceedance": "1/9",
+        "nominal_exceedance": 0,
+        "min_nominal_mass": {
+          "1/20": "11/20",
+          "1/100": "91/100"
+        }
+      }
+    },
+    "boosted_risk_10bp": {
+      "10000": {
+        "stress_exceedance": "1/9",
+        "nominal_exceedance": 0,
+        "min_nominal_mass": {
+          "1/20": "11/20",
+          "1/100": "91/100"
+        }
+      },
+      "25000": {
+        "stress_exceedance": "1/9",
+        "nominal_exceedance": 0,
+        "min_nominal_mass": {
+          "1/20": "11/20",
+          "1/100": "91/100"
+        }
+      }
+    }
+  }
+}
