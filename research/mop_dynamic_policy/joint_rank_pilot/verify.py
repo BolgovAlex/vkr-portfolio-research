@@ -15,13 +15,13 @@ from threadpoolctl import threadpool_limits
 from research.mop_dynamic_policy.forecast_benchmark.verify import control_forecasts
 from research.mop_dynamic_policy.holder_bridge.verify import FEATURES, HOLDERS
 from research.mop_dynamic_policy.quantile_ml.verify import boosted_quantiles
+from research.mop_dynamic_policy.scenarios import build_scenarios
 from tools.s07.allocation import solve_allocation
 
 
 HERE = Path(__file__).resolve().parent
 WEIGHTS = HERE.parents[1] / 's09_conditional_path_2020/weights.csv'
 SIGNAL = date(2020, 6, 30)
-KNOTS = [0.0, 0.05, 0.5, 0.95, 1.0]
 
 
 def basket():
@@ -33,7 +33,7 @@ def basket():
     return names
 
 
-def aligned_inputs(names):
+def fit_holder(names, signal):
     with duckdb.connect() as connection:
         connection.read_parquet(str(FEATURES)).create_view('features')
         connection.read_parquet(str(HOLDERS)).create_view('holders')
@@ -56,18 +56,18 @@ def aligned_inputs(names):
                 SELECT DISTINCT signal FROM mature ORDER BY signal DESC LIMIT 60
             )
             SELECT * FROM mature JOIN train_dates USING (signal) ORDER BY signal, security_id
-        ''', [SIGNAL]).fetchall()
+        ''', [signal]).fetchall()
         predict = connection.execute('''
             SELECT security_id, momentum_21, volatility_21_annualized, relative_volume_20, atr_14_pct
             FROM market WHERE signal = ? AND security_id IN (SELECT unnest(?::VARCHAR[]))
             ORDER BY security_id
-        ''', [SIGNAL, names]).fetchall()
+        ''', [signal, names]).fetchall()
     if [row[0] for row in predict] != names:
         raise ValueError('Недостаточная поддержка признаков в фиксированной корзине')
     dates = np.array([row[0] for row in train], dtype='datetime64[D]')
     unique_dates, indexes, counts = np.unique(dates, return_inverse=True, return_counts=True)
     last_exit = max(row[-1] for row in train)
-    if len(unique_dates) != 60 or last_exit >= SIGNAL:
+    if len(unique_dates) != 60 or last_exit >= signal:
         raise ValueError('Нарушена зрелость 60 дат подгонки')
     if len({(row[0], row[1]) for row in train}) != len(train):
         raise ValueError('Повтор ключа в обучающей панели')
@@ -75,6 +75,21 @@ def aligned_inputs(names):
     outcomes = np.array([row[6] for row in train])
     current = np.array([row[1:] for row in predict])
     weights = len(dates) / (len(unique_dates) * counts[indexes])
+    with threadpool_limits(limits=1):
+        history = control_forecasts(dates, outcomes, x[:, 1], current[:, 1])['historical'][1]
+        ml = boosted_quantiles(x, outcomes, current, weights)
+    return {
+        'forecast': {'history': history, 'boosted_market': np.clip(np.sort(ml, axis=1), a_min=-1, a_max=None)},
+        'last_train_exit': last_exit,
+        'training_rows': len(dates),
+        'training_dates': [str(unique_dates[0]), str(unique_dates[-1])],
+        'training_observations': train,
+    }
+
+
+def aligned_inputs(names):
+    fit = fit_holder(names, SIGNAL)
+    train = fit.pop('training_observations')
     same_dates = {security_id: {} for security_id in names}
     for signal, security_id, *values in train:
         if security_id in same_dates:
@@ -84,27 +99,11 @@ def aligned_inputs(names):
         raise ValueError('Нет общих месячных исходов на фиксированной корзине')
     realized = np.array([[same_dates[security_id][day] for security_id in names] for day in joint_dates])
     ranks = (rankdata(realized, axis=0, method='average') - 0.5) / len(realized)
-    with threadpool_limits(limits=1):
-        history = control_forecasts(dates, outcomes, x[:, 1], current[:, 1])['historical'][1]
-        ml = boosted_quantiles(x, outcomes, current, weights)
-    return {
-        'forecast': {'history': history, 'boosted_market': np.clip(np.sort(ml, axis=1), a_min=-1, a_max=None)},
-        'joint_dates': joint_dates,
-        'last_train_exit': last_exit,
-        'ranks': ranks,
-        'realized': realized,
-        'training_rows': len(dates),
-        'training_dates': [str(unique_dates[0]), str(unique_dates[-1])],
-    }
+    return fit | {'joint_dates': joint_dates, 'ranks': ranks, 'realized': realized}
 
 
 def replay_forecast(ranks, quantiles, probabilities, *, left_scale):
-    scenario_columns = []
-    for u, (lower, median, upper) in zip(ranks.T, quantiles, strict=True):
-        values = [max(-1.0, lower - left_scale * (median - lower) / 6),
-                  lower, median, upper, upper + (upper - median) / 6]
-        scenario_columns.append(np.interp(u, KNOTS, values))
-    scenarios = np.column_stack(scenario_columns)
+    scenarios = build_scenarios(ranks, quantiles, left_scale=left_scale)
     result = solve_allocation('kelly', scenarios, probabilities, max_weight=0.1, max_risky_weight=0.8,
                               fee_rate=0.0003)
     if not result.success:

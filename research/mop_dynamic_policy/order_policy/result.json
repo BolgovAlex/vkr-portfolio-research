@@ -1,0 +1,128 @@
+{
+  "fixture": {
+    "selected": "half_buys",
+    "enumerated_fills": 60,
+    "packages": {
+      "base": {
+        "orders": [
+          [
+            "A",
+            -1,
+            "100"
+          ],
+          [
+            "B",
+            3,
+            "100"
+          ]
+        ],
+        "submitted_notional": "400",
+        "upper_loss_probability": "0.15",
+        "passes_risk_limit": false,
+        "expected_log_gross": "0.05587936548384776438215540111379501672140593057715",
+        "worst_terminal_nav": [
+          "877.00",
+          "871.00",
+          "900.00",
+          "1029.00"
+        ],
+        "full_fill_terminal_nav": [
+          "891.00",
+          "894.00",
+          "924.00",
+          "1101.00"
+        ]
+      },
+      "half_buys": {
+        "orders": [
+          [
+            "A",
+            -1,
+            "100"
+          ],
+          [
+            "B",
+            1,
+            "100"
+          ]
+        ],
+        "submitted_notional": "200",
+        "upper_loss_probability": "0.05",
+        "passes_risk_limit": true,
+        "expected_log_gross": "0.026040472625568453146359709991572780171958803075658",
+        "worst_terminal_nav": [
+          "919.00",
+          "893.00",
+          "900.00",
+          "1029.00"
+        ],
+        "full_fill_terminal_nav": [
+          "933.00",
+          "916.00",
+          "924.00",
+          "1053.00"
+        ]
+      },
+      "sales_only": {
+        "orders": [
+          [
+            "A",
+            -1,
+            "100"
+          ]
+        ],
+        "submitted_notional": "100",
+        "upper_loss_probability": "0",
+        "passes_risk_limit": true,
+        "expected_log_gross": "0.010418558690308251598092512689071871825763463363987",
+        "worst_terminal_nav": [
+          "940.00",
+          "904.00",
+          "900.00",
+          "1029.00"
+        ],
+        "full_fill_terminal_nav": [
+          "954.00",
+          "927.00",
+          "924.00",
+          "1029.00"
+        ]
+      },
+      "hold": {
+        "orders": [],
+        "submitted_notional": "0",
+        "upper_loss_probability": "0",
+        "passes_risk_limit": true,
+        "expected_log_gross": "0.014874708438426947013198331097965398997907360024744",
+        "worst_terminal_nav": [
+          "940.00",
+          "904.00",
+          "900.00",
+          "1040.00"
+        ],
+        "full_fill_terminal_nav": [
+          "940.00",
+          "904.00",
+          "900.00",
+          "1040.00"
+        ]
+      }
+    }
+  },
+  "other_cases": {
+    "fallback": {
+      "selected": "hold",
+      "risk_breach": true
+    },
+    "cash_rejection": {
+      "base": "insufficient_cash"
+    },
+    "holdings_rejection": {
+      "base": "insufficient_holdings"
+    },
+    "score_ties": {
+      "smaller_notional": "hold",
+      "stable_name": "a"
+    }
+  }
+}
