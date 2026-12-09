@@ -5,6 +5,7 @@ Project Hub 3.1 остается общей основой. Действующа
 ## Сначала прочитать
 
 - `ROADMAP.md` - единственный действующий порядок работ и критерии перехода. Этапы M01-M10 и компоненты S01-S12 сохраняются в контрактах. `README.md` ведет навигацию.
+- [Актуальная рукопись](research/submission/M09_MOP_MANUSCRIPT.md), [карта артефактов](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план сравнений](research/mop_dynamic_policy/EXPERIMENT_PLAN.md) задают результат и ближайший эксперимент. R33 служит источником проверенных результатов предыдущего цикла
 - `research/algorithm_hypotheses/README.md` - текущий научный вопрос, гипотезы и границы выводов. `research/acceptance_criteria.md` - требования к этапам. Параметры конкретного запуска фиксируются в его протоколе.
 - [Допуск исследовательских данных](research/acceptance_criteria.md#research-data) задает выбор цены, чувствительность и момент остановки поиска
 - Последние записи `research/journal.jsonl` и отчеты нужного этапа из ROADMAP
