@@ -38,3 +38,7 @@ python -m research.mop_dynamic_policy.annual_replay.run --check
 [Дополнительный протокол цены](PRICE_OBJECTIVE_10BP.md)
 
 [Чувствительность к весу номинального пути](mixture_sensitivity/README.md)
+
+[Серийные и разнесенные отказы](execution_stress/README.md)
+
+[Границы при произвольной связи отказов с рынком](dependence_bounds/README.md)

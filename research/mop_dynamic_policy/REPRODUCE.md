@@ -31,10 +31,21 @@ python -B -m research.mop_dynamic_policy.order_policy.verify_objective_price
 python -B -m research.mop_dynamic_policy.ledger_smoke.run --check
 python -B -m research.mop_dynamic_policy.nominal_backtest.run --check
 python -B -m research.mop_dynamic_policy.nominal_backtest.slippage_sensitivity.run --check
+python -B -m research.mop_dynamic_policy.nominal_backtest.cost_sensitivity.run --check
 python -B -m research.mop_dynamic_policy.annual_replay.run --check
+python -B -m research.mop_dynamic_policy.annual_replay.execution_stress.run --check
+python -B -m research.mop_dynamic_policy.annual_replay.mixture_sensitivity.verify --check
+python -B -m research.mop_dynamic_policy.annual_replay.dependence_bounds.verify --check
+python -B -m research.mop_dynamic_policy.annual_replay.dependence_bounds.verify_paired --check
 ```
 
 Квитанции подтверждают датированные входы, результаты внутри модели и независимый пересчет счетов. Рыночные S01 и М05 сохраняют предметные требования к цене, объему, исполнению, расчетам и правам. Частоты трех условных годовых сценариев задаются моделью, поэтому рыночная частота из них не оценивается
+
+Для диагностики пропускной способности на покрытых аукционах используется [точный ZIP Nasdaq CrossStats](nominal_backtest/cross_capacity/README.md). Эта проверка использует сохраненные заявки и не меняет состояния счетов
+
+```sh
+python -B -m research.mop_dynamic_policy.nominal_backtest.cross_capacity.run --snapshot "$NASDAQ_ARCHIVE" --check
+```
 
 ## График результатов
 
