@@ -80,6 +80,15 @@ python -B -m research.mop_dynamic_policy.transfer_replay_2021.forecast --check
 python -B -m research.mop_dynamic_policy.transfer_replay_2021.run --check
 ```
 
+[Полная история для 31.08.2021](transfer_rank_eligibility_2021/README.md) проходит через `preflight` в среде счета и через `run` в ML-среде. Затем пересчитываются [годовые прогнозы и пять счетов 2021](transfer_annual_2021/README.md), включая парный контроль прежнего выпуска выплат
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_rank_eligibility_2021.preflight --check
+python -B -m research.mop_dynamic_policy.transfer_rank_eligibility_2021.run --snapshot "$S09_ARCHIVE" --check
+python -B -m research.mop_dynamic_policy.transfer_annual_2021.forecast --check
+python -B -m research.mop_dynamic_policy.transfer_annual_2021.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
