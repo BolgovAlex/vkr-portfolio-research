@@ -155,6 +155,8 @@ python -B -m research.mop_dynamic_policy.reachable_guard_blend_equal_control_201
 python -B -m research.mop_dynamic_policy.reachable_guard_blend_equal_control_2019.run --check-stops
 python -B -m research.mop_dynamic_policy.reachable_guard_forecast_weight_interaction.run --check
 python -B -m research.mop_dynamic_policy.reachable_guard_forecast_weight_interaction.run --check-stops
+python -B -m research.mop_dynamic_policy.reachable_guard_forecast_weight_interaction_2019.run --check
+python -B -m research.mop_dynamic_policy.reachable_guard_forecast_weight_interaction_2019.run --check-stop
 python -B -m research.mop_dynamic_policy.reachable_guard_blend_sell_failure.run --check
 python -B -m research.mop_dynamic_policy.market_weight_sensitivity.run --check
 python -B -m research.mop_dynamic_policy.organon_fraction_stress_2021.run --check
