@@ -181,3 +181,9 @@ python -B -m research.mop_dynamic_policy.transfer_joint_inputs_2019.run --check
 ```sh
 python -B research/mop_dynamic_policy/annual_replay/plot.py
 ```
+
+[Лимит по предсигнальному Closing Cross](auction_lag_capacity_2021/README.md) повторяется по ZIP с 52 принятыми отчетами Nasdaq и сохраненному пакету 12 предсигнальных отчетов
+
+```sh
+python -B -m research.mop_dynamic_policy.auction_lag_capacity_2021.run --snapshot "$CROSSSTATS_SNAPSHOT" --check
+```
