@@ -146,6 +146,7 @@ python -B -m research.mop_dynamic_policy.moment_execution_information.run --chec
 python -B -m research.mop_dynamic_policy.moment_guard_replay.run --check
 python -B -m research.mop_dynamic_policy.zero_fill_obstruction.run --check
 python -B -m research.mop_dynamic_policy.reachable_guard_replay.run --check
+python -B -m research.mop_dynamic_policy.reachable_guard_forecast_pair.run --check
 python -B -m research.mop_dynamic_policy.reachable_guard_sell_failure.run --check
 ```
 
