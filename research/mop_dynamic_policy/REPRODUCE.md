@@ -28,6 +28,12 @@ python -B -m research.mop_dynamic_policy.quantile_calibration.verify --predictio
 python -B -m research.mop_dynamic_policy.monthly_rank_tape.verify --snapshot "$S09_ARCHIVE" --check
 ```
 
+[Покрытие данных 2021](transfer_inputs_2021/README.md) пересчитывается из выпуска в Git на Python 3.13.16. Проверка включает дни оценки, на которые может переноситься позиция, и контроль декабрьского счета с январскими выплатами
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_inputs_2021.run --check
+```
+
 ## Деньги и риск
 
 Среда [номинального счета](nominal_backtest/README.md#повтор), Python 3.13.16. Для годового повтора старый расчет М04 дополнительно сверяет 11 внешних файлов дивидендов. Способ восстановления из точного ZIP и список условий - в [годовом расчете](annual_replay/README.md)
@@ -52,6 +58,13 @@ python -B -m research.mop_dynamic_policy.annual_replay.dependence_bounds.verify_
 
 ```sh
 python -B -m research.mop_dynamic_policy.nominal_backtest.cross_capacity.run --snapshot "$NASDAQ_ARCHIVE" --check
+```
+
+[Сквозной расчет пропускной способности](nominal_backtest/partial_replay/README.md) пересчитывает позиции и следующие заявки после изменения исполненного объема. Независимый повтор проверяет кассу, цены и порядок нескольких заявок на один выпуск
+
+```sh
+python -B -m research.mop_dynamic_policy.nominal_backtest.cross_capacity.execution_inputs.run --snapshot "$NASDAQ_ARCHIVE" --check
+python -B -m research.mop_dynamic_policy.nominal_backtest.partial_replay.run --check
 ```
 
 ## График результатов
