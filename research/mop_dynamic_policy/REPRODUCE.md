@@ -126,6 +126,17 @@ python -B -m research.mop_dynamic_policy.transfer_inputs_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_ranks_2019.run --snapshot "$S09_ARCHIVE" --check
 ```
 
+[Исторические переходы 2019](transfer_identity_events_2019/README.md) и [годовые прогнозы](transfer_annual_2019/README.md) проверяются на Python 3.12.16. [Годовой счет](transfer_annual_2019/README.md), [36 месяцев](three_calendar_comparison/README.md), [новая сетка](refined_order_grid/README.md) и [риск новой сетки](refined_order_annual_risk/README.md) используют Python 3.13.16
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_identity_events_2019.run --snapshot "$S09_ARCHIVE" --check
+python -B -m research.mop_dynamic_policy.transfer_annual_2019.forecast --check
+python -B -m research.mop_dynamic_policy.transfer_annual_2019.run --check
+python -B -m research.mop_dynamic_policy.three_calendar_comparison.run --check
+python -B -m research.mop_dynamic_policy.refined_order_grid.run --check
+python -B -m research.mop_dynamic_policy.refined_order_annual_risk.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
