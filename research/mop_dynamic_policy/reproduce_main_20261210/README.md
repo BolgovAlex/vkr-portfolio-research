@@ -30,3 +30,10 @@ python -B -m research.mop_dynamic_policy.reproduce_main_20261210.run --dividends
 python -B -m unittest tools.s07.test_allocation
 python -B -m unittest discover -s tests -p 'test_s04*.py'
 ```
+
+В опубликованном архиве 55cc2a1 штатный `--check` [сравнения пяти стратегий](../joint_policy_regret_ordinary/README.md) подтвердил пять стратегий, три группы и три исключения. Для четырех расчетов повторены еще восемь команд, по одному `--check` с `PYTHONHASHSEED=41` и `PYTHONHASHSEED=73`. Все завершились с кодом 0. [Ревизия](https://github.com/BolgovAlex/vkr-portfolio-research/commit/55cc2a184a6930f9c62cfc1689578541865e6fc5)
+
+- [Единая лента 2019](../transfer_joint_inputs_2019/README.md)
+- [Четыре комбинации 2019](../reachable_guard_forecast_weight_interaction_2019/README.md)
+- [Годовая поправка к цене](../annual_fill_cost_projection_2021/README.md)
+- [Сравнение пяти стратегий](../joint_policy_regret_ordinary/README.md)
