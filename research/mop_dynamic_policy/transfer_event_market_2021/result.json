@@ -1,0 +1,257 @@
+{
+  "consumer_contract": "market_inputs_only_requires_entitlement_and_order_basis",
+  "frozen_joint_admission": {
+    "passed": 4029,
+    "total": 4031
+  },
+  "input_sha256": {
+    "data/release_v1/market_inputs/sessions.csv": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+    "research/algorithm_growth/round6/dte_continuity/cta_extract.json": "2c169bc6dfb401f7e8aa1f42b99030ef4f688eccd4e0e5c4418027405d5aaa22",
+    "research/algorithm_growth/round6/ip_o_distributions/cta_extract.json": "d5a49a172bb6bbcb51b4c5e1f872d6c6fc2d9f1a22806c7ea12184f96a321898",
+    "research/data_foundation/s02/price_features.parquet": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+    "research/data_foundation/s04/development_daily_paths.parquet": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+    "research/data_foundation/s04/development_path_events.parquet": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+    "research/data_foundation/sources/cta_summary_all_rows.csv.gz": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+    "research/mop_dynamic_policy/transfer_event_market_2021/evidence.json": "fff1f41b343ef42a2aca6ed8508fe306db08ea287004bd84b6ce607caee546af",
+    "research/mop_dynamic_policy/transfer_event_market_2021/run.py": "a9e16674f6e8a6137891b295c1dc920882072b034126b3d4d47c56f0142deb08",
+    "research/mop_dynamic_policy/transfer_inputs_2021/result.json": "cdc5350e31503e4ae74db3ec91ce4a26ea236c128254fcbfef7c01b3212874e6",
+    "research/s04_close_acceptance/dividend_corrections.parquet": "5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027",
+    "research/s04_close_acceptance/protocol.json": "b6064277333d4844b2fbb44c68f90ec5c887c3ecd4af610562f74159a57fc94c",
+    "research/s04_close_acceptance/status/daily_volume_matches.csv.gz": "f316ddafdbb583e61fe51a73094d5e33f929d644dfea6fc1faaf30e4ee9b1d9e",
+    "research/s04_close_acceptance/status/known_execution_halts.csv": "30b7487cad2e5d5a725108413afaa14edbe58a55293a8198820babaf28f4ed09",
+    "research/s04_close_acceptance/status/volume_luld_run.json": "72529dff3e6b36f789b4f1f337a89c3275053586004947f90e1fbe7aa8f17683",
+    "research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv": "5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12",
+    "research/s04_next/trade_dates.csv": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+    "research/stage_close/s04_causal/nominal_signal_marks.parquet": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+    "tools/data_foundation/s04_close_replay.py": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06"
+  },
+  "market_evidence_counts": {
+    "price_and_daily_volume": 2,
+    "requested": 2
+  },
+  "rows": {
+    "2021-07-01": {
+      "CUSIP.233331107": {
+        "distribution": {
+          "cash_in_lieu": {
+            "confirmed_payment_date": null,
+            "confirmed_unit_price_usd": null,
+            "method": "agent_aggregated_sale_net_of_costs_and_withholding"
+          },
+          "child_security_id": "CUSIP.23345M107",
+          "child_shares_per_parent": {
+            "denominator": 2,
+            "numerator": 1
+          },
+          "child_ticker": "DTM",
+          "effective_at_et": "2021-07-01T00:01:00-04:00",
+          "entitlement_basis": "previous_position_with_distribution_entitlement",
+          "parent_shares_after_distribution_per_parent": 1,
+          "record_at_et": "2021-06-18T17:00:00-04:00",
+          "sources": {
+            "completed_distribution_and_ratio": "https://www.sec.gov/Archives/edgar/data/1842022/000119312521205933/d136088d8k.htm",
+            "market_treatment_and_fractional_cash": "https://www.sec.gov/Archives/edgar/data/1842022/000119312521182673/d122988dex991.htm",
+            "occ_deliverable": "https://infomemo.theocc.com/infomemos?number=48915"
+          }
+        },
+        "frozen_input_status": {
+          "basis_failure": true,
+          "event_status": "unresolved_basis_distribution_or_multiple_actions",
+          "known_close_halt": false,
+          "model_settlement_date": "2021-07-07",
+          "nominal_close_candidate_usd": null,
+          "positive_day_trade_evidence": true,
+          "quote_status": "unresolved_price_basis"
+        },
+        "market": {
+          "closing_auction_volume_shares": null,
+          "consolidated_daily_volume_shares": 2696180,
+          "cta": {
+            "consolidated": {
+              "line": 69395,
+              "raw": "ConsolidatedEODSummary,_20:04:00.632,_2920537,DTE,Equity,NYSE,_,111.880000,112.180000,110.560000,,2696180, ,NYSE,0,16,"
+            },
+            "header": "Msg Cat/Type,TransTime,SeqNum,Symbol,instrumentType,partiId,prevClosePriceDate,lastClosePrice,highPrice,lowPrice,openPrice,totalVolume,shortSaleRestrictionInd,primaryListingMarketPartiId,financialStausInd,numberOfParticipants",
+            "nyse_participant": {
+              "line": 69404,
+              "raw": "ParticipantEODSummary,_20:04:00.632,_2920546,DTE,Equity,NYSE,_,111.880000,112.170000,110.630000,111.100000,714908,,,,,0+"
+            },
+            "receipt": "research/algorithm_growth/round6/dte_continuity/cta_extract.json",
+            "sha256": "8322cb7f874cd8ca70950a5a82cc575f745363d01d0b8af8e19cb407860afeae",
+            "url": "https://ftp.nyse.com/cts_summary_files/CTA.Summary.EODSUM.20210701.csv?date=20210701"
+          },
+          "daily_volume_s04_row": {
+            "day": "2021-07-01",
+            "finra_cnms_market": "B,Q,N",
+            "finra_cnms_total_volume": "993473.0",
+            "finra_nasdaq_trf_market": "",
+            "finra_nasdaq_trf_total_volume": "",
+            "finra_nyse_trf_market": "",
+            "finra_nyse_trf_total_volume": "",
+            "nyse_market": "N",
+            "nyse_total_volume": "714908.0",
+            "security_id": "CUSIP.233331107",
+            "signal_date": "2021-06-30",
+            "source_symbol": "DTE"
+          },
+          "daily_volume_sources": {
+            "finra_cnms": {
+              "attempts": [
+                200
+              ],
+              "bytes": 330951,
+              "checked_utc": "2026-11-19T10:24:04+00:00",
+              "content_type": "text/plain",
+              "final_url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210701.txt",
+              "http_status": 200,
+              "name": "finra_cnms_20210701",
+              "sha256": "57fbf97c3f4f04c1c5eb079da4a1b6adc5b31b8e387c3dd09577ec29e5559663",
+              "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210701.txt"
+            },
+            "nyse": {
+              "attempts": [
+                503,
+                200
+              ],
+              "bytes": 231818,
+              "checked_utc": "2026-11-19T10:24:03+00:00",
+              "content_type": "text/plain",
+              "final_url": "https://ftp.nyse.com/ShortData/NYSEshvol/NYSEshvol2021/NYSEshvol202107/NYSEshvol20210701.txt",
+              "http_status": 200,
+              "name": "nyse_20210701",
+              "sha256": "9d72e9fd3ec5a1b1b7c5fda93238c60e65e165299318262bf23af0f7dc5278c4",
+              "url": "https://ftp.nyse.com/ShortData/NYSEshvol/NYSEshvol2021/NYSEshvol202107/NYSEshvol20210701.txt"
+            }
+          },
+          "finra_cnms_daily_volume_shares": 993473,
+          "nyse_daily_volume_shares": 714908,
+          "price_class": "regular_way_ex_distribution_close",
+          "primary_market": "NYSE",
+          "regular_way_close_usd": "111.88"
+        },
+        "prior_signal": {
+          "available_at_utc": "2021-06-30T23:00:00+00:00",
+          "close_usd": "129.60",
+          "date": "2021-06-30",
+          "price_class": "cum_distribution_reference"
+        },
+        "regular_session_close_utc": "2021-07-01T20:00:00+00:00",
+        "regular_session_open_utc": "2021-07-01T13:30:00+00:00",
+        "security_id": "CUSIP.233331107",
+        "ticker": "DTE"
+      }
+    },
+    "2021-10-01": {
+      "CUSIP.460146103": {
+        "distribution": {
+          "cash_in_lieu": {
+            "confirmed_payment_date": null,
+            "confirmed_unit_price_usd": null,
+            "method": "agent_aggregated_sale_net_of_costs_and_withholding"
+          },
+          "child_security_id": "CUSIP.871332102",
+          "child_shares_per_parent": {
+            "denominator": 11,
+            "numerator": 1
+          },
+          "child_ticker": "SLVM",
+          "effective_at_et": "2021-10-01T00:01:00-04:00",
+          "entitlement_basis": "previous_position_with_distribution_entitlement",
+          "parent_shares_after_distribution_per_parent": 1,
+          "record_at_et": "2021-09-15T17:00:00-04:00",
+          "sources": {
+            "completed_distribution": "https://www.sec.gov/Archives/edgar/data/51434/000119312521288895/d222775d8k.htm",
+            "effective_time_ratio_and_fractional_cash": "https://www.sec.gov/Archives/edgar/data/51434/000119312521288895/d222775dex21.htm",
+            "occ_deliverable": "https://infomemo.theocc.com/infomemos?number=49326",
+            "record_and_market_treatment": "https://www.sec.gov/Archives/edgar/data/1856485/000119312521265530/d225496dex991.htm"
+          }
+        },
+        "frozen_input_status": {
+          "basis_failure": true,
+          "event_status": "unresolved_basis_distribution_or_multiple_actions",
+          "known_close_halt": false,
+          "model_settlement_date": "2021-10-06",
+          "nominal_close_candidate_usd": null,
+          "positive_day_trade_evidence": true,
+          "quote_status": "unresolved_price_basis"
+        },
+        "market": {
+          "closing_auction_volume_shares": null,
+          "consolidated_daily_volume_shares": 2733037,
+          "cta": {
+            "consolidated": {
+              "line": 133709,
+              "raw": "ConsolidatedEODSummary,_20:04:01.4,_2339095,IP,Equity,NYSE,_,53.260000,53.675000,52.440000,,2733037, ,NYSE,0,16,"
+            },
+            "header": "Msg Cat/Type,TransTime,SeqNum,Symbol,instrumentType,partiId,prevClosePriceDate,lastClosePrice,highPrice,lowPrice,openPrice,totalVolume,shortSaleRestrictionInd,primaryListingMarketPartiId,financialStausInd,numberOfParticipants",
+            "nyse_participant": {
+              "line": 133718,
+              "raw": "ParticipantEODSummary,_20:04:01.4,_2339104,IP,Equity,NYSE,_,53.260000,53.670000,52.460000,53.300000,834360,,,,,0-"
+            },
+            "receipt": "research/algorithm_growth/round6/ip_o_distributions/cta_extract.json",
+            "sha256": "617f3e0af5b3211b70a26534df11e765a56776a108f6ff0267a2d081ffb3f209",
+            "url": "https://ftp.nyse.com/cts_summary_files/CTA.Summary.EODSUM.20211001.csv?date=20211001"
+          },
+          "daily_volume_s04_row": {
+            "day": "2021-10-01",
+            "finra_cnms_market": "B,Q,N",
+            "finra_cnms_total_volume": "599706.0",
+            "finra_nasdaq_trf_market": "",
+            "finra_nasdaq_trf_total_volume": "",
+            "finra_nyse_trf_market": "",
+            "finra_nyse_trf_total_volume": "",
+            "nyse_market": "N",
+            "nyse_total_volume": "834360.0",
+            "security_id": "CUSIP.460146103",
+            "signal_date": "2021-09-30",
+            "source_symbol": "IP"
+          },
+          "daily_volume_sources": {
+            "finra_cnms": {
+              "attempts": [
+                200
+              ],
+              "bytes": 335022,
+              "checked_utc": "2026-11-19T10:24:09+00:00",
+              "content_type": "text/plain",
+              "final_url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20211001.txt",
+              "http_status": 200,
+              "name": "finra_cnms_20211001",
+              "sha256": "632933056412111b229b31ebf46cf026c03c47915105a80cabad4bd92e77d3d7",
+              "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20211001.txt"
+            },
+            "nyse": {
+              "attempts": [
+                503,
+                200
+              ],
+              "bytes": 228777,
+              "checked_utc": "2026-11-19T10:24:08+00:00",
+              "content_type": "text/plain",
+              "final_url": "https://ftp.nyse.com/ShortData/NYSEshvol/NYSEshvol2021/NYSEshvol202110/NYSEshvol20211001.txt",
+              "http_status": 200,
+              "name": "nyse_20211001",
+              "sha256": "4e7491bb0acf64d3bc8b5d74856d4f20df00249ab664bcc63ad1559a7ea2cbb8",
+              "url": "https://ftp.nyse.com/ShortData/NYSEshvol/NYSEshvol2021/NYSEshvol202110/NYSEshvol20211001.txt"
+            }
+          },
+          "finra_cnms_daily_volume_shares": 599706,
+          "nyse_daily_volume_shares": 834360,
+          "price_class": "regular_way_ex_distribution_close",
+          "primary_market": "NYSE",
+          "regular_way_close_usd": "53.26"
+        },
+        "prior_signal": {
+          "available_at_utc": "2021-09-30T23:00:00+00:00",
+          "close_usd": "55.92",
+          "date": "2021-09-30",
+          "price_class": "cum_distribution_reference"
+        },
+        "regular_session_close_utc": "2021-10-01T20:00:00+00:00",
+        "regular_session_open_utc": "2021-10-01T13:30:00+00:00",
+        "security_id": "CUSIP.460146103",
+        "ticker": "IP"
+      }
+    }
+  }
+}

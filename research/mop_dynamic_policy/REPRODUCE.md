@@ -95,6 +95,14 @@ python -B -m research.mop_dynamic_policy.transfer_annual_2021.run --check
 python -B -m research.mop_dynamic_policy.paired_calendar_robustness.run --check
 ```
 
+[Исторические ключи MDLZ](historical_identity_supplement_2021/README.md), [CTA для DTE и IP](transfer_event_market_2021/README.md) и [стресс исполнения 2021](transfer_execution_stress_2021/README.md) повторяются на Python 3.13.16
+
+```sh
+python -B -m research.mop_dynamic_policy.historical_identity_supplement_2021.run --check
+python -B -m research.mop_dynamic_policy.transfer_event_market_2021.run --check
+python -B -m research.mop_dynamic_policy.transfer_execution_stress_2021.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
