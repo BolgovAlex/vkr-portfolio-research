@@ -1,0 +1,340 @@
+{
+  "inputs": [
+    {
+      "path": "research/mop_dynamic_policy/transfer_event_market_2021/result.json",
+      "sha256": "b938fa44cd40be84a6d1d845c49208f2bc20edd3d7335d2c80d59d10188f5846",
+      "bytes": 13281
+    },
+    {
+      "path": "research/mop_dynamic_policy/transfer_event_order_basis_2021/prior_cta.json",
+      "sha256": "085397f7d5ea257d902010241b7c7ae48b273acfc6a5cbfad4159bf4db63226d",
+      "bytes": 1627
+    },
+    {
+      "path": "research/s04_joint_2020_r5/protocol.json",
+      "sha256": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+      "bytes": 2243
+    },
+    {
+      "path": "research/algorithm_growth/round6/dte_continuity/cta_extract.json",
+      "sha256": "2c169bc6dfb401f7e8aa1f42b99030ef4f688eccd4e0e5c4418027405d5aaa22",
+      "bytes": 3498
+    },
+    {
+      "path": "research/algorithm_growth/round6/ip_o_distributions/cta_extract.json",
+      "sha256": "d5a49a172bb6bbcb51b4c5e1f872d6c6fc2d9f1a22806c7ea12184f96a321898",
+      "bytes": 6726
+    },
+    {
+      "path": "research/mop_dynamic_policy/transfer_event_order_basis_2021/PROTOCOL.md",
+      "sha256": "5e568366732718fd6bb5e9d6bfb283168812167c6dcefddf0cf1b2095275766a",
+      "bytes": 3697
+    },
+    {
+      "path": "research/mop_dynamic_policy/transfer_event_order_basis_2021/run.py",
+      "sha256": "7a731f57b2bbf32088fa7f528f2ef12f41dd6b9b7f30d68c02d6e4cd7faf882a",
+      "bytes": 12979
+    }
+  ],
+  "full_historical_summary_publication_at_signal_confirmed": false,
+  "market_trade_records_verified": false,
+  "case_count": 12,
+  "events": {
+    "DTE": {
+      "execution_session": "2021-07-01",
+      "signal_utc": "2021-06-30T23:00:00+00:00",
+      "previous_cta_messages": {
+        "cum": {
+          "symbol": "DTE",
+          "close_usd": "129.60",
+          "message_utc": "2021-06-30T20:15:00.632000+00:00",
+          "nyse_daily_volume_shares": 418226
+        },
+        "ex": {
+          "symbol": "DTEw",
+          "close_usd": "111.10",
+          "message_utc": "2021-06-30T20:15:01.204000+00:00",
+          "nyse_daily_volume_shares": 7842
+        },
+        "child": {
+          "symbol": "DTMw",
+          "close_usd": "38.66",
+          "message_utc": "2021-06-30T20:15:01.204000+00:00",
+          "nyse_daily_volume_shares": 21427
+        }
+      },
+      "direct_parent_ex_close_usd": "111.10",
+      "derived_parent_ex_proxy_usd": "110.27",
+      "basis_used_usd": "111.10",
+      "basis_grade": "observed_parent_when_issued",
+      "execution_close_in_model_usd": "111.88",
+      "cases": {
+        "sale_whole": {
+          "prior_cum": {
+            "prior_parent_units_with_right": 2,
+            "sent_quantity": -2,
+            "price_limit_usd": "123.12",
+            "within_price_limit": false,
+            "accounting_blocker": null,
+            "filled_quantity": 0,
+            "after_trade_parent_units": "2",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "10000.00",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "10265.78",
+            "nav_complete_usd": "10265.78"
+          },
+          "pre_signal_ex": {
+            "prior_parent_units_with_right": 2,
+            "sent_quantity": -2,
+            "price_limit_usd": "105.55",
+            "within_price_limit": true,
+            "accounting_blocker": null,
+            "filled_quantity": -2,
+            "after_trade_parent_units": "0",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "10000.000000",
+            "unsettled_sale_usd": "223.692872",
+            "modeled_sale_settlement": "2021-07-07",
+            "known_subtotal_usd": "10265.712872",
+            "nav_complete_usd": "10265.712872"
+          }
+        },
+        "sale_with_fraction": {
+          "prior_cum": {
+            "prior_parent_units_with_right": 3,
+            "sent_quantity": -3,
+            "price_limit_usd": "123.12",
+            "within_price_limit": false,
+            "accounting_blocker": null,
+            "filled_quantity": 0,
+            "after_trade_parent_units": "3",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "1/2",
+            "fractional_cash_usd": null,
+            "cash_available_usd": "10000.00",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "10377.66",
+            "nav_complete_usd": null
+          },
+          "pre_signal_ex": {
+            "prior_parent_units_with_right": 3,
+            "sent_quantity": -3,
+            "price_limit_usd": "105.55",
+            "within_price_limit": true,
+            "accounting_blocker": "unvalued_fractional_claim",
+            "filled_quantity": 0,
+            "after_trade_parent_units": "3",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "1/2",
+            "fractional_cash_usd": null,
+            "cash_available_usd": "10000.00",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "10377.66",
+            "nav_complete_usd": null
+          }
+        },
+        "buy_after_distribution": {
+          "prior_cum": {
+            "prior_parent_units_with_right": 0,
+            "sent_quantity": 2,
+            "price_limit_usd": "136.08",
+            "within_price_limit": true,
+            "accounting_blocker": null,
+            "filled_quantity": 2,
+            "after_trade_parent_units": "2",
+            "locked_whole_child_units": 0,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "9776.172872",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "9999.932872",
+            "nav_complete_usd": "9999.932872"
+          },
+          "pre_signal_ex": {
+            "prior_parent_units_with_right": 0,
+            "sent_quantity": 2,
+            "price_limit_usd": "116.65",
+            "within_price_limit": true,
+            "accounting_blocker": null,
+            "filled_quantity": 2,
+            "after_trade_parent_units": "2",
+            "locked_whole_child_units": 0,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "9776.172872",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "9999.932872",
+            "nav_complete_usd": "9999.932872"
+          }
+        }
+      },
+      "future_close_mutation": {
+        "close_usd": "134.26",
+        "same_limit_usd": "116.65",
+        "original_fills": 2,
+        "altered_fills": 0
+      }
+    },
+    "IP": {
+      "execution_session": "2021-10-01",
+      "signal_utc": "2021-09-30T23:00:00+00:00",
+      "previous_cta_messages": {
+        "cum": {
+          "symbol": "IP",
+          "close_usd": "55.92",
+          "message_utc": "2021-09-30T20:15:01.400000+00:00",
+          "nyse_daily_volume_shares": 846077
+        },
+        "child": {
+          "symbol": "SLVMw",
+          "close_usd": "32.67",
+          "message_utc": "2021-09-30T20:15:02.480000+00:00",
+          "nyse_daily_volume_shares": 59614
+        }
+      },
+      "direct_parent_ex_close_usd": null,
+      "derived_parent_ex_proxy_usd": "52.95",
+      "basis_used_usd": "52.95",
+      "basis_grade": "derived_child_when_issued_proxy",
+      "execution_close_in_model_usd": "53.26",
+      "cases": {
+        "sale_whole": {
+          "prior_cum": {
+            "prior_parent_units_with_right": 11,
+            "sent_quantity": -11,
+            "price_limit_usd": "53.13",
+            "within_price_limit": true,
+            "accounting_blocker": null,
+            "filled_quantity": -11,
+            "after_trade_parent_units": "0",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "10000.000000",
+            "unsettled_sale_usd": "585.684242",
+            "modeled_sale_settlement": "2021-10-06",
+            "known_subtotal_usd": "10618.684242",
+            "nav_complete_usd": "10618.684242"
+          },
+          "pre_signal_ex": {
+            "prior_parent_units_with_right": 11,
+            "sent_quantity": -11,
+            "price_limit_usd": "50.31",
+            "within_price_limit": true,
+            "accounting_blocker": null,
+            "filled_quantity": -11,
+            "after_trade_parent_units": "0",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "10000.000000",
+            "unsettled_sale_usd": "585.684242",
+            "modeled_sale_settlement": "2021-10-06",
+            "known_subtotal_usd": "10618.684242",
+            "nav_complete_usd": "10618.684242"
+          }
+        },
+        "sale_with_fraction": {
+          "prior_cum": {
+            "prior_parent_units_with_right": 12,
+            "sent_quantity": -12,
+            "price_limit_usd": "53.13",
+            "within_price_limit": true,
+            "accounting_blocker": "unvalued_fractional_claim",
+            "filled_quantity": 0,
+            "after_trade_parent_units": "12",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "1/11",
+            "fractional_cash_usd": null,
+            "cash_available_usd": "10000.00",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "10672.12",
+            "nav_complete_usd": null
+          },
+          "pre_signal_ex": {
+            "prior_parent_units_with_right": 12,
+            "sent_quantity": -12,
+            "price_limit_usd": "50.31",
+            "within_price_limit": true,
+            "accounting_blocker": "unvalued_fractional_claim",
+            "filled_quantity": 0,
+            "after_trade_parent_units": "12",
+            "locked_whole_child_units": 1,
+            "sellable_child_units": 0,
+            "fractional_child_right": "1/11",
+            "fractional_cash_usd": null,
+            "cash_available_usd": "10000.00",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "10672.12",
+            "nav_complete_usd": null
+          }
+        },
+        "buy_after_distribution": {
+          "prior_cum": {
+            "prior_parent_units_with_right": 0,
+            "sent_quantity": 11,
+            "price_limit_usd": "58.71",
+            "within_price_limit": true,
+            "accounting_blocker": null,
+            "filled_quantity": 11,
+            "after_trade_parent_units": "11",
+            "locked_whole_child_units": 0,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "9413.964242",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "9999.824242",
+            "nav_complete_usd": "9999.824242"
+          },
+          "pre_signal_ex": {
+            "prior_parent_units_with_right": 0,
+            "sent_quantity": 11,
+            "price_limit_usd": "55.59",
+            "within_price_limit": true,
+            "accounting_blocker": null,
+            "filled_quantity": 11,
+            "after_trade_parent_units": "11",
+            "locked_whole_child_units": 0,
+            "sellable_child_units": 0,
+            "fractional_child_right": "0",
+            "fractional_cash_usd": "not_applicable",
+            "cash_available_usd": "9413.964242",
+            "unsettled_sale_usd": "0",
+            "modeled_sale_settlement": null,
+            "known_subtotal_usd": "9999.824242",
+            "nav_complete_usd": "9999.824242"
+          }
+        }
+      },
+      "future_close_mutation": {
+        "close_usd": "63.91",
+        "same_limit_usd": "55.59",
+        "original_fills": 11,
+        "altered_fills": 0
+      }
+    }
+  }
+}

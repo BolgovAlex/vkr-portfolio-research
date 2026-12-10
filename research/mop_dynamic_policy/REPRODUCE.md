@@ -103,6 +103,13 @@ python -B -m research.mop_dynamic_policy.transfer_event_market_2021.run --check
 python -B -m research.mop_dynamic_policy.transfer_execution_stress_2021.run --check
 ```
 
+[Приемка ценовой базы DTE/IP](transfer_event_order_basis_2021/README.md) использует архивы CTA на сигналах. [Сверка весов по точным ключам](identity_sensitivity_2021/README.md) использует сохраненные совместные ранги и прогнозы
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_event_order_basis_2021.run --check
+python -B -m research.mop_dynamic_policy.identity_sensitivity_2021.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
