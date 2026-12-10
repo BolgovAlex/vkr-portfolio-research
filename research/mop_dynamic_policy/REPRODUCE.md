@@ -137,6 +137,15 @@ python -B -m research.mop_dynamic_policy.refined_order_grid.run --check
 python -B -m research.mop_dynamic_policy.refined_order_annual_risk.run --check
 ```
 
+[Короткие ленты 2019-2021](causal_prefix_suite/README.md), [условная граница](conditional_moment_risk/README.md) и [влияние информации](moment_execution_information/README.md) используют Python 3.13.16. Для [проверки стратегии с ограничением момента](moment_guard_replay/README.md) нужны те же 11 внешних файлов дивидендов, что для предыдущего повтора М04
+
+```sh
+python -B -m research.mop_dynamic_policy.causal_prefix_suite.run --check
+python -B -m research.mop_dynamic_policy.conditional_moment_risk.run --check
+python -B -m research.mop_dynamic_policy.moment_execution_information.run --check
+python -B -m research.mop_dynamic_policy.moment_guard_replay.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
