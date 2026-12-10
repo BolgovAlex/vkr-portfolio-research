@@ -162,6 +162,7 @@ python -B -m research.mop_dynamic_policy.transfer_sep27_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_child_marks_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_event_book_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_exit_2019.run --check
+python -B -m research.mop_dynamic_policy.transfer_exit_evidence_2019.run --check
 ```
 
 ## График результатов
