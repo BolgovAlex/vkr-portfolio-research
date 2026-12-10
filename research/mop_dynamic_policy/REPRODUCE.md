@@ -2,6 +2,8 @@
 
 [Рабочая рукопись](../submission/M09_MOP_MANUSCRIPT.md) собирает подтвержденные результаты. [Карта артефактов](ARTIFACT_MAP.md) связывает главы, входы, протоколы и проверки. Формальная приемка отражена в [карте статусов](../submission/ACCEPTANCE.md)
 
+[Чистый повтор 10 декабря](reproduce_main_20261210/README.md) объединяет 21 проверку с точными внешними входами.
+
 ## Входы и модель
 
 Точная среда записана в [отчете ML](quantile_ml/README.md#повтор-и-выгрузка), Python 3.12.16. Запуск из корня зафиксированного клона
@@ -190,4 +192,5 @@ python -B research/mop_dynamic_policy/annual_replay/plot.py
 ```sh
 python -B -m research.mop_dynamic_policy.auction_lag_capacity_2021.run --snapshot "$CROSSSTATS_SNAPSHOT" --check
 python -B -m research.mop_dynamic_policy.auction_lag_policy_2021.run --check
+python -B -m research.mop_dynamic_policy.auction_cap_order_2021.run --check
 ```

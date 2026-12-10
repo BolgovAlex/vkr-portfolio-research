@@ -1,0 +1,150 @@
+{
+  "verified_revision": "e887ebafcc3ae2908404eaffe070b7d59062b754",
+  "started_from_git_archive": true,
+  "nasdaq_execution_archive_sha256": "5031accdeb2ec579b4be4127fbba34ce69d4e92a30284b26722c1b6c1190bac9",
+  "outside_git_dividend_inputs": 11,
+  "run_finished_utc": "2026-12-10T13:51:21.127024+00:00",
+  "checks": [
+    {
+      "stage": "transfer_sep27_2019.run",
+      "exit_code": 0,
+      "last_line": "Обе оценки совпали, ценовые пропуски закрыты"
+    },
+    {
+      "stage": "transfer_child_marks_2019.run",
+      "exit_code": 0,
+      "last_line": "Совпали оценки удержаний: 591/591"
+    },
+    {
+      "stage": "transfer_event_book_2019.run",
+      "exit_code": 0,
+      "last_line": "18 контрольных книг и выплаты KTB совпали"
+    },
+    {
+      "stage": "transfer_exit_2019.run",
+      "exit_code": 0,
+      "last_line": "Повторились 33/90, 33/84 и 34/84, закрыт только ключ FAST"
+    },
+    {
+      "stage": "transfer_exit_evidence_2019.run",
+      "exit_code": 0,
+      "last_line": "50 ключей и их дневные объемы совпали с квитанцией"
+    },
+    {
+      "stage": "transfer_exit_quote_sensitivity_2019.run",
+      "exit_code": 0,
+      "last_line": "Сигнальная основа и три сценария для 50 возможных продаж совпали"
+    },
+    {
+      "stage": "transfer_locked_child_2019.run",
+      "exit_code": 0,
+      "last_line": "Совпали 759 дневных строк трех книг"
+    },
+    {
+      "stage": "transfer_locked_child_2019.cash_completeness",
+      "exit_code": 0,
+      "last_line": "Совпали 759 парных дневных строк и пять дивидендных дополнений"
+    },
+    {
+      "stage": "transfer_feature_identity_2019.run",
+      "exit_code": 0,
+      "last_line": "Повторились 14 связок, 896 отношений и четыре признака по каждому ключу"
+    },
+    {
+      "stage": "transfer_joint_inputs_2019.run",
+      "exit_code": 0,
+      "last_line": "Совместная сверка оценок, дивидендов и контрольных книг 2019 завершена"
+    },
+    {
+      "stage": "reachable_guard_replay.run",
+      "exit_code": 0,
+      "last_line": "2/boosted_risk_10bp: 100182.321424"
+    },
+    {
+      "stage": "reachable_guard_sell_failure.run",
+      "exit_code": 0,
+      "last_line": "2/boosted_risk_10bp: 100308.45546200"
+    },
+    {
+      "stage": "reachable_guard_forecast_pair.run",
+      "exit_code": 0,
+      "last_line": "2/boosted_risk_10bp: 100182.321424"
+    },
+    {
+      "stage": "reachable_guard_allocation_control.run",
+      "exit_code": 0,
+      "last_line": "2/boosted_risk_10bp: 100410.553736"
+    },
+    {
+      "stage": "reachable_guard_forecast_blend.run",
+      "exit_code": 0,
+      "last_line": "2/boosted_risk_10bp: 100416.2159750"
+    },
+    {
+      "stage": "reachable_guard_blend_sell_failure.run",
+      "exit_code": 0,
+      "last_line": "2/boosted_risk_10bp: 100650.48578400"
+    },
+    {
+      "stage": "organon_fraction_stress_2021.run",
+      "exit_code": 0,
+      "last_line": "Воспроизведены условные книги денежного права Organon"
+    },
+    {
+      "stage": "market_weight_sensitivity.run",
+      "exit_code": 0,
+      "last_line": "Проверены принятые массы, границы переворота и все допустимые вершины"
+    },
+    {
+      "stage": "auction_lag_capacity_2021.run",
+      "exit_code": 0,
+      "last_line": "Повторились 12 сессий, охват и ограничения заявок по двум объемам"
+    },
+    {
+      "stage": "auction_lag_policy_2021.run",
+      "exit_code": 0,
+      "last_line": "Сверены три полные книги участия в Nasdaq Closing Cross"
+    },
+    {
+      "stage": "reachable_guard_forecast_2019.run",
+      "exit_code": 0,
+      "last_line": "Повторились сравнение трех прогнозов, учет и физические префиксы 2019"
+    }
+  ],
+  "python": "3.13.16",
+  "public_dividend_archive_sha256": "fc7f65a7011d5187785ac60affe60972edda00bceffa1cf3a20f3d6abf788b3d",
+  "local_dividend_archive_sha256": "af6a8b483c486f47e5581a20e36090285ca872de5acef8a3d72216e2ca1dbbb5",
+  "public_archive_dividend_files_exact": 11,
+  "negative_control": {
+    "stage": "reachable_guard_forecast_pair.run",
+    "exit_code": 1,
+    "missing": "data/release_v1/dividends/raw/digrin_DD.html",
+    "error": "FileNotFoundError"
+  },
+  "unit_tests": {
+    "tools.s07.test_allocation": 7,
+    "test_s04*.py": 8,
+    "all_passed": true
+  },
+  "public_archives_repeat": {
+    "exit_code": 0,
+    "matching_commands": 21,
+    "runtime": "Python 3.13.16",
+    "observed_by_utc": "2026-12-10T14:01:05.035249+00:00"
+  },
+  "restoration_review": {
+    "independent_negative_outcomes": [
+      "absolute_path",
+      "parent_traversal",
+      "unexpected_name",
+      "duplicate_record",
+      "directory_symlink",
+      "file_symlink",
+      "existing_different_bytes",
+      "last_member_hash"
+    ],
+    "restore_exact_files": 11,
+    "idempotent_restore": true,
+    "nasdaq_raw_files_verified": 52
+  }
+}

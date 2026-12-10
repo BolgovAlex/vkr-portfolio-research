@@ -31,6 +31,10 @@ python -B research/mop_dynamic_policy/forecast_benchmark/verify.py --check
 
 [Постановка](research/mop_dynamic_policy/README.md) и [протокол прогноза](research/mop_dynamic_policy/forecast_benchmark/PROTOCOL.md) описывают задачу и правила проверки
 
+## Повтор работ 10 декабря
+
+Из чистой рабочей копии в Python 3.13.16 повторены 21 исследовательский расчет. Публичный raw v1 содержит 11 дополнительных оригиналов выплат. Точный архив 52 отчетов Nasdaq уже в Git. Скачай только raw v1 и запусти общий повтор по [инструкции и квитанции](research/mop_dynamic_policy/reproduce_main_20261210/README.md). Для полного переобучения моделей используется отдельная среда Python 3.12.16
+
 ## Текущие расчеты S02-S09
 
 Из корня клона на Windows с Python 3.13:

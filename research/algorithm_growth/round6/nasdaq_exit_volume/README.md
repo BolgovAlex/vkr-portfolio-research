@@ -7,3 +7,5 @@
 ```sh
 python -B -m research.algorithm_growth.round6.nasdaq_exit_volume.run --raw /path/to/crossstats --check
 ```
+
+[Оригинальный ZIP с 52 отчетами и квитанциями](VKR_S09_NASDAQ_CROSSSTATS_52_SOURCES_2026-11-29.zip) соответствует опубликованному манифесту и используется при точном повторе
