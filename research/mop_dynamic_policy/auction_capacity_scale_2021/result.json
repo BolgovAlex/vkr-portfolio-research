@@ -1,0 +1,5757 @@
+{
+  "inputs": [
+    {
+      "path": "research/mop_dynamic_policy/auction_capacity_scale_2021/PROTOCOL.md",
+      "sha256": "45fcb387741adb79567e69905a7fa32a159bc173fb41b951a6634e0fc7e450a4",
+      "bytes": 3689
+    },
+    {
+      "path": "research/mop_dynamic_policy/auction_cap_order_2021/result.json",
+      "sha256": "a13f4cc7c6447913cd9b4e3edc753b9ae4287429d0af4296eb819552d5391374",
+      "bytes": 242632
+    },
+    {
+      "path": "research/mop_dynamic_policy/auction_cap_order_2021/run.py",
+      "sha256": "63498f4fbd9155c6149d50bc84693d46b7a53a5166ebf65b0cecedb90bfe0be3",
+      "bytes": 12703
+    },
+    {
+      "path": "research/mop_dynamic_policy/auction_lag_policy_2021/result.json",
+      "sha256": "befaf33fcea394cb6317f170183323267d0ac6732c28a835b1e15406b1bdd004",
+      "bytes": 214243
+    },
+    {
+      "path": "research/mop_dynamic_policy/auction_lag_capacity_2021/result.json",
+      "sha256": "9c91e2cd1874d5dcd73d237e400e16c948b3a9d7d033b9510eb2523798c520e8",
+      "bytes": 349760
+    },
+    {
+      "path": "research/mop_dynamic_policy/auction_lag_policy_2021/run.py",
+      "sha256": "dfd10770b8a47a5da90de1451ae4137b387737f648a2766c447eacef99bbc31d",
+      "bytes": 11754
+    },
+    {
+      "path": "research/mop_dynamic_policy/auction_capacity_scale_2021/run.py",
+      "sha256": "0ef101acdd6437d3e461c6d5238d4ad4481bc0d5d42652d8f3e2fc6945f20e2f",
+      "bytes": 13585
+    }
+  ],
+  "setup": {
+    "starting_nav_usd": 1000000,
+    "equity_cap": "1/20",
+    "volume_limit_bps": 10,
+    "moment_limit": "1.1300496419940711222964404181959295061107738462897",
+    "monthly_probability_limit": "0.05",
+    "runtime": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "pyarrow": "21.0.0",
+      "python": "3.13.16",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "calendar_first": "2020-12-31",
+    "calendar_last": "2021-12-31",
+    "physical_prefix_last": "2021-01-04"
+  },
+  "support": {
+    "2020-12-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-01-29": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-02-26": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-03-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-04-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-05-28": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-06-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-07-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-08-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-09-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-10-29": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2021-11-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    }
+  },
+  "scale_reference": {
+    "start_usd": 100000,
+    "tested_volume_bps": 10,
+    "order": "volume_then_equity",
+    "nav_difference_usd": "0",
+    "lines_reduced": 0,
+    "accepted_reverse_1bp": {
+      "terminal_nav_delta_usd": "0",
+      "matching_trace_fields": [
+        "signals",
+        "submitted",
+        "fills",
+        "daily"
+      ],
+      "first_differences": {}
+    },
+    "prior_reverse_known_rows_under_10bp": 34
+  },
+  "arms": {
+    "control": {
+      "book": {
+        "book": {
+          "status": "complete",
+          "missing_input": null,
+          "sessions": 253,
+          "last_reconciled_date": "2021-12-31",
+          "decisions": 12,
+          "summary": {
+            "sessions": 253,
+            "terminal_nav_usd": "1003687.493354",
+            "log_growth": 0.003680711218,
+            "maximum_drawdown": 0.002910772124,
+            "commissions_usd": "124.789146",
+            "submitted_lines": 166,
+            "filled_lines": 166,
+            "traded_notional_over_mean_nav": 0.415569654153
+          },
+          "accounting": {
+            "independent_daily_nav_marks": 253,
+            "independent_signal_batches": 12,
+            "independent_fills": 166,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "1003687.493354",
+            "net_return": "0.003687493354",
+            "maximum_drawdown": "0.0029107721237471043535229247019825649147",
+            "drawdown_peak_date": "2021-01-07",
+            "drawdown_trough_date": "2021-02-26",
+            "traded_notional_usd": "415963.82",
+            "fees_usd": "124.789146",
+            "released_dividend_claims": 32,
+            "gross_distributions_usd": "916.07750",
+            "ending_receivables_usd": "76.47500",
+            "ending_unsettled_sales_usd": "0"
+          },
+          "execution_refusals": {},
+          "package_choices": {
+            "base": 12
+          },
+          "signals_with_monthly_risk_breach": 0,
+          "sessions_with_locked_economic_rights": 0,
+          "terminal_loss_usd": "-1843746677/500000",
+          "ledger_sha256": {
+            "signals": "90c367c9bbbf9509a0f447690d974f205e5c80fc8e06fa5a1e04f166ae2e3867",
+            "submitted": "68ce4928952e27a9e30674b7b4f932eb2a65e11507b6b15fcc49592486ebbaa7",
+            "fills": "0171a661ce8a92a9252ce659d4c75ee8afb11c919eb49f16bd2b647dc15153c7",
+            "daily": "c51eb50361d1d3362bd2014c6ddf67709744447f0f4576be37cee14d43cc0791"
+          }
+        },
+        "counts": {
+          "holding_limit_breach": 0,
+          "selected_moment_breach": 0,
+          "selected_monthly_probability_breach": 0,
+          "pretrade_over_cap": 0,
+          "purchase_quantities_reduced": 12
+        },
+        "signals": {
+          "2020-12-31": {
+            "holding_moment": "1",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0552396409060630176539782661714555827489224060866",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "0",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "50000",
+            "original_purchase_usage_usd": "16028405143587/20000000",
+            "retained_purchase_usage_usd": "49617389981/1000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-01-29": {
+            "holding_moment": "1.0172708781772596023597818748074664756560112574357",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0391673630295543636792375707264816421743873268802",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "47291570000/998439125143",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "52607725143/20000000",
+            "original_purchase_usage_usd": "15539088353999/20000000",
+            "retained_purchase_usage_usd": "22112122373/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-02-26": {
+            "holding_moment": "1.0097477787615739501319566134907074010611846975172",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0564424020668624248699723214485796984116934967775",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "24201440000/997192002991",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "513163202991/20000000",
+            "original_purchase_usage_usd": "7929935097709/10000000",
+            "retained_purchase_usage_usd": "100795741481/4000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-03-31": {
+            "holding_moment": "1.0153757978322611301773238395519397507947221703305",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0393535524408705153911955077532246861606868505335",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "34298920000/1000359876313",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "314381476313/20000000",
+            "original_purchase_usage_usd": "15636881280521/20000000",
+            "retained_purchase_usage_usd": "150360797119/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-04-30": {
+            "holding_moment": "1.0213026126379667060346103370804447668765488423842",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0514554338614735139619028959165039193622989566696",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "35287010000/1001061529151",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "295321329151/20000000",
+            "original_purchase_usage_usd": "15819383276523/20000000",
+            "retained_purchase_usage_usd": "141091531493/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-05-28": {
+            "holding_moment": "1.0022462985739746106344507122142086532138056720647",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0391237312149394063663969908268782716325837282743",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "625506000/25030205353",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "12520085353/500000",
+            "original_purchase_usage_usd": "15752138247541/20000000",
+            "retained_purchase_usage_usd": "495826669167/20000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-06-30": {
+            "holding_moment": "1.0150973395649955520845376219175168746973756236527",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0324960601775173659419765612589382569869817679817",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "4849641250/125111012427",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "28118187427/2500000",
+            "original_purchase_usage_usd": "15585044028193/20000000",
+            "retained_purchase_usage_usd": "20658632543/2000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-07-30": {
+            "holding_moment": "1.0044391679097563528900154579683358274933192410650",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0421997700244516581851893358516222106366966632328",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "206614750/6260653883",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "2128358883/125000",
+            "original_purchase_usage_usd": "15799886932899/20000000",
+            "retained_purchase_usage_usd": "161973464567/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-08-31": {
+            "holding_moment": "1.0064534710695862671156013590076220609880334578356",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0421926898161570491533896460010476906612853500218",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "28799060000/1001834108387",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "425852908387/20000000",
+            "original_purchase_usage_usd": "15806385498829/20000000",
+            "retained_purchase_usage_usd": "416194758431/20000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-09-30": {
+            "holding_moment": "1.0057908195719467196078204714630754243455617137663",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0294593579001101828704326110006358402299606105526",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "31838090000/1000594738887",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "363832938887/20000000",
+            "original_purchase_usage_usd": "3900070971179/5000000",
+            "retained_purchase_usage_usd": "14265708509/800000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-10-29": {
+            "holding_moment": "1.0222580672764483541459984283354647373955499422087",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0345644405213109484932438074294815955191730123265",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "41065520000/1002292421241",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "180982021241/20000000",
+            "original_purchase_usage_usd": "7788767768513/10000000",
+            "retained_purchase_usage_usd": "169860118431/20000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-11-30": {
+            "holding_moment": "1.0017298578599639595413838522637422891573409500710",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0495237940877358136101914299231410440229855763370",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "31477780000/1001048736243",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "371493136243/20000000",
+            "original_purchase_usage_usd": "7927172895561/10000000",
+            "retained_purchase_usage_usd": "36087311907/2000000",
+            "purchase_quantities_reduced": true
+          }
+        },
+        "causal_prefix": {
+          "through": "2021-01-04",
+          "ledger_sha256": {
+            "signals": "94a6dd9d25fdbb482bd7b35d717a488dda999b1757ca91d8b269a336f9670fc7",
+            "submitted": "2a88af6232d11244077a65de51af59cfbd7747fd502623976f0b79db966743b0",
+            "fills": "45f31671ab9729343e2813ba99988c2e53c4bbb5bd8bf81c1009b9ebd0268a8a",
+            "daily": "b2e99e9fc0bb007f5a26520af6e41651e257978301cb03ca00b7cfa75962304b"
+          }
+        }
+      },
+      "physical_prefix": {
+        "last_day": "2021-01-04",
+        "sessions": 2,
+        "nominal_marks": 676,
+        "event_dates": 2,
+        "event_rows": 14,
+        "forecasts": 1,
+        "release_keys": 2646,
+        "retained_release_values_after_cutoff": 3,
+        "cta_keys": 15534,
+        "halt_keys": 0,
+        "trade_keys": 28063,
+        "locked_economic_ids": [],
+        "excluded_future_locked_ids": [
+          "CUSIP.68622V106",
+          "CUSIP.68629Y103"
+        ]
+      },
+      "retries": {
+        "full": [],
+        "prefix": []
+      },
+      "summary": {
+        "proposed_lines": 168,
+        "known_previous_volume_lines": 38,
+        "candidate_lines_reduced": 0,
+        "candidate_shares_reduced": 0,
+        "mean_equity_share": 0.033358500944,
+        "maximum_equity_share": 0.049021746694
+      },
+      "volume_decisions": {
+        "2020-12-31": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": 1169,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1169,
+              "limit_usd": "89.78"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": 1091,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1091,
+              "limit_usd": "96.13"
+            },
+            {
+              "security_id": "CUSIP.302130109",
+              "candidate_quantity": 238,
+              "lag_volume": 77238,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 238,
+              "limit_usd": "99.86"
+            },
+            {
+              "security_id": "CUSIP.370334104",
+              "candidate_quantity": 1386,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1386,
+              "limit_usd": "61.74"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "candidate_quantity": 1222,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1222,
+              "limit_usd": "85.89"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": 1709,
+              "lag_volume": 716139,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1709,
+              "limit_usd": "61.39"
+            },
+            {
+              "security_id": "CUSIP.68389X105",
+              "candidate_quantity": 196,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 196,
+              "limit_usd": "67.92"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "candidate_quantity": 674,
+              "lag_volume": 411608,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 674,
+              "limit_usd": "155.71"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "candidate_quantity": 862,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 862,
+              "limit_usd": "101.11"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "candidate_quantity": 693,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 693,
+              "limit_usd": "151.35"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "72",
+              "89.78"
+            ],
+            [
+              "CUSIP.26441C204",
+              "68",
+              "96.13"
+            ],
+            [
+              "CUSIP.302130109",
+              "14",
+              "99.86"
+            ],
+            [
+              "CUSIP.370334104",
+              "86",
+              "61.74"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "76",
+              "85.89"
+            ],
+            [
+              "CUSIP.609207105",
+              "106",
+              "61.39"
+            ],
+            [
+              "CUSIP.68389X105",
+              "12",
+              "67.92"
+            ],
+            [
+              "CUSIP.713448108",
+              "42",
+              "155.71"
+            ],
+            [
+              "CUSIP.760759100",
+              "53",
+              "101.11"
+            ],
+            [
+              "CUSIP.931142103",
+              "43",
+              "151.35"
+            ]
+          ]
+        },
+        "2021-01-29": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": -72,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -72,
+              "limit_usd": "74.10"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": -68,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -68,
+              "limit_usd": "89.30"
+            },
+            {
+              "security_id": "CUSIP.302130109",
+              "candidate_quantity": -14,
+              "lag_volume": 184064,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "85.05"
+            },
+            {
+              "security_id": "CUSIP.370334104",
+              "candidate_quantity": -86,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -86,
+              "limit_usd": "55.20"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": -106,
+              "lag_volume": 826010,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -106,
+              "limit_usd": "52.67"
+            },
+            {
+              "security_id": "CUSIP.025537101",
+              "candidate_quantity": 653,
+              "lag_volume": 296360,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 653,
+              "limit_usd": "84.95"
+            },
+            {
+              "security_id": "CUSIP.25746U109",
+              "candidate_quantity": 1369,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1369,
+              "limit_usd": "76.53"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "candidate_quantity": 480,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 480,
+              "limit_usd": "218.23"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "candidate_quantity": 1219,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1219,
+              "limit_usd": "80.92"
+            },
+            {
+              "security_id": "CUSIP.68389X105",
+              "candidate_quantity": 1639,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1639,
+              "limit_usd": "63.45"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "candidate_quantity": 1049,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1049,
+              "limit_usd": "95.04"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1823,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1823,
+              "limit_usd": "57.48"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "candidate_quantity": 250,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 250,
+              "limit_usd": "147.51"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": 896,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 896,
+              "limit_usd": "116.88"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "-72",
+              "74.10"
+            ],
+            [
+              "CUSIP.26441C204",
+              "-68",
+              "89.30"
+            ],
+            [
+              "CUSIP.302130109",
+              "-14",
+              "85.05"
+            ],
+            [
+              "CUSIP.370334104",
+              "-86",
+              "55.20"
+            ],
+            [
+              "CUSIP.609207105",
+              "-106",
+              "52.67"
+            ],
+            [
+              "CUSIP.025537101",
+              "2",
+              "84.95"
+            ],
+            [
+              "CUSIP.25746U109",
+              "4",
+              "76.53"
+            ],
+            [
+              "CUSIP.580135101",
+              "1",
+              "218.23"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "4",
+              "80.92"
+            ],
+            [
+              "CUSIP.68389X105",
+              "5",
+              "63.45"
+            ],
+            [
+              "CUSIP.760759100",
+              "3",
+              "95.04"
+            ],
+            [
+              "CUSIP.92343V104",
+              "6",
+              "57.48"
+            ],
+            [
+              "CUSIP.94106L109",
+              "3",
+              "116.88"
+            ]
+          ]
+        },
+        "2021-02-26": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.025537101",
+              "candidate_quantity": -2,
+              "lag_volume": 368586,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "71.11"
+            },
+            {
+              "security_id": "CUSIP.25746U109",
+              "candidate_quantity": -4,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -4,
+              "limit_usd": "64.91"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "candidate_quantity": -1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -1,
+              "limit_usd": "195.84"
+            },
+            {
+              "security_id": "CUSIP.68389X105",
+              "candidate_quantity": -17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -17,
+              "limit_usd": "61.29"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "candidate_quantity": -42,
+              "lag_volume": 734502,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -42,
+              "limit_usd": "122.74"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "candidate_quantity": -56,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -56,
+              "limit_usd": "84.64"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": -6,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -6,
+              "limit_usd": "52.54"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "candidate_quantity": -43,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -43,
+              "limit_usd": "123.43"
+            },
+            {
+              "security_id": "CUSIP.031162100",
+              "candidate_quantity": 443,
+              "lag_volume": 643404,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 443,
+              "limit_usd": "236.16"
+            },
+            {
+              "security_id": "CUSIP.071813109",
+              "candidate_quantity": 1283,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1283,
+              "limit_usd": "81.57"
+            },
+            {
+              "security_id": "CUSIP.17275R102",
+              "candidate_quantity": 2221,
+              "lag_volume": 2510739,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 2221,
+              "limit_usd": "47.11"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": 1325,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1325,
+              "limit_usd": "78.96"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": 1164,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1164,
+              "limit_usd": "89.86"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "candidate_quantity": 776,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 776,
+              "limit_usd": "134.74"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "candidate_quantity": 1292,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1292,
+              "limit_usd": "76.25"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": 896,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 896,
+              "limit_usd": "116.43"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.025537101",
+              "-2",
+              "71.11"
+            ],
+            [
+              "CUSIP.25746U109",
+              "-4",
+              "64.91"
+            ],
+            [
+              "CUSIP.580135101",
+              "-1",
+              "195.84"
+            ],
+            [
+              "CUSIP.68389X105",
+              "-17",
+              "61.29"
+            ],
+            [
+              "CUSIP.713448108",
+              "-42",
+              "122.74"
+            ],
+            [
+              "CUSIP.760759100",
+              "-56",
+              "84.64"
+            ],
+            [
+              "CUSIP.92343V104",
+              "-6",
+              "52.54"
+            ],
+            [
+              "CUSIP.931142103",
+              "-43",
+              "123.43"
+            ],
+            [
+              "CUSIP.031162100",
+              "14",
+              "236.16"
+            ],
+            [
+              "CUSIP.071813109",
+              "41",
+              "81.57"
+            ],
+            [
+              "CUSIP.17275R102",
+              "71",
+              "47.11"
+            ],
+            [
+              "CUSIP.194162103",
+              "42",
+              "78.96"
+            ],
+            [
+              "CUSIP.26441C204",
+              "37",
+              "89.86"
+            ],
+            [
+              "CUSIP.494368103",
+              "25",
+              "134.74"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "41",
+              "76.25"
+            ],
+            [
+              "CUSIP.94106L109",
+              "28",
+              "116.43"
+            ]
+          ]
+        },
+        "2021-03-31": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.031162100",
+              "candidate_quantity": -14,
+              "lag_volume": 274513,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "236.37"
+            },
+            {
+              "security_id": "CUSIP.071813109",
+              "candidate_quantity": -1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -1,
+              "limit_usd": "80.13"
+            },
+            {
+              "security_id": "CUSIP.17275R102",
+              "candidate_quantity": -71,
+              "lag_volume": 2319809,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -71,
+              "limit_usd": "49.13"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "candidate_quantity": -25,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -25,
+              "limit_usd": "132.10"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": -31,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -31,
+              "limit_usd": "122.57"
+            },
+            {
+              "security_id": "CUSIP.00206R102",
+              "candidate_quantity": 3304,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3304,
+              "limit_usd": "31.78"
+            },
+            {
+              "security_id": "CUSIP.075887109",
+              "candidate_quantity": 411,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 411,
+              "limit_usd": "255.30"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": 859,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 859,
+              "limit_usd": "82.77"
+            },
+            {
+              "security_id": "CUSIP.22160K105",
+              "candidate_quantity": 283,
+              "lag_volume": 195867,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 283,
+              "limit_usd": "370.10"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": 999,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 999,
+              "limit_usd": "101.35"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "candidate_quantity": 446,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 446,
+              "limit_usd": "235.34"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "candidate_quantity": 209,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 209,
+              "limit_usd": "80.94"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "candidate_quantity": 1127,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1127,
+              "limit_usd": "93.17"
+            },
+            {
+              "security_id": "CUSIP.756109104",
+              "candidate_quantity": 1574,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1574,
+              "limit_usd": "66.67"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.031162100",
+              "-14",
+              "236.37"
+            ],
+            [
+              "CUSIP.071813109",
+              "-1",
+              "80.13"
+            ],
+            [
+              "CUSIP.17275R102",
+              "-71",
+              "49.13"
+            ],
+            [
+              "CUSIP.494368103",
+              "-25",
+              "132.10"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-31",
+              "122.57"
+            ],
+            [
+              "CUSIP.00206R102",
+              "66",
+              "31.78"
+            ],
+            [
+              "CUSIP.075887109",
+              "8",
+              "255.30"
+            ],
+            [
+              "CUSIP.194162103",
+              "17",
+              "82.77"
+            ],
+            [
+              "CUSIP.22160K105",
+              "5",
+              "370.10"
+            ],
+            [
+              "CUSIP.26441C204",
+              "20",
+              "101.35"
+            ],
+            [
+              "CUSIP.580135101",
+              "8",
+              "235.34"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "4",
+              "80.94"
+            ],
+            [
+              "CUSIP.718172109",
+              "22",
+              "93.17"
+            ],
+            [
+              "CUSIP.756109104",
+              "31",
+              "66.67"
+            ]
+          ]
+        },
+        "2021-04-30": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.00206R102",
+              "candidate_quantity": -66,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -66,
+              "limit_usd": "29.84"
+            },
+            {
+              "security_id": "CUSIP.075887109",
+              "candidate_quantity": -8,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -8,
+              "limit_usd": "236.37"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": -59,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -59,
+              "limit_usd": "76.67"
+            },
+            {
+              "security_id": "CUSIP.22160K105",
+              "candidate_quantity": -5,
+              "lag_volume": 213194,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "353.49"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "candidate_quantity": -125,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -125,
+              "limit_usd": "70.78"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "candidate_quantity": -22,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -22,
+              "limit_usd": "90.25"
+            },
+            {
+              "security_id": "CUSIP.756109104",
+              "candidate_quantity": -31,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -31,
+              "limit_usd": "65.70"
+            },
+            {
+              "security_id": "CUSIP.071813109",
+              "candidate_quantity": 968,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 968,
+              "limit_usd": "89.97"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": 936,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 936,
+              "limit_usd": "105.72"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": 615,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 615,
+              "limit_usd": "170.86"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "candidate_quantity": 415,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 415,
+              "limit_usd": "247.88"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "candidate_quantity": 694,
+              "lag_volume": 472191,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 694,
+              "limit_usd": "151.36"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "candidate_quantity": 941,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 941,
+              "limit_usd": "111.61"
+            },
+            {
+              "security_id": "CUSIP.88579Y101",
+              "candidate_quantity": 69,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 69,
+              "limit_usd": "206.99"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1731,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1731,
+              "limit_usd": "60.67"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": 725,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 725,
+              "limit_usd": "144.86"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.00206R102",
+              "-66",
+              "29.84"
+            ],
+            [
+              "CUSIP.075887109",
+              "-8",
+              "236.37"
+            ],
+            [
+              "CUSIP.194162103",
+              "-59",
+              "76.67"
+            ],
+            [
+              "CUSIP.22160K105",
+              "-5",
+              "353.49"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "-125",
+              "70.78"
+            ],
+            [
+              "CUSIP.718172109",
+              "-22",
+              "90.25"
+            ],
+            [
+              "CUSIP.756109104",
+              "-31",
+              "65.70"
+            ],
+            [
+              "CUSIP.071813109",
+              "18",
+              "89.97"
+            ],
+            [
+              "CUSIP.26441C204",
+              "17",
+              "105.72"
+            ],
+            [
+              "CUSIP.478160104",
+              "11",
+              "170.86"
+            ],
+            [
+              "CUSIP.580135101",
+              "7",
+              "247.88"
+            ],
+            [
+              "CUSIP.713448108",
+              "12",
+              "151.36"
+            ],
+            [
+              "CUSIP.760759100",
+              "17",
+              "111.61"
+            ],
+            [
+              "CUSIP.88579Y101",
+              "1",
+              "206.99"
+            ],
+            [
+              "CUSIP.92343V104",
+              "32",
+              "60.67"
+            ],
+            [
+              "CUSIP.94106L109",
+              "13",
+              "144.86"
+            ]
+          ]
+        },
+        "2021-05-28": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.071813109",
+              "candidate_quantity": -58,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -58,
+              "limit_usd": "78.02"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "candidate_quantity": -12,
+              "lag_volume": 2368450,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -12,
+              "limit_usd": "140.55"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "candidate_quantity": -17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -17,
+              "limit_usd": "103.73"
+            },
+            {
+              "security_id": "CUSIP.88579Y101",
+              "candidate_quantity": -1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -1,
+              "limit_usd": "192.89"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": -13,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -13,
+              "limit_usd": "133.65"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": 1106,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1106,
+              "limit_usd": "87.96"
+            },
+            {
+              "security_id": "CUSIP.337932107",
+              "candidate_quantity": 2640,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 2640,
+              "limit_usd": "39.80"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "candidate_quantity": 886,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 886,
+              "limit_usd": "118.52"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": 580,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 580,
+              "limit_usd": "177.71"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "candidate_quantity": 412,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 412,
+              "limit_usd": "245.58"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": 1575,
+              "lag_volume": 1250394,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1575,
+              "limit_usd": "66.70"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1739,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1739,
+              "limit_usd": "59.31"
+            },
+            {
+              "security_id": "CUSIP.988498101",
+              "candidate_quantity": 834,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 834,
+              "limit_usd": "125.96"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.071813109",
+              "-58",
+              "78.02"
+            ],
+            [
+              "CUSIP.713448108",
+              "-12",
+              "140.55"
+            ],
+            [
+              "CUSIP.760759100",
+              "-17",
+              "103.73"
+            ],
+            [
+              "CUSIP.88579Y101",
+              "-1",
+              "192.89"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-13",
+              "133.65"
+            ],
+            [
+              "CUSIP.194162103",
+              "35",
+              "87.96"
+            ],
+            [
+              "CUSIP.337932107",
+              "83",
+              "39.80"
+            ],
+            [
+              "CUSIP.45866F104",
+              "28",
+              "118.52"
+            ],
+            [
+              "CUSIP.478160104",
+              "18",
+              "177.71"
+            ],
+            [
+              "CUSIP.580135101",
+              "13",
+              "245.58"
+            ],
+            [
+              "CUSIP.609207105",
+              "50",
+              "66.70"
+            ],
+            [
+              "CUSIP.92343V104",
+              "55",
+              "59.31"
+            ],
+            [
+              "CUSIP.988498101",
+              "26",
+              "125.96"
+            ]
+          ]
+        },
+        "2021-06-30": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": -74,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -74,
+              "limit_usd": "93.79"
+            },
+            {
+              "security_id": "CUSIP.337932107",
+              "candidate_quantity": -83,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -83,
+              "limit_usd": "35.35"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "candidate_quantity": -28,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -28,
+              "limit_usd": "112.77"
+            },
+            {
+              "security_id": "CUSIP.988498101",
+              "candidate_quantity": -26,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -26,
+              "limit_usd": "109.28"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": 1195,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1195,
+              "limit_usd": "85.41"
+            },
+            {
+              "security_id": "CUSIP.452308109",
+              "candidate_quantity": 218,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 218,
+              "limit_usd": "234.73"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": 276,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 276,
+              "limit_usd": "172.97"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "candidate_quantity": 124,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 124,
+              "limit_usd": "242.53"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": 1552,
+              "lag_volume": 600885,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1552,
+              "limit_usd": "65.56"
+            },
+            {
+              "security_id": "CUSIP.67103H107",
+              "candidate_quantity": 176,
+              "lag_volume": 46322,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 176,
+              "limit_usd": "594.52"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "candidate_quantity": 1009,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1009,
+              "limit_usd": "104.06"
+            },
+            {
+              "security_id": "CUSIP.902494103",
+              "candidate_quantity": 888,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 888,
+              "limit_usd": "77.44"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1698,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1698,
+              "limit_usd": "58.83"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": 714,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 714,
+              "limit_usd": "147.11"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.26441C204",
+              "-74",
+              "93.79"
+            ],
+            [
+              "CUSIP.337932107",
+              "-83",
+              "35.35"
+            ],
+            [
+              "CUSIP.45866F104",
+              "-28",
+              "112.77"
+            ],
+            [
+              "CUSIP.988498101",
+              "-26",
+              "109.28"
+            ],
+            [
+              "CUSIP.194162103",
+              "17",
+              "85.41"
+            ],
+            [
+              "CUSIP.452308109",
+              "3",
+              "234.73"
+            ],
+            [
+              "CUSIP.478160104",
+              "3",
+              "172.97"
+            ],
+            [
+              "CUSIP.580135101",
+              "1",
+              "242.53"
+            ],
+            [
+              "CUSIP.609207105",
+              "22",
+              "65.56"
+            ],
+            [
+              "CUSIP.67103H107",
+              "2",
+              "594.52"
+            ],
+            [
+              "CUSIP.718172109",
+              "14",
+              "104.06"
+            ],
+            [
+              "CUSIP.902494103",
+              "12",
+              "77.44"
+            ],
+            [
+              "CUSIP.92343V104",
+              "24",
+              "58.83"
+            ],
+            [
+              "CUSIP.94106L109",
+              "10",
+              "147.11"
+            ]
+          ]
+        },
+        "2021-07-30": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": -52,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -52,
+              "limit_usd": "75.53"
+            },
+            {
+              "security_id": "CUSIP.452308109",
+              "candidate_quantity": -3,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -3,
+              "limit_usd": "215.34"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "candidate_quantity": -29,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -29,
+              "limit_usd": "230.58"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": -72,
+              "lag_volume": 640318,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -72,
+              "limit_usd": "60.10"
+            },
+            {
+              "security_id": "CUSIP.67103H107",
+              "candidate_quantity": -2,
+              "lag_volume": 39565,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "573.65"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "candidate_quantity": -14,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "95.09"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": -10,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -10,
+              "limit_usd": "140.85"
+            },
+            {
+              "security_id": "CUSIP.00971T101",
+              "candidate_quantity": 835,
+              "lag_volume": 218117,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 835,
+              "limit_usd": "125.91"
+            },
+            {
+              "security_id": "CUSIP.031162100",
+              "candidate_quantity": 414,
+              "lag_volume": 178266,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 414,
+              "limit_usd": "253.61"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "candidate_quantity": 835,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 835,
+              "limit_usd": "125.82"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": 549,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 549,
+              "limit_usd": "180.81"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "candidate_quantity": 737,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 737,
+              "limit_usd": "142.50"
+            },
+            {
+              "security_id": "CUSIP.902494103",
+              "candidate_quantity": 1389,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1389,
+              "limit_usd": "75.03"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1684,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1684,
+              "limit_usd": "58.56"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "candidate_quantity": 702,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 702,
+              "limit_usd": "149.67"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "-52",
+              "75.53"
+            ],
+            [
+              "CUSIP.452308109",
+              "-3",
+              "215.34"
+            ],
+            [
+              "CUSIP.580135101",
+              "-29",
+              "230.58"
+            ],
+            [
+              "CUSIP.609207105",
+              "-72",
+              "60.10"
+            ],
+            [
+              "CUSIP.67103H107",
+              "-2",
+              "573.65"
+            ],
+            [
+              "CUSIP.718172109",
+              "-14",
+              "95.09"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-10",
+              "140.85"
+            ],
+            [
+              "CUSIP.00971T101",
+              "17",
+              "125.91"
+            ],
+            [
+              "CUSIP.031162100",
+              "8",
+              "253.61"
+            ],
+            [
+              "CUSIP.45866F104",
+              "17",
+              "125.82"
+            ],
+            [
+              "CUSIP.478160104",
+              "11",
+              "180.81"
+            ],
+            [
+              "CUSIP.494368103",
+              "15",
+              "142.50"
+            ],
+            [
+              "CUSIP.902494103",
+              "29",
+              "75.03"
+            ],
+            [
+              "CUSIP.92343V104",
+              "36",
+              "58.56"
+            ],
+            [
+              "CUSIP.931142103",
+              "15",
+              "149.67"
+            ]
+          ]
+        },
+        "2021-08-31": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.00971T101",
+              "candidate_quantity": -17,
+              "lag_volume": 81322,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -17,
+              "limit_usd": "107.59"
+            },
+            {
+              "security_id": "CUSIP.031162100",
+              "candidate_quantity": -8,
+              "lag_volume": 150645,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -8,
+              "limit_usd": "214.26"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": -43,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -43,
+              "limit_usd": "164.48"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "candidate_quantity": -15,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -15,
+              "limit_usd": "130.92"
+            },
+            {
+              "security_id": "CUSIP.902494103",
+              "candidate_quantity": -41,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -41,
+              "limit_usd": "74.60"
+            },
+            {
+              "security_id": "CUSIP.00206R102",
+              "candidate_quantity": 3652,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3652,
+              "limit_usd": "28.79"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "candidate_quantity": 820,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 820,
+              "limit_usd": "125.50"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": 1613,
+              "lag_volume": 409779,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1613,
+              "limit_usd": "65.17"
+            },
+            {
+              "security_id": "CUSIP.704326107",
+              "candidate_quantity": 855,
+              "lag_volume": 134543,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 855,
+              "limit_usd": "120.19"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "candidate_quantity": 640,
+              "lag_volume": 413583,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 640,
+              "limit_usd": "164.20"
+            },
+            {
+              "security_id": "CUSIP.74460D109",
+              "candidate_quantity": 309,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 309,
+              "limit_usd": "339.79"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "candidate_quantity": 207,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 207,
+              "limit_usd": "507.44"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1674,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1674,
+              "limit_usd": "57.75"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.00971T101",
+              "-17",
+              "107.59"
+            ],
+            [
+              "CUSIP.031162100",
+              "-8",
+              "214.26"
+            ],
+            [
+              "CUSIP.478160104",
+              "-43",
+              "164.48"
+            ],
+            [
+              "CUSIP.494368103",
+              "-15",
+              "130.92"
+            ],
+            [
+              "CUSIP.902494103",
+              "-41",
+              "74.60"
+            ],
+            [
+              "CUSIP.00206R102",
+              "98",
+              "28.79"
+            ],
+            [
+              "CUSIP.45866F104",
+              "22",
+              "125.50"
+            ],
+            [
+              "CUSIP.609207105",
+              "43",
+              "65.17"
+            ],
+            [
+              "CUSIP.704326107",
+              "23",
+              "120.19"
+            ],
+            [
+              "CUSIP.713448108",
+              "17",
+              "164.20"
+            ],
+            [
+              "CUSIP.74460D109",
+              "8",
+              "339.79"
+            ],
+            [
+              "CUSIP.776696106",
+              "5",
+              "507.44"
+            ],
+            [
+              "CUSIP.92343V104",
+              "45",
+              "57.75"
+            ]
+          ]
+        },
+        "2021-09-30": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.45866F104",
+              "candidate_quantity": -2,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "109.08"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": -43,
+              "lag_volume": 1165914,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -43,
+              "limit_usd": "55.28"
+            },
+            {
+              "security_id": "CUSIP.704326107",
+              "candidate_quantity": -23,
+              "lag_volume": 208887,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -23,
+              "limit_usd": "106.83"
+            },
+            {
+              "security_id": "CUSIP.74460D109",
+              "candidate_quantity": -8,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -8,
+              "limit_usd": "282.25"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "candidate_quantity": -5,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "423.83"
+            },
+            {
+              "security_id": "CUSIP.00206R102",
+              "candidate_quantity": 3605,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3605,
+              "limit_usd": "28.36"
+            },
+            {
+              "security_id": "CUSIP.110122108",
+              "candidate_quantity": 1690,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1690,
+              "limit_usd": "62.12"
+            },
+            {
+              "security_id": "CUSIP.30161N101",
+              "candidate_quantity": 2069,
+              "lag_volume": 669922,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 2069,
+              "limit_usd": "50.75"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": 619,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 619,
+              "limit_usd": "169.57"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "candidate_quantity": 648,
+              "lag_volume": 616983,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 648,
+              "limit_usd": "157.93"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1660,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1660,
+              "limit_usd": "56.71"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "candidate_quantity": 702,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 702,
+              "limit_usd": "146.34"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": 641,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 641,
+              "limit_usd": "156.82"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.45866F104",
+              "-2",
+              "109.08"
+            ],
+            [
+              "CUSIP.609207105",
+              "-43",
+              "55.28"
+            ],
+            [
+              "CUSIP.704326107",
+              "-23",
+              "106.83"
+            ],
+            [
+              "CUSIP.74460D109",
+              "-8",
+              "282.25"
+            ],
+            [
+              "CUSIP.776696106",
+              "-5",
+              "423.83"
+            ],
+            [
+              "CUSIP.00206R102",
+              "84",
+              "28.36"
+            ],
+            [
+              "CUSIP.110122108",
+              "39",
+              "62.12"
+            ],
+            [
+              "CUSIP.30161N101",
+              "48",
+              "50.75"
+            ],
+            [
+              "CUSIP.478160104",
+              "14",
+              "169.57"
+            ],
+            [
+              "CUSIP.713448108",
+              "15",
+              "157.93"
+            ],
+            [
+              "CUSIP.92343V104",
+              "38",
+              "56.71"
+            ],
+            [
+              "CUSIP.931142103",
+              "16",
+              "146.34"
+            ],
+            [
+              "CUSIP.94106L109",
+              "14",
+              "156.82"
+            ]
+          ]
+        },
+        "2021-10-29": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.00206R102",
+              "candidate_quantity": -182,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -182,
+              "limit_usd": "24.00"
+            },
+            {
+              "security_id": "CUSIP.110122108",
+              "candidate_quantity": -39,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -39,
+              "limit_usd": "55.48"
+            },
+            {
+              "security_id": "CUSIP.30161N101",
+              "candidate_quantity": -48,
+              "lag_volume": 344762,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -48,
+              "limit_usd": "50.54"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "candidate_quantity": -37,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -37,
+              "limit_usd": "131.54"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "candidate_quantity": -14,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "152.22"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": 1137,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1137,
+              "limit_usd": "79.99"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": 982,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 982,
+              "limit_usd": "107.11"
+            },
+            {
+              "security_id": "CUSIP.369550108",
+              "candidate_quantity": 494,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 494,
+              "limit_usd": "212.88"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": 9,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 9,
+              "limit_usd": "171.02"
+            },
+            {
+              "security_id": "CUSIP.65473P105",
+              "candidate_quantity": 4061,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 4061,
+              "limit_usd": "25.90"
+            },
+            {
+              "security_id": "CUSIP.69351T106",
+              "candidate_quantity": 3479,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3479,
+              "limit_usd": "30.24"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "candidate_quantity": 205,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 205,
+              "limit_usd": "512.26"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": 1661,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1661,
+              "limit_usd": "55.63"
+            },
+            {
+              "security_id": "CUSIP.92345Y106",
+              "candidate_quantity": 476,
+              "lag_volume": 56884,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 476,
+              "limit_usd": "220.78"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.00206R102",
+              "-182",
+              "24.00"
+            ],
+            [
+              "CUSIP.110122108",
+              "-39",
+              "55.48"
+            ],
+            [
+              "CUSIP.30161N101",
+              "-48",
+              "50.54"
+            ],
+            [
+              "CUSIP.45866F104",
+              "-37",
+              "131.54"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-14",
+              "152.22"
+            ],
+            [
+              "CUSIP.194162103",
+              "13",
+              "79.99"
+            ],
+            [
+              "CUSIP.26441C204",
+              "11",
+              "107.11"
+            ],
+            [
+              "CUSIP.369550108",
+              "5",
+              "212.88"
+            ],
+            [
+              "CUSIP.65473P105",
+              "47",
+              "25.90"
+            ],
+            [
+              "CUSIP.69351T106",
+              "40",
+              "30.24"
+            ],
+            [
+              "CUSIP.776696106",
+              "2",
+              "512.26"
+            ],
+            [
+              "CUSIP.92343V104",
+              "19",
+              "55.63"
+            ],
+            [
+              "CUSIP.92345Y106",
+              "5",
+              "220.78"
+            ]
+          ]
+        },
+        "2021-11-30": {
+          "input_orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "candidate_quantity": -13,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -13,
+              "limit_usd": "71.27"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "candidate_quantity": -11,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -11,
+              "limit_usd": "92.16"
+            },
+            {
+              "security_id": "CUSIP.369550108",
+              "candidate_quantity": -5,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "179.53"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "candidate_quantity": -2,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "440.95"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "candidate_quantity": -249,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -249,
+              "limit_usd": "47.76"
+            },
+            {
+              "security_id": "CUSIP.92345Y106",
+              "candidate_quantity": -5,
+              "lag_volume": 181445,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "213.63"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "candidate_quantity": -31,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -31,
+              "limit_usd": "133.60"
+            },
+            {
+              "security_id": "CUSIP.025537101",
+              "candidate_quantity": 1234,
+              "lag_volume": 363031,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1234,
+              "limit_usd": "85.10"
+            },
+            {
+              "security_id": "CUSIP.171340102",
+              "candidate_quantity": 1119,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1119,
+              "limit_usd": "93.84"
+            },
+            {
+              "security_id": "CUSIP.256677105",
+              "candidate_quantity": 452,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 452,
+              "limit_usd": "232.36"
+            },
+            {
+              "security_id": "CUSIP.30034W106",
+              "candidate_quantity": 1581,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1581,
+              "limit_usd": "66.46"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "candidate_quantity": 71,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 71,
+              "limit_usd": "163.72"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "candidate_quantity": 1698,
+              "lag_volume": 1113860,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1698,
+              "limit_usd": "61.88"
+            },
+            {
+              "security_id": "CUSIP.65473P105",
+              "candidate_quantity": 4036,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 4036,
+              "limit_usd": "25.73"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "candidate_quantity": 504,
+              "lag_volume": 865465,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 504,
+              "limit_usd": "167.76"
+            },
+            {
+              "security_id": "CUSIP.988498101",
+              "candidate_quantity": 814,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 814,
+              "limit_usd": "128.98"
+            }
+          ],
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "-13",
+              "71.27"
+            ],
+            [
+              "CUSIP.26441C204",
+              "-11",
+              "92.16"
+            ],
+            [
+              "CUSIP.369550108",
+              "-5",
+              "179.53"
+            ],
+            [
+              "CUSIP.776696106",
+              "-2",
+              "440.95"
+            ],
+            [
+              "CUSIP.92343V104",
+              "-249",
+              "47.76"
+            ],
+            [
+              "CUSIP.92345Y106",
+              "-5",
+              "213.63"
+            ],
+            [
+              "CUSIP.931142103",
+              "-31",
+              "133.60"
+            ],
+            [
+              "CUSIP.025537101",
+              "28",
+              "85.10"
+            ],
+            [
+              "CUSIP.171340102",
+              "26",
+              "93.84"
+            ],
+            [
+              "CUSIP.256677105",
+              "10",
+              "232.36"
+            ],
+            [
+              "CUSIP.30034W106",
+              "37",
+              "66.46"
+            ],
+            [
+              "CUSIP.478160104",
+              "1",
+              "163.72"
+            ],
+            [
+              "CUSIP.609207105",
+              "39",
+              "61.88"
+            ],
+            [
+              "CUSIP.65473P105",
+              "94",
+              "25.73"
+            ],
+            [
+              "CUSIP.713448108",
+              "11",
+              "167.76"
+            ],
+            [
+              "CUSIP.988498101",
+              "19",
+              "128.98"
+            ]
+          ]
+        }
+      }
+    },
+    "equity_then_10bp": {
+      "book": {
+        "book": {
+          "status": "complete",
+          "missing_input": null,
+          "sessions": 253,
+          "last_reconciled_date": "2021-12-31",
+          "decisions": 12,
+          "summary": {
+            "sessions": 253,
+            "terminal_nav_usd": "1003687.493354",
+            "log_growth": 0.003680711218,
+            "maximum_drawdown": 0.002910772124,
+            "commissions_usd": "124.789146",
+            "submitted_lines": 166,
+            "filled_lines": 166,
+            "traded_notional_over_mean_nav": 0.415569654153
+          },
+          "accounting": {
+            "independent_daily_nav_marks": 253,
+            "independent_signal_batches": 12,
+            "independent_fills": 166,
+            "maximum_nav_error_usd": "0",
+            "terminal_nav_usd": "1003687.493354",
+            "net_return": "0.003687493354",
+            "maximum_drawdown": "0.0029107721237471043535229247019825649147",
+            "drawdown_peak_date": "2021-01-07",
+            "drawdown_trough_date": "2021-02-26",
+            "traded_notional_usd": "415963.82",
+            "fees_usd": "124.789146",
+            "released_dividend_claims": 32,
+            "gross_distributions_usd": "916.07750",
+            "ending_receivables_usd": "76.47500",
+            "ending_unsettled_sales_usd": "0"
+          },
+          "execution_refusals": {},
+          "package_choices": {
+            "base": 12
+          },
+          "signals_with_monthly_risk_breach": 0,
+          "sessions_with_locked_economic_rights": 0,
+          "terminal_loss_usd": "-1843746677/500000",
+          "ledger_sha256": {
+            "signals": "90c367c9bbbf9509a0f447690d974f205e5c80fc8e06fa5a1e04f166ae2e3867",
+            "submitted": "68ce4928952e27a9e30674b7b4f932eb2a65e11507b6b15fcc49592486ebbaa7",
+            "fills": "0171a661ce8a92a9252ce659d4c75ee8afb11c919eb49f16bd2b647dc15153c7",
+            "daily": "c51eb50361d1d3362bd2014c6ddf67709744447f0f4576be37cee14d43cc0791"
+          }
+        },
+        "counts": {
+          "holding_limit_breach": 0,
+          "selected_moment_breach": 0,
+          "selected_monthly_probability_breach": 0,
+          "pretrade_over_cap": 0,
+          "purchase_quantities_reduced": 12
+        },
+        "signals": {
+          "2020-12-31": {
+            "holding_moment": "1",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0552396409060630176539782661714555827489224060866",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "0",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "50000",
+            "original_purchase_usage_usd": "16028405143587/20000000",
+            "retained_purchase_usage_usd": "49617389981/1000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-01-29": {
+            "holding_moment": "1.0172708781772596023597818748074664756560112574357",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0391673630295543636792375707264816421743873268802",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "47291570000/998439125143",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "52607725143/20000000",
+            "original_purchase_usage_usd": "15539088353999/20000000",
+            "retained_purchase_usage_usd": "22112122373/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-02-26": {
+            "holding_moment": "1.0097477787615739501319566134907074010611846975172",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0564424020668624248699723214485796984116934967775",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "24201440000/997192002991",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "513163202991/20000000",
+            "original_purchase_usage_usd": "7929935097709/10000000",
+            "retained_purchase_usage_usd": "100795741481/4000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-03-31": {
+            "holding_moment": "1.0153757978322611301773238395519397507947221703305",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0393535524408705153911955077532246861606868505335",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "34298920000/1000359876313",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "314381476313/20000000",
+            "original_purchase_usage_usd": "15636881280521/20000000",
+            "retained_purchase_usage_usd": "150360797119/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-04-30": {
+            "holding_moment": "1.0213026126379667060346103370804447668765488423842",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0514554338614735139619028959165039193622989566696",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "35287010000/1001061529151",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "295321329151/20000000",
+            "original_purchase_usage_usd": "15819383276523/20000000",
+            "retained_purchase_usage_usd": "141091531493/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-05-28": {
+            "holding_moment": "1.0022462985739746106344507122142086532138056720647",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0391237312149394063663969908268782716325837282743",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "625506000/25030205353",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "12520085353/500000",
+            "original_purchase_usage_usd": "15752138247541/20000000",
+            "retained_purchase_usage_usd": "495826669167/20000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-06-30": {
+            "holding_moment": "1.0150973395649955520845376219175168746973756236527",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0324960601775173659419765612589382569869817679817",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "4849641250/125111012427",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "28118187427/2500000",
+            "original_purchase_usage_usd": "15585044028193/20000000",
+            "retained_purchase_usage_usd": "20658632543/2000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-07-30": {
+            "holding_moment": "1.0044391679097563528900154579683358274933192410650",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0421997700244516581851893358516222106366966632328",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "206614750/6260653883",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "2128358883/125000",
+            "original_purchase_usage_usd": "15799886932899/20000000",
+            "retained_purchase_usage_usd": "161973464567/10000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-08-31": {
+            "holding_moment": "1.0064534710695862671156013590076220609880334578356",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0421926898161570491533896460010476906612853500218",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "28799060000/1001834108387",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "425852908387/20000000",
+            "original_purchase_usage_usd": "15806385498829/20000000",
+            "retained_purchase_usage_usd": "416194758431/20000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-09-30": {
+            "holding_moment": "1.0057908195719467196078204714630754243455617137663",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0294593579001101828704326110006358402299606105526",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "31838090000/1000594738887",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "363832938887/20000000",
+            "original_purchase_usage_usd": "3900070971179/5000000",
+            "retained_purchase_usage_usd": "14265708509/800000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-10-29": {
+            "holding_moment": "1.0222580672764483541459984283354647373955499422087",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0345644405213109484932438074294815955191730123265",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "41065520000/1002292421241",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "180982021241/20000000",
+            "original_purchase_usage_usd": "7788767768513/10000000",
+            "retained_purchase_usage_usd": "169860118431/20000000",
+            "purchase_quantities_reduced": true
+          },
+          "2021-11-30": {
+            "holding_moment": "1.0017298578599639595413838522637422891573409500710",
+            "holding_limit_breach": false,
+            "selected_moment": "1.0495237940877358136101914299231410440229855763370",
+            "selected_moment_breach": false,
+            "selected_monthly_probability_breach": false,
+            "selected_package": "base",
+            "pretrade_equity_share": "31477780000/1001048736243",
+            "pretrade_over_cap": false,
+            "pretrade_budget_usd": "371493136243/20000000",
+            "original_purchase_usage_usd": "7927172895561/10000000",
+            "retained_purchase_usage_usd": "36087311907/2000000",
+            "purchase_quantities_reduced": true
+          }
+        },
+        "causal_prefix": {
+          "through": "2021-01-04",
+          "ledger_sha256": {
+            "signals": "94a6dd9d25fdbb482bd7b35d717a488dda999b1757ca91d8b269a336f9670fc7",
+            "submitted": "2a88af6232d11244077a65de51af59cfbd7747fd502623976f0b79db966743b0",
+            "fills": "45f31671ab9729343e2813ba99988c2e53c4bbb5bd8bf81c1009b9ebd0268a8a",
+            "daily": "b2e99e9fc0bb007f5a26520af6e41651e257978301cb03ca00b7cfa75962304b"
+          }
+        }
+      },
+      "physical_prefix": {
+        "last_day": "2021-01-04",
+        "sessions": 2,
+        "nominal_marks": 676,
+        "event_dates": 2,
+        "event_rows": 14,
+        "forecasts": 1,
+        "release_keys": 2646,
+        "retained_release_values_after_cutoff": 3,
+        "cta_keys": 15534,
+        "halt_keys": 0,
+        "trade_keys": 28063,
+        "locked_economic_ids": [],
+        "excluded_future_locked_ids": [
+          "CUSIP.68622V106",
+          "CUSIP.68629Y103"
+        ]
+      },
+      "retries": {
+        "full": [],
+        "prefix": []
+      },
+      "summary": {
+        "proposed_lines": 168,
+        "known_previous_volume_lines": 38,
+        "candidate_lines_reduced": 0,
+        "candidate_shares_reduced": 0,
+        "mean_equity_share": 0.033358500944,
+        "maximum_equity_share": 0.049021746694,
+        "known_volume_lines_with_quantity_after_equity": 38,
+        "known_volume_buy_lines_pre_equity": 22,
+        "known_volume_buy_lines_above_ceiling_pre_equity": 19,
+        "known_volume_sell_lines_reduced": 0
+      },
+      "volume_decisions": {
+        "2020-12-31": {
+          "orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": 1169,
+              "quantity_after_equity": 72,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 72,
+              "limit_usd": "89.78"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": 1091,
+              "quantity_after_equity": 68,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 68,
+              "limit_usd": "96.13"
+            },
+            {
+              "security_id": "CUSIP.302130109",
+              "quantity_before_limits": 238,
+              "quantity_after_equity": 14,
+              "lag_volume": 77238,
+              "ceiling_share_count": 77,
+              "quantity_after_volume_limit": 14,
+              "limit_usd": "99.86"
+            },
+            {
+              "security_id": "CUSIP.370334104",
+              "quantity_before_limits": 1386,
+              "quantity_after_equity": 86,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 86,
+              "limit_usd": "61.74"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "quantity_before_limits": 1222,
+              "quantity_after_equity": 76,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 76,
+              "limit_usd": "85.89"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": 1709,
+              "quantity_after_equity": 106,
+              "lag_volume": 716139,
+              "ceiling_share_count": 716,
+              "quantity_after_volume_limit": 106,
+              "limit_usd": "61.39"
+            },
+            {
+              "security_id": "CUSIP.68389X105",
+              "quantity_before_limits": 196,
+              "quantity_after_equity": 12,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 12,
+              "limit_usd": "67.92"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": 674,
+              "quantity_after_equity": 42,
+              "lag_volume": 411608,
+              "ceiling_share_count": 411,
+              "quantity_after_volume_limit": 42,
+              "limit_usd": "155.71"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "quantity_before_limits": 862,
+              "quantity_after_equity": 53,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 53,
+              "limit_usd": "101.11"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "quantity_before_limits": 693,
+              "quantity_after_equity": 43,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 43,
+              "limit_usd": "151.35"
+            }
+          ],
+          "pretrade_budget_usd": "50000",
+          "purchase_usage_after_equity_usd": "49617389981/1000000",
+          "purchase_usage_after_both_usd": "49617389981/1000000",
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "72",
+              "89.78"
+            ],
+            [
+              "CUSIP.26441C204",
+              "68",
+              "96.13"
+            ],
+            [
+              "CUSIP.302130109",
+              "14",
+              "99.86"
+            ],
+            [
+              "CUSIP.370334104",
+              "86",
+              "61.74"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "76",
+              "85.89"
+            ],
+            [
+              "CUSIP.609207105",
+              "106",
+              "61.39"
+            ],
+            [
+              "CUSIP.68389X105",
+              "12",
+              "67.92"
+            ],
+            [
+              "CUSIP.713448108",
+              "42",
+              "155.71"
+            ],
+            [
+              "CUSIP.760759100",
+              "53",
+              "101.11"
+            ],
+            [
+              "CUSIP.931142103",
+              "43",
+              "151.35"
+            ]
+          ]
+        },
+        "2021-01-29": {
+          "orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": -72,
+              "quantity_after_equity": -72,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -72,
+              "limit_usd": "74.10"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": -68,
+              "quantity_after_equity": -68,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -68,
+              "limit_usd": "89.30"
+            },
+            {
+              "security_id": "CUSIP.302130109",
+              "quantity_before_limits": -14,
+              "quantity_after_equity": -14,
+              "lag_volume": 184064,
+              "ceiling_share_count": 184,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "85.05"
+            },
+            {
+              "security_id": "CUSIP.370334104",
+              "quantity_before_limits": -86,
+              "quantity_after_equity": -86,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -86,
+              "limit_usd": "55.20"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": -106,
+              "quantity_after_equity": -106,
+              "lag_volume": 826010,
+              "ceiling_share_count": 826,
+              "quantity_after_volume_limit": -106,
+              "limit_usd": "52.67"
+            },
+            {
+              "security_id": "CUSIP.025537101",
+              "quantity_before_limits": 653,
+              "quantity_after_equity": 2,
+              "lag_volume": 296360,
+              "ceiling_share_count": 296,
+              "quantity_after_volume_limit": 2,
+              "limit_usd": "84.95"
+            },
+            {
+              "security_id": "CUSIP.25746U109",
+              "quantity_before_limits": 1369,
+              "quantity_after_equity": 4,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 4,
+              "limit_usd": "76.53"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "quantity_before_limits": 480,
+              "quantity_after_equity": 1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1,
+              "limit_usd": "218.23"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "quantity_before_limits": 1219,
+              "quantity_after_equity": 4,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 4,
+              "limit_usd": "80.92"
+            },
+            {
+              "security_id": "CUSIP.68389X105",
+              "quantity_before_limits": 1639,
+              "quantity_after_equity": 5,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 5,
+              "limit_usd": "63.45"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "quantity_before_limits": 1049,
+              "quantity_after_equity": 3,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3,
+              "limit_usd": "95.04"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1823,
+              "quantity_after_equity": 6,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 6,
+              "limit_usd": "57.48"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "quantity_before_limits": 250,
+              "quantity_after_equity": 0,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 0,
+              "limit_usd": "147.51"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": 896,
+              "quantity_after_equity": 3,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3,
+              "limit_usd": "116.88"
+            }
+          ],
+          "pretrade_budget_usd": "52607725143/20000000",
+          "purchase_usage_after_equity_usd": "22112122373/10000000",
+          "purchase_usage_after_both_usd": "22112122373/10000000",
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "-72",
+              "74.10"
+            ],
+            [
+              "CUSIP.26441C204",
+              "-68",
+              "89.30"
+            ],
+            [
+              "CUSIP.302130109",
+              "-14",
+              "85.05"
+            ],
+            [
+              "CUSIP.370334104",
+              "-86",
+              "55.20"
+            ],
+            [
+              "CUSIP.609207105",
+              "-106",
+              "52.67"
+            ],
+            [
+              "CUSIP.025537101",
+              "2",
+              "84.95"
+            ],
+            [
+              "CUSIP.25746U109",
+              "4",
+              "76.53"
+            ],
+            [
+              "CUSIP.580135101",
+              "1",
+              "218.23"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "4",
+              "80.92"
+            ],
+            [
+              "CUSIP.68389X105",
+              "5",
+              "63.45"
+            ],
+            [
+              "CUSIP.760759100",
+              "3",
+              "95.04"
+            ],
+            [
+              "CUSIP.92343V104",
+              "6",
+              "57.48"
+            ],
+            [
+              "CUSIP.94106L109",
+              "3",
+              "116.88"
+            ]
+          ]
+        },
+        "2021-02-26": {
+          "orders": [
+            {
+              "security_id": "CUSIP.025537101",
+              "quantity_before_limits": -2,
+              "quantity_after_equity": -2,
+              "lag_volume": 368586,
+              "ceiling_share_count": 368,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "71.11"
+            },
+            {
+              "security_id": "CUSIP.25746U109",
+              "quantity_before_limits": -4,
+              "quantity_after_equity": -4,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -4,
+              "limit_usd": "64.91"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "quantity_before_limits": -1,
+              "quantity_after_equity": -1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -1,
+              "limit_usd": "195.84"
+            },
+            {
+              "security_id": "CUSIP.68389X105",
+              "quantity_before_limits": -17,
+              "quantity_after_equity": -17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -17,
+              "limit_usd": "61.29"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": -42,
+              "quantity_after_equity": -42,
+              "lag_volume": 734502,
+              "ceiling_share_count": 734,
+              "quantity_after_volume_limit": -42,
+              "limit_usd": "122.74"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "quantity_before_limits": -56,
+              "quantity_after_equity": -56,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -56,
+              "limit_usd": "84.64"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": -6,
+              "quantity_after_equity": -6,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -6,
+              "limit_usd": "52.54"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "quantity_before_limits": -43,
+              "quantity_after_equity": -43,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -43,
+              "limit_usd": "123.43"
+            },
+            {
+              "security_id": "CUSIP.031162100",
+              "quantity_before_limits": 443,
+              "quantity_after_equity": 14,
+              "lag_volume": 643404,
+              "ceiling_share_count": 643,
+              "quantity_after_volume_limit": 14,
+              "limit_usd": "236.16"
+            },
+            {
+              "security_id": "CUSIP.071813109",
+              "quantity_before_limits": 1283,
+              "quantity_after_equity": 41,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 41,
+              "limit_usd": "81.57"
+            },
+            {
+              "security_id": "CUSIP.17275R102",
+              "quantity_before_limits": 2221,
+              "quantity_after_equity": 71,
+              "lag_volume": 2510739,
+              "ceiling_share_count": 2510,
+              "quantity_after_volume_limit": 71,
+              "limit_usd": "47.11"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": 1325,
+              "quantity_after_equity": 42,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 42,
+              "limit_usd": "78.96"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": 1164,
+              "quantity_after_equity": 37,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 37,
+              "limit_usd": "89.86"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "quantity_before_limits": 776,
+              "quantity_after_equity": 25,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 25,
+              "limit_usd": "134.74"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "quantity_before_limits": 1292,
+              "quantity_after_equity": 41,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 41,
+              "limit_usd": "76.25"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": 896,
+              "quantity_after_equity": 28,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 28,
+              "limit_usd": "116.43"
+            }
+          ],
+          "pretrade_budget_usd": "513163202991/20000000",
+          "purchase_usage_after_equity_usd": "100795741481/4000000",
+          "purchase_usage_after_both_usd": "100795741481/4000000",
+          "submitted": [
+            [
+              "CUSIP.025537101",
+              "-2",
+              "71.11"
+            ],
+            [
+              "CUSIP.25746U109",
+              "-4",
+              "64.91"
+            ],
+            [
+              "CUSIP.580135101",
+              "-1",
+              "195.84"
+            ],
+            [
+              "CUSIP.68389X105",
+              "-17",
+              "61.29"
+            ],
+            [
+              "CUSIP.713448108",
+              "-42",
+              "122.74"
+            ],
+            [
+              "CUSIP.760759100",
+              "-56",
+              "84.64"
+            ],
+            [
+              "CUSIP.92343V104",
+              "-6",
+              "52.54"
+            ],
+            [
+              "CUSIP.931142103",
+              "-43",
+              "123.43"
+            ],
+            [
+              "CUSIP.031162100",
+              "14",
+              "236.16"
+            ],
+            [
+              "CUSIP.071813109",
+              "41",
+              "81.57"
+            ],
+            [
+              "CUSIP.17275R102",
+              "71",
+              "47.11"
+            ],
+            [
+              "CUSIP.194162103",
+              "42",
+              "78.96"
+            ],
+            [
+              "CUSIP.26441C204",
+              "37",
+              "89.86"
+            ],
+            [
+              "CUSIP.494368103",
+              "25",
+              "134.74"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "41",
+              "76.25"
+            ],
+            [
+              "CUSIP.94106L109",
+              "28",
+              "116.43"
+            ]
+          ]
+        },
+        "2021-03-31": {
+          "orders": [
+            {
+              "security_id": "CUSIP.031162100",
+              "quantity_before_limits": -14,
+              "quantity_after_equity": -14,
+              "lag_volume": 274513,
+              "ceiling_share_count": 274,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "236.37"
+            },
+            {
+              "security_id": "CUSIP.071813109",
+              "quantity_before_limits": -1,
+              "quantity_after_equity": -1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -1,
+              "limit_usd": "80.13"
+            },
+            {
+              "security_id": "CUSIP.17275R102",
+              "quantity_before_limits": -71,
+              "quantity_after_equity": -71,
+              "lag_volume": 2319809,
+              "ceiling_share_count": 2319,
+              "quantity_after_volume_limit": -71,
+              "limit_usd": "49.13"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "quantity_before_limits": -25,
+              "quantity_after_equity": -25,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -25,
+              "limit_usd": "132.10"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": -31,
+              "quantity_after_equity": -31,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -31,
+              "limit_usd": "122.57"
+            },
+            {
+              "security_id": "CUSIP.00206R102",
+              "quantity_before_limits": 3304,
+              "quantity_after_equity": 66,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 66,
+              "limit_usd": "31.78"
+            },
+            {
+              "security_id": "CUSIP.075887109",
+              "quantity_before_limits": 411,
+              "quantity_after_equity": 8,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 8,
+              "limit_usd": "255.30"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": 859,
+              "quantity_after_equity": 17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 17,
+              "limit_usd": "82.77"
+            },
+            {
+              "security_id": "CUSIP.22160K105",
+              "quantity_before_limits": 283,
+              "quantity_after_equity": 5,
+              "lag_volume": 195867,
+              "ceiling_share_count": 195,
+              "quantity_after_volume_limit": 5,
+              "limit_usd": "370.10"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": 999,
+              "quantity_after_equity": 20,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 20,
+              "limit_usd": "101.35"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "quantity_before_limits": 446,
+              "quantity_after_equity": 8,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 8,
+              "limit_usd": "235.34"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "quantity_before_limits": 209,
+              "quantity_after_equity": 4,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 4,
+              "limit_usd": "80.94"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "quantity_before_limits": 1127,
+              "quantity_after_equity": 22,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 22,
+              "limit_usd": "93.17"
+            },
+            {
+              "security_id": "CUSIP.756109104",
+              "quantity_before_limits": 1574,
+              "quantity_after_equity": 31,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 31,
+              "limit_usd": "66.67"
+            }
+          ],
+          "pretrade_budget_usd": "314381476313/20000000",
+          "purchase_usage_after_equity_usd": "150360797119/10000000",
+          "purchase_usage_after_both_usd": "150360797119/10000000",
+          "submitted": [
+            [
+              "CUSIP.031162100",
+              "-14",
+              "236.37"
+            ],
+            [
+              "CUSIP.071813109",
+              "-1",
+              "80.13"
+            ],
+            [
+              "CUSIP.17275R102",
+              "-71",
+              "49.13"
+            ],
+            [
+              "CUSIP.494368103",
+              "-25",
+              "132.10"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-31",
+              "122.57"
+            ],
+            [
+              "CUSIP.00206R102",
+              "66",
+              "31.78"
+            ],
+            [
+              "CUSIP.075887109",
+              "8",
+              "255.30"
+            ],
+            [
+              "CUSIP.194162103",
+              "17",
+              "82.77"
+            ],
+            [
+              "CUSIP.22160K105",
+              "5",
+              "370.10"
+            ],
+            [
+              "CUSIP.26441C204",
+              "20",
+              "101.35"
+            ],
+            [
+              "CUSIP.580135101",
+              "8",
+              "235.34"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "4",
+              "80.94"
+            ],
+            [
+              "CUSIP.718172109",
+              "22",
+              "93.17"
+            ],
+            [
+              "CUSIP.756109104",
+              "31",
+              "66.67"
+            ]
+          ]
+        },
+        "2021-04-30": {
+          "orders": [
+            {
+              "security_id": "CUSIP.00206R102",
+              "quantity_before_limits": -66,
+              "quantity_after_equity": -66,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -66,
+              "limit_usd": "29.84"
+            },
+            {
+              "security_id": "CUSIP.075887109",
+              "quantity_before_limits": -8,
+              "quantity_after_equity": -8,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -8,
+              "limit_usd": "236.37"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": -59,
+              "quantity_after_equity": -59,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -59,
+              "limit_usd": "76.67"
+            },
+            {
+              "security_id": "CUSIP.22160K105",
+              "quantity_before_limits": -5,
+              "quantity_after_equity": -5,
+              "lag_volume": 213194,
+              "ceiling_share_count": 213,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "353.49"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "quantity_before_limits": -125,
+              "quantity_after_equity": -125,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -125,
+              "limit_usd": "70.78"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "quantity_before_limits": -22,
+              "quantity_after_equity": -22,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -22,
+              "limit_usd": "90.25"
+            },
+            {
+              "security_id": "CUSIP.756109104",
+              "quantity_before_limits": -31,
+              "quantity_after_equity": -31,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -31,
+              "limit_usd": "65.70"
+            },
+            {
+              "security_id": "CUSIP.071813109",
+              "quantity_before_limits": 968,
+              "quantity_after_equity": 18,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 18,
+              "limit_usd": "89.97"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": 936,
+              "quantity_after_equity": 17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 17,
+              "limit_usd": "105.72"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": 615,
+              "quantity_after_equity": 11,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 11,
+              "limit_usd": "170.86"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "quantity_before_limits": 415,
+              "quantity_after_equity": 7,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 7,
+              "limit_usd": "247.88"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": 694,
+              "quantity_after_equity": 12,
+              "lag_volume": 472191,
+              "ceiling_share_count": 472,
+              "quantity_after_volume_limit": 12,
+              "limit_usd": "151.36"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "quantity_before_limits": 941,
+              "quantity_after_equity": 17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 17,
+              "limit_usd": "111.61"
+            },
+            {
+              "security_id": "CUSIP.88579Y101",
+              "quantity_before_limits": 69,
+              "quantity_after_equity": 1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1,
+              "limit_usd": "206.99"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1731,
+              "quantity_after_equity": 32,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 32,
+              "limit_usd": "60.67"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": 725,
+              "quantity_after_equity": 13,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 13,
+              "limit_usd": "144.86"
+            }
+          ],
+          "pretrade_budget_usd": "295321329151/20000000",
+          "purchase_usage_after_equity_usd": "141091531493/10000000",
+          "purchase_usage_after_both_usd": "141091531493/10000000",
+          "submitted": [
+            [
+              "CUSIP.00206R102",
+              "-66",
+              "29.84"
+            ],
+            [
+              "CUSIP.075887109",
+              "-8",
+              "236.37"
+            ],
+            [
+              "CUSIP.194162103",
+              "-59",
+              "76.67"
+            ],
+            [
+              "CUSIP.22160K105",
+              "-5",
+              "353.49"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "-125",
+              "70.78"
+            ],
+            [
+              "CUSIP.718172109",
+              "-22",
+              "90.25"
+            ],
+            [
+              "CUSIP.756109104",
+              "-31",
+              "65.70"
+            ],
+            [
+              "CUSIP.071813109",
+              "18",
+              "89.97"
+            ],
+            [
+              "CUSIP.26441C204",
+              "17",
+              "105.72"
+            ],
+            [
+              "CUSIP.478160104",
+              "11",
+              "170.86"
+            ],
+            [
+              "CUSIP.580135101",
+              "7",
+              "247.88"
+            ],
+            [
+              "CUSIP.713448108",
+              "12",
+              "151.36"
+            ],
+            [
+              "CUSIP.760759100",
+              "17",
+              "111.61"
+            ],
+            [
+              "CUSIP.88579Y101",
+              "1",
+              "206.99"
+            ],
+            [
+              "CUSIP.92343V104",
+              "32",
+              "60.67"
+            ],
+            [
+              "CUSIP.94106L109",
+              "13",
+              "144.86"
+            ]
+          ]
+        },
+        "2021-05-28": {
+          "orders": [
+            {
+              "security_id": "CUSIP.071813109",
+              "quantity_before_limits": -58,
+              "quantity_after_equity": -58,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -58,
+              "limit_usd": "78.02"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": -12,
+              "quantity_after_equity": -12,
+              "lag_volume": 2368450,
+              "ceiling_share_count": 2368,
+              "quantity_after_volume_limit": -12,
+              "limit_usd": "140.55"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "quantity_before_limits": -17,
+              "quantity_after_equity": -17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -17,
+              "limit_usd": "103.73"
+            },
+            {
+              "security_id": "CUSIP.88579Y101",
+              "quantity_before_limits": -1,
+              "quantity_after_equity": -1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -1,
+              "limit_usd": "192.89"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": -13,
+              "quantity_after_equity": -13,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -13,
+              "limit_usd": "133.65"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": 1106,
+              "quantity_after_equity": 35,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 35,
+              "limit_usd": "87.96"
+            },
+            {
+              "security_id": "CUSIP.337932107",
+              "quantity_before_limits": 2640,
+              "quantity_after_equity": 83,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 83,
+              "limit_usd": "39.80"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "quantity_before_limits": 886,
+              "quantity_after_equity": 28,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 28,
+              "limit_usd": "118.52"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": 580,
+              "quantity_after_equity": 18,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 18,
+              "limit_usd": "177.71"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "quantity_before_limits": 412,
+              "quantity_after_equity": 13,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 13,
+              "limit_usd": "245.58"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": 1575,
+              "quantity_after_equity": 50,
+              "lag_volume": 1250394,
+              "ceiling_share_count": 1250,
+              "quantity_after_volume_limit": 50,
+              "limit_usd": "66.70"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1739,
+              "quantity_after_equity": 55,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 55,
+              "limit_usd": "59.31"
+            },
+            {
+              "security_id": "CUSIP.988498101",
+              "quantity_before_limits": 834,
+              "quantity_after_equity": 26,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 26,
+              "limit_usd": "125.96"
+            }
+          ],
+          "pretrade_budget_usd": "12520085353/500000",
+          "purchase_usage_after_equity_usd": "495826669167/20000000",
+          "purchase_usage_after_both_usd": "495826669167/20000000",
+          "submitted": [
+            [
+              "CUSIP.071813109",
+              "-58",
+              "78.02"
+            ],
+            [
+              "CUSIP.713448108",
+              "-12",
+              "140.55"
+            ],
+            [
+              "CUSIP.760759100",
+              "-17",
+              "103.73"
+            ],
+            [
+              "CUSIP.88579Y101",
+              "-1",
+              "192.89"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-13",
+              "133.65"
+            ],
+            [
+              "CUSIP.194162103",
+              "35",
+              "87.96"
+            ],
+            [
+              "CUSIP.337932107",
+              "83",
+              "39.80"
+            ],
+            [
+              "CUSIP.45866F104",
+              "28",
+              "118.52"
+            ],
+            [
+              "CUSIP.478160104",
+              "18",
+              "177.71"
+            ],
+            [
+              "CUSIP.580135101",
+              "13",
+              "245.58"
+            ],
+            [
+              "CUSIP.609207105",
+              "50",
+              "66.70"
+            ],
+            [
+              "CUSIP.92343V104",
+              "55",
+              "59.31"
+            ],
+            [
+              "CUSIP.988498101",
+              "26",
+              "125.96"
+            ]
+          ]
+        },
+        "2021-06-30": {
+          "orders": [
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": -74,
+              "quantity_after_equity": -74,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -74,
+              "limit_usd": "93.79"
+            },
+            {
+              "security_id": "CUSIP.337932107",
+              "quantity_before_limits": -83,
+              "quantity_after_equity": -83,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -83,
+              "limit_usd": "35.35"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "quantity_before_limits": -28,
+              "quantity_after_equity": -28,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -28,
+              "limit_usd": "112.77"
+            },
+            {
+              "security_id": "CUSIP.988498101",
+              "quantity_before_limits": -26,
+              "quantity_after_equity": -26,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -26,
+              "limit_usd": "109.28"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": 1195,
+              "quantity_after_equity": 17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 17,
+              "limit_usd": "85.41"
+            },
+            {
+              "security_id": "CUSIP.452308109",
+              "quantity_before_limits": 218,
+              "quantity_after_equity": 3,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3,
+              "limit_usd": "234.73"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": 276,
+              "quantity_after_equity": 3,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 3,
+              "limit_usd": "172.97"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "quantity_before_limits": 124,
+              "quantity_after_equity": 1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1,
+              "limit_usd": "242.53"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": 1552,
+              "quantity_after_equity": 22,
+              "lag_volume": 600885,
+              "ceiling_share_count": 600,
+              "quantity_after_volume_limit": 22,
+              "limit_usd": "65.56"
+            },
+            {
+              "security_id": "CUSIP.67103H107",
+              "quantity_before_limits": 176,
+              "quantity_after_equity": 2,
+              "lag_volume": 46322,
+              "ceiling_share_count": 46,
+              "quantity_after_volume_limit": 2,
+              "limit_usd": "594.52"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "quantity_before_limits": 1009,
+              "quantity_after_equity": 14,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 14,
+              "limit_usd": "104.06"
+            },
+            {
+              "security_id": "CUSIP.902494103",
+              "quantity_before_limits": 888,
+              "quantity_after_equity": 12,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 12,
+              "limit_usd": "77.44"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1698,
+              "quantity_after_equity": 24,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 24,
+              "limit_usd": "58.83"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": 714,
+              "quantity_after_equity": 10,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 10,
+              "limit_usd": "147.11"
+            }
+          ],
+          "pretrade_budget_usd": "28118187427/2500000",
+          "purchase_usage_after_equity_usd": "20658632543/2000000",
+          "purchase_usage_after_both_usd": "20658632543/2000000",
+          "submitted": [
+            [
+              "CUSIP.26441C204",
+              "-74",
+              "93.79"
+            ],
+            [
+              "CUSIP.337932107",
+              "-83",
+              "35.35"
+            ],
+            [
+              "CUSIP.45866F104",
+              "-28",
+              "112.77"
+            ],
+            [
+              "CUSIP.988498101",
+              "-26",
+              "109.28"
+            ],
+            [
+              "CUSIP.194162103",
+              "17",
+              "85.41"
+            ],
+            [
+              "CUSIP.452308109",
+              "3",
+              "234.73"
+            ],
+            [
+              "CUSIP.478160104",
+              "3",
+              "172.97"
+            ],
+            [
+              "CUSIP.580135101",
+              "1",
+              "242.53"
+            ],
+            [
+              "CUSIP.609207105",
+              "22",
+              "65.56"
+            ],
+            [
+              "CUSIP.67103H107",
+              "2",
+              "594.52"
+            ],
+            [
+              "CUSIP.718172109",
+              "14",
+              "104.06"
+            ],
+            [
+              "CUSIP.902494103",
+              "12",
+              "77.44"
+            ],
+            [
+              "CUSIP.92343V104",
+              "24",
+              "58.83"
+            ],
+            [
+              "CUSIP.94106L109",
+              "10",
+              "147.11"
+            ]
+          ]
+        },
+        "2021-07-30": {
+          "orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": -52,
+              "quantity_after_equity": -52,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -52,
+              "limit_usd": "75.53"
+            },
+            {
+              "security_id": "CUSIP.452308109",
+              "quantity_before_limits": -3,
+              "quantity_after_equity": -3,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -3,
+              "limit_usd": "215.34"
+            },
+            {
+              "security_id": "CUSIP.580135101",
+              "quantity_before_limits": -29,
+              "quantity_after_equity": -29,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -29,
+              "limit_usd": "230.58"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": -72,
+              "quantity_after_equity": -72,
+              "lag_volume": 640318,
+              "ceiling_share_count": 640,
+              "quantity_after_volume_limit": -72,
+              "limit_usd": "60.10"
+            },
+            {
+              "security_id": "CUSIP.67103H107",
+              "quantity_before_limits": -2,
+              "quantity_after_equity": -2,
+              "lag_volume": 39565,
+              "ceiling_share_count": 39,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "573.65"
+            },
+            {
+              "security_id": "CUSIP.718172109",
+              "quantity_before_limits": -14,
+              "quantity_after_equity": -14,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "95.09"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": -10,
+              "quantity_after_equity": -10,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -10,
+              "limit_usd": "140.85"
+            },
+            {
+              "security_id": "CUSIP.00971T101",
+              "quantity_before_limits": 835,
+              "quantity_after_equity": 17,
+              "lag_volume": 218117,
+              "ceiling_share_count": 218,
+              "quantity_after_volume_limit": 17,
+              "limit_usd": "125.91"
+            },
+            {
+              "security_id": "CUSIP.031162100",
+              "quantity_before_limits": 414,
+              "quantity_after_equity": 8,
+              "lag_volume": 178266,
+              "ceiling_share_count": 178,
+              "quantity_after_volume_limit": 8,
+              "limit_usd": "253.61"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "quantity_before_limits": 835,
+              "quantity_after_equity": 17,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 17,
+              "limit_usd": "125.82"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": 549,
+              "quantity_after_equity": 11,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 11,
+              "limit_usd": "180.81"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "quantity_before_limits": 737,
+              "quantity_after_equity": 15,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 15,
+              "limit_usd": "142.50"
+            },
+            {
+              "security_id": "CUSIP.902494103",
+              "quantity_before_limits": 1389,
+              "quantity_after_equity": 29,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 29,
+              "limit_usd": "75.03"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1684,
+              "quantity_after_equity": 36,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 36,
+              "limit_usd": "58.56"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "quantity_before_limits": 702,
+              "quantity_after_equity": 15,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 15,
+              "limit_usd": "149.67"
+            }
+          ],
+          "pretrade_budget_usd": "2128358883/125000",
+          "purchase_usage_after_equity_usd": "161973464567/10000000",
+          "purchase_usage_after_both_usd": "161973464567/10000000",
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "-52",
+              "75.53"
+            ],
+            [
+              "CUSIP.452308109",
+              "-3",
+              "215.34"
+            ],
+            [
+              "CUSIP.580135101",
+              "-29",
+              "230.58"
+            ],
+            [
+              "CUSIP.609207105",
+              "-72",
+              "60.10"
+            ],
+            [
+              "CUSIP.67103H107",
+              "-2",
+              "573.65"
+            ],
+            [
+              "CUSIP.718172109",
+              "-14",
+              "95.09"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-10",
+              "140.85"
+            ],
+            [
+              "CUSIP.00971T101",
+              "17",
+              "125.91"
+            ],
+            [
+              "CUSIP.031162100",
+              "8",
+              "253.61"
+            ],
+            [
+              "CUSIP.45866F104",
+              "17",
+              "125.82"
+            ],
+            [
+              "CUSIP.478160104",
+              "11",
+              "180.81"
+            ],
+            [
+              "CUSIP.494368103",
+              "15",
+              "142.50"
+            ],
+            [
+              "CUSIP.902494103",
+              "29",
+              "75.03"
+            ],
+            [
+              "CUSIP.92343V104",
+              "36",
+              "58.56"
+            ],
+            [
+              "CUSIP.931142103",
+              "15",
+              "149.67"
+            ]
+          ]
+        },
+        "2021-08-31": {
+          "orders": [
+            {
+              "security_id": "CUSIP.00971T101",
+              "quantity_before_limits": -17,
+              "quantity_after_equity": -17,
+              "lag_volume": 81322,
+              "ceiling_share_count": 81,
+              "quantity_after_volume_limit": -17,
+              "limit_usd": "107.59"
+            },
+            {
+              "security_id": "CUSIP.031162100",
+              "quantity_before_limits": -8,
+              "quantity_after_equity": -8,
+              "lag_volume": 150645,
+              "ceiling_share_count": 150,
+              "quantity_after_volume_limit": -8,
+              "limit_usd": "214.26"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": -43,
+              "quantity_after_equity": -43,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -43,
+              "limit_usd": "164.48"
+            },
+            {
+              "security_id": "CUSIP.494368103",
+              "quantity_before_limits": -15,
+              "quantity_after_equity": -15,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -15,
+              "limit_usd": "130.92"
+            },
+            {
+              "security_id": "CUSIP.902494103",
+              "quantity_before_limits": -41,
+              "quantity_after_equity": -41,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -41,
+              "limit_usd": "74.60"
+            },
+            {
+              "security_id": "CUSIP.00206R102",
+              "quantity_before_limits": 3652,
+              "quantity_after_equity": 98,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 98,
+              "limit_usd": "28.79"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "quantity_before_limits": 820,
+              "quantity_after_equity": 22,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 22,
+              "limit_usd": "125.50"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": 1613,
+              "quantity_after_equity": 43,
+              "lag_volume": 409779,
+              "ceiling_share_count": 409,
+              "quantity_after_volume_limit": 43,
+              "limit_usd": "65.17"
+            },
+            {
+              "security_id": "CUSIP.704326107",
+              "quantity_before_limits": 855,
+              "quantity_after_equity": 23,
+              "lag_volume": 134543,
+              "ceiling_share_count": 134,
+              "quantity_after_volume_limit": 23,
+              "limit_usd": "120.19"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": 640,
+              "quantity_after_equity": 17,
+              "lag_volume": 413583,
+              "ceiling_share_count": 413,
+              "quantity_after_volume_limit": 17,
+              "limit_usd": "164.20"
+            },
+            {
+              "security_id": "CUSIP.74460D109",
+              "quantity_before_limits": 309,
+              "quantity_after_equity": 8,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 8,
+              "limit_usd": "339.79"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "quantity_before_limits": 207,
+              "quantity_after_equity": 5,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 5,
+              "limit_usd": "507.44"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1674,
+              "quantity_after_equity": 45,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 45,
+              "limit_usd": "57.75"
+            }
+          ],
+          "pretrade_budget_usd": "425852908387/20000000",
+          "purchase_usage_after_equity_usd": "416194758431/20000000",
+          "purchase_usage_after_both_usd": "416194758431/20000000",
+          "submitted": [
+            [
+              "CUSIP.00971T101",
+              "-17",
+              "107.59"
+            ],
+            [
+              "CUSIP.031162100",
+              "-8",
+              "214.26"
+            ],
+            [
+              "CUSIP.478160104",
+              "-43",
+              "164.48"
+            ],
+            [
+              "CUSIP.494368103",
+              "-15",
+              "130.92"
+            ],
+            [
+              "CUSIP.902494103",
+              "-41",
+              "74.60"
+            ],
+            [
+              "CUSIP.00206R102",
+              "98",
+              "28.79"
+            ],
+            [
+              "CUSIP.45866F104",
+              "22",
+              "125.50"
+            ],
+            [
+              "CUSIP.609207105",
+              "43",
+              "65.17"
+            ],
+            [
+              "CUSIP.704326107",
+              "23",
+              "120.19"
+            ],
+            [
+              "CUSIP.713448108",
+              "17",
+              "164.20"
+            ],
+            [
+              "CUSIP.74460D109",
+              "8",
+              "339.79"
+            ],
+            [
+              "CUSIP.776696106",
+              "5",
+              "507.44"
+            ],
+            [
+              "CUSIP.92343V104",
+              "45",
+              "57.75"
+            ]
+          ]
+        },
+        "2021-09-30": {
+          "orders": [
+            {
+              "security_id": "CUSIP.45866F104",
+              "quantity_before_limits": -2,
+              "quantity_after_equity": -2,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "109.08"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": -43,
+              "quantity_after_equity": -43,
+              "lag_volume": 1165914,
+              "ceiling_share_count": 1165,
+              "quantity_after_volume_limit": -43,
+              "limit_usd": "55.28"
+            },
+            {
+              "security_id": "CUSIP.704326107",
+              "quantity_before_limits": -23,
+              "quantity_after_equity": -23,
+              "lag_volume": 208887,
+              "ceiling_share_count": 208,
+              "quantity_after_volume_limit": -23,
+              "limit_usd": "106.83"
+            },
+            {
+              "security_id": "CUSIP.74460D109",
+              "quantity_before_limits": -8,
+              "quantity_after_equity": -8,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -8,
+              "limit_usd": "282.25"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "quantity_before_limits": -5,
+              "quantity_after_equity": -5,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "423.83"
+            },
+            {
+              "security_id": "CUSIP.00206R102",
+              "quantity_before_limits": 3605,
+              "quantity_after_equity": 84,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 84,
+              "limit_usd": "28.36"
+            },
+            {
+              "security_id": "CUSIP.110122108",
+              "quantity_before_limits": 1690,
+              "quantity_after_equity": 39,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 39,
+              "limit_usd": "62.12"
+            },
+            {
+              "security_id": "CUSIP.30161N101",
+              "quantity_before_limits": 2069,
+              "quantity_after_equity": 48,
+              "lag_volume": 669922,
+              "ceiling_share_count": 669,
+              "quantity_after_volume_limit": 48,
+              "limit_usd": "50.75"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": 619,
+              "quantity_after_equity": 14,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 14,
+              "limit_usd": "169.57"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": 648,
+              "quantity_after_equity": 15,
+              "lag_volume": 616983,
+              "ceiling_share_count": 616,
+              "quantity_after_volume_limit": 15,
+              "limit_usd": "157.93"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1660,
+              "quantity_after_equity": 38,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 38,
+              "limit_usd": "56.71"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "quantity_before_limits": 702,
+              "quantity_after_equity": 16,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 16,
+              "limit_usd": "146.34"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": 641,
+              "quantity_after_equity": 14,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 14,
+              "limit_usd": "156.82"
+            }
+          ],
+          "pretrade_budget_usd": "363832938887/20000000",
+          "purchase_usage_after_equity_usd": "14265708509/800000",
+          "purchase_usage_after_both_usd": "14265708509/800000",
+          "submitted": [
+            [
+              "CUSIP.45866F104",
+              "-2",
+              "109.08"
+            ],
+            [
+              "CUSIP.609207105",
+              "-43",
+              "55.28"
+            ],
+            [
+              "CUSIP.704326107",
+              "-23",
+              "106.83"
+            ],
+            [
+              "CUSIP.74460D109",
+              "-8",
+              "282.25"
+            ],
+            [
+              "CUSIP.776696106",
+              "-5",
+              "423.83"
+            ],
+            [
+              "CUSIP.00206R102",
+              "84",
+              "28.36"
+            ],
+            [
+              "CUSIP.110122108",
+              "39",
+              "62.12"
+            ],
+            [
+              "CUSIP.30161N101",
+              "48",
+              "50.75"
+            ],
+            [
+              "CUSIP.478160104",
+              "14",
+              "169.57"
+            ],
+            [
+              "CUSIP.713448108",
+              "15",
+              "157.93"
+            ],
+            [
+              "CUSIP.92343V104",
+              "38",
+              "56.71"
+            ],
+            [
+              "CUSIP.931142103",
+              "16",
+              "146.34"
+            ],
+            [
+              "CUSIP.94106L109",
+              "14",
+              "156.82"
+            ]
+          ]
+        },
+        "2021-10-29": {
+          "orders": [
+            {
+              "security_id": "CUSIP.00206R102",
+              "quantity_before_limits": -182,
+              "quantity_after_equity": -182,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -182,
+              "limit_usd": "24.00"
+            },
+            {
+              "security_id": "CUSIP.110122108",
+              "quantity_before_limits": -39,
+              "quantity_after_equity": -39,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -39,
+              "limit_usd": "55.48"
+            },
+            {
+              "security_id": "CUSIP.30161N101",
+              "quantity_before_limits": -48,
+              "quantity_after_equity": -48,
+              "lag_volume": 344762,
+              "ceiling_share_count": 344,
+              "quantity_after_volume_limit": -48,
+              "limit_usd": "50.54"
+            },
+            {
+              "security_id": "CUSIP.45866F104",
+              "quantity_before_limits": -37,
+              "quantity_after_equity": -37,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -37,
+              "limit_usd": "131.54"
+            },
+            {
+              "security_id": "CUSIP.94106L109",
+              "quantity_before_limits": -14,
+              "quantity_after_equity": -14,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -14,
+              "limit_usd": "152.22"
+            },
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": 1137,
+              "quantity_after_equity": 13,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 13,
+              "limit_usd": "79.99"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": 982,
+              "quantity_after_equity": 11,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 11,
+              "limit_usd": "107.11"
+            },
+            {
+              "security_id": "CUSIP.369550108",
+              "quantity_before_limits": 494,
+              "quantity_after_equity": 5,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 5,
+              "limit_usd": "212.88"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": 9,
+              "quantity_after_equity": 0,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 0,
+              "limit_usd": "171.02"
+            },
+            {
+              "security_id": "CUSIP.65473P105",
+              "quantity_before_limits": 4061,
+              "quantity_after_equity": 47,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 47,
+              "limit_usd": "25.90"
+            },
+            {
+              "security_id": "CUSIP.69351T106",
+              "quantity_before_limits": 3479,
+              "quantity_after_equity": 40,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 40,
+              "limit_usd": "30.24"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "quantity_before_limits": 205,
+              "quantity_after_equity": 2,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 2,
+              "limit_usd": "512.26"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": 1661,
+              "quantity_after_equity": 19,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 19,
+              "limit_usd": "55.63"
+            },
+            {
+              "security_id": "CUSIP.92345Y106",
+              "quantity_before_limits": 476,
+              "quantity_after_equity": 5,
+              "lag_volume": 56884,
+              "ceiling_share_count": 56,
+              "quantity_after_volume_limit": 5,
+              "limit_usd": "220.78"
+            }
+          ],
+          "pretrade_budget_usd": "180982021241/20000000",
+          "purchase_usage_after_equity_usd": "169860118431/20000000",
+          "purchase_usage_after_both_usd": "169860118431/20000000",
+          "submitted": [
+            [
+              "CUSIP.00206R102",
+              "-182",
+              "24.00"
+            ],
+            [
+              "CUSIP.110122108",
+              "-39",
+              "55.48"
+            ],
+            [
+              "CUSIP.30161N101",
+              "-48",
+              "50.54"
+            ],
+            [
+              "CUSIP.45866F104",
+              "-37",
+              "131.54"
+            ],
+            [
+              "CUSIP.94106L109",
+              "-14",
+              "152.22"
+            ],
+            [
+              "CUSIP.194162103",
+              "13",
+              "79.99"
+            ],
+            [
+              "CUSIP.26441C204",
+              "11",
+              "107.11"
+            ],
+            [
+              "CUSIP.369550108",
+              "5",
+              "212.88"
+            ],
+            [
+              "CUSIP.65473P105",
+              "47",
+              "25.90"
+            ],
+            [
+              "CUSIP.69351T106",
+              "40",
+              "30.24"
+            ],
+            [
+              "CUSIP.776696106",
+              "2",
+              "512.26"
+            ],
+            [
+              "CUSIP.92343V104",
+              "19",
+              "55.63"
+            ],
+            [
+              "CUSIP.92345Y106",
+              "5",
+              "220.78"
+            ]
+          ]
+        },
+        "2021-11-30": {
+          "orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": -13,
+              "quantity_after_equity": -13,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -13,
+              "limit_usd": "71.27"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": -11,
+              "quantity_after_equity": -11,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -11,
+              "limit_usd": "92.16"
+            },
+            {
+              "security_id": "CUSIP.369550108",
+              "quantity_before_limits": -5,
+              "quantity_after_equity": -5,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "179.53"
+            },
+            {
+              "security_id": "CUSIP.776696106",
+              "quantity_before_limits": -2,
+              "quantity_after_equity": -2,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -2,
+              "limit_usd": "440.95"
+            },
+            {
+              "security_id": "CUSIP.92343V104",
+              "quantity_before_limits": -249,
+              "quantity_after_equity": -249,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -249,
+              "limit_usd": "47.76"
+            },
+            {
+              "security_id": "CUSIP.92345Y106",
+              "quantity_before_limits": -5,
+              "quantity_after_equity": -5,
+              "lag_volume": 181445,
+              "ceiling_share_count": 181,
+              "quantity_after_volume_limit": -5,
+              "limit_usd": "213.63"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "quantity_before_limits": -31,
+              "quantity_after_equity": -31,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": -31,
+              "limit_usd": "133.60"
+            },
+            {
+              "security_id": "CUSIP.025537101",
+              "quantity_before_limits": 1234,
+              "quantity_after_equity": 28,
+              "lag_volume": 363031,
+              "ceiling_share_count": 363,
+              "quantity_after_volume_limit": 28,
+              "limit_usd": "85.10"
+            },
+            {
+              "security_id": "CUSIP.171340102",
+              "quantity_before_limits": 1119,
+              "quantity_after_equity": 26,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 26,
+              "limit_usd": "93.84"
+            },
+            {
+              "security_id": "CUSIP.256677105",
+              "quantity_before_limits": 452,
+              "quantity_after_equity": 10,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 10,
+              "limit_usd": "232.36"
+            },
+            {
+              "security_id": "CUSIP.30034W106",
+              "quantity_before_limits": 1581,
+              "quantity_after_equity": 37,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 37,
+              "limit_usd": "66.46"
+            },
+            {
+              "security_id": "CUSIP.478160104",
+              "quantity_before_limits": 71,
+              "quantity_after_equity": 1,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 1,
+              "limit_usd": "163.72"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": 1698,
+              "quantity_after_equity": 39,
+              "lag_volume": 1113860,
+              "ceiling_share_count": 1113,
+              "quantity_after_volume_limit": 39,
+              "limit_usd": "61.88"
+            },
+            {
+              "security_id": "CUSIP.65473P105",
+              "quantity_before_limits": 4036,
+              "quantity_after_equity": 94,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 94,
+              "limit_usd": "25.73"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": 504,
+              "quantity_after_equity": 11,
+              "lag_volume": 865465,
+              "ceiling_share_count": 865,
+              "quantity_after_volume_limit": 11,
+              "limit_usd": "167.76"
+            },
+            {
+              "security_id": "CUSIP.988498101",
+              "quantity_before_limits": 814,
+              "quantity_after_equity": 19,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 19,
+              "limit_usd": "128.98"
+            }
+          ],
+          "pretrade_budget_usd": "371493136243/20000000",
+          "purchase_usage_after_equity_usd": "36087311907/2000000",
+          "purchase_usage_after_both_usd": "36087311907/2000000",
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "-13",
+              "71.27"
+            ],
+            [
+              "CUSIP.26441C204",
+              "-11",
+              "92.16"
+            ],
+            [
+              "CUSIP.369550108",
+              "-5",
+              "179.53"
+            ],
+            [
+              "CUSIP.776696106",
+              "-2",
+              "440.95"
+            ],
+            [
+              "CUSIP.92343V104",
+              "-249",
+              "47.76"
+            ],
+            [
+              "CUSIP.92345Y106",
+              "-5",
+              "213.63"
+            ],
+            [
+              "CUSIP.931142103",
+              "-31",
+              "133.60"
+            ],
+            [
+              "CUSIP.025537101",
+              "28",
+              "85.10"
+            ],
+            [
+              "CUSIP.171340102",
+              "26",
+              "93.84"
+            ],
+            [
+              "CUSIP.256677105",
+              "10",
+              "232.36"
+            ],
+            [
+              "CUSIP.30034W106",
+              "37",
+              "66.46"
+            ],
+            [
+              "CUSIP.478160104",
+              "1",
+              "163.72"
+            ],
+            [
+              "CUSIP.609207105",
+              "39",
+              "61.88"
+            ],
+            [
+              "CUSIP.65473P105",
+              "94",
+              "25.73"
+            ],
+            [
+              "CUSIP.713448108",
+              "11",
+              "167.76"
+            ],
+            [
+              "CUSIP.988498101",
+              "19",
+              "128.98"
+            ]
+          ]
+        }
+      },
+      "prefix_volume_decisions": {
+        "2020-12-31": {
+          "orders": [
+            {
+              "security_id": "CUSIP.194162103",
+              "quantity_before_limits": 1169,
+              "quantity_after_equity": 72,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 72,
+              "limit_usd": "89.78"
+            },
+            {
+              "security_id": "CUSIP.26441C204",
+              "quantity_before_limits": 1091,
+              "quantity_after_equity": 68,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 68,
+              "limit_usd": "96.13"
+            },
+            {
+              "security_id": "CUSIP.302130109",
+              "quantity_before_limits": 238,
+              "quantity_after_equity": 14,
+              "lag_volume": 77238,
+              "ceiling_share_count": 77,
+              "quantity_after_volume_limit": 14,
+              "limit_usd": "99.86"
+            },
+            {
+              "security_id": "CUSIP.370334104",
+              "quantity_before_limits": 1386,
+              "quantity_after_equity": 86,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 86,
+              "limit_usd": "61.74"
+            },
+            {
+              "security_id": "CUSIP.58933Y105",
+              "quantity_before_limits": 1222,
+              "quantity_after_equity": 76,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 76,
+              "limit_usd": "85.89"
+            },
+            {
+              "security_id": "CUSIP.609207105",
+              "quantity_before_limits": 1709,
+              "quantity_after_equity": 106,
+              "lag_volume": 716139,
+              "ceiling_share_count": 716,
+              "quantity_after_volume_limit": 106,
+              "limit_usd": "61.39"
+            },
+            {
+              "security_id": "CUSIP.68389X105",
+              "quantity_before_limits": 196,
+              "quantity_after_equity": 12,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 12,
+              "limit_usd": "67.92"
+            },
+            {
+              "security_id": "CUSIP.713448108",
+              "quantity_before_limits": 674,
+              "quantity_after_equity": 42,
+              "lag_volume": 411608,
+              "ceiling_share_count": 411,
+              "quantity_after_volume_limit": 42,
+              "limit_usd": "155.71"
+            },
+            {
+              "security_id": "CUSIP.760759100",
+              "quantity_before_limits": 862,
+              "quantity_after_equity": 53,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 53,
+              "limit_usd": "101.11"
+            },
+            {
+              "security_id": "CUSIP.931142103",
+              "quantity_before_limits": 693,
+              "quantity_after_equity": 43,
+              "lag_volume": null,
+              "ceiling_share_count": null,
+              "quantity_after_volume_limit": 43,
+              "limit_usd": "151.35"
+            }
+          ],
+          "pretrade_budget_usd": "50000",
+          "purchase_usage_after_equity_usd": "49617389981/1000000",
+          "purchase_usage_after_both_usd": "49617389981/1000000",
+          "submitted": [
+            [
+              "CUSIP.194162103",
+              "72",
+              "89.78"
+            ],
+            [
+              "CUSIP.26441C204",
+              "68",
+              "96.13"
+            ],
+            [
+              "CUSIP.302130109",
+              "14",
+              "99.86"
+            ],
+            [
+              "CUSIP.370334104",
+              "86",
+              "61.74"
+            ],
+            [
+              "CUSIP.58933Y105",
+              "76",
+              "85.89"
+            ],
+            [
+              "CUSIP.609207105",
+              "106",
+              "61.39"
+            ],
+            [
+              "CUSIP.68389X105",
+              "12",
+              "67.92"
+            ],
+            [
+              "CUSIP.713448108",
+              "42",
+              "155.71"
+            ],
+            [
+              "CUSIP.760759100",
+              "53",
+              "101.11"
+            ],
+            [
+              "CUSIP.931142103",
+              "43",
+              "151.35"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "closing_cross_capacity": {
+    "known_rows": 38,
+    "absolute_shares_after_equity": 1078,
+    "minimum_unused_shares_under_ceiling": 37,
+    "max_quantity_to_lag_bps": "85000/40661",
+    "max_participation_witness": {
+      "signal": "2021-08-31",
+      "security_id": "CUSIP.00971T101",
+      "quantity_before_limits": -17,
+      "quantity_after_equity": -17,
+      "lag_volume": 81322,
+      "ceiling_share_count": 81,
+      "quantity_after_volume_limit": -17,
+      "limit_usd": "107.59"
+    }
+  },
+  "risk_by_signal": {
+    "control": {
+      "2020-12-31": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "1",
+        "selected_moment": "5276198204530315088269891330857277913744612030433/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-01-29": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10172708781772596023597818748074664756560112574357/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "5195836815147771818396187853632408210871936634401/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-02-26": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "2524369446903934875329891533726768502652961743793/2500000000000000000000000000000000000000000000000",
+        "selected_moment": "422576960826744969947988928579431879364677398711/400000000000000000000000000000000000000000000000"
+      },
+      "2021-03-31": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "2030751595664522260354647679103879501589444340661/2000000000000000000000000000000000000000000000000",
+        "selected_moment": "2078707104881741030782391015506449372321373701067/2000000000000000000000000000000000000000000000000"
+      },
+      "2021-04-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "5106513063189833530173051685402223834382744211921/5000000000000000000000000000000000000000000000000",
+        "selected_moment": "1314319292326841892452378619895629899202873695837/1250000000000000000000000000000000000000000000000"
+      },
+      "2021-05-28": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10022462985739746106344507122142086532138056720647/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "10391237312149394063663969908268782716325837282743/10000000000000000000000000000000000000000000000000"
+      },
+      "2021-06-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10150973395649955520845376219175168746973756236527/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "10324960601775173659419765612589382569869817679817/10000000000000000000000000000000000000000000000000"
+      },
+      "2021-07-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "200887833581951270578003091593667165498663848213/200000000000000000000000000000000000000000000000",
+        "selected_moment": "1302749712530564572731486669814527763295870829041/1250000000000000000000000000000000000000000000000"
+      },
+      "2021-08-31": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "2516133677673965667789003397519055152470083644589/2500000000000000000000000000000000000000000000000",
+        "selected_moment": "5210963449080785245766948230005238453306426750109/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-09-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10057908195719467196078204714630754243455617137663/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "5147296789500550914352163055003179201149803052763/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-10-29": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10222580672764483541459984283354647373955499422087/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "2069128881042621896986487614858963191038346024653/2000000000000000000000000000000000000000000000000"
+      },
+      "2021-11-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "1001729857859963959541383852263742289157340950071/1000000000000000000000000000000000000000000000000",
+        "selected_moment": "1049523794087735813610191429923141044022985576337/1000000000000000000000000000000000000000000000000"
+      }
+    },
+    "equity_then_10bp": {
+      "2020-12-31": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "1",
+        "selected_moment": "5276198204530315088269891330857277913744612030433/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-01-29": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10172708781772596023597818748074664756560112574357/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "5195836815147771818396187853632408210871936634401/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-02-26": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "2524369446903934875329891533726768502652961743793/2500000000000000000000000000000000000000000000000",
+        "selected_moment": "422576960826744969947988928579431879364677398711/400000000000000000000000000000000000000000000000"
+      },
+      "2021-03-31": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "2030751595664522260354647679103879501589444340661/2000000000000000000000000000000000000000000000000",
+        "selected_moment": "2078707104881741030782391015506449372321373701067/2000000000000000000000000000000000000000000000000"
+      },
+      "2021-04-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "5106513063189833530173051685402223834382744211921/5000000000000000000000000000000000000000000000000",
+        "selected_moment": "1314319292326841892452378619895629899202873695837/1250000000000000000000000000000000000000000000000"
+      },
+      "2021-05-28": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10022462985739746106344507122142086532138056720647/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "10391237312149394063663969908268782716325837282743/10000000000000000000000000000000000000000000000000"
+      },
+      "2021-06-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10150973395649955520845376219175168746973756236527/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "10324960601775173659419765612589382569869817679817/10000000000000000000000000000000000000000000000000"
+      },
+      "2021-07-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "200887833581951270578003091593667165498663848213/200000000000000000000000000000000000000000000000",
+        "selected_moment": "1302749712530564572731486669814527763295870829041/1250000000000000000000000000000000000000000000000"
+      },
+      "2021-08-31": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "2516133677673965667789003397519055152470083644589/2500000000000000000000000000000000000000000000000",
+        "selected_moment": "5210963449080785245766948230005238453306426750109/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-09-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10057908195719467196078204714630754243455617137663/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "5147296789500550914352163055003179201149803052763/5000000000000000000000000000000000000000000000000"
+      },
+      "2021-10-29": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "10222580672764483541459984283354647373955499422087/10000000000000000000000000000000000000000000000000",
+        "selected_moment": "2069128881042621896986487614858963191038346024653/2000000000000000000000000000000000000000000000000"
+      },
+      "2021-11-30": {
+        "selected_package": "base",
+        "holding_probability": "0",
+        "selected_probability": "0",
+        "holding_moment": "1001729857859963959541383852263742289157340950071/1000000000000000000000000000000000000000000000000",
+        "selected_moment": "1049523794087735813610191429923141044022985576337/1000000000000000000000000000000000000000000000000"
+      }
+    }
+  },
+  "common_result": {
+    "last_common_mark": "2021-12-31",
+    "nav_difference_usd": "0",
+    "both_annual_books_complete": true,
+    "annual_vs_control": {
+      "terminal_nav_delta_usd": "0",
+      "matching_trace_fields": [
+        "signals",
+        "submitted",
+        "fills",
+        "daily"
+      ],
+      "first_differences": {}
+    }
+  }
+}

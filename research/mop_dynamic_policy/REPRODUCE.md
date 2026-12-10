@@ -195,4 +195,5 @@ python -B research/mop_dynamic_policy/annual_replay/plot.py
 python -B -m research.mop_dynamic_policy.auction_lag_capacity_2021.run --snapshot "$CROSSSTATS_SNAPSHOT" --check
 python -B -m research.mop_dynamic_policy.auction_lag_policy_2021.run --check
 python -B -m research.mop_dynamic_policy.auction_cap_order_2021.run --check
+python -B -m research.mop_dynamic_policy.auction_capacity_scale_2021.run --check
 ```
