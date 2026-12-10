@@ -23,3 +23,10 @@ python -B -m research.mop_dynamic_policy.reproduce_main_20261210.run --dividends
 | [Прогноз и веса](../reachable_guard_forecast_weight_interaction/README.md) | `--check`, `--check-stops` |
 
 На ревизии 8344449 прошли три следующие команды из опубликованного архива с этими же входами. У [четырех комбинаций 2019](../reachable_guard_forecast_weight_interaction_2019/README.md) совпали обычный расчет `--check` и остановка `--check-stop` на 230 закрытиях. У [чувствительности к одному месяцу](../forecast_weight_month_sensitivity/README.md) команда `--check` подтвердила 36 исключений и три группы. [Ревизия](https://github.com/BolgovAlex/vkr-portfolio-research/commit/8344449be20f8d26bd70e025fba5c3571190f5ec)
+
+В заключительном чистом архиве a1dd998 повторены базовый набор из 21 команды, все 10 дополнительных команд выше и `--check` для [годовой поправки к цене](../annual_fill_cost_projection_2021/README.md). Все 32 команды завершились с кодом 0. Семь тестов весов и восемь тестов денежного учета также прошли. [Ревизия](https://github.com/BolgovAlex/vkr-portfolio-research/commit/a1dd998b57b98884b06857523e816c0d2673d7a3)
+
+```sh
+python -B -m unittest tools.s07.test_allocation
+python -B -m unittest discover -s tests -p 'test_s04*.py'
+```
