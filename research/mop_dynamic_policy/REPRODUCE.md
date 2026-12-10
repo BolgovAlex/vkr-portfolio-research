@@ -118,6 +118,14 @@ python -B -m research.mop_dynamic_policy.transfer_partial_2021.run --check
 python -B -m research.mop_dynamic_policy.holder_mixing_2021.run --check
 ```
 
+[Локальные замены пакета](order_path_ablation/README.md) и [проверка входов 2019](transfer_inputs_2019/README.md) повторяются на Python 3.13.16. Для [рангов 2019](transfer_ranks_2019/README.md) нужен тот же архив и Python 3.12.16
+
+```sh
+python -B -m research.mop_dynamic_policy.order_path_ablation.run --check
+python -B -m research.mop_dynamic_policy.transfer_inputs_2019.run --check
+python -B -m research.mop_dynamic_policy.transfer_ranks_2019.run --snapshot "$S09_ARCHIVE" --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
