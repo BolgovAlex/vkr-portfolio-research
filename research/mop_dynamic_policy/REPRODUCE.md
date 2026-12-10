@@ -34,6 +34,12 @@ python -B -m research.mop_dynamic_policy.monthly_rank_tape.verify --snapshot "$S
 python -B -m research.mop_dynamic_policy.transfer_inputs_2021.run --check
 ```
 
+[Совместные ранги 2021](transfer_ranks_2021/README.md) используют тот же архив. Одно августовское окно сохраняет флаг неполной ценовой поддержки из-за короткой истории OTIS
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_ranks_2021.run --snapshot "$S09_ARCHIVE" --check
+```
+
 ## Деньги и риск
 
 Среда [номинального счета](nominal_backtest/README.md#повтор), Python 3.13.16. Для годового повтора старый расчет М04 дополнительно сверяет 11 внешних файлов дивидендов. Способ восстановления из точного ZIP и список условий - в [годовом расчете](annual_replay/README.md)
@@ -65,6 +71,13 @@ python -B -m research.mop_dynamic_policy.nominal_backtest.cross_capacity.run --s
 ```sh
 python -B -m research.mop_dynamic_policy.nominal_backtest.cross_capacity.execution_inputs.run --snapshot "$NASDAQ_ARCHIVE" --check
 python -B -m research.mop_dynamic_policy.nominal_backtest.partial_replay.run --check
+```
+
+[Первые два решения 2021](transfer_replay_2021/README.md) связывают прогноз и денежный учет. Для обучения используется Python 3.12.16, для счета Python 3.13.16
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_replay_2021.forecast --check
+python -B -m research.mop_dynamic_policy.transfer_replay_2021.run --check
 ```
 
 ## График результатов
