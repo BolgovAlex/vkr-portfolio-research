@@ -159,6 +159,8 @@ python -B -m research.mop_dynamic_policy.transfer_successor_cash_2019.run --chec
 python -B -m research.mop_dynamic_policy.transfer_successor_exact_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_sep27_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_child_marks_2019.run --check
+python -B -m research.mop_dynamic_policy.transfer_event_book_2019.run --check
+python -B -m research.mop_dynamic_policy.transfer_exit_2019.run --check
 ```
 
 ## График результатов
