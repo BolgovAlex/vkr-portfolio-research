@@ -9,3 +9,15 @@
 ```sh
 python -B -m research.mop_dynamic_policy.reproduce_main_20261210.run --dividends /path/to/data_release_v1_raw_20261117.zip
 ```
+
+## Дополнительный повтор после обновления main
+
+Из архива ревизии cbf79eb с теми же 11 восстановленными публичными входами прошли еще семь команд. Все завершились с кодом 0. Сохранились контрольные остановки парной ленты 2019 на 167 закрытиях и сравнения прогноза и весов на 252, 252 и 41 закрытии. [Ревизия](https://github.com/BolgovAlex/vkr-portfolio-research/commit/cbf79ebb56ceaa74470c92b4a04a8e417a5b1531)
+
+| Пакет | Команды |
+| --- | --- |
+| [Веса 2019](../reachable_guard_blend_equal_control_2019/README.md) | `--check`, `--check-stops` |
+| [Порядок аукционных ограничений](../auction_cap_order_2021/README.md) | `--check` |
+| [Счет на 1 млн USD](../auction_capacity_scale_2021/README.md) | `--check` |
+| [Цена исполнения](../close_fill_price_sensitivity_2021/README.md) | `--check` |
+| [Прогноз и веса](../reachable_guard_forecast_weight_interaction/README.md) | `--check`, `--check-stops` |
