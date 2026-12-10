@@ -110,6 +110,14 @@ python -B -m research.mop_dynamic_policy.transfer_event_order_basis_2021.run --c
 python -B -m research.mop_dynamic_policy.identity_sensitivity_2021.run --check
 ```
 
+[Таблица объемов Nasdaq 2021](transfer_auction_inputs_2021/README.md) использует тот же точный архив CrossStats, [денежный повтор](transfer_partial_2021/README.md) проверяет состояние и causal-префикс на Python 3.13.16. [Смесь прогнозов S04](holder_mixing_2021/README.md) использует Python 3.12.16
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_auction_inputs_2021.run --snapshot "$NASDAQ_ARCHIVE" --check
+python -B -m research.mop_dynamic_policy.transfer_partial_2021.run --check
+python -B -m research.mop_dynamic_policy.holder_mixing_2021.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
