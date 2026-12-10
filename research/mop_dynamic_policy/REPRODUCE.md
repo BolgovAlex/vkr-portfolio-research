@@ -169,6 +169,7 @@ python -B -m research.mop_dynamic_policy.transfer_exit_quote_sensitivity_2019.ru
 python -B -m research.mop_dynamic_policy.transfer_locked_child_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_locked_child_2019.cash_completeness --check
 python -B -m research.mop_dynamic_policy.transfer_feature_identity_2019.run --check
+python -B -m research.mop_dynamic_policy.transfer_joint_inputs_2019.run --check
 ```
 
 ## График результатов
