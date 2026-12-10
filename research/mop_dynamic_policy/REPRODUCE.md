@@ -89,6 +89,12 @@ python -B -m research.mop_dynamic_policy.transfer_annual_2021.forecast --check
 python -B -m research.mop_dynamic_policy.transfer_annual_2021.run --check
 ```
 
+[Парная устойчивость 2020 и 2021](paired_calendar_robustness/README.md) повторяется на обеих сохраненных книгах в среде Python 3.13.16
+
+```sh
+python -B -m research.mop_dynamic_policy.paired_calendar_robustness.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
