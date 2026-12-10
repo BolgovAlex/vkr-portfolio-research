@@ -144,6 +144,7 @@ python -B -m research.mop_dynamic_policy.causal_prefix_suite.run --check
 python -B -m research.mop_dynamic_policy.conditional_moment_risk.run --check
 python -B -m research.mop_dynamic_policy.moment_execution_information.run --check
 python -B -m research.mop_dynamic_policy.moment_guard_replay.run --check
+python -B -m research.mop_dynamic_policy.zero_fill_obstruction.run --check
 ```
 
 [Отдельный слой оценок и дивидендов 2019](transfer_data_repairs_2019/README.md), [остаток после выделений](transfer_residual_2019/README.md) и [преемники AVGO и TPR](transfer_successor_2019/README.md) используют среду Python 3.13.16 и зафиксированные выпуски S04
@@ -152,6 +153,7 @@ python -B -m research.mop_dynamic_policy.moment_guard_replay.run --check
 python -B -m research.mop_dynamic_policy.transfer_data_repairs_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_residual_2019.run --check
 python -B -m research.mop_dynamic_policy.transfer_successor_2019.run --check
+python -B -m research.mop_dynamic_policy.transfer_wide_admission_2019.run --check
 ```
 
 ## График результатов
