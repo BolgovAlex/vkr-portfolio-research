@@ -148,6 +148,7 @@ python -B -m research.mop_dynamic_policy.zero_fill_obstruction.run --check
 python -B -m research.mop_dynamic_policy.reachable_guard_replay.run --check
 python -B -m research.mop_dynamic_policy.reachable_guard_forecast_pair.run --check
 python -B -m research.mop_dynamic_policy.reachable_guard_forecast_blend.run --check
+python -B -m research.mop_dynamic_policy.reachable_guard_forecast_2019.run --check
 python -B -m research.mop_dynamic_policy.reachable_guard_blend_sell_failure.run --check
 python -B -m research.mop_dynamic_policy.market_weight_sensitivity.run --check
 python -B -m research.mop_dynamic_policy.organon_fraction_stress_2021.run --check

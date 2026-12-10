@@ -1,0 +1,2282 @@
+{
+  "inputs": [
+    {
+      "path": "research/mop_dynamic_policy/reachable_guard_forecast_2019/PROTOCOL.md",
+      "sha256": "9ad5372ca327480d3e52ff6e88d420a9975e794f605210f020884cf069254f91",
+      "bytes": 6005
+    },
+    {
+      "path": "research/mop_dynamic_policy/reachable_guard_forecast_blend/result.json",
+      "sha256": "74152bd747b431823c04814a6f6a55ac68254bcf4d3d7d0a230143cce170a142",
+      "bytes": 189395
+    },
+    {
+      "path": "research/mop_dynamic_policy/reachable_guard_forecast_pair/run.py",
+      "sha256": "92c53dac750310754022e2aede38b80cab2b082a75871c508beefff89e743614",
+      "bytes": 16822
+    },
+    {
+      "path": "research/mop_dynamic_policy/transfer_joint_inputs_2019/result.json",
+      "sha256": "4a454275a33a3d34e81ea4e170f9f598e339cc78ec7c7714acb21c079290f345",
+      "bytes": 25911
+    },
+    {
+      "path": "research/mop_dynamic_policy/transfer_annual_2019/result.json",
+      "sha256": "890c8cfc24f042f3b6f1504deead925c986b280ea83628daf0735bcce19eaba0",
+      "bytes": 852405
+    },
+    {
+      "path": "research/mop_dynamic_policy/reachable_guard_forecast_blend/run.py",
+      "sha256": "b25776fa4b4f69f249b443e260340004a42042bbf78d5feb362171120b2bc7ef",
+      "bytes": 10800
+    },
+    {
+      "path": "research/mop_dynamic_policy/reachable_guard_replay/run.py",
+      "sha256": "b27150b0f57971b96e35409cfb43f59d683d532e105d5ba6a6782fd59d2d45a0",
+      "bytes": 14134
+    },
+    {
+      "path": "research/mop_dynamic_policy/moment_guard_replay/run.py",
+      "sha256": "f9cb6035ae68657edc679b2dbe5c849c93efbb7e9e9286726bd8fb8ad10c090b",
+      "bytes": 16036
+    },
+    {
+      "path": "research/mop_dynamic_policy/refined_order_grid/run.py",
+      "sha256": "f0aae34ab49268b146119ba26df3835363c87d3b8cf34e8ae9da14d14607679b",
+      "bytes": 14700
+    },
+    {
+      "path": "research/mop_dynamic_policy/order_policy/policy.py",
+      "sha256": "acc3d08dc7d23bc09ac2d8fa702b432e223f32697a84808c43a4398510f51902",
+      "bytes": 10116
+    },
+    {
+      "path": "research/mop_dynamic_policy/annual_replay/run.py",
+      "sha256": "b9e5b6e073bae2e393b88e5e772487397ab53cb35267f4213298fbd37c7addf6",
+      "bytes": 18046
+    },
+    {
+      "path": "research/mop_dynamic_policy/nominal_backtest/run.py",
+      "sha256": "4cbce8dc36f6d998262c76117e77c61039fe04686718d6ef7740ab6b48745480",
+      "bytes": 9227
+    },
+    {
+      "path": "research/mop_dynamic_policy/reachable_guard_forecast_2019/run.py",
+      "sha256": "607ed42153ebf33aadc08a4869d48eed2d03777d10ee262835e9fd468a7b855f",
+      "bytes": 16794
+    }
+  ],
+  "setup": {
+    "market_weights": {
+      "0": "1/9",
+      "1": "4/9",
+      "2": "4/9"
+    },
+    "runtime": {
+      "python": "3.13.16",
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "pyarrow": "21.0.0",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "moment_limit": "1.1300496419940711222964404181959295061107738462897",
+    "moment_power": 20,
+    "wealth_floor": "0.8",
+    "wealth_floor_probability_bound": "0.05",
+    "purchase_exposure_cap": "1/20",
+    "monthly_loss_limit": "0.10",
+    "monthly_probability_cap": "0.05"
+  },
+  "common_support": {
+    "2018-12-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-01-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-02-28": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-03-29": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-04-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-05-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-06-28": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-07-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-08-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-09-30": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-10-31": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    },
+    "2019-11-29": {
+      "assets": 16,
+      "scenarios": 60,
+      "scenario_probability": 0.016666666666666666,
+      "cells_checked": 960,
+      "cells_with_distinct_endpoints": 960
+    }
+  },
+  "composed_inputs": {
+    "joint_event_hash": "97ead03938119d5cd2d56636b888dc397122d7be8db6779225d055e791738487",
+    "joint_calendar_sessions": 253,
+    "trade_keys_and_signal_frames_equal": true,
+    "joint_basket_pairs": 192,
+    "changed_nominal_values": 1544,
+    "changed_rights": 34,
+    "removed_successor_legacy_key_count": 5,
+    "new_successor_event_count": 5,
+    "parent_dividend_releases_added": 5,
+    "joint_overlay_counts": {
+      "post_distribution_marks": 57,
+      "successor_marks": 294,
+      "PVH_cash_updates": 4,
+      "CNC_split": {
+        "date": "2019-02-07",
+        "security_id": "CUSIP.15135B101",
+        "source_url": "https://infomemo.theocc.com/infomemos?number=44494",
+        "shares_before": 1,
+        "shares_after": "2.0",
+        "split_postings": 1,
+        "price_before_usd": "126.16",
+        "price_after_usd": "63.91",
+        "nav_before_usd": "1126.16",
+        "nav_after_usd": "1127.820",
+        "cash_usd": "1000",
+        "receivables": 0,
+        "source_control_stop": {
+          "day": "2019-02-07",
+          "key": "CUSIP.15135B101",
+          "reason": "unresolved_basis_distribution_or_multiple_actions",
+          "pending_unknown_events": {
+            "CUSIP.15135B101": "unresolved_basis_distribution_or_multiple_actions"
+          }
+        }
+      }
+    }
+  },
+  "layers": {
+    "original_r4": {
+      "books": {
+        "history": {
+          "book": {
+            "status": "complete",
+            "missing_input": null,
+            "sessions": 253,
+            "last_reconciled_date": "2019-12-31",
+            "decisions": 12,
+            "summary": {
+              "sessions": 253,
+              "terminal_nav_usd": "100953.6683520",
+              "log_growth": 0.009491496417,
+              "maximum_drawdown": 0.001526413341,
+              "commissions_usd": "6.344148",
+              "submitted_lines": 82,
+              "filled_lines": 82,
+              "traded_notional_over_mean_nav": 0.210076726838
+            },
+            "accounting": {
+              "independent_daily_nav_marks": 253,
+              "independent_signal_batches": 12,
+              "independent_fills": 82,
+              "maximum_nav_error_usd": "0",
+              "terminal_nav_usd": "100953.6683520",
+              "net_return": "0.00953668352",
+              "maximum_drawdown": "0.0015264133409840596227629968322872106575",
+              "drawdown_peak_date": "2019-10-30",
+              "drawdown_trough_date": "2019-11-11",
+              "traded_notional_usd": "21147.16",
+              "fees_usd": "6.344148",
+              "released_dividend_claims": 28,
+              "gross_distributions_usd": "102.0575000",
+              "ending_receivables_usd": "2.0150",
+              "ending_unsettled_sales_usd": "0"
+            },
+            "execution_refusals": {},
+            "package_choices": {
+              "base": 12
+            },
+            "signals_with_monthly_risk_breach": 0,
+            "sessions_with_locked_economic_rights": 0,
+            "terminal_loss_usd": "-14901068/15625",
+            "ledger_sha256": {
+              "signals": "93d68a8ec6b03ebe55a472f24b58769a56c8e47485e82ee802df0c279ee27e7e",
+              "submitted": "75662eb56557a08685fbce87598c6cadf80e0a5bf0c3574003928768d49f2e4c",
+              "fills": "a2f333a92a1094bcd151ed77568412ebe0647f52f3b16e7aa0830135a63335f0",
+              "daily": "87a114d00cea43ce4440ad0eb330109fa1d88ccf5040b9954834b2ae698cbdb5"
+            }
+          },
+          "counts": {
+            "holding_limit_breach": 0,
+            "selected_moment_breach": 0,
+            "selected_monthly_probability_breach": 0,
+            "pretrade_over_cap": 1,
+            "purchase_quantities_reduced": 12
+          },
+          "signals": {
+            "2018-12-31": {
+              "holding_moment": "1",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0548798720986282629875215614927373408065480161283",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "0",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "5000",
+              "original_purchase_usage_usd": "798542864227/10000000",
+              "retained_purchase_usage_usd": "96328193209/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-01-31": {
+              "holding_moment": "1.0090745428540507299156607119956473827547225633677",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0100898097978870572169238959121796288919602064427",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "5066370000/100332360223",
+              "pretrade_over_cap": true,
+              "pretrade_budget_usd": 0,
+              "original_purchase_usage_usd": "23715141767/312500",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-02-28": {
+              "holding_moment": "1.0036327493581669716938063320581778780127172794040",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0071654577788760767375830576160013637876784781432",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "873100000/20090174973",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "2628174973/4000000",
+              "original_purchase_usage_usd": "763587145227/10000000",
+              "retained_purchase_usage_usd": "2350381921/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-03-29": {
+              "holding_moment": "1.0076414515826915151108586642055031679884291625720",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0142950774112696136232560553050015590008160162730",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2058825000/50269831193",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "9093331193/10000000",
+              "original_purchase_usage_usd": "767458981631/10000000",
+              "retained_purchase_usage_usd": "4681038539/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-04-30": {
+              "holding_moment": "1.0115478050687478813686091730185196557745471112001",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0171678346062430743171251143511360280337838614003",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "48520500/1257615629",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "287205629/250000",
+              "original_purchase_usage_usd": "1544743187327/20000000",
+              "retained_purchase_usage_usd": "7520638143/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-05-31": {
+              "holding_moment": "0.99674604992888364060162878578383294251792887806732",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0086004037382447381280365202440020606847846558972",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3262700000/100550801891",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "35296801891/20000000",
+              "original_purchase_usage_usd": "767429481217/10000000",
+              "retained_purchase_usage_usd": "5127603053/5000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-06-28": {
+              "holding_moment": "1.0166197902707935797171190346666253061662242212883",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0189945931922228892157895325872138248118867135882",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "4354040000/100692946661",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "13612146661/20000000",
+              "original_purchase_usage_usd": "1535009494957/20000000",
+              "retained_purchase_usage_usd": "1723117069/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-07-31": {
+              "holding_moment": "0.99558533425602175274402010995296474731126138177370",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0088962906142202081044331944368432278452476416448",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "661548000/20143374757",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "6912414757/4000000",
+              "original_purchase_usage_usd": "1531982286939/20000000",
+              "retained_purchase_usage_usd": "11447089829/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-08-30": {
+              "holding_moment": "1.0296628895036742468595162567988264961783492204676",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0328822285362857287141425534260735509732780212997",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "462175000/10089661353",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "846161353/2000000",
+              "original_purchase_usage_usd": "775946710071/10000000",
+              "retained_purchase_usage_usd": "92231449/2000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-09-30": {
+              "holding_moment": "0.99693434258644543982673177346987322686407640988511",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0199104764400713686421123687153929140883658169284",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2652640000/100929401509",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "47876601509/20000000",
+              "original_purchase_usage_usd": "777382012307/10000000",
+              "retained_purchase_usage_usd": "38624586771/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-10-31": {
+              "holding_moment": "1.0253603573791895118232401480866069766881909860280",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0331803651799214142652479978205201394276833409751",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "919458000/20191534169",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "1802374169/4000000",
+              "original_purchase_usage_usd": "778051417831/10000000",
+              "retained_purchase_usage_usd": "968825219/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-11-29": {
+              "holding_moment": "1.0030912854850024754445090915403972108466615142103",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0310300310187700500650252456477740146158949890056",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1198575000/50430944077",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "26459444077/10000000",
+              "original_purchase_usage_usd": "390233262979/5000000",
+              "retained_purchase_usage_usd": "8559216463/4000000",
+              "purchase_quantities_reduced": true
+            }
+          },
+          "causal_prefix": {
+            "full_and_prefix_equal": true,
+            "daily_marks": 23,
+            "decisions": 2,
+            "independent_nav_error_usd": "0",
+            "scope": {
+              "last_day": "2019-02-01",
+              "sessions": 23,
+              "nominal_marks": 5913,
+              "event_dates": 20,
+              "event_rows": 53,
+              "forecasts": 2,
+              "release_keys": 2162,
+              "retained_release_values_after_cutoff": 3,
+              "cta_keys": 10890,
+              "halt_keys": 0,
+              "trade_keys": 21536,
+              "locked_economic_ids": [],
+              "excluded_future_locked_ids": []
+            },
+            "trace": {
+              "signals": "4c069df7ae057bd1aee4669d24e33f2c361023acd08201f6d138bda717672832",
+              "submitted": "1eeeb900b87d0895c16b89d0ad089c4260392fd28995698848a94ba9d70006a5",
+              "fills": "a0506da1bd3cfdce156e948cb48de4788b47571814518c277801e48b02fed84f",
+              "daily": "d88fd134329b0ac720bcdc9311adc04696160f74f578d343fb9b131f49feca6a"
+            },
+            "stop": null
+          },
+          "solver_retries": {
+            "full": [],
+            "prefix": []
+          }
+        },
+        "boosted_market": {
+          "book": {
+            "status": "complete",
+            "missing_input": null,
+            "sessions": 253,
+            "last_reconciled_date": "2019-12-31",
+            "decisions": 12,
+            "summary": {
+              "sessions": 253,
+              "terminal_nav_usd": "100838.486140",
+              "log_growth": 0.008349903724,
+              "maximum_drawdown": 0.001244041836,
+              "commissions_usd": "12.681360",
+              "submitted_lines": 129,
+              "filled_lines": 129,
+              "traded_notional_over_mean_nav": 0.420376194155
+            },
+            "accounting": {
+              "independent_daily_nav_marks": 253,
+              "independent_signal_batches": 12,
+              "independent_fills": 129,
+              "maximum_nav_error_usd": "0",
+              "terminal_nav_usd": "100838.486140",
+              "net_return": "0.0083848614",
+              "maximum_drawdown": "0.0012440418358996304437722400026625985234",
+              "drawdown_peak_date": "2019-01-10",
+              "drawdown_trough_date": "2019-01-14",
+              "traded_notional_usd": "42271.20",
+              "fees_usd": "12.681360",
+              "released_dividend_claims": 24,
+              "gross_distributions_usd": "67.41750",
+              "ending_receivables_usd": "5.64000",
+              "ending_unsettled_sales_usd": "0"
+            },
+            "execution_refusals": {},
+            "package_choices": {
+              "base": 12
+            },
+            "signals_with_monthly_risk_breach": 0,
+            "sessions_with_locked_economic_rights": 0,
+            "terminal_loss_usd": "-41924307/50000",
+            "ledger_sha256": {
+              "signals": "220bc28d801b023ab54a535b9cdb818d7d3f8b419edb274abc6aaa4941c243ca",
+              "submitted": "3de34c70ff825f4183c4b70be2d88337399192ded4c97eff1d3210560f8330c0",
+              "fills": "84a2c52d31c71231244fb36701181bcacb24783c769348caf05e5daa338647ae",
+              "daily": "44edc6e124ec89a32f3a15a3a744b1b798b6e07a81e22b57f07e3986948f5438"
+            }
+          },
+          "counts": {
+            "holding_limit_breach": 0,
+            "selected_moment_breach": 0,
+            "selected_monthly_probability_breach": 0,
+            "pretrade_over_cap": 0,
+            "purchase_quantities_reduced": 12
+          },
+          "signals": {
+            "2018-12-31": {
+              "holding_moment": "1",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0574858343990780894841588857999641859342920417066",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "0",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "5000",
+              "original_purchase_usage_usd": "279713324031/4000000",
+              "retained_purchase_usage_usd": "9543118913/2000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-01-31": {
+              "holding_moment": "1.0201029849788542264091056991755045753796992336366",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0555047480646570370136065076790103775187829851661",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2482730000/50151690013",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "497090013/10000000",
+              "original_purchase_usage_usd": "694776004153/10000000",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-02-28": {
+              "holding_moment": "0.99904474527516961826950329497633516506960748695555",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0400165530384802422289494083565763078284335820793",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "186660000/25080207737",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "21347007737/5000000",
+              "original_purchase_usage_usd": "396959428447/5000000",
+              "retained_purchase_usage_usd": "79435397871/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-03-29": {
+              "holding_moment": "1.0081769559189541970779662113122303617384169378171",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0229947834935496818331294228156320474822932401660",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2420360000/50229233329",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "1822033329/10000000",
+              "original_purchase_usage_usd": "310047890671/4000000",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-04-30": {
+              "holding_moment": "1.0114867055903080531284734056048745924399394651149",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0382119766203750620538038020591507950838015595083",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2686640000/100434877319",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "46702077319/20000000",
+              "original_purchase_usage_usd": "1583114030309/20000000",
+              "retained_purchase_usage_usd": "7520372143/4000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-05-31": {
+              "holding_moment": "1.0031611175941645237665725581152938875522240379688",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0320621924744153298479539560215533499701859124212",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "320900000/11162626939",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "42701642451/20000000",
+              "original_purchase_usage_usd": "1574972082761/20000000",
+              "retained_purchase_usage_usd": "4483969193/2500000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-06-28": {
+              "holding_moment": "1.0023093071076992717263714300854300734332599679020",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0192874864547947138387648705352061010612141876503",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "418460000/12571817383",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "4202617383/2500000",
+              "original_purchase_usage_usd": "1411498984329/20000000",
+              "retained_purchase_usage_usd": "11424039469/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-07-31": {
+              "holding_moment": "1.0046934072078921003482965557869558080051217581386",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0212839686871165496661905401260512594499731922654",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3801520000/100583159191",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "24552759191/20000000",
+              "original_purchase_usage_usd": "311256393757/4000000",
+              "retained_purchase_usage_usd": "4016168093/5000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-08-30": {
+              "holding_moment": "1.0203429332118863512691337929287101151008627491254",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0472644248699168922083071083751995155525857330136",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3156220000/100737981869",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "37613581869/20000000",
+              "original_purchase_usage_usd": "1589432559597/20000000",
+              "retained_purchase_usage_usd": "30141163511/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-09-30": {
+              "holding_moment": "1.0034797918772666895267655788968287919766226719704",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0438165960518713323818757934092124351605989189750",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2444420000/100800923043",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "51912523043/20000000",
+              "original_purchase_usage_usd": "1594408857609/20000000",
+              "retained_purchase_usage_usd": "14417889/6250",
+              "purchase_quantities_reduced": true
+            },
+            "2019-10-31": {
+              "holding_moment": "1.0010566228360754763713655504852573683832737513279",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0412011840068296833641254351160053019468365339879",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "221590000/7201701581",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "19389311067/10000000",
+              "original_purchase_usage_usd": "1597099839609/20000000",
+              "retained_purchase_usage_usd": "14483192523/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-11-29": {
+              "holding_moment": "1.0075327002665624510382637886939868836396593865931",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0417388371020454486921416028274058171853831053033",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1958330000/100770664583",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "61604064583/20000000",
+              "original_purchase_usage_usd": "160016836811/2000000",
+              "retained_purchase_usage_usd": "14527313219/5000000",
+              "purchase_quantities_reduced": true
+            }
+          },
+          "causal_prefix": {
+            "full_and_prefix_equal": true,
+            "daily_marks": 23,
+            "decisions": 2,
+            "independent_nav_error_usd": "0",
+            "scope": {
+              "last_day": "2019-02-01",
+              "sessions": 23,
+              "nominal_marks": 5913,
+              "event_dates": 20,
+              "event_rows": 53,
+              "forecasts": 2,
+              "release_keys": 2162,
+              "retained_release_values_after_cutoff": 3,
+              "cta_keys": 10890,
+              "halt_keys": 0,
+              "trade_keys": 21536,
+              "locked_economic_ids": [],
+              "excluded_future_locked_ids": []
+            },
+            "trace": {
+              "signals": "bb0714210a00ae6ddf3acecf2831b3d6bfd33788962199cd955bccb2c014d437",
+              "submitted": "7e56b8328cf98e002cd7a89a0f09c720da0b37b806cc58a5dc4324dcb606af2c",
+              "fills": "8a87f1a7ac57b934c67428f725e026176a60d327f1db16e5f375ca3ebbac55cc",
+              "daily": "cb3bcbbc25d5b3d2eb528b8df53c42307aa827f817cd4c2c4b9716ddd2d3b6c0"
+            },
+            "stop": null
+          },
+          "solver_retries": {
+            "full": [],
+            "prefix": []
+          }
+        },
+        "average_50_50": {
+          "book": {
+            "status": "complete",
+            "missing_input": null,
+            "sessions": 253,
+            "last_reconciled_date": "2019-12-31",
+            "decisions": 12,
+            "summary": {
+              "sessions": 253,
+              "terminal_nav_usd": "100860.634846",
+              "log_growth": 0.008569524969,
+              "maximum_drawdown": 0.0011564544,
+              "commissions_usd": "12.222654",
+              "submitted_lines": 135,
+              "filled_lines": 135,
+              "traded_notional_over_mean_nav": 0.405047214367
+            },
+            "accounting": {
+              "independent_daily_nav_marks": 253,
+              "independent_signal_batches": 12,
+              "independent_fills": 135,
+              "maximum_nav_error_usd": "0",
+              "terminal_nav_usd": "100860.634846",
+              "net_return": "0.00860634846",
+              "maximum_drawdown": "0.0011564543998060693697583994840038475883",
+              "drawdown_peak_date": "2019-01-10",
+              "drawdown_trough_date": "2019-01-14",
+              "traded_notional_usd": "40742.18",
+              "fees_usd": "12.222654",
+              "released_dividend_claims": 26,
+              "gross_distributions_usd": "68.76000",
+              "ending_receivables_usd": "4.62750",
+              "ending_unsettled_sales_usd": "0"
+            },
+            "execution_refusals": {},
+            "package_choices": {
+              "base": 12
+            },
+            "signals_with_monthly_risk_breach": 0,
+            "sessions_with_locked_economic_rights": 0,
+            "terminal_loss_usd": "-430317423/500000",
+            "ledger_sha256": {
+              "signals": "09524a498d2c3c8b3febfa31cf708ebaed7787937c4aa6031d6c7779146263dc",
+              "submitted": "a80064abfbfd3a7ea70553eedcc3ae8d25fcb580d68c9b9f97816e2c83bb5ba7",
+              "fills": "98014d988a57865e332f337433752ac0f21508727db455d3016d1c1788f81571",
+              "daily": "fff9bdbb551d68757ca5bb9d23d86865340686e7d28e77eca49dd1f5fc836dff"
+            }
+          },
+          "counts": {
+            "holding_limit_breach": 0,
+            "selected_moment_breach": 0,
+            "selected_monthly_probability_breach": 0,
+            "pretrade_over_cap": 0,
+            "purchase_quantities_reduced": 12
+          },
+          "signals": {
+            "2018-12-31": {
+              "holding_moment": "1",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0562173178065392084256002382661693092422004033735",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "0",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "5000",
+              "original_purchase_usage_usd": "1597984802983/20000000",
+              "retained_purchase_usage_usd": "47444435311/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-01-31": {
+              "holding_moment": "1.0172021801349341849109071345695107050513218436760",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0401559073370295133323468875658333166056341966678",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1236657500/25077920221",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "344770221/5000000",
+              "original_purchase_usage_usd": "195565338391/2500000",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-02-28": {
+              "holding_moment": "1.0068527588820424347892124696621441758914004994270",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0373933619752693060840214659261260972109008362128",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "510812500/25092912387",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "14876662387/5000000",
+              "original_purchase_usage_usd": "98585941217/1250000",
+              "retained_purchase_usage_usd": "51523079391/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-03-29": {
+              "holding_moment": "1.0091166089904940856911044927776391878096980789655",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0274628132365775922287064393095561190536596165486",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3977230000/100476369819",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "20931769819/20000000",
+              "original_purchase_usage_usd": "97322143869/1250000",
+              "retained_purchase_usage_usd": "96248637/125000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-04-30": {
+              "holding_moment": "1.0229479708729246535076894315273885997769843636581",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0476688153406472389979515646016855682066301180673",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "625940000/20091926149",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "7573126149/4000000",
+              "original_purchase_usage_usd": "316302429059/4000000",
+              "retained_purchase_usage_usd": "15058756571/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-05-31": {
+              "holding_moment": "1.0005261369054746065926647413786647318877619911873",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0381691950676095170535133287528233782563923344785",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "98586800/4019762187",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "2048026187/800000",
+              "original_purchase_usage_usd": "395600329869/5000000",
+              "retained_purchase_usage_usd": "8635093657/4000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-06-28": {
+              "holding_moment": "1.0021777070575114455181756256236335932073526970386",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0196339115612635436233491897780197998845308228544",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3348390000/100605552499",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "33637752499/20000000",
+              "original_purchase_usage_usd": "154630612217/2000000",
+              "retained_purchase_usage_usd": "6041897417/5000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-07-31": {
+              "holding_moment": "1.0082533059312222961985519829297573243015864161728",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0227328307964311014342109232379485184893737164463",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1325950000/33541230847",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "21066692541/20000000",
+              "original_purchase_usage_usd": "387908518939/5000000",
+              "retained_purchase_usage_usd": "6511322291/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-08-30": {
+              "holding_moment": "1.0232638616387432517386871622460783610662048283523",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0520338721635647646347147402021887959499278830004",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3344380000/100792196443",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "33904596443/20000000",
+              "original_purchase_usage_usd": "796104586673/10000000",
+              "retained_purchase_usage_usd": "2816911753/2500000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-09-30": {
+              "holding_moment": "1.0018665924861794405772852736846321186395024220576",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0472180947651146484445340709463191711720675216398",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1774570000/100834828513",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "65343428513/20000000",
+              "original_purchase_usage_usd": "1601257625201/20000000",
+              "retained_purchase_usage_usd": "7217917141/2500000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-10-31": {
+              "holding_moment": "1.0027230489735987412309047107519568332862766804016",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0464310371241642393385242295464665578383253852644",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "573875000/16809113421",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "15994840263/10000000",
+              "original_purchase_usage_usd": "31930995021/400000",
+              "retained_purchase_usage_usd": "5461085791/4000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-11-29": {
+              "holding_moment": "1.0097728690591570182954459600622047290326220208012",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0491015564910406524520170492159399595742204362503",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2060140000/100804440493",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "59601640493/20000000",
+              "original_purchase_usage_usd": "160016836811/2000000",
+              "retained_purchase_usage_usd": "26139920649/10000000",
+              "purchase_quantities_reduced": true
+            }
+          },
+          "causal_prefix": {
+            "full_and_prefix_equal": true,
+            "daily_marks": 23,
+            "decisions": 2,
+            "independent_nav_error_usd": "0",
+            "scope": {
+              "last_day": "2019-02-01",
+              "sessions": 23,
+              "nominal_marks": 5913,
+              "event_dates": 20,
+              "event_rows": 53,
+              "forecasts": 2,
+              "release_keys": 2162,
+              "retained_release_values_after_cutoff": 3,
+              "cta_keys": 10890,
+              "halt_keys": 0,
+              "trade_keys": 21536,
+              "locked_economic_ids": [],
+              "excluded_future_locked_ids": []
+            },
+            "trace": {
+              "signals": "5ae9ba49cbb681c25e782a9df641167bd872cd082569e6d22f828af0e5380186",
+              "submitted": "b60a6a713890b096346b11918034462deb3bd5cbcac43a198102506919c227ab",
+              "fills": "c811427f4d8032ca9ea30dd366ce5e100cf9eb0010693233238c5a03441c7e09",
+              "daily": "1c842b92dec61d89cb5aa1483e0cd06f72d61d70acd9cff625dfe721c7410311"
+            },
+            "stop": null
+          },
+          "solver_retries": {
+            "full": [],
+            "prefix": []
+          }
+        }
+      },
+      "score": {
+        "groups_net_log_growth": {
+          "2021": {
+            "average_50_50": 0.0037876974984510287,
+            "boosted_market": 0.0023852404109882394,
+            "history": 0.0040366772545158466
+          },
+          "M04": {
+            "average_50_50": -0.00028921635014510043,
+            "boosted_market": -0.0003434335739861461,
+            "history": -0.004063079745079802
+          },
+          "2019": {
+            "history": 0.009491496416626931,
+            "boosted_market": 0.00834990372389737,
+            "average_50_50": 0.008569524969451302
+          }
+        },
+        "2019_all_checks_by_forecast": {
+          "history": true,
+          "boosted_market": true,
+          "average_50_50": true
+        },
+        "all_three_groups_compared": true,
+        "group_endpoint_benchmarks": {
+          "2021": 0.0040366772545158466,
+          "M04": -0.0003434335739861461,
+          "2019": 0.009491496416626931
+        },
+        "group_losses_log_units": {
+          "2021": {
+            "history": 0,
+            "boosted_market": 0.0016514368435276072,
+            "average_50_50": 0.0002489797560648178
+          },
+          "M04": {
+            "history": 0.0037196461710936562,
+            "boosted_market": 0,
+            "average_50_50": 0
+          },
+          "2019": {
+            "history": 0,
+            "boosted_market": 0.0011415926927295615,
+            "average_50_50": 0.0009219714471756287
+          }
+        },
+        "worst_regret_log_units": {
+          "history": 0.0037196461710936562,
+          "boosted_market": 0.0016514368435276072,
+          "average_50_50": 0.0009219714471756287
+        },
+        "all_average_risk_checks_pass": true,
+        "average_passes_frozen_criterion": true,
+        "paired_2019": {
+          "history": {
+            "months": [
+              {
+                "start": "2018-12-31",
+                "end": "2019-01-31",
+                "average_50_50": 0.0031119616605369783,
+                "history": 0.003318091271554932,
+                "average_minus_endpoint": -0.0002061296110178654
+              },
+              {
+                "start": "2019-01-31",
+                "end": "2019-02-28",
+                "average_50_50": 0.000597644713747584,
+                "history": 0.0011805234208116752,
+                "average_minus_endpoint": -0.0005828787070641806
+              },
+              {
+                "start": "2019-02-28",
+                "end": "2019-03-29",
+                "average_50_50": 0.0010427813111564274,
+                "history": 0.0008834995715697567,
+                "average_minus_endpoint": 0.00015928173958671343
+              },
+              {
+                "start": "2019-03-29",
+                "end": "2019-04-30",
+                "average_50_50": -0.00016661100043532565,
+                "history": 0.0006919046773857047,
+                "average_minus_endpoint": -0.000858515677821085
+              },
+              {
+                "start": "2019-04-30",
+                "end": "2019-05-31",
+                "average_50_50": 0.0003426056134752938,
+                "history": -0.0005811136953127252,
+                "average_minus_endpoint": 0.0009237193087879637
+              },
+              {
+                "start": "2019-05-31",
+                "end": "2019-06-28",
+                "average_50_50": 0.0011088816829810178,
+                "history": 0.0014126629489029988,
+                "average_minus_endpoint": -0.0003037812659217236
+              },
+              {
+                "start": "2019-06-28",
+                "end": "2019-07-31",
+                "average_50_50": 0.0001802923033929906,
+                "history": 0.00023759639981399324,
+                "average_minus_endpoint": -5.7304096421115984e-05
+              },
+              {
+                "start": "2019-07-31",
+                "end": "2019-08-30",
+                "average_50_50": 0.0016731941274507104,
+                "history": 0.0017830135772344885,
+                "average_minus_endpoint": -0.00010981944978352752
+              },
+              {
+                "start": "2019-08-30",
+                "end": "2019-09-30",
+                "average_50_50": 0.0004228805205516247,
+                "history": 0.00032491330993305705,
+                "average_minus_endpoint": 9.796721061854736e-05
+              },
+              {
+                "start": "2019-09-30",
+                "end": "2019-10-31",
+                "average_50_50": 0.00019685717079377237,
+                "history": 0.0002800509795414962,
+                "average_minus_endpoint": -8.319380874772055e-05
+              },
+              {
+                "start": "2019-10-31",
+                "end": "2019-11-29",
+                "average_50_50": -0.0004982669148367601,
+                "history": -0.0009491914328469798,
+                "average_minus_endpoint": 0.0004509245180101142
+              },
+              {
+                "start": "2019-11-29",
+                "end": "2019-12-31",
+                "average_50_50": 0.00055730378063699,
+                "history": 0.0009095453880389002,
+                "average_minus_endpoint": -0.00035224160740180116
+              }
+            ],
+            "months_with_higher_average_growth": 4,
+            "months_with_identical_growth": 0,
+            "annual_log_growth_average_minus_endpoint": -0.0009219714471756812,
+            "terminal_nav_average_minus_endpoint_usd": "-46516753/500000"
+          },
+          "boosted_market": {
+            "months": [
+              {
+                "start": "2018-12-31",
+                "end": "2019-01-31",
+                "average_50_50": 0.0031119616605369783,
+                "boosted_market": 0.003029207574506807,
+                "average_minus_endpoint": 8.275408603016998e-05
+              },
+              {
+                "start": "2019-01-31",
+                "end": "2019-02-28",
+                "average_50_50": 0.000597644713747584,
+                "boosted_market": 0.0001739662621902534,
+                "average_minus_endpoint": 0.0004236784515571128
+              },
+              {
+                "start": "2019-02-28",
+                "end": "2019-03-29",
+                "average_50_50": 0.0010427813111564274,
+                "boosted_market": 0.0013710151713885652,
+                "average_minus_endpoint": -0.0003282338602323966
+              },
+              {
+                "start": "2019-03-29",
+                "end": "2019-04-30",
+                "average_50_50": -0.00016661100043532565,
+                "boosted_market": -0.0002348444069019396,
+                "average_minus_endpoint": 6.823340646666193e-05
+              },
+              {
+                "start": "2019-04-30",
+                "end": "2019-05-31",
+                "average_50_50": 0.0003426056134752938,
+                "boosted_market": 0.0002863647997955045,
+                "average_minus_endpoint": 5.624081367990361e-05
+              },
+              {
+                "start": "2019-05-31",
+                "end": "2019-06-28",
+                "average_50_50": 0.0011088816829810178,
+                "boosted_market": 0.0011032394285734994,
+                "average_minus_endpoint": 5.642254407687013e-06
+              },
+              {
+                "start": "2019-06-28",
+                "end": "2019-07-31",
+                "average_50_50": 0.0001802923033929906,
+                "boosted_market": 8.570516644449475e-05,
+                "average_minus_endpoint": 9.458713694824998e-05
+              },
+              {
+                "start": "2019-07-31",
+                "end": "2019-08-30",
+                "average_50_50": 0.0016731941274507104,
+                "boosted_market": 0.0015380670674343998,
+                "average_minus_endpoint": 0.00013512706001640214
+              },
+              {
+                "start": "2019-08-30",
+                "end": "2019-09-30",
+                "average_50_50": 0.0004228805205516247,
+                "boosted_market": 0.0006246057164374931,
+                "average_minus_endpoint": -0.00020172519588590394
+              },
+              {
+                "start": "2019-09-30",
+                "end": "2019-10-31",
+                "average_50_50": 0.00019685717079377237,
+                "boosted_market": 0.00022714564205262493,
+                "average_minus_endpoint": -3.0288471258837785e-05
+              },
+              {
+                "start": "2019-10-31",
+                "end": "2019-11-29",
+                "average_50_50": -0.0004982669148367601,
+                "boosted_market": -0.0005273710913199839,
+                "average_minus_endpoint": 2.9104176483173193e-05
+              },
+              {
+                "start": "2019-11-29",
+                "end": "2019-12-31",
+                "average_50_50": 0.00055730378063699,
+                "boosted_market": 0.000672802393295394,
+                "average_minus_endpoint": -0.0001154986126583167
+              }
+            ],
+            "months_with_higher_average_growth": 8,
+            "months_with_identical_growth": 0,
+            "annual_log_growth_average_minus_endpoint": 0.0002196212455539056,
+            "terminal_nav_average_minus_endpoint_usd": "11074353/500000"
+          }
+        }
+      }
+    },
+    "joint_2019": {
+      "books": {
+        "history": {
+          "book": {
+            "status": "complete",
+            "missing_input": null,
+            "sessions": 253,
+            "last_reconciled_date": "2019-12-31",
+            "decisions": 12,
+            "summary": {
+              "sessions": 253,
+              "terminal_nav_usd": "100953.6683520",
+              "log_growth": 0.009491496417,
+              "maximum_drawdown": 0.001526413341,
+              "commissions_usd": "6.344148",
+              "submitted_lines": 82,
+              "filled_lines": 82,
+              "traded_notional_over_mean_nav": 0.210076726838
+            },
+            "accounting": {
+              "independent_daily_nav_marks": 253,
+              "independent_signal_batches": 12,
+              "independent_fills": 82,
+              "maximum_nav_error_usd": "0",
+              "terminal_nav_usd": "100953.6683520",
+              "net_return": "0.00953668352",
+              "maximum_drawdown": "0.0015264133409840596227629968322872106575",
+              "drawdown_peak_date": "2019-10-30",
+              "drawdown_trough_date": "2019-11-11",
+              "traded_notional_usd": "21147.16",
+              "fees_usd": "6.344148",
+              "released_dividend_claims": 28,
+              "gross_distributions_usd": "102.0575000",
+              "ending_receivables_usd": "2.0150",
+              "ending_unsettled_sales_usd": "0"
+            },
+            "execution_refusals": {},
+            "package_choices": {
+              "base": 12
+            },
+            "signals_with_monthly_risk_breach": 0,
+            "sessions_with_locked_economic_rights": 0,
+            "terminal_loss_usd": "-14901068/15625",
+            "ledger_sha256": {
+              "signals": "93d68a8ec6b03ebe55a472f24b58769a56c8e47485e82ee802df0c279ee27e7e",
+              "submitted": "75662eb56557a08685fbce87598c6cadf80e0a5bf0c3574003928768d49f2e4c",
+              "fills": "a2f333a92a1094bcd151ed77568412ebe0647f52f3b16e7aa0830135a63335f0",
+              "daily": "87a114d00cea43ce4440ad0eb330109fa1d88ccf5040b9954834b2ae698cbdb5"
+            }
+          },
+          "counts": {
+            "holding_limit_breach": 0,
+            "selected_moment_breach": 0,
+            "selected_monthly_probability_breach": 0,
+            "pretrade_over_cap": 1,
+            "purchase_quantities_reduced": 12
+          },
+          "signals": {
+            "2018-12-31": {
+              "holding_moment": "1",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0548798720986282629875215614927373408065480161283",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "0",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "5000",
+              "original_purchase_usage_usd": "798542864227/10000000",
+              "retained_purchase_usage_usd": "96328193209/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-01-31": {
+              "holding_moment": "1.0090745428540507299156607119956473827547225633677",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0100898097978870572169238959121796288919602064427",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "5066370000/100332360223",
+              "pretrade_over_cap": true,
+              "pretrade_budget_usd": 0,
+              "original_purchase_usage_usd": "23715141767/312500",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-02-28": {
+              "holding_moment": "1.0036327493581669716938063320581778780127172794040",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0071654577788760767375830576160013637876784781432",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "873100000/20090174973",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "2628174973/4000000",
+              "original_purchase_usage_usd": "763587145227/10000000",
+              "retained_purchase_usage_usd": "2350381921/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-03-29": {
+              "holding_moment": "1.0076414515826915151108586642055031679884291625720",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0142950774112696136232560553050015590008160162730",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2058825000/50269831193",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "9093331193/10000000",
+              "original_purchase_usage_usd": "767458981631/10000000",
+              "retained_purchase_usage_usd": "4681038539/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-04-30": {
+              "holding_moment": "1.0115478050687478813686091730185196557745471112001",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0171678346062430743171251143511360280337838614003",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "48520500/1257615629",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "287205629/250000",
+              "original_purchase_usage_usd": "1544743187327/20000000",
+              "retained_purchase_usage_usd": "7520638143/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-05-31": {
+              "holding_moment": "0.99674604992888364060162878578383294251792887806732",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0086004037382447381280365202440020606847846558972",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3262700000/100550801891",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "35296801891/20000000",
+              "original_purchase_usage_usd": "767429481217/10000000",
+              "retained_purchase_usage_usd": "5127603053/5000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-06-28": {
+              "holding_moment": "1.0166197902707935797171190346666253061662242212883",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0189945931922228892157895325872138248118867135882",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "4354040000/100692946661",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "13612146661/20000000",
+              "original_purchase_usage_usd": "1535009494957/20000000",
+              "retained_purchase_usage_usd": "1723117069/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-07-31": {
+              "holding_moment": "0.99558533425602175274402010995296474731126138177370",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0088962906142202081044331944368432278452476416448",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "661548000/20143374757",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "6912414757/4000000",
+              "original_purchase_usage_usd": "1531982286939/20000000",
+              "retained_purchase_usage_usd": "11447089829/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-08-30": {
+              "holding_moment": "1.0296628895036742468595162567988264961783492204676",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0328822285362857287141425534260735509732780212997",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "462175000/10089661353",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "846161353/2000000",
+              "original_purchase_usage_usd": "775946710071/10000000",
+              "retained_purchase_usage_usd": "92231449/2000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-09-30": {
+              "holding_moment": "0.99693434258644543982673177346987322686407640988511",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0199104764400713686421123687153929140883658169284",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2652640000/100929401509",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "47876601509/20000000",
+              "original_purchase_usage_usd": "777382012307/10000000",
+              "retained_purchase_usage_usd": "38624586771/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-10-31": {
+              "holding_moment": "1.0253603573791895118232401480866069766881909860280",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0331803651799214142652479978205201394276833409751",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "919458000/20191534169",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "1802374169/4000000",
+              "original_purchase_usage_usd": "778051417831/10000000",
+              "retained_purchase_usage_usd": "968825219/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-11-29": {
+              "holding_moment": "1.0030912854850024754445090915403972108466615142103",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0310300310187700500650252456477740146158949890056",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1198575000/50430944077",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "26459444077/10000000",
+              "original_purchase_usage_usd": "390233262979/5000000",
+              "retained_purchase_usage_usd": "8559216463/4000000",
+              "purchase_quantities_reduced": true
+            }
+          },
+          "causal_prefix": {
+            "full_and_prefix_equal": true,
+            "daily_marks": 23,
+            "decisions": 2,
+            "independent_nav_error_usd": "0",
+            "scope": {
+              "last_day": "2019-02-01",
+              "sessions": 23,
+              "nominal_marks": 5935,
+              "event_dates": 20,
+              "event_rows": 53,
+              "forecasts": 2,
+              "release_keys": 2162,
+              "retained_release_values_after_cutoff": 3,
+              "cta_keys": 10890,
+              "halt_keys": 0,
+              "trade_keys": 21536,
+              "locked_economic_ids": [],
+              "excluded_future_locked_ids": []
+            },
+            "trace": {
+              "signals": "4c069df7ae057bd1aee4669d24e33f2c361023acd08201f6d138bda717672832",
+              "submitted": "1eeeb900b87d0895c16b89d0ad089c4260392fd28995698848a94ba9d70006a5",
+              "fills": "a0506da1bd3cfdce156e948cb48de4788b47571814518c277801e48b02fed84f",
+              "daily": "d88fd134329b0ac720bcdc9311adc04696160f74f578d343fb9b131f49feca6a"
+            },
+            "stop": null
+          },
+          "solver_retries": {
+            "full": [],
+            "prefix": []
+          }
+        },
+        "boosted_market": {
+          "book": {
+            "status": "complete",
+            "missing_input": null,
+            "sessions": 253,
+            "last_reconciled_date": "2019-12-31",
+            "decisions": 12,
+            "summary": {
+              "sessions": 253,
+              "terminal_nav_usd": "100838.486140",
+              "log_growth": 0.008349903724,
+              "maximum_drawdown": 0.001244041836,
+              "commissions_usd": "12.681360",
+              "submitted_lines": 129,
+              "filled_lines": 129,
+              "traded_notional_over_mean_nav": 0.420376194155
+            },
+            "accounting": {
+              "independent_daily_nav_marks": 253,
+              "independent_signal_batches": 12,
+              "independent_fills": 129,
+              "maximum_nav_error_usd": "0",
+              "terminal_nav_usd": "100838.486140",
+              "net_return": "0.0083848614",
+              "maximum_drawdown": "0.0012440418358996304437722400026625985234",
+              "drawdown_peak_date": "2019-01-10",
+              "drawdown_trough_date": "2019-01-14",
+              "traded_notional_usd": "42271.20",
+              "fees_usd": "12.681360",
+              "released_dividend_claims": 24,
+              "gross_distributions_usd": "67.41750",
+              "ending_receivables_usd": "5.64000",
+              "ending_unsettled_sales_usd": "0"
+            },
+            "execution_refusals": {},
+            "package_choices": {
+              "base": 12
+            },
+            "signals_with_monthly_risk_breach": 0,
+            "sessions_with_locked_economic_rights": 0,
+            "terminal_loss_usd": "-41924307/50000",
+            "ledger_sha256": {
+              "signals": "220bc28d801b023ab54a535b9cdb818d7d3f8b419edb274abc6aaa4941c243ca",
+              "submitted": "3de34c70ff825f4183c4b70be2d88337399192ded4c97eff1d3210560f8330c0",
+              "fills": "84a2c52d31c71231244fb36701181bcacb24783c769348caf05e5daa338647ae",
+              "daily": "44edc6e124ec89a32f3a15a3a744b1b798b6e07a81e22b57f07e3986948f5438"
+            }
+          },
+          "counts": {
+            "holding_limit_breach": 0,
+            "selected_moment_breach": 0,
+            "selected_monthly_probability_breach": 0,
+            "pretrade_over_cap": 0,
+            "purchase_quantities_reduced": 12
+          },
+          "signals": {
+            "2018-12-31": {
+              "holding_moment": "1",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0574858343990780894841588857999641859342920417066",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "0",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "5000",
+              "original_purchase_usage_usd": "279713324031/4000000",
+              "retained_purchase_usage_usd": "9543118913/2000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-01-31": {
+              "holding_moment": "1.0201029849788542264091056991755045753796992336366",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0555047480646570370136065076790103775187829851661",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2482730000/50151690013",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "497090013/10000000",
+              "original_purchase_usage_usd": "694776004153/10000000",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-02-28": {
+              "holding_moment": "0.99904474527516961826950329497633516506960748695555",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0400165530384802422289494083565763078284335820793",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "186660000/25080207737",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "21347007737/5000000",
+              "original_purchase_usage_usd": "396959428447/5000000",
+              "retained_purchase_usage_usd": "79435397871/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-03-29": {
+              "holding_moment": "1.0081769559189541970779662113122303617384169378171",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0229947834935496818331294228156320474822932401660",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2420360000/50229233329",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "1822033329/10000000",
+              "original_purchase_usage_usd": "310047890671/4000000",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-04-30": {
+              "holding_moment": "1.0114867055903080531284734056048745924399394651149",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0382119766203750620538038020591507950838015595083",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2686640000/100434877319",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "46702077319/20000000",
+              "original_purchase_usage_usd": "1583114030309/20000000",
+              "retained_purchase_usage_usd": "7520372143/4000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-05-31": {
+              "holding_moment": "1.0031611175941645237665725581152938875522240379688",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0320621924744153298479539560215533499701859124212",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "320900000/11162626939",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "42701642451/20000000",
+              "original_purchase_usage_usd": "1574972082761/20000000",
+              "retained_purchase_usage_usd": "4483969193/2500000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-06-28": {
+              "holding_moment": "1.0023093071076992717263714300854300734332599679020",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0192874864547947138387648705352061010612141876503",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "418460000/12571817383",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "4202617383/2500000",
+              "original_purchase_usage_usd": "1411498984329/20000000",
+              "retained_purchase_usage_usd": "11424039469/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-07-31": {
+              "holding_moment": "1.0046934072078921003482965557869558080051217581386",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0212839686871165496661905401260512594499731922654",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3801520000/100583159191",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "24552759191/20000000",
+              "original_purchase_usage_usd": "311256393757/4000000",
+              "retained_purchase_usage_usd": "4016168093/5000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-08-30": {
+              "holding_moment": "1.0203429332118863512691337929287101151008627491254",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0472644248699168922083071083751995155525857330136",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3156220000/100737981869",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "37613581869/20000000",
+              "original_purchase_usage_usd": "1589432559597/20000000",
+              "retained_purchase_usage_usd": "30141163511/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-09-30": {
+              "holding_moment": "1.0034797918772666895267655788968287919766226719704",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0438165960518713323818757934092124351605989189750",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2444420000/100800923043",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "51912523043/20000000",
+              "original_purchase_usage_usd": "1594408857609/20000000",
+              "retained_purchase_usage_usd": "14417889/6250",
+              "purchase_quantities_reduced": true
+            },
+            "2019-10-31": {
+              "holding_moment": "1.0010566228360754763713655504852573683832737513279",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0412011840068296833641254351160053019468365339879",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "221590000/7201701581",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "19389311067/10000000",
+              "original_purchase_usage_usd": "1597099839609/20000000",
+              "retained_purchase_usage_usd": "14483192523/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-11-29": {
+              "holding_moment": "1.0075327002665624510382637886939868836396593865931",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0417388371020454486921416028274058171853831053033",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1958330000/100770664583",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "61604064583/20000000",
+              "original_purchase_usage_usd": "160016836811/2000000",
+              "retained_purchase_usage_usd": "14527313219/5000000",
+              "purchase_quantities_reduced": true
+            }
+          },
+          "causal_prefix": {
+            "full_and_prefix_equal": true,
+            "daily_marks": 23,
+            "decisions": 2,
+            "independent_nav_error_usd": "0",
+            "scope": {
+              "last_day": "2019-02-01",
+              "sessions": 23,
+              "nominal_marks": 5935,
+              "event_dates": 20,
+              "event_rows": 53,
+              "forecasts": 2,
+              "release_keys": 2162,
+              "retained_release_values_after_cutoff": 3,
+              "cta_keys": 10890,
+              "halt_keys": 0,
+              "trade_keys": 21536,
+              "locked_economic_ids": [],
+              "excluded_future_locked_ids": []
+            },
+            "trace": {
+              "signals": "bb0714210a00ae6ddf3acecf2831b3d6bfd33788962199cd955bccb2c014d437",
+              "submitted": "7e56b8328cf98e002cd7a89a0f09c720da0b37b806cc58a5dc4324dcb606af2c",
+              "fills": "8a87f1a7ac57b934c67428f725e026176a60d327f1db16e5f375ca3ebbac55cc",
+              "daily": "cb3bcbbc25d5b3d2eb528b8df53c42307aa827f817cd4c2c4b9716ddd2d3b6c0"
+            },
+            "stop": null
+          },
+          "solver_retries": {
+            "full": [],
+            "prefix": []
+          }
+        },
+        "average_50_50": {
+          "book": {
+            "status": "complete",
+            "missing_input": null,
+            "sessions": 253,
+            "last_reconciled_date": "2019-12-31",
+            "decisions": 12,
+            "summary": {
+              "sessions": 253,
+              "terminal_nav_usd": "100860.634846",
+              "log_growth": 0.008569524969,
+              "maximum_drawdown": 0.0011564544,
+              "commissions_usd": "12.222654",
+              "submitted_lines": 135,
+              "filled_lines": 135,
+              "traded_notional_over_mean_nav": 0.405047214367
+            },
+            "accounting": {
+              "independent_daily_nav_marks": 253,
+              "independent_signal_batches": 12,
+              "independent_fills": 135,
+              "maximum_nav_error_usd": "0",
+              "terminal_nav_usd": "100860.634846",
+              "net_return": "0.00860634846",
+              "maximum_drawdown": "0.0011564543998060693697583994840038475883",
+              "drawdown_peak_date": "2019-01-10",
+              "drawdown_trough_date": "2019-01-14",
+              "traded_notional_usd": "40742.18",
+              "fees_usd": "12.222654",
+              "released_dividend_claims": 26,
+              "gross_distributions_usd": "68.76000",
+              "ending_receivables_usd": "4.62750",
+              "ending_unsettled_sales_usd": "0"
+            },
+            "execution_refusals": {},
+            "package_choices": {
+              "base": 12
+            },
+            "signals_with_monthly_risk_breach": 0,
+            "sessions_with_locked_economic_rights": 0,
+            "terminal_loss_usd": "-430317423/500000",
+            "ledger_sha256": {
+              "signals": "09524a498d2c3c8b3febfa31cf708ebaed7787937c4aa6031d6c7779146263dc",
+              "submitted": "a80064abfbfd3a7ea70553eedcc3ae8d25fcb580d68c9b9f97816e2c83bb5ba7",
+              "fills": "98014d988a57865e332f337433752ac0f21508727db455d3016d1c1788f81571",
+              "daily": "fff9bdbb551d68757ca5bb9d23d86865340686e7d28e77eca49dd1f5fc836dff"
+            }
+          },
+          "counts": {
+            "holding_limit_breach": 0,
+            "selected_moment_breach": 0,
+            "selected_monthly_probability_breach": 0,
+            "pretrade_over_cap": 0,
+            "purchase_quantities_reduced": 12
+          },
+          "signals": {
+            "2018-12-31": {
+              "holding_moment": "1",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0562173178065392084256002382661693092422004033735",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "0",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "5000",
+              "original_purchase_usage_usd": "1597984802983/20000000",
+              "retained_purchase_usage_usd": "47444435311/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-01-31": {
+              "holding_moment": "1.0172021801349341849109071345695107050513218436760",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0401559073370295133323468875658333166056341966678",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1236657500/25077920221",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "344770221/5000000",
+              "original_purchase_usage_usd": "195565338391/2500000",
+              "retained_purchase_usage_usd": 0,
+              "purchase_quantities_reduced": true
+            },
+            "2019-02-28": {
+              "holding_moment": "1.0068527588820424347892124696621441758914004994270",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0373933619752693060840214659261260972109008362128",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "510812500/25092912387",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "14876662387/5000000",
+              "original_purchase_usage_usd": "98585941217/1250000",
+              "retained_purchase_usage_usd": "51523079391/20000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-03-29": {
+              "holding_moment": "1.0091166089904940856911044927776391878096980789655",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0274628132365775922287064393095561190536596165486",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3977230000/100476369819",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "20931769819/20000000",
+              "original_purchase_usage_usd": "97322143869/1250000",
+              "retained_purchase_usage_usd": "96248637/125000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-04-30": {
+              "holding_moment": "1.0229479708729246535076894315273885997769843636581",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0476688153406472389979515646016855682066301180673",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "625940000/20091926149",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "7573126149/4000000",
+              "original_purchase_usage_usd": "316302429059/4000000",
+              "retained_purchase_usage_usd": "15058756571/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-05-31": {
+              "holding_moment": "1.0005261369054746065926647413786647318877619911873",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0381691950676095170535133287528233782563923344785",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "98586800/4019762187",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "2048026187/800000",
+              "original_purchase_usage_usd": "395600329869/5000000",
+              "retained_purchase_usage_usd": "8635093657/4000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-06-28": {
+              "holding_moment": "1.0021777070575114455181756256236335932073526970386",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0196339115612635436233491897780197998845308228544",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3348390000/100605552499",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "33637752499/20000000",
+              "original_purchase_usage_usd": "154630612217/2000000",
+              "retained_purchase_usage_usd": "6041897417/5000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-07-31": {
+              "holding_moment": "1.0082533059312222961985519829297573243015864161728",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0227328307964311014342109232379485184893737164463",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1325950000/33541230847",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "21066692541/20000000",
+              "original_purchase_usage_usd": "387908518939/5000000",
+              "retained_purchase_usage_usd": "6511322291/10000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-08-30": {
+              "holding_moment": "1.0232638616387432517386871622460783610662048283523",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0520338721635647646347147402021887959499278830004",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "3344380000/100792196443",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "33904596443/20000000",
+              "original_purchase_usage_usd": "796104586673/10000000",
+              "retained_purchase_usage_usd": "2816911753/2500000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-09-30": {
+              "holding_moment": "1.0018665924861794405772852736846321186395024220576",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0472180947651146484445340709463191711720675216398",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "1774570000/100834828513",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "65343428513/20000000",
+              "original_purchase_usage_usd": "1601257625201/20000000",
+              "retained_purchase_usage_usd": "7217917141/2500000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-10-31": {
+              "holding_moment": "1.0027230489735987412309047107519568332862766804016",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0464310371241642393385242295464665578383253852644",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "573875000/16809113421",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "15994840263/10000000",
+              "original_purchase_usage_usd": "31930995021/400000",
+              "retained_purchase_usage_usd": "5461085791/4000000",
+              "purchase_quantities_reduced": true
+            },
+            "2019-11-29": {
+              "holding_moment": "1.0097728690591570182954459600622047290326220208012",
+              "holding_limit_breach": false,
+              "selected_moment": "1.0491015564910406524520170492159399595742204362503",
+              "selected_moment_breach": false,
+              "selected_monthly_probability_breach": false,
+              "selected_package": "base",
+              "pretrade_equity_share": "2060140000/100804440493",
+              "pretrade_over_cap": false,
+              "pretrade_budget_usd": "59601640493/20000000",
+              "original_purchase_usage_usd": "160016836811/2000000",
+              "retained_purchase_usage_usd": "26139920649/10000000",
+              "purchase_quantities_reduced": true
+            }
+          },
+          "causal_prefix": {
+            "full_and_prefix_equal": true,
+            "daily_marks": 23,
+            "decisions": 2,
+            "independent_nav_error_usd": "0",
+            "scope": {
+              "last_day": "2019-02-01",
+              "sessions": 23,
+              "nominal_marks": 5935,
+              "event_dates": 20,
+              "event_rows": 53,
+              "forecasts": 2,
+              "release_keys": 2162,
+              "retained_release_values_after_cutoff": 3,
+              "cta_keys": 10890,
+              "halt_keys": 0,
+              "trade_keys": 21536,
+              "locked_economic_ids": [],
+              "excluded_future_locked_ids": []
+            },
+            "trace": {
+              "signals": "5ae9ba49cbb681c25e782a9df641167bd872cd082569e6d22f828af0e5380186",
+              "submitted": "b60a6a713890b096346b11918034462deb3bd5cbcac43a198102506919c227ab",
+              "fills": "c811427f4d8032ca9ea30dd366ce5e100cf9eb0010693233238c5a03441c7e09",
+              "daily": "1c842b92dec61d89cb5aa1483e0cd06f72d61d70acd9cff625dfe721c7410311"
+            },
+            "stop": null
+          },
+          "solver_retries": {
+            "full": [],
+            "prefix": []
+          }
+        }
+      },
+      "score": {
+        "groups_net_log_growth": {
+          "2021": {
+            "average_50_50": 0.0037876974984510287,
+            "boosted_market": 0.0023852404109882394,
+            "history": 0.0040366772545158466
+          },
+          "M04": {
+            "average_50_50": -0.00028921635014510043,
+            "boosted_market": -0.0003434335739861461,
+            "history": -0.004063079745079802
+          },
+          "2019": {
+            "history": 0.009491496416626931,
+            "boosted_market": 0.00834990372389737,
+            "average_50_50": 0.008569524969451302
+          }
+        },
+        "2019_all_checks_by_forecast": {
+          "history": true,
+          "boosted_market": true,
+          "average_50_50": true
+        },
+        "all_three_groups_compared": true,
+        "group_endpoint_benchmarks": {
+          "2021": 0.0040366772545158466,
+          "M04": -0.0003434335739861461,
+          "2019": 0.009491496416626931
+        },
+        "group_losses_log_units": {
+          "2021": {
+            "history": 0,
+            "boosted_market": 0.0016514368435276072,
+            "average_50_50": 0.0002489797560648178
+          },
+          "M04": {
+            "history": 0.0037196461710936562,
+            "boosted_market": 0,
+            "average_50_50": 0
+          },
+          "2019": {
+            "history": 0,
+            "boosted_market": 0.0011415926927295615,
+            "average_50_50": 0.0009219714471756287
+          }
+        },
+        "worst_regret_log_units": {
+          "history": 0.0037196461710936562,
+          "boosted_market": 0.0016514368435276072,
+          "average_50_50": 0.0009219714471756287
+        },
+        "all_average_risk_checks_pass": true,
+        "average_passes_frozen_criterion": true,
+        "paired_2019": {
+          "history": {
+            "months": [
+              {
+                "start": "2018-12-31",
+                "end": "2019-01-31",
+                "average_50_50": 0.0031119616605369783,
+                "history": 0.003318091271554932,
+                "average_minus_endpoint": -0.0002061296110178654
+              },
+              {
+                "start": "2019-01-31",
+                "end": "2019-02-28",
+                "average_50_50": 0.000597644713747584,
+                "history": 0.0011805234208116752,
+                "average_minus_endpoint": -0.0005828787070641806
+              },
+              {
+                "start": "2019-02-28",
+                "end": "2019-03-29",
+                "average_50_50": 0.0010427813111564274,
+                "history": 0.0008834995715697567,
+                "average_minus_endpoint": 0.00015928173958671343
+              },
+              {
+                "start": "2019-03-29",
+                "end": "2019-04-30",
+                "average_50_50": -0.00016661100043532565,
+                "history": 0.0006919046773857047,
+                "average_minus_endpoint": -0.000858515677821085
+              },
+              {
+                "start": "2019-04-30",
+                "end": "2019-05-31",
+                "average_50_50": 0.0003426056134752938,
+                "history": -0.0005811136953127252,
+                "average_minus_endpoint": 0.0009237193087879637
+              },
+              {
+                "start": "2019-05-31",
+                "end": "2019-06-28",
+                "average_50_50": 0.0011088816829810178,
+                "history": 0.0014126629489029988,
+                "average_minus_endpoint": -0.0003037812659217236
+              },
+              {
+                "start": "2019-06-28",
+                "end": "2019-07-31",
+                "average_50_50": 0.0001802923033929906,
+                "history": 0.00023759639981399324,
+                "average_minus_endpoint": -5.7304096421115984e-05
+              },
+              {
+                "start": "2019-07-31",
+                "end": "2019-08-30",
+                "average_50_50": 0.0016731941274507104,
+                "history": 0.0017830135772344885,
+                "average_minus_endpoint": -0.00010981944978352752
+              },
+              {
+                "start": "2019-08-30",
+                "end": "2019-09-30",
+                "average_50_50": 0.0004228805205516247,
+                "history": 0.00032491330993305705,
+                "average_minus_endpoint": 9.796721061854736e-05
+              },
+              {
+                "start": "2019-09-30",
+                "end": "2019-10-31",
+                "average_50_50": 0.00019685717079377237,
+                "history": 0.0002800509795414962,
+                "average_minus_endpoint": -8.319380874772055e-05
+              },
+              {
+                "start": "2019-10-31",
+                "end": "2019-11-29",
+                "average_50_50": -0.0004982669148367601,
+                "history": -0.0009491914328469798,
+                "average_minus_endpoint": 0.0004509245180101142
+              },
+              {
+                "start": "2019-11-29",
+                "end": "2019-12-31",
+                "average_50_50": 0.00055730378063699,
+                "history": 0.0009095453880389002,
+                "average_minus_endpoint": -0.00035224160740180116
+              }
+            ],
+            "months_with_higher_average_growth": 4,
+            "months_with_identical_growth": 0,
+            "annual_log_growth_average_minus_endpoint": -0.0009219714471756812,
+            "terminal_nav_average_minus_endpoint_usd": "-46516753/500000"
+          },
+          "boosted_market": {
+            "months": [
+              {
+                "start": "2018-12-31",
+                "end": "2019-01-31",
+                "average_50_50": 0.0031119616605369783,
+                "boosted_market": 0.003029207574506807,
+                "average_minus_endpoint": 8.275408603016998e-05
+              },
+              {
+                "start": "2019-01-31",
+                "end": "2019-02-28",
+                "average_50_50": 0.000597644713747584,
+                "boosted_market": 0.0001739662621902534,
+                "average_minus_endpoint": 0.0004236784515571128
+              },
+              {
+                "start": "2019-02-28",
+                "end": "2019-03-29",
+                "average_50_50": 0.0010427813111564274,
+                "boosted_market": 0.0013710151713885652,
+                "average_minus_endpoint": -0.0003282338602323966
+              },
+              {
+                "start": "2019-03-29",
+                "end": "2019-04-30",
+                "average_50_50": -0.00016661100043532565,
+                "boosted_market": -0.0002348444069019396,
+                "average_minus_endpoint": 6.823340646666193e-05
+              },
+              {
+                "start": "2019-04-30",
+                "end": "2019-05-31",
+                "average_50_50": 0.0003426056134752938,
+                "boosted_market": 0.0002863647997955045,
+                "average_minus_endpoint": 5.624081367990361e-05
+              },
+              {
+                "start": "2019-05-31",
+                "end": "2019-06-28",
+                "average_50_50": 0.0011088816829810178,
+                "boosted_market": 0.0011032394285734994,
+                "average_minus_endpoint": 5.642254407687013e-06
+              },
+              {
+                "start": "2019-06-28",
+                "end": "2019-07-31",
+                "average_50_50": 0.0001802923033929906,
+                "boosted_market": 8.570516644449475e-05,
+                "average_minus_endpoint": 9.458713694824998e-05
+              },
+              {
+                "start": "2019-07-31",
+                "end": "2019-08-30",
+                "average_50_50": 0.0016731941274507104,
+                "boosted_market": 0.0015380670674343998,
+                "average_minus_endpoint": 0.00013512706001640214
+              },
+              {
+                "start": "2019-08-30",
+                "end": "2019-09-30",
+                "average_50_50": 0.0004228805205516247,
+                "boosted_market": 0.0006246057164374931,
+                "average_minus_endpoint": -0.00020172519588590394
+              },
+              {
+                "start": "2019-09-30",
+                "end": "2019-10-31",
+                "average_50_50": 0.00019685717079377237,
+                "boosted_market": 0.00022714564205262493,
+                "average_minus_endpoint": -3.0288471258837785e-05
+              },
+              {
+                "start": "2019-10-31",
+                "end": "2019-11-29",
+                "average_50_50": -0.0004982669148367601,
+                "boosted_market": -0.0005273710913199839,
+                "average_minus_endpoint": 2.9104176483173193e-05
+              },
+              {
+                "start": "2019-11-29",
+                "end": "2019-12-31",
+                "average_50_50": 0.00055730378063699,
+                "boosted_market": 0.000672802393295394,
+                "average_minus_endpoint": -0.0001154986126583167
+              }
+            ],
+            "months_with_higher_average_growth": 8,
+            "months_with_identical_growth": 0,
+            "annual_log_growth_average_minus_endpoint": 0.0002196212455539056,
+            "terminal_nav_average_minus_endpoint_usd": "11074353/500000"
+          }
+        }
+      }
+    }
+  },
+  "comparison_of_tapes": {
+    "history": {
+      "first_trace_differences": {},
+      "same_ledger_trace": true,
+      "same_execution_refusals": true,
+      "changed_mark_pairs_on_held_or_ordered_issues": 0,
+      "changed_rights_pairs_on_held_or_ordered_issues": 0,
+      "mark_changes_on_first_difference": [],
+      "rights_keys_on_first_difference": []
+    },
+    "boosted_market": {
+      "first_trace_differences": {},
+      "same_ledger_trace": true,
+      "same_execution_refusals": true,
+      "changed_mark_pairs_on_held_or_ordered_issues": 0,
+      "changed_rights_pairs_on_held_or_ordered_issues": 0,
+      "mark_changes_on_first_difference": [],
+      "rights_keys_on_first_difference": []
+    },
+    "average_50_50": {
+      "first_trace_differences": {},
+      "same_ledger_trace": true,
+      "same_execution_refusals": true,
+      "changed_mark_pairs_on_held_or_ordered_issues": 0,
+      "changed_rights_pairs_on_held_or_ordered_issues": 0,
+      "mark_changes_on_first_difference": [],
+      "rights_keys_on_first_difference": []
+    }
+  }
+}
