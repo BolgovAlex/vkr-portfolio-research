@@ -146,6 +146,12 @@ python -B -m research.mop_dynamic_policy.moment_execution_information.run --chec
 python -B -m research.mop_dynamic_policy.moment_guard_replay.run --check
 ```
 
+[Отдельный слой оценок и дивидендов 2019](transfer_data_repairs_2019/README.md) использует среду Python 3.13.16 и зафиксированные выпуски S04
+
+```sh
+python -B -m research.mop_dynamic_policy.transfer_data_repairs_2019.run --check
+```
+
 ## График результатов
 
 График собирается с Matplotlib 3.10.7 из трех сохраненных квитанций. Скрипт читает только принятые ряды и переводит капитал в проценты от 100 000 USD
