@@ -21,3 +21,5 @@ python -B -m research.mop_dynamic_policy.reproduce_main_20261210.run --dividends
 | [Счет на 1 млн USD](../auction_capacity_scale_2021/README.md) | `--check` |
 | [Цена исполнения](../close_fill_price_sensitivity_2021/README.md) | `--check` |
 | [Прогноз и веса](../reachable_guard_forecast_weight_interaction/README.md) | `--check`, `--check-stops` |
+
+На ревизии 8344449 прошли три следующие команды из опубликованного архива с этими же входами. У [четырех комбинаций 2019](../reachable_guard_forecast_weight_interaction_2019/README.md) совпали обычный расчет `--check` и остановка `--check-stop` на 230 закрытиях. У [чувствительности к одному месяцу](../forecast_weight_month_sensitivity/README.md) команда `--check` подтвердила 36 исключений и три группы. [Ревизия](https://github.com/BolgovAlex/vkr-portfolio-research/commit/8344449be20f8d26bd70e025fba5c3571190f5ec)
