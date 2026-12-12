@@ -1,0 +1,590 @@
+{
+  "stage": "P37-A",
+  "revisions": {
+    "research": "f434111fe22c259a61ba0f2f3e01042a452af96c",
+    "protocol": "9bda7d55504f181a97d6d96eae8bc4f0271d530f",
+    "engine": "a9fb83d17089554d701ec3c3ab2f560dc4c4a904",
+    "round8_round9_overlay": "0c7c2c52aa9abc3d62fdd56d566e9d5654e2126d"
+  },
+  "runtime": {
+    "python": "3.13.2",
+    "python_build": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+    "tested_platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "system": "Darwin",
+    "machine": "arm64",
+    "numpy_blas": "accelerate",
+    "scipy_blas": "Accelerate",
+    "threadpoolctl_report": [],
+    "packages": {
+      "exchange_calendars": "4.13.3",
+      "korean_lunar_calendar": "0.4.0",
+      "lxml": "6.0.2",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "pyarrow": "21.0.0",
+      "pyluach": "2.3.0",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2026.6",
+      "scipy": "1.17.0",
+      "six": "1.17.0",
+      "threadpoolctl": "3.6.0",
+      "toolz": "1.2.0",
+      "tzdata": "2026.6"
+    },
+    "path_order": [
+      "$OVERLAY",
+      "$ENGINE",
+      "$REPO/research/algorithm_growth/annual_joint_caps",
+      "$REPO"
+    ]
+  },
+  "p23_receipts": {
+    "result_sha256": "707b57ed1d5b1751f0d0e6e4e15dad84888707840b4883626dd33f5ebc13595e",
+    "independent_result_sha256": "d6d657848243c8de599699f030be8226e63acbff33588ab9d23bff179b3c26d3"
+  },
+  "round10_local_source": "m05_2026-11-25/round10_m05/year_end_2021/run.py",
+  "round10_sha256": "42168fed5f17d6be8e9ebe7a3e408c478ce13e09d4bd09ad8b53f7d4686ee9ab",
+  "engine_layers_from_research": [
+    "$ENGINE/research/completion/m03_long_common/protocol.json",
+    "$ENGINE/research/completion/m05_moving_roster_stress/protocol.json",
+    "$ENGINE/research/completion/wide_2020_risk_gate_protocol.json",
+    "$ENGINE/tools/s09/fortive_vontier_replay.py",
+    "$ENGINE/tools/s09/growth_preflight_fills.py",
+    "$ENGINE/tools/s09/m03_long_common.py",
+    "$ENGINE/tools/s09/m03_long_entry_probe.py",
+    "$ENGINE/tools/s09/m03_rollins.py",
+    "$ENGINE/tools/s09/m03_wide_development.py",
+    "$ENGINE/tools/s09/m03_wide_year_end.py",
+    "$ENGINE/tools/s09/m05_moving_roster_stress.py",
+    "$ENGINE/tools/s09/m05_moving_roster_strict.py",
+    "$ENGINE/tools/s09/m05_policy_year.py",
+    "$ENGINE/tools/s09/partial_fill_envelope.py",
+    "$ENGINE/tools/s09/pvh_date_sensitivity.py",
+    "$ENGINE/tools/s09/released_2020_crosscheck.py",
+    "$ENGINE/tools/s09/s04_economic_rights.py",
+    "$ENGINE/tools/s09/stock_spin_off_ledger.py",
+    "$ENGINE/tools/s09/wide_2020_first_trade.py",
+    "$ENGINE/tools/s09/wide_2020_q1_actions.py",
+    "$ENGINE/tools/s09/wide_2020_risk_gate.py"
+  ],
+  "verify_imports": [
+    "replay",
+    "research.algorithm_growth.round8.m05.replay",
+    "research.algorithm_growth.round9.m05.replay",
+    "research.algorithm_growth.round10.m05.year_end_2021.run",
+    "tools.stage_close.s03",
+    "tools.s09.wide_2020_risk_gate",
+    "tools.s09.m03_wide_development",
+    "research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.exact_transfer.run"
+  ],
+  "inputs_sha256": {
+    "$ENGINE/data/long_history/market/sessions.csv": "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",
+    "$ENGINE/data/release_v1/market_inputs/benchmark_daily.csv": "907c321eccb99865784779d3776e6e69718456b877464d7933b1c858a5bf2f01",
+    "$ENGINE/data/release_v1/market_inputs/sessions.csv": "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655",
+    "$ENGINE/data/release_v1/prices/daily_panel.parquet": "c7900aeaa8e32fdffb57e45cdff389decb73fb337152dcd58f9900e3ae30e07c",
+    "$ENGINE/data/release_v1/prices/events.csv.gz": "780eef72234bf01f8216528f99a8cfc223ea5a8f5e30c48249febcb4f5f8264e",
+    "$ENGINE/research/completion/m03_long_common/protocol.json": "f210355a7d2eeae09ca55a879553472f8a782d73a5f127f4c177e12b613944f4",
+    "$ENGINE/research/completion/m05_moving_roster_stress/protocol.json": "112813bcb10dcc5b2915fd774f1ae49a4a0f3b75d2ebe7474dd233f7534cc418",
+    "$ENGINE/research/completion/wide_2020_risk_gate_protocol.json": "4916d11458393b47eb558eefa89865ef189ced6ece6479c332c75f50797a3373",
+    "$ENGINE/research/data_foundation/s02/admissions.parquet": "a131cef774e4ef629487019f2d4a063b44c571ae3a6ec223eed759a965682ffa",
+    "$ENGINE/research/data_foundation/s02/price_features.parquet": "a33bb1990fc342eedbeed17e0145e752fb1ea0bcdd57f46bf20cbc383c08c621",
+    "$ENGINE/research/data_foundation/s02_daily/development_signal_windows.parquet": "ed5de681b0d01f7ec00731b827f69d35862413bbafd69438197f6ca198d45de4",
+    "$ENGINE/research/data_foundation/s02_daily/development_warmup_closes.parquet": "eb4813346f6ae899a82273d53cfbda25e76839584475fa00ed238d0bd466b762",
+    "$ENGINE/research/data_foundation/s02_daily/manifest.json": "77a1325314012d347eb6b56c5a8f710632b6f74bea2a498ca07d0343873ece18",
+    "$ENGINE/research/data_foundation/s04/development_daily_paths.parquet": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
+    "$ENGINE/research/data_foundation/s04/development_path_events.parquet": "24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026",
+    "$ENGINE/research/data_foundation/s04/primary_event_terms.csv": "6fbab6b06f903fcd432443472d27be5d2226812d86f48ae460986dc951fa22c4",
+    "$ENGINE/research/data_foundation/s04/protocol.json": "c996ce4d5e9a5c13b813768b9d1de1d082a5017480643df85926908b0281b4fb",
+    "$ENGINE/research/data_foundation/sources/cta_summary_all_rows.csv.gz": "4a9679c46d5d6031642fcfaabd2a513f9b835edfa194ac9450538c7ec01b051f",
+    "$ENGINE/research/path_allocation/protocol.json": "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91",
+    "$ENGINE/research/s02_final/corporate_action_adjudications.csv": "598d4e48205cc1fc98617becb773469e12f4955be39a461d66d4c444cd95aca8",
+    "$ENGINE/research/s02_final/identity_adjudications.csv": "072e4bbc69be2b5ee48285e91d7d572f1431e891a78a33111e6dc6e93f42dd16",
+    "$ENGINE/research/s04_cash_continuity/cash_overlay.csv": "8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba",
+    "$ENGINE/research/s04_cash_continuity/exits/continuation_events.csv": "0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e",
+    "$ENGINE/research/s04_cash_continuity/exits/continuation_marks.csv": "a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2",
+    "$ENGINE/research/s04_cash_continuity/exits/exit_execution.csv": "0e0c10adff78f8b56653c254d948b3d2f26aab14a9155aa9bb807ab96171b085",
+    "$ENGINE/research/s04_cash_continuity/replay.json": "9aa88ea72a4ce62abaa41a4a9c54660ffae3c2ec03e5e8e9b49b55184cb324ff",
+    "$ENGINE/research/s04_cash_continuity/split_terms.csv": "c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508",
+    "$ENGINE/research/s04_close_acceptance/dividend_corrections.parquet": "5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027",
+    "$ENGINE/research/s04_close_acceptance/protocol.json": "b6064277333d4844b2fbb44c68f90ec5c887c3ecd4af610562f74159a57fc94c",
+    "$ENGINE/research/s04_close_acceptance/status/daily_volume_matches.csv.gz": "f316ddafdbb583e61fe51a73094d5e33f929d644dfea6fc1faaf30e4ee9b1d9e",
+    "$ENGINE/research/s04_close_acceptance/status/known_execution_halts.csv": "30b7487cad2e5d5a725108413afaa14edbe58a55293a8198820babaf28f4ed09",
+    "$ENGINE/research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv": "5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12",
+    "$ENGINE/research/s04_evidence_r3/cash/aon_2018_dividend_correction.json": "f463cc9be1376c02eeb3fed416b85eae0284c54381673c3f93d73118cd1f6b89",
+    "$ENGINE/research/s04_evidence_r3/cash/cash_overlay.csv": "9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6",
+    "$ENGINE/research/s04_evidence_r3/market/xel_mark_overlay.csv": "9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5",
+    "$ENGINE/research/s04_evidence_r3/replay.json": "3e9400d58e75898361da0adda591f653771708a97cdb0c2a147cd3d00c253e92",
+    "$ENGINE/research/s04_evidence_r4/aph/carried_marks.csv": "bb6d59879fd158b4e72def68521758a6cfa6142e2bea5fefc0c7e167e522f2a2",
+    "$ENGINE/research/s04_evidence_r4/replay.json": "8df3106c2b9747e6955941eb653e14b599982d354d009dd13a6da81ce68f20a8",
+    "$ENGINE/research/s04_joint_2020_r5/protocol.json": "e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88",
+    "$ENGINE/research/s04_next/trade_dates.csv": "a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a",
+    "$ENGINE/research/s06_scenarios/protocol.json": "788bf8f708261176d8e9f1ee4c3ebf65855807cc194057b65b1196ae6e12682f",
+    "$ENGINE/research/s09_conditional_path_2020/protocol.json": "79965760b2fb1f137444c966306ca5b6f22fdc7b08f8af394a339bb4356013d0",
+    "$ENGINE/research/stage_close/s04_causal/nominal_signal_marks.parquet": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
+    "$ENGINE/tools/data_foundation/feature_release.py": "a2cc403ecba6673bc35652fb1bdbd7c2c41fc44a3fc27cb0f530421f48a6f7b2",
+    "$ENGINE/tools/data_foundation/s02_aon_overlay.py": "5da70a0dd16c51459b1b4d15fc5a727039ab271a65eb7b16ee71db173d08647e",
+    "$ENGINE/tools/data_foundation/s02_panel.py": "6ce903d21d3fa74355b609e2fb16a9638193eac9cd7ac978335d95ce3aaba207",
+    "$ENGINE/tools/data_foundation/s04_close_paths.py": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142",
+    "$ENGINE/tools/data_foundation/s04_close_replay.py": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06",
+    "$ENGINE/tools/data_foundation/s04_joint_2020_r5.py": "29590f7e11b43286393fe8061c3562cef0b2fcff700e2967d7c646cd2020b40b",
+    "$ENGINE/tools/data_foundation/s04_joint_2020_r5_verify.py": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14",
+    "$ENGINE/tools/data_foundation/s04_long_3bp.py": "1e0b17e49242746eaad4e0a0f52d2db89aabccc11da858a918ca22216ee59993",
+    "$ENGINE/tools/data_foundation/s04_r4_aon.py": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7",
+    "$ENGINE/tools/data_foundation/s04_r4_aph.py": "6f71b65dc7f464d5e6a6b414a8d110d737a7c41cd7947484b79768171c04684e",
+    "$ENGINE/tools/data_foundation/s04_r4_aph_exit.py": "f822423cfe83f3201cfe8f39ea0617f6a0d34b0484e68973f0085d457e018941",
+    "$ENGINE/tools/data_foundation/s04_r4_cash_series.py": "2f51ea5830ab2da71b87491e64d035d68efa7cffbf9084afb880d8112bd14ef8",
+    "$ENGINE/tools/data_foundation/s04_r4_early_cash.py": "ffb65fa50a45cf1a2547f130421ae461a71bb2a195182491092f8d340e0e7e2e",
+    "$ENGINE/tools/data_foundation/s04_r4_extended_exits.py": "bd51ceb706b8f763f560f35da9974993c42cc2d85a98c95804091debde4326b5",
+    "$ENGINE/tools/data_foundation/s04_r4_fund_controls.py": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be",
+    "$ENGINE/tools/data_foundation/s04_replay_continuity.py": "97143a3503f69b2536faa2c4a88730b83fc531edb043395f10ff234e073cff76",
+    "$ENGINE/tools/data_foundation/s04_replay_r3.py": "81facf036b5d6a9c547df3a39550fa17128de86bc795f71452e95bfd8b6daf48",
+    "$ENGINE/tools/data_foundation/s04_replay_r4.py": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49",
+    "$ENGINE/tools/data_foundation/sources_cta_summary.py": "d8a4b852b1e99be8941e6995b1bc5287b12cbfdd9077b9e1b6ca2b1d0c45fbc0",
+    "$ENGINE/tools/s03_bridge.py": "e479ef8773e434212b54d6d2c55170cc1749d2a1185f76a9c060dd34aacdc289",
+    "$ENGINE/tools/s06_paths.py": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd",
+    "$ENGINE/tools/s06_scenarios.py": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888",
+    "$ENGINE/tools/s07/allocation.py": "250e59afb3df0cf0342e3c62bf92f9f6e6cc477166aab17aae77eb1c36ddfa1d",
+    "$ENGINE/tools/s07/defensive_funds.py": "8e2a65a9447beb22576cbe61820b09b79e8efc62e1372b25548869d5e94002ba",
+    "$ENGINE/tools/s07/execution.py": "9ff48cd2c37d651078dc4319a47aaf3be9f5eba71a837b97b344ae39a0c2795b",
+    "$ENGINE/tools/s07/path_allocation.py": "d700b7a0f488d96bbacd5855d081e97ae611df5734f9fd43b785a4a5522afc73",
+    "$ENGINE/tools/s07/path_feedback.py": "1b074a4df91a4fae127a1be42f163ff79a2c9c3af84fca873f501264da6a3700",
+    "$ENGINE/tools/s07/run.py": "0ce19fcbfbbb73e068e24554980be930ba24fab21f60e9f44e98d3b5f4d5630f",
+    "$ENGINE/tools/s08/risk.py": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd",
+    "$ENGINE/tools/s08/simulation.py": "197a8b41965a60a062662c3f3cc60115596bfbd28e80e1026b632c8fe497b324",
+    "$ENGINE/tools/s09/conditional_path_2020.py": "6302a7fed09fe32522ba7ca6ac9105dc8c7628c441ac0c0f69a9f4a5458cb931",
+    "$ENGINE/tools/s09/dynamic_cushion.py": "92becd877a8503161210e2e34e181aa082a2e1cdd501dab6f654e8a62fbdf606",
+    "$ENGINE/tools/s09/dynamic_cushion_inputs.py": "1e848922528d7268980760c2e0c95545e71b0ced5baaf1fe78926f3dff6d6e46",
+    "$ENGINE/tools/s09/dynamic_cushion_stocks.py": "5f63ac04eb5ce224e2ef133a8276ab97f7b9de21c4d151b0ad88c065639d264d",
+    "$ENGINE/tools/s09/dynamic_cushion_stocks_fortive.py": "cc41cfdd4586367b45c9d91692f22c77056c148e067271ad04bce7fe557b62fa",
+    "$ENGINE/tools/s09/fortive_vontier_replay.py": "f8fa55d9ba20c780d889301cf51b800b34b082e4dd8546a6ab92871ed1a72789",
+    "$ENGINE/tools/s09/goals_cushion_paths.py": "ea67370a2d457132bece3a78203f73638a4ec6d83738dd78c9d4f59b863c405b",
+    "$ENGINE/tools/s09/goals_policy.py": "debfca0f145b32139ef573c1588bf6d3988e0319e5d878dbda055d3c24235348",
+    "$ENGINE/tools/s09/growth_preflight_fills.py": "b8a7011fbf1b857187e9e67b8a07f3a8824eec4fe1a8733b8e483928c4097939",
+    "$ENGINE/tools/s09/intramonth_guard.py": "f09448526efc5dc576fcde7cfa279438f6dbe3e8c48b68098f8fb8e33a86db55",
+    "$ENGINE/tools/s09/intramonth_guard_finra.py": "b82328adcaa71572bf3ee32bf13c9dd71d5ed82026e6f2d3cceae2eee39eb4f9",
+    "$ENGINE/tools/s09/m03_long_common.py": "1741956cc9112a8dcb1f7bf620b3239e0322dd2b7f5dc90e7d4055c6c7d8b78e",
+    "$ENGINE/tools/s09/m03_long_entry_probe.py": "3b0d82fe88b8d091da387270a5dde01d2a3d2e330417070351a325dac139105b",
+    "$ENGINE/tools/s09/m03_rollins.py": "dd5ffa09a023472c458fcbe29f6acb68b997ede4d57447bac6232d5f57e8eb64",
+    "$ENGINE/tools/s09/m03_wide_development.py": "1039b4695969eaddb4d74ee092fa0c8c230a8eda61f80ef9996528d9b31c6af7",
+    "$ENGINE/tools/s09/m03_wide_year_end.py": "4f14030074687ad9f79c23b9a120d851266964176769aaa3ff2f48660a7643d7",
+    "$ENGINE/tools/s09/m05_moving_roster_stress.py": "dbbacd42e4b8a3ee6e4f98f655cdc83d2d3176d726646fca2b980f2e2f3707a1",
+    "$ENGINE/tools/s09/m05_moving_roster_strict.py": "264ef8804768d9755b3d6e6c6bd533a2dc5195d37e11c2778213a02787ca7237",
+    "$ENGINE/tools/s09/m05_policy_year.py": "cd8ec5e9703c862b753e68ed0b8f7b36e27faab28c0e99354641bb6f0fb979c7",
+    "$ENGINE/tools/s09/partial_fill_envelope.py": "0bf0810b7377ec489d3e2aa4c032fefbd6109d6dc476432af2ca1de9efa364c0",
+    "$ENGINE/tools/s09/pvh_date_sensitivity.py": "4352575a640a40973a92077f773c1f08213081237b7cba85947ee29dae3faaa4",
+    "$ENGINE/tools/s09/released_2020_crosscheck.py": "242651a0f4377cb6a44f8278d23273fe46143b4b375a924fe8f103294e6c2dd9",
+    "$ENGINE/tools/s09/s04_economic_rights.py": "7a2dbe9f8f3145e8c9dc59ce8fe098a83137ea8f1c1f733f324599d003a9c95d",
+    "$ENGINE/tools/s09/stock_spin_off_ledger.py": "e0a8d558780db1d4a80bd678150fd02d1d9b85117050238a9e0b7bb0673bfd44",
+    "$ENGINE/tools/s09/wide_2020_first_trade.py": "e7647fd4be6ebfd40eae87307800824426b929a4154fe35ac116af7a2d7b496c",
+    "$ENGINE/tools/s09/wide_2020_q1_actions.py": "246e469c5f910c52f28e2a706ca933d987f2d434c26bf5f8f5456b308932c3e5",
+    "$ENGINE/tools/s09/wide_2020_risk_gate.py": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198",
+    "$ENGINE/tools/stage_close/s03.py": "ba07bd2c4b448c815e8d9ba4c622e0520f115cb9cb157894906417fbde5c7c36",
+    "$OVERLAY/research/algorithm_growth/round10/m05/year_end_2021/run.py": "42168fed5f17d6be8e9ebe7a3e408c478ce13e09d4bd09ad8b53f7d4686ee9ab",
+    "$OVERLAY/research/algorithm_growth/round8/m05/replay.py": "2f3a67e39407c96b495262d67b393f4dc51c88c6e10bff6ceb902ad4aab0ae7e",
+    "$OVERLAY/research/algorithm_growth/round9/m05/replay.py": "53ef3da461d622b2387223e6e80f74cdc700fb07d06e7def076ccbc9e034e3db",
+    "$REPO/integration/__init__.py": "b27aa96006bbf1f97c860c66130e97b067b6b9203181825e947c6f3b0a563a73",
+    "$REPO/integration/corporate_events_i1.py": "ae3a07f855b728e9434451fe9126d8b8d38ed4833cb440b0fe2a1c405259a62c",
+    "$REPO/integration/ledger_adapter.py": "036347840557e0681c8f7ce1240069e870382c79b08e026441be8f981d85f8ad",
+    "$REPO/research/algorithm_growth/annual_joint_caps/assess.py": "a58f335a2ac4a7d10c5d23487c611c6b435c009813d07021616797de0a4fa2af",
+    "$REPO/research/algorithm_growth/annual_joint_caps/calibration.json": "13c70f3768e0f6b3f8f729700bb1cd29eb001296865e7cbc2edb732e2133bb85",
+    "$REPO/research/algorithm_growth/annual_joint_caps/price_model.py": "c48fb510e2f1c97545fa8ea55d551728aaa05fa1b3efd1f6cb2fe63308b9f864",
+    "$REPO/research/algorithm_growth/annual_joint_caps/price_protocol.json": "487c25bd2966e6feaacdf133d0b1d895a04a27e66b02942c968e7abfed8a68d2",
+    "$REPO/research/algorithm_growth/annual_joint_caps/protocol.json": "1832e3164d758b5af9d9dd8ea4a8c9a3c1a86548cab8a87e12e4ace6588f36a7",
+    "$REPO/research/algorithm_growth/annual_joint_caps/replay.py": "987c9904c1a0ccf09074bd05372ebe878e43c97b27fe6bbebcd182af2edf55b7",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/common_fill_robustness/protocol.json": "e79c84b4653cc1c2abd8d68634a9a69e1150c9daeb94fa5ce4c957964c2d7d8f",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/dvn_cash.json": "b2d2019aaff4f20ce564f525202af8cbc4816a0fec959ec94c89097ea6b2bbe4",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_replay/implementation.json": "892dafbc887e7cb7b690fdcc4574fbd3406749155ceba550456faa7eb198a41a",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_replay/protocol.json": "dc122d3bb64b1acd57defcbbb57a97b9b0244ef26c9e0ec157fe0866f427c2eb",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_replay/run.py": "0cda369a935b7075f591eefc7ec9ee19eabdc2461688aa6adfcee9f0d7ffa307",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_search/implementation.json": "4b81ac3216a2c7a2e05be8150cbae23a56652663aff2927049827825981713d1",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_search/independent_result.json": "99d08df94a17134ec5e20047304a2e6c2b7a3b414a98526f7a5a599986980088",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_search/protocol.json": "e0bce40417b334a1b8705839d6188317469cdcc1c680305a5332cb542a56d23d",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_search/result.json": "f439a91a626cb47be76a8decc018490f9689fd4901ee8c2d0e463f0f1370cb75",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_search/search.py": "857207e20a242d0329a515943c0bf3dfa741bb51a52296e3e07beb10e920cdcc",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/implementation.json": "ec4d3f66f291adc4f14a7980652cd2009063589ee3c3cf304aba392ce248bfc6",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/independent_result.json": "d6d657848243c8de599699f030be8226e63acbff33588ab9d23bff179b3c26d3",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/protocol.json": "3968ae6bbd1e47a0a48a0e6f3eaef87d4acd9a009cb5f5484bb23ad6be8c4646",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/result.json": "707b57ed1d5b1751f0d0e6e4e15dad84888707840b4883626dd33f5ebc13595e",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/run.py": "f90e0d7186aeb4a9f569fe9a887d9d51ec94c9014fd5aa42b3a4361a4b1b44e3",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/verify_independent.py": "939abf6dd0c582eed048c85665a04c260d28477fce6e6e2ce3f3208f208c8489",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/feasibility/run.py": "13b2c29b33e5d7c5ac835a8c71104b1dbd82be4cfab46b85818eeacd7b263bd7",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/independent_result.json": "308fd78ddf397fec64d3f6efb1c9102336b923972b8645df98dc6e30fbc31c12",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/independent_result_dvn.json": "512afba5e8f17c87ad8a029a97a760989239944e5b501e5111640f766a7430a2",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/joint_lot_execution/PROTOCOL.md": "943b67a85fb0bd6b9dc0b6d33a59ba9362f1eafb25ca05c4cfb6a1bb4aef5d74",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/limit_conditioned_execution/protocol.json": "c72ffb70a45faf7952139f0481b5b13b5d525a1befb66aba2cc40d1e48611e5e",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/limit_conditioned_execution/run.py": "e1c6d9da0824c3c915e30fdc869a81f1e1f4a0490ff3cbb0f54e8a468b8f71ac",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/marked_budget_frontier/protocol.json": "af4d01c5df35e0d227d38c45def73e53e22926338e01a779b5442b1d82c1f4ec",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/marked_budget_frontier/search.py": "56429b025e5d263882b0fd4e647dffc63bc1b306efcbcc67520ee76eeb4a1539",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/policy.py": "0d40ddd5c1374696ce364717bbdbec22d6f6d15acb1d1bdea333c63c8088240e",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/protocol.json": "78615936164d2b9f1a34d76c1bc07f9c2c938fc7e3410b7fce9d911c2c2e02ee",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/realized_purchase_attribution/protocol.json": "4e67310fbb7574407da716eddb0b8344b3d74177d11bc91678a52131b027001a",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/result.json": "3eb7c99d514a0bfe4661f7ca61a802454bb4447a440751b0e3f8b3aafc45f821",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/result_dvn.json": "7215c5bf55fd9e192bd09ce4f7ebc645d7b4dbf9c7e0fd31f3c5bd991709ad65",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/run.py": "12507e727cc14fd019419807e3e30f1d00b5bff2a3f9fd2eb2a4482a6cf28bd4",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/short_horizon_replay/protocol.json": "2a945419e67ed40e0bfdaa6ab92d1e0ba09dea1e381c95091a351adb6a06debb",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/short_horizon_selection/protocol.json": "4107a117fa8fb80457af6eae7f9d55d70dccfd88f611a4b028623374dade0fae",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_budget_execution/run.py": "6c5eed4cb6a956f610aef30fc98ae285a8a371b5ea54825f761dd5b3383d9700",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_cash_prefix/result.json": "3fa9820c9ef80aff89b6e80c34893f52f3140be7ba68011a2cf9176548546496",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_cash_prefix/run.py": "26cf2e7eb283fadce90cdf87052051977487302da77951655a8923e23f4c5452",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_comparison/allocation.py": "ae3468d1889524c9db521263fd6ba818c7a81ec5149b0654de49d08912a0b899",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_comparison/run.py": "ead2b2653258167bd2cfd6a28e2c75ead31a4222bc888aa82f7ab54afcc437cb",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_fill_stress/run.py": "9e4192c48fac2b8c6c276f9c780d81efe259bc282057a586d64e582c89cd97a2",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget/run.py": "0ffe81ff08640b6935b6ea2268e0324b84bfa19110a3a4b0c80d7547ecf980cd",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_execution/run.py": "cf5e6be1cae096bd29819b8cb429a371fc4f95bb4f4ce84430ac2b9f1e6e4f8d",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_second/result.json": "d3bbc967c209b4fbb029bd13ae46eef4dc425244d0adf8bb3a69462a1b139cb2",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_second/run.py": "ccf84c72d136dcba813e9b4a969d73cbbe874a23349d12bbd0c41462e46ae90e",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_trial/result.json": "41db6b78a4ae7a672f50247981f02ebea50409e13fcadf2b2e649c220bf5d974",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_trial/run.py": "91dffbdc96cc176b563674cad872193e9cddfc8ee4dd648a4e5efcfa670375da",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_growth_floor/constrained.py": "8cd29b34e91996f9b70ae4d27a56273f6c8d332c1fc2ae99c30187e029e4b9c1",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_growth_precision/run.py": "5c2618d3bf4eeac7912d795cfd4adf07251420af693bcd01b1e8ff80f86017fc",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_sale_settlement/run.py": "c283dcb90f32035692032a6fa7d2e0ddaa63b8c31a8ce1a37bf544b05dc0b767",
+    "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_transfer/run.py": "698efd2f1e43ae59e252025f42dcd848c4100e319d248d34e6dd6ddd970e1dc9",
+    "$REPO/research/s04_next/month_end_application.csv": "fedae96ed7ad0e65e964cc0e29630865a55d000732085b11d0a7f694a056a1cd"
+  },
+  "imports": {
+    "assess": {
+      "path": "$REPO/research/algorithm_growth/annual_joint_caps/assess.py",
+      "sha256": "a58f335a2ac4a7d10c5d23487c611c6b435c009813d07021616797de0a4fa2af"
+    },
+    "integration": {
+      "path": "$REPO/integration/__init__.py",
+      "sha256": "b27aa96006bbf1f97c860c66130e97b067b6b9203181825e947c6f3b0a563a73"
+    },
+    "integration.corporate_events_i1": {
+      "path": "$REPO/integration/corporate_events_i1.py",
+      "sha256": "ae3a07f855b728e9434451fe9126d8b8d38ed4833cb440b0fe2a1c405259a62c"
+    },
+    "integration.ledger_adapter": {
+      "path": "$REPO/integration/ledger_adapter.py",
+      "sha256": "036347840557e0681c8f7ce1240069e870382c79b08e026441be8f981d85f8ad"
+    },
+    "price_model": {
+      "path": "$REPO/research/algorithm_growth/annual_joint_caps/price_model.py",
+      "sha256": "c48fb510e2f1c97545fa8ea55d551728aaa05fa1b3efd1f6cb2fe63308b9f864"
+    },
+    "replay": {
+      "path": "$REPO/research/algorithm_growth/annual_joint_caps/replay.py",
+      "sha256": "987c9904c1a0ccf09074bd05372ebe878e43c97b27fe6bbebcd182af2edf55b7"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.exact_replay.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_replay/run.py",
+      "sha256": "0cda369a935b7075f591eefc7ec9ee19eabdc2461688aa6adfcee9f0d7ffa307"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.exact_search.search": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_search/search.py",
+      "sha256": "857207e20a242d0329a515943c0bf3dfa741bb51a52296e3e07beb10e920cdcc"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.exact_transfer.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/run.py",
+      "sha256": "f90e0d7186aeb4a9f569fe9a887d9d51ec94c9014fd5aa42b3a4361a4b1b44e3"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.feasibility.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/feasibility/run.py",
+      "sha256": "13b2c29b33e5d7c5ac835a8c71104b1dbd82be4cfab46b85818eeacd7b263bd7"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.policy": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/policy.py",
+      "sha256": "0d40ddd5c1374696ce364717bbdbec22d6f6d15acb1d1bdea333c63c8088240e"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/run.py",
+      "sha256": "12507e727cc14fd019419807e3e30f1d00b5bff2a3f9fd2eb2a4482a6cf28bd4"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_budget_execution.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_budget_execution/run.py",
+      "sha256": "6c5eed4cb6a956f610aef30fc98ae285a8a371b5ea54825f761dd5b3383d9700"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_cash_prefix.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_cash_prefix/run.py",
+      "sha256": "26cf2e7eb283fadce90cdf87052051977487302da77951655a8923e23f4c5452"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_comparison.allocation": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_comparison/allocation.py",
+      "sha256": "ae3468d1889524c9db521263fd6ba818c7a81ec5149b0654de49d08912a0b899"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_comparison.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_comparison/run.py",
+      "sha256": "ead2b2653258167bd2cfd6a28e2c75ead31a4222bc888aa82f7ab54afcc437cb"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_fill_stress.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_fill_stress/run.py",
+      "sha256": "9e4192c48fac2b8c6c276f9c780d81efe259bc282057a586d64e582c89cd97a2"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_group_budget.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget/run.py",
+      "sha256": "0ffe81ff08640b6935b6ea2268e0324b84bfa19110a3a4b0c80d7547ecf980cd"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_group_budget_cash_execution.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_execution/run.py",
+      "sha256": "cf5e6be1cae096bd29819b8cb429a371fc4f95bb4f4ce84430ac2b9f1e6e4f8d"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_group_budget_cash_second.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_second/run.py",
+      "sha256": "ccf84c72d136dcba813e9b4a969d73cbbe874a23349d12bbd0c41462e46ae90e"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_group_budget_cash_trial.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_trial/run.py",
+      "sha256": "91dffbdc96cc176b563674cad872193e9cddfc8ee4dd648a4e5efcfa670375da"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_growth_floor.constrained": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_growth_floor/constrained.py",
+      "sha256": "8cd29b34e91996f9b70ae4d27a56273f6c8d332c1fc2ae99c30187e029e4b9c1"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_growth_precision.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_growth_precision/run.py",
+      "sha256": "5c2618d3bf4eeac7912d795cfd4adf07251420af693bcd01b1e8ff80f86017fc"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_sale_settlement.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_sale_settlement/run.py",
+      "sha256": "c283dcb90f32035692032a6fa7d2e0ddaa63b8c31a8ce1a37bf544b05dc0b767"
+    },
+    "research.algorithm_growth.conditional_execution.holding_allocation_transfer.run": {
+      "path": "$REPO/research/algorithm_growth/conditional_execution/holding_allocation_transfer/run.py",
+      "sha256": "698efd2f1e43ae59e252025f42dcd848c4100e319d248d34e6dd6ddd970e1dc9"
+    },
+    "research.algorithm_growth.round10.m05.year_end_2021.run": {
+      "path": "$OVERLAY/research/algorithm_growth/round10/m05/year_end_2021/run.py",
+      "sha256": "42168fed5f17d6be8e9ebe7a3e408c478ce13e09d4bd09ad8b53f7d4686ee9ab"
+    },
+    "research.algorithm_growth.round8.m05.replay": {
+      "path": "$OVERLAY/research/algorithm_growth/round8/m05/replay.py",
+      "sha256": "2f3a67e39407c96b495262d67b393f4dc51c88c6e10bff6ceb902ad4aab0ae7e"
+    },
+    "research.algorithm_growth.round9.m05.replay": {
+      "path": "$OVERLAY/research/algorithm_growth/round9/m05/replay.py",
+      "sha256": "53ef3da461d622b2387223e6e80f74cdc700fb07d06e7def076ccbc9e034e3db"
+    },
+    "tools.data_foundation.feature_release": {
+      "path": "$ENGINE/tools/data_foundation/feature_release.py",
+      "sha256": "a2cc403ecba6673bc35652fb1bdbd7c2c41fc44a3fc27cb0f530421f48a6f7b2"
+    },
+    "tools.data_foundation.s02_aon_overlay": {
+      "path": "$ENGINE/tools/data_foundation/s02_aon_overlay.py",
+      "sha256": "5da70a0dd16c51459b1b4d15fc5a727039ab271a65eb7b16ee71db173d08647e"
+    },
+    "tools.data_foundation.s02_panel": {
+      "path": "$ENGINE/tools/data_foundation/s02_panel.py",
+      "sha256": "6ce903d21d3fa74355b609e2fb16a9638193eac9cd7ac978335d95ce3aaba207"
+    },
+    "tools.data_foundation.s04_close_paths": {
+      "path": "$ENGINE/tools/data_foundation/s04_close_paths.py",
+      "sha256": "d92abd43295fe84803e9870e8f3ee009eca34ffa92f57fe91b1a2a2f556ab142"
+    },
+    "tools.data_foundation.s04_close_replay": {
+      "path": "$ENGINE/tools/data_foundation/s04_close_replay.py",
+      "sha256": "c57041973c3111b25e3ac894af1e46f40e67ab4041604b821d5940cbeafcbd06"
+    },
+    "tools.data_foundation.s04_joint_2020_r5": {
+      "path": "$ENGINE/tools/data_foundation/s04_joint_2020_r5.py",
+      "sha256": "29590f7e11b43286393fe8061c3562cef0b2fcff700e2967d7c646cd2020b40b"
+    },
+    "tools.data_foundation.s04_joint_2020_r5_verify": {
+      "path": "$ENGINE/tools/data_foundation/s04_joint_2020_r5_verify.py",
+      "sha256": "eb72da230713d626984362c90feef93da62fedd80357cfe31f7f1a9bc91c3b14"
+    },
+    "tools.data_foundation.s04_long_3bp": {
+      "path": "$ENGINE/tools/data_foundation/s04_long_3bp.py",
+      "sha256": "1e0b17e49242746eaad4e0a0f52d2db89aabccc11da858a918ca22216ee59993"
+    },
+    "tools.data_foundation.s04_r4_aon": {
+      "path": "$ENGINE/tools/data_foundation/s04_r4_aon.py",
+      "sha256": "6e2349868606f0799dcf369bd8250b056c95b89bf0ddaffb7702874a24554fe7"
+    },
+    "tools.data_foundation.s04_r4_aph": {
+      "path": "$ENGINE/tools/data_foundation/s04_r4_aph.py",
+      "sha256": "6f71b65dc7f464d5e6a6b414a8d110d737a7c41cd7947484b79768171c04684e"
+    },
+    "tools.data_foundation.s04_r4_aph_exit": {
+      "path": "$ENGINE/tools/data_foundation/s04_r4_aph_exit.py",
+      "sha256": "f822423cfe83f3201cfe8f39ea0617f6a0d34b0484e68973f0085d457e018941"
+    },
+    "tools.data_foundation.s04_r4_cash_series": {
+      "path": "$ENGINE/tools/data_foundation/s04_r4_cash_series.py",
+      "sha256": "2f51ea5830ab2da71b87491e64d035d68efa7cffbf9084afb880d8112bd14ef8"
+    },
+    "tools.data_foundation.s04_r4_early_cash": {
+      "path": "$ENGINE/tools/data_foundation/s04_r4_early_cash.py",
+      "sha256": "ffb65fa50a45cf1a2547f130421ae461a71bb2a195182491092f8d340e0e7e2e"
+    },
+    "tools.data_foundation.s04_r4_extended_exits": {
+      "path": "$ENGINE/tools/data_foundation/s04_r4_extended_exits.py",
+      "sha256": "bd51ceb706b8f763f560f35da9974993c42cc2d85a98c95804091debde4326b5"
+    },
+    "tools.data_foundation.s04_r4_fund_controls": {
+      "path": "$ENGINE/tools/data_foundation/s04_r4_fund_controls.py",
+      "sha256": "006a06f6e3a82b10d36d79fa61f6cd88c20dfef10676365a78b7bd693170f8be"
+    },
+    "tools.data_foundation.s04_replay_continuity": {
+      "path": "$ENGINE/tools/data_foundation/s04_replay_continuity.py",
+      "sha256": "97143a3503f69b2536faa2c4a88730b83fc531edb043395f10ff234e073cff76"
+    },
+    "tools.data_foundation.s04_replay_r3": {
+      "path": "$ENGINE/tools/data_foundation/s04_replay_r3.py",
+      "sha256": "81facf036b5d6a9c547df3a39550fa17128de86bc795f71452e95bfd8b6daf48"
+    },
+    "tools.data_foundation.s04_replay_r4": {
+      "path": "$ENGINE/tools/data_foundation/s04_replay_r4.py",
+      "sha256": "16f366cf77e4ec501bd0fff0a5dbfce22fe6745688c40b68db63beb5a6927f49"
+    },
+    "tools.data_foundation.sources_cta_summary": {
+      "path": "$ENGINE/tools/data_foundation/sources_cta_summary.py",
+      "sha256": "d8a4b852b1e99be8941e6995b1bc5287b12cbfdd9077b9e1b6ca2b1d0c45fbc0"
+    },
+    "tools.s03_bridge": {
+      "path": "$ENGINE/tools/s03_bridge.py",
+      "sha256": "e479ef8773e434212b54d6d2c55170cc1749d2a1185f76a9c060dd34aacdc289"
+    },
+    "tools.s06_paths": {
+      "path": "$ENGINE/tools/s06_paths.py",
+      "sha256": "857631bf8fb0ab1ea424cbcb235d2b735d8414a058c78b899d8989f5464f22bd"
+    },
+    "tools.s06_scenarios": {
+      "path": "$ENGINE/tools/s06_scenarios.py",
+      "sha256": "1a2f535199a89717261a239ddb4acb2c8a4438102b9269e606209afe37fa0888"
+    },
+    "tools.s07.allocation": {
+      "path": "$ENGINE/tools/s07/allocation.py",
+      "sha256": "250e59afb3df0cf0342e3c62bf92f9f6e6cc477166aab17aae77eb1c36ddfa1d"
+    },
+    "tools.s07.defensive_funds": {
+      "path": "$ENGINE/tools/s07/defensive_funds.py",
+      "sha256": "8e2a65a9447beb22576cbe61820b09b79e8efc62e1372b25548869d5e94002ba"
+    },
+    "tools.s07.execution": {
+      "path": "$ENGINE/tools/s07/execution.py",
+      "sha256": "9ff48cd2c37d651078dc4319a47aaf3be9f5eba71a837b97b344ae39a0c2795b"
+    },
+    "tools.s07.path_allocation": {
+      "path": "$ENGINE/tools/s07/path_allocation.py",
+      "sha256": "d700b7a0f488d96bbacd5855d081e97ae611df5734f9fd43b785a4a5522afc73"
+    },
+    "tools.s07.path_feedback": {
+      "path": "$ENGINE/tools/s07/path_feedback.py",
+      "sha256": "1b074a4df91a4fae127a1be42f163ff79a2c9c3af84fca873f501264da6a3700"
+    },
+    "tools.s07.run": {
+      "path": "$ENGINE/tools/s07/run.py",
+      "sha256": "0ce19fcbfbbb73e068e24554980be930ba24fab21f60e9f44e98d3b5f4d5630f"
+    },
+    "tools.s08.risk": {
+      "path": "$ENGINE/tools/s08/risk.py",
+      "sha256": "1e009465feab6d49e75d61d56d45903bf56f14310b9666a29f812c148b4807fd"
+    },
+    "tools.s08.simulation": {
+      "path": "$ENGINE/tools/s08/simulation.py",
+      "sha256": "197a8b41965a60a062662c3f3cc60115596bfbd28e80e1026b632c8fe497b324"
+    },
+    "tools.s09.conditional_path_2020": {
+      "path": "$ENGINE/tools/s09/conditional_path_2020.py",
+      "sha256": "6302a7fed09fe32522ba7ca6ac9105dc8c7628c441ac0c0f69a9f4a5458cb931"
+    },
+    "tools.s09.dynamic_cushion": {
+      "path": "$ENGINE/tools/s09/dynamic_cushion.py",
+      "sha256": "92becd877a8503161210e2e34e181aa082a2e1cdd501dab6f654e8a62fbdf606"
+    },
+    "tools.s09.dynamic_cushion_inputs": {
+      "path": "$ENGINE/tools/s09/dynamic_cushion_inputs.py",
+      "sha256": "1e848922528d7268980760c2e0c95545e71b0ced5baaf1fe78926f3dff6d6e46"
+    },
+    "tools.s09.dynamic_cushion_stocks": {
+      "path": "$ENGINE/tools/s09/dynamic_cushion_stocks.py",
+      "sha256": "5f63ac04eb5ce224e2ef133a8276ab97f7b9de21c4d151b0ad88c065639d264d"
+    },
+    "tools.s09.dynamic_cushion_stocks_fortive": {
+      "path": "$ENGINE/tools/s09/dynamic_cushion_stocks_fortive.py",
+      "sha256": "cc41cfdd4586367b45c9d91692f22c77056c148e067271ad04bce7fe557b62fa"
+    },
+    "tools.s09.fortive_vontier_replay": {
+      "path": "$ENGINE/tools/s09/fortive_vontier_replay.py",
+      "sha256": "f8fa55d9ba20c780d889301cf51b800b34b082e4dd8546a6ab92871ed1a72789"
+    },
+    "tools.s09.goals_cushion_paths": {
+      "path": "$ENGINE/tools/s09/goals_cushion_paths.py",
+      "sha256": "ea67370a2d457132bece3a78203f73638a4ec6d83738dd78c9d4f59b863c405b"
+    },
+    "tools.s09.goals_policy": {
+      "path": "$ENGINE/tools/s09/goals_policy.py",
+      "sha256": "debfca0f145b32139ef573c1588bf6d3988e0319e5d878dbda055d3c24235348"
+    },
+    "tools.s09.growth_preflight_fills": {
+      "path": "$ENGINE/tools/s09/growth_preflight_fills.py",
+      "sha256": "b8a7011fbf1b857187e9e67b8a07f3a8824eec4fe1a8733b8e483928c4097939"
+    },
+    "tools.s09.intramonth_guard": {
+      "path": "$ENGINE/tools/s09/intramonth_guard.py",
+      "sha256": "f09448526efc5dc576fcde7cfa279438f6dbe3e8c48b68098f8fb8e33a86db55"
+    },
+    "tools.s09.intramonth_guard_finra": {
+      "path": "$ENGINE/tools/s09/intramonth_guard_finra.py",
+      "sha256": "b82328adcaa71572bf3ee32bf13c9dd71d5ed82026e6f2d3cceae2eee39eb4f9"
+    },
+    "tools.s09.m03_long_common": {
+      "path": "$ENGINE/tools/s09/m03_long_common.py",
+      "sha256": "1741956cc9112a8dcb1f7bf620b3239e0322dd2b7f5dc90e7d4055c6c7d8b78e"
+    },
+    "tools.s09.m03_long_entry_probe": {
+      "path": "$ENGINE/tools/s09/m03_long_entry_probe.py",
+      "sha256": "3b0d82fe88b8d091da387270a5dde01d2a3d2e330417070351a325dac139105b"
+    },
+    "tools.s09.m03_rollins": {
+      "path": "$ENGINE/tools/s09/m03_rollins.py",
+      "sha256": "dd5ffa09a023472c458fcbe29f6acb68b997ede4d57447bac6232d5f57e8eb64"
+    },
+    "tools.s09.m03_wide_development": {
+      "path": "$ENGINE/tools/s09/m03_wide_development.py",
+      "sha256": "1039b4695969eaddb4d74ee092fa0c8c230a8eda61f80ef9996528d9b31c6af7"
+    },
+    "tools.s09.m03_wide_year_end": {
+      "path": "$ENGINE/tools/s09/m03_wide_year_end.py",
+      "sha256": "4f14030074687ad9f79c23b9a120d851266964176769aaa3ff2f48660a7643d7"
+    },
+    "tools.s09.m05_moving_roster_stress": {
+      "path": "$ENGINE/tools/s09/m05_moving_roster_stress.py",
+      "sha256": "dbbacd42e4b8a3ee6e4f98f655cdc83d2d3176d726646fca2b980f2e2f3707a1"
+    },
+    "tools.s09.m05_moving_roster_strict": {
+      "path": "$ENGINE/tools/s09/m05_moving_roster_strict.py",
+      "sha256": "264ef8804768d9755b3d6e6c6bd533a2dc5195d37e11c2778213a02787ca7237"
+    },
+    "tools.s09.m05_policy_year": {
+      "path": "$ENGINE/tools/s09/m05_policy_year.py",
+      "sha256": "cd8ec5e9703c862b753e68ed0b8f7b36e27faab28c0e99354641bb6f0fb979c7"
+    },
+    "tools.s09.partial_fill_envelope": {
+      "path": "$ENGINE/tools/s09/partial_fill_envelope.py",
+      "sha256": "0bf0810b7377ec489d3e2aa4c032fefbd6109d6dc476432af2ca1de9efa364c0"
+    },
+    "tools.s09.pvh_date_sensitivity": {
+      "path": "$ENGINE/tools/s09/pvh_date_sensitivity.py",
+      "sha256": "4352575a640a40973a92077f773c1f08213081237b7cba85947ee29dae3faaa4"
+    },
+    "tools.s09.released_2020_crosscheck": {
+      "path": "$ENGINE/tools/s09/released_2020_crosscheck.py",
+      "sha256": "242651a0f4377cb6a44f8278d23273fe46143b4b375a924fe8f103294e6c2dd9"
+    },
+    "tools.s09.s04_economic_rights": {
+      "path": "$ENGINE/tools/s09/s04_economic_rights.py",
+      "sha256": "7a2dbe9f8f3145e8c9dc59ce8fe098a83137ea8f1c1f733f324599d003a9c95d"
+    },
+    "tools.s09.stock_spin_off_ledger": {
+      "path": "$ENGINE/tools/s09/stock_spin_off_ledger.py",
+      "sha256": "e0a8d558780db1d4a80bd678150fd02d1d9b85117050238a9e0b7bb0673bfd44"
+    },
+    "tools.s09.wide_2020_first_trade": {
+      "path": "$ENGINE/tools/s09/wide_2020_first_trade.py",
+      "sha256": "e7647fd4be6ebfd40eae87307800824426b929a4154fe35ac116af7a2d7b496c"
+    },
+    "tools.s09.wide_2020_q1_actions": {
+      "path": "$ENGINE/tools/s09/wide_2020_q1_actions.py",
+      "sha256": "246e469c5f910c52f28e2a706ca933d987f2d434c26bf5f8f5456b308932c3e5"
+    },
+    "tools.s09.wide_2020_risk_gate": {
+      "path": "$ENGINE/tools/s09/wide_2020_risk_gate.py",
+      "sha256": "fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198"
+    },
+    "tools.stage_close.s03": {
+      "path": "$ENGINE/tools/stage_close/s03.py",
+      "sha256": "ba07bd2c4b448c815e8d9ba4c622e0520f115cb9cb157894906417fbde5c7c36"
+    }
+  }
+}
