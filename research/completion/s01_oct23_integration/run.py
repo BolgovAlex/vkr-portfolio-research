@@ -209,7 +209,10 @@ def strict_path_reasons(primary_complete, entry, exit_, account):
     reasons = [] if primary_complete else ['primary_daily_path_incomplete']
     reasons.extend(boundary_reasons('entry', entry))
     reasons.extend(boundary_reasons('exit', exit_))
-    reasons.extend(reason for field, reason in ACCOUNT_CRITERIA.items() if account[field] != 'confirmed')
+    for field, reason in ACCOUNT_CRITERIA.items():
+        applicable = field != 'model_stock_delivery' or account[field] != 'not_applicable'
+        if applicable and account[field] != 'confirmed':
+            reasons.append(reason)
     return reasons
 
 
@@ -233,10 +236,13 @@ def check_paths(daily_by_issue, dividends, transitions, dates, settlement):
             confirmed = possible_rights and all(row[field] == 'confirmed' for row in possible_rights)
             return 'confirmed' if confirmed else 'unverified'
 
+        deliveries = [row['stock_delivery'] for row in possible_rights if row['stock_delivery'] != 'not_applicable']
+        delivery_status = 'confirmed' if all(value == 'confirmed' for value in deliveries) else 'unverified'
         account = {
             'opening_book': 'unverified',
             'action_coverage': 'incomplete',
             'model_entitlement': account_status('model_entitlement'),
+            'model_stock_delivery': delivery_status if deliveries else 'not_applicable',
             'model_postings': account_status('cash_posting'),
             'model_cash_availability': account_status('cash_availability'),
             'model_trade_settlement': 'confirmed' if settlement_confirmed else 'unverified',

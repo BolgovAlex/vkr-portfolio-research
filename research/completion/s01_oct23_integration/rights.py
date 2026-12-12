@@ -2,6 +2,7 @@
 
 from collections import Counter
 import csv
+from datetime import date
 from decimal import Decimal
 import gzip
 import io
@@ -18,6 +19,7 @@ ACCOUNT_CRITERIA = {
     'opening_book': 'opening_book_unverified',
     'action_coverage': 'action_coverage_incomplete',
     'model_entitlement': 'model_entitlements_unverified',
+    'model_stock_delivery': 'model_stock_delivery_unverified',
     'model_postings': 'model_postings_unverified',
     'model_cash_availability': 'model_cash_availability_unverified',
     'model_trade_settlement': 'model_trade_settlement_unverified',
@@ -46,8 +48,16 @@ def index_rows(rows, *columns):
 
 
 def verified_cash(posting, available, *, same_account):
-    posted = same_account and bool(posting)
-    spendable = posted and bool(available) and available >= posting
+    def as_date(value):
+        try:
+            stamp = date.fromisoformat(value)
+        except (TypeError, ValueError):
+            return None
+        return stamp if stamp.isoformat() == value else None
+
+    posting_date, available_date = as_date(posting), as_date(available)
+    posted = same_account and posting_date is not None
+    spendable = posted and available_date is not None and available_date >= posting_date
     return {
         'cash_posting': 'confirmed' if posted else UNKNOWN,
         'cash_availability': 'confirmed' if spendable else UNKNOWN,
@@ -195,11 +205,13 @@ def review_events(read, roster, issue_keys, completion, entry, exit_, settlement
             'reasons': 'opening_position_or_transition_unverified|posting_unverified|availability_unverified',
         })
     for row in sorted(csv_rows(read('contingent_transitions.csv')), key=lambda item: item['event_id']):
+        cash_only = row['event_id'] == 'CT-NEWCREST-SPECIAL'
         transitions.append({
-            'transition': row['event_id'], 'kind': 'contingent_control',
-            'target_issue': by_ticker[row['successor_in_313']], 'effective_or_expected_date': '',
+            'transition': row['event_id'],
+            'kind': 'contingent_cash_dividend' if cash_only else 'contingent_control',
+            'target_issue': by_ticker[row['successor_in_313']], 'effective_or_expected_date': row['known_dates'],
             'right_condition': 'eligible_predecessor_held',
-            'model_entitlement': UNKNOWN, 'stock_delivery': UNKNOWN,
+            'model_entitlement': UNKNOWN, 'stock_delivery': 'not_applicable' if cash_only else UNKNOWN,
             **verified_cash('', '', same_account=False),
             'reasons': 'opening_position_or_transition_unverified|posting_unverified|availability_unverified',
         })
@@ -214,6 +226,8 @@ def review_events(read, roster, issue_keys, completion, entry, exit_, settlement
         'entry_ex_date': sorted(row['ticker'] for row in dividends if row['ex_date_provider'] == entry),
         'exit_ex_date': sorted(row['ticker'] for row in dividends if row['ex_date_provider'] == exit_),
         'model_entitlements_confirmed': sum(row['model_entitlement'] == 'confirmed' for row in output + transitions),
+        'applicable_stock_deliveries': sum(row['stock_delivery'] != 'not_applicable' for row in transitions),
+        'model_stock_deliveries_confirmed': sum(row['stock_delivery'] == 'confirmed' for row in transitions),
         'model_postings_confirmed': sum(row['cash_posting'] == 'confirmed' for row in output + transitions),
         'model_cash_spendable_events': sum(row['cash_spendable'] for row in output + transitions),
         'amount_available_for_reinvestment': None,
