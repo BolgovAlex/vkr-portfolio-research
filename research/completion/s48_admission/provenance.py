@@ -129,16 +129,16 @@ VENUES = {
 }
 
 
+def venue_key(value):
+    key = ''.join(char for char in value.upper() if char.isalnum())
+    return VENUES.get(key, key)
+
+
 def same_primary_venue(mark, market):
     left, right = mark.get('venue'), market.get('venue')
     if not (has_print(market) and market.get('listing') == 'dated' and named(left) and named(right)):
         return True
-
-    def mic(value):
-        key = ''.join(char for char in value.upper() if char.isalnum())
-        return VENUES.get(key, key)
-
-    return mic(left) == mic(right)
+    return venue_key(left) == venue_key(right)
 
 
 def claims(table, row, events):

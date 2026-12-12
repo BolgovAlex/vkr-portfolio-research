@@ -1,10 +1,11 @@
 """Импорт датированных подтверждений без смешения первичных наблюдений."""
 
+from decimal import Decimal
 from hashlib import sha256
 
 from .engine import Evidence, NEW_YORK, PRIMARY, book_timing_reasons, iso_day
 from .provenance import (has_print, load_object, named, positive_number, read_primary_sources,
-                         require, same_primary_venue, timestamp)
+                         require, same_primary_venue, timestamp, venue_key)
 
 
 SCOPE = {'signal', 'issue', 'session'}
@@ -17,8 +18,10 @@ def enrich_price(old, new):
     require(old.get('identity') != 'retired', 'Конфликт цены со снятым с торгов выпуском')
     if old.get('price') not in PRIMARY:
         return new
-    require(not old.get('venue') or old['venue'] == new['venue'], 'Конфликт основной площадки цены')
-    require(old.get('close', new['close']) == new['close'], 'Конфликт подтвержденной цены')
+    require(not old.get('venue') or venue_key(old['venue']) == venue_key(new['venue']),
+            'Конфликт основной площадки цены')
+    require('close' not in old or Decimal(str(old['close'])) == Decimal(str(new['close'])),
+            'Конфликт подтвержденной цены')
     # При наличии прежней первичной отметки дополняется только ее датированная идентичность.
     return (old | {'identity': 'dated', 'identity_ref': new['identity_ref']}
             if new['identity'] == 'dated' else old)
@@ -41,8 +44,10 @@ def enrich_market(old, new):
             'Недопустимый статус рыночной записи')
     if has_print(old):
         require(new['print_ref'] == old['print_ref'], 'Конфликт подтвержденного ID принта')
-        for field in ('venue', 'print_at', 'price', 'size'):
-            require(field not in old or old[field] == new[field], f'Конфликт подтвержденного поля принта {field}')
+        physical = {'venue': venue_key, 'print_at': timestamp, 'price': Decimal, 'size': Decimal}
+        for field, normalize in physical.items():
+            require(field not in old or normalize(old[field]) == normalize(new[field]),
+                    f'Конфликт подтвержденного поля принта {field}')
         for field in ('trade_status', 'listing', 'correction_chain'):
             if old.get(field) not in (None, '', 'unverified', 'sampled_incomplete'):
                 require(new[field] == old[field], f'Конфликт подтвержденного рыночного статуса {field}')

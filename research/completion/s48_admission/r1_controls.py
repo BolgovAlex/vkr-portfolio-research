@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from research.completion.s48_hq_review import probe
 
 from . import synthetic as s
+from .confirmations import enrich_price
 
 
 def check_counterexamples(folder):
@@ -98,7 +99,13 @@ def check_related_proofs(folder, baseline):
     first, _ = s.replay(folder, "wrong_effective_time", s.bind_primary(wrong_date))
     wrong_time = s.checked_target(first, 199, ("entitlement_timing_unverified",))
 
-    return {"recognized_print_with_crossstats": True, "daily_quote_is_not_a_print": quote,
+    previous = {"price": "cta_primary_raw", "venue": "NYSE", "identity": "ticker_mapped", "close": "100"}
+    supplemental = {"price": "cta_primary_raw", "venue": "XNYS", "identity": "dated", "source": "fixture",
+                    "close": "100.00", "identity_ref": "fixture:dated"}
+    assert enrich_price(previous, supplemental)["identity"] == "dated"
+
+    return {"recognized_print_with_crossstats": True, "identity_supplement_with_mic": True,
+            "daily_quote_is_not_a_print": quote,
             "boolean_quantity_rejected": True, "conflicting_primary_venues": venue_conflict,
             "early_without_basis": rejected,
             "early_with_separate_basis": True, "unknown_entitlement_time": unknown_time,
