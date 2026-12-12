@@ -17,8 +17,8 @@ import pandas as pd
 
 from tools.s09.s04_economic_rights import RightsTape
 
-from . import attribution, run
-from .planning import PASSED, forecasts
+from . import attribution, handoff, review, run
+from .planning import forecasts
 from .selection import (
     FEE,
     Buy,
@@ -364,66 +364,33 @@ def artificial_archive(mutation=None, cutoff=None):
     seed_days = {
         day: run.SEEDS[str(day)]["independent_start"] for day in run.EXECUTIONS
     }
-    archive = run.Archive(
+    return run.Archive(
         tape,
         settings,
-        {},
+        {day: (ids, np.ones((23, len(ids)))) for day in run.EXECUTIONS},
         RightsTape(),
         config,
         {},
         PROFILE,
         (1, 0),
-        {},
+        {day: run.SEEDS[str(day)]["design"] for day in run.EXECUTIONS},
         seed_days,
         policy,
     )
-    context = (
-        ids,
-        np.ones((23, 2)),
+
+
+def synthetic_design(window, _rule, config, seed, _retries):
+    names, history = window
+    exposure = 0.00201 if seed == run.SEEDS[str(run.FIRST)]["design"] else 0.00501
+    return (
+        names,
+        history,
         np.array([[0, 0.01], [0.01, 0]]),
         np.zeros((2, 2)),
-        {},
-        np.zeros((768, 2, 2)),
-        "fixed_synthetic_draws",
+        {"equal": np.full(len(names), exposure)},
+        np.zeros((config["selection_paths"], 2, len(names))),
+        str(seed),
     )
-    archive.design_at = lambda day: context
-    archive.scenarios = {
-        str(day): {"fixed_synthetic_draws": seed} for day, seed in seed_days.items()
-    }
-
-    def native(
-        _context,
-        _profile,
-        _config,
-        _method,
-        held,
-        prices,
-        nav,
-        cash,
-        fee,
-        band,
-        _grid,
-        _seed,
-    ):
-        weights = {
-            key: (held.get(key, D(0)) + D("2.001")) * prices[key] / nav for key in ids
-        }
-        orders = run.GATE.replay.nominal_orders(
-            weights, prices, held, nav, cash, fee, band
-        )
-        return (
-            weights,
-            orders,
-            {
-                "status": PASSED,
-                "signal_nav_usd": nav,
-                "settled_cash_on_signal_usd": cash,
-                "signal_positions": held,
-            },
-        )
-
-    archive.native_choose = native
-    return archive
 
 
 class StagedTests(unittest.TestCase):
@@ -450,9 +417,25 @@ class StagedTests(unittest.TestCase):
             patch.multiple(
                 run.GATE, ORIGIN=run.FIRST, independent_assess=synthetic_independent
             ),
+            patch.object(
+                run.p19.cash_prefix.DEVELOPMENT,
+                "active_independent_assess",
+                synthetic_independent,
+            ),
+            patch.object(
+                run.p19.ANNUAL.year, "retry_certified_design", synthetic_design
+            ),
+            patch.object(
+                run.p19,
+                "verify_draws",
+                lambda seed, other, *_: {"design": seed, "risk": other},
+            ),
         ):
             money.prec = 40
-            out = Path(directory)
+            root = Path(directory)
+            identity = handoff.code_identity()
+            out = root / "frozen"
+            out.mkdir()
             seen = []
 
             def read_tape(boundary):
@@ -462,14 +445,28 @@ class StagedTests(unittest.TestCase):
                 if boundary > run.SECOND:
                     self.assertTrue((out / "second-decision.json").is_file())
                     self.assertTrue((out / "second-admission.json").is_file())
-                view = archive.through(boundary)
-                view.design_at = archive.design_at
-                view.native_choose = archive.native_choose
-                view.scenarios.update(archive.scenarios)
-                return view
+                return archive.through(boundary)
 
-            result = run.run_stages(read_tape, out)
-            self.assertEqual(seen, [run.FIRST, run.SECOND, run.TERMINAL])
+            handoff.start_attempt(out, identity, "freeze")
+            draft = run.run_stages(read_tape, out, identity)
+            handoff.write_receipt(out, "result", draft)
+            self.assertEqual(seen, [run.FIRST, run.SECOND])
+            self.assertEqual(draft["status"], handoff.AWAITING_REVIEW)
+            frozen = out
+            receipt = root / "review.json"
+            receipt.write_bytes(
+                handoff.payload(review.reproduce_decision(frozen, identity))
+            )
+
+            out = root / "resume"
+            out.mkdir()
+            handoff.start_attempt(out, identity, "resume")
+            result = run.run_stages(
+                read_tape, out, identity, reviewed=(frozen, receipt)
+            )
+            self.assertEqual(
+                seen, [run.FIRST, run.SECOND, run.FIRST, run.SECOND, run.TERMINAL]
+            )
             self.assertEqual(result["status"], "complete")
             books = list(out.glob("book-*.json"))
             self.assertEqual(len(books), 1)
@@ -503,8 +500,9 @@ class StagedTests(unittest.TestCase):
                 self.assertNotEqual(changed_book["daily"][-1], clean_book["daily"][-1])
 
     def test_keeper_returns_only_requested_prefix(self):
-        with run.archive_feed(artificial_archive) as read_tape:
-            for boundary in (run.FIRST, run.SECOND, run.TERMINAL):
+        boundaries = (run.FIRST, run.SECOND, run.TERMINAL)
+        with run.archive_feed(artificial_archive, boundaries=boundaries) as read_tape:
+            for boundary in boundaries:
                 view = read_tape(boundary)
                 self.assertEqual(max(view.tape[3]), boundary)
                 self.assertEqual(

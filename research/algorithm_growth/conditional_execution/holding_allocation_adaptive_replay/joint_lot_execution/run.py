@@ -1,8 +1,8 @@
 """Постановка P37-J1 на замороженном условном архиве P19."""
 
 import csv
-import json
 import multiprocessing
+import pickle
 from argparse import ArgumentParser
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field, replace
@@ -10,9 +10,7 @@ from datetime import date
 from decimal import Decimal as D
 from decimal import localcontext
 from functools import cached_property
-from hashlib import sha256
 from pathlib import Path
-from subprocess import check_output
 from unittest.mock import patch
 
 import pandas as pd
@@ -20,12 +18,13 @@ from threadpoolctl import threadpool_limits
 
 from .. import run as p19
 from ..exact_transfer import run as p23
-from . import attribution
+from . import attribution, handoff
+from .archive_wire import normalize_archive
+from .handoff import check_receipt, digest, write_receipt
 from .planning import PASSED, Signal, admit, joint_plan, standard
-from .reproduce import REPO, check_inputs, checksum
+from .reproduce import check_inputs
 from .selection import FEE, ROLES
 
-HERE = Path(__file__).resolve().parent
 GATE = p19.GATE
 FIRST = date(2021, 6, 30)
 FIRST_EXEC = date(2021, 7, 1)
@@ -41,30 +40,6 @@ CAP = D("0.20")
 INITIAL = D(100000)
 MARK = "nominal_close_candidate_usd"
 CONTRASTS = ("F", "M", "S")
-
-
-def payload(value):
-    return (
-        json.dumps(value, default=str, sort_keys=True, indent=2, allow_nan=False) + "\n"
-    ).encode()
-
-
-def digest(value):
-    return sha256(payload(value)).hexdigest()
-
-
-def write_receipt(out, name, data):
-    body = payload(data)
-    path = out / (name + ".json")
-    with path.open("xb") as stream:
-        stream.write(body)
-    return path, sha256(body).hexdigest()
-
-
-def check_receipt(receipt):
-    path, checksum = receipt
-    if sha256(path.read_bytes()).hexdigest() != checksum:
-        raise ValueError(f"Изменилась замороженная квитанция {path}")
 
 
 def relevant_prices(day, names, held, prices):
@@ -150,7 +125,7 @@ class Archive:
         return self.designs[day]
 
     def through(self, end):
-        days = tuple(day for day in EXECUTIONS if day <= end)
+        days = tuple(day for day in self.tape[2] if day <= end)
         rights = replace(
             self.rights,
             valuation_only=frozenset(
@@ -364,17 +339,28 @@ def prepare_archive():
     )
 
 
-def serve_archive(connection, prepare):
+def serve_archive(connection, prepare, boundaries):
     """Хранитель готовит архив P19 и выдает только запрошенный префикс."""
     with connection, localcontext() as money, threadpool_limits(limits=1):
         money.prec = 40
         try:
             archive = prepare()
-            for boundary in (FIRST, SECOND, TERMINAL):
+            for boundary in boundaries:
                 requested = connection.recv()
                 if requested != boundary:
                     raise ValueError(f"Недопустимый порядок выдачи ленты {requested}")
-                connection.send((archive.through(boundary), None))
+                try:
+                    view = normalize_archive(archive.through(boundary))
+                    connection.send((view, None))
+                except (
+                    pickle.PicklingError,
+                    AttributeError,
+                    OSError,
+                    TypeError,
+                ) as error:
+                    raise RuntimeError(
+                        f"Ошибка передачи ленты на {boundary}: {type(error).__name__}: {error}"
+                    ) from error
         except EOFError:
             return
         except (
@@ -390,16 +376,21 @@ def serve_archive(connection, prepare):
 
 
 @contextmanager
-def archive_feed(prepare=prepare_archive):
+def archive_feed(prepare=prepare_archive, *, boundaries=(FIRST, SECOND)):
     context = multiprocessing.get_context("spawn")
     reader, writer = context.Pipe()
-    keeper = context.Process(target=serve_archive, args=(writer, prepare))
+    keeper = context.Process(target=serve_archive, args=(writer, prepare, boundaries))
     keeper.start()
     writer.close()
 
     def read(boundary):
-        reader.send(boundary)
-        archive, error = reader.recv()
+        try:
+            reader.send(boundary)
+            archive, error = reader.recv()
+        except (EOFError, OSError) as exc:
+            raise RuntimeError(
+                f"Хранитель не передал ленту на {boundary}: {exc}"
+            ) from exc
         if error is not None:
             raise RuntimeError(error)
         return archive
@@ -439,25 +430,26 @@ def ledger_blocker(book, execution, signal, sessions):
 
 def prefix_fingerprint(book):
     """Отпечаток книги до заявки, с расчетами и правами этой даты."""
-    rows = [row for row in book["daily"] if row["date"] <= SECOND]
+    boundary = str(SECOND)
+    rows = [row for row in book["daily"] if str(row["date"]) <= boundary]
     return digest(
         {
             "daily": rows,
             "checkpoint": book["checkpoints"][str(SECOND)],
-            "fills": [row for row in book["fills"] if row[0] <= SECOND],
+            "fills": [row for row in book["fills"] if str(row[0]) <= boundary],
             "dated_rights": [
-                row for row in book["dated_rights"] if row["date"] <= SECOND
+                row for row in book["dated_rights"] if str(row["date"]) <= boundary
             ],
             "first_execution": book["execution"][str(FIRST)],
             "cash_transitions": {
                 day: row
                 for day, row in book["cash_transitions"].items()
-                if day <= str(SECOND)
+                if day <= boundary
             },
             "pending_sales": {
-                release: [row for row in batch if row["execution_day"] <= SECOND]
+                release: [row for row in batch if str(row["execution_day"]) <= boundary]
                 for release, batch in book["sale_proceeds_by_release"].items()
-                if any(row["execution_day"] <= SECOND for row in batch)
+                if any(str(row["execution_day"]) <= boundary for row in batch)
             },
         }
     )
@@ -502,8 +494,42 @@ def summarize(books, roles, terminal_prices, start_nav):
     return comparisons, buys
 
 
-def run_stages(read_tape, out):
-    """Сохранить решения до доступа этапа исполнения к следующему закрытию."""
+def second_decision(archive, signal, common_fingerprint):
+    native, reference = archive.standard(signal, first=False)
+    orders, selection = archive.joint(signal, native, reference)
+    return reference, {
+        "signal": asdict(signal),
+        "scenarios": archive.scenarios[str(signal.day)],
+        "common_prefix_sha256": common_fingerprint,
+        "reference": asdict(reference),
+        "orders": orders,
+        "selection": selection,
+        "order_sha256_by_role": {role: digest(rows) for role, rows in orders.items()},
+    }
+
+
+def second_admission(archive, signal, reference, decision, decision_sha256):
+    roles = decision["order_sha256_by_role"]
+    admitted, rejected = {}, {}
+    for role in ROLES:
+        key = roles[role]
+        if key in admitted or key in rejected:
+            continue
+        batch, reason = archive.admit(signal, decision["orders"][role], reference)
+        if reason is None:
+            admitted[key] = batch
+        else:
+            rejected[key] = reason
+    return admitted, {
+        "decision_sha256": decision_sha256,
+        "admitted": {key: asdict(batch) for key, batch in admitted.items()},
+        "rejected": rejected,
+        "reference_fallback": asdict(reference) if rejected else None,
+    }
+
+
+def run_stages(read_tape, out, identity, *, reviewed=None):
+    """Заморозить вторую заявку и продолжить только при независимом допуске."""
     archive = read_tape(FIRST)
     initial_point = {"positions": {}, "nav_usd": INITIAL, "settled_cash_usd": INITIAL}
     first = archive.snapshot(FIRST, initial_point)
@@ -534,47 +560,44 @@ def run_stages(read_tape, out):
     second_point = common["checkpoints"][str(SECOND)]
     common_fingerprint = prefix_fingerprint(common)
     second = archive.snapshot(SECOND, second_point)
-    native, reference = archive.standard(second, first=False)
-    orders, decision = archive.joint(second, native, reference)
-    data["second"] = {
-        "signal": asdict(second),
-        "scenarios": archive.scenarios[str(SECOND)],
-        "common_prefix_sha256": common_fingerprint,
-        "reference": asdict(reference),
-        "orders": orders,
-        "selection": decision,
-        "order_sha256_by_role": {role: digest(rows) for role, rows in orders.items()},
-    }
-    second_receipt = write_receipt(out, "second-decision", data["second"])
+    reference, submission = second_decision(archive, second, common_fingerprint)
+    decision = submission["selection"]
+    data["second"] = submission
+    second_receipt = write_receipt(out, "second-decision", submission)
     data["second_decision_sha256"] = second_receipt[1]
     if decision["status"] not in ("selected", "no_robust_candidate"):
         return {**data, "status": "blocked_selection", "blocker": decision["reason"]}
 
-    roles = data["second"]["order_sha256_by_role"]
-    admitted, rejected = {}, {}
-    for role in ROLES:
-        key = roles[role]
-        if key in admitted or key in rejected:
-            continue
-        batch, reason = archive.admit(second, orders[role], reference)
-        if reason is None:
-            admitted[key] = batch
-        else:
-            rejected[key] = reason
-    acceptance = {
-        "decision_sha256": second_receipt[1],
-        "admitted": {key: asdict(batch) for key, batch in admitted.items()},
-        "rejected": rejected,
-        "reference_fallback": asdict(reference) if rejected else None,
-    }
+    roles = submission["order_sha256_by_role"]
+    admitted, acceptance = second_admission(
+        archive, second, reference, submission, second_receipt[1]
+    )
     admission = write_receipt(out, "second-admission", acceptance)
     data["second_admission_sha256"] = admission[1]
-    if rejected:
-        return {**data, "status": "blocked_admission", "blocker": rejected}
+    if acceptance["rejected"]:
+        return {
+            **data,
+            "status": "blocked_admission",
+            "blocker": acceptance["rejected"],
+        }
 
+    handoff.save_second_inputs(out, archive, second)
     receipts = (first_receipt, prefix_log, second_receipt, admission)
     for receipt in receipts:
         check_receipt(receipt)
+    if reviewed is None:
+        return {
+            **data,
+            "status": handoff.AWAITING_REVIEW,
+            "handoff": handoff.binding(out, identity),
+        }
+
+    frozen, review_path = reviewed
+    if handoff.code_identity() != identity:
+        raise ValueError("Код изменился после начала возобновления")
+    expected = handoff.require_review(frozen, review_path, identity)
+    handoff.verify_replayed_files(out, expected)
+    data["reviewed_handoff"] = expected
     archive.advance(read_tape(TERMINAL))
     sessions = tuple(archive.tape[3])
     books, blockers = {}, {}
@@ -637,33 +660,27 @@ def main():
         required=True,
         help="Отдельный запуск на утвержденном окне после разрешения штаба",
     )
+    parser.add_argument("--resume", type=Path, help="Каталог замороженной первой фазы")
+    parser.add_argument(
+        "--review-receipt", type=Path, help="Квитанция независимого повтора"
+    )
     args = parser.parse_args()
+    if (args.resume is None) != (args.review_receipt is None):
+        parser.error("--resume и --review-receipt используются вместе")
+    reviewed = None if args.resume is None else (args.resume, args.review_receipt)
     args.out.mkdir()
-    files = (
-        "PROTOCOL.md",
-        "manifest.json",
-        "run.py",
-        "planning.py",
-        "selection.py",
-        "attribution.py",
-        "reproduce.py",
-    )
-    write_receipt(
-        args.out,
-        "attempt",
-        {
-            "commit": check_output(
-                ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
-            ).strip(),
-            "sha256": {name: checksum(HERE / name) for name in files},
-        },
-    )
+    identity = handoff.code_identity()
+    handoff.start_attempt(args.out, identity, "resume" if reviewed else "freeze")
     with localcontext() as money, threadpool_limits(limits=1):
         money.prec = 40
         try:
             check_inputs()
+            boundaries = (FIRST, SECOND)
+            if reviewed:
+                handoff.require_review(*reviewed, identity)
+                boundaries = (FIRST, SECOND, TERMINAL)
             with (
-                archive_feed() as read_tape,
+                archive_feed(boundaries=boundaries) as read_tape,
                 patch.multiple(
                     p19.cash_prefix,
                     FIRST=FIRST,
@@ -677,22 +694,23 @@ def main():
                     independent_assess=p19.cash_prefix.DEVELOPMENT.active_independent_assess,
                 ),
             ):
-                result = run_stages(read_tape, args.out)
+                result = run_stages(read_tape, args.out, identity, reviewed=reviewed)
         except (
             ArithmeticError,
             AssertionError,
             KeyError,
             OSError,
             RuntimeError,
+            TypeError,
             ValueError,
         ) as error:
             write_receipt(
                 args.out, "error", {"type": type(error).__name__, "detail": str(error)}
             )
             raise
-    _, checksum = write_receipt(args.out, "result", result)
-    print(result["status"], checksum)
-    if result["status"] != "complete":
+    _, result_sha256 = write_receipt(args.out, "result", result)
+    print(result["status"], result_sha256)
+    if result["status"] not in (handoff.AWAITING_REVIEW, "complete"):
         raise SystemExit(2)
 
 
