@@ -1,0 +1,108 @@
+{
+  "run_id": "sequential_fill_2021_windows_v1",
+  "status": "verified_local",
+  "question_id": "S07-S09/Astra-1",
+  "reason_for_run": "Измерить изменение чистого роста после повторного выбора заявок при ухудшении цены исполнения.",
+  "stage": "development",
+  "protocol_id": "c1dc8d28b398a9cbc8ad2c8f6097f03e586149a190de00ca19f716b741ebbef9",
+  "code_version_or_hash": {
+    "audit.py": "1d6185f7e2f8158760dfe1f42c920bf882b0591c941732d26cadf936fb37b58e",
+    "baseline.py": "c5134f75053ded9a041d629b7d55f4d8f214fad72e16577c3bdf02bb9d930611",
+    "execution.py": "be7703e2c2dd2e234fbde7ffc9739e2c4481795b2ab9b6b52b981b74c6558fd7",
+    "inputs.py": "d2ef04497ebc15a777ec3409c46ba9e64984dc601198bf3a24579fd31f7aa601",
+    "run.py": "de3a1b667c9c7984ab859a183f4b8e3e2f16610637d4446d949f1354e6d819eb",
+    "isolation.py": "da7c2656832edcffcf4f6217aa1e1eca10d2a208376cdaebdb9e80cb17f5c815",
+    "tables.py": "a3e86c68816051e415dd1699688752cbc1de4571b6179289afc9ee13217f681d",
+    "validate.py": "f39688255448eac7954ca342f7a60a9ff34690ed4557abefb1a01715a4fee97b"
+  },
+  "input_hashes": {
+    "manifest.json": "c6c8bc16fb30b0fb83cf0b5e4e9c9963de42b325068bbe2a3f7d74ccef7286cf",
+    "baseline.json": "ae3828dbd0967c924b1812750bd8bba14694095a913276c4e592e284ef45aef9"
+  },
+  "data_period": [
+    "2020-12-31",
+    "2021-12-31"
+  ],
+  "fit_label_cutoff": "Готовые прогнозы, last_train_exit строго раньше каждого сигнала",
+  "configuration": {
+    "bps": [
+      0,
+      10,
+      25
+    ],
+    "commission_bps": 3,
+    "objective_bps": 10,
+    "cap": "0.05",
+    "control": "windows-v1",
+    "budget": "PROTOCOL.md",
+    "time_source": "Время записи манифеста и последней контрольной квитанции, UTC"
+  },
+  "seed": {
+    "PYTHONHASHSEED": 41,
+    "sampling": false
+  },
+  "started_at": "2026-12-12T10:12:50.061217+00:00",
+  "ended_at": "2026-12-12T10:18:54.181323+00:00",
+  "outputs": [
+    "baseline.json",
+    "grid_0.json",
+    "grid_01.log",
+    "grid_10.json",
+    "grid_25.json",
+    "grid_lock.json",
+    "isolation.json",
+    "ledger_average_50_50_0.json.gz",
+    "ledger_average_50_50_10.json.gz",
+    "ledger_average_50_50_25.json.gz",
+    "ledger_boosted_market_0.json.gz",
+    "ledger_boosted_market_10.json.gz",
+    "ledger_boosted_market_25.json.gz",
+    "ledger_history_0.json.gz",
+    "ledger_history_10.json.gz",
+    "ledger_history_25.json.gz",
+    "manifest.json",
+    "metrics.csv",
+    "native.log",
+    "native_average_50_50.json.gz",
+    "native_boosted_market.json.gz",
+    "native_history.json.gz",
+    "post_execution.csv",
+    "repeat.log",
+    "result.json",
+    "tables.json",
+    "validation.json",
+    "validation_01.log",
+    "validation_repeat.log"
+  ],
+  "metrics": {
+    "books": 9,
+    "execution_dates": 108,
+    "executions": 1189,
+    "marks": 2277,
+    "post_moment_breaches": 0,
+    "post_probability_breaches": 0,
+    "sha256": {
+      "metrics.csv": "c5b675e2e292cb47dfb7cfdf9fc8137737ecac2b7daa3d6e107f2057065ab90e",
+      "post_execution.csv": "b0bcf21122149d03a19301f24c5bf465d3d2a74cf0c6b30aff0ea2c2bbc229d5",
+      "result.json": "5799dc62837fec6b091f00cbd02839b2a5898e41f36ca7ba6b2a0387ccb5ae91",
+      "tables.py": "a3e86c68816051e415dd1699688752cbc1de4571b6179289afc9ee13217f681d",
+      "validation.json": "ea50ce07c40da1ced0e12822d37c5393071c961fd6812694b49f2abd7306db73"
+    }
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Независимое ревью решения и процесса",
+    "checks": [
+      "Ревьюер отметил, что изменение будущего Close затрагивает и оценку. При неизменных оценках отдельно сверены 32 пары с одинаковыми пакетами до первой смены заявки. Повтор 394 архивных заявок дал исходные хеши заявок, сделок и дневных состояний. Отклонены 45 подмен по одному центу."
+    ],
+    "evidence": [
+      "isolation.json",
+      "validation.json"
+    ],
+    "unresolved": [
+      "Один условный календарь разработки. Первые различия возникли при выборе заявок, точная причина межплатформенной разницы не установлена. Порядок истории и смеси зависит от среды. Выбора кандидата S01, рыночного допуска М05 и оценки годового VaR нет."
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

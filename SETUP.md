@@ -35,6 +35,21 @@ python -B research/mop_dynamic_policy/forecast_benchmark/verify.py --check
 
 Из чистой рабочей копии в Python 3.13.16 повторены 21 исследовательский расчет. Публичный raw v1 содержит 11 дополнительных оригиналов выплат. Точный архив 52 отчетов Nasdaq уже в Git. Скачай только raw v1 и запусти общий повтор по [инструкции и квитанции](research/mop_dynamic_policy/reproduce_main_20261210/README.md). Для полного переобучения моделей используется отдельная среда Python 3.12.16
 
+### Локальный запуск на Windows через WSL
+
+Окружения `cash` (Python 3.13.16) и `ml` (Python 3.12.16) установлены в `~/.local/share/vkr-portfolio-research` в Ubuntu. Код и данные остаются в рабочей папке Windows. По сравнению с нативным Windows запуск через WSL сохраняет разделители путей в контрольных квитанциях. Из корня проекта в PowerShell:
+
+```powershell
+wsl -d Ubuntu --cd ((Get-Location).Path) -- bash -lc 'OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ~/.local/share/vkr-portfolio-research/ml/bin/python -B -m research.mop_dynamic_policy.panel_preflight.verify --check'
+wsl -d Ubuntu --cd ((Get-Location).Path) -- bash -lc 'OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=41 ~/.local/share/vkr-portfolio-research/cash/bin/python -B -m research.mop_dynamic_policy.reproduce_main_20261210.run --dividends data/external_archives/data_release_v1_raw_20261117.zip'
+```
+
+На ревизии `a2aaa63` проверены два архива переноса, широкий снимок 1990-2026 и 11 исходных страниц дивидендов. Прошли широкий счет на 9 286 сессиях, 15 тестов учета и весов, префлайт S03, базовые прогнозы, поддержка меток и одношаговый расчет Келли и прогнозы по меткам держателя на 12 сигналах. Полное переобучение `quantile_ml --check` разошлось с квитанцией. В декабрьском наборе строгий повтор WSL подтвердил 10 из 21 проверки. Годовые денежные книги расходятся с опубликованными. В трех диагностических прогонах 2021 прошли причинные префиксы и независимая сверка NAV, но конечные NAV и следы сделок отличаются от архива. В частности, первый денежный разрыв книги с историческим прогнозом возник 03.05.2021. Расхождение следует проверить на исходной двоичной среде либо принять новую контрольную версию до запуска ценовой чувствительности. Архивные квитанции сохраняются.
+
+Локальные журналы и `windows-wsl-2021-baseline-diagnostic.json` хранятся в `%LOCALAPPDATA%/Codex/vkr-portfolio-research`. Денежный повтор читает выпущенные прогнозы и ранги. Для переобучения и пересборки рангов см. [среду и входы](research/mop_dynamic_policy/REPRODUCE.md). [Следующие задачи Astra](ROADMAP.md#задачи-для-gpt-63-astra)
+
+Исходный ZIP S09 от 02.12.2026 из выпуска R26 на этом компьютере отсутствует. В `archive-recovery/S09_2020_REPLAY_INPUTS_MEMBER_VERIFIED.zip` рядом с журналами есть восстановленный комплект. Его SHA-256 `3deffcfce835ce0d44f71f127183e45560b15dd88a89226130a6e108082aa079`. Ранги 2020 прошли штатный `--check`. В рангах 2019, 2021 и фильтре допуска 2021 совпали результаты и SHA-256 отдельных входов. Их строгие квитанции дополнительно требуют SHA-256 исходного контейнера R26. [Манифест исходного комплекта](research/submission/r26/verification.json)
+
 ## Текущие расчеты S02-S09
 
 Из корня клона на Windows с Python 3.13:
