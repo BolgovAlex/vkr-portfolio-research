@@ -1,0 +1,21 @@
+bounds in e [] Result(lower=None, lift=None, reason='always_S')
+bounds in e [('1', '1')] Result(lower=None, lift=None, reason='always_S')
+bounds in e [('1', '2')] Result(lower=None, lift=0, reason='admission')
+bounds in e [('1', '1'), ('2', '2')] Result(lower=1, lift=None, reason='always_w')
+bounds in e [('2', '2'), ('2', '2')] Result(lower=0, lift=None, reason='always_w')
+bounds in e [('2', '2'), ('2', '3')] Result(lower=0, lift=None, reason='always_w')
+bounds in e [('2', '2'), ('2', '10/3')] Result(lower=0, lift=1, reason='band')
+bounds in e [('0', '2'), ('3', '3')] Result(lower=1, lift=0, reason='priority')
+bounds in e [('0', '5/3'), ('3', '3')] Result(lower=1, lift=None, reason='always_w')
+bounds in e [('3', '10'), ('3', '10')] Result(lower=0, lift=1, reason='band')
+bounds in e [('3', '10'), ('3', '4')] Result(lower=0, lift=None, reason='always_w')
+priority T, R, lots, global band, incomplete/invalid input OK
+signed intervals 1000 tie mask, empty mask, internal maximum OK
+shared x 1/2 1/2@A 1/2@B CDB
+shared x 1 1@Z 1@B CDB
+shared x 3/2 1@Z 3/2@Z CDB
+shared x 2 1@Z 3/2@Z CDB
+shared 1501 probes: constant CDB, product unresolved; impossible lift (1,1/2)
+boxes 54241 {'always_S': 121, 'admission': 7260, 'always_w': 19818, 'priority': 20502, 'band': 6540} all lifts checked 34302
+classification sha256 9b47e53e4588716d4edcad9743053474c90fb1b0232d418f67dbf17b08b40701
+direct classifications agree, P37-B4 OK
