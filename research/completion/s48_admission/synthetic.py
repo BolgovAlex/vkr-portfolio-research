@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .engine import Evidence, action_state, summarize_window
+from .provenance import TABLES, claims, named
 
 
 WIDTH = 200
@@ -17,6 +18,7 @@ ENTRY = "2025-12-01"
 SHARED = "2026-01-02"
 TERMINAL = "2026-02-02"
 ISSUES = tuple(f"fixture-{number:03d}" for number in range(1, WIDTH + 1))
+FIXTURE_POSITIONS = ISSUES
 TARGET = ISSUES[0]
 EVENT = "fixture-corporate-action"
 SHARED_ORDER = "fixture-shared-order"
@@ -44,6 +46,10 @@ def market(signal, issue, session):
         "signal": signal, "issue": issue, "session": session, "listing": "dated",
         "print_ref": reference("venue-print", issue, session), "trade_status": "not_halted",
         "correction_chain": "confirmed", "source": reference("venue-feed", session),
+        "venue": "FIXTURE", "print_at": session + "T16:00:00-05:00", "price": "100.00", "size": 20,
+        "listing_ref": reference("listing", issue, session),
+        "status_ref": reference("trading-status", issue, session), "status_at": session + "T15:59:59-05:00",
+        "correction_ref": reference("corrections", issue, session),
     }
 
 
@@ -53,6 +59,8 @@ def order(order_id, issue, day, side, settlement, first_open):
         "registration_ref": reference("registration", order_id), "admissibility": "approved",
         "admissibility_ref": reference("admissibility", order_id), "outcome": "filled",
         "outcome_ref": reference("fill", order_id), "lots": 2, "filled_lots": 2,
+        "decision_at": day + "T15:45:00-05:00", "registered_at": day + "T15:50:00-05:00",
+        "outcome_at": day + "T16:00:00-05:00",
         "settled_at": settlement + "T17:00:00-05:00", "settlement_ref": reference("settlement", order_id),
         "available_at": first_open + "T09:30:00-05:00", "availability_ref": reference("available", order_id),
     }
@@ -75,13 +83,17 @@ def fixture():
     ]
     prices = [
         {"signal": window["signal"], "issue": issue, "session": day, "price": "cta_primary_raw",
-         "identity": "dated", "source": reference("daily-mark", issue, day), "venue": "FIXTURE"}
+         "identity": "dated", "source": reference("daily-mark", issue, day), "venue": "FIXTURE",
+         "close": "100.00", "mark_ref": reference("daily-mark", issue, day),
+         "identity_ref": reference("dated-identity", issue, day)}
         for window in windows for issue in ISSUES for day in window["sessions"]
     ]
     markets = [market(signal, issue, day) for signal, day in ((SIGNAL, ENTRY), (SIGNAL, SHARED), (NEXT_SIGNAL, SHARED))
                for issue in ISSUES]
     books = [
-        {"signal": signal, "account": ACCOUNT, "active_issues": ISSUES,
+        {"signal": signal, "account": ACCOUNT, "active_issues": FIXTURE_POSITIONS, "pending_order_ids": [],
+         "opened_at": signal + "T18:00:00-05:00",
+         "closed_at": (SHARED if signal == SIGNAL else TERMINAL) + "T16:00:00-05:00",
          "opening_ref": reference("opening-book", signal), "closing_ref": reference("closing-book", signal),
          "pending_ref": reference("pending-registry", signal),
          "reconciliation_ref": reference("book-reconciliation", signal),
@@ -90,14 +102,15 @@ def fixture():
     ]
     coverage = [
         {"signal": signal, "issue": issue, "account": ACCOUNT,
-         "complete_ref": reference("corporate-coverage", signal, issue)}
+         "complete_ref": reference("corporate-coverage", signal, issue),
+         "from": ENTRY if signal == SIGNAL else SHARED, "through": SHARED if signal == SIGNAL else TERMINAL}
         for signal in (SIGNAL, NEXT_SIGNAL) for issue in ISSUES
     ]
     orders = [order(f"entry-{issue}", issue, ENTRY, "buy", "2025-12-02", "2025-12-03") for issue in ISSUES]
     orders.append(order(SHARED_ORDER, TARGET, SHARED, "sell", "2026-01-05", "2026-01-06"))
     plans = [plan(issue, ENTRY, f"entry-{issue}") for issue in ISSUES]
     plans.extend(plan(issue, SHARED, SHARED_ORDER) if issue == TARGET else plan(issue, SHARED) for issue in ISSUES)
-    return {
+    return bind_primary({
         "windows": windows, "prices": prices, "markets": markets, "books": books, "coverage": coverage,
         "orders": orders, "order_plans": plans,
         "settlements": [
@@ -108,17 +121,34 @@ def fixture():
         "events": [
             {"event_id": EVENT, "issue": TARGET, "kind": "merger", "effective": "2025-12-10",
              "scheduled_pay": "2025-12-11", "needs_cash": True, "needs_stock": True,
-             "source": reference("issuer-terms", EVENT)},
+             "source": reference("issuer-terms", EVENT), "terms_ref": reference("issuer-terms", EVENT)},
         ],
         "links": [{"signal": SIGNAL, "issue": TARGET, "event_ids": [EVENT]}],
         "actions": [
-            {"account": ACCOUNT, "event_id": EVENT, "right": "entitled", "right_ref": reference("right", EVENT),
+            {"account": ACCOUNT, "event_id": EVENT, "right": "entitled", "right_ref": reference("right", EVENT), "earned_at": "2025-12-10T09:00:00-05:00",
              "delivered_at": "2025-12-11T09:30:00-05:00", "stock_delivery_ref": reference("delivery", EVENT),
              "posted_at": "2025-12-11T15:00:00-05:00", "posting_ref": reference("posting", EVENT),
              "available_at": "2025-12-12T09:30:00-05:00",
              "availability_ref": reference("cash-available", EVENT)},
         ],
-    }
+    })
+
+
+def bind_primary(data, *, known_events=None):
+    """Подготовить отдельные синтетические записи известного происхождения."""
+    events = (known_events or {}) | {event["event_id"]: event for event in data.get("events", [])}
+    registry = {}
+    for table in TABLES:
+        for row in data.get(table, []):
+            for field, kind, facts in claims(table, row, events):
+                ref = row.get(field)
+                if named(ref):
+                    source = row["source"] if kind == "venue_trade" else reference("primary-export", kind)
+                    record = {"ref": ref, "kind": kind, "source": source, "record_id": ref, "facts": facts}
+                    assert ref not in registry or registry[ref] == record, ref
+                    registry[ref] = record
+    data["primary_records"] = list(registry.values())
+    return data
 
 
 def find(rows, **key):
@@ -181,7 +211,7 @@ def mutation_checks(folder, baseline):
     for case, table, selector, updates, reasons in changes:
         payload = deepcopy(baseline)
         find(payload[table], **selector).update(updates)
-        first, _ = replay(folder, case, payload)
+        first, _ = replay(folder, case, bind_primary(payload))
         results[case] = checked_target(first, WIDTH - 1, reasons)
         assert not first[1]["admitted"], first[1]
     return results
@@ -190,7 +220,7 @@ def mutation_checks(folder, baseline):
 def post_close_cash(folder, baseline):
     payload = deepcopy(baseline)
     find(payload["actions"], event_id=EVENT)["available_at"] = SHARED + "T16:01:00-05:00"
-    windows, evidence = load_fixture(folder, "cash_available_after_close", payload)
+    windows, evidence = load_fixture(folder, "cash_available_after_close", bind_primary(payload))
     first = windows[0]
     state, reasons = action_state(
         evidence.events[EVENT], evidence.actions[ACCOUNT, EVENT], first.sessions[-1], first.closing_at
@@ -206,12 +236,12 @@ def separate_contingent_right(folder, baseline):
     payload = deepcopy(baseline)
     event = find(payload["events"], event_id=EVENT)
     event.update(kind="contingent_merger_right", needs_stock=False, contingent_payout=True)
-    incomplete, _ = replay(folder, "fixed_payment_does_not_close_contingent_right", payload)
+    incomplete, _ = replay(folder, "fixed_payment_does_not_close_contingent_right", bind_primary(payload))
     pending = checked_target(incomplete, WIDTH - 1, ("contingent_disposition_unverified",))
     proof = find(payload["actions"], event_id=EVENT)
     proof.update(terminated_without_payment_ref=reference("contingent-finished", EVENT),
                  terminated_at="2025-12-29T12:00:00-05:00")
-    terminated, _ = replay(folder, "contingent_right_separately_closed", payload)
+    terminated, _ = replay(folder, "contingent_right_separately_closed", bind_primary(payload))
     closed = checked_target(terminated, WIDTH, ())
     return {"fixed_payment_only": pending, "proved_termination": closed}
 
@@ -230,7 +260,7 @@ def order_outcomes(folder, baseline, first):
     ):
         payload = deepcopy(baseline)
         find(payload["orders"], order_id=f"entry-{TARGET}").update(fields)
-        first, _ = replay(folder, outcome, payload)
+        first, _ = replay(folder, outcome, bind_primary(payload))
         reported[outcome] = find(first[0][TARGET][0], session=ENTRY)["order_outcome"]
         assert first[1]["strict_paths"] == WIDTH - (outcome == "unknown"), first[1]
     assert len(set(reported.values())) == 5 and all(key == value for key, value in reported.items())
@@ -245,12 +275,16 @@ def terminal_checks(folder, baseline, second):
 
     payload = deepcopy(baseline)
     final = order(DEFERRED_ORDER, TARGET, TERMINAL, "sell", "2026-02-03", "2026-02-04")
-    final.update({"origin_session": "2026-01-29", "deferred_ref": reference("policy-deferred", DEFERRED_ORDER)})
+    final.update({
+        "origin_session": "2026-01-29", "deferred_ref": reference("policy-deferred", DEFERRED_ORDER),
+        "decision_at": "2026-01-29T15:40:00-05:00", "registered_at": "2026-01-29T15:50:00-05:00",
+        "deferred_at": "2026-01-29T16:01:00-05:00",
+    })
     payload["orders"].append(final)
     deferred_plan = plan(TARGET, TERMINAL, DEFERRED_ORDER)
     payload["order_plans"].append(deferred_plan)
     payload["markets"].append(market(NEXT_SIGNAL, TARGET, TERMINAL))
-    _, with_deferred = replay(folder, "registered_deferred", payload)
+    _, with_deferred = replay(folder, "registered_deferred", bind_primary(payload))
     assert with_deferred[1]["registered_orders"] == second[1]["registered_orders"] + 1
     assert with_deferred[1]["verdict"] == "diagnostic_terminal_ready"
     assert find(with_deferred[0][TARGET][0], session=TERMINAL)["order_outcome"] == "filled"
@@ -305,7 +339,7 @@ def run():
         empty["orders"] = []
         for plan_row in empty["order_plans"]:
             plan_row.update({"order_ids": [], "kind": "none"})
-        unregistered, _ = replay(folder, "no_registered_orders", empty)
+        unregistered, _ = replay(folder, "no_registered_orders", bind_primary(empty))
         assert unregistered[1]["width_pass"] and not unregistered[1]["account_complete"]
         assert not unregistered[1]["admitted"]
         return {

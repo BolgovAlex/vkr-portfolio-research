@@ -4,10 +4,11 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
-import json
 from zoneinfo import ZoneInfo
 
 import exchange_calendars as xcals
+
+from .provenance import has_print, load_object, named, require, same_primary_venue, timestamp, validate_claims
 
 
 PRIMARY = {'cta_primary_raw', 'cta_primary_path_receipt', 'cta_primary_cell_receipt', 'nocp_primary_dated'}
@@ -21,28 +22,14 @@ BOOK_FIELDS = {
 }
 
 
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
 def keyed(records, *fields):
     result = {}
     for row in records:
+        require(all(named(row.get(name)) for name in fields), f'Пустое поле ключа: {fields}')
         key = tuple(row[name] for name in fields)
         require(key not in result, f'Повтор ключа {fields}: {key}')
         result[key] = row
     return result
-
-
-def timestamp(value):
-    if not isinstance(value, str) or 'T' not in value:
-        return None
-    try:
-        stamp = datetime.fromisoformat(value)
-    except ValueError:
-        return None
-    return stamp if stamp.utcoffset() is not None else None
 
 
 def iso_day(value):
@@ -83,10 +70,10 @@ class Evidence:
 
     @classmethod
     def from_json(cls, path):
-        return cls.from_mapping(json.loads(path.read_bytes()))
+        return cls.from_mapping(load_object(path.read_bytes()))
 
     @classmethod
-    def from_mapping(cls, data):
+    def from_mapping(cls, data, *, primary_records=None, known_events=None):
         windows = [Window(row['signal'], tuple(row['sessions']), tuple(row['issues']),
                           row.get('terminal', False), row.get('closing_at', ''))
                    for row in data.get('windows', [])]
@@ -105,13 +92,24 @@ class Evidence:
             order_plans=keyed(data.get('order_plans', []), 'account', 'issue', 'session'),
             actions=keyed(data.get('actions', []), 'account', 'event_id'),
         )
+        events = (known_events or {}) | evidence.events
+        for (_, issue), event_ids in evidence.event_links.items():
+            require(len(event_ids) == len(set(event_ids)), 'Повтор ссылки на корпоративное право')
+            for event_id in event_ids:
+                require(event_id in events and issue in (events[event_id]['issue'], events[event_id].get('successor_issue')),
+                        'Связь события не соответствует выпуску или подтвержденному преемнику')
+        for event_ids in evidence.account_event_links.values():
+            require(len(event_ids) == len(set(event_ids)) and all(event in events for event in event_ids),
+                    'Дублированное или отсутствующее событие книги')
+        records = data.get('primary_records', []) if primary_records is None else primary_records
+        validate_claims(data, records, events)
         linked_orders = set()
         for (account, issue, day), plan in evidence.order_plans.items():
             refs = plan.get('order_ids', [])
             require(plan.get('kind') in {'none', 'registered'}
                     and (not refs if plan['kind'] == 'none' else bool(refs)),
                     'План и ссылки на зарегистрированные поручения противоречат')
-            require(len(refs) == len(set(refs)), 'Повтор поручения в плане')
+            require(all(named(ref) for ref in refs) and len(refs) == len(set(refs)), 'Повтор поручения в плане')
             for ref in refs:
                 key = (account, ref)
                 row = evidence.orders.get(key, {})
@@ -135,7 +133,7 @@ def cash_facts(record, posting_field, reference_field, *, first_open=None, sale=
     """Проводка и готовность денег подтверждаются отдельными записями."""
     posted_time = timestamp(record.get(posting_field))
     available_time = timestamp(record.get('available_at'))
-    posting = bool(record.get(reference_field) and posted_time is not None)
+    posting = named(record.get(reference_field)) and posted_time is not None
     if available_time is None or not posting or available_time < posted_time:
         return posting, False
     if sale:
@@ -146,24 +144,56 @@ def cash_facts(record, posting_field, reference_field, *, first_open=None, sale=
         planned = datetime.combine(date.fromisoformat(first_open), time(9, 30), tzinfo=NEW_YORK)
         if available_time < planned:
             return posting, False
-    return posting, bool(record.get('availability_ref'))
+    return posting, named(record.get('availability_ref'))
+
+
+def proved_transfer(order, origin, day):
+    marked = timestamp(order.get('deferred_at'))
+    return (named(order.get('deferred_ref')) and origin and marked is not None
+            and origin <= marked.astimezone(NEW_YORK).date().isoformat() < day)
+
+
+def window_close(window):
+    return timestamp(window.closing_at) if window.closing_at else (
+        xcals.get_calendar('XNYS').session_close(window.sessions[-1]).to_pydatetime()
+    )
+
+
+def book_timing_reasons(window, evidence):
+    book = evidence.books.get(window.signal, {})
+    reasons = []
+    if named(book.get('opening_ref')):
+        opened = timestamp(book.get('opened_at'))
+        account = book.get('account')
+        session = window.sessions[0]
+        cutoff = xcals.get_calendar('XNYS').session_open(session).to_pydatetime()
+        decisions = [
+            timestamp(order.get('decision_at')) for (owner, _), order in evidence.orders.items()
+            if owner == account and order['session'] == session and not named(order.get('deferred_ref'))
+        ]
+        cutoff = min([cutoff, *(decision for decision in decisions if decision is not None)])
+        if opened is None or opened > cutoff:
+            reasons.append('opening_book_after_cutoff')
+    if named(book.get('closing_ref')) and timestamp(book.get('closed_at')) != window_close(window):
+        reasons.append('closing_book_off_boundary')
+    return reasons
 
 
 def order_facts(order, expectation, *, terminal):
     outcome = order.get('outcome', 'unknown')
     require(outcome in {'unknown', 'filled', 'partial', 'rejected', 'cancelled'}, 'Неизвестный код исхода')
-    admissibility = order.get('admissibility', 'unknown') if order.get('admissibility_ref') else 'unknown'
+    admissibility = order.get('admissibility', 'unknown') if named(order.get('admissibility_ref')) else 'unknown'
     reasons = []
-    registered = bool(order.get('registration_ref'))
-    if not registered:
-        reasons.append('order_registration_unverified')
+    registered = bool(named(order.get('registration_ref')))
     if admissibility not in {'approved', 'rejected'}:
         reasons.append('order_admissibility_unverified')
-    observed = outcome if order.get('outcome_ref') else 'unknown'
+    observed = outcome if named(order.get('outcome_ref')) else 'unknown'
+    if not registered and not (observed == 'rejected' and admissibility == 'rejected'):
+        reasons.insert(0, 'order_registration_unverified')
     if observed == 'unknown':
         reasons.append('order_outcome_unverified')
     origin = iso_day(order.get('origin_session'))
-    if terminal and not (order.get('deferred_ref') and origin and origin < order['session']):
+    if terminal and not proved_transfer(order, origin, order['session']):
         reasons.append('terminal_deferred_policy_unverified')
 
     settling = UNKNOWN
@@ -175,7 +205,7 @@ def order_facts(order, expectation, *, terminal):
                  and ((observed == 'filled' and total == filled) or (observed == 'partial' and total > filled)))
         if not valid or admissibility != 'approved':
             reasons.append('filled_lots_or_admissibility_unverified')
-        if observed == 'partial' and not order.get('remainder_resolution_ref'):
+        if observed == 'partial' and not named(order.get('remainder_resolution_ref')):
             reasons.append('order_remainder_unverified')
         side = order.get('side')
         if side not in {'buy', 'sell'}:
@@ -185,9 +215,9 @@ def order_facts(order, expectation, *, terminal):
         if settled:
             settled_day = timestamp(order['settled_at']).astimezone(NEW_YORK).date().isoformat()
             standard = expectation.get('settlement')
-            chronology = settled_day >= order['session'] and (
-                bool(order.get('settlement_exception_ref')) or standard and settled_day >= standard
-            )
+            done = timestamp(order.get('outcome_at'))
+            chronology = (settled_day >= order['session'] and (not done or timestamp(order['settled_at']) >= done)
+                          and (named(order.get('settlement_exception_ref')) or standard and settled_day >= standard))
             if not chronology:
                 settled = available = False
                 reasons.append('trade_settlement_chronology_invalid')
@@ -220,7 +250,7 @@ def action_state(event, proof, exit_day, closing_at=""):
         'cash_by_exit': UNKNOWN if needs_cash else 'not_applicable',
     }
     reasons = ['corporate_action_type_unverified'] if event.get('type_unverified') else []
-    if not proof.get('right_ref') or proof.get('right') not in {'entitled', 'not_entitled'}:
+    if not named(proof.get('right_ref')) or proof.get('right') not in {'entitled', 'not_entitled'}:
         reasons.append('right_unverified')
         if event.get('contingent_payout'):
             reasons.append('contingent_disposition_unverified')
@@ -232,35 +262,53 @@ def action_state(event, proof, exit_day, closing_at=""):
     state['right'] = proof['right']
     if proof['right'] == 'not_entitled':
         return dict.fromkeys(state, 'not_applicable') | {'right': 'not_entitled'}, reasons
-    if event['kind'] == 'listing_continuity' and not proof.get('position_continuity_ref'):
+    day = iso_day(event.get('effective'))
+    effective = timestamp(event.get('effective_at'))
+    earned = timestamp(proof.get('earned_at'))
+    if (not day or earned is None or event.get('effective_at') and
+            (effective is None or effective.astimezone(NEW_YORK).date().isoformat() != day)):
+        return state | {'right': UNKNOWN}, reasons + ['entitlement_timing_unverified']
+    effective = effective or datetime.combine(date.fromisoformat(day), time(), tzinfo=NEW_YORK)
+    basis = max(effective, earned)
+
+    if event['kind'] == 'listing_continuity' and not named(proof.get('position_continuity_ref')):
         reasons.append('position_continuity_unverified')
     if event.get('contingent_payout'):
         terminated = timestamp(proof.get('terminated_at'))
         final = timestamp(proof.get('conditional_final_at'))
-        if proof.get('terminated_without_payment_ref') and terminated and terminated <= close:
+        if named(proof.get('terminated_without_payment_ref')) and terminated and basis <= terminated <= close:
             for field_name in ('cash_posting', 'cash_availability', 'cash_by_exit'):
                 state[field_name] = 'not_applicable'
             return state, reasons
-        if not (proof.get('conditional_final_amount_ref') and final and final <= close):
+        if not (named(proof.get('conditional_final_amount_ref')) and final and basis <= final <= close):
             state['cash_posting'] = 'contingent_open'
             reasons.append('contingent_disposition_unverified')
             return state, reasons
 
+
     if needs_stock:
         delivered = timestamp(proof.get('delivered_at'))
-        stock_confirmed = delivered is not None and proof.get('stock_delivery_ref')
+        if delivered is not None and delivered < basis and named(proof.get('stock_delivery_ref')) and not named(
+            proof.get('early_delivery_ref')
+        ):
+            delivered = None
+            reasons.append('stock_delivery_before_entitlement')
+        stock_confirmed = delivered is not None and named(proof.get('stock_delivery_ref'))
         if stock_confirmed and delivered <= close:
             state['stock_delivery'] = 'confirmed'
-        elif (proof.get('stock_claim_ref') and iso_day(proof.get('stock_due_date')) > exit_day
-              and proof.get('followup_ref')):
+        elif (named(proof.get('stock_claim_ref')) and iso_day(proof.get('stock_due_date')) > exit_day
+              and named(proof.get('followup_ref'))):
             state['stock_delivery'] = 'verified_carried'
         else:
             reasons.append('stock_delivery_unverified')
 
-    if needs_cash and not (event.get('cash_conditional') and proof.get('no_fraction_ref')):
+    if needs_cash and not (event.get('cash_conditional') and named(proof.get('no_fraction_ref'))):
         posting, available = cash_facts(proof, 'posted_at', 'posting_ref')
+        if posting and timestamp(proof['posted_at']) < basis and not named(proof.get('early_posting_ref')):
+            posting = available = False
+            reasons.append('cash_posting_before_entitlement')
         due = iso_day(event.get('scheduled_pay')) or iso_day(proof.get('cash_due_date'))
-        carried = due > exit_day and proof.get('cash_claim_ref') and proof.get('followup_ref')
+        carried = due > exit_day and named(proof.get('cash_claim_ref')) and named(proof.get('followup_ref'))
         posted_on_time = posting and timestamp(proof['posted_at']) <= close
         available_on_time = available and timestamp(proof['available_at']) <= close
         if posting:
@@ -296,6 +344,27 @@ def book_action_reasons(window, evidence):
                if owner == account and order['session'] in days and order['issue'] not in issues}
     outside.update((window.signal, 'out_of_pool_position_unresolved', '')
                    for issue in book.get('active_issues', ()) if issue not in issues)
+    if named(account) and named(book.get('pending_ref')):
+        close = window_close(window)
+        declared = set(book.get('pending_order_ids', ()))
+        carry = set()
+        for (owner, order_id), order in evidence.orders.items():
+            if owner != account or order['session'] <= window.sessions[-1]:
+                continue
+            origin = iso_day(order.get('origin_session'))
+            registered = timestamp(order.get('registered_at'))
+            if origin and origin <= window.sessions[-1] or registered and registered <= close:
+                carry.add(order_id)
+        if carry - declared:
+            outside.add((window.sessions[-1], 'pending_registry_incomplete', ''))
+        for order_id in declared | carry:
+            order = evidence.orders.get((account, order_id), {})
+            registered, deferred = timestamp(order.get('registered_at')), timestamp(order.get('deferred_at'))
+            origin = iso_day(order.get('origin_session'))
+            if not (named(order.get('registration_ref')) and registered and registered <= close
+                    and proved_transfer(order, origin, order['session']) and deferred <= close):
+                outside.add((window.sessions[-1], 'pending_transfer_unverified', ''))
+    outside.update((window.signal, reason, '') for reason in book_timing_reasons(window, evidence))
     return events + sorted(outside)
 
 
@@ -303,11 +372,14 @@ def evaluate_issue(window, issue, evidence):
     signal, days = window.signal, window.sessions
     book = evidence.books.get(signal, {})
     account = book.get('account')
-    book_reasons = [reason for field_name, reason in BOOK_FIELDS.items() if not (account and book.get(field_name))]
-    if issue in book.get('active_issues', ()) and not book.get('active_positions_ref'):
+    book_reasons = [reason for field_name, reason in BOOK_FIELDS.items() if not (named(account) and named(book.get(field_name)))]
+    if issue in book.get('active_issues', ()) and not named(book.get('active_positions_ref')):
         book_reasons.append('active_positions_unverified')
     action_coverage = evidence.coverage.get((signal, issue, account), {})
-    coverage_ok = bool(account and action_coverage.get('complete_ref'))
+    coverage_from = iso_day(action_coverage.get('from'))
+    coverage_through = iso_day(action_coverage.get('through'))
+    coverage_ok = (named(account) and named(action_coverage.get('complete_ref')) and coverage_from
+                   and coverage_from <= days[0] and coverage_through >= days[-1])
     event_ids = evidence.event_links.get((signal, issue), ())
     require(len(event_ids) == len(set(event_ids)), 'Повтор ссылки на корпоративное право')
     results = []
@@ -326,12 +398,7 @@ def evaluate_issue(window, issue, evidence):
         key = (signal, issue, day)
         mark, market = evidence.prices.get(key, {}), evidence.markets.get(key, {})
         price, identity = mark.get('price', UNKNOWN), mark.get('identity', UNKNOWN)
-        print_token = market.get('print_ref')
-        market_source = market.get('source', '')
-        product = market_source.partition(':')[0].lower().replace('_', '').replace('-', '')
-        volume_only = 'crossstats' in product or 'crossvolume' in product
-        print_status = ('observed' if isinstance(print_token, str) and print_token.strip()
-                        and product and not volume_only else UNKNOWN)
+        print_status = 'observed' if has_print(market) else UNKNOWN
         trade_status = market.get('trade_status', UNKNOWN)
         correction = market.get('correction_chain', UNKNOWN)
         listing = market.get('listing', UNKNOWN)
@@ -345,12 +412,14 @@ def evaluate_issue(window, issue, evidence):
         scheduled_boundary = index == 0 or index == len(days) - 1 and not terminal
         plan = evidence.order_plans.get((account, issue, day), {}) if account else {}
         if terminal:
-            order_status = 'not_scheduled' if account and book.get('pending_ref') else 'unknown'
+            order_status = 'not_scheduled' if named(account) and named(book.get('pending_ref')) else 'unknown'
         else:
             order_status = 'not_boundary'
         admissibility = settling = spendable = UNKNOWN if order_status == 'unknown' else 'not_applicable'
         order_ids = plan.get('order_ids', ())
         if scheduled_boundary or order_ids:
+            if not same_primary_venue(mark, market):
+                reasons.append('market_primary_venue_conflict')
             if listing != 'dated':
                 reasons.append('primary_listing_unverified')
             if print_status != 'observed':
@@ -359,7 +428,7 @@ def evaluate_issue(window, issue, evidence):
                 reasons.append('trade_status_unverified')
             if correction != 'confirmed':
                 reasons.append('correction_chain_unverified')
-            if not (plan.get('coverage_ref') and (order_ids or plan.get('kind') == 'none')):
+            if not (named(plan.get('coverage_ref')) and (order_ids or plan.get('kind') == 'none')):
                 reasons.extend(('order_plan_unverified', 'order_outcome_unverified'))
                 order_status = 'unknown'
                 admissibility = settling = spendable = UNKNOWN
@@ -416,11 +485,17 @@ def summarize_window(window, evidence, *, width):
         counts['strict_paths'] += not reasons
         issues[issue] = (days, reasons)
 
-    # Доказательство завершения привязано к реально затронутым позициям и зарегистрированным заявкам.
-    active = set(book.get('active_issues', ()))
-    registered_issues = {evidence.orders[key]['issue'] for key in order_refs}
-    required = active | registered_issues
-    complete = bool(book.get('active_positions_ref') and order_refs and required <= issues.keys()
+    # Неразрешенное поручение остается обязательством книги даже без регистрации.
+    account, sessions = book.get('account'), set(window.sessions)
+    pending_ids = set(book.get('pending_order_ids', ()))
+    actual = {order_id: order for (owner, order_id), order in evidence.orders.items() if owner == account}
+    required = set(book.get('active_issues', ()))
+    required.update(order['issue'] for order_id, order in actual.items()
+                    if order['session'] in sessions or order_id in pending_ids)
+    required.update(issue for (owner, issue, session), plan in evidence.order_plans.items()
+                    if owner == account and session in sessions and plan.get('kind') == 'registered')
+    complete = bool(named(account) and named(book.get('active_positions_ref')) and order_refs
+                    and pending_ids <= actual.keys() and required <= issues.keys()
                     and not book_action_reasons(window, evidence) and all(not issues[issue][1] for issue in required))
     enough = counts['strict_paths'] >= width
     admitted = enough and complete and not window.terminal

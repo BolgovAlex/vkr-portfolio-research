@@ -21,6 +21,7 @@ from tools.data_foundation import m02_reserved_cfo_crosscheck as cfo
 from tools.data_foundation import m02_reserved_join as joint
 from tools.stage_close.s03 import ROOT
 
+from .confirmations import load_confirmations
 from .corporate import read_csv, hash_file, load_corporate
 from .engine import Evidence, Window, action_state, book_action_reasons, require, summarize_window
 
@@ -109,6 +110,30 @@ RULES = {
     'corporate_action_type_unverified': ('B', 'action_identity', 'Флаги поставщика и реестр смен CUSIP',
                                          'Тип действия или иной выпуск под тем же тикером неизвестен',
                                          'Первичное извещение с old/new ID, типом, датой и коэффициентом'),
+    'market_primary_venue_conflict': ('A', 'primary_venue', 'Дневная цена и лента закрытия',
+                                      'Цена и принт с разными основными площадками',
+                                      'Датированный MIC одного выпуска на дату оценки и события принта'),
+    'opening_book_after_cutoff': ('B', 'opening_time', 'Снимок книги и решение о первой заявке',
+                                  'Снимок получен после входной отсечки',
+                                  'Книга на отсечку до первого открытия или более раннего решения'),
+    'closing_book_off_boundary': ('B', 'closing_time', 'Снимок книги на конец интервала',
+                                  'Снимок относится к другой отсечке',
+                                  'Закрывающая книга на то же официальное закрытие основной сессии'),
+    'pending_registry_incomplete': ('A+B', 'pending_registry', 'Книга и перенесенные поручения',
+                                    'Обязательство по переносу отсутствует в книге',
+                                    'Отложенный order ID и связанный журнал на дату закрытия книги'),
+    'pending_transfer_unverified': ('A+B', 'pending_transfer', 'Книга и исходный журнал поручений',
+                                    'Нет датированной регистрации и переноса поручения на срезе книги',
+                                    'Подтверждения регистрации и переноса по тому же account/order ID до отсечки'),
+    'entitlement_timing_unverified': ('B', 'right_effective_time', 'Термы и реестр прав',
+                                      'Время возникновения права неизвестно или расходится с датой',
+                                      'Документированная дата и время возникновения права по событию и счету'),
+    'stock_delivery_before_entitlement': ('B', 'stock_delivery', 'Условия события и клиентская поставка',
+                                         'Поставка датирована до основания права',
+                                         'Поставка после возникновения права или связанное основание досрочной поставки'),
+    'cash_posting_before_entitlement': ('B', 'cash_posting', 'Условия события и клиентские проводки',
+                                       'Проводка датирована до основания права',
+                                       'Клиентская проводка после возникновения права или связанное основание досрочной выплаты'),
     'stock_delivery_unverified': ('B', 'stock_delivery', 'Условия эмитента, DTC и примеры иных счетов',
                                   'Остается неизвестной фактическая поставка и дробное право',
                                   'Клиентская поставка/преобразование с CUSIP, количеством и временем либо подтвержденный перенос требования'),
@@ -219,40 +244,6 @@ def check_october(transfer, pools, markets, prices):
     require(counts == {'cells': 7199, 'boundary_keys': 626}, 'Неполный октябрьский расчет')
     return {'receipt_sha256': sha256(tables['receipt.json']).hexdigest(), 'issues': len(keys), **counts,
             'events': sum(receipt['rights']['count_by_phase'].values()), 'strict_paths': receipt['intersections']['strict_paths']}
-
-
-def load_confirmations(path, expected, target, windows):
-    if path is None:
-        return None
-    require(expected and hash_file(path) == expected, 'Не совпал SHA-256 подтверждений')
-    payload = json.loads(path.read_bytes())
-    # Пакет новых свидетельств привязан к уже замороженному календарю и составу.
-    require('windows' not in payload and 'settlements' not in payload,
-            'Подтверждения не могут изменять календарь или стандартный расчет')
-    _, extra = Evidence.from_mapping(payload)
-    scopes = {window.signal: window for window in windows}
-    for collection in ('prices', 'markets'):
-        for (signal, issue, day), row in getattr(extra, collection).items():
-            window = scopes[signal]
-            require(issue in window.issues and day in window.sessions and row.get('source'),
-                    'Рыночная запись за пределами заморозки или без ссылки')
-    for signal, book in extra.books.items():
-        require(signal in scopes and book.get('account'), 'Книга не привязана к сигналу и счету')
-    require(all(event in extra.events or event in target.events for event in
-                (event for ids in [*extra.event_links.values(), *extra.account_event_links.values()] for event in ids)),
-            'Новые права ссылаются на отсутствующее событие')
-    for name in ('prices', 'markets', 'events', 'event_links', 'account_event_links',
-                 'books', 'coverage', 'orders', 'order_plans', 'actions'):
-        current, added = getattr(target, name), getattr(extra, name)
-        for key, value in added.items():
-            if name in {'prices', 'markets'}:
-                current[key] = current.get(key, {}) | value
-            elif name in {'event_links', 'account_event_links'}:
-                current[key] = tuple(sorted(set(current.get(key, ())) | set(value)))
-            else:
-                require(key not in current or current[key] == value, 'Конфликт новых и зафиксированных источников')
-                current[key] = value
-    return expected
 
 
 def matrix(windows, evidence, historical, width):
@@ -467,7 +458,7 @@ def main():
     parser.add_argument('--out', type=Path, default=HERE / 'result')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    require(args.confirmations is None or args.out.resolve() != (HERE / 'result').resolve(),
+    require(args.confirmations is None or not args.out.resolve().is_relative_to((HERE / 'result').resolve()),
             'Новые подтверждения требуют отдельного каталога результата')
     summary, payload = calculate(args.transfer, cta_dirs=tuple(args.cta), confirmations=args.confirmations,
                                  confirmation_sha=args.confirmations_sha256)

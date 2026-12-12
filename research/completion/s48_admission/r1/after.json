@@ -1,0 +1,110 @@
+{
+  "book_controls": {
+    "book_after_first_actions_rejected": true,
+    "pending_transfer_without_evidence_rejected": true
+  },
+  "hq_cases": {
+    "blank_opening": {
+      "input_error": "books: пустая ссылка opening_ref"
+    },
+    "blank_outcome": {
+      "input_error": "orders: пустая ссылка outcome_ref"
+    },
+    "cash_before_merger": {
+      "input_error": "actions: posting_ref не совпадает с типом, ключом или полями первичной записи"
+    },
+    "crossstats_url": {
+      "account_complete": false,
+      "admitted": false,
+      "reasons": [
+        "market_print_unverified"
+      ],
+      "strict_paths": 199,
+      "width_pass": false
+    },
+    "delivery_before_merger": {
+      "input_error": "actions: stock_delivery_ref не совпадает с типом, ключом или полями первичной записи"
+    },
+    "missing_registration_201": {
+      "account_complete": false,
+      "admitted": false,
+      "reasons": [
+        "order_registration_unverified"
+      ],
+      "strict_paths": 200,
+      "width_pass": true
+    },
+    "other_fill": {
+      "input_error": "orders: outcome_ref не совпадает с типом, ключом или полями первичной записи"
+    },
+    "positive": {
+      "account_complete": true,
+      "admitted": true,
+      "reasons": [],
+      "strict_paths": 200,
+      "width_pass": true
+    },
+    "wrong_event_link": {
+      "input_error": "Связь события не соответствует выпуску или подтвержденному преемнику"
+    }
+  },
+  "record_controls": {
+    "boolean_quantity_rejected": true,
+    "conflicting_primary_venues": {
+      "reasons": [
+        "market_primary_venue_conflict"
+      ],
+      "strict_paths": 199,
+      "verdict": "not_admitted"
+    },
+    "daily_quote_is_not_a_print": {
+      "reasons": [
+        "market_print_unverified"
+      ],
+      "strict_paths": 199,
+      "verdict": "not_admitted"
+    },
+    "early_with_separate_basis": true,
+    "early_without_basis": {
+      "reasons": [
+        "cash_availability_unverified",
+        "cash_posting_before_entitlement",
+        "cash_posting_unverified",
+        "stock_delivery_before_entitlement",
+        "stock_delivery_unverified"
+      ],
+      "strict_paths": 199,
+      "verdict": "not_admitted"
+    },
+    "recognized_print_with_crossstats": true,
+    "unknown_entitlement_time": {
+      "reasons": [
+        "entitlement_timing_unverified"
+      ],
+      "strict_paths": 199,
+      "verdict": "not_admitted"
+    },
+    "wrong_effective_time": {
+      "reasons": [
+        "entitlement_timing_unverified"
+      ],
+      "strict_paths": 199,
+      "verdict": "not_admitted"
+    }
+  },
+  "status_loss": {
+    "issue": "fixture-001",
+    "reasons": [
+      "trade_status_unverified"
+    ],
+    "session": "2026-01-02",
+    "signal": "2025-11-28",
+    "strict_paths": 199,
+    "verdict": "not_admitted"
+  },
+  "width_sequence": [
+    200,
+    199,
+    200
+  ]
+}
