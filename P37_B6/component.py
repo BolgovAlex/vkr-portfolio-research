@@ -75,6 +75,10 @@ def direct(rows, t, fallback="S"):
     for _, terms in rows:
         signed = [value(line, t) for line in terms]
         scores.append(sum(signed, ZERO) - max([ZERO] + signed))
+    return select(rows, scores, fallback)
+
+
+def select(rows, scores, fallback):
     g = max(scores, default=ZERO)
     if g <= ONE:
         return (fallback, True), None
@@ -254,8 +258,9 @@ def solve(rows, *, complete, fallback="S"):
                  K=sum(map(len, packets)), collected=0, pieces=0, cells=0)
     if not rows:
         return Result(winner, ZERO, True, None, None, "constant", False, "n/a", stats)
-    tree = Tree(packets, w, stats)
+    # Finish all work proportional to the raw mask count during preparation.
     mask = mask_status(rows[w][1], packets[w]) if w is not None else "n/a"
+    tree = Tree(packets, w, stats)
     last = last_open_end = None
     for i, (lo, hi) in enumerate(pairwise(tree.edges)):
         g, a = tree.leaf(i, lo, hi, stats)
@@ -277,7 +282,13 @@ def solve(rows, *, complete, fallback="S"):
     closed = x < y
     isolated = not closed and last_open_end != y
     witness = (x+y)/2 if closed else y
-    other = direct(rows, witness, fallback)[0]
-    if other == winner or (direct(rows, y, fallback)[0] == winner) != closed:
-        raise ArithmeticError("boundary or witness inconsistent with direct selection")
+    # The highest score need not identify the key-selected challenger.
+    # Work from the K pieces, even if p is much larger than K.
+    def decision(t):
+        values = [value(group[bisect_left(group, t, key=END)].line, t) for group in packets]
+        return select(rows, values, fallback)[0]
+
+    other = decision(witness)
+    if other == winner or (decision(y) == winner) != closed:
+        raise ArithmeticError("boundary or witness inconsistent with envelope selection")
     return Result(winner, y, closed, witness, other, reason, isolated, mask, stats)
