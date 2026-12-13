@@ -1,8 +1,11 @@
-"""Привязка шести файлов J2 к коду и внешней квитанции."""
+"""Привязка полной заморозки J2 к источнику, коду и внешней квитанции."""
 
+import json
 from hashlib import new, sha256
 from importlib import import_module
+from importlib.util import find_spec
 from pathlib import Path
+from platform import machine, python_version, system
 from re import fullmatch
 from subprocess import check_output
 from uuid import uuid4
@@ -12,9 +15,13 @@ from ..reproduce import HERE, REPO, check_inputs, checksum
 
 FILES = a2.FILES
 AWAITING_REVIEW = a2.AWAITING_REVIEW
-SCHEMA = "p37-j2-handoff-v1"
-REVIEW_KIND = "p37-j2-independent-recalculation-v1"
+SCHEMA = "p37-j2-handoff-v2"
+REVIEW_KIND = "p37-j2-independent-recalculation-v2"
 JOURNAL = "candidates.jsonl"
+SYNTHETIC = "synthetic"
+ARCHIVE = "p19-mode1-base"
+ARCHIVE_TEST = "p19-mode1-base-fixture"
+SYNTHETIC_SUPPORT = ("test_joint.py", "test_review_a2.py")
 payload = a2.payload
 digest = a2.digest
 read_json = a2.read_json
@@ -30,13 +37,15 @@ CODE_FILES = (
     *a2.CODE_FILES,
     "hq_r5/PROTOCOL_J2.md",
     "j2/manifest.json",
+    "j2/manifest_c21.json",
     "j2/handoff.py",
     "j2/run.py",
     "j2/review.py",
     "j2/selection.py",
     "j2/traversal.py",
-    "test_joint.py",
-    "test_review_a2.py",
+    "h2/run.py",
+    "h2/study.py",
+    *SYNTHETIC_SUPPORT,
 )
 
 
@@ -89,11 +98,25 @@ def code_identity():
     )
     imports = {}
     for module, path in paths.items():
-        actual = getattr(import_module(module), "__file__", None)
+        if path.name in SYNTHETIC_SUPPORT:
+            actual = getattr(find_spec(module), "origin", None)
+        else:
+            actual = getattr(import_module(module), "__file__", None)
         if actual is None or Path(actual).resolve() != path.resolve():
             raise ValueError(f"Расходится путь импорта J2: {module}")
         imports[module] = path.relative_to(REPO).as_posix()
-    return {"schema": SCHEMA, "commit": commit, "sha256": hashes, "imports": imports}
+    return {
+        "schema": SCHEMA,
+        "commit": commit,
+        "sha256": hashes,
+        "imports": imports,
+        "environment": {
+            "python": python_version(),
+            "system": system(),
+            "machine": machine(),
+            "a2_manifest_sha256": hashes["manifest.json"],
+        },
+    }
 
 
 def checked_identity():
@@ -102,14 +125,42 @@ def checked_identity():
     return identity
 
 
-def start_attempt(out, identity, phase):
+def _provenance(source):
+    if source == ARCHIVE:
+        return {
+            "tape": "P19",
+            "mode": 1,
+            "policy": "base",
+            "parent": "P23",
+            "input_manifest_sha256": PINS["manifest.json"],
+        }
+    if source == ARCHIVE_TEST:
+        return {"tape": "synthetic", "contract": "P19 mode 1 base"}
+    if source == SYNTHETIC:
+        return {"tape": "synthetic", "contract": "C2"}
+    raise ValueError("Неизвестный источник ленты J2")
+
+
+def _check_source(record, source):
+    actual = record.get("source")
+    if (source is not None and actual != source) or record.get(
+        "provenance"
+    ) != _provenance(actual):
+        raise ValueError("Расходится происхождение ленты J2")
+    return actual
+
+
+def start_attempt(out, identity, phase, *, source=SYNTHETIC):
+    if phase != "freeze" and (phase != "resume" or source != SYNTHETIC):
+        raise ValueError("Фаза не разрешена для этого источника J2")
     write_receipt(
         out,
         "attempt",
         {
             "id": uuid4().hex,
             "schema": SCHEMA,
-            "source": "synthetic",
+            "source": source,
+            "provenance": _provenance(source),
             "code": identity,
             "phase": phase,
         },
@@ -125,73 +176,136 @@ def _check_file(path, expected):
         raise ValueError(f"SHA-256 заморозки J2 расходится: {path.name}")
 
 
-def _check_pins(out, identity, expected):
+def _check_pins(out, identity, expected, *, source=None):
+    from .traversal import COUNTER_VERSION
+
     if (
         not isinstance(expected, dict)
         or expected.get("schema") != SCHEMA
         or expected.get("code") != identity
+        or expected.get("counter_version") != COUNTER_VERSION
     ):
         raise ValueError("Заморозка относится к другому коду или формату J2")
+    _check_source(expected, source)
     hashes = expected.get("files_sha256")
     if not isinstance(hashes, dict) or set(hashes) != set(FILES):
         raise ValueError("Неполный комплект файлов заморозки J2")
+    _check_journal_metadata(out, expected)
     _check_file(out / "attempt.json", expected.get("attempt_sha256"))
     for name in FILES:
         _check_file(out / name, hashes[name])
 
 
-def check_journal(out, expected, *, required=False):
-    journal = out / JOURNAL
-    if required or journal.exists():
-        _check_file(journal, expected)
+def check_journal(out, expected, *, required=True):
+    if required is not True:
+        raise ValueError("Канонический перечень обязателен для заморозки J2")
+    _check_file(out / JOURNAL, expected)
 
 
-def binding(out, identity):
+def _check_journal_metadata(out, expected):
     from .selection import CANONICAL_VERSION
 
-    base = a2.binding(out, identity)
+    fingerprint = expected.get("candidate_sha256")
+    rows = expected.get("canonical_rows")
+    size = expected.get("canonical_bytes")
+    if (
+        not _is_sha256(fingerprint)
+        or expected.get("canonical_version") != CANONICAL_VERSION
+        or type(rows) is not int
+        or rows < 1
+        or type(size) is not int
+        or size <= rows
+    ):
+        raise ValueError("Нет полных метаданных канонического перечня J2")
+    journal = out / JOURNAL
+    actual_size = 0
+    lines = 0
+    last = b""
+    hasher = sha256()
+    with journal.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            actual_size += len(chunk)
+            lines += chunk.count(b"\n")
+            last = chunk[-1:]
+            hasher.update(chunk)
+        if hasher.hexdigest() != fingerprint:
+            raise ValueError(f"SHA-256 заморозки J2 расходится: {JOURNAL}")
+        if actual_size != size or lines != rows + 1 or last != b"\n":
+            raise ValueError(f"Размер или число строк J2 расходится: {JOURNAL}")
+        stream.seek(0)
+        header = json.loads(stream.readline())
+    if (
+        type(header) is not list
+        or len(header) != 2
+        or header[0] != CANONICAL_VERSION
+        or type(header[1]) is not list
+        or not header[1]
+        or not all(isinstance(name, str) and name for name in header[1])
+        or header[1] != sorted(set(header[1]))
+    ):
+        raise ValueError(f"Расходится заголовок канонического перечня: {JOURNAL}")
+
+
+def binding(out, identity, *, source=None):
+    from .selection import CANONICAL_VERSION
+    from .traversal import COUNTER_VERSION, SearchLimits
+
+    # При создании комплекта ожидаемый отпечаток еще хранится во второй заявке
+    if not (out / JOURNAL).is_file():
+        raise FileNotFoundError(out / JOURNAL)
     attempt = read_json(out / "attempt.json")
+    actual_source = _check_source(attempt, source)
     if (
         attempt.get("schema") != SCHEMA
-        or attempt.get("source") != "synthetic"
-        or not isinstance(attempt["id"], str)
+        or not isinstance(attempt.get("id"), str)
         or fullmatch(r"[a-f0-9]{32}", attempt["id"]) is None
     ):
-        raise ValueError("Попытка не относится к искусственной заморозке J2")
+        raise ValueError("Попытка не относится к новой заморозке J2")
+    base = a2.binding(out, identity)
     selection = read_json(out / "second-decision.json")["selection"]
-    fingerprint = selection.get("canonical_sha256")
     rows = selection.get("canonical_rows")
-    version = selection.get("canonical_version")
+    work = selection.get("work")
+    limits = SearchLimits()
     if (
         selection.get("complete") is not True
         or selection.get("status") not in {"selected", "no_robust_candidate"}
-        or not _is_sha256(fingerprint)
+        or selection.get("counter_version") != COUNTER_VERSION
         or type(rows) is not int
-        or rows < 0
+        or not 1 <= rows <= limits.vectors
+        or type(work) is not int
+        or not rows + 2 <= work <= limits.work
+        or type(selection.get("enumerated_vectors")) is not int
         or rows != selection.get("enumerated_vectors")
-        or version != CANONICAL_VERSION
+        or selection.get("canonical_version") != CANONICAL_VERSION
     ):
         raise ValueError("Нет завершенного канонического перечня J2")
-    check_journal(out, fingerprint)
-    return {
+    result = {
         **base,
         "schema": SCHEMA,
         "attempt_id": attempt["id"],
-        "candidate_sha256": fingerprint,
+        "source": actual_source,
+        "provenance": attempt["provenance"],
+        "counter_version": COUNTER_VERSION,
+        "candidate_sha256": selection.get("canonical_sha256"),
         "canonical_rows": rows,
-        "canonical_version": version,
+        "canonical_version": selection["canonical_version"],
+        "canonical_bytes": selection.get("canonical_bytes"),
     }
+    _check_journal_metadata(out, result)
+    return result
 
 
-def sealed(out, identity):
+def sealed(out, identity, *, source=None):
     result_path = out / "result.json"
     result_sha256 = checksum(result_path)
     result = read_json(result_path)
     expected = result.get("handoff")
     if result.get("status") != AWAITING_REVIEW:
         raise ValueError("Нет полной заморозки J2")
-    _check_pins(out, identity, expected)
-    actual = binding(out, identity)
+    _check_pins(out, identity, expected, source=source)
+    if result.get("source") != expected.get("source"):
+        raise ValueError("Расходится источник в итоговой квитанции J2")
+    actual = binding(out, identity, source=source)
     if actual != expected or checksum(result_path) != result_sha256:
         raise ValueError("Изменился пакет заморозки J2")
     return {**actual, "result_sha256": result_sha256}
@@ -201,19 +315,22 @@ def review_receipt(bound):
     return {"kind": REVIEW_KIND, "status": "passed", "binding": bound}
 
 
-def require_review(frozen, receipt_path, identity):
+def require_review(frozen, receipt_path, identity, *, source=None):
+    receipt_sha256 = checksum(receipt_path)
     receipt = read_json(receipt_path)
     if receipt.get("kind") != REVIEW_KIND or receipt.get("status") != "passed":
         raise ValueError("Требуется внешняя квитанция пересчета J2")
     expected = receipt.get("binding")
-    _check_pins(frozen, identity, expected)
+    if not isinstance(expected, dict) or expected.get("code") != identity:
+        raise ValueError("Внешняя квитанция J2 относится к другому пакету или коду")
+    _check_source(expected, source)
     _check_file(frozen / "result.json", expected.get("result_sha256"))
-    actual = sealed(frozen, identity)
-    if receipt != review_receipt(actual):
+    actual = sealed(frozen, identity, source=source)
+    if receipt != review_receipt(actual) or checksum(receipt_path) != receipt_sha256:
         raise ValueError("Внешняя квитанция J2 относится к другому пакету или коду")
     return actual
 
 
 def verify_replayed_files(out, expected):
     a2.verify_replayed_files(out, expected)
-    check_journal(out, expected["candidate_sha256"], required=True)
+    _check_journal_metadata(out, expected)

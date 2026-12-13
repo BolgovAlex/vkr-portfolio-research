@@ -1,4 +1,4 @@
-"""Отдельный повтор и допуск H2 по проверенной синтетической заморозке J2."""
+"""Отдельный повтор и допуск H2 по проверенной заморозке J2."""
 
 import gzip
 import json
@@ -9,7 +9,7 @@ from decimal import localcontext
 from hashlib import sha256
 from pathlib import Path
 from subprocess import check_output
-from unittest.mock import patch
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from threadpoolctl import threadpool_limits
@@ -17,10 +17,12 @@ from threadpoolctl import threadpool_limits
 from .. import reproduce, review, run
 from ..handoff import digest, read_json, write_receipt
 from ..j2 import handoff
-from ..j2 import run as j2_run
+from ..j2.review import replay_dependencies
 from ..planning import PASSED
 from ..selection import Buy
 from . import study
+
+MASKS = "h2-masks.jsonl.gz"
 
 
 def code_identity():
@@ -238,11 +240,16 @@ def admit_h(archive, signal, reference, packet, admission):
     }
 
 
-def calculate_synthetic(frozen, proof, attempt_id, identity, out):
-    core = identity["j2"]
-    bound = handoff.require_review(frozen, proof, core)
-    compare(bound["attempt_id"], attempt_id, "attempt_id")
+def verified_freeze(frozen, proof, attempt_id, identity, *, source):
     proof_hash = reproduce.checksum(proof)
+    bound = handoff.require_review(frozen, proof, identity["j2"], source=source)
+    compare(bound["attempt_id"], attempt_id, "attempt_id")
+    if reproduce.checksum(proof) != proof_hash:
+        raise ValueError("Внешняя квитанция J2 изменилась во время проверки")
+    return bound, proof_hash
+
+
+def _calculate_verified(frozen, identity, out, bound, proof_hash):
     submission = read_json(frozen / "second-decision.json")
     book = read_json(frozen / "common-book.json")
     compare(
@@ -270,7 +277,7 @@ def calculate_synthetic(frozen, proof, attempt_id, identity, out):
             f"P34.p.{name}",
             approximate=True,
         )
-    path = out / "h2-masks.jsonl.gz"
+    path = out / MASKS
     summary = sha256()
     rows = 0
     with (
@@ -304,7 +311,11 @@ def calculate_synthetic(frozen, proof, attempt_id, identity, out):
     agreement = parity(receipt, winners, buys, sales, submission, bound)
     compare(rows, receipt["enumerated_vectors"], "observer.rows")
     result = {
-        "kind": "p37-h2-synthetic-study-v1",
+        "kind": (
+            "p37-h2-synthetic-study-v1"
+            if bound["source"] == handoff.SYNTHETIC
+            else "p37-h2-archive-study-v1"
+        ),
         "status": "complete",
         "source": bound,
         "code": identity,
@@ -333,17 +344,34 @@ def calculate_synthetic(frozen, proof, attempt_id, identity, out):
     result["H_admission"] = accepted
     if accepted["status"] != "admitted":
         result["status"] = "blocked_h_admission"
-    if (
-        handoff.require_review(frozen, proof, core) != bound
-        or reproduce.checksum(proof) != proof_hash
+    return result
+
+
+def calculate(frozen, proof, attempt_id, identity, out, *, source, expected=None):
+    checked = verified_freeze(frozen, proof, attempt_id, identity, source=source)
+    if expected is not None and checked != expected:
+        raise ValueError("Проверенная заморозка J2 изменилась перед H2")
+    with (
+        replay_dependencies(source),
+        localcontext() as money,
+        threadpool_limits(limits=1),
     ):
+        money.prec = 40
+        result = _calculate_verified(frozen, identity, out, *checked)
+    if verified_freeze(frozen, proof, attempt_id, identity, source=source) != checked:
         raise ValueError("Проверенная заморозка J2 изменилась во время H2")
     return result
 
 
+def calculate_synthetic(frozen, proof, attempt_id, identity, out):
+    return calculate(frozen, proof, attempt_id, identity, out, source=handoff.SYNTHETIC)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--synthetic", action="store_true", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--archive", action="store_true")
+    mode.add_argument("--synthetic", action="store_true")
     parser.add_argument("--frozen", required=True, type=Path)
     parser.add_argument("--j2-review", required=True, type=Path)
     parser.add_argument("--attempt-id", required=True)
@@ -354,27 +382,23 @@ def main():
         (parent / ".git").exists() for parent in (out, *out.parents)
     ):
         parser.error("Храните новый расчет H2 отдельно от заморозки и Git")
+    source = handoff.ARCHIVE if args.archive else handoff.SYNTHETIC
     identity = code_identity()
     reproduce.check_inputs()
-    handoff.require_review(frozen, args.j2_review, identity["j2"])
+    inputs = (frozen, args.j2_review, args.attempt_id, identity)
+    checked = verified_freeze(*inputs, source=source)
     out.mkdir(mode=0o700)
     try:
-        with (
-            j2_run.synthetic_dependencies(),
-            localcontext() as money,
-            threadpool_limits(limits=1),
-            patch.object(
-                run.GATE,
-                "independent_assess",
-                run.p19.cash_prefix.DEVELOPMENT.active_independent_assess,
-            ),
-        ):
-            money.prec = 40
-            result = calculate_synthetic(
-                frozen, args.j2_review, args.attempt_id, identity, out
-            )
-        if code_identity() != identity:
-            raise ValueError("Код изменился во время H2")
+        with TemporaryDirectory(dir=out) as directory:
+            staging = Path(directory)
+            result = calculate(*inputs, staging, source=source, expected=checked)
+            reproduce.check_inputs()
+            if (
+                code_identity() != identity
+                or verified_freeze(*inputs, source=source) != checked
+            ):
+                raise ValueError("Комплект или среда J2 изменились во время H2")
+            (staging / MASKS).rename(out / MASKS)
     except (ValueError, KeyError, TypeError, ArithmeticError, OSError) as exc:
         write_receipt(out, "result", {"status": "blocked", "reason": str(exc)})
         raise
