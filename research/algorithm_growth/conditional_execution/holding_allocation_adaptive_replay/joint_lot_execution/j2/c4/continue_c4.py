@@ -34,6 +34,7 @@ NATIVE_C3_PIN = "1d048d9138fa8ab76fa5439994770ac4a3b273a38d5b40b46e591eeab81bc99
 NATIVE_C3_REVIEW = "0f8f227b65d86350ac869fbeff6fca57c9cf83067a0487fde81f8ff648a250c2"
 NATIVE_C3_JOURNAL = "e030937c0917296990d9518c9caddd21e4fcd914f0cc5064d508e72111397ec8"
 NATIVE_C3 = Path("/Users/asbolgov/Documents/ChatGPT/вкр/output/P37_STORE/C3.zEnPkLb8")
+C3_X_EXPECTED = "b89a9dfe4f52c61d4dd71d32d225e3e7ed9e014fd5ab0871fccae77815312778"
 P23_LOG_SHA = "c28aa7feb908df7c0cb7cfb05136a661dcd1195e1b404a8b217926025622fb1a"
 ARCHIVE = "p19-mode1-base"
 SYNTHETIC = "synthetic"
@@ -322,8 +323,9 @@ def validate_controls(plan):
         "C3-X: расходятся машинные счетчики",
     )
     require(
-        hex_sha(exact.get("contract_sha256"))
-        and exact["contract_sha256"] == exact.get("externally_expected_sha256"),
+        exact.get("contract_sha256")
+        == exact.get("externally_expected_sha256")
+        == C3_X_EXPECTED,
         "Контракт C3-X без независимого пина",
     )
 
@@ -733,7 +735,7 @@ def execute(plan_path, plan_sha256, *, mode, output=None, approval_sha256=None):
             replayed_sha256=replayed,
             terminal_sha256=terminal_sha,
         )
-        write_json(out / "result.json", result)
+        core.a2.write_receipt(out, "result", result)
         return result
     except (
         ArithmeticError,
