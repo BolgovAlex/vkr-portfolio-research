@@ -1,4 +1,4 @@
-"""Сквозные проверки внешней команды C4 на вымышленной ленте."""
+"""Сквозные проверки внешней команды C4 на вымышленной ленте"""
 
 import json
 import os
@@ -29,11 +29,7 @@ from fixtures_c4 import (
     write,
 )
 
-EARLY = [
-    (event, day)
-    for day in (FIRST, SECOND)
-    for event in ("requested", "issued")
-]
+EARLY = [(event, day) for day in (FIRST, SECOND) for event in ("requested", "issued")]
 
 
 class ContinuationCLI(unittest.TestCase):
@@ -77,6 +73,7 @@ class ContinuationCLI(unittest.TestCase):
             for field in ("requested_tape", "received_tape"):
                 self.assertNotIn(TERMINAL, details.get(field, []))
         self.assertFalse((out / "result.json").exists(), out)
+        self.assertFalse((out / "terminal.pkl").exists(), out)
 
     def rejected(self, case, *, env=None, early=False, pattern=None):
         process = case.resume(env=env)
@@ -100,10 +97,13 @@ class ContinuationCLI(unittest.TestCase):
         )
         result = read(first.out / "result.json")
         self.assertEqual(result["status"], "complete")
+        self.assertEqual(result["source"], "synthetic")
         self.assertEqual(result["requested_tape"], [FIRST, SECOND, TERMINAL])
         self.assertEqual(result["received_tape"], [FIRST, SECOND, TERMINAL])
         self.assertEqual(set(result["book_sha256_by_role"]), {"J", "M", "S", "F"})
-        self.assertEqual(result["terminal_sha256"], checksum(first.out / "terminal.pkl"))
+        self.assertEqual(
+            result["terminal_sha256"], checksum(first.out / "terminal.pkl")
+        )
         manifest = read(first.out / "run-manifest.json")
         self.assertEqual(manifest["plan_sha256"], checksum(first.plan))
         self.assertNotEqual(manifest["id"], self.binding["attempt_id"])
@@ -166,7 +166,9 @@ class ContinuationCLI(unittest.TestCase):
         foreign_binding = prepare(other)
         self.assertNotEqual(c3, other)
         self.assertNotEqual(self.binding["attempt_id"], foreign_binding["attempt_id"])
-        self.assertEqual(self.binding["candidate_sha256"], foreign_binding["candidate_sha256"])
+        self.assertEqual(
+            self.binding["candidate_sha256"], foreign_binding["candidate_sha256"]
+        )
         c3.rename(self.scratch / "in-scope-original")
         copytree(other, c3)
         self.rejected(case)
@@ -193,11 +195,13 @@ class ContinuationCLI(unittest.TestCase):
             **os.environ,
             "PYTHONPATH": os.pathsep.join((str(shadow), os.environ["PYTHONPATH"])),
         }
-        probe = command("-c", "import threadpoolctl; print(threadpoolctl.__file__)", env=env)
+        probe = command(
+            "-c", "import threadpoolctl; print(threadpoolctl.__file__)", env=env
+        )
         require_success(probe)
         self.assertEqual(Path(probe.stdout.strip()).resolve(), alternate.resolve())
         self.assertNotEqual(original.resolve(), alternate.resolve())
-        self.rejected(case, env=env, pattern="PYTHONPATH")
+        self.rejected(case, env=env, pattern="Разошелся код C4")
 
     def test_reviewer_sha_of_another_continuation_revision(self):
         case = self.checked_case("review-revision")
@@ -220,7 +224,9 @@ class ContinuationCLI(unittest.TestCase):
     def test_failure_after_synthetic_issue_still_consumes_request(self):
         c3 = self.scratch / "c3-extra-synthetic"
         prepare(c3)
-        case = self.checked_case("terminal-save-error", "--fault", "terminal-save", c3=c3)
+        case = self.checked_case(
+            "terminal-save-error", "--fault", "terminal-save", c3=c3
+        )
         retry = self.checked_case("retry-with-different-output", c3=c3)
         process = case.resume()
         self.assertNotEqual(process.returncode, 0, process.stdout + process.stderr)
@@ -247,7 +253,15 @@ class ContinuationCLI(unittest.TestCase):
             with self.subTest(cutoff=cutoff, mutation=mutation):
                 day = a2.FIRST if cutoff == "first" else a2.SECOND
                 changed = artificial(mutation, day)
-                for field in ("settings", "config", "rule", "profile", "grid", "design_seeds", "risk_seeds"):
+                for field in (
+                    "settings",
+                    "config",
+                    "rule",
+                    "profile",
+                    "grid",
+                    "design_seeds",
+                    "risk_seeds",
+                ):
                     self.assertEqual(getattr(changed, field), getattr(base, field))
                 for signal, (ids, closes) in base.windows.items():
                     changed_ids, changed_closes = changed.windows[signal]
@@ -268,7 +282,9 @@ class ContinuationCLI(unittest.TestCase):
                     self.assertTrue(all(ts > day for ts in diff))
 
                 case = Case(self.scratch / f"{cutoff}-{mutation}", self.base)
-                require_success(case.make_plan("--mutation", mutation, "--cutoff", cutoff))
+                require_success(
+                    case.make_plan("--mutation", mutation, "--cutoff", cutoff)
+                )
                 stopped = case.stop()
                 actual = case.rehearsal
                 self.assertEqual(access(actual), EARLY, stopped.stdout + stopped.stderr)
@@ -280,13 +296,17 @@ class ContinuationCLI(unittest.TestCase):
                     )
                     prev = read(reference / "common-book.json")
                     new = read(actual / "common-book.json")
-                    self.assertEqual(book_through(new, FIRST), book_through(prev, FIRST))
+                    self.assertEqual(
+                        book_through(new, FIRST), book_through(prev, FIRST)
+                    )
                     self.assertNotEqual(new, prev)
                 else:
                     require_success(stopped)
                     for name in REPLAYED:
                         self.assertEqual(
-                            (actual / name).read_bytes(), (reference / name).read_bytes(), name
+                            (actual / name).read_bytes(),
+                            (reference / name).read_bytes(),
+                            name,
                         )
 
 

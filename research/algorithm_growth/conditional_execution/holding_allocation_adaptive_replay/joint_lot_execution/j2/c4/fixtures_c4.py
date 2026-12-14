@@ -1,4 +1,4 @@
-"""Искусственная заморозка и подготовка сквозных проверок C4."""
+"""Искусственная заморозка и подготовка сквозных проверок C4"""
 
 import json
 import subprocess
@@ -7,8 +7,12 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 
-from research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.joint_lot_execution import reproduce
-from research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.joint_lot_execution.j2 import handoff
+from research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.joint_lot_execution import (
+    reproduce,
+)
+from research.algorithm_growth.conditional_execution.holding_allocation_adaptive_replay.joint_lot_execution.j2 import (
+    handoff,
+)
 
 CLI = Path(__file__).with_name("continue_c4.py")
 CORE = reproduce.REPO
@@ -48,7 +52,7 @@ def write(path, data):
 
 
 def prepare(c3):
-    """Получить новый C21 комплект и независимую квитанцию на вымышленной ленте."""
+    """Получить новый C21 комплект и независимую квитанцию на вымышленной ленте"""
     c3.mkdir()
     frozen = c3 / "frozen"
     proof = c3 / "independent.json"
@@ -95,21 +99,34 @@ class Case:
         return command(
             CLI,
             "plan",
-            "--core", CORE,
-            "--c3", self.c3,
-            "--out", self.out,
-            "--write", self.plan,
-            "--approval", self.approval,
+            "--core",
+            CORE,
+            "--c3",
+            self.c3,
+            "--out",
+            self.out,
+            "--write",
+            self.plan,
+            "--approval",
+            self.approval,
             "--synthetic",
-            "--pin-sha256", checksum(self.c3 / "frozen-external-pin.json"),
-            "--proof-sha256", checksum(self.c3 / "independent.json"),
+            "--pin-sha256",
+            checksum(self.c3 / "frozen-external-pin.json"),
+            "--proof-sha256",
+            checksum(self.c3 / "independent.json"),
             *opts,
         )
 
     def stop(self):
         return command(
-            CLI, "stop", "--plan", self.plan, "--plan-sha256", checksum(self.plan),
-            "--out", self.rehearsal,
+            CLI,
+            "stop",
+            "--plan",
+            self.plan,
+            "--plan-sha256",
+            checksum(self.plan),
+            "--out",
+            self.rehearsal,
         )
 
     def approve(self):
@@ -130,8 +147,14 @@ class Case:
 
     def resume(self, *, env=None):
         return command(
-            CLI, "synthetic", "--plan", self.plan, "--plan-sha256", checksum(self.plan),
-            "--approval-sha256", checksum(self.approval),
+            CLI,
+            "synthetic",
+            "--plan",
+            self.plan,
+            "--plan-sha256",
+            checksum(self.plan),
+            "--approval-sha256",
+            checksum(self.approval),
             env=env,
         )
 
@@ -148,14 +171,24 @@ def access(out):
 
 
 def book_through(book, day):
-    """Извлечь из пересчитанной книги строки на дату сигнала включительно."""
+    """Извлечь из пересчитанной книги строки на дату сигнала включительно"""
+    decisions = {}
+    for key, row in book["decisions"].items():
+        if key > day:
+            continue
+        decision = dict(row)
+        execution = decision.get("after_trade")
+        if execution and execution["execution_session"] > day:
+            del decision["after_trade"]
+        decisions[key] = decision
     return {
         "daily": [row for row in book["daily"] if row["date"] <= day],
         "fills": [row for row in book["fills"] if row[0] <= day],
+        "decisions": decisions,
         "dated_rights": [row for row in book["dated_rights"] if row["date"] <= day],
         **{
             section: {key: value for key, value in book[section].items() if key <= day}
-            for section in ("checkpoints", "decisions", "cash_transitions")
+            for section in ("checkpoints", "cash_transitions")
         },
         "sales": {
             release: [row for row in rows if row["execution_day"] <= day]

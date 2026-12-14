@@ -295,7 +295,9 @@ def validate_controls(plan):
     require(
         preflight["core_commit"] == CORE_SHA
         and preflight["inputs"] == 162
-        and preflight["p23_sha256"] == P23_LOG_SHA,
+        and preflight["p23_sha256"]
+        == preflight["log_sha256"]["p23.log"]
+        == P23_LOG_SHA,
         "Префлайт P23 или C21",
     )
     require(
