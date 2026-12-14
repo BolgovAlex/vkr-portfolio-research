@@ -51,6 +51,7 @@ def main(quick):
         content, evaluation = separate(run(HERE / "large.py", str(target)))
         result = json.loads(content)
         expected = json.loads((HERE / "large.json").read_bytes())
+        assert type(result["unit"]) is type(expected["unit"]) is int
         # Private pickle size can differ across Python versions.
         assert result.pop("spool_bytes") > 0 and expected.pop("spool_bytes") > 0
         assert result == expected

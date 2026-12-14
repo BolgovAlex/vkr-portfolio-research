@@ -114,10 +114,31 @@ def examine(api, label, k, x, y, flags, *, extra=False, empty=False):
         print("UNKNOWN checks", len(reasons), sorted(set(reasons)))
 
 
+def early(api):
+    model = api.base.Forecast((1.,), (0.,), (0.,))
+    for z, money, status in ((1, "0", "empty_feasible_set"), (0, "10", "zero_budget"),
+                             (1, "10", "incomplete")):
+        buys = (api.base.Buy("A", 100, D("1.05"), 0, 1, z),)
+        cash, cov, out = D(money), np.diag((1.,)), BytesIO()
+        extra = {"limits": api.j2.SearchLimits(vectors=0)} if status == "incomplete" else {}
+        packages, rec = api.j2.evaluate(buys, cash, cov, model, model, journal=out, **extra)
+        assert rec["status"] == status and "winners" not in rec
+        spec = contract(api, buys, cash, cov, {"J": model, "F": model}, packages, rec)
+        answer = audit(spec, out, digest(spec), api.base.worst_mask)
+        if status == "incomplete":
+            assert spec["machine"] is None and answer["status"] == "UNKNOWN"
+        else:
+            assert answer["status"] == "VERIFIED" and answer["rows"] == 0
+            assert all(role[k]["fallback"] and role[k]["radius"] is None
+                       for role in answer["roles"].values() for k in KINDS)
+        print("early", status, answer["status"])
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O")
     api = load()
+    early(api)
     e = 1e-9
     examine(api, "false_pass", 1, 1., nextafter(e, 0.), "011")
     examine(api, "miss", 1, 32., nextafter(e, 1.), "100")

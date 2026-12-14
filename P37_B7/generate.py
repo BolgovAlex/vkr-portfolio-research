@@ -20,6 +20,18 @@ def digest(obj):
 
 
 def contract(api, buys, cash, covariance, models, packages, receipt):
+    # Early returns have no "winners". Certify only the two complete
+    # empty statuses and only if all decisions actually equal S.
+    machine = None
+    if receipt.get("complete") is True:
+        won = receipt.get("winners")
+        if (receipt.get("status") in ("empty_feasible_set", "zero_budget")
+                and receipt["variance_eligible"] == 0
+                and all(packages[k] == packages["S"] for k in models)):
+            won = dict.fromkeys(models, False)
+        if won is not None:
+            machine = {k: [list(packages[k]), not won[k], receipt["positive_candidates"][k]]
+                       for k in models}
     return {
         "inputs": MANIFEST, "threshold": api.base.MIN_GAIN.hex(),
         "names": [b.security_id for b in buys],
@@ -32,8 +44,7 @@ def contract(api, buys, cash, covariance, models, packages, receipt):
             "canonical_version", "canonical_sha256", "canonical_bytes", "canonical_rows",
             "enumerated_vectors", "variance_eligible", "cash_rejected", "reference_unfunded",
             "matched_controls", "variance_rejected", "complete", "status")},
-        "machine": {k: [list(packages[k]), not receipt["winners"][k],
-                        receipt["positive_candidates"][k]] for k in models},
+        "machine": machine,
     }
 
 
