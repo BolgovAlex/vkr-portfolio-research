@@ -55,7 +55,8 @@ def validate(c, trusted):
     eps = Q(1, 10**9) if c["threshold"] == "decimal" else Q(1e-9)
     need(Q(c["e"], c["unit"]) == eps, "wrong e")
     ids = c["ids"]
-    need(all(type(v) is str and v for v in ids) and sorted(set(ids)) == ids, "IDs")
+    need(type(ids) is list and all(type(v) is str and v for v in ids)
+         and all(x < y for x, y in zip(ids, ids[1:])), "IDs")
     for k in ("S", "H", "J", "marks", "reserves", "caps"):
         vec = c[k]
         need(len(vec) == len(ids) and all(type(t) is int for t in vec), k)
@@ -196,7 +197,7 @@ def verify_receipt(manifest, rows, trusted, keep, receipt):
     """
     try:
         result = run(manifest, rows, trusted)
-        if result.get("status") != "VERIFIED" or result != receipt:
+        if result.get("status") != "VERIFIED" or encode(result) != encode(receipt):
             return False
         h = sha256()
         size = count = 0

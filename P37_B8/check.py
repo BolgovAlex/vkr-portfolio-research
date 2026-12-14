@@ -144,6 +144,8 @@ def integrity():
         anchor = digest(base)
         r = run(m, p, anchor, k)
         assert verify_receipt(m, p, anchor, k, r)
+        wrong_type = dict(r, closed=int(r["closed"]))
+        assert wrong_type == r and not verify_receipt(m, p, anchor, k, wrong_type)
         reduced = k.read_bytes()
         k.write_bytes(reduced.split(b"\n", 1)[1])
         assert not verify_receipt(m, p, anchor, k, r)
@@ -151,7 +153,7 @@ def integrity():
                     kept_bytes=k.stat().st_size, retained=r["retained"]-1)
         assert not verify_receipt(m, p, anchor, k, fake)
     print("narrow, equality, S flag, fallback, empty, binary scale OK")
-    print("UNKNOWN", len(failures), "reduced attacks rejected 2", sorted(set(failures)))
+    print("UNKNOWN", len(failures), "reduced attacks rejected 2, wrong JSON type rejected 1", sorted(set(failures)))
 
 
 def records_as_vector(line):
