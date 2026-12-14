@@ -142,8 +142,7 @@ def seal(c, source, trusted, scratch):
         if barrier > 0:
             a = CUT
     filt = Filter(end, a)
-    scratch.seek(0)
-    scratch.truncate()
+    need(scratch.seek(0, 2) == 0, "scratch not empty")
     reduced_hash, size = sha256(), 0
     for rank, lines, raw in full(c, source):
         if filt.visit(rank, local(lines, a)):

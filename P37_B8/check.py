@@ -40,6 +40,7 @@ def known():
             assert r["method"] == "B6" and r["lower"] is None
             assert r["upper"] == (Q(3, 5), False)
         if j == 10:
+            assert r["method"] == "point"
             assert r["lower"] == (half, False) and r["upper"] == (half, True)
         if j == 13:
             assert r["winner"] == 1
@@ -112,6 +113,9 @@ def integrity():
     assert audit(empty, b"")["fallback"] and audit(empty, b"")["left"] == "0"
     assert scale([0.1], [1e-9])["unit"] % Q(0.1).denominator == 0
 
+    scratch = BytesIO(b"nonempty")
+    assert check(base, BytesIO(raw), digest(base), scratch)["status"] == "UNKNOWN"
+    assert scratch.getvalue() == b"nonempty"
     failures = []
     def bad(c, data=raw, trusted=None):
         answer = audit(c, data, trusted)

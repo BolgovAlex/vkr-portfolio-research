@@ -154,9 +154,20 @@ class Filter:
         lo, hi = self.low.right, self.high.right
         if lo is not None and (hi is None or lo > hi):
             raise ArithmeticError("invalid bracket")
-        if self.w is None or hi is None or (lo and lo[0] == hi[0]):
+        if self.w is None or hi is None or lo == hi:
             edge = self.low
             method = "fallback" if self.w is None else "bounds"
+        elif lo is not None and lo[0] == hi[0]:
+            # The only undecided point. Include every retained key, even
+            # those below w. Evaluate the numerators with a common denominator.
+            p, q = lo[0].as_integer_ratio()
+            point = Endpoint(self.e*q)
+            for rank, lines in retained:
+                d = min(x*(q-p)+y*p for x, y in lines)
+                point.accept(rank, ((d, d),))
+            if (point.w != self.w) != lo[1]:
+                raise ArithmeticError("endpoint lemma contradicted")
+            edge, method = self.low, "point"
         else:
             edge, method = residual(retained, self.w, self.e)
             if ((lo and (edge.right is None or edge.right < lo))
