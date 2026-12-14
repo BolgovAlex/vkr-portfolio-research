@@ -656,6 +656,8 @@ def execute(plan_path, plan_sha256, *, mode, output=None, approval_sha256=None):
                     require(current == plan, "Изменен манифест перед выдачей")
                     _, _, actual = source_binding(plan, core)
                     require(actual == bound, "Изменилась исходная квитанция")
+                    if allow_late:
+                        approved(plan_path, plan_sha256, plan, approval_sha256, actual)
                     core.handoff.verify_replayed_files(out, actual)
                     hq_check(plan, out / "hq-before-terminal.log", replay=out)
                     replayed = {name: digest(out / name) for name in REPLAY_FILES}
@@ -669,7 +671,6 @@ def execute(plan_path, plan_sha256, *, mode, output=None, approval_sha256=None):
                     )
                     if not allow_late:
                         raise StopBeforeTerminal
-                    approved(plan_path, plan_sha256, plan, approval_sha256, actual)
                     require(
                         digest(proof) == plan["source_sha256"]["proof"],
                         "Изменена внешняя квитанция перед выдачей",
