@@ -1,0 +1,739 @@
+{
+"cells": [
+["0","1/50","[]",{"both/2017-03-31/joint":6,"both/2017-03-31/kelly":0,"both/2017-03-31/markowitz":1,"both/2018-04-30/joint":7,"both/2018-04-30/kelly":2,"both/2018-04-30/markowitz":3,"both/2020-12-31/joint":8,"both/2020-12-31/kelly":4,"both/2020-12-31/markowitz":5,"both/all/joint":11,"both/all/kelly":9,"both/all/markowitz":10,"separated/2017-03-31/joint":6,"separated/2017-03-31/kelly":0,"separated/2017-03-31/markowitz":1,"separated/2018-04-30/joint":7,"separated/2018-04-30/kelly":2,"separated/2018-04-30/markowitz":3,"separated/2020-12-31/joint":8,"separated/2020-12-31/kelly":4,"separated/2020-12-31/markowitz":5,"separated/all/joint":11,"separated/all/kelly":9,"separated/all/markowitz":10,"series/2017-03-31/joint":6,"series/2017-03-31/kelly":0,"series/2017-03-31/markowitz":1,"series/2018-04-30/joint":7,"series/2018-04-30/kelly":2,"series/2018-04-30/markowitz":3,"series/2020-12-31/joint":8,"series/2020-12-31/kelly":4,"series/2020-12-31/markowitz":5,"series/all/joint":11,"series/all/kelly":9,"series/all/markowitz":10}],
+["1/50","9/400","(]",{"both/2017-03-31/joint":6,"both/2017-03-31/kelly":0,"both/2017-03-31/markowitz":1,"both/2018-04-30/joint":7,"both/2018-04-30/kelly":12,"both/2018-04-30/markowitz":3,"both/2020-12-31/joint":8,"both/2020-12-31/kelly":4,"both/2020-12-31/markowitz":5,"both/all/joint":11,"both/all/kelly":9,"both/all/markowitz":10,"separated/2017-03-31/joint":6,"separated/2017-03-31/kelly":0,"separated/2017-03-31/markowitz":1,"separated/2018-04-30/joint":7,"separated/2018-04-30/kelly":2,"separated/2018-04-30/markowitz":3,"separated/2020-12-31/joint":8,"separated/2020-12-31/kelly":4,"separated/2020-12-31/markowitz":5,"separated/all/joint":11,"separated/all/kelly":9,"separated/all/markowitz":10,"series/2017-03-31/joint":6,"series/2017-03-31/kelly":0,"series/2017-03-31/markowitz":1,"series/2018-04-30/joint":7,"series/2018-04-30/kelly":12,"series/2018-04-30/markowitz":3,"series/2020-12-31/joint":8,"series/2020-12-31/kelly":4,"series/2020-12-31/markowitz":5,"series/all/joint":11,"series/all/kelly":9,"series/all/markowitz":10}],
+["9/400","9/250","(]",{"both/2017-03-31/joint":6,"both/2017-03-31/kelly":0,"both/2017-03-31/markowitz":1,"both/2018-04-30/joint":7,"both/2018-04-30/kelly":13,"both/2018-04-30/markowitz":3,"both/2020-12-31/joint":15,"both/2020-12-31/kelly":14,"both/2020-12-31/markowitz":5,"both/all/joint":17,"both/all/kelly":16,"both/all/markowitz":10,"separated/2017-03-31/joint":6,"separated/2017-03-31/kelly":0,"separated/2017-03-31/markowitz":1,"separated/2018-04-30/joint":7,"separated/2018-04-30/kelly":2,"separated/2018-04-30/markowitz":3,"separated/2020-12-31/joint":15,"separated/2020-12-31/kelly":14,"separated/2020-12-31/markowitz":5,"separated/all/joint":17,"separated/all/kelly":16,"separated/all/markowitz":10,"series/2017-03-31/joint":6,"series/2017-03-31/kelly":0,"series/2017-03-31/markowitz":1,"series/2018-04-30/joint":7,"series/2018-04-30/kelly":13,"series/2018-04-30/markowitz":3,"series/2020-12-31/joint":8,"series/2020-12-31/kelly":4,"series/2020-12-31/markowitz":5,"series/all/joint":11,"series/all/kelly":9,"series/all/markowitz":10}],
+["9/250","9/200","(]",{"both/2017-03-31/joint":6,"both/2017-03-31/kelly":0,"both/2017-03-31/markowitz":1,"both/2018-04-30/joint":7,"both/2018-04-30/kelly":21,"both/2018-04-30/markowitz":27,"both/2020-12-31/joint":28,"both/2020-12-31/kelly":14,"both/2020-12-31/markowitz":20,"both/all/joint":30,"both/all/kelly":16,"both/all/markowitz":29,"separated/2017-03-31/joint":6,"separated/2017-03-31/kelly":0,"separated/2017-03-31/markowitz":1,"separated/2018-04-30/joint":7,"separated/2018-04-30/kelly":21,"separated/2018-04-30/markowitz":22,"separated/2020-12-31/joint":15,"separated/2020-12-31/kelly":14,"separated/2020-12-31/markowitz":5,"separated/all/joint":17,"separated/all/kelly":16,"separated/all/markowitz":26,"series/2017-03-31/joint":6,"series/2017-03-31/kelly":0,"series/2017-03-31/markowitz":1,"series/2018-04-30/joint":7,"series/2018-04-30/kelly":18,"series/2018-04-30/markowitz":19,"series/2020-12-31/joint":23,"series/2020-12-31/kelly":4,"series/2020-12-31/markowitz":20,"series/all/joint":25,"series/all/kelly":9,"series/all/markowitz":24}],
+["9/200","9/100","(]",{"both/2017-03-31/joint":40,"both/2017-03-31/kelly":34,"both/2017-03-31/markowitz":35,"both/2018-04-30/joint":38,"both/2018-04-30/kelly":21,"both/2018-04-30/markowitz":32,"both/2020-12-31/joint":50,"both/2020-12-31/kelly":49,"both/2020-12-31/markowitz":20,"both/all/joint":45,"both/all/kelly":43,"both/all/markowitz":44,"separated/2017-03-31/joint":40,"separated/2017-03-31/kelly":34,"separated/2017-03-31/markowitz":35,"separated/2018-04-30/joint":41,"separated/2018-04-30/kelly":21,"separated/2018-04-30/markowitz":36,"separated/2020-12-31/joint":42,"separated/2020-12-31/kelly":37,"separated/2020-12-31/markowitz":5,"separated/all/joint":48,"separated/all/kelly":46,"separated/all/markowitz":47,"series/2017-03-31/joint":6,"series/2017-03-31/kelly":0,"series/2017-03-31/markowitz":1,"series/2018-04-30/joint":38,"series/2018-04-30/kelly":31,"series/2018-04-30/markowitz":32,"series/2020-12-31/joint":39,"series/2020-12-31/kelly":33,"series/2020-12-31/markowitz":20,"series/all/joint":45,"series/all/kelly":43,"series/all/markowitz":44}],
+["9/100","9/50","(]",{"both/2017-03-31/joint":40,"both/2017-03-31/kelly":34,"both/2017-03-31/markowitz":35,"both/2018-04-30/joint":38,"both/2018-04-30/kelly":21,"both/2018-04-30/markowitz":32,"both/2020-12-31/joint":54,"both/2020-12-31/kelly":53,"both/2020-12-31/markowitz":20,"both/all/joint":45,"both/all/kelly":43,"both/all/markowitz":44,"separated/2017-03-31/joint":40,"separated/2017-03-31/kelly":34,"separated/2017-03-31/markowitz":35,"separated/2018-04-30/joint":41,"separated/2018-04-30/kelly":21,"separated/2018-04-30/markowitz":36,"separated/2020-12-31/joint":42,"separated/2020-12-31/kelly":37,"separated/2020-12-31/markowitz":5,"separated/all/joint":48,"separated/all/kelly":46,"separated/all/markowitz":47,"series/2017-03-31/joint":6,"series/2017-03-31/kelly":0,"series/2017-03-31/markowitz":1,"series/2018-04-30/joint":38,"series/2018-04-30/kelly":31,"series/2018-04-30/markowitz":32,"series/2020-12-31/joint":52,"series/2020-12-31/kelly":51,"series/2020-12-31/markowitz":20,"series/all/joint":45,"series/all/kelly":43,"series/all/markowitz":44}],
+["9/50","91/100","()",{"both/2017-03-31/joint":60,"both/2017-03-31/kelly":60,"both/2017-03-31/markowitz":35,"both/2018-04-30/joint":75,"both/2018-04-30/kelly":61,"both/2018-04-30/markowitz":74,"both/2020-12-31/joint":77,"both/2020-12-31/kelly":76,"both/2020-12-31/markowitz":59,"both/all/joint":80,"both/all/kelly":78,"both/all/markowitz":79,"separated/2017-03-31/joint":60,"separated/2017-03-31/kelly":60,"separated/2017-03-31/markowitz":35,"separated/2018-04-30/joint":68,"separated/2018-04-30/kelly":61,"separated/2018-04-30/markowitz":62,"separated/2020-12-31/joint":63,"separated/2020-12-31/kelly":63,"separated/2020-12-31/markowitz":64,"separated/all/joint":73,"separated/all/kelly":72,"separated/all/markowitz":62,"series/2017-03-31/joint":65,"series/2017-03-31/kelly":55,"series/2017-03-31/markowitz":1,"series/2018-04-30/joint":66,"series/2018-04-30/kelly":56,"series/2018-04-30/markowitz":57,"series/2020-12-31/joint":67,"series/2020-12-31/kelly":58,"series/2020-12-31/markowitz":59,"series/all/joint":71,"series/all/kelly":69,"series/all/markowitz":70}],
+["91/100","391/400","[)",{"both/2017-03-31/joint":89,"both/2017-03-31/kelly":89,"both/2017-03-31/markowitz":85,"both/2018-04-30/joint":75,"both/2018-04-30/kelly":61,"both/2018-04-30/markowitz":74,"both/2020-12-31/joint":91,"both/2020-12-31/kelly":90,"both/2020-12-31/markowitz":59,"both/all/joint":80,"both/all/kelly":78,"both/all/markowitz":79,"separated/2017-03-31/joint":84,"separated/2017-03-31/kelly":84,"separated/2017-03-31/markowitz":85,"separated/2018-04-30/joint":68,"separated/2018-04-30/kelly":61,"separated/2018-04-30/markowitz":62,"separated/2020-12-31/joint":86,"separated/2020-12-31/kelly":86,"separated/2020-12-31/markowitz":64,"separated/all/joint":73,"separated/all/kelly":72,"separated/all/markowitz":62,"series/2017-03-31/joint":87,"series/2017-03-31/kelly":81,"series/2017-03-31/markowitz":82,"series/2018-04-30/joint":66,"series/2018-04-30/kelly":56,"series/2018-04-30/markowitz":57,"series/2020-12-31/joint":88,"series/2020-12-31/kelly":83,"series/2020-12-31/markowitz":59,"series/all/joint":71,"series/all/kelly":69,"series/all/markowitz":70}],
+["391/400","491/500","[)",{"both/2017-03-31/joint":89,"both/2017-03-31/kelly":89,"both/2017-03-31/markowitz":85,"both/2018-04-30/joint":75,"both/2018-04-30/kelly":61,"both/2018-04-30/markowitz":74,"both/2020-12-31/joint":91,"both/2020-12-31/kelly":90,"both/2020-12-31/markowitz":59,"both/all/joint":80,"both/all/kelly":78,"both/all/markowitz":79,"separated/2017-03-31/joint":84,"separated/2017-03-31/kelly":84,"separated/2017-03-31/markowitz":85,"separated/2018-04-30/joint":68,"separated/2018-04-30/kelly":61,"separated/2018-04-30/markowitz":62,"separated/2020-12-31/joint":86,"separated/2020-12-31/kelly":86,"separated/2020-12-31/markowitz":64,"separated/all/joint":73,"separated/all/kelly":72,"separated/all/markowitz":62,"series/2017-03-31/joint":94,"series/2017-03-31/kelly":92,"series/2017-03-31/markowitz":93,"series/2018-04-30/joint":66,"series/2018-04-30/kelly":56,"series/2018-04-30/markowitz":57,"series/2020-12-31/joint":88,"series/2020-12-31/kelly":83,"series/2020-12-31/markowitz":59,"series/all/joint":71,"series/all/kelly":69,"series/all/markowitz":70}],
+["491/500","1","[]",{"both/2017-03-31/joint":89,"both/2017-03-31/kelly":89,"both/2017-03-31/markowitz":85,"both/2018-04-30/joint":75,"both/2018-04-30/kelly":61,"both/2018-04-30/markowitz":74,"both/2020-12-31/joint":91,"both/2020-12-31/kelly":90,"both/2020-12-31/markowitz":59,"both/all/joint":80,"both/all/kelly":78,"both/all/markowitz":79,"separated/2017-03-31/joint":84,"separated/2017-03-31/kelly":84,"separated/2017-03-31/markowitz":85,"separated/2018-04-30/joint":68,"separated/2018-04-30/kelly":61,"separated/2018-04-30/markowitz":62,"separated/2020-12-31/joint":86,"separated/2020-12-31/kelly":86,"separated/2020-12-31/markowitz":64,"separated/all/joint":73,"separated/all/kelly":72,"separated/all/markowitz":62,"series/2017-03-31/joint":97,"series/2017-03-31/kelly":95,"series/2017-03-31/markowitz":96,"series/2018-04-30/joint":66,"series/2018-04-30/kelly":56,"series/2018-04-30/markowitz":57,"series/2020-12-31/joint":88,"series/2020-12-31/kelly":83,"series/2020-12-31/markowitz":59,"series/all/joint":71,"series/all/kelly":69,"series/all/markowitz":70}]
+],
+"certificates": [
+{"group":"series/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/0/base"],"delta":"1317175479/1856696000","law":"series/2017-03-31/kelly","p_fail":"11/100","p_ge_v":"11/100","p_gt_v":"0","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2017-03-31/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2017-03-31/1/base"],"delta":"9242972851/11953904000","law":"series/2017-03-31/markowitz","p_fail":"11/25","p_ge_v":"11/25","p_gt_v":"0","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"199/1800","p_ge_v":"199/1800","p_gt_v":"1/1800","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/base"],"delta":"6661044141/12329288000","law":"series/2018-04-30/markowitz","p_fail":"199/450","p_ge_v":"199/450","p_gt_v":"1/450","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"11/100","p_ge_v":"11/100","p_gt_v":"0","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2020-12-31/markowitz","slack":"4774373743/1000000","violation":{"D":"4774383743/1000000","at_v":["markowitz/2020-12-31/0/base","markowitz/2020-12-31/0/pair_34"],"delta":"1","law":"series/2020-12-31/markowitz","p_fail":"17/150","p_ge_v":"17/150","p_gt_v":"1/360","q":"1/100","v_before_D":"5225626257/1000000"}},
+{"group":"series/2017-03-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/0/base"],"delta":"1317175479/1856696000","law":"series/2017-03-31/kelly","p_fail":"11/100","p_ge_v":"11/100","p_gt_v":"0","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2018-04-30/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"199/1800","p_ge_v":"199/1800","p_gt_v":"1/1800","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"11/100","p_ge_v":"11/100","p_gt_v":"0","q":"1/100","v_before_D":"10000"}},
+{"group":"series/all/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"199/1800","p_ge_v":"199/1800","p_gt_v":"1/1800","q":"1/100","v_before_D":"10000"}},
+{"group":"series/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/base"],"delta":"6661044141/12329288000","law":"series/2018-04-30/markowitz","p_fail":"199/450","p_ge_v":"199/450","p_gt_v":"1/450","q":"1/100","v_before_D":"10000"}},
+{"group":"series/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"199/1800","p_ge_v":"199/1800","p_gt_v":"1/1800","q":"1/100","v_before_D":"10000"}},
+{"group":"series/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"1583/14400","p_ge_v":"1583/14400","p_gt_v":"17/14400","q":"17/800","v_before_D":"10000"}},
+{"group":"series/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"7883/72000","p_ge_v":"7883/72000","p_gt_v":"13/8000","q":"117/4000","v_before_D":"10000"}},
+{"group":"separated/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"separated/2020-12-31/kelly","p_fail":"3883/36000","p_ge_v":"3883/36000","p_gt_v":"0","q":"117/4000","v_before_D":"10000"}},
+{"group":"separated/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"separated/2020-12-31/kelly","p_fail":"3883/36000","p_ge_v":"3883/36000","p_gt_v":"0","q":"117/4000","v_before_D":"10000"}},
+{"group":"separated/all/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"separated/2018-04-30/kelly","p_fail":"7883/72000","p_ge_v":"7883/72000","p_gt_v":"13/8000","q":"117/4000","v_before_D":"10000"}},
+{"group":"separated/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"separated/2018-04-30/kelly","p_fail":"7883/72000","p_ge_v":"7883/72000","p_gt_v":"13/8000","q":"117/4000","v_before_D":"10000"}},
+{"group":"series/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"3919/36000","p_ge_v":"3919/36000","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"series/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/base"],"delta":"6661044141/12329288000","law":"series/2018-04-30/markowitz","p_fail":"3919/9000","p_ge_v":"3919/9000","p_gt_v":"9/1000","q":"81/2000","v_before_D":"10000"}},
+{"group":"series/2020-12-31/markowitz","slack":"4618842527/1000000","violation":{"D":"4618852527/1000000","at_v":["markowitz/2020-12-31/1/pair_12"],"delta":"1","law":"series/2020-12-31/markowitz","p_fail":"9/800","p_ge_v":"9/800","p_gt_v":"9/4000","q":"81/2000","v_before_D":"5381157473/1000000"}},
+{"group":"separated/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"separated/2018-04-30/kelly","p_fail":"3919/36000","p_ge_v":"3919/36000","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"separated/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_13"],"delta":"797245827/1541161000","law":"separated/2018-04-30/markowitz","p_fail":"9/800","p_ge_v":"9/800","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"series/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"1919/18000","p_ge_v":"1919/18000","p_gt_v":"0","q":"81/2000","v_before_D":"10000"}},
+{"group":"series/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/base"],"delta":"6661044141/12329288000","law":"series/2018-04-30/markowitz","p_fail":"3919/9000","p_ge_v":"3919/9000","p_gt_v":"9/1000","q":"81/2000","v_before_D":"10000"}},
+{"group":"series/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"3919/36000","p_ge_v":"3919/36000","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"separated/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_13"],"delta":"797245827/1541161000","law":"separated/2018-04-30/markowitz","p_fail":"9/800","p_ge_v":"9/800","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"both/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_13"],"delta":"797245827/1541161000","law":"separated/2018-04-30/markowitz","p_fail":"9/800","p_ge_v":"9/800","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"both/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"1919/18000","p_ge_v":"1919/18000","p_gt_v":"0","q":"81/2000","v_before_D":"10000"}},
+{"group":"both/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_13"],"delta":"797245827/1541161000","law":"separated/2018-04-30/markowitz","p_fail":"9/800","p_ge_v":"9/800","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"both/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"3919/36000","p_ge_v":"3919/36000","p_gt_v":"9/4000","q":"81/2000","v_before_D":"10000"}},
+{"group":"series/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"773/7200","p_ge_v":"773/7200","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"series/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_34"],"delta":"3138672403/6164644000","law":"series/2018-04-30/markowitz","p_fail":"3/200","p_ge_v":"3/200","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"series/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"373/3600","p_ge_v":"373/3600","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/pair_24"],"delta":"4174593937/5954304000","law":"separated/2017-03-31/kelly","p_fail":"3/200","p_ge_v":"3/200","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/2017-03-31/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2017-03-31/1/pair_24"],"delta":"1837669521/2383284800","law":"separated/2017-03-31/markowitz","p_fail":"3/200","p_ge_v":"3/200","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_13"],"delta":"797245827/1541161000","law":"separated/2018-04-30/markowitz","p_fail":"3/160","p_ge_v":"3/160","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"separated/2020-12-31/kelly","p_fail":"373/3600","p_ge_v":"373/3600","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"series/2018-04-30/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"773/7200","p_ge_v":"773/7200","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"series/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"373/3600","p_ge_v":"373/3600","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/2017-03-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/pair_24"],"delta":"4174593937/5954304000","law":"separated/2017-03-31/kelly","p_fail":"3/200","p_ge_v":"3/200","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/2018-04-30/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"separated/2018-04-30/kelly","p_fail":"773/7200","p_ge_v":"773/7200","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"separated/2020-12-31/kelly","p_fail":"373/3600","p_ge_v":"373/3600","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"series/all/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"773/7200","p_ge_v":"773/7200","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"series/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_34"],"delta":"3138672403/6164644000","law":"series/2018-04-30/markowitz","p_fail":"3/200","p_ge_v":"3/200","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"series/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"series/2018-04-30/kelly","p_fail":"773/7200","p_ge_v":"773/7200","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/all/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"separated/2018-04-30/kelly","p_fail":"773/7200","p_ge_v":"773/7200","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_13"],"delta":"797245827/1541161000","law":"separated/2018-04-30/markowitz","p_fail":"3/160","p_ge_v":"3/160","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"separated/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/base"],"delta":"593038329/1704896000","law":"separated/2018-04-30/kelly","p_fail":"773/7200","p_ge_v":"773/7200","p_gt_v":"3/800","q":"27/400","v_before_D":"10000"}},
+{"group":"both/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"373/3600","p_ge_v":"373/3600","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"both/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"373/3600","p_ge_v":"373/3600","p_gt_v":"0","q":"27/400","v_before_D":"10000"}},
+{"group":"series/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"173/1800","p_ge_v":"173/1800","p_gt_v":"0","q":"27/200","v_before_D":"10000"}},
+{"group":"series/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"173/1800","p_ge_v":"173/1800","p_gt_v":"0","q":"27/200","v_before_D":"10000"}},
+{"group":"both/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"173/1800","p_ge_v":"173/1800","p_gt_v":"0","q":"27/200","v_before_D":"10000"}},
+{"group":"both/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"173/1800","p_ge_v":"173/1800","p_gt_v":"0","q":"27/200","v_before_D":"10000"}},
+{"group":"series/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/0/base"],"delta":"1317175479/1856696000","law":"series/2017-03-31/kelly","p_fail":"91/1800","p_ge_v":"91/1800","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_34"],"delta":"151673191/614264000","law":"series/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_34"],"delta":"3138672403/6164644000","law":"series/2018-04-30/markowitz","p_fail":"109/900","p_ge_v":"109/900","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"91/1800","p_ge_v":"91/1800","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/2020-12-31/markowitz","slack":"1247167191/500000","violation":{"D":"1247172191/500000","at_v":["markowitz/2020-12-31/0/pair_12"],"delta":"1","law":"series/2020-12-31/markowitz","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"3752832809/500000"}},
+{"group":"separated/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/pair_24"],"delta":"4174593937/5954304000","law":"separated/2017-03-31/kelly","p_fail":"109/900","p_ge_v":"109/900","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"separated/2018-04-30/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"657602219/6694224000","law":"separated/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"separated/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/0/pair_24"],"delta":"1997169617/4061664000","law":"separated/2018-04-30/markowitz","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"separated/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"separated/2020-12-31/kelly","p_fail":"91/1800","p_ge_v":"91/1800","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"separated/2020-12-31/markowitz","slack":"1797702011/500000","violation":{"D":"1797707011/500000","at_v":["markowitz/2020-12-31/0/pair_13"],"delta":"1","law":"separated/2020-12-31/markowitz","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"3202297989/500000"}},
+{"group":"series/2017-03-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/0/base"],"delta":"1317175479/1856696000","law":"series/2017-03-31/kelly","p_fail":"91/1800","p_ge_v":"91/1800","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/2018-04-30/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_34"],"delta":"151673191/614264000","law":"series/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"91/1800","p_ge_v":"91/1800","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"separated/2018-04-30/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"657602219/6694224000","law":"separated/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/all/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_34"],"delta":"151673191/614264000","law":"series/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/1/pair_34"],"delta":"3138672403/6164644000","law":"series/2018-04-30/markowitz","p_fail":"109/900","p_ge_v":"109/900","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_34"],"delta":"151673191/614264000","law":"series/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"separated/all/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"657602219/6694224000","law":"separated/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"separated/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"657602219/6694224000","law":"separated/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"both/2018-04-30/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/0/pair_24"],"delta":"1997169617/4061664000","law":"separated/2018-04-30/markowitz","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"both/2018-04-30/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"657602219/6694224000","law":"separated/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"both/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"91/1800","p_ge_v":"91/1800","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"both/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/0/base"],"delta":"3719247091/7736560000","law":"series/2020-12-31/kelly","p_fail":"91/1800","p_ge_v":"91/1800","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"both/all/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"657602219/6694224000","law":"separated/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"both/all/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2018-04-30/0/pair_24"],"delta":"1997169617/4061664000","law":"separated/2018-04-30/markowitz","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"both/all/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"657602219/6694224000","law":"separated/2018-04-30/kelly","p_fail":"109/3600","p_ge_v":"109/3600","p_gt_v":"0","q":"109/200","v_before_D":"10000"}},
+{"group":"series/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/base"],"delta":"8490879803/11962824000","law":"series/2017-03-31/kelly","p_fail":"1/32","p_ge_v":"1/32","p_gt_v":"1/160","q":"151/160","v_before_D":"10000"}},
+{"group":"series/2017-03-31/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2017-03-31/1/base"],"delta":"9242972851/11953904000","law":"series/2017-03-31/markowitz","p_fail":"1/40","p_ge_v":"1/40","p_gt_v":"0","q":"151/160","v_before_D":"10000"}},
+{"group":"series/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/1/pair_12"],"delta":"175336139/352098000","law":"series/2020-12-31/kelly","p_fail":"311/1440","p_ge_v":"311/1440","p_gt_v":"1/160","q":"151/160","v_before_D":"10000"}},
+{"group":"separated/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/pair_24"],"delta":"4174593937/5954304000","law":"separated/2017-03-31/kelly","p_fail":"151/720","p_ge_v":"151/720","p_gt_v":"0","q":"151/160","v_before_D":"10000"}},
+{"group":"separated/2017-03-31/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2017-03-31/1/pair_24"],"delta":"1837669521/2383284800","law":"separated/2017-03-31/markowitz","p_fail":"151/720","p_ge_v":"151/720","p_gt_v":"0","q":"151/160","v_before_D":"10000"}},
+{"group":"separated/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/1/pair_13"],"delta":"3066829773/6172972000","law":"separated/2020-12-31/kelly","p_fail":"311/1440","p_ge_v":"311/1440","p_gt_v":"1/160","q":"151/160","v_before_D":"10000"}},
+{"group":"series/2017-03-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/base"],"delta":"8490879803/11962824000","law":"series/2017-03-31/kelly","p_fail":"1/32","p_ge_v":"1/32","p_gt_v":"1/160","q":"151/160","v_before_D":"10000"}},
+{"group":"series/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/1/pair_12"],"delta":"175336139/352098000","law":"series/2020-12-31/kelly","p_fail":"311/1440","p_ge_v":"311/1440","p_gt_v":"1/160","q":"151/160","v_before_D":"10000"}},
+{"group":"both/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/pair_24"],"delta":"4174593937/5954304000","law":"separated/2017-03-31/kelly","p_fail":"151/720","p_ge_v":"151/720","p_gt_v":"0","q":"151/160","v_before_D":"10000"}},
+{"group":"both/2020-12-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/1/pair_13"],"delta":"3066829773/6172972000","law":"separated/2020-12-31/kelly","p_fail":"311/1440","p_ge_v":"311/1440","p_gt_v":"1/160","q":"151/160","v_before_D":"10000"}},
+{"group":"both/2020-12-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2020-12-31/1/pair_13"],"delta":"3066829773/6172972000","law":"separated/2020-12-31/kelly","p_fail":"311/1440","p_ge_v":"311/1440","p_gt_v":"1/160","q":"151/160","v_before_D":"10000"}},
+{"group":"series/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/base"],"delta":"8490879803/11962824000","law":"series/2017-03-31/kelly","p_fail":"9/800","p_ge_v":"9/800","p_gt_v":"9/4000","q":"3919/4000","v_before_D":"10000"}},
+{"group":"series/2017-03-31/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2017-03-31/1/pair_34"],"delta":"237563197/298847600","law":"series/2017-03-31/markowitz","p_fail":"4081/18000","p_ge_v":"4081/18000","p_gt_v":"9/1000","q":"3919/4000","v_before_D":"10000"}},
+{"group":"series/2017-03-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/base"],"delta":"8490879803/11962824000","law":"series/2017-03-31/kelly","p_fail":"9/800","p_ge_v":"9/800","p_gt_v":"9/4000","q":"3919/4000","v_before_D":"10000"}},
+{"group":"series/2017-03-31/kelly","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/pair_34"],"delta":"2258565227/2996244000","law":"series/2017-03-31/kelly","p_fail":"2027/9000","p_ge_v":"2027/9000","p_gt_v":"1/200","q":"991/1000","v_before_D":"10000"}},
+{"group":"series/2017-03-31/markowitz","slack":"0","violation":{"D":"1/100","at_v":["markowitz/2017-03-31/1/pair_34"],"delta":"237563197/298847600","law":"series/2017-03-31/markowitz","p_fail":"1009/4500","p_ge_v":"1009/4500","p_gt_v":"1/250","q":"991/1000","v_before_D":"10000"}},
+{"group":"series/2017-03-31/joint","slack":"0","violation":{"D":"1/100","at_v":["kelly/2017-03-31/1/pair_34"],"delta":"2258565227/2996244000","law":"series/2017-03-31/kelly","p_fail":"2027/9000","p_ge_v":"2027/9000","p_gt_v":"1/200","q":"991/1000","v_before_D":"10000"}}
+],
+"controls": [
+{"D":"0","at_v":["kelly/2018-04-30/0/base"],"delta":"0","law":"separated/2018-04-30/kelly","p_fail":"0","p_ge_v":"91/900","p_gt_v":"1/100","q":"9/50","v_before_D":"1906961671/250000"},
+{"D":"0","at_v":["kelly/2018-04-30/0/base"],"delta":"1/100","law":"separated/2018-04-30/kelly","p_fail":"0","p_ge_v":"91/900","p_gt_v":"1/100","q":"9/50","v_before_D":"1924010631/250000"},
+{"D":"0","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"0","law":"separated/2018-04-30/kelly","p_fail":"0","p_ge_v":"180001/18000000","p_gt_v":"0","q":"180001/1000000","v_before_D":"9342397781/1000000"},
+{"D":"0","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"1/100","law":"separated/2018-04-30/kelly","p_fail":"0","p_ge_v":"180001/18000000","p_gt_v":"0","q":"180001/1000000","v_before_D":"9409340021/1000000"},
+{"D":"0","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"0","law":"separated/2018-04-30/kelly","p_fail":"0","p_ge_v":"1/36","p_gt_v":"0","q":"1/2","v_before_D":"9342397781/1000000"},
+{"D":"0","at_v":["kelly/2018-04-30/0/pair_24"],"delta":"1/100","law":"separated/2018-04-30/kelly","p_fail":"0","p_ge_v":"1/36","p_gt_v":"0","q":"1/2","v_before_D":"9409340021/1000000"},
+{"D":"0","at_v":["markowitz/2018-04-30/0/base"],"delta":"0","law":"separated/2018-04-30/markowitz","p_fail":"0","p_ge_v":"91/900","p_gt_v":"1/100","q":"9/50","v_before_D":"752919909/125000"},
+{"D":"0","at_v":["markowitz/2018-04-30/0/base"],"delta":"1/100","law":"separated/2018-04-30/markowitz","p_fail":"0","p_ge_v":"91/900","p_gt_v":"1/100","q":"9/50","v_before_D":"758106679/125000"},
+{"D":"0","at_v":["markowitz/2018-04-30/0/pair_24"],"delta":"0","law":"separated/2018-04-30/markowitz","p_fail":"0","p_ge_v":"180001/18000000","p_gt_v":"0","q":"180001/1000000","v_before_D":"8002830383/1000000"},
+{"D":"0","at_v":["markowitz/2018-04-30/0/pair_24"],"delta":"1/100","law":"separated/2018-04-30/markowitz","p_fail":"0","p_ge_v":"180001/18000000","p_gt_v":"0","q":"180001/1000000","v_before_D":"8043447023/1000000"},
+{"D":"0","at_v":["markowitz/2018-04-30/0/pair_24"],"delta":"0","law":"separated/2018-04-30/markowitz","p_fail":"0","p_ge_v":"1/36","p_gt_v":"0","q":"1/2","v_before_D":"8002830383/1000000"},
+{"D":"0","at_v":["markowitz/2018-04-30/0/pair_24"],"delta":"1/100","law":"separated/2018-04-30/markowitz","p_fail":"0","p_ge_v":"1/36","p_gt_v":"0","q":"1/2","v_before_D":"8043447023/1000000"}
+],
+"curves": [
+[["2269676683/3196368000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/base"]],
+[["1588098479/5083636000","markowitz/2017-03-31/0/base"],["1","markowitz/2017-03-31/1/base"]],
+[["30124779/35517950","kelly/2018-04-30/0/base"],["1","kelly/2018-04-30/1/base"]],
+[["2684403413/8179872000","markowitz/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/base"]],
+[["1530062361/2561300000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/base"]],
+[["1","markowitz/2020-12-31/0/base"]],
+[["-44067697/78822000","markowitz/2017-03-31/0/base"],["2269676683/3196368000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/base"]],
+[["-401121853/667542000","markowitz/2018-04-30/0/base"],["57185211/73462720","kelly/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/base"]],
+[["-624141663/1573780000","markowitz/2020-12-31/0/base"],["1530062361/2561300000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/base"]],
+[["4407218497/6039576000","kelly/2018-04-30/0/base"],["1","kelly/2020-12-31/1/base"]],
+[["-447834603/541595200","markowitz/2020-12-31/0/base"],["2684403413/8179872000","markowitz/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/base"]],
+[["-447834603/541595200","markowitz/2020-12-31/0/base"],["-401121853/667542000","markowitz/2018-04-30/0/base"],["4407218497/6039576000","kelly/2018-04-30/0/base"],["1","kelly/2020-12-31/1/base"]],
+[["595903589/710359000","kelly/2018-04-30/0/base"],["5470976927/5745552000","kelly/2018-04-30/1/pair_12"],["1104742571/1149110400","kelly/2018-04-30/0/pair_34"],["1","kelly/2018-04-30/1/base"]],
+[["595903589/710359000","kelly/2018-04-30/0/base"],["1","kelly/2018-04-30/1/pair_12"]],
+[["39903259/74128000","kelly/2020-12-31/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_24"],["1","kelly/2020-12-31/1/pair_13"]],
+[["-624141663/1573780000","markowitz/2020-12-31/0/base"],["39903259/74128000","kelly/2020-12-31/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_24"],["1","kelly/2020-12-31/1/pair_13"]],
+[["4060515387/5957680000","kelly/2018-04-30/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_24"],["1","kelly/2020-12-31/1/pair_13"]],
+[["-447834603/541595200","markowitz/2020-12-31/0/base"],["-401121853/667542000","markowitz/2018-04-30/0/base"],["4060515387/5957680000","kelly/2018-04-30/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_24"],["1","kelly/2020-12-31/1/pair_13"]],
+[["4695086527/5629200000","kelly/2018-04-30/0/base"],["2699417371/2845940000","kelly/2018-04-30/1/pair_34"],["5470976927/5745552000","kelly/2018-04-30/0/pair_34"],["1","kelly/2018-04-30/1/pair_12"]],
+[["1150352039/4089936000","markowitz/2018-04-30/0/base"],["833677351/2057504000","markowitz/2018-04-30/1/pair_34"],["3718408739/8230016000","markowitz/2018-04-30/0/pair_34"],["1","markowitz/2018-04-30/1/base"]],
+[["1","markowitz/2020-12-31/1/pair_12"]],
+[["2311130513/2814600000","kelly/2018-04-30/0/base"],["1","kelly/2018-04-30/1/pair_13"]],
+[["37520717/127810500","markowitz/2018-04-30/0/base"],["4380796999/8267624000","markowitz/2018-04-30/1/pair_13"],["1165968631/2066906000","markowitz/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/base"]],
+[["-599442859/1559596000","markowitz/2020-12-31/1/pair_12"],["1530062361/2561300000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/base"]],
+[["-2140377799/2651240000","markowitz/2020-12-31/1/pair_12"],["1150352039/4089936000","markowitz/2018-04-30/0/base"],["833677351/2057504000","markowitz/2018-04-30/1/pair_34"],["3718408739/8230016000","markowitz/2018-04-30/0/pair_34"],["1","markowitz/2018-04-30/1/base"]],
+[["-2140377799/2651240000","markowitz/2020-12-31/1/pair_12"],["-401121853/667542000","markowitz/2018-04-30/0/base"],["4407218497/6039576000","kelly/2018-04-30/0/base"],["1","kelly/2020-12-31/1/base"]],
+[["-447834603/541595200","markowitz/2020-12-31/0/base"],["37520717/127810500","markowitz/2018-04-30/0/base"],["4380796999/8267624000","markowitz/2018-04-30/1/pair_13"],["1165968631/2066906000","markowitz/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/base"]],
+[["1150352039/4089936000","markowitz/2018-04-30/0/base"],["833677351/2057504000","markowitz/2018-04-30/1/pair_34"],["1717665607/4115008000","markowitz/2018-04-30/0/pair_34"],["4380796999/8267624000","markowitz/2018-04-30/1/pair_13"],["1165968631/2066906000","markowitz/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/base"]],
+[["-599442859/1559596000","markowitz/2020-12-31/1/pair_12"],["39903259/74128000","kelly/2020-12-31/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_24"],["1","kelly/2020-12-31/1/pair_13"]],
+[["-2140377799/2651240000","markowitz/2020-12-31/1/pair_12"],["1150352039/4089936000","markowitz/2018-04-30/0/base"],["833677351/2057504000","markowitz/2018-04-30/1/pair_34"],["1717665607/4115008000","markowitz/2018-04-30/0/pair_34"],["4380796999/8267624000","markowitz/2018-04-30/1/pair_13"],["1165968631/2066906000","markowitz/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/base"]],
+[["-2140377799/2651240000","markowitz/2020-12-31/1/pair_12"],["-401121853/667542000","markowitz/2018-04-30/0/base"],["4060515387/5957680000","kelly/2018-04-30/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_24"],["1","kelly/2020-12-31/1/pair_13"]],
+[["4695086527/5629200000","kelly/2018-04-30/0/base"],["1","kelly/2018-04-30/1/pair_34"]],
+[["1150352039/4089936000","markowitz/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["2592853913/4938968000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["4397661437/6338520000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/pair_24"]],
+[["24387279/79139000","markowitz/2017-03-31/0/base"],["1","markowitz/2017-03-31/1/pair_24"]],
+[["37520717/127810500","markowitz/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/pair_13"]],
+[["37144807/70913600","kelly/2020-12-31/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_24"]],
+[["-401121853/667542000","markowitz/2018-04-30/0/base"],["390519149/550970400","kelly/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["-599442859/1559596000","markowitz/2020-12-31/1/pair_12"],["2592853913/4938968000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-44067697/78822000","markowitz/2017-03-31/0/base"],["4397661437/6338520000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/pair_24"]],
+[["-401121853/667542000","markowitz/2018-04-30/0/base"],["13352711/18365680","kelly/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/pair_13"]],
+[["-624141663/1573780000","markowitz/2020-12-31/0/base"],["37144807/70913600","kelly/2020-12-31/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_24"]],
+[["492493461/731993000","kelly/2018-04-30/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-2140377799/2651240000","markowitz/2020-12-31/1/pair_12"],["1150352039/4089936000","markowitz/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["-2140377799/2651240000","markowitz/2020-12-31/1/pair_12"],["-401121853/667542000","markowitz/2018-04-30/0/base"],["492493461/731993000","kelly/2018-04-30/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["125383541/184212000","kelly/2018-04-30/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_24"]],
+[["-447834603/541595200","markowitz/2020-12-31/0/base"],["37520717/127810500","markowitz/2018-04-30/0/base"],["1","markowitz/2018-04-30/1/pair_13"]],
+[["-447834603/541595200","markowitz/2020-12-31/0/base"],["-401121853/667542000","markowitz/2018-04-30/0/base"],["125383541/184212000","kelly/2018-04-30/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_24"]],
+[["37144807/70913600","kelly/2020-12-31/0/base"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-599442859/1559596000","markowitz/2020-12-31/1/pair_12"],["37144807/70913600","kelly/2020-12-31/0/base"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["8231973/218153000","kelly/2020-12-31/0/pair_12"],["129348131/1736228000","kelly/2020-12-31/0/pair_34"],["2592853913/4938968000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-1295305957/2255576000","markowitz/2020-12-31/1/pair_12"],["8231973/218153000","kelly/2020-12-31/0/pair_12"],["129348131/1736228000","kelly/2020-12-31/0/pair_34"],["2592853913/4938968000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["8231973/218153000","kelly/2020-12-31/0/pair_12"],["129348131/1736228000","kelly/2020-12-31/0/pair_34"],["37144807/70913600","kelly/2020-12-31/0/base"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-1295305957/2255576000","markowitz/2020-12-31/1/pair_12"],["8231973/218153000","kelly/2020-12-31/0/pair_12"],["129348131/1736228000","kelly/2020-12-31/0/pair_34"],["37144807/70913600","kelly/2020-12-31/0/base"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-242709713/441403200","kelly/2017-03-31/0/pair_34"],["2269676683/3196368000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/base"]],
+[["2699417371/2845940000","kelly/2018-04-30/0/pair_34"],["1","kelly/2018-04-30/1/pair_34"]],
+[["833677351/2057504000","markowitz/2018-04-30/0/pair_34"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["8231973/218153000","kelly/2020-12-31/0/pair_34"],["96420239/863616000","kelly/2020-12-31/0/pair_12"],["2592853913/4938968000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["1","markowitz/2020-12-31/0/pair_12"]],
+[["-720509233/2732496000","kelly/2017-03-31/0/pair_24"],["4397661437/6338520000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/pair_24"]],
+[["1","kelly/2018-04-30/0/pair_24"]],
+[["4380796999/8267624000","markowitz/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/pair_13"]],
+[["261820709/1088516000","kelly/2020-12-31/0/pair_24"],["37144807/70913600","kelly/2020-12-31/0/base"],["299009157/431320000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_24"]],
+[["1","markowitz/2020-12-31/0/pair_13"]],
+[["-901700891/1576440000","markowitz/2017-03-31/0/base"],["-242709713/441403200","kelly/2017-03-31/0/pair_34"],["2269676683/3196368000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/base"]],
+[["-1274230301/2657632000","markowitz/2018-04-30/0/pair_34"],["921787941/1114476800","kelly/2018-04-30/0/pair_34"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["-158407851/940888000","markowitz/2020-12-31/0/pair_12"],["8231973/218153000","kelly/2020-12-31/0/pair_34"],["96420239/863616000","kelly/2020-12-31/0/pair_12"],["2592853913/4938968000","kelly/2020-12-31/0/base"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-223261233/438760000","markowitz/2018-04-30/0/pair_24"],["1","kelly/2018-04-30/0/pair_24"]],
+[["-28002277/38950000","kelly/2020-12-31/0/pair_34"],["4643695903/5918624000","kelly/2018-04-30/0/pair_34"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-49656949/132891600","markowitz/2020-12-31/0/pair_12"],["833677351/2057504000","markowitz/2018-04-30/0/pair_34"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["-2267369281/5315464000","markowitz/2020-12-31/0/pair_12"],["4643695903/5918624000","kelly/2018-04-30/0/pair_34"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-503590509/827932000","kelly/2020-12-31/0/pair_24"],["1443766621/1520760000","kelly/2018-04-30/0/pair_24"],["1","kelly/2020-12-31/1/pair_24"]],
+[["-48199617/48512000","kelly/2020-12-31/0/pair_24"],["-223261233/438760000","markowitz/2018-04-30/0/pair_24"],["1443766621/1520760000","kelly/2018-04-30/0/pair_24"],["1","kelly/2020-12-31/1/pair_24"]],
+[["4280175189/8267624000","markowitz/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["-223261233/438760000","markowitz/2018-04-30/0/pair_24"],["5619742587/5635064000","kelly/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["261820709/1088516000","kelly/2020-12-31/0/pair_24"],["37144807/70913600","kelly/2020-12-31/0/base"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-1263810127/1941056000","markowitz/2020-12-31/0/pair_12"],["261820709/1088516000","kelly/2020-12-31/0/pair_24"],["37144807/70913600","kelly/2020-12-31/0/base"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-503590509/827932000","kelly/2020-12-31/0/pair_24"],["1130899757/1196260800","kelly/2018-04-30/0/pair_24"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-387720953/524044800","markowitz/2020-12-31/0/pair_12"],["4280175189/8267624000","markowitz/2018-04-30/0/pair_24"],["1","markowitz/2018-04-30/1/pair_34"]],
+[["-387720953/524044800","markowitz/2020-12-31/0/pair_12"],["-223261233/438760000","markowitz/2018-04-30/0/pair_24"],["1130899757/1196260800","kelly/2018-04-30/0/pair_24"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-400142617/1156056000","kelly/2017-03-31/0/pair_34"],["275072669/419176000","kelly/2017-03-31/0/pair_12"],["1","kelly/2017-03-31/1/base"]],
+[["2994245251/10167272000","markowitz/2017-03-31/0/pair_12"],["1","markowitz/2017-03-31/1/base"]],
+[["8231973/218153000","kelly/2020-12-31/0/pair_34"],["2785694391/6666200000","kelly/2020-12-31/0/pair_12"],["1","kelly/2020-12-31/1/pair_12"]],
+[["211303/7882200","kelly/2017-03-31/0/pair_24"],["900270781/1558356000","kelly/2017-03-31/0/pair_13"],["1","kelly/2017-03-31/1/pair_24"]],
+[["3083634903/10129792000","markowitz/2017-03-31/0/pair_24"],["1","markowitz/2017-03-31/1/pair_24"]],
+[["650099807/2195024000","kelly/2020-12-31/0/pair_24"],["2161495677/4573400000","kelly/2020-12-31/0/pair_13"],["299009157/431320000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_24"]],
+[["-541826299/788220000","markowitz/2017-03-31/0/pair_12"],["-400142617/1156056000","kelly/2017-03-31/0/pair_34"],["275072669/419176000","kelly/2017-03-31/0/pair_12"],["1","kelly/2017-03-31/1/base"]],
+[["-158407851/940888000","markowitz/2020-12-31/0/pair_12"],["8231973/218153000","kelly/2020-12-31/0/pair_34"],["2785694391/6666200000","kelly/2020-12-31/0/pair_12"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-153622951/1418796000","kelly/2017-03-31/0/pair_24"],["664066351/1038904000","kelly/2017-03-31/0/pair_12"],["1","kelly/2017-03-31/1/pair_24"]],
+[["650099807/2195024000","kelly/2020-12-31/0/pair_24"],["2161495677/4573400000","kelly/2020-12-31/0/pair_13"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-1263810127/1941056000","markowitz/2020-12-31/0/pair_12"],["650099807/2195024000","kelly/2020-12-31/0/pair_24"],["2161495677/4573400000","kelly/2020-12-31/0/pair_13"],["89220729/164792000","kelly/2020-12-31/1/pair_13"],["1","kelly/2020-12-31/1/pair_12"]],
+[["-400142617/1156056000","kelly/2017-03-31/0/pair_34"],["275072669/419176000","kelly/2017-03-31/0/pair_12"],["2269676683/3196368000","kelly/2017-03-31/1/base"],["5082734471/6414888000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/pair_34"]],
+[["2994245251/10167272000","markowitz/2017-03-31/0/pair_12"],["1588098479/5083636000","markowitz/2017-03-31/1/base"],["3435751987/10167272000","markowitz/2017-03-31/0/base"],["1","markowitz/2017-03-31/1/pair_34"]],
+[["-541826299/788220000","markowitz/2017-03-31/0/pair_12"],["-400142617/1156056000","kelly/2017-03-31/0/pair_34"],["275072669/419176000","kelly/2017-03-31/0/pair_12"],["2269676683/3196368000","kelly/2017-03-31/1/base"],["5082734471/6414888000","kelly/2017-03-31/0/base"],["1","kelly/2017-03-31/1/pair_34"]],
+[["-400142617/1156056000","kelly/2017-03-31/0/pair_34"],["77824519/105163200","kelly/2017-03-31/0/pair_12"],["1","kelly/2017-03-31/1/pair_34"]],
+[["81345007/254181800","markowitz/2017-03-31/0/pair_12"],["1","markowitz/2017-03-31/1/pair_34"]],
+[["-541826299/788220000","markowitz/2017-03-31/0/pair_12"],["-400142617/1156056000","kelly/2017-03-31/0/pair_34"],["77824519/105163200","kelly/2017-03-31/0/pair_12"],["1","kelly/2017-03-31/1/pair_34"]]
+],
+"jumps": [
+{"at":"left","q":"1/50","where":{"both/2018-04-30/kelly":[["595903589/710359000","1104742571/1149110400","()"]],"series/2018-04-30/kelly":[["595903589/710359000","1104742571/1149110400","()"]]}},
+{"at":"left","q":"9/400","where":{"both/2018-04-30/kelly":[["5470976927/5745552000","1","(]"]],"both/2020-12-31/joint":[["39903259/74128000","1","(]"]],"both/2020-12-31/kelly":[["39903259/74128000","1","(]"]],"both/all/joint":[["4060515387/5957680000","1","(]"]],"both/all/kelly":[["4060515387/5957680000","1","(]"]],"separated/2020-12-31/joint":[["39903259/74128000","1","(]"]],"separated/2020-12-31/kelly":[["39903259/74128000","1","(]"]],"separated/all/joint":[["4060515387/5957680000","1","(]"]],"separated/all/kelly":[["4060515387/5957680000","1","(]"]],"series/2018-04-30/kelly":[["5470976927/5745552000","1","(]"]]}},
+{"at":"left","q":"9/250","where":{"both/2018-04-30/kelly":[["2311130513/2814600000","1","(]"]],"both/2018-04-30/markowitz":[["1150352039/4089936000","1165968631/2066906000","()"]],"both/2020-12-31/joint":[["-1","-599442859/1559596000","[)"]],"both/2020-12-31/markowitz":[["-1","1","[]"]],"both/all/joint":[["-1","-2140377799/2651240000","[)"]],"both/all/markowitz":[["-1","-2140377799/2651240000","[)"],["1150352039/4089936000","1165968631/2066906000","()"]],"separated/2018-04-30/kelly":[["2311130513/2814600000","1","(]"]],"separated/2018-04-30/markowitz":[["37520717/127810500","1165968631/2066906000","()"]],"separated/all/markowitz":[["37520717/127810500","1165968631/2066906000","()"]],"series/2018-04-30/kelly":[["4695086527/5629200000","5470976927/5745552000","()"]],"series/2018-04-30/markowitz":[["1150352039/4089936000","3718408739/8230016000","()"]],"series/2020-12-31/joint":[["-1","-599442859/1559596000","[)"]],"series/2020-12-31/markowitz":[["-1","1","[]"]],"series/all/joint":[["-1","-2140377799/2651240000","[)"]],"series/all/markowitz":[["-1","-2140377799/2651240000","[)"],["1150352039/4089936000","3718408739/8230016000","()"]]}},
+{"at":"left","q":"9/200","where":{"both/2017-03-31/joint":[["4397661437/6338520000","1","(]"]],"both/2017-03-31/kelly":[["4397661437/6338520000","1","(]"]],"both/2017-03-31/markowitz":[["24387279/79139000","1","(]"]],"both/2018-04-30/joint":[["390519149/550970400","1","(]"]],"both/2018-04-30/markowitz":[["833677351/2057504000","1","(]"]],"both/2020-12-31/joint":[["37144807/70913600","1","(]"]],"both/2020-12-31/kelly":[["37144807/70913600","1","(]"]],"both/all/joint":[["492493461/731993000","1","(]"]],"both/all/kelly":[["492493461/731993000","1","(]"]],"both/all/markowitz":[["833677351/2057504000","1","(]"]],"separated/2017-03-31/joint":[["4397661437/6338520000","1","(]"]],"separated/2017-03-31/kelly":[["4397661437/6338520000","1","(]"]],"separated/2017-03-31/markowitz":[["24387279/79139000","1","(]"]],"separated/2018-04-30/joint":[["13352711/18365680","1","(]"]],"separated/2018-04-30/markowitz":[["4380796999/8267624000","1","(]"]],"separated/2020-12-31/joint":[["37144807/70913600","299009157/431320000","()"],["299009157/431320000","1","(]"]],"separated/2020-12-31/kelly":[["37144807/70913600","299009157/431320000","()"],["299009157/431320000","1","(]"]],"separated/all/joint":[["125383541/184212000","299009157/431320000","()"],["299009157/431320000","1","(]"]],"separated/all/kelly":[["125383541/184212000","299009157/431320000","()"],["299009157/431320000","1","(]"]],"separated/all/markowitz":[["4380796999/8267624000","1","(]"]],"series/2018-04-30/joint":[["390519149/550970400","1","(]"]],"series/2018-04-30/kelly":[["2699417371/2845940000","1","(]"]],"series/2018-04-30/markowitz":[["833677351/2057504000","1","(]"]],"series/2020-12-31/joint":[["2592853913/4938968000","1","(]"]],"series/2020-12-31/kelly":[["2592853913/4938968000","1","(]"]],"series/all/joint":[["492493461/731993000","1","(]"]],"series/all/kelly":[["492493461/731993000","1","(]"]],"series/all/markowitz":[["833677351/2057504000","1","(]"]]}},
+{"at":"left","q":"9/100","where":{"both/2020-12-31/joint":[["-1295305957/2255576000","129348131/1736228000","()"]],"both/2020-12-31/kelly":[["-1","129348131/1736228000","[)"]],"series/2020-12-31/joint":[["-1295305957/2255576000","129348131/1736228000","()"]],"series/2020-12-31/kelly":[["-1","129348131/1736228000","[)"]]}},
+{"at":"left","q":"9/50","where":{"both/2017-03-31/joint":[["-1","-720509233/2732496000","[)"]],"both/2017-03-31/kelly":[["-1","-720509233/2732496000","[)"]],"both/2018-04-30/joint":[["-1","5619742587/5635064000","[)"]],"both/2018-04-30/kelly":[["-1","1","[]"]],"both/2018-04-30/markowitz":[["-1","4280175189/8267624000","[)"]],"both/2020-12-31/joint":[["-1","261820709/1088516000","[)"]],"both/2020-12-31/kelly":[["-1","261820709/1088516000","[)"]],"both/2020-12-31/markowitz":[["-1","1","[]"]],"both/all/joint":[["-1","1130899757/1196260800","[)"]],"both/all/kelly":[["-1","1130899757/1196260800","[)"]],"both/all/markowitz":[["-1","4280175189/8267624000","[)"]],"separated/2017-03-31/joint":[["-1","-720509233/2732496000","[)"]],"separated/2017-03-31/kelly":[["-1","-720509233/2732496000","[)"]],"separated/2018-04-30/joint":[["-1","1","[]"]],"separated/2018-04-30/kelly":[["-1","1","[]"]],"separated/2018-04-30/markowitz":[["-1","4380796999/8267624000","[)"]],"separated/2020-12-31/joint":[["-1","261820709/1088516000","[)"]],"separated/2020-12-31/kelly":[["-1","261820709/1088516000","[)"]],"separated/2020-12-31/markowitz":[["-1","1","[]"]],"separated/all/joint":[["-1","1443766621/1520760000","[)"]],"separated/all/kelly":[["-1","1443766621/1520760000","[)"]],"separated/all/markowitz":[["-1","4380796999/8267624000","[)"]],"series/2017-03-31/joint":[["-901700891/1576440000","-242709713/441403200","()"]],"series/2017-03-31/kelly":[["-1","-242709713/441403200","[)"]],"series/2018-04-30/joint":[["-1","921787941/1114476800","[)"]],"series/2018-04-30/kelly":[["-1","2699417371/2845940000","[)"]],"series/2018-04-30/markowitz":[["-1","833677351/2057504000","[)"]],"series/2020-12-31/joint":[["-1","8231973/218153000","[)"],["8231973/218153000","96420239/863616000","()"]],"series/2020-12-31/kelly":[["-1","8231973/218153000","[)"],["8231973/218153000","96420239/863616000","()"]],"series/2020-12-31/markowitz":[["-1","1","[]"]],"series/all/joint":[["-1","4643695903/5918624000","[)"]],"series/all/kelly":[["-1","4643695903/5918624000","[)"]],"series/all/markowitz":[["-1","833677351/2057504000","[)"]]}},
+{"at":"right","q":"91/100","where":{"both/2017-03-31/joint":[["-720509233/2732496000","4397661437/6338520000","()"]],"both/2017-03-31/kelly":[["-720509233/2732496000","4397661437/6338520000","()"]],"both/2017-03-31/markowitz":[["-1","24387279/79139000","[)"]],"both/2020-12-31/joint":[["261820709/1088516000","37144807/70913600","()"]],"both/2020-12-31/kelly":[["261820709/1088516000","37144807/70913600","()"]],"separated/2017-03-31/joint":[["-720509233/2732496000","4397661437/6338520000","()"]],"separated/2017-03-31/kelly":[["-720509233/2732496000","4397661437/6338520000","()"]],"separated/2017-03-31/markowitz":[["-1","24387279/79139000","[)"]],"separated/2020-12-31/joint":[["261820709/1088516000","37144807/70913600","()"]],"separated/2020-12-31/kelly":[["261820709/1088516000","37144807/70913600","()"]],"series/2017-03-31/joint":[["-1","-901700891/1576440000","[)"],["-242709713/441403200","2269676683/3196368000","()"]],"series/2017-03-31/kelly":[["-242709713/441403200","2269676683/3196368000","()"]],"series/2017-03-31/markowitz":[["-1","1588098479/5083636000","[)"]],"series/2020-12-31/joint":[["96420239/863616000","2592853913/4938968000","()"]],"series/2020-12-31/kelly":[["96420239/863616000","2592853913/4938968000","()"]]}},
+{"at":"right","q":"391/400","where":{"series/2017-03-31/joint":[["2269676683/3196368000","1","(]"]],"series/2017-03-31/kelly":[["2269676683/3196368000","1","(]"]],"series/2017-03-31/markowitz":[["1588098479/5083636000","1","(]"]]}},
+{"at":"right","q":"491/500","where":{"series/2017-03-31/joint":[["275072669/419176000","5082734471/6414888000","()"]],"series/2017-03-31/kelly":[["275072669/419176000","5082734471/6414888000","()"]],"series/2017-03-31/markowitz":[["2994245251/10167272000","3435751987/10167272000","()"]]}}
+],
+"robust": {
+  "both/2017-03-31/joint": 60,
+  "both/2017-03-31/kelly": 60,
+  "both/2017-03-31/markowitz": 35,
+  "both/2018-04-30/joint": 75,
+  "both/2018-04-30/kelly": 61,
+  "both/2018-04-30/markowitz": 74,
+  "both/2020-12-31/joint": 77,
+  "both/2020-12-31/kelly": 76,
+  "both/2020-12-31/markowitz": 59,
+  "both/all/joint": 80,
+  "both/all/kelly": 78,
+  "both/all/markowitz": 79,
+  "separated/2017-03-31/joint": 60,
+  "separated/2017-03-31/kelly": 60,
+  "separated/2017-03-31/markowitz": 35,
+  "separated/2018-04-30/joint": 68,
+  "separated/2018-04-30/kelly": 61,
+  "separated/2018-04-30/markowitz": 62,
+  "separated/2020-12-31/joint": 63,
+  "separated/2020-12-31/kelly": 63,
+  "separated/2020-12-31/markowitz": 64,
+  "separated/all/joint": 73,
+  "separated/all/kelly": 72,
+  "separated/all/markowitz": 62,
+  "series/2017-03-31/joint": 65,
+  "series/2017-03-31/kelly": 55,
+  "series/2017-03-31/markowitz": 1,
+  "series/2018-04-30/joint": 66,
+  "series/2018-04-30/kelly": 56,
+  "series/2018-04-30/markowitz": 57,
+  "series/2020-12-31/joint": 67,
+  "series/2020-12-31/kelly": 58,
+  "series/2020-12-31/markowitz": 59,
+  "series/all/joint": 71,
+  "series/all/kelly": 69,
+  "series/all/markowitz": 70
+},
+"rows": {
+  "kelly/2017-03-31/0/base": [
+    "6048473563/1000000",
+    "696261/125"
+  ],
+  "kelly/2017-03-31/0/pair_12": [
+    "704401279/125000",
+    "709398/125"
+  ],
+  "kelly/2017-03-31/0/pair_13": [
+    "21007581/4000",
+    "709398/125"
+  ],
+  "kelly/2017-03-31/0/pair_24": [
+    "532796433/100000",
+    "354699/125"
+  ],
+  "kelly/2017-03-31/0/pair_34": [
+    "2417462499/500000",
+    "420384/125"
+  ],
+  "kelly/2017-03-31/1/base": [
+    "1509120197/1000000",
+    "1495353/125"
+  ],
+  "kelly/2017-03-31/1/pair_12": [
+    "10404587/12500",
+    "1503908/125"
+  ],
+  "kelly/2017-03-31/1/pair_13": [
+    "793144771/1000000",
+    "1508593/125"
+  ],
+  "kelly/2017-03-31/1/pair_24": [
+    "825406063/500000",
+    "1488576/125"
+  ],
+  "kelly/2017-03-31/1/pair_34": [
+    "241434773/250000",
+    "1498122/125"
+  ],
+  "kelly/2017-03-31/2/base": [
+    "-56159359/125000",
+    "1518457/125"
+  ],
+  "kelly/2017-03-31/2/pair_12": [
+    "-1093437291/1000000",
+    "1521629/125"
+  ],
+  "kelly/2017-03-31/2/pair_13": [
+    "-624573623/500000",
+    "1521629/125"
+  ],
+  "kelly/2017-03-31/2/pair_24": [
+    "-73201583/500000",
+    "1518457/125"
+  ],
+  "kelly/2017-03-31/2/pair_34": [
+    "-232222761/250000",
+    "1521629/125"
+  ],
+  "kelly/2018-04-30/0/base": [
+    "1906961671/250000",
+    "852448/125"
+  ],
+  "kelly/2018-04-30/0/pair_12": [
+    "6319250299/1000000",
+    "863417/125"
+  ],
+  "kelly/2018-04-30/0/pair_13": [
+    "3547116869/500000",
+    "857149/125"
+  ],
+  "kelly/2018-04-30/0/pair_24": [
+    "9342397781/1000000",
+    "836778/125"
+  ],
+  "kelly/2018-04-30/0/pair_34": [
+    "8331594899/1000000",
+    "844613/125"
+  ],
+  "kelly/2018-04-30/1/base": [
+    "701970511/250000",
+    "1562807/125"
+  ],
+  "kelly/2018-04-30/1/pair_12": [
+    "715154493/250000",
+    "1562807/125"
+  ],
+  "kelly/2018-04-30/1/pair_13": [
+    "1502792829/500000",
+    "1556098/125"
+  ],
+  "kelly/2018-04-30/1/pair_24": [
+    "120639939/50000",
+    "1562807/125"
+  ],
+  "kelly/2018-04-30/1/pair_34": [
+    "2932760157/1000000",
+    "1556098/125"
+  ],
+  "kelly/2018-04-30/2/base": [
+    "518418313/500000",
+    "1441476/125"
+  ],
+  "kelly/2018-04-30/2/pair_12": [
+    "527007957/500000",
+    "1441476/125"
+  ],
+  "kelly/2018-04-30/2/pair_13": [
+    "1113982839/1000000",
+    "1441476/125"
+  ],
+  "kelly/2018-04-30/2/pair_24": [
+    "236966237/250000",
+    "1441476/125"
+  ],
+  "kelly/2018-04-30/2/pair_34": [
+    "68825823/62500",
+    "1441476/125"
+  ],
+  "kelly/2020-12-31/0/base": [
+    "6280752909/1000000",
+    "193414/25"
+  ],
+  "kelly/2020-12-31/0/pair_12": [
+    "6473593387/1000000",
+    "751166/125"
+  ],
+  "kelly/2020-12-31/0/pair_13": [
+    "6027836131/1000000",
+    "971568/125"
+  ],
+  "kelly/2020-12-31/0/pair_24": [
+    "1465607149/200000",
+    "422812/125"
+  ],
+  "kelly/2020-12-31/0/pair_34": [
+    "6539449171/1000000",
+    "533013/125"
+  ],
+  "kelly/2020-12-31/1/base": [
+    "3220628187/1000000",
+    "321479/25"
+  ],
+  "kelly/2020-12-31/1/pair_12": [
+    "921974749/250000",
+    "1584441/125"
+  ],
+  "kelly/2020-12-31/1/pair_13": [
+    "1933170227/500000",
+    "1543243/125"
+  ],
+  "kelly/2020-12-31/1/pair_24": [
+    "3567331297/1000000",
+    "1597158/125"
+  ],
+  "kelly/2020-12-31/1/pair_34": [
+    "382682877/125000",
+    "1578789/125"
+  ],
+  "kelly/2020-12-31/2/base": [
+    "86748339/40000",
+    "1613602/125"
+  ],
+  "kelly/2020-12-31/2/pair_12": [
+    "350817513/125000",
+    "1577218/125"
+  ],
+  "kelly/2020-12-31/2/pair_13": [
+    "1414626631/500000",
+    "1577218/125"
+  ],
+  "kelly/2020-12-31/2/pair_24": [
+    "2586535739/1000000",
+    "1607694/125"
+  ],
+  "kelly/2020-12-31/2/pair_34": [
+    "1975281389/1000000",
+    "1613602/125"
+  ],
+  "markowitz/2017-03-31/0/base": [
+    "3933224107/1000000",
+    "223329/125"
+  ],
+  "markowitz/2017-03-31/0/pair_12": [
+    "9378181/2500",
+    "223329/125"
+  ],
+  "markowitz/2017-03-31/0/pair_13": [
+    "3379828249/1000000",
+    "223329/125"
+  ],
+  "markowitz/2017-03-31/0/pair_24": [
+    "1947643649/500000",
+    "223329/125"
+  ],
+  "markowitz/2017-03-31/0/pair_34": [
+    "680052339/200000",
+    "223329/125"
+  ],
+  "markowitz/2017-03-31/1/base": [
+    "757027149/1000000",
+    "1494238/125"
+  ],
+  "markowitz/2017-03-31/1/pair_12": [
+    "385334809/1000000",
+    "1494238/125"
+  ],
+  "markowitz/2017-03-31/1/pair_13": [
+    "193845341/500000",
+    "1494238/125"
+  ],
+  "markowitz/2017-03-31/1/pair_24": [
+    "162330479/200000",
+    "1489553/125"
+  ],
+  "markowitz/2017-03-31/1/pair_34": [
+    "12436803/25000",
+    "1494238/125"
+  ],
+  "markowitz/2017-03-31/2/base": [
+    "-1604436329/1000000",
+    "1474757/125"
+  ],
+  "markowitz/2017-03-31/2/pair_12": [
+    "-1686273793/1000000",
+    "1474757/125"
+  ],
+  "markowitz/2017-03-31/2/pair_13": [
+    "-995102523/500000",
+    "1474757/125"
+  ],
+  "markowitz/2017-03-31/2/pair_24": [
+    "-1393706441/1000000",
+    "1447664/125"
+  ],
+  "markowitz/2017-03-31/2/pair_34": [
+    "-2035337321/1000000",
+    "1474757/125"
+  ],
+  "markowitz/2018-04-30/0/base": [
+    "752919909/125000",
+    "518677/125"
+  ],
+  "markowitz/2018-04-30/0/pair_12": [
+    "1069071907/200000",
+    "521811/125"
+  ],
+  "markowitz/2018-04-30/0/pair_13": [
+    "5781283079/1000000",
+    "520244/125"
+  ],
+  "markowitz/2018-04-30/0/pair_24": [
+    "8002830383/1000000",
+    "507708/125"
+  ],
+  "markowitz/2018-04-30/0/pair_34": [
+    "3528682299/500000",
+    "512409/125"
+  ],
+  "markowitz/2018-04-30/1/base": [
+    "3338955859/1000000",
+    "1541161/125"
+  ],
+  "markowitz/2018-04-30/1/pair_12": [
+    "3286415197/1000000",
+    "1541161/125"
+  ],
+  "markowitz/2018-04-30/1/pair_13": [
+    "452754173/125000",
+    "1541161/125"
+  ],
+  "markowitz/2018-04-30/1/pair_24": [
+    "2679712767/1000000",
+    "1556557/125"
+  ],
+  "markowitz/2018-04-30/1/pair_34": [
+    "1861327597/500000",
+    "1541161/125"
+  ],
+  "markowitz/2018-04-30/2/base": [
+    "143671119/125000",
+    "1408238/125"
+  ],
+  "markowitz/2018-04-30/2/pair_12": [
+    "282909481/250000",
+    "1408238/125"
+  ],
+  "markowitz/2018-04-30/2/pair_13": [
+    "1558691787/1000000",
+    "1399884/125"
+  ],
+  "markowitz/2018-04-30/2/pair_24": [
+    "446799573/500000",
+    "1408238/125"
+  ],
+  "markowitz/2018-04-30/2/pair_34": [
+    "983384903/500000",
+    "1397087/125"
+  ],
+  "markowitz/2020-12-31/0/base": [
+    "3784186257/1000000",
+    "36036/25"
+  ],
+  "markowitz/2020-12-31/0/pair_12": [
+    "3032112809/500000",
+    "36036/25"
+  ],
+  "markowitz/2020-12-31/0/pair_13": [
+    "2481577989/500000",
+    "36036/25"
+  ],
+  "markowitz/2020-12-31/0/pair_24": [
+    "3784186257/1000000",
+    "36036/25"
+  ],
+  "markowitz/2020-12-31/0/pair_34": [
+    "3784186257/1000000",
+    "36036/25"
+  ],
+  "markowitz/2020-12-31/1/base": [
+    "1959229391/1000000",
+    "187272/125"
+  ],
+  "markowitz/2020-12-31/1/pair_12": [
+    "3882981473/1000000",
+    "187272/125"
+  ],
+  "markowitz/2020-12-31/1/pair_13": [
+    "3013746279/1000000",
+    "187272/125"
+  ],
+  "markowitz/2020-12-31/1/pair_24": [
+    "2117521889/1000000",
+    "187272/125"
+  ],
+  "markowitz/2020-12-31/1/pair_34": [
+    "1959229391/1000000",
+    "187272/125"
+  ],
+  "markowitz/2020-12-31/2/base": [
+    "94160047/200000",
+    "42896/25"
+  ],
+  "markowitz/2020-12-31/2/pair_12": [
+    "593972923/1000000",
+    "42896/25"
+  ],
+  "markowitz/2020-12-31/2/pair_13": [
+    "178313479/200000",
+    "42896/25"
+  ],
+  "markowitz/2020-12-31/2/pair_24": [
+    "94160047/200000",
+    "42896/25"
+  ],
+  "markowitz/2020-12-31/2/pair_34": [
+    "94160047/200000",
+    "42896/25"
+  ]
+},
+"thresholds": [
+"1317175479/1856696000",
+"9242972851/11953904000",
+"593038329/1704896000",
+"6661044141/12329288000",
+"3719247091/7736560000",
+"1",
+"1317175479/1856696000",
+"593038329/1704896000",
+"3719247091/7736560000",
+"593038329/1704896000",
+"6661044141/12329288000",
+"593038329/1704896000",
+"593038329/1704896000",
+"593038329/1704896000",
+"3719247091/7736560000",
+"3719247091/7736560000",
+"593038329/1704896000",
+"593038329/1704896000",
+"593038329/1704896000",
+"6661044141/12329288000",
+"1",
+"593038329/1704896000",
+"797245827/1541161000",
+"3719247091/7736560000",
+"6661044141/12329288000",
+"593038329/1704896000",
+"797245827/1541161000",
+"797245827/1541161000",
+"3719247091/7736560000",
+"797245827/1541161000",
+"593038329/1704896000",
+"593038329/1704896000",
+"3138672403/6164644000",
+"3719247091/7736560000",
+"4174593937/5954304000",
+"1837669521/2383284800",
+"797245827/1541161000",
+"3719247091/7736560000",
+"593038329/1704896000",
+"3719247091/7736560000",
+"4174593937/5954304000",
+"593038329/1704896000",
+"3719247091/7736560000",
+"593038329/1704896000",
+"3138672403/6164644000",
+"593038329/1704896000",
+"593038329/1704896000",
+"797245827/1541161000",
+"593038329/1704896000",
+"3719247091/7736560000",
+"3719247091/7736560000",
+"3719247091/7736560000",
+"3719247091/7736560000",
+"3719247091/7736560000",
+"3719247091/7736560000",
+"1317175479/1856696000",
+"151673191/614264000",
+"3138672403/6164644000",
+"3719247091/7736560000",
+"1",
+"4174593937/5954304000",
+"657602219/6694224000",
+"1997169617/4061664000",
+"3719247091/7736560000",
+"1",
+"1317175479/1856696000",
+"151673191/614264000",
+"3719247091/7736560000",
+"657602219/6694224000",
+"151673191/614264000",
+"3138672403/6164644000",
+"151673191/614264000",
+"657602219/6694224000",
+"657602219/6694224000",
+"1997169617/4061664000",
+"657602219/6694224000",
+"3719247091/7736560000",
+"3719247091/7736560000",
+"657602219/6694224000",
+"1997169617/4061664000",
+"657602219/6694224000",
+"8490879803/11962824000",
+"9242972851/11953904000",
+"175336139/352098000",
+"4174593937/5954304000",
+"1837669521/2383284800",
+"3066829773/6172972000",
+"8490879803/11962824000",
+"175336139/352098000",
+"4174593937/5954304000",
+"3066829773/6172972000",
+"3066829773/6172972000",
+"8490879803/11962824000",
+"237563197/298847600",
+"8490879803/11962824000",
+"2258565227/2996244000",
+"237563197/298847600",
+"2258565227/2996244000"
+]
+}
