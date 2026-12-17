@@ -151,7 +151,29 @@ def verify_witness(wire, expected, key=None):
     )
 
 
-def load_t2_book(root, ordinal, key, expected, schedule):
+def selected_key(key):
+    origin, mode, method, mask = key.split("/")
+    return {
+        "calendar_origin": origin,
+        "mode": int(mode),
+        "profile": "conservative",
+        "method": method,
+        "ceiling_percent": 20,
+        "mask": mask,
+    }
+
+
+def verify_run(root, adapter):
+    run = json.loads((root / "inputs.json").read_bytes())
+    prior.require(
+        COMMIT_SHA.fullmatch(adapter)
+        and run["adapter_commit"] == adapter
+        and run["queue_sha256"] == QUEUE_SHA,
+        "Ревизия запуска T2 расходится с закрепленным адаптером или очередью",
+    )
+
+
+def load_t2_book(root, ordinal, key, expected, schedule, adapter):
     member = root / f"{ordinal:02d}-{key.replace('/', '-')}"
     accepted = []
     for folder in sorted(member.glob("attempt-*")):
@@ -167,15 +189,21 @@ def load_t2_book(root, ordinal, key, expected, schedule):
     prior.require(len(accepted) == 1, "Несколько принятых попыток одного ключа")
     folder, receipt = accepted[0]
     pin = receipt["witness_sha256"]
-    adapter = receipt["adapter_commit"]
     prior.require(
         receipt["key"] == key
         and int(receipt["ordinal"]) == ordinal
         and receipt["expected_trace_sha256"] == receipt["trace_sha256"] == expected
         and receipt["protocol_sha256"] == B_PROTOCOL_SHA
         and RECEIPT_SHA.fullmatch(pin)
-        and COMMIT_SHA.fullmatch(adapter),
+        and receipt["adapter_commit"] == adapter
+        and receipt["engine_calls"] == 1
+        and receipt["step"] == "complete",
         "Подмена привязки принятой попытки T2",
+    )
+    selected = json.dumps(selected_key(key), sort_keys=True)
+    prior.require(
+        json.dumps(receipt["selected"], sort_keys=True) == selected,
+        "Выбранная комбинация T2 расходится с полным ключом",
     )
     trace = json.loads(prior.assert_digest(folder / "trace.json", expected))
     wire = json.loads(prior.assert_digest(folder / "witness.json", pin))
@@ -183,8 +211,9 @@ def load_t2_book(root, ordinal, key, expected, schedule):
     prior.require(
         all(
             wire[field] == receipt[field]
-            for field in ("ordinal", "protocol_sha256", "adapter_commit", "selected")
+            for field in ("ordinal", "protocol_sha256", "adapter_commit")
         )
+        and json.dumps(wire["selected"], sort_keys=True) == selected
         and wire["expected_trace_sha256"] == expected
         and wire["rights_type"] == "LockedDividendTape",
         "Ревизия, календарь и тип прав выписки T2",
@@ -434,7 +463,12 @@ def main():
     for arg in ("b-keys", "queue", "t1", "t1-books", "terra", "out"):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--t2-root", type=Path)
+    parser.add_argument("--adapter-commit")
     args = parser.parse_args()
+    if bool(args.t2_root) != bool(args.adapter_commit):
+        parser.error("--t2-root и --adapter-commit передаются вместе")
+    if args.t2_root is not None:
+        verify_run(args.t2_root, args.adapter_commit)
     os.umask(0o077)
     out = args.out.resolve()
     prior.require(
@@ -470,7 +504,14 @@ def main():
                 )
                 if args.t2_root is not None:
                     try:
-                        book = load_t2_book(args.t2_root, ordinal, key, pin, schedule)
+                        book = load_t2_book(
+                            args.t2_root,
+                            ordinal,
+                            key,
+                            pin,
+                            schedule,
+                            args.adapter_commit,
+                        )
                     except (
                         ArithmeticError,
                         KeyError,

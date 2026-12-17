@@ -9,16 +9,21 @@ from tempfile import TemporaryDirectory
 
 from terra_appendix import (
     B_PROTOCOL_SHA,
+    QUEUE_SHA,
     Payment,
     check_event,
     load_t2_book,
     payment_delta,
+    selected_key,
+    verify_run,
 )
 
 ISSUE = "synthetic-security"
 EX = "2019-04-17"
 FINAL = "2019-05-01"
 SCHEDULE = {"2019-03-29": "2019-04-01", "2019-04-30": FINAL}
+KEY = "2018-04-30/0/kelly/base"
+ADAPTER = "a" * 40
 
 
 def event_check(
@@ -61,6 +66,38 @@ def event_check(
         SCHEDULE,
         "",
     )
+
+
+def attempt_fixture(root, adapter, mask, *, witness_key=KEY):
+    trace = b"{}"
+    digest = sha256(trace).hexdigest()
+    binding = {
+        "ordinal": 1,
+        "key": KEY,
+        "adapter_commit": adapter,
+        "trace_sha256": digest,
+        "expected_trace_sha256": digest,
+        "protocol_sha256": B_PROTOCOL_SHA,
+        "selected": {**selected_key(KEY), "mask": mask},
+    }
+    wire = json.dumps({**binding, "key": witness_key}).encode()
+    attempt = root / "01-2018-04-30-0-kelly-base/attempt-001"
+    attempt.mkdir(parents=True)
+    (attempt / "trace.json").write_bytes(trace)
+    (attempt / "witness.json").write_bytes(wire)
+    (attempt / "result.json").write_text(
+        json.dumps(
+            {
+                **binding,
+                "status": "PASS",
+                "engine_calls": 1,
+                "step": "complete",
+                "witness_sha256": sha256(wire).hexdigest(),
+            }
+        ),
+        encoding="utf-8",
+    )
+    return digest
 
 
 class Appendix(unittest.TestCase):
@@ -130,38 +167,36 @@ class Appendix(unittest.TestCase):
         self.assertEqual(Decimal(row["delta_stress_loss_usd"]), 0)
 
     def test_matching_hash_cannot_bind_witness_from_different_key(self):
-        key = "2018-04-30/0/kelly/base"
-        trace = b"{}"
-        digest = sha256(trace).hexdigest()
-        wire = json.dumps(
-            {
-                "key": "2018-04-30/0/kelly/pair_12",
-                "trace_sha256": digest,
-            }
-        ).encode()
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            attempt = root / "01-2018-04-30-0-kelly-base/attempt-001"
-            attempt.mkdir(parents=True)
-            (attempt / "trace.json").write_bytes(trace)
-            (attempt / "witness.json").write_bytes(wire)
-            (attempt / "result.json").write_text(
-                json.dumps(
-                    {
-                        "status": "PASS",
-                        "ordinal": 1,
-                        "key": key,
-                        "trace_sha256": digest,
-                        "expected_trace_sha256": digest,
-                        "witness_sha256": sha256(wire).hexdigest(),
-                        "protocol_sha256": B_PROTOCOL_SHA,
-                        "adapter_commit": "a" * 40,
-                    }
-                ),
-                encoding="utf-8",
+            digest = attempt_fixture(
+                root, ADAPTER, "base", witness_key="2018-04-30/0/kelly/pair_12"
             )
             with self.assertRaisesRegex(ValueError, "Подмена ключа"):
-                load_t2_book(root, 1, key, digest, SCHEDULE)
+                load_t2_book(root, 1, KEY, digest, SCHEDULE, ADAPTER)
+
+    def test_coordinated_edits_do_not_change_fixed_adapter_or_mask(self):
+        for adapter, mask, reason in (
+            ("b" * 40, "pair_34", "Подмена привязки"),
+            ("b" * 40, "base", "Подмена привязки"),
+            (ADAPTER, "pair_34", "Выбранная комбинация"),
+        ):
+            with self.subTest(adapter=adapter, mask=mask), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                digest = attempt_fixture(root, adapter, mask)
+                with self.assertRaisesRegex(ValueError, reason):
+                    load_t2_book(root, 1, KEY, digest, SCHEDULE, ADAPTER)
+
+    def test_run_metadata_must_match_external_adapter_pin(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "inputs.json").write_text(
+                json.dumps({"adapter_commit": ADAPTER, "queue_sha256": QUEUE_SHA}),
+                encoding="utf-8",
+            )
+            verify_run(root, ADAPTER)
+            with self.assertRaisesRegex(ValueError, "Ревизия запуска"):
+                verify_run(root, "b" * 40)
 
 
 if __name__ == "__main__":
