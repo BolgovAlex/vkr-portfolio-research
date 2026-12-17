@@ -45,6 +45,25 @@ def boundaries(rows, fixed, report):
     return checks, dict(fixed=route)
 
 
+def nine_margin(rows, fixed, report):
+    # Recompute the size, not just the sign, of the guarantee after nine zeros.
+    selected, = report["minimum"]["sets"]
+    extra = {h: D for h in report["keys"] if h not in selected}
+    corner = fixed | extra
+    best = None
+    tested = 0
+    for day, family in product(s.DAYS, s.FAMILIES):
+        books = s.law(rows, day, family, corner)
+        for q in s.q_samples():
+            knots = {x for book in books for seg in s.k_segments(book, q) for x in seg[:2]}
+            for d in sorted(knots):
+                w = s.witness(rows, fixed, day, family, q, d, extra)
+                tested += 1
+                if best is None or w["difference"] < best["difference"]:
+                    best = w
+    check(best["difference"] == F("31.430120"), "nine-zero margin")
+    return dict(tested=tested, witness=best)
+
 def b_example(rows, fixed, report):
     i, j = (rows[f"{B}/0/markowitz/pair_{mask}"].h for mask in ("12", "34"))
     all_zero = dict.fromkeys(report["keys"], Z)
@@ -175,7 +194,7 @@ def main():
     check(s.render(report) == (s.HERE / "result.json").read_bytes(), "result.json")
     edges, nine = boundaries(rows, fixed, report)
     synthetic, example = substitution(rows, fixed)
-    evidence = dict(boundaries=edges, B=b_example(rows, fixed, report),
+    evidence = dict(nine_margin=nine_margin(rows, fixed, report), boundaries=edges, B=b_example(rows, fixed, report),
                     dependent=dependence(rows, fixed, report), synthetic=synthetic,
                     projection=projection_tests(), rejected=rejected(rows, fixed, report))
     for name, result in (("nine.json", nine), ("interior.json", example), ("checks.json", evidence)):
