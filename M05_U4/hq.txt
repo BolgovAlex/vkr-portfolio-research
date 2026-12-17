@@ -1,0 +1,41 @@
+sign_probe.py 17 lines OK
+sufficient B/pair_12 1230
+sufficient B/pair_34 1312
+necessary A/base A series 0 -1/100 delta 0
+necessary A/pair_12 A series 91/100 -1/100 delta 0
+necessary A/pair_13 A separated 91/100 -1/100 delta 0
+necessary A/pair_24 A separated 91/100 -1/100 delta 0
+necessary A/pair_34 A series 91/100 -1/100 delta 0
+necessary B/base B series 0 -1/100 delta 0
+necessary B/pair_13 B separated 27/200 -1/100 delta 0
+necessary B/pair_34 B series 109/200 -1/100 delta 0
+necessary C/pair_12 C series 109/200 -1/100 delta 0
+necessary B/pair_12+B/pair_34 B series 27/200 -1/100 delta 0
+B 575989369/250000 0 delta 271639483/500000
+B 0 62382699/50000 delta 394446433/250000
+B 575989369/250000 62382699/50000 delta -47921287/1000000
+B 2256036189/1000000 271639483/500000 delta 0
+PASS conditional boxes only
+independent.py 16 lines OK
+q-feasible minimal heavy/maximal light pairs 950
+all possible Delta<=0 regions infeasible in both open boxes 11400
+equality {('A', 'b'): Fraction(129838431, 62500)} ('series', Fraction(0, 1))
+equality {('A', '12'): Fraction(230631539, 125000)} ('series', Fraction(91, 100))
+equality {('A', '13'): Fraction(1937626481, 1000000)} ('separated', Fraction(91, 100))
+equality {('A', '24'): Fraction(177770929, 125000)} ('separated', Fraction(91, 100))
+equality {('A', '34'): Fraction(2196063017, 1000000)} ('series', Fraction(91, 100))
+equality {('B', 'b'): Fraction(394446433, 250000)} ('series', Fraction(0, 1))
+equality {('B', '13'): Fraction(363997457, 200000)} ('separated', Fraction(1, 10))
+equality {('B', '34'): Fraction(1247653981, 1000000)} ('series', Fraction(19, 100))
+equality {('C', '12'): Fraction(446996913, 1000000)} ('series', Fraction(19, 100))
+equality {('B', '12'): Fraction(2256036189, 1000000), ('B', '34'): Fraction(271639483, 500000)} ('series', Fraction(1, 10))
+B 575989369/250000 0 271639483/500000
+B 0 62382699/50000 394446433/250000
+B 575989369/250000 62382699/50000 -47921287/1000000
+B 2256036189/1000000 271639483/500000 0
+t1_update.py 11 lines OK
+post.py 16 lines OK
+solve.py 7 lines OK
+reviewer.py 23 lines OK
+mutations.py 15 lines OK
+PASS R12 / U4, R11 / T1, U3
