@@ -453,3 +453,108 @@ function review(csv) {
 
 const input = require('./load.cjs')();
 review(input['research/algorithm_growth/m05_t2_r12/evidence/t2_status.csv']);
+
+// Optional second pass only after the reconstruction from T2 above.
+// node M05_U5/reviewer.cjs --result
+if (process.argv[2] === '--result') {
+  const fs = require('node:fs'), path = require('node:path');
+  const raw = fs.readFileSync(path.join(__dirname, 'result.jsonl'), 'utf8');
+  const R = raw.trimEnd().split('\n').map(s => JSON.parse(s));
+  check(R.length === 7 && R[6].name === 'other', 'output shape');
+  const fraction = s => {
+    const [a, b=1n] = String(s).split('/').map(BigInt);
+    return [a,b];
+  };
+  const units = (s,d) => {
+    const [a,b] = fraction(s);
+    return exact(a*d,b);
+  };
+  const lcm = (a,b) => a*b/gcd(a,b);
+  let nWitness = 0, nCuts = 0, nIndependent = 0;
+
+  // D is a common probability denominator. ES in USD times 10000 D
+  // equals the unnormalized sum of loss in micro-USD times mass units.
+  function matrixTest(c,f,d,z) {
+    const K = losses(atoms(c,f,'kelly'),d), M = losses(atoms(c,f,'markowitz'),d);
+    const D = [z.q,...z.P,...z.T].map(x => fraction(x)[1]).reduce(lcm,900n);
+    const q = units(z.q,D), P = z.P.map(x => units(x,D)), T = z.T.map(x => units(x,D));
+    const r = evaluate(P,T,K,M,D,q);
+    check(r.tv === units(z.v,D) && r.v === micro(z.Q) && r.e === units(z.ES,10000n*D), 'risk/TV');
+    for (const [x,p,obj] of [[K,P,z.K],[M,T,z.M]]) {
+      const [v,e] = risks(p,x,D);
+      check(v === micro(obj.Q) && e === units(obj.ES,10000n*D), 'individual risk');
+      check(Object.keys(obj.tail).every(j => /^[0-8]$/.test(j)), 'tail indices');
+      const took = p.map((_,j) => units(obj.tail[j] || 0,D));
+      check(sum(took) === D/100n && dot(took,x) === e, 'tail cost');
+      for (let i=0; i<9; i++) {
+        check(took[i] >= 0n && took[i] <= p[i], 'tail support');
+        check(x[i] <= v || took[i] === p[i], 'above quantile');
+        check(x[i] >= v || took[i] === 0n, 'below quantile');
+      }
+    }
+    nWitness++;
+  }
+  for (let i=0; i<6; i++) {
+    const c = Math.floor(i/2), f = families[i%2], row = R[i];
+    check(row.name === 'ABC'[c] + (i%2 ? ' separated' : ' series'), 'case');
+    const AK = atoms(c,f,'kelly'), AM = atoms(c,f,'markowitz');
+    const z = row.full;
+    matrixTest(c,f,-1n,z.min);
+    matrixTest(c,f,1n,z.max);
+    matrixTest(c,f,-1n,z.unpaired_min);
+    for (const [flags,o] of [[[true,true],z], [[false,true],row.lower], [[true,false],row.upper]]) {
+      const pp = [], same = [], sep = [], dom = [], off = [], mm = [];
+      for (const d of [-1n,1n]) {
+        const K = losses(AK,d,flags[0]), M = losses(AM,d,flags[1]);
+        same.push(...sub(K.slice(0,3),M.slice(0,3)));
+        sep.push(min(...K.slice(0,3)) - max(...M));
+        dom.push(min(...K.slice(0,3)) - max(...K.slice(3)));
+        off.push(min(...K.slice(0,3)) - max(...M.slice(3)));
+        mm.push(min(...M.slice(0,3)) - max(...M.slice(3)));
+        for (const {p,den,qn} of productLaws()) pp.push(evaluate(p,p,K,M,den,qn).v);
+      }
+      check(min(...same) === micro(o.common[0][0]) && max(...same) === micro(o.common[1][0]), 'same');
+      check(min(...sep) === micro(o.different[0]), 'different');
+      check(min(...dom) === micro(o.K0_Kout) && min(...off) === micro(o.K0_Mout) &&
+            min(...mm) === micro(o.M0_Mout), 'outside');
+      check(min(...pp) === micro(o.independent[0][0]) &&
+            max(...pp) === micro(o.independent[1][0]), 'independent');
+      for (const [score,q,delta] of o.independent) {
+        const d = units(delta,100n), K = losses(AK,d,flags[0]), M = losses(AM,d,flags[1]);
+        const [a,b] = fraction(q), first = [200n*(b-a),100n*a,100n*a];
+        const p = [...first,...mul(4n,first),...mul(4n,first)];
+        check(evaluate(p,p,K,M,1800n*b,1800n*a).v === micro(score), 'independent witness');
+        nIndependent++;
+      }
+    }
+    if (c === 1) {
+      for (const v of Object.values(row.threshold.examples)) matrixTest(c,f,-1n,v);
+      const K = losses(AK,-1n), M = losses(AM,-1n);
+      const P = transport(), hulls = [];
+      for (let a=0; a<3; a++) for (let b=0; b<3; b++) {
+        const x = cell(hk,lk,K,a), y = cell(hm,lm,M,b);
+        const E = [...x.cuts,...y.cuts,sub(x.g,y.g)].reduce(cut,P);
+        if (E.V.length) hulls.push(lowerHull(E.V.map(o => o.p)));
+      }
+      const lines = sections(hulls);
+      for (const [q,vq,ve,strict,best] of row.threshold.checks) {
+        const [n,d] = fraction(q), Z = 2n*d, a = 1800n*n, u = a/2n;
+        const T = [0n,min(u,100n*Z),min(u,9n*Z),min(u,91n*Z),a,100n*Z,Z];
+        const witness = lift(T,K,M);
+        check(units(best,witness.den*10000n) === witness.e && strict === (witness.e < 0n), 'free TV');
+        const edge = lines.find(([l,r]) => dq(l,T) <= 0n && dq(T,r) <= 0n);
+        check(ve === (edge ? vstr(interpolate(edge,T)) : 'inf'), 'ES threshold');
+        const allowed = i === 2 ? u >= 91n*Z : u > 9n*Z;
+        check(vq === (allowed ? '0' : 'inf'), 'VaR range');
+        nCuts++;
+      }
+    }
+  }
+  for (const z of R[6].same) matrixTest(2,families[0],0n,z);
+  for (const z of R[6].cycle) matrixTest(1,families[1],0n,z);
+  matrixTest(1,families[0],-1n,R[6].opposite.series);
+  matrixTest(1,families[1],-1n,R[6].opposite.separated);
+  check(nWitness === 33 && nIndependent === 36 && nCuts === 30, 'review coverage');
+  console.log('PASS result.jsonl:', nWitness, 'matrix pairs,', nIndependent,
+              'product extrema,', nCuts, 'threshold rows');
+}
