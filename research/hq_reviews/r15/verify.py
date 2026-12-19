@@ -57,7 +57,7 @@ def pack_a20(root):
             if status == "Q_positive":
                 assert x["reported_listing_market"] == "Q"
                 assert x["earlier_symbol"] == x["signal_symbol"] == x["execution_symbol"] != ""
-                if datetime.fromisoformat(x["ftp_mdtm_utc"]) > datetime.fromisoformat(x["signal_at_utc"]):
+                if datetime.fromisoformat(x["ftp_mdtm_utc"].replace("Z", "+00:00")) > datetime.fromisoformat(x["signal_at_utc"]):
                     assert x["next_session_assumption"] == "blocked_current_version_after_signal"
                     status = "Q_late"
                 else:
