@@ -1,0 +1,119 @@
+{
+  "task": "R14b/S09-M1",
+  "base": "f434111fe22c259a61ba0f2f3e01042a452af96c",
+  "assignment": "a807575159baf717502e6bf2ff0c11e04615925d",
+  "inputs_sha256": "2c8eecb77e13aaf4c1991b5479e57699566c3e3a9e3cc18e3b464cbc1afaecea",
+  "verdict": "NO_MATCHED_S09_PAIR_IN_AUDITED_RELEASES",
+  "paired_annual_B_minus_M": null,
+  "needs_new_calculation": true,
+  "run_authorized": false,
+  "executed_new_trading_paths": 0,
+  "s10_selection": null,
+  "known": {
+    "B": "boosted_standard",
+    "H": "historical_standard",
+    "M": "markowitz_standard",
+    "matched_growth": {
+      "2020-12-30": {
+        "B_H_bp": "327.051685151652105",
+        "B_M_bp": "349.859801323448227",
+        "B_M_usd": "4086.725276",
+        "B_end": "118865.647005",
+        "B_start": "100000.000000",
+        "H_M_bp": "22.808116171796122",
+        "H_M_usd": "262.087871",
+        "H_end": "115041.009600",
+        "H_start": "100000.000000",
+        "M_end": "114778.921729",
+        "M_start": "100000.000000",
+        "end": "2020-12-30",
+        "start": "2019-12-31"
+      },
+      "2020-12-31": {
+        "B_H_bp": "279.437600857157952",
+        "B_M_bp": "301.011984710120710",
+        "B_M_usd": "3546.165276",
+        "B_end": "119590.087005",
+        "B_start": "100000.000000",
+        "H_M_bp": "21.574383852962758",
+        "H_M_usd": "250.627871",
+        "H_end": "116294.549600",
+        "H_start": "100000.000000",
+        "M_end": "116043.921729",
+        "M_start": "100000.000000",
+        "end": "2020-12-31",
+        "start": "2019-12-31"
+      },
+      "mean_full_11_bp": {
+        "B_H_bp": "22.224147205106199",
+        "B_M_bp": "23.832901597996662",
+        "H_M_bp": "1.608754392890463"
+      }
+    },
+    "matched_annual": "B and H only among B,H,M. Conditional M04 on frozen dated forecasts.",
+    "var95_B_usd": "27540.704166",
+    "var95_H_usd": "29434.215832",
+    "var95_M_usd": null,
+    "control_coverage": "0/3 M04 Markowitz regimes, 0/1 unchanged-price Markowitz receipt",
+    "n1": "UNKNOWN portability beyond archived implementation"
+  },
+  "proposal": {
+    "status": "AWAIT_HQ",
+    "id": "M1-M04-HM",
+    "scope": "technical development only",
+    "candidate": "historical_standard",
+    "control": "markowitz_standard",
+    "additional_arm": "markowitz_standard",
+    "only_change": "allocation.method: kelly vs markowitz (gamma=3), identical history forecast throughout",
+    "objective": "Identify the missing H-M leg. Combine with existing B-H by subtraction of scalar metrics on the same law. B-M changes two components.",
+    "input": "BASE nominal_backtest.BRANCHES and annual_replay. Same 12 nominal history signals, 16 dated targets, 60 common rows per date. No fitting on transformed paths.",
+    "start": "2019-12-31",
+    "terminal": "2020-12-30",
+    "transitions": 252,
+    "marks": 253,
+    "signals": 12,
+    "initial_usd": 100000,
+    "fees_bp_per_side": 3,
+    "interest": 0,
+    "liquidate": false,
+    "shorting": false,
+    "leverage": false,
+    "max_stock_after_fee": "4/5",
+    "max_issue_after_fee": "1/10",
+    "orders": "standard integer shares, held marks first, reserve from settled cash, next conditional Close in 5% band, published access without extra refusals",
+    "ledger": "same S04 dated marks, event rights before ex trades, payment release after trading, sale proceeds after settlement, nominal terminal NAV including outstanding rights",
+    "law": "three archived M04 SPY paths with identical common path ids and date multipliers",
+    "weights": [
+      "1/9",
+      "4/9",
+      "4/9"
+    ],
+    "policy_refresh": "monthly targets and orders from own state. Terminal risk diagnostic only, no annual feedback added.",
+    "primary": "VaR95(100000 - H_terminal_NAV) minus VaR95(100000 - M_terminal_NAV) USD, lower CDF quantile",
+    "derived": "B-M VaR95 and ES95 differences, E[ln B_T/M_T] and E[ln H_T/M_T] on paired paths. No VaR of the difference, no inference on an independent sample.",
+    "risk_gate": "Report each VaR95 against 25000 USD and probability of loss >25000, ES95 with fractional boundary. B and H already exceed the bound. No S01 qualification.",
+    "costs_and_diagnostics": "Save terminal NAV, fees, turnover, drawdown, refusals, daily reconciliation and four ledger hashes per path. Preserve the known results regardless of sign.",
+    "budget": {
+      "new_parameter_sets": 1,
+      "new_weighted_books": 3,
+      "additional_unweighted_identity_check": 1,
+      "short_prefixes_to_2020_02_03": 3,
+      "max_signal_solves": 54,
+      "max_cpu_threads": 1,
+      "max_wall_minutes": 60,
+      "retries": 0
+    },
+    "identity_check": "Use archived M truncated ledger as reference for one replay with the identity factor. Compare all four hashes to witness.json.truncated_hashes.markowitz_standard. Do not mix it into the risk law.",
+    "preconditions": [
+      "Explicit HQ approval",
+      "Reproduce pinned source, original runtime and all required external data digests first",
+      "Resolve or explicitly bound implementation portability. No unapproved fixes to rounding or fees."
+    ],
+    "stop": [
+      "Stop and keep UNKNOWN on any mismatched pin, environment or identity hash, causal prefix failure, missing rights, unsupported mark, negative settled cash, solver failure or nonzero reconciliation error.",
+      "Do not renormalize away missing mass, do not add runs. Stop at budget or after three verified common terminal observations and one estimate.",
+      "No selection or S10 release. No claim to monthly scenario decomposition without B/H daily records."
+    ],
+    "limitation": "This repairs only the archived technical comparison. Main S01 still needs 10 bp, its own historical forecast and gamma rule, common dynamic annual risk controls, broad common support and separate acceptance."
+  }
+}
