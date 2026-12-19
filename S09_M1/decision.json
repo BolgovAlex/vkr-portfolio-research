@@ -65,7 +65,7 @@
     "control": "markowitz_standard",
     "additional_arm": "markowitz_standard",
     "only_change": "allocation.method: kelly vs markowitz (gamma=3), identical history forecast throughout",
-    "objective": "Identify the missing H-M leg. Combine with existing B-H by subtraction of scalar metrics on the same law. B-M changes two components.",
+    "objective": "Estimate the missing H-M leg. On one law and terminal, (G(B)-G(H)) + (G(H)-G(M)) = G(B)-G(M), separately for G = expected log growth, VaR95 or ES95 of loss. No VaR of differences. Total B-M changes forecast and allocation objective.",
     "input": "BASE nominal_backtest.BRANCHES and annual_replay. Same 12 nominal history signals, 16 dated targets, 60 common rows per date. No fitting on transformed paths.",
     "start": "2019-12-31",
     "terminal": "2020-12-30",
@@ -115,5 +115,12 @@
       "No selection or S10 release. No claim to monthly scenario decomposition without B/H daily records."
     ],
     "limitation": "This repairs only the archived technical comparison. Main S01 still needs 10 bp, its own historical forecast and gamma rule, common dynamic annual risk controls, broad common support and separate acceptance."
+  },
+  "documentary_crosscheck_outside_program_inputs": {
+    "dir": "base",
+    "revision": "f434111fe22c259a61ba0f2f3e01042a452af96c",
+    "path": "research/s09_conditional_path_2020/annual_forecast_pair/primary_summary.json",
+    "blob": "56b7425e68b8c336bf4d8de86c876ee4ad89bc31",
+    "sha256": "a116bb2eab2d616e6d649e1afee01ae5e0bcf687f0db543e71282c47aa2ab950"
   }
 }
