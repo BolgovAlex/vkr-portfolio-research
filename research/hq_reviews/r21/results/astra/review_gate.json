@@ -1,0 +1,394 @@
+{
+  "cell": 66,
+  "hold": 4,
+  "inputs": {
+    "B_2019-12-31": {
+      "active": 16,
+      "clean_cli": "PASS",
+      "equity": "0",
+      "exits": 0,
+      "external_csv_json_reads": 0,
+      "future_decoy": "PASS",
+      "matches": {
+        "matrices.json": "d820f1440841772f3e9ebb3def9a0575c70b85423de3346652351955b1612454",
+        "proof.json": "621828e0621288f7a923ba8b3d67adc90dead48250170ad4e4996a18f05a72ab",
+        "targets.csv": "9a40df744e3264aa097a4741d0f057b70ebaac485ae6d9e56d48e3e3e9f0f55e"
+      },
+      "modes": 4,
+      "nav": "100000",
+      "ranks": 60,
+      "read": [
+        "forecast.json",
+        "holdings.csv",
+        "marks.csv",
+        "state.csv",
+        "witness.json"
+      ]
+    },
+    "B_2020-01-31": {
+      "active": 16,
+      "clean_cli": "PASS",
+      "equity": "2050232/25",
+      "exits": 2,
+      "external_csv_json_reads": 0,
+      "future_decoy": "PASS",
+      "matches": {
+        "matrices.json": "bb509b79a06b91574fd1492c3ef4dbf3c655f2e9c02b69651ed9ea7fb922ea41",
+        "proof.json": "a0031a449bad6aecba63d76bf2b030079312c6fde529c38152d35a4d6694c296",
+        "targets.csv": "391543794bf27968181c340ecf06c0e47708036caab9d294d5a0c301ec34cfa7"
+      },
+      "modes": 4,
+      "nav": "51332968119/500000",
+      "ranks": 60,
+      "read": [
+        "forecast.json",
+        "holdings.csv",
+        "marks.csv",
+        "state.csv",
+        "witness.json"
+      ]
+    },
+    "H_2019-12-31": {
+      "active": 16,
+      "clean_cli": "PASS",
+      "equity": "0",
+      "exits": 0,
+      "external_csv_json_reads": 0,
+      "future_decoy": "PASS",
+      "matches": {
+        "matrices.json": "511df56c8bc0ff3fca356a8873b602665f1f2611576bbc899477f796756979da",
+        "proof.json": "6e2b3751fcb91f43507e343f9ef34a2a2a836eb8d14dc06bfadfbd007f032fd1",
+        "targets.csv": "91c8945c22320a5c648613f31c9a51d13051de3c4a6e0dc07a12e864164e6bae"
+      },
+      "modes": 4,
+      "nav": "100000",
+      "ranks": 60,
+      "read": [
+        "forecast.json",
+        "holdings.csv",
+        "marks.csv",
+        "state.csv",
+        "witness.json"
+      ]
+    },
+    "H_2020-01-31": {
+      "active": 16,
+      "clean_cli": "PASS",
+      "equity": "8131023/100",
+      "exits": 4,
+      "external_csv_json_reads": 0,
+      "future_decoy": "PASS",
+      "matches": {
+        "matrices.json": "26da627cf31bf79b76e3372992dc0a753fcd9792fc94e124e4e377c27ebf42ff",
+        "proof.json": "4506d36d3ee5822f4e6dc12ce9627fc6cd1ae18b187af398fed5144c11d3f5e1",
+        "targets.csv": "63aea322b2db0520b9e20b367b7b627e02a3d5e37f6d554cfd4f459524bffa8e"
+      },
+      "modes": 4,
+      "nav": "102702513437/1000000",
+      "ranks": 60,
+      "read": [
+        "forecast.json",
+        "holdings.csv",
+        "marks.csv",
+        "state.csv",
+        "witness.json"
+      ]
+    }
+  },
+  "reference_sha256": "dbf445653a1463fcaeee8404ea900d8b39775ac823624bc3d38846748a1a9a41",
+  "rejected": {
+    "bad_basis_index_type": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "basis index type",
+      "status": "STOP"
+    },
+    "bad_nav": {
+      "key": [
+        "H",
+        "2020-01-31"
+      ],
+      "reason": "NAV identity",
+      "status": "STOP"
+    },
+    "compensated_position": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "CUSIP.713448108"
+      ],
+      "reason": "state differs from M4, new proof required",
+      "status": "UNKNOWN"
+    },
+    "duplicate_mode": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "duplicate representation",
+      "status": "STOP"
+    },
+    "duplicate_position": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "CUSIP.713448108"
+      ],
+      "reason": "duplicate or empty security_id",
+      "status": "STOP"
+    },
+    "foreign_dual": {
+      "key": [
+        "B",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "dependent dual window",
+      "status": "UNKNOWN"
+    },
+    "foreign_model": {
+      "key": [
+        "B",
+        "2020-01-31"
+      ],
+      "reason": "witness identity",
+      "status": "STOP"
+    },
+    "fractional_holding": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "CUSIP.713448108"
+      ],
+      "reason": "quantity or exit",
+      "status": "STOP"
+    },
+    "identifier_permutation_repinned": {
+      "key": [
+        "H",
+        "2020-01-31"
+      ],
+      "reason": "ordered universe",
+      "status": "STOP"
+    },
+    "late_exit_repinned": {
+      "key": [
+        "H",
+        "2020-01-31"
+      ],
+      "reason": "rank order or horizon",
+      "status": "STOP"
+    },
+    "late_training_repinned": {
+      "key": [
+        "H",
+        "2020-01-31"
+      ],
+      "reason": "training cutoff",
+      "status": "STOP"
+    },
+    "lost_dependency": {
+      "key": [
+        "B",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "constraint structure",
+      "status": "STOP"
+    },
+    "missing_exit": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "CUSIP.209115104"
+      ],
+      "reason": "missing holding",
+      "status": "STOP"
+    },
+    "missing_explicit_zero": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "CUSIP.018802108"
+      ],
+      "reason": "missing holding",
+      "status": "STOP"
+    },
+    "missing_margin": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact",
+        "CUSIP.713448108"
+      ],
+      "reason": "missing hold margin",
+      "status": "UNKNOWN"
+    },
+    "missing_mode": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "once",
+        "binary64"
+      ],
+      "reason": "missing representation",
+      "status": "UNKNOWN"
+    },
+    "negative_cap": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact",
+        "CUSIP.337932107"
+      ],
+      "reason": "negative name multiplier",
+      "status": "STOP"
+    },
+    "negative_fee_derivative": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "nonpositive fee derivative",
+      "status": "STOP"
+    },
+    "negative_total": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "nonpositive total multiplier",
+      "status": "STOP"
+    },
+    "rank_permutation": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate"
+      ],
+      "reason": "scenario SHA-256",
+      "status": "STOP"
+    },
+    "rank_permutation_repinned": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate"
+      ],
+      "reason": "scenario SHA-256",
+      "status": "STOP"
+    },
+    "rights_as_cash": {
+      "key": [
+        "H",
+        "2020-01-31"
+      ],
+      "reason": "M4 balance binding",
+      "status": "UNKNOWN"
+    },
+    "sale_as_purchase": {
+      "key": [
+        "B",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "face turnover or total",
+      "status": "UNKNOWN"
+    },
+    "wrong_active_set": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "CUSIP.209115104"
+      ],
+      "reason": "extra active issue",
+      "status": "STOP"
+    },
+    "wrong_current": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact",
+        "CUSIP.713448108"
+      ],
+      "reason": "current fraction changed",
+      "status": "UNKNOWN"
+    },
+    "wrong_face": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact",
+        "CUSIP.233331107"
+      ],
+      "reason": "unsupported face",
+      "status": "UNKNOWN"
+    },
+    "wrong_mass_repinned": {
+      "key": [
+        "H",
+        "2020-01-31"
+      ],
+      "reason": "scenario count or weight",
+      "status": "STOP"
+    },
+    "wrong_next_session": {
+      "key": [
+        "B",
+        "2020-01-31",
+        "CUSIP.018802108"
+      ],
+      "reason": "mark or session",
+      "status": "STOP"
+    },
+    "wrong_scale_repinned": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "CUSIP.018802108"
+      ],
+      "reason": "simple-return quantiles",
+      "status": "STOP"
+    },
+    "zero_inverse": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "contraction not proved",
+      "status": "UNKNOWN"
+    },
+    "zero_margin": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact",
+        "CUSIP.713448108"
+      ],
+      "reason": "strict hold",
+      "status": "UNKNOWN"
+    }
+  },
+  "status": "PASS",
+  "targets": 70
+}

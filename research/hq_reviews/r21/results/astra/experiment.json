@@ -1,0 +1,91 @@
+{
+  "run_id": "R21-Astra-US-fixed-faces-20261220",
+  "status": "PASS",
+  "question_id": "R21-Astra",
+  "reason_for_run": "Проверить цели H и B из изолированных снимков без будущих исполнений и без переноса доказательства на иной счет.",
+  "stage": "development",
+  "protocol_id": "804f958d530edd4d659c9da90d3cd0c9dfc6c1ba",
+  "code_version_or_hash": "f11949d1f136bd5f58d0f6f7d373657a1603ade1",
+  "input_hashes": {
+    "inputs.json": "22922e5b2d5938b71899c0d3e9aee6e3dd5b40f84b58e1d9e67ae571b802a62f"
+  },
+  "data_period": [
+    "2019-12-31",
+    "2020-01-31"
+  ],
+  "fit_label_cutoff": [
+    "2019-12-02",
+    "2020-01-02"
+  ],
+  "configuration": {
+    "hq": "a4bf36e469be70b011ec177a6ce06bb5e0c2e7b1",
+    "inputs": "85e8456fc84db118d913e2a033a4f4fecaab8162",
+    "book_forecasts": {
+      "H": "history",
+      "B": "boosted_market"
+    },
+    "time_utc": "23:00",
+    "mass": "1/60",
+    "rounding": [
+      "separate",
+      "once"
+    ],
+    "current": [
+      "exact",
+      "binary64"
+    ],
+    "fee": "3/10000",
+    "equity": "4/5",
+    "name": "1/10",
+    "radius": "1/1000000000000000000",
+    "moment_grid": "10^-50",
+    "new_optimizations": 0,
+    "trading_attempts": 0,
+    "training": 0,
+    "environment": "Windows x64, CPython 3.10.11 / 3.13.16, stdlib",
+    "command": "python -I -S -B research/hq_reviews/r21/results/astra/check.py"
+  },
+  "seed": null,
+  "started_at": "2026-12-20T16:55:43Z",
+  "ended_at": "2026-12-20T16:56:23Z",
+  "outputs": [
+    "outputs.json",
+    "REPRODUCED.md"
+  ],
+  "metrics": {
+    "matrices": 8,
+    "proofs": 16,
+    "keys_match": 70,
+    "HOLD": 4,
+    "CELL": 66,
+    "archive_STOP": 0,
+    "archive_UNKNOWN": 0,
+    "independent_proof_mutations": 5,
+    "gate_STOP": 21,
+    "gate_UNKNOWN": 10,
+    "future_identical_files": 12,
+    "clean_output_files": 21,
+    "manifest_sha256": "bf8ec57f2c3f94edd944d4fc255879f7c33114fd1cbb8bdddf9d474551387e79"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": [
+      "proof21",
+      "gate21"
+    ],
+    "checks": [
+      "Другая система уравнений и собственная интерполяция",
+      "Привязка, изоляция отдельных запусков и отрицательные пробы"
+    ],
+    "evidence": [
+      "PROOF_REVIEW.md",
+      "GATE_REVIEW.md",
+      "review_proof.json",
+      "review_gate.json",
+      "synthetic.json"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
