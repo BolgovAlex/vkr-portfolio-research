@@ -13,7 +13,9 @@ MAP_SHA256 = '86e1a957456dc2ed8b05b9403c5596216f1e836fa39b35ee472ce14acb3c1a3a'
 PINS_SHA256 = 'cf88c29ba6a536ec7318b40e2dff5e2c680194ea1a874a2d0102df1f636c313f'
 ALLOWED = {(2019, 1): {'LNT'}, (2019, 2): {'LNT'},
            (2020, 1): {'EXPD'}, (2020, 2): {'EXPD'}, (2020, 3): {'EXPD'},
-           (2020, 4): {'GIS', 'ORCL'}}
+           (2020, 4): {'BAX', 'BMY', 'CHD', 'CL', 'D', 'DG', 'DUK', 'EVRG', 'FE',
+                       'GIS', 'ICE', 'JNJ', 'KMB', 'MCD', 'MRK', 'NI', 'O', 'ORCL',
+                       'PM', 'PPL', 'RSG', 'T', 'TSN', 'VZ', 'WM', 'WMT', 'YUM'}}
 
 
 def _filter_rows(raw, ciks, year, quarter):
