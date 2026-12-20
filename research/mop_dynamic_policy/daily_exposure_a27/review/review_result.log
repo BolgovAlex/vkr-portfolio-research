@@ -1,0 +1,38 @@
+PASS вычисление A27, 16 файлов, 759 закрытий, 3 начальные строки, 0 STOP/UNKNOWN
+PASS independent 33 inputs, 759 marked closes, 3 opening rows, 72 A25 stages, 666 A25 issues, 72 R18 flags and 7 priority bridges
+Days {'H': [38, 146, 146], 'B': [3, 140, 140], 'M': [30, 167, 167], 'union': [41, 193]}
+H Counter({'issue': 39, '10': 13, 'either': 13, '80': 2})
+B Counter({'issue': 45, '10': 19, 'either': 19, '80': 3})
+M Counter({'issue': 46, '10': 15, 'either': 15, '80': 2})
+{'model': 'H', 'limit': '80', 'start': '2020-11-02', 'last_excess': '2020-11-30', 'previous': '2020-10-30', 'sessions': 20, 'duration_upper': 20, 'recovery': '2020-12-01', 'right_censored': False, 'minimum_usd': Fraction(-1364129893, 1250000), 'minimum_usd_date': '2020-11-16', 'minimum_ratio': Fraction(-5456519572, 595142038035), 'minimum_ratio_date': '2020-11-16', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': '2020-10-01', 'previous_close_ok': True}
+{'model': 'H', 'limit': 'CUSIP.256677105', 'start': '2020-01-02', 'last_excess': '2020-01-02', 'previous': '2019-12-31', 'sessions': 1, 'duration_upper': 1, 'recovery': '2020-01-03', 'right_censored': False, 'minimum_usd': Fraction(-209226563, 10000000), 'minimum_usd_date': '2020-01-02', 'minimum_ratio': Fraction(-209226563, 999763734370), 'minimum_ratio_date': '2020-01-02', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': None, 'previous_close_ok': None}
+{'model': 'B', 'limit': 'CUSIP.256677105', 'start': '2020-01-02', 'last_excess': '2020-01-02', 'previous': '2019-12-31', 'sessions': 1, 'duration_upper': 1, 'recovery': '2020-01-03', 'right_censored': False, 'minimum_usd': Fraction(-104711881, 5000000), 'minimum_usd_date': '2020-01-02', 'minimum_ratio': Fraction(-104711881, 499880881190), 'minimum_ratio_date': '2020-01-02', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': None, 'previous_close_ok': None}
+{'model': 'M', 'limit': 'CUSIP.256677105', 'start': '2020-01-02', 'last_excess': '2020-01-02', 'previous': '2019-12-31', 'sessions': 1, 'duration_upper': 1, 'recovery': '2020-01-03', 'right_censored': False, 'minimum_usd': Fraction(-41845843, 2000000), 'minimum_usd_date': '2020-01-02', 'minimum_ratio': Fraction(-41845843, 199952741570), 'minimum_ratio_date': '2020-01-02', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': None, 'previous_close_ok': None}
+PASS равенство входит в допустимую область
+PASS частичное покрытие не затирает установленное превышение
+PASS UNKNOWN разрывает наблюдаемый эпизод и расширяет интервал
+PASS начальный Close вынесен из знаменателя, 31.12 дает правую цензуру
+PASS USD и долю NAV минимизируют отдельно, неизвестный знаменатель не равен нулю
+PASS одна отсутствующая цена сохраняет архивный агрегат и известный выпуск
+PASS без единой подтвержденной цены нет положительного минимума по живым выпускам
+PASS доказанный отрицательный выпуск сохраняется при неизвестном втором
+PASS смена худшего выпуска не переопределяет идентификаторы эпизодов
+PASS продажа всей позиции дает ноль без подстановки цены и закрывает превышение
+PASS межпакетный счетчик различает UNKNOWN Close, дату сигнала и допустимый прошлый пакет
+PASS дни трех книг и объединение дат делят на разные знаменатели
+PASS неизвестные реквизиты доказанного дивиденда сохраняют подтвержденное количество
+PASS подтвержденный нулевой дивиденд сохраняет известную кассу без даты выплаты
+PASS смена основы 1 × 9 → 2 × 4.5 сохраняет стоимость без нового денежного потока
+PASS 759 Close, 3 начала, дневные оценки и статусы
+PASS 7767 положительных позиций и 126 нулевых строк около границ и заявок
+PASS 759 независимых денежных мостов Close → Close
+PASS 137 наблюдаемых эпизодов, обе даты минимумов и цензура
+PASS 231 переходов после OK с фильтром предыдущего пакета и реального исполнения
+PASS 126 выпусков по книгам, 15 итогов, 253 объединенные даты и знаменатели 253/759/253
+PASS 274 границ с точным вкладом цены, количества, комиссии и прав
+PASS 7 именных мостов DG, H и CAG, включая начисление и выплату CAG
+PASS 36 контрольных пакетов, 666 выпусков и хеши всех таблиц; STOP/UNKNOWN на исходных данных нет
+PASS авторские 11 тестов, включая перебор 729 синтетических календарей и контроль подмененных входов
+PASS протокол и опись неизменны относительно preregistration, diff затрагивает только каталог A27
+PASS 24 сессии максимального выпуска CUSIP.45337C102 в H/B/M, 01.04–05.05, восстановление 06.05
+PASS GitHub HTTPS fcad4463a126dda49149830ec7db2f57b8e4d95d, отдельная разреженная копия без alternates, повтор с запрещенной сетью
