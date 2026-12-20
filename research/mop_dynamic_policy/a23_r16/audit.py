@@ -18,6 +18,7 @@ PINS = {
     'research/mop_dynamic_policy/a20_r14b/lag_2020.csv': 'fff2f1d63b641aba9239dc21f8c31365e534d9569759b1028a606c24c437f55c',
     'research/mop_dynamic_policy/a20_r14b/lag_2021.csv': 'ee153b6f5f00f29a02ee90e3282219159c3ff6348bc1361b079b7b232013a2df',
     'research/mop_dynamic_policy/a23_r16/sec13f_extract.csv': '60314d1e10d90032cca183307a2657630467ceb1bdced420c37ec465db4fcc17',
+    'research/mop_dynamic_policy/a23_r16/filing_header_extract.csv': '56e6158451253ce41b0e0277684bfa0996077a0d5603d950d593bdeb8d3749e8',
     'research/mop_dynamic_policy/a23_r16/filing_coverage.csv': 'ce61347e953a2d7fd0d71b61c7903346865b561f99e51e08dc9ee705e24765d4',
     'data/release_v1/market_inputs/sessions.csv': '0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655',
 }
@@ -34,7 +35,9 @@ FIELDS = [
     'volume_status', 'signal_at_utc', 'crossstats_mdtm_utc', 'snapshot_time_status',
     'publication_time_status', 'version_status', 'strict_signal_status',
     'reason', 'crossstats_file', 'crossstats_sha256', 'r15_hq_status', 'prior_sec_filing_date',
-    'prior_sec_filing_path', 'prior_sec_filing_status', 'sec13f_q1_class_diagnostic',
+    'prior_sec_filing_path', 'prior_sec_filing_status', 'prior_sec_metadata_status',
+    'prior_sec_acceptance_header_text', 'prior_sec_metadata_unknown_reason',
+    'prior_sec_source_sha256', 'sec13f_q1_class_diagnostic',
     'sec13f_q3_class_diagnostic', 'sec13f_class_scope',
 ]
 KEY_FIELDS = ('lag', 'signal', 'execution', 'security_id')
@@ -149,7 +152,7 @@ def diagnostic_class(q1, q3):
     return 'quarterly_diagnostic_same_class_not_dated_identity' if q1 == q3 else 'quarterly_diagnostic_different_classes_review_required'
 
 
-def assemble(queue, previous, coverage, classes, sessions, limits):
+def assemble(queue, previous, coverage, classes, sessions, limits, filing_headers):
     qkeys = set()
     for row in queue:
         validate_dates(row)
@@ -198,6 +201,40 @@ def assemble(queue, previous, coverage, classes, sessions, limits):
     expected_hq = {key(row) for row in queue if row['year'] in ('2020', '2021')}
     if set(hq) != expected_hq:
         raise ValueError('R15 status coverage mismatch')
+    headers = {}
+    prefix = 'https://www.sec.gov/Archives/'
+    for record in filing_headers:
+        if not record['source_url'].startswith(prefix):
+            raise ValueError('unexpected SEC source URL')
+        filename = record['source_url'][len(prefix):]
+        if filename in headers or not filename.startswith('edgar/data/'):
+            raise ValueError('duplicate or invalid SEC source')
+        if record['publication_time_status'] != 'UNKNOWN':
+            raise ValueError('SEC acceptance is not publication evidence')
+        source_sha = record['receipt_full_sha256']
+        is_partial = record['unknown_reason'] == 'PARTIAL_RECEIPT_NO_FULL_DOCUMENT'
+        if is_partial and source_sha:
+            raise ValueError('partial source reported as full hash')
+        if not is_partial and (len(source_sha) != 64 or any(c not in '0123456789abcdef' for c in source_sha)):
+            raise ValueError('full SEC source hash missing')
+        if record['metadata_status'] == 'HEADER_MATCHED':
+            text = record['sec_acceptance_header_text']
+            if record['acceptance_status'] != 'SEC_ACCEPTANCE_TEXT_ONLY' or len(text) != 14 or not text.isdigit():
+                raise ValueError('invalid SEC acceptance text')
+            if datetime.strptime(text, '%Y%m%d%H%M%S').date() != date.fromisoformat(record['filed_date']):
+                raise ValueError('SEC acceptance date mismatch')
+            if record['unknown_reason']:
+                raise ValueError('matched header has unknown reason')
+        elif record['metadata_status'] == 'UNKNOWN':
+            if record['sec_acceptance_header_text'] or record['acceptance_status'] != 'UNKNOWN':
+                raise ValueError('unknown header has acceptance time')
+            if record['unknown_reason'] not in ('HEADER_PARSER_REJECTED', 'PARTIAL_RECEIPT_NO_FULL_DOCUMENT'):
+                raise ValueError('unexpected header failure')
+        else:
+            raise ValueError('unexpected SEC header status')
+        headers[filename] = record
+    if len(headers) != 65:
+        raise ValueError('expected 65 SEC header records')
     session_map = {r['session_date']: r for r in sessions if '2018-01-01' <= r['session_date'] <= '2021-12-31'}
     allowed_sessions = sorted(session_map)
     out = []
@@ -211,6 +248,11 @@ def assemble(queue, previous, coverage, classes, sessions, limits):
         identity_guard(item, prior)
         time_status = snapshot_time(prior, session_map[signal]['monthly_signal_at_utc'])
         filing_date, filing_path, filing_status = candidate_filing(cov[k])
+        header = headers[filing_path]
+        if (header['target_security_id'] != sid or header['symbol_hint'] != item['prior_symbol'] or
+                header['filed_date'] != filing_date or
+                header['mapping_status'] != 'candidate_from_issuer_filing_not_independent_cusip_ticker_link'):
+            raise ValueError('SEC prior header does not match candidate')
         qvol, other, volume_status, reason = classify_volume(item['group'], prior)
         if k in hq:
             expected_status = 'Q_conditional' if item['group'] in ('critical_pair', 'critical_sale') else item['group']
@@ -243,7 +285,11 @@ def assemble(queue, previous, coverage, classes, sessions, limits):
             'crossstats_file': prior['source_file'], 'crossstats_sha256': prior['source_sha256'],
             'r15_hq_status': hq[k]['status'] if k in hq else 'not_in_r15_2019_use_a19',
             'prior_sec_filing_date': filing_date, 'prior_sec_filing_path': filing_path,
-            'prior_sec_filing_status': filing_status, 'sec13f_q1_class_diagnostic': q1,
+            'prior_sec_filing_status': filing_status, 'prior_sec_metadata_status': header['metadata_status'],
+            'prior_sec_acceptance_header_text': header['sec_acceptance_header_text'],
+            'prior_sec_metadata_unknown_reason': header['unknown_reason'],
+            'prior_sec_source_sha256': header['receipt_full_sha256'],
+            'sec13f_q1_class_diagnostic': q1,
             'sec13f_q3_class_diagnostic': q3, 'sec13f_class_scope': class_scope,
         })
         out.append(row)
@@ -331,7 +377,8 @@ def main():
                     load('research/mop_dynamic_policy/a23_r16/filing_coverage.csv'),
                     load('research/mop_dynamic_policy/a23_r16/sec13f_extract.csv'),
                     load('data/release_v1/market_inputs/sessions.csv'),
-                    load('research/hq_reviews/r15/limits.csv'))
+                    load('research/hq_reviews/r15/limits.csv'),
+                    load('research/mop_dynamic_policy/a23_r16/filing_header_extract.csv'))
     output = render(rows)
     if args.write:
         OUT.write_bytes(output)
