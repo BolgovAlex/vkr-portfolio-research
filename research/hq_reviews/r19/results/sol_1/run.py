@@ -98,22 +98,31 @@ def mismatch(e, archive):
 
 def nav_interval(group):
     """Compatibility of N3 certified weights and cells, not recovery of true NAV"""
-    lowers, uppers = [ZERO], []
-    for _, _, e, _, _ in group:
+    interval = Interval(ZERO, None)
+    for key, _, e, _, _ in group:
         weights = e.get("weights", {})
         for case in CASES:
             w, q = weights.get(case), e.get("lots", {}).get(case)
             if w is None or q is None:
                 continue
             if w == 0:
-                require(q == 0, "A zero weight cannot have a positive certified lot")
+                require(q == 0, f"{key} {case}: a zero weight cannot have a positive certified lot")
             else:
-                lowers.append(q * e["mark"] / w)
-                uppers.append((q + 1) * e["mark"] / w)
-    interval = Interval(max(lowers), min(uppers, default=None))
-    require(interval.upper is None or interval.lower < interval.upper,
-            "The four mathematical representations admit no common NAV")
+                interval = overlap(interval, Interval(q * e["mark"] / w, (q + 1) * e["mark"] / w))
+                require(interval is not None, f"{key} {case}: the certified cells admit no common NAV")
     return interval
+
+
+def state_nav(group):
+    nav = None
+    for key, _, e, _, _ in group:
+        candidate = e.get("nav_exact")
+        if candidate is not None:
+            require(nav is None or candidate == nav, f"{key}: conflicting NAV anchors: {nav} and {candidate}")
+            nav = candidate
+    bounds = nav_interval(group)
+    require(nav is None or bounds.includes(nav), f"Anchored NAV {nav} outside certified cells {bounds.label()}")
+    return nav, bounds
 
 
 def parts(value):
@@ -236,21 +245,7 @@ def states_and_positions(groups, first, frozen):
         state = {"model": model, "signal": signal}
         reason = first.get((model, signal))
         rows = [position_output(key, a, e, decision, why, frozen) for key, a, e, decision, why in group]
-        nav_exact = None
-        navs = {e.get("nav_exact") for _, _, e, _, _ in group if e.get("nav_exact") is not None}
-        require(len(navs) <= 1, f"Conflicting NAV anchors: {state}")
-        nav_exact = next(iter(navs), None)
-        bounds = None
-        if model == "M" and reason is None:
-            bounds = nav_interval(group)
-            if nav_exact is not None:
-                require(bounds.includes(nav_exact), f"Anchored NAV outside common certified cells: {state}")
-            else:
-                measurements.append({**state, "quantity": "exact_nav_usd", "status": "UNKNOWN",
-                                     "source": MARKOWITZ, "reason": "no_exact_nav_anchor_in_the_permitted_inputs",
-                                     "bound": bounds.label()})
-        measurements.append({**state, "quantity": "exact_settled_cash_usd", "status": "UNKNOWN",
-                             "source": PACKETS, "reason": "only_order_implied_cash_bounds_are_available", "bound": None})
+        nav_exact, bounds = None, None
         cash = {
             "archive_raw_reserve_usd": None, "control_raw_reserve_usd": None, "archive_cash_lower_usd": None,
             "archive_cash_upper_exclusive_usd": None, "control_cash_lower_usd": None,
@@ -260,12 +255,20 @@ def states_and_positions(groups, first, frozen):
             "control_submission_implied_by_archive_cash": None,
         }
         try:
+            if reason is None and model == "M":
+                nav_exact, bounds = state_nav(group)
+                if nav_exact is None:
+                    measurements.append({**state, "quantity": "exact_nav_usd", "status": "UNKNOWN",
+                                         "source": MARKOWITZ, "reason": "no_exact_nav_anchor_in_the_permitted_inputs",
+                                         "bound": bounds.label()})
             if reason is None:
                 cash, quantities = state_cash(group)
         except ValueError as err:
             reason = {"key": (model, signal, ""), "reason": str(err)}
+        measurements.append({**state, "quantity": "exact_settled_cash_usd", "status": "UNKNOWN",
+                             "source": PACKETS, "reason": "only_order_implied_cash_bounds_are_available",
+                             "bound": cash["joint_cash_interval"]})
         if reason is None:
-            measurements[-1]["bound"] = cash["joint_cash_interval"]
             for row in rows:
                 lo, hi = quantities[row["security_id"]]
                 row.update(
