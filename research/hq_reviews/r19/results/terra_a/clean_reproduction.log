@@ -1,0 +1,45 @@
+source_commit=5acadfe054879f5efb561ba1d666b7e6f1bf7bd4
+Python 3.9.6
+sha256 research/hq_reviews/r18/orders.csv 7190e11cdfd095533342e19fd1773d8730f71b99472a0925e315fc247fae3134
+sha256 research/hq_reviews/r17/volume_2019_2020.csv 5be0ca584a0cbff31e8b4d327580b7685a65ca5194502155cba59bd4d5a5f7f0
+sha256 research/hq_reviews/r19/sources.csv 087cc0b96467efd3980941ad20ef2b473d25e5bd4147e19d4b1cf2ce150d1d84
+orders counts={'B': 142, 'C': 161, 'D': 162} total=465
+volume counts={'B': 142, 'C': 161, 'D': 162} total=465
+matched=465 errors=0
+packages=36 dates=12
+first_coverage_difference=('2019-12-31', 'B', '3/8', '3/14')
+strict=UNKNOWN first_publication_unverified; Q_late=saved_version_late
+test_common_conflict_isolates_all_books: PASS
+test_crlf_corruption_is_detected_bytewise: PASS
+test_duplicates_isolate_every_spurious_row: PASS
+test_inventory_and_hash: PASS
+test_key_stop_partial_and_preserved_aggregates: PASS
+test_mismatch_and_absent_keys: PASS
+test_normal_outputs_are_written_as_utf8_lf_bytes: PASS
+test_optimized_python_stops: PASS
+test_q_and_dates: PASS
+test_statuses_and_union: PASS
+test_stop_marks_stale_and_check_refuses: PASS
+test_two_stops_mark_previous_partial_stale: PASS
+STOP examples:
+STOP first_difference=duplicate orders: ('B', 'CUSIP.x', '2020-01-31', '2020-01-30') count=2
+STOP first_difference=common volume conflict ('CUSIP.x', '2020-01-30'): [('2020-01-31', '2020-02-03', 'Q_conditional', '0'), ('2020-01-31', '2020-02-03', 'Q_conditional', '1')]
+STOP first_difference=sha256 mismatch: research/hq_reviews/r19/sources.csv: expected=090fb5058eb1649352ddce5577d2a5936ec8f2ccab9601264dae99411b9095e4 actual=d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57
+STOP first_difference=source inventory mismatch: Terra A
+STOP first_difference=output mismatch: inputs.csv
+STOP first_difference=sha256 mismatch: synthetic
+STOP first_difference=optimized Python is prohibited
+STOP existing stop.json; run --write after resolving the cause
+PASS 465/465 rows, 213 distinct pairs, 36 packages, 12 dates
+PASS 0/12 complete union dates, 0/36 complete books, strict UNKNOWN
+PASS first difference: 2019-12-31 B 3/8, union 3/14
+research/hq_reviews/r19/results/terra_a/inputs.csv: OK
+research/hq_reviews/r19/results/terra_a/packages.csv: OK
+research/hq_reviews/r19/results/terra_a/dates.csv: OK
+research/hq_reviews/r19/results/terra_a/coverage.py: OK
+research/hq_reviews/r19/results/terra_a/coverage.log: OK
+research/hq_reviews/r19/results/terra_a/negative_tests.py: OK
+research/hq_reviews/r19/results/terra_a/negative_tests.log: OK
+research/hq_reviews/r19/results/terra_a/independent_check.py: OK
+research/hq_reviews/r19/results/terra_a/independent_check.log: OK
+clean_tree=PASS
