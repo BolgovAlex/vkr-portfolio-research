@@ -34,6 +34,14 @@
 
 [Проверки подготовки и состава пакетов](../test_inputs.py)
 
+## Остановка при обновлении дорожной карты
+
+В чистой копии 3fc178a8 программа подготовки Astra верно отклонила новую версию ROADMAP.md. В исходной описи R21 закреплена предыдущая версия. На [ba84c3e7](https://github.com/BolgovAlex/vkr-portfolio-research/commit/ba84c3e7fdf03120eaaa8a7604ae72fb0dc88c7a) штаб восстанавливает во временном каталоге исходные файлы подготовки Astra и ее разрешенные входы из ревизии 519f8e0e. Эталон целевых количеств в каталог подготовки не попадает. Проверки хешей и актуальная дорожная карта сохранены
+
+В частичной копии verify.sh сначала получает прежний объект ROADMAP.md из Git, затем запрещает автоматическую подгрузку объектов. Чистый повтор на CPython 3.13.16 и повтор без сети на 3.13.2 подтвердили прежние четыре расчетных CSV и 16 тестов. Независимый ревьюер подменил байты дорожной карты на выходе Git. Проверка Astra вернула ожидаемый STOP по SHA-256 с ключом ROADMAP.md
+
+[Остановка и оба повтора](recovery.log)
+
 ## Команды повторения
 
 Нужны Git, sh, shasum и CPython. В переменных PY и PY_M укажи абсолютные пути к Python 3.13.16 и 3.13.2 соответственно. Для получения объектов Git нужна сеть. Проверка расчетов использует только стандартную библиотеку, без автоматической подгрузки Git
@@ -42,7 +50,7 @@
 set -eu
 git clone --filter=blob:none --single-branch --branch main --no-checkout https://github.com/BolgovAlex/vkr-portfolio-research.git hq-us-r22
 cd hq-us-r22
-rev=45769357776f47842c8d1b2b8ac1b317bbb44269
+rev=ba84c3e7fdf03120eaaa8a7604ae72fb0dc88c7a
 p=research/hq_reviews/r22
 git show "$rev:$p/sparse.txt" | git sparse-checkout set --no-cone --stdin
 git checkout --detach "$rev"
