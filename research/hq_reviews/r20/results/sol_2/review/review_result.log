@@ -1,0 +1,73 @@
+GitHub HTTPS, clean clone without alternates
+Reviewed commit d11d2d77b09b1f33011512833da3721a85af23d6
+Python 3.13.16
+INPUT sol_2 5
+PASS expected_daily.csv 69
+PASS expected_daily.csv 69
+H {'fills': 24, 'accruals': 3, 'payments': 2, 'marks': 242} terminal ('173389407/125000', '39307834111/1000000', '1798/25', '3067919/50', '102125249367/1000000')
+B {'fills': 20, 'accruals': 2, 'payments': 1, 'marks': 176} terminal ('1714827149/1000000', '52188108869/1000000', '3627/50', '4884471/100', '51410093009/500000')
+M {'fills': 23, 'accruals': 3, 'payments': 2, 'marks': 242} terminal ('741456809/500000', '7816164447/200000', '3627/50', '3074313/50', '102122535853/1000000')
+PASS 6 pins, 69 valuations and 345 exact money fields against reference
+PASS independent arithmetic against published output
+PASS 5 exact CSV reads, decoy expected_daily ignored, 69 valuations
+PASS substitute Terra A positive fraction: cash and NAV, no changes to other books
+PASS substitute positive sale fee: unsettled and NAV only
+PASS substitute Terra B exact fraction: entitlement then cash, NAV changes once
+PASS missing full-key fee is UNKNOWN
+PASS rejects negative fee
+PASS rejects duplicate full-key fee
+PASS held mark missing at final date, no carry-forward
+PASS final price revision changes one date of one book only
+PASS payout without original claim rejected
+PASS second payout for same claim rejected across dates
+PASS same-day dividend payout unavailable before purchases
+PASS unsettled sale proceeds unavailable before purchases
+PASS two overlapping rights for one CUSIP distinguished by origin
+PASS entitlement on full liquidation date based on previously held shares
+PASS coherent omitted partial fill/fee pair is detected by separate reference check
+PASS 16 independent CLI probes
+PASS 5 входов, 1 эталон и 7 источников правил из Git
+INPUT sol_2 5
+PASS expected_daily.csv 69
+PASS expected_daily.csv 69
+PASS 67 исполнений, 660 отметок, 8 начислений, 5 выплат и 69 оценок
+PASS побайтный повтор expected_daily.csv 41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694
+test_any_input_row_order (__main__.Probes.test_any_input_row_order) ... ok
+test_archive_fixture_has_no_look_at_own_reference (__main__.Probes.test_archive_fixture_has_no_look_at_own_reference) ... ok
+test_duplicate_keys (__main__.Probes.test_duplicate_keys) ... test_duplicate_keys {"status": "STOP", "source": "archive_fills.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.209115104"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "expected_cost.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.209115104"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-06", "security_id": "CUSIP.256677105", "type": "dividend_entitlement", "origin": "2020-01-06"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "marks.csv", "key": {"book": "H", "date": "2020-01-02", "security_id": "CUSIP.209115104"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "calendar.csv", "key": {"date": "2019-12-31"}, "reason": "duplicate_key"}
+ok
+test_existing_output_is_not_rewritten (__main__.Probes.test_existing_output_is_not_rewritten) ... ok
+test_final_mark_changes_only_final_row_of_that_book (__main__.Probes.test_final_mark_changes_only_final_row_of_that_book) ... ok
+test_linked_missing_fill_is_caught_by_separate_reference (__main__.Probes.test_linked_missing_fill_is_caught_by_separate_reference) ... STOP эталона test_linked_missing_fill_is_caught_by_separate_reference
+ok
+test_mismatched_payment_amount (__main__.Probes.test_mismatched_payment_amount) ... test_mismatched_payment_amount {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-21", "security_id": "CUSIP.256677105", "type": "dividend_payment", "origin": "2020-01-06"}, "reason": "dividend_payment_amount_mismatch"}
+ok
+test_missing_dated_mark_has_no_fallback (__main__.Probes.test_missing_dated_mark_has_no_fallback) ... test_missing_dated_mark_has_no_fallback {"status": "UNKNOWN", "source": "marks.csv", "key": {"book": "H", "date": "2020-02-03", "security_id": "CUSIP.337932107"}, "reason": "missing_dated_close"}
+ok
+test_missing_or_negative_commission (__main__.Probes.test_missing_or_negative_commission) ... test_missing_or_negative_commission {"status": "UNKNOWN", "source": "expected_cost.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.256677105"}, "reason": "missing_commission"}
+test_missing_or_negative_commission {"status": "STOP", "source": "expected_cost.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.256677105"}, "reason": "negative_commission"}
+ok
+test_payment_without_right (__main__.Probes.test_payment_without_right) ... test_payment_without_right {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-21", "security_id": "CUSIP.256677105", "type": "dividend_payment", "origin": "2020-01-06"}, "reason": "dividend_without_entitlement"}
+ok
+test_repeat_payment_after_first_date (__main__.Probes.test_repeat_payment_after_first_date) ... test_repeat_payment_after_first_date {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-22", "security_id": "CUSIP.256677105", "type": "dividend_payment", "origin": "2020-01-06"}, "reason": "dividend_paid_twice"}
+ok
+test_replaced_cost_changes_purchase_cash_or_sale_pending (__main__.Probes.test_replaced_cost_changes_purchase_cash_or_sale_pending) ... STOP эталона test_replaced_cost_changes_purchase_cash_or_sale_pending
+STOP эталона test_replaced_cost_changes_purchase_cash_or_sale_pending
+ok
+test_replaced_events_change_right_then_cash (__main__.Probes.test_replaced_events_change_right_then_cash) ... STOP эталона test_replaced_events_change_right_then_cash
+ok
+test_sales_and_current_day_payout_do_not_fund_buys (__main__.Probes.test_sales_and_current_day_payout_do_not_fund_buys) ... test_sales_and_current_day_payout_do_not_fund_buys {"status": "STOP", "source": "archive_fills.csv", "key": {"model": "B", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.931142103"}, "reason": "insufficient_settled_cash_before_payments"}
+test_sales_and_current_day_payout_do_not_fund_buys {"status": "STOP", "source": "archive_fills.csv", "key": {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.931142103"}, "reason": "insufficient_settled_cash_before_payments"}
+ok
+test_same_day_full_sale_preserves_pretrade_entitlement (__main__.Probes.test_same_day_full_sale_preserves_pretrade_entitlement) ... ok
+test_second_right_by_original_ex_date (__main__.Probes.test_second_right_by_original_ex_date) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.943s
+
+OK
+PASS exact candidate, offline replay, no reads from original worktree
