@@ -154,13 +154,20 @@ def verified_inputs(root, hashes=HASHES):
 
 def stop(out, reason, logs=(), partial=None):
     # Предыдущие результаты сохраняем, но явно помечаем их как устаревшие
-    state = {'status':'STOP', 'first_difference':reason, 'prior_results':'STALE', 'partial_rows':len(partial) if partial is not None else None}
-    (out/'stop.json').write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, indent=2)+'\n', encoding='utf-8')
+    partial_path = out/'partial_inputs.csv'
+    state = {'status':'STOP', 'first_difference':reason, 'prior_results':'STALE', 'partial_rows':None, 'partial_status':'STALE' if partial_path.exists() else 'ABSENT'}
+    state_path = out/'stop.json'
+    def write_state():
+        state_path.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, indent=2)+'\n', encoding='utf-8')
+    write_state()
     message = 'STOP first_difference='+reason
     (out/'stop.log').write_text('\n'.join([message,*logs])+'\n', encoding='utf-8')
     if partial is not None:
         fields = [*KEY,'execution','signed_order','lag_status','lag_volume','strict_status','strict_reason','orders_source','volume_source']
-        (out/'partial_inputs.csv').write_text(render_csv(partial,fields),encoding='utf-8')
+        partial_path.write_text(render_csv(partial,fields),encoding='utf-8')
+        state['partial_status'] = 'CURRENT'
+        state['partial_rows'] = len(partial)
+        write_state()
     print(message)
     return 1
 
@@ -191,16 +198,16 @@ def run(mode, root=ROOT, out=OUT):
     files['coverage.log'] = '\n'.join(logs)+'\n'
     if mode=='write':
         # Состояние STOP снимается только после успешной записи всех таблиц
-        (out/'stop.json').write_text('{"status":"STOP","first_difference":"write in progress","prior_results":"STALE"}\n', encoding='utf-8')
+        (out/'stop.json').write_text(json.dumps({'status':'STOP','first_difference':'write in progress','prior_results':'STALE','partial_status':'STALE' if (out/'partial_inputs.csv').exists() else 'ABSENT'}, sort_keys=True)+'\n', encoding='utf-8')
         for name, content in files.items(): (out/name).write_text(content,encoding='utf-8')
         for name in ('stop.log','partial_inputs.csv','stop.json'): (out/name).unlink(missing_ok=True)
     else:
         for name, content in files.items():
             try:
-                actual = (out/name).read_text(encoding='utf-8')
-            except (OSError, UnicodeError) as exc:
+                actual = (out/name).read_bytes()
+            except OSError as exc:
                 return stop(out, f'output unavailable: {name}: {exc.__class__.__name__}')
-            if actual != content:
+            if actual != content.encode('utf-8'):
                 return stop(out, f'output mismatch: {name}')
     print('\n'.join(logs))
     return 0

@@ -1,4 +1,5 @@
 test_common_conflict_isolates_all_books: PASS
+test_crlf_corruption_is_detected_bytewise: PASS
 test_duplicates_isolate_every_spurious_row: PASS
 test_inventory_and_hash: PASS
 test_key_stop_partial_and_preserved_aggregates: PASS
@@ -7,10 +8,13 @@ test_optimized_python_stops: PASS
 test_q_and_dates: PASS
 test_statuses_and_union: PASS
 test_stop_marks_stale_and_check_refuses: PASS
+test_two_stops_mark_previous_partial_stale: PASS
 STOP examples:
 STOP first_difference=duplicate orders: ('B', 'CUSIP.x', '2020-01-31', '2020-01-30') count=2
 STOP first_difference=common volume conflict ('CUSIP.x', '2020-01-30'): [('2020-01-31', '2020-02-03', 'Q_conditional', '0'), ('2020-01-31', '2020-02-03', 'Q_conditional', '1')]
 STOP first_difference=sha256 mismatch: research/hq_reviews/r19/sources.csv: expected=090fb5058eb1649352ddce5577d2a5936ec8f2ccab9601264dae99411b9095e4 actual=d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57
 STOP first_difference=source inventory mismatch: Terra A
+STOP first_difference=output mismatch: inputs.csv
+STOP first_difference=sha256 mismatch: synthetic
 STOP first_difference=optimized Python is prohibited
 STOP existing stop.json; run --write after resolving the cause

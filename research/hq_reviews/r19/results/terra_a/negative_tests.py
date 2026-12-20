@@ -113,6 +113,47 @@ class NegativeTests(unittest.TestCase):
             self.assertEqual((out/'dates.csv').read_text(),'prior\n')
             self.assertEqual(json.loads((out/'stop.json').read_text())['partial_rows'],1)
 
+    def test_crlf_corruption_is_detected_bytewise(self):
+        rows, errors = c.compare([self.base],[self.v],False)
+        self.assertFalse(errors)
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            with patch.object(c,'verified_inputs',return_value=([self.base],[self.v])), patch.object(c,'compare',return_value=(rows,[])), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(c.run('write',out=out),0)
+                path = out/'inputs.csv'
+                before = path.read_bytes()
+                altered = before.replace(b'\n',b'\r\n')
+                self.assertNotEqual(altered,before)
+                path.write_bytes(altered)
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    self.assertEqual(c.run('check',out=out),1)
+                self.assertEqual(path.read_bytes(),altered)
+                self.assertEqual(output.getvalue(),'STOP first_difference=output mismatch: inputs.csv\n')
+                self.assertEqual(json.loads((out/'stop.json').read_text())['partial_status'],'ABSENT')
+                EXAMPLES['crlf'] = output.getvalue().strip()
+
+    def test_two_stops_mark_previous_partial_stale(self):
+        safe = {**self.base, 'security_id':'CUSIP.safe'}
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            (out/'packages.csv').write_bytes(b'old bytes\n')
+            with patch.object(c,'verified_inputs',return_value=([self.base,self.base,safe],[self.v,{**self.v,'security_id':'CUSIP.safe'}])), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(c.run('write',out=out),1)
+            prior = (out/'partial_inputs.csv').read_bytes()
+            self.assertEqual(json.loads((out/'stop.json').read_text())['partial_status'],'CURRENT')
+            with (out/'partial_inputs.csv').open() as f:
+                self.assertEqual([r['security_id'] for r in csv.DictReader(f)],['CUSIP.safe'])
+            with patch.object(c,'verified_inputs',side_effect=c.Stop('sha256 mismatch: synthetic')), contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(c.run('write',out=out),1)
+            state = json.loads((out/'stop.json').read_text())
+            self.assertEqual((state['status'],state['prior_results'],state['partial_status'],state['partial_rows']),('STOP','STALE','STALE',None))
+            self.assertEqual((out/'partial_inputs.csv').read_bytes(),prior)
+            self.assertEqual((out/'packages.csv').read_bytes(),b'old bytes\n')
+            EXAMPLES['second_stop'] = output.getvalue().strip()
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(c.run('check',out=out),1)
+            self.assertEqual(output.getvalue(),'STOP existing stop.json; run --write after resolving the cause\n')
+
     def test_optimized_python_stops(self):
         with tempfile.TemporaryDirectory() as d:
             code = "import importlib.util, pathlib, sys; s=importlib.util.spec_from_file_location('c',sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); sys.exit(m.run('write',out=pathlib.Path(sys.argv[2])))"
@@ -151,7 +192,7 @@ if __name__ == '__main__':
     for _, detail in result.errors + result.failures:
         print(detail)
     print('STOP examples:')
-    for name in ('duplicate','conflict','hash','inventory'):
+    for name in ('duplicate','conflict','hash','inventory','crlf','second_stop'):
         if name in EXAMPLES: print(EXAMPLES[name])
     print('STOP first_difference=optimized Python is prohibited')
     print('STOP existing stop.json; run --write after resolving the cause')
