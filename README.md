@@ -8,7 +8,8 @@
 - [США, итоги R18](research/hq_reviews/r18_close/README.md) - проверка ограничений по 759 закрытиям и пяти независимым заданиям
 - [США, итоги R19 и решение штаба](research/hq_reviews/r20/README.md) - [пять модулей R20](research/hq_reviews/r20/HQ_REVIEW_R20.md)
 - [США, приемка R20 и проверка CPython](research/hq_reviews/r21/README.md)
-- [США, общее задание R21 для пяти чатов](research/hq_reviews/r21/HQ_REVIEW_R21.md)
+- [США, приемка R21 и четыре изменения в заявках](research/hq_reviews/r22/README.md)
+- [США, общее задание R22 для пяти чатов](research/hq_reviews/r22/HQ_REVIEW_R22.md)
 - [Московская биржа](ROADMAP.md#moex) - пилот RU1 сохранен, RU2-RU6 отложены до приемки США
 - [Карта артефактов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md)
 - [Допуск исследовательских данных](research/acceptance_criteria.md#research-data) - правило выбора цены и проверка чувствительности
