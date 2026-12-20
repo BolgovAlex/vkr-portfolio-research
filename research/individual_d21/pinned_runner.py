@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 
 from bounded_request import run_bound_request
 from controlled_table import valid_schema
@@ -20,7 +21,7 @@ MANIFEST_SHA='4d850e6ac992f96b64a00a69093fb868ceb0f1cdf0e329890b667a9572583dfa'
 QUEUE_SHA='39bbeb0c0f16494ffaacc4c2f2c86285cd2c80d915a7afe886846926d7e39eb5'
 D20_SHA='effea13d5fad42ad94e630237e128306a85070d29a2cda28980dd0e7bd09e4c4'
 D20_SOURCES_SHA='db5481bab09013a807f8146887590316fd1caab049a896aaca8f38ab2157ac17'
-NEW_SOURCES_SHA='dbe34e4fc950b66507ba7a4842a723a3b82d3cd38fcb0328f102f3aac0bbdcf1'
+NEW_SOURCES_SHA='bde18323281667c9885f55f5aa0f31fde12428fe696213ba67edb245994013e5'
 
 
 def _hash(raw):return hashlib.sha256(raw).hexdigest()
@@ -46,7 +47,7 @@ def validate_binding(item,queue,prior,source_map):
     except (InvalidOperation,KeyError,TypeError):return 'ANCHOR_NOT_BOUND'
     if not same:return 'ANCHOR_MISMATCH'
     proofs=item.get('identity_evidence')
-    if type(proofs) is not list or len(proofs)<2 or any(type(x) is not dict for x in proofs):return 'IDENTITY_NOT_BOUND'
+    if type(proofs) is not list or len(proofs)!=2 or any(type(x) is not dict for x in proofs):return 'IDENTITY_NOT_BOUND'
     if {x.get('role') for x in proofs}!={'CUSIP','PRIMARY_LISTING'}:return 'IDENTITY_NOT_BOUND'
     if item.get('primary_listing_mic') not in ('XNYS','XNAS'):return 'IDENTITY_NOT_BOUND'
     ids=[];hashes=[];urls=[];origins=[]
@@ -61,7 +62,9 @@ def validate_binding(item,queue,prior,source_map):
                 or not isinstance(proof.get('originating_entity'),str) or not proof['originating_entity']
                 or not isinstance(document_date,str) or _date(document_date)!=document_date
                 or not isinstance(source.get('observed_utc'),str)):return 'IDENTITY_NOT_BOUND'
-        ids.append(ref);hashes.append(sha);urls.append(url);origins.append(proof['originating_entity'])
+        origin=unicodedata.normalize('NFKC',proof['originating_entity']).strip().upper()
+        if not re.fullmatch(r'(?:CIK:[0-9]{10}|LEI:[A-Z0-9]{20})',origin):return 'IDENTITY_NOT_BOUND'
+        ids.append(ref);hashes.append(sha);urls.append(url);origins.append(origin)
     if min(len(set(ids)),len(set(hashes)),len(set(urls)),len(set(origins)))<2:return 'IDENTITY_NOT_BOUND'
     if item.get('identity_binding')!='INDEPENDENTLY_VERIFIED_SINGLE_COMMON':return 'IDENTITY_NOT_BOUND'
     candidate={k:item[k] for k in ('security_id','ex_date','symbol','security_class','url')}
