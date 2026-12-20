@@ -2,6 +2,7 @@
 """Synthetic end-to-end controls: request, redirect, parser, timing and logging."""
 import contextlib
 import copy
+import hashlib
 import io
 import json
 import logging
@@ -20,6 +21,9 @@ def test():
     mixed=('''<p>'''+marker+'''</p><table><tr><th>Ex-Dividend</th><th>unused</th><th>Record</th><th>Payable</th><th>Amount</th><th>extra</th></tr>
     <tr><td>06/01/2020</td><td>'''+marker+'''</td><td>06/02/2020</td><td>06/15/2020</td><td>$0.45</td><td>'''+marker+'''</td></tr>
     <tr><td>06/01/2026</td><td>'''+marker+'''</td><td>06/02/2026</td><td>06/15/2026</td><td>$9.99</td></tr></table>''').encode()
+    meta=auth[('CUSIP.000000001','2020-06-01')]['urls'][good]
+    meta['expected_sha256']=hashlib.sha256(mixed).hexdigest()
+    meta['expected_headers']=['ex dividend','unused','record','payable','amount','extra']
     calls=[]
     def fake(url):
         calls.append(1)
@@ -32,6 +36,7 @@ def test():
         logging.error(marker)
         raise ValueError(marker)
     def invalid(url):return 200,b'\xff',url
+    def wrong_version(url):return 200,('Edition 2026 '+marker).encode()+mixed,url
     capture=io.StringIO();handler=logging.StreamHandler(capture);root=logging.getLogger();root.addHandler(handler)
     try:
         with contextlib.redirect_stdout(capture),contextlib.redirect_stderr(capture):
@@ -43,7 +48,11 @@ def test():
             unbound=run_bound_request(row,no_identity,transport=fake)
             redirect_result=run_bound_request(row,auth,transport=redirect)
             error_result=run_bound_request(row,auth,transport=noisy_error)
-            encoding_result=run_bound_request(row,auth,transport=invalid)
+            encoding_auth=copy.deepcopy(auth);encoding_auth[('CUSIP.000000001','2020-06-01')]['urls'][good]['expected_sha256']=hashlib.sha256(b'\xff').hexdigest()
+            encoding_result=run_bound_request(row,encoding_auth,transport=invalid)
+            version_result=run_bound_request(row,auth,transport=wrong_version)
+            no_version=copy.deepcopy(auth);del no_version[('CUSIP.000000001','2020-06-01')]['urls'][good]['expected_sha256']
+            unbound_version=run_bound_request(row,no_version,transport=fake)
     finally:root.removeHandler(handler)
     if good_result['state']!='ONE_TARGET_ROW' or good_result['accepted_facts']!=4 or good_result['asof_decision']!='NO':
         raise AssertionError('Target event or timing failed')
@@ -53,11 +62,14 @@ def test():
         raise AssertionError('Unbound source or class reached transport')
     if redirect_result['state']!='REDIRECT_BLOCKED' or error_result['state']!='NETWORK_ERROR' or encoding_result['state']!='INVALID_ENCODING':
         raise AssertionError('Redirect or error not blocked')
-    if marker in capture.getvalue() or marker in json.dumps([good_result,unbound_time,rejected,wrong_class,unbound,redirect_result,error_result,encoding_result]):
+    if version_result['state']!='VERSION_MISMATCH' or unbound_version['state']!='VERSION_NOT_BOUND':
+        raise AssertionError('Unbound source version accepted')
+    if marker in capture.getvalue() or marker in json.dumps([good_result,unbound_time,rejected,wrong_class,unbound,redirect_result,error_result,encoding_result,version_result,unbound_version]):
         raise AssertionError('Non-target content leaked')
     return {'status':'PASS','target_facts':good_result['accepted_facts'],'discarded_rows':good_result['discarded_rows'],
             'unbound_requests_blocked':3,'redirect_blocked':True,'error_sanitized':True,
-            'invalid_encoding_blocked':True,'late_publication_blocked':True,'discarded_text_logged':False}
+            'invalid_encoding_blocked':True,'late_publication_blocked':True,'discarded_text_logged':False,
+            'wrong_version_blocked':True,'unbound_version_blocked':True}
 
 
 if __name__=='__main__':print(json.dumps(test(),sort_keys=True))
