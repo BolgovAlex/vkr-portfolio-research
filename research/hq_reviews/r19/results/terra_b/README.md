@@ -48,6 +48,7 @@ Python 3, стандартная библиотека, запуск из кор�
 ```sh
 python3 -B research/hq_reviews/r19/results/terra_b/run_cash.py --check
 python3 -B research/hq_reviews/r19/results/terra_b/test_cash.py
+python3 -B research/hq_reviews/r19/results/terra_b/independent/verify_r19.py | cmp - research/hq_reviews/r19/results/terra_b/independent/result.txt
 ```
 
 [Отрицательные пробы](negative_controls.json) включают строгий ноль, частичный UNKNOWN, повтор ключа в векторе, несовпадение эталона, STOP с сохранением прежних выходов и проверку одного вектора на трех книгах
@@ -63,4 +64,9 @@ git read-tree -mu HEAD
 git checkout --detach "$R19_SHA"
 GIT_NO_LAZY_FETCH=1 python3 -B research/hq_reviews/r19/results/terra_b/run_cash.py --check
 GIT_NO_LAZY_FETCH=1 python3 -B research/hq_reviews/r19/results/terra_b/test_cash.py
+GIT_NO_LAZY_FETCH=1 python3 -B research/hq_reviews/r19/results/terra_b/independent/verify_r19.py | cmp - research/hq_reviews/r19/results/terra_b/independent/result.txt
 ```
+
+[Независимое ревью](independent/REVIEW.md)
+
+[Журнал чистого повтора кандидата](CLEAN_REPLAY.md)
