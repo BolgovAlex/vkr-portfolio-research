@@ -25,6 +25,8 @@
 Из корня клона с опубликованной веткой:
 
 ```bash
+export GIT_NO_LAZY_FETCH=1
+export GIT_ALLOW_PROTOCOL=
 python3 -B research/individual_d21/verify_inputs.py
 python3 -B research/individual_d21/test_filter.py
 python3 -B research/individual_d21/test_url_filter.py
