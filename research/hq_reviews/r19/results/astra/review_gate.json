@@ -1,0 +1,141 @@
+{
+  "M2_identity_differences": {
+    "daily": {
+      "expected": "0.0147642281890073771375714555282193039707",
+      "observed": "0.0147645312775152043242650022151044053006",
+      "path": [
+        22,
+        "drawdown"
+      ]
+    },
+    "fills": {
+      "expected_sha256": "128b3e694bc3b34fe565ed956b35cb92e2809db1d0c2b80cca36a0068ac226bc",
+      "observed_sha256": "90086859942011f88a2172cb3db4a391469d0e96ed3ef57ac7606db4c84dfb9f",
+      "path": []
+    },
+    "signals": {
+      "expected": "1.642030162999681E-17",
+      "observed": "0.0",
+      "path": [
+        "2019-12-31",
+        "targets",
+        "CUSIP.018802108"
+      ]
+    },
+    "submitted": {
+      "expected_sha256": "f861b037db33d5e1020e9496d2fb169006fafa8e24c5de6bd357705a7f805f57",
+      "observed_sha256": "ee668e91dc36983c199884b2a16fa3c3ac14481df26b4627eb1b571a02fe7b2a",
+      "path": [
+        1,
+        2
+      ]
+    }
+  },
+  "controls": {
+    "B": "8/8",
+    "H": "8/8",
+    "M": "0/4"
+  },
+  "expected_dates": 253,
+  "expected_signals": [
+    "2019-12-31",
+    "2020-01-31",
+    "2020-02-28",
+    "2020-03-31",
+    "2020-04-30",
+    "2020-05-29",
+    "2020-06-30",
+    "2020-07-31",
+    "2020-08-31",
+    "2020-09-30",
+    "2020-10-30",
+    "2020-11-30"
+  ],
+  "observed_paths": {
+    "B": "3/3",
+    "H": "3/3",
+    "M": "0/3"
+  },
+  "primary_date_rows": "0/2277",
+  "primary_decisions": "0/108",
+  "rejected": {
+    "H_as_M": {
+      "expected": "UNKNOWN",
+      "observed": "PASS",
+      "path": "$.paths[7].status"
+    },
+    "authorize_failed_identity": {
+      "expected": "STOP",
+      "observed": "PASS",
+      "path": "$.controls[4].status"
+    },
+    "count_as_float": {
+      "expected": "int",
+      "observed": "float",
+      "path": "$.paths[0].sessions"
+    },
+    "duplicate_calendar": {
+      "expected": "unique JSON key",
+      "observed": "duplicate",
+      "path": "calendar"
+    },
+    "equal_mass_order": {
+      "expected": "1",
+      "observed": "2",
+      "path": "$.paths[1].scenario"
+    },
+    "missing_day_same_length": {
+      "expected": "2020-01-17",
+      "observed": "2020-01-16",
+      "path": "$.calendar[12]"
+    },
+    "one_missing_decision": {
+      "expected": "12",
+      "observed": "11",
+      "path": "$.paths[5].decisions"
+    },
+    "one_missing_mark": {
+      "expected": "253",
+      "observed": "252",
+      "path": "$.paths[0].sessions"
+    },
+    "prefix_as_full": {
+      "expected": "72f5c6269454fb6f7f26d3b046fae631a78c1ab05dbde6e73816b073e7855d42",
+      "observed": "bc28b1d44998dd49514b98642ad3604d9d0bd4f61cbb47921983979766569459",
+      "path": "$.paths[4].ledger_sha256.daily"
+    },
+    "renormalized_survivors": {
+      "expected": "9",
+      "observed": "8",
+      "path": "$.paths.length"
+    },
+    "renormalized_with_placeholder": {
+      "expected": "1/9",
+      "observed": "0",
+      "path": "$.paths[0].weight"
+    },
+    "same_labels_different_payloads": {
+      "expected": "95564.84148500",
+      "observed": "105192.78853100",
+      "path": "$.paths[4].nav_usd"
+    },
+    "terminal_shift": {
+      "expected": "2020-12-30",
+      "observed": "2020-12-31",
+      "path": "$.paths[5].terminal"
+    },
+    "unweighted_for_weighted": {
+      "expected": "['decisions', 'kind', 'ledger_sha256', 'nav_usd', 'policy', 'prefix_sha256', 'scenario', 'sessions', 'status', 'terminal', 'weight']",
+      "observed": "['decisions', 'kind', 'ledger_sha256', 'nav_usd', 'policy', 'sessions', 'status', 'terminal', 'weight']",
+      "path": "$.paths[0].keys"
+    },
+    "zero_ledger_with_scenario_label": {
+      "expected": "6664d52ab36e9a683ee4d515099d1ca5686da2084c72c95f9a47c1431aa565ae",
+      "observed": "c03c2ea2ac9bf78b2271768cc6836b0aa2555be82926f8b3d6853a4ed89a8467",
+      "path": "$.paths[3].ledger_sha256.daily"
+    }
+  },
+  "status": "PASS",
+  "transitions": 252,
+  "valid_projection": "PASS"
+}
