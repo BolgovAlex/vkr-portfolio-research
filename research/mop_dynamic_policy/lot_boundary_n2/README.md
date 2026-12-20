@@ -23,7 +23,7 @@
 
 ## Воспроизведение
 
-Задать BASE как абсолютный путь к копии закрепленной базы, N2 как каталог lot_boundary_n2, Q как каталог HQ со скриптом verify.py, OUT как [папку package](package) с сохраненными результатами. PY указывает на CPython с NumPy и PyArrow. В локальном повторе CPython 3.13.2, NumPy 2.3.5 и PyArrow 21.0.0
+Задать BASE как абсолютный путь к копии закрепленной базы, N2 как каталог lot_boundary_n2, Q как каталог HQ со скриптом verify.py, OUT как [папку package](package) с сохраненными результатами. PY указывает на среду с зависимостями модуля подачи заявок. В локальном повторе CPython 3.13.2, NumPy 2.3.5, pandas 2.2.3, PyArrow 21.0.0, SciPy 1.17.0 и threadpoolctl 3.6.0
 
 ~~~sh
 "$PY" -I -B "$N2/run.py" --base "$BASE" --hq "$Q" --output "$OUT" --check
