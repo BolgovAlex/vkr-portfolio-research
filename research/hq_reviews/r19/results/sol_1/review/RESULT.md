@@ -13,4 +13,4 @@
 
 Незакрытых замечаний нет. Истинная касса 36 состояний и точный начальный NAV M остаются UNKNOWN. Границы кассы и NAV относятся к совместимости с зафиксированными входами. Вызовов оптимизатора и торгового движка 0
 
-[Независимый расчет](review_independent.py), [его результат](review_independent.json), [построчная сверка и подмены](review_candidate.py), [журнал проверок](review_candidate.log)
+[Независимый расчет](review_independent.py), [его результат](review_independent.json), [построчная сверка и подмены](review_candidate.py), [журнал проверок](review_candidate.log), [первый повтор из чистой копии GitHub](github_clean.log)
