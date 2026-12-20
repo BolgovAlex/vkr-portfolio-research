@@ -1,0 +1,54 @@
+{
+  "base": "f434111fe22c259a61ba0f2f3e01042a452af96c",
+  "budget": {
+    "archive_states": 36,
+    "combinations": 768,
+    "engine_calls": 0,
+    "hold_packets": 12,
+    "hypotheses": 2,
+    "optimizer_calls": 0,
+    "packets": 48,
+    "price_modes": 2,
+    "stress_levels": 4
+  },
+  "files_sha256": {
+    "research/hq_reviews/r17/limits.csv": "37e335183f02e5e46b352c666a85312f580550f9cf02a331046a2f797a980a65",
+    "research/hq_reviews/r17/packets.csv": "ba85a2dfc7ef3d049f5d2ec78718fc641b7916cc62c3c3f61d939eacf08bb635",
+    "research/hq_reviews/r18/CHECKS.md": "203eccd84e2f8c950c147a1ab7bb813b566e7587371b76d6a2e1f09b8e746f16",
+    "research/hq_reviews/r18/HQ_REVIEW_R18.md": "fbcfec652004e24b584212739069c00c88867b261e543ad17938bb72bb991bb4",
+    "research/hq_reviews/r18/PROTOCOL.md": "ad40095ab49c3bb92917f07d89e956583e276c610facb75f5549614aaf4bd9e4",
+    "research/hq_reviews/r18/inputs.json": "0627e9d6fa7fc46ae5a1630ce6a5552e2a5eed177ccfbc743c1ead87a596cd0b",
+    "research/hq_reviews/r18/joint.csv": "1c79187f097872ccb98ff3ba934d081ac07352d99986a09eaebdb0916a3c5695",
+    "research/hq_reviews/r18/radius.py": "37a5725623c23a652c173e5bbf4078c573538891c6a9fa80e26441fd87c285e2",
+    "research/mop_dynamic_policy/robust_buy_reduction_n4/results/frontiers.csv": "de44b6d02b08ab5ca074cbaf8a760feedc5db9a2cf91724d676a26509b9fca70",
+    "research/mop_dynamic_policy/robust_buy_reduction_n4/results/receipt.json": "893ddf7b43cb91b06cdf3cccb1a6ca08087a93147ca538da5a77b26f3486711a"
+  },
+  "hq_calculation_inputs": "89e4d1c66c03e9de0a73ea8fcb5be49711bb528d",
+  "rules": {
+    "buy_multiplier": "floor(alpha * original submitted buy), alpha in [0,1]",
+    "cash": "limit reserve with fee, no sale proceeds",
+    "commission": "3/10000",
+    "hypotheses": [
+      "I",
+      "II"
+    ],
+    "mark_shocks": "independent relative changes around signal marks",
+    "name_cap": "1/10",
+    "prices": [
+      "mark",
+      "limit"
+    ],
+    "risky_cap": "4/5",
+    "stress_bps": [
+      0,
+      1,
+      10,
+      100
+    ]
+  },
+  "signal_range": [
+    "2019-12-31",
+    "2020-11-30"
+  ],
+  "start": "542dd11e9d8fb2917e6028e9492f7c423458be56"
+}
