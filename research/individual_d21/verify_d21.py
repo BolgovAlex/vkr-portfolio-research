@@ -113,6 +113,7 @@ def build(queue,oldmap,claims,attempts,calendar):
           'security_id':x['security_id'],'ex_date_queue':x['ex_date'],'symbol':x['symbol'],'security_class':'COMMON',
           'identity_status_d20':p['identity_status'],'identity_source_d20':p['identity_source'],
           'primary_listing_mic':listing[0]['value'] if listing else UNKNOWN,'primary_listing_source':listing[0]['source_id'] if listing else UNKNOWN,
+          'primary_listing_status':('D20_ACCEPTED_ORIGINAL_NOT_RECHECKED' if x['symbol'] in ('DG','BR') else 'PRE_STOP_RECEIPT_ORIGINAL_NOT_RECHECKED') if listing else 'UNKNOWN',
           'listing_unknown_reason':'Нет проверенной привязки основной площадки на дату события' if not listing else 'NOT_APPLICABLE',
           'listing_unknown_effect':'Нельзя подтвердить применимость ex конкретной площадки' if not listing else 'NOT_APPLICABLE',
           'listing_unlock':'Датированный issuer или SEC документ с тикером, классом и площадкой' if not listing else 'NOT_APPLICABLE',
@@ -133,13 +134,17 @@ def build(queue,oldmap,claims,attempts,calendar):
           'declaration_disagreement':p['declaration_disagreement'],
           'record_date':p['record_date'],'record_source':record_sources,'record_status':p['terms_status']+(';PRE_STOP_CORROBORATION_NOT_RECHECKED' if corroborating else ''),
           'scheduled_pay_date':p['scheduled_pay_date'],'scheduled_pay_qualifier':p['scheduled_pay_qualifier'],'payable_source':record_sources,
+          'payable_status':p['terms_status']+(';PRE_STOP_CORROBORATION_NOT_RECHECKED' if corroborating else ''),
           'gross_usd_per_historical_share':p['gross_per_historical_share'],
           'issuer_paid_date':p['issuer_paid_date'],'issuer_paid_source':p['issuer_paid_source'],
           'issuer_paid_period':p['issuer_paid_period'] if x['symbol']=='FE' else 'NOT_APPLICABLE',
+          'issuer_paid_period_source':p['issuer_paid_period_source'] if x['symbol']=='FE' else 'NOT_APPLICABLE',
+          'issuer_paid_status':'ISSUER_REPORTED_DATE' if p['issuer_paid_date']!=UNKNOWN else ('ISSUER_REPORTED_QUARTER_ONLY' if x['symbol']=='FE' else 'UNKNOWN'),
           'issuer_paid_unknown_reason':'Нет записи эмитента или платежного агента с точной датой' if p['issuer_paid_date']==UNKNOWN else 'NOT_APPLICABLE',
           'issuer_paid_unknown_effect':'Нельзя установить фактическое первое звено платежа' if p['issuer_paid_date']==UNKNOWN else 'NOT_APPLICABLE',
           'issuer_paid_unlock':'Датированный платежный отчет эмитента или платежного агента' if p['issuer_paid_date']==UNKNOWN else 'NOT_APPLICABLE',
           'account_credit_time':UNKNOWN,'account_amount':UNKNOWN,'account_currency':UNKNOWN,'available_time':UNKNOWN,'available_amount':UNKNOWN,
+          'account_status':'UNKNOWN_NO_RESEARCH_ACCOUNT_EVIDENCE',
           'cash_unknown_reason':'Нет привязанных проводок и правил доступности исследуемого счета',
           'cash_effect':'Нельзя подтвердить сумму и момент повторного использования',
           'cash_unlock':'Позиции и сделки счета, журнал депозитария и брокера, применимые удержания и правила доступности',
@@ -158,7 +163,7 @@ def build(queue,oldmap,claims,attempts,calendar):
     summary={'status':'STOP_PARTIAL','queue':len(result),'priority_partially_checked':4,'other_venue_ex':26,
              'issuer_history_pre_stop_observations':2,'direct_exchange_ex_confirmed':0,'issuer_reported_paid_dates':4,
              'account_availability_confirmed':0,'nasdaq_distinct_timeouts':19,'remaining_events_not_fully_searched':26,
-             'reason':'source-filter incident; empty approved source allowlist; independent review and HQ decision pending'}
+             'reason':'source-filter incident; empty approved source allowlist; HQ decision and source-specific review pending'}
     return result,summary
 
 
