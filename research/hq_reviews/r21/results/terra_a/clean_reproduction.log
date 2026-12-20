@@ -1,0 +1,137 @@
+source_commit=7b18a5cf45dd0da2b76f018bb37a2d7db098bcc8
+Python 3.9.6
+precommit_and_precomparison_ancestry=PASS
+PASS sha256 research/hq_reviews/r20/prefix/archive_orders.csv adbc807c624d0ec8b1f82e09156c3c197a8bb997bcd2adcb5afc1e7f8d06c287
+PASS sha256 research/hq_reviews/r20/prefix/calendar.csv 3329901482e94b39564da635e467bf705964768b395d37dd34abfae957018a79
+PASS sha256 research/hq_reviews/r21/market/2019-12-31/marks.csv 65b63cac1487c36a55989965bf8345151ee5de3ccec769df127ea7fbd2ebc4b5
+PASS sha256 research/hq_reviews/r21/market/2019-12-31/closes.csv 1f5ac788282222eb242bf5db186d0681603c472b4ff810a023096ae3a5c070ed
+PASS sha256 research/hq_reviews/r21/market/2020-01-31/marks.csv 0560809ff0cc42943979e20b5ac29e98ae8b7d610bbb62e4b2028ef8d6f37233
+PASS sha256 research/hq_reviews/r21/market/2020-01-31/closes.csv 794dbb43c0172ff21061ab397cb2290b68eafdd01ad4b806c7dfed729c73f9fd
+PASS prepared files=6 signals=2
+archive_orders.csv: OK
+calendar.csv: OK
+market/2019-12-31/marks.csv: OK
+market/2019-12-31/closes.csv: OK
+market/2020-01-31/marks.csv: OK
+market/2020-01-31/closes.csv: OK
+PASS keys=67 fills=67 CONDITIONAL_FULL=67 LIMIT_REFUSAL=0 UNKNOWN=0 STOP=0
+PASS independent exact comparison 67/67
+CONDITIONAL_FULL=67 LIMIT_REFUSAL=0 STOP=0 UNKNOWN=0
+2019-12-31=30 2020-01-31=37
+inactive_exit_orders=10
+buy_limit_boundary_inclusive: PASS
+buy_beyond_limit_explicit_rejection: PASS
+sale_limit_boundary_inclusive: PASS
+sale_beyond_limit_explicit_rejection: PASS
+inactive_entry_stop_preserves_other: PASS
+inactive_existing_position_exit_allowed: PASS
+negative_holding_stop: PASS
+sale_exceeds_available_stop: PASS
+duplicate_orders_preserves_other: PASS
+duplicate_marks_preserves_other: PASS
+duplicate_closes_preserves_other: PASS
+price_missing_unknown_preserves_other: PASS
+price_blank_unknown_preserves_other: PASS
+price_status_blank_unknown_preserves_other: PASS
+price_status_unverified_unknown_preserves_other: PASS
+invalid_close_nan_stop: PASS
+invalid_close_negative_stop: PASS
+invalid_close_zero_stop: PASS
+invalid_close_division_zero_stop: PASS
+zero_order_stop: PASS
+fractional_order_stop: PASS
+fractional_holding_stop: PASS
+mark_disagreement_stop: PASS
+wrong_limit_stop: PASS
+wrong_utc_time_stop: PASS
+wrong_market_next_session_stop: PASS
+invalid_active_stop: PASS
+invalid_mark_stop: PASS
+order_not_next_session_stop: PASS
+later_mark_same_security_ignored_when_early_exists: PASS
+later_mark_does_not_replace_missing_early_mark: PASS
+missing_signal_mark_unknown: PASS
+new_issue_before_admission_unknown: PASS
+missing_later_snapshot_preserves_earlier: PASS
+later_market_and_close_independence: PASS
+synthetic_archive_decoy_ignored: PASS
+changed_input_changes_only_affected_key: PASS
+rational_prices_and_exact_rounding: PASS
+integer_above_float_precision: PASS
+malformed_marks_csv_preserves_other_signal: PASS
+malformed_marks_utf8_preserves_other_signal: PASS
+malformed_closes_csv_preserves_other_signal: PASS
+malformed_closes_utf8_preserves_other_signal: PASS
+malformed_orders_csv_stops_all: PASS
+malformed_orders_utf8_stops_all: PASS
+malformed_keyed_orders_missing_preserves_other: PASS
+malformed_keyed_orders_extra_preserves_other: PASS
+malformed_keyed_marks_missing_preserves_other: PASS
+malformed_keyed_marks_extra_preserves_other: PASS
+malformed_keyed_closes_missing_preserves_other: PASS
+malformed_keyed_closes_extra_preserves_other: PASS
+existing_output_not_overwritten: PASS
+ALL SYNTHETIC TESTS: PASS
+PASS answer=67 archive=67 counts={'MATCH': 67}
+PASS independent archive comparison 67/67
+B=20 H=24 M=23
+positive=50 negative=17 zero=0
+exact_match: PASS
+different_quantity: PASS
+different_signed_quantity: PASS
+different_price: PASS
+different_both: PASS
+answer_missing: PASS
+archive_missing: PASS
+zero_refusal_and_blank_price_match: PASS
+missing_price_is_not_zero: PASS
+full_key_and_chronological_order: PASS
+parse_zero_and_exact_fraction: PASS
+reject_noninteger_quantity: PASS
+reject_missing_quantity: PASS
+reject_nonzero_without_price: PASS
+reject_duplicate_key: PASS
+reject_unclosed_csv: PASS
+sha_tampered_answer: PASS
+sha_tampered_archive: PASS
+sha_tampered_both: PASS
+ALL COMPARISON TESTS: PASS
+research/hq_reviews/r21/results/terra_a/run.py: OK
+research/hq_reviews/r21/results/terra_a/prepare.py: OK
+research/hq_reviews/r21/results/terra_a/compare.py: OK
+research/hq_reviews/r21/results/terra_a/fills.csv: OK
+research/hq_reviews/r21/results/terra_a/diagnostics.csv: OK
+research/hq_reviews/r21/results/terra_a/summary.json: OK
+research/hq_reviews/r21/results/terra_a/first_answer/fills.csv: OK
+research/hq_reviews/r21/results/terra_a/first_answer/diagnostics.csv: OK
+research/hq_reviews/r21/results/terra_a/first_answer/summary.json: OK
+research/hq_reviews/r21/results/terra_a/first_answer/run.log: OK
+research/hq_reviews/r21/results/terra_a/comparison.csv: OK
+research/hq_reviews/r21/results/terra_a/comparison.json: OK
+research/hq_reviews/r21/results/terra_a/comparison.log: OK
+research/hq_reviews/r21/results/terra_a/independent_check.py: OK
+research/hq_reviews/r21/results/terra_a/independent_check.log: OK
+research/hq_reviews/r21/results/terra_a/independent_comparison.py: OK
+research/hq_reviews/r21/results/terra_a/independent_comparison.log: OK
+research/hq_reviews/r21/results/terra_a/synthetic_tests.py: OK
+research/hq_reviews/r21/results/terra_a/synthetic_tests.log: OK
+research/hq_reviews/r21/results/terra_a/compare_tests.py: OK
+research/hq_reviews/r21/results/terra_a/compare_tests.log: OK
+research/hq_reviews/r21/results/terra_a/synthetic_v0_tests.py: OK
+research/hq_reviews/r21/results/terra_a/synthetic_v0.log: OK
+research/hq_reviews/r21/results/terra_a/synthetic_v0_extended_tests.py: OK
+research/hq_reviews/r21/results/terra_a/synthetic_v0_extended.log: OK
+research/hq_reviews/r21/results/terra_a/prepare.log: OK
+research/hq_reviews/r21/results/terra_a/prepared_input_sha256.txt: OK
+research/hq_reviews/r21/results/terra_a/sources.log: OK
+research/hq_reviews/r21/results/terra_a/frozen_sha256.txt: OK
+research/hq_reviews/r21/results/terra_a/run.py: OK
+research/hq_reviews/r21/results/terra_a/prepare.py: OK
+research/hq_reviews/r21/results/terra_a/fills.csv: OK
+research/hq_reviews/r21/results/terra_a/diagnostics.csv: OK
+research/hq_reviews/r21/results/terra_a/summary.json: OK
+research/hq_reviews/r21/results/terra_a/synthetic_tests.py: OK
+research/hq_reviews/r21/results/terra_a/synthetic_tests.log: OK
+research/hq_reviews/r21/results/terra_a/independent_check.py: OK
+research/hq_reviews/r21/results/terra_a/independent_check.log: OK
+clean_tree=PASS
