@@ -1,0 +1,161 @@
+
+[M3]
+PASS {'stage': 'stop', 'states': 2, 'cases': 8, 'trading_calls': 0, 'optimizer_calls': 0, 'holds': 8} SHA256 ac4db4f7c462a917255d49c50b040f4197ee02f5ecc385d64aa65fa9f4a59666
+PASS 8 checks, 18 mutations, zero solver/engine calls, SHA256 c527f64318fcc47b3892e91352cdabb0571f6fb7ab0aa41f776bbb4630f85ff5
+PASS
+
+[N3]
+12 states / 48 combinations, {'CERTIFIED': 48}
+January HQ all_four_match; R15 near-holdings 25/25
+All four exact quantity classifications: {'stable': 213, 'input_dependent': 13}
+Solver calls 0; execution calls 0
+PASS
+
+[A22]
+year,ticker,timing,buy_date,sale_date,buy,sale,deficit,security_id,archive_buy,archive_sale,buy_report_volume,sale_report_volume,basis_sessions,quantity_events,settlement,first_model_delivery_open,actual_delivery
+2019,LNT,lag,2019-05-01,2019-06-03,110,118,8,CUSIP.018802108,126,-126,110564,118591,23,0,2019-05-03,2019-05-06,UNKNOWN
+2019,LNT,execution,2019-05-01,2019-06-03,106,126,20,CUSIP.018802108,126,-126,106595,391516,23,0,2019-05-03,2019-05-06,UNKNOWN
+2020,EXPD,lag,2020-04-01,2020-05-01,144,107,0,CUSIP.302130109,144,-144,245066,107015,22,0,2020-04-03,2020-04-06,UNKNOWN
+2020,EXPD,execution,2020-04-01,2020-05-01,135,136,1,CUSIP.302130109,144,-144,135619,136629,22,0,2020-04-03,2020-04-06,UNKNOWN
+6fa8da325cc8e2161364ead516e318203a7c3b7c6a8cc16b146188c8c62bd951 basis.csv
+a38776ea7f0d89d57defb30e8edf7ea47b01472d859e065245a99e2face5eaca chains.csv
+cc958173327310ca5ef74c5606acbfe0c2e3b6226985b0c610ad724a457bff4e coverage.csv
+d9a4679e921a8e33500c3e39131910f2ab4e05d827e4747a4fc0c872e7968c7f examples.csv
+32cdecf2f7d19bf5469ae13760cb71a8f4bbdd370110f2e59c4f626e41114e8d first_violations.csv
+efa3273bcb8774e1faaaa956fd1284bb385d8a5c1dceb66f61015eb71ecbd0a8 receipt.json
+87806822f245af0066fdee846bb46eb2995ac447cfccc77c16851cef95bfb1db rows.csv
+fb2e1f5c5ce88b401e6fa54b87c473de4aca5651a6b2a790b827f3e64856d1cd summary.csv
+941d0748b03d9b1f2b3040b26431e1de5ed2d19c58324674bd5fe5c315290cce witnesses.csv
+PASS A22: 584 + 597 подач, четыре режима, два свидетеля и повтор без торговли
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+CANDIDATE TABLES 4 724 rows, 1 292 chains, first violations, summary, coverage and basis
+PASS zero opening, late purchase does not repair first violation, negative mechanical retained
+PASS observed zero volume and archived refusal cancel purchases independently
+PASS confirmed split changes pending and settled basis, sale before delivery remains blocked
+PASS unproven basis stops exact chain and keeps unbounded mechanical interval
+PASS unknown auction bounds, no restart after known zero in the controlled balance
+PASS unproven delivery cannot add known holdings
+PASS mismatched archive signs and quantities rejected
+PASS unproven corporate event and mismatched type/ratio stop basis
+PASS
+
+[A23]
+PASS synthetic missing/zero, other venue, class change, late filing, anchor, code, late snapshot
+PASS rows=108 unique=108 strict_unknown=108 groups={'critical_pair': 4, 'critical_sale': 1, 'no_nasdaq_row': 20, 'outside_Q_positive': 74, 'outside_Q_zero': 9}
+results_sha256=faf22e5f434763e5dee86d934889917a1833c907f6b39a6a353af01fb63f80bd
+filing_selection.csv строк: 65 SHA-256: 9531149d8ac8ab18a135139bed9d049122d0a397150754e7a5a2fc2601838d9a
+filing_coverage.csv строк: 108 SHA-256: ce61347e953a2d7fd0d71b61c7903346865b561f99e51e08dc9ee705e24765d4
+выпуски: 29 ключи без предсигнального кандидата: 0
+PASS: одна целевая строка, шесть отброшены, поздний период и неверные входы отклонены
+PASS: каталоги и ссылки, 108 ключей, 29 выпусков, 65 квитанций, 60 полных и 5 частичных, подмены отклонены
+PASS
+
+[D21]
+{"pinned_inputs": 11, "status": "PASS"}
+{"accepted": 1, "artificial_rows": 15, "conflict_labeled": true, "discarded": 14, "discarded_text_logged": false, "plan_as_payment_rejected": true, "status": "PASS", "timing_controls": 4}
+{"accepted": 1, "artificial_rows": 18, "discarded": 17, "discarded_text_logged": false, "status": "PASS"}
+{"accepted_facts": 4, "ambiguous_rows_rejected": true, "chronology_conflict_recorded": true, "conflict_recorded": true, "discarded_rows": 2, "discarded_text_logged": false, "duplicate_header_rejected": true, "invalid_binding_rejected": true, "status": "PASS", "target_rows": 1, "terms_conflict_recorded": true, "wrong_class_rejected": true}
+{"discarded_rows": 1, "discarded_text_logged": false, "error_sanitized": true, "invalid_encoding_blocked": true, "late_publication_blocked": true, "redirect_blocked": true, "status": "PASS", "target_facts": 4, "unbound_requests_blocked": 4, "unbound_version_blocked": true, "wrong_version_blocked": true}
+{"accepted_synthetic_request": 1, "cli_overrides": false, "discarded_text_logged": false, "rejected_before_network": 13, "status": "PASS"}
+{"approved_sources": 0, "network_requests": 0, "state": "PASS"}
+{"network_requests": 0, "status": "PASS", "ticker_attempts": 19, "timeouts": 19}
+{"account_availability_confirmed": 0, "direct_exchange_ex_confirmed": 0, "extra_attempt_records": 47, "issuer_history_pre_stop_observations": 2, "issuer_reported_paid_dates": 4, "nasdaq_distinct_timeouts": 19, "negative_controls": 5, "other_venue_ex": 26, "priority_partially_checked": 4, "queue": 30, "reason": "source-filter incident; empty approved source allowlist; HQ decision and source-specific review pending", "remaining_events_not_fully_searched": 26, "status": "STOP_PARTIAL"}
+PASS
+
+[HQ]
+limits.csv 288 37e335183f02e5e46b352c666a85312f580550f9cf02a331046a2f797a980a65
+holds.csv 26 d759d561271e0c4228db744e5b5b02f83e82263235a7c2dae825c8d1d5a859bf
+packets.csv 892 ba85a2dfc7ef3d049f5d2ec78718fc641b7916cc62c3c3f61d939eacf08bb635
+observed.csv 36 486e7d5b447ccf99d188719c0edac44a3a2e2f5b619fa1d24e80faa9fa189fec
+volume_2021.csv 155 05bacfa8f15e132a33797bd64ce7a41f655424e85224d72fb860d5df441aa0f6
+volume_2019_2020.csv 1181 5be0ca584a0cbff31e8b4d327580b7685a65ca5194502155cba59bd4d5a5f7f0
+calendar.csv 487 a0a1ddec3ba9daeb0b59ac9d701b0119f571fdc9c33b627b1db0f0fdc3a8c90b
+events.csv 30 bd82854acb88889f8a90aacb727191d8c87efa82209b21850a937e17baa82e35
+windows.csv 120 477795857be0b119c167b984b43364cabc5fd392473457f874a57911c3d1774c
+PASS 646 prefixes, 14210 rates checked
+lag missed 7 deeper 22
+execution missed 6 deeper 22
+Outside N2 {'signal': '2020-09-30', 'security_id': 'CUSIP.494368103', 'ticker': 'KMB', 'held': '29', 'in_near25': '0', 'input_dependent': '1', 'archived_signed': '-1', 'proposed_signed': '0', 'binary_fraction_signed': '-1', 'binary_string_signed': '-1'}
+('archive', 'box_limit', 'any_new_name') 30
+('archive', 'box_limit', 'any_new_total') 31
+('archive', 'box_limit', 'either') 36
+('archive', 'box_limit', 'either_new_system') 13
+('archive', 'box_limit', 'name') 34
+('archive', 'box_limit', 'total') 35
+('archive', 'box_mark', 'any_new_name') 0
+('archive', 'box_mark', 'any_new_total') 28
+('archive', 'box_mark', 'either') 33
+('archive', 'box_mark', 'either_new_system') 10
+('archive', 'box_mark', 'name') 23
+('archive', 'box_mark', 'total') 32
+('archive', 'full_limit', 'any_new_name') 30
+('archive', 'full_limit', 'any_new_total') 9
+('archive', 'full_limit', 'either') 32
+('archive', 'full_limit', 'either_new_system') 11
+('archive', 'full_limit', 'name') 32
+('archive', 'full_limit', 'total') 11
+('archive', 'full_mark', 'any_new_name') 0
+('archive', 'full_mark', 'any_new_total') 0
+('archive', 'full_mark', 'either') 0
+('archive', 'full_mark', 'either_new_system') 0
+('archive', 'full_mark', 'name') 0
+('archive', 'full_mark', 'total') 0
+('archive', 'scaled') 21
+('archive', 'start', 'any_new_name') 0
+('archive', 'start', 'any_new_total') 0
+('archive', 'start', 'either') 23
+('archive', 'start', 'either_new_system') 0
+('archive', 'start', 'name') 23
+('archive', 'start', 'total') 4
+('archive', 'target', 'any_new_name') 0
+('archive', 'target', 'any_new_total') 0
+('archive', 'target', 'either') 0
+('archive', 'target', 'either_new_system') 0
+('archive', 'target', 'name') 0
+('archive', 'target', 'total') 0
+('hold', 'box_limit', 'any_new_name') 11
+('hold', 'box_limit', 'any_new_total') 9
+('hold', 'box_limit', 'either') 12
+('hold', 'box_limit', 'either_new_system') 4
+('hold', 'box_limit', 'name') 11
+('hold', 'box_limit', 'total') 11
+('hold', 'box_mark', 'any_new_name') 0
+('hold', 'box_mark', 'any_new_total') 8
+('hold', 'box_mark', 'either') 11
+('hold', 'box_mark', 'either_new_system') 3
+('hold', 'box_mark', 'name') 8
+('hold', 'box_mark', 'total') 10
+('hold', 'full_limit', 'any_new_name') 11
+('hold', 'full_limit', 'any_new_total') 3
+('hold', 'full_limit', 'either') 11
+('hold', 'full_limit', 'either_new_system') 3
+('hold', 'full_limit', 'name') 11
+('hold', 'full_limit', 'total') 4
+('hold', 'full_mark', 'any_new_name') 0
+('hold', 'full_mark', 'any_new_total') 0
+('hold', 'full_mark', 'either') 0
+('hold', 'full_mark', 'either_new_system') 0
+('hold', 'full_mark', 'name') 0
+('hold', 'full_mark', 'total') 0
+('hold', 'scaled') 6
+('hold', 'start', 'any_new_name') 0
+('hold', 'start', 'any_new_total') 0
+('hold', 'start', 'either') 8
+('hold', 'start', 'either_new_system') 0
+('hold', 'start', 'name') 8
+('hold', 'start', 'total') 2
+('hold', 'target', 'any_new_name') 0
+('hold', 'target', 'any_new_total') 0
+('hold', 'target', 'either') 0
+('hold', 'target', 'either_new_system') 0
+('hold', 'target', 'name') 0
+('hold', 'target', 'total') 0
+hold_archived_sales 12
+hold_input_dependent 13
+hold_strict 26
+16 hashes 226 keys 36 archive states 48 packets 892 rows
+PASS
