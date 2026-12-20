@@ -231,8 +231,14 @@ def market_info(sources, dates, issues):
 def compute(root):
     issues = []
     dates = calendar_info(read_csv(root, 'calendar.csv'))
-    fills, composition_ok, actual_digest = fill_info(read_csv(root, 'archive_fills.csv'), dates)
-    if not composition_ok:
+    fill_error = False
+    try:
+        fills, composition_ok, actual_digest = fill_info(read_csv(root, 'archive_fills.csv'), dates)
+    except Problem as error:
+        issues.append(error.detail)
+        fills, composition_ok, actual_digest = {}, False, UNKNOWN
+        fill_error = True
+    if not composition_ok and not fill_error:
         issues.append(issue(UNKNOWN, {'file': 'archive_fills.csv', 'through': dates[-1]}, 'fill_composition',
                             'состав ключей не совпадает с закрепленным, SHA-256 ' + actual_digest))
     market_sources = ['market/2019-12-31/events.csv']
@@ -372,8 +378,8 @@ def write_outputs(output, events, diagnostics, open_rights, summary):
     except OSError as error:
         fail('STOP', {'path': str(output)}, 'output', 'невозможно создать новую папку: ' + type(error).__name__)
     complete = summary['status'] == 'PASS'
+    event_name = 'events.csv' if complete else 'partial_events.csv'
     artifacts = {
-        'events.csv' if complete else 'partial_events.csv': csv_bytes(EVENT_FIELDS, events),
         'rights_diagnostics.csv': csv_bytes(DIAGNOSTIC_FIELDS, diagnostics),
         'open_rights.csv' if complete else 'partial_open_rights.csv': csv_bytes(OPEN_FIELDS, open_rights),
         'summary.json': (json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode('utf-8'),
@@ -381,7 +387,16 @@ def write_outputs(output, events, diagnostics, open_rights, summary):
     try:
         for name, payload in artifacts.items():
             (output / name).write_bytes(payload)
+        temporary = output / '.events.tmp'
+        temporary.write_bytes(csv_bytes(EVENT_FIELDS, events))
+        temporary.replace(output / event_name)
     except OSError as error:
+        failed = {'status': 'STOP', 'key': {'path': str(output)}, 'field': 'output',
+                  'reason': 'не удалось записать диагностику: ' + type(error).__name__}
+        try:
+            (output / 'summary.json').write_text(json.dumps(failed, ensure_ascii=False, sort_keys=True) + '\n', encoding='utf-8')
+        except OSError:
+            pass
         fail('STOP', {'path': str(output)}, 'output', 'не удалось записать диагностику: ' + type(error).__name__)
 
 
