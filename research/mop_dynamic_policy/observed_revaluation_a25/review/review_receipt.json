@@ -1,0 +1,122 @@
+{
+  "candidate_output_sha256": {
+    "cash_events.csv": "96e5d2fb15f3fadf7b6c36d81a5a742de04e51a2fd1897d7df18405139c24a25",
+    "decomposition.csv": "e4dfa854badd973ded68598832a01732e771f3318515064ca2fa10394582daf6",
+    "issues.csv": "e1b341799faf853915739c80ac5fc8148f8efd5c9189491922e9955230437333",
+    "orders.csv": "b35857818b183cf5cf58fcb20d0e682e49a1ca9917d007f3a7fa61b034147e25",
+    "receipt.json": "1bf3187fc5b52fa3c4d98ad3ee2805fe8b50e25b049f565ec97d288e667c0849",
+    "stages.csv": "c5b54bd793aa8f2921ee2f72e66d713cc5a23e9687c698d4b9de5ff252bb54d7",
+    "stops.csv": "72e385b4c13e1bbf7abee6113f62872f3c771b528e4ea969b9e2ee3c80fea6e9",
+    "summary.csv": "cdbe22dcc41e624c820520012f2b7b7a45a6d31e065ea6ffbf54c0e311dd0d57",
+    "transitions.csv": "319ee281894c694557a47df43a99a3d87b1bbc1ee790c2eb9e49435cbb25d8b6"
+  },
+  "candidate_source_sha256": {
+    "PROTOCOL.md": "ff1c04e4ad6860e3ca2a5422c0c98f89e31798ff2cfbba344287ba567d7a4ef9",
+    "cash_a25.py": "87e24c4984d5c8dcd9ce8c27bbaabd49662d0b7752f829759025a7ba4608e75f",
+    "inputs.json": "1fd5a21637b8ba91d03139d092f052891d741a8ea2697430b6d63923c7f46cd2",
+    "inputs_a25.py": "f1524cf987a6448cdd3a2ed7787e18b3dc422779a05a05e2508493f2963293cc",
+    "market_inputs.py": "5b4ea1071291fc356bbb4f2319a00f9169d246322181bbe2666b5dc5282c0373",
+    "math_a25.py": "cb409fac61d72fa6fa47f3aa60a40d85ec280e96dee976ea657c8474ebbe6fc3",
+    "probes.py": "36f7bef2c6db9d1d7e62935cc4ece6ab653f9574eaf22106f4bbcf4cc371c153",
+    "requirements.txt": "9161e8d65cb578ed36429c0b9f6c466a5ad39c516e672ead88673b75c1bc3fd8",
+    "verify.py": "70754b65c315435c98b258683335cc5cdf50c71e7431a0257fb0e3ba2fe359a7"
+  },
+  "checks": {
+    "archive_refusals": 23,
+    "author_tests": 10,
+    "close_stops": 0,
+    "daily_mark_keys": 311,
+    "fixed_key_margins": 3996,
+    "full_fills": 442,
+    "packets": 36,
+    "pinned_git_inputs": 30,
+    "published_outputs_reproduced": 9,
+    "signal_mark_keys": 142,
+    "stages": 216,
+    "submitted_orders": 465,
+    "threshold_records": 204
+  },
+  "github_clone": {
+    "branch": "research/a25-r17",
+    "network_during_review": false,
+    "url": "https://github.com/BolgovAlex/vkr-portfolio-research.git",
+    "uses_git_alternates": false
+  },
+  "independent_result_sha256": "4e7b2c55008045a173d7c38db9fcaccb69df54834b8c2c55bbf6e54d5e321589",
+  "limits": {
+    "actual_execution_and_cash": "UNKNOWN",
+    "scope": "Fixed development packages and first marked execution close"
+  },
+  "observations": {
+    "accrual_rows": 2,
+    "close_worst_issue_switches": 12,
+    "dividend_payment_packets": 18,
+    "dividend_payment_rows": 26,
+    "dividends_paid_usd": "1722.7075",
+    "issue_packet_excesses": [
+      41,
+      0,
+      0,
+      8,
+      8,
+      22
+    ],
+    "name_excess_packets": [
+      23,
+      0,
+      0,
+      6,
+      6,
+      15
+    ],
+    "new_claims_usd": "122.1875",
+    "settlement_rows": 0,
+    "stages": [
+      "start",
+      "quantity",
+      "hq_marks_fee",
+      "price",
+      "price_fee",
+      "close"
+    ],
+    "stock_excess_packets": [
+      4,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "open_material_findings": [],
+  "protocol_commit": "e43813ad6a2fc708bb7d06c337bf9b90a2313653",
+  "resolved": [
+    {
+      "finding": "A missing signal quote could abort the whole package or prevent serialization across an UNKNOWN stage",
+      "location": "math_a25.py:opening_marks and verify.py:issue_rows",
+      "priority": "P2",
+      "verification": "Passive absence leaves stages exact, active absence keeps the independently exact closing valuation, the output reports UNKNOWN and no cross-UNKNOWN delta"
+    }
+  ],
+  "review_sha256": {
+    "REVIEW.md": "e6e5cb678b58e7231688c6b25dbb2cae3452d6ef111a7623b123ea073c5c05ba",
+    "compare_candidate.py": "fc6d67a596afb8ad6da127b1f1761aa250981da9e82e8577afe4d68e32061968",
+    "independent.py": "8871c5b07913191f4d6ae85773e47617e00cc58747044e2801eca0a37eddecb0",
+    "probe_candidate.py": "bdd665fb43c4b0a6886b4c61e0ebf5943049a8f978c0ca223b8901e00d457ead",
+    "review_release.sh": "091cb28a608f8de9080e0da2f1a2a1990a805b3e281713f2c77b7295f02122a8",
+    "review_result.log": "33720385668cb892300a6ca6ace6464541d22bf809f8ea015366fc36d38ea42b"
+  },
+  "reviewed_commit": "bfa944efc894ea9b6c3384e00470e7c4c6cef7b1",
+  "runtime": {
+    "cpython": "3.13.16",
+    "pyarrow": "22.0.0"
+  },
+  "source_revisions": {
+    "a22": "db706c434db54163dd304ee6010fa12e82be3365",
+    "base": "f434111fe22c259a61ba0f2f3e01042a452af96c",
+    "control": "7a9cc32c47c1c735b99aad30b4bc79d62409d4d1",
+    "hq": "a7544aed6d6a698286250bd105d0628d1f9bab8d"
+  },
+  "task": "R17 / Sol 2 / A25",
+  "verdict": "PASS"
+}
