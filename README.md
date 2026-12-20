@@ -5,6 +5,7 @@
 При обычном условном исполнении среднее истории и бустинга 50/50 с весами Келли дало наименьшее худшее отставание среди пяти проверенных стратегий, 9,22 б.п. чистого логарифмического роста. Лидер меняется в двух из трех исключений отдельной разработочной группы. При отказе продаж и двух оценках права Organon среднее 50/50 не прошло исходный стресс-критерий. Приемка на отдельном рынке остается открытой. [Обычное исполнение](research/mop_dynamic_policy/joint_policy_regret_ordinary/README.md), [стресс](research/mop_dynamic_policy/organon_fraction_stress_2021/README.md)
 
 - [Дорожная карта](ROADMAP.md) - порядок работ, критерии завершения и состояние этапов
+- [Московская биржа](ROADMAP.md#moex) - исследовательская программа, [пилот RU1](research/moex_ru1/README.md) и [задания RU2](research/moex_ru1/ru2/HQ_REVIEW_RU2.md)
 - [Карта артефактов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md)
 - [Допуск исследовательских данных](research/acceptance_criteria.md#research-data) - правило выбора цены и проверка чувствительности
 - [Исследовательская программа](research/algorithm_hypotheses/README.md) - ближайшая литература, проверяемые гипотезы и новый математический пилот
