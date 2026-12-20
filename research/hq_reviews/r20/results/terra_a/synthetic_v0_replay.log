@@ -1,0 +1,73 @@
+partial_buy_exact_fee: PASS
+partial_sale_exact_fee: PASS
+explicit_zero_rejection: PASS
+buy_exact_limit: PASS
+sale_exact_limit: PASS
+rational_mark_limit_price: PASS
+integer_and_price_above_float_precision: PASS
+input_replacement_changes_fee: PASS
+ignored_expected_cost_decoy: PASS
+join_by_full_key_not_row_order: PASS
+same_issue_on_two_signals: PASS
+execution_order_across_signals: PASS
+same_issue_in_two_books: PASS
+empty_inputs_are_unknown_or_stop: PASS
+missing_fill_row: PASS
+orphan_fill_row: PASS
+duplicate_order_key: PASS
+duplicate_fill_key: PASS
+wrong_fill_sign: PASS
+quantity_exceeds_order: PASS
+sale_exceeds_available: PASS
+buy_price_above_limit: PASS
+sale_price_below_limit: PASS
+incorrect_buy_limit: PASS
+incorrect_sale_limit: PASS
+fractional_order: PASS
+fractional_fill: PASS
+fractional_holding: PASS
+negative_holding: PASS
+zero_signal_mark: PASS
+nan_signal_mark: PASS
+negative_fill_price: PASS
+missing_fill_price: PASS
+nan_fill_price: PASS
+infinite_fill_price: PASS
+invalid_date: PASS
+execution_before_signal: PASS
+missing_fills_file: PASS
+missing_order_column: PASS
+unclosed_quote_in_fill_price: FAIL: unclosed_quote_in_fill_price: ошибочный вход принят
+invalid_utf8_in_fills: FAIL: invalid_utf8_in_fills: нет статуса STOP/UNKNOWN: Traceback (most recent call last):
+  File "/private<temp>/run.py", line 149, in <module>
+    sys.exit(main(sys.argv))
+  File "/private<temp>/run.py", line 141, in main
+    run(Path(argv[1]), Path(argv[2]))
+  File "/private<temp>/run.py", line 119, in run
+    fills = read_rows(input_dir / "archive_fills.csv", FILL_FIELDS)
+  File "/private<temp>/run.py", line 52, in read_rows
+    if reader.fieldnames != list(fields):
+  File "<python3>/csv.py", line 97, in fieldnames
+    self._fieldnames = next(self.reader)
+  File "<python3>/codecs.py", line 322, in decode
+    (result, consumed) = self._buffer_decode(data, self.errors, final)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 100: invalid start byte
+
+unclosed_quote_in_order_limit: FAIL: unclosed_quote_in_order_limit: ошибочный вход принят
+invalid_utf8_in_orders: FAIL: invalid_utf8_in_orders: нет статуса STOP/UNKNOWN: Traceback (most recent call last):
+  File "/private<temp>/run.py", line 149, in <module>
+    sys.exit(main(sys.argv))
+  File "/private<temp>/run.py", line 141, in main
+    run(Path(argv[1]), Path(argv[2]))
+  File "/private<temp>/run.py", line 118, in run
+    orders = read_rows(input_dir / "archive_orders.csv", ORDER_FIELDS)
+  File "/private<temp>/run.py", line 52, in read_rows
+    if reader.fieldnames != list(fields):
+  File "<python3>/csv.py", line 97, in fieldnames
+    self._fieldnames = next(self.reader)
+  File "<python3>/codecs.py", line 322, in decode
+    (result, consumed) = self._buffer_decode(data, self.errors, final)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 141: invalid start byte
+
+existing_output_directory: PASS
+FAILURES: 4

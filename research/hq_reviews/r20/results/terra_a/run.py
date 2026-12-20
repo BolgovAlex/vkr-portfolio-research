@@ -47,23 +47,30 @@ def iso(value, field, key):
 
 def read_rows(path, fields):
     rows = {}
-    with path.open(encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle)
-        if reader.fieldnames != list(fields):
-            raise Stop(f"{path.name} invalid header: {reader.fieldnames!r}")
-        for row in reader:
-            key = tuple(row.get(field) for field in KEY)
-            if None in row or any(value is None for value in row.values()):
-                raise Stop(f"{key} malformed row in {path.name}")
-            if any(not value or value != value.strip() for value in key):
-                raise Stop(f"{key} empty or padded key in {path.name}")
-            if key in rows:
-                raise Stop(f"{key} duplicate key in {path.name}")
-            signal = iso(row["signal"], "signal", key)
-            execution = iso(row["execution"], "execution", key)
-            if signal >= execution:
-                raise Stop(f"{key} execution is not after signal")
-            rows[key] = row
+    reader = None
+    try:
+        with path.open(encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle, strict=True)
+            if reader.fieldnames != list(fields):
+                raise Stop(f"{path.name} invalid header: {reader.fieldnames!r}")
+            for row in reader:
+                key = tuple(row.get(field) for field in KEY)
+                if None in row or any(value is None for value in row.values()):
+                    raise Stop(f"{key} malformed row in {path.name}")
+                if any(not value or value != value.strip() for value in key):
+                    raise Stop(f"{key} empty or padded key in {path.name}")
+                if key in rows:
+                    raise Stop(f"{key} duplicate key in {path.name}")
+                signal = iso(row["signal"], "signal", key)
+                execution = iso(row["execution"], "execution", key)
+                if signal >= execution:
+                    raise Stop(f"{key} execution is not after signal")
+                rows[key] = row
+    except UnicodeError as exc:
+        raise Stop(f"{path.name} invalid UTF-8: {exc}") from exc
+    except csv.Error as exc:
+        line = reader.reader.line_num if reader is not None else "unknown"
+        raise Stop(f"{path.name} malformed CSV near line {line}: {exc}") from exc
     return rows
 
 
