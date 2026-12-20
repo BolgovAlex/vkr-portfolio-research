@@ -1,0 +1,112 @@
+{
+  "cash": {
+    "ALREADY": 46,
+    "BOUNDED": 42,
+    "ZERO": 88
+  },
+  "gross_floor": "180368602365495872291707/230584300921369395200000",
+  "minima": {
+    "B": {
+      "minimum_positive": "6048706297007924166196159405999820260233/500000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "T1451"
+      ]
+    },
+    "BUY": {
+      "minimum_positive": "6048706297007924166196159405999820260233/500000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "T1451"
+      ]
+    },
+    "H": {
+      "minimum_positive": "4472274504938171471570018627537617390437/250000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "T0211"
+      ]
+    },
+    "SELL": {
+      "minimum_positive": "8272343919870670926568188473336729874067/200000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "T0260"
+      ]
+    },
+    "down": {
+      "minimum_positive": "6048706297007924166196159405999820260233/500000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "T1451"
+      ]
+    },
+    "holds": {
+      "minimum_positive": "510074251601604756521309907639/200000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "H0070"
+      ]
+    },
+    "trades": {
+      "minimum_positive": "6048706297007924166196159405999820260233/500000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "T1451"
+      ]
+    },
+    "up": {
+      "minimum_positive": "8272343919870670926568188473336729874067/200000000000000000000000000000000000000000000000000000",
+      "rows": [
+        "T0260"
+      ]
+    }
+  },
+  "preliminary": [
+    {
+      "affine_recheck": "PASS",
+      "current": "exact",
+      "model": "H",
+      "probe": "separate",
+      "reason": "hold margin CUSIP.704326107",
+      "rounding": "separate",
+      "signal": "2020-01-31",
+      "status": "STOP"
+    },
+    {
+      "affine_recheck": "PASS",
+      "current": "exact",
+      "model": "H",
+      "probe": "paired",
+      "reason": "hold margin CUSIP.478160104",
+      "rounding": "separate",
+      "signal": "2020-02-28",
+      "status": "STOP"
+    }
+  ],
+  "rejected": {
+    "closed_up": "H0002 attained",
+    "confuse_reverse_with_cash": "H0002 cash_lower",
+    "different_objective": "T1451 distance",
+    "divisor_59": "T1451 lower",
+    "drop_exit": "current vector",
+    "empty_as_zero": "T0025 lower",
+    "equality_counts_as_sale": "H0001 cash_attained",
+    "ignore_dependency": "dependent cap",
+    "inflated_kink": "hold margin CUSIP.92343V104",
+    "inflated_minimum": "T1451 lower",
+    "nonpositive_capital": "positive gross",
+    "rank_loss": "positive leading minor",
+    "replace_target_vector": "total",
+    "strict_down": "T1451 attained",
+    "wrong_aggregate_min": "minimum or argmin",
+    "zero_exit_cost": "outside cost"
+  },
+  "rows_checked": 1784,
+  "stats": {
+    "dependent": 20,
+    "gram_matrices": 48,
+    "states_x_modes": 96,
+    "with_exit": 76
+  },
+  "status": "PASS",
+  "verified_files": {
+    "holds.csv": "4844fcc5cc8896a63b5b1a771f9fd3fd8d6de21e9aec7043ea536a631723e468",
+    "summary.json": "d5a5cfcda0800fcf7cc4800441f8b9631252c8e1717a1c006b74cc5858fece8b",
+    "systems.csv": "fc4d6990ef2773b977d4ef1ef0af91517acc9296962da3888b00b5b2cf705f2c",
+    "trades.csv": "299be7a3c8bfef95968f759822b7275ba77d464ad447cdf6007860471513c716"
+  }
+}
