@@ -1,0 +1,60 @@
+GitHub HTTPS, ветка research/sol2-r19-archive
+Проверенный SHA 679bf5ec94913d4d767a917ba9f2fb7e7ece27b4
+CPython 3.13.16
+Клон без Git alternates. После загрузки закрепленных Git-объектов сеть и исходное рабочее дерево отключены
+PASS архив: SHA 12/12, полных сверок 12/12; STOP старая попытка M: 0/4; новая сопоставимая M UNKNOWN
+test_correct_external_slice (__main__.ArchiveProbes.test_correct_external_slice) ... ok
+test_cutoff_substitution_on_cut_tables (__main__.ArchiveProbes.test_cutoff_substitution_on_cut_tables) ... ok
+test_existing_output_cannot_mix_two_runs (__main__.ArchiveProbes.test_existing_output_cannot_mix_two_runs) ... ok
+test_malformed_book_keeps_other_books (__main__.ArchiveProbes.test_malformed_book_keeps_other_books) ... ok
+test_missing_daily_row (__main__.ArchiveProbes.test_missing_daily_row) ... ok
+test_missing_table_keeps_independent_coverage (__main__.ArchiveProbes.test_missing_table_keeps_independent_coverage) ... ok
+test_object_properties_inside_row_may_move (__main__.ArchiveProbes.test_object_properties_inside_row_may_move) ... ok
+test_one_money_value (__main__.ArchiveProbes.test_one_money_value) ... ok
+test_pinned_input_tamper (__main__.ArchiveProbes.test_pinned_input_tamper) ... ok
+test_published_archive_and_old_stop (__main__.ArchiveProbes.test_published_archive_and_old_stop) ... ok
+test_replace_cutoff_with_december_31_same_length (__main__.ArchiveProbes.test_replace_cutoff_with_december_31_same_length) ... ok
+test_signals_date_order_has_same_hash (__main__.ArchiveProbes.test_signals_date_order_has_same_hash) ... ok
+test_submission_packets_swap (__main__.ArchiveProbes.test_submission_packets_swap) ... ok
+test_submission_rows_swap_within_one_packet (__main__.ArchiveProbes.test_submission_rows_swap_within_one_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.693s
+
+OK
+H,signals,12,12,39a9856f04d628474ffa81477df9b47d865bad2e73d30a9ed9f131b2218432a8
+H,submitted,12,12,0e1dd46eeb877782e7c1af1b303cfdace5374b87a80c1b33dec221904ff02b2d
+H,fills,154,154,bc9b486bcbe3a10ad49af3e667f3d65a7f993ad01fc29df354352f667909e8ea
+H,daily,254,253,369acf165372feed2b09e711f633c95349a0ea01833b5dda689b119c3f0bd266
+B,signals,12,12,27a09ea58a0d557be583982246e0e53b3dcfccb9504d312dff2f552650b30802
+B,submitted,12,12,d03c23964ce824272c7eedfc8108fb283a4f2270d5e95e2f89c6966b59e0d0a8
+B,fills,134,134,5603150c7cd195c88311e3085dabea25391c180850ce15bc92da60bfa99b33a8
+B,daily,254,253,c03c2ea2ac9bf78b2271768cc6836b0aa2555be82926f8b3d6853a4ed89a8467
+M,signals,12,12,4100d63c65f097a584d970ed2ce5930ab78052dfc375d914d27adc4ba48e576e
+M,submitted,12,12,0b16ce41e54854bf7d203e93fc7722bd9cbd6b11f3e361b48c94501538f0a408
+M,fills,154,154,128b3e694bc3b34fe565ed956b35cb92e2809db1d0c2b80cca36a0068ac226bc
+M,daily,254,253,9c749062b143feda3b5163ef9fc0d0f08dd2424bf097fb7495bfa3dba43a786e
+historical_STOP,signals,f3050834ea00a05102170be2fd3dd86dd9ded817e7c351bce878e0f8892ca694,['2019-12-31', 'targets', 'CUSIP.018802108']
+historical_STOP,submitted,ef4ee2d1bc05d589bf3bb419e4a4cd10005b9a549d8b65744b3ba9513e774a02,[1, 2]
+historical_STOP,fills,90086859942011f88a2172cb3db4a391469d0e96ed3ef57ac7606db4c84dfb9f,[]
+historical_STOP,daily,06e6306133c66e280cee867c6389db0488999095a3079e1ee9d85eef41eaa55c,[22, 'drawdown']
+PASS 7 work inputs and 4 common pins; 12/12 archive hashes; historical M 0/4
+PASS 254 original / 253 sliced valuations per book including opening; 252 transitions
+PASS first archived divergence, three integer cases and first monetary bridge
+UNKNOWN matched implementation of archived M; standalone M and H-M/B-M risk
+PASS checked independent tuples against both published matrices
+PASS actual_archive_path
+PASS actual_cut_path
+PASS json_row_properties_are_not_row_order
+PASS actual_key_cut_does_not_read_excluded_value
+PASS rejected_30_to_31_one_row_no_duplicate
+PASS rejected_30_to_31_in_archive_duplicate
+PASS rejected_submitted_batch_order
+PASS rejected_submitted_same_day_order
+PASS rejected_signal_order_with_matching_hash
+PASS rejected_one_cent_money_difference
+PASS rejected_missing_daily_row
+PASS malformed H preserves independent B and M coverage
+PASS existing report not overwritten by unsuccessful retry
+PASS 13 independent CLI probes, including a matching hash with wrong row order
+PASS чистое рабочее дерево на точном опубликованном SHA
