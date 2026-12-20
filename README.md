@@ -6,7 +6,7 @@
 
 - [Дорожная карта](ROADMAP.md) - порядок работ, критерии завершения и состояние этапов
 - [США, итоги R18](research/hq_reviews/r18_close/README.md) - проверка ограничений по 759 закрытиям и пяти независимым заданиям
-- [Сначала завершаем исследование США](research/hq_reviews/r19/README.md) - [пять задач R19](research/hq_reviews/r19/HQ_REVIEW_R19.md)
+- [США, итоги R19 и решение штаба](research/hq_reviews/r20/README.md) - [пять модулей R20](research/hq_reviews/r20/HQ_REVIEW_R20.md)
 - [Московская биржа](ROADMAP.md#moex) - пилот RU1 сохранен, RU2-RU6 отложены до приемки США
 - [Карта артефактов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md)
 - [Допуск исследовательских данных](research/acceptance_criteria.md#research-data) - правило выбора цены и проверка чувствительности
