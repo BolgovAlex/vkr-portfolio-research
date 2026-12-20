@@ -1,0 +1,130 @@
+bb3608187979a0a7a07a2191ac75811a08f4a5da
+Python 3.13.16
+Python 3.13.2
+3.13.2 PyArrow 22.0.0
+windows 36 c6f90dca895338c48d055f9fc301a4d030822b576e6e462c823b80f0ac846204
+auction 2 827842c57e15b59332fb6f4c6c66c978507332fe779c7dff36a3396cd3988e09
+sales 4 9fba6d450e9fbebd4971a8f214d18952f1c639cad455a7b294313b62dd4c8956
+PASS R18
+
+[A26]
+shares_signs.csv 12 f0efa9d3191cb8c1713fc542e2f58a55efc73f5c42388346defcb1dee1741123
+shares_witness.csv 1415 bac4abc6fe824476333b7420d00a9515e84ba11bf7eaaf3a6ca51f2d3d52db55
+shares_thresholds.csv 36 a5ded6f0d707387cc477d9c69563abab425945bf5d0794e06776aae7f3a53a13
+shares_budgets.csv 621 10873ad342c270d6a6aa79c1d327f5fe0d2437f5342ce56da24415090c1f120c
+shares_groups.csv 585 0201954070820d8d9e89aeb237b5e455c2331f600293babfc690cc5e1b1d834c
+shares_singles.csv 344 b231c4cb38e8998a9e0df30ddd02a690d39217c72e73b796af6735bb3f7ed38e
+shares_expd_unknown.csv 1 51f59b4668ad11b30fc3243258c2877dfa119cfdc98ec1d34d0add3094626395
+shares_date_2020_03_30.csv 5 4e910568760e7f44598424e159dc00c2fae29f3833b11c2bfa5a654329d2036b
+self-tests PASS; input SHA-256 PASS; 12 A24 bounds PASS
+PASS linked=465 bounds=144 strict_conditional=8 contributions=772 paths=200 single_flips=6 bound_witnesses=22320
+synthetic=PASS common_volume subset_enum ties grouped_keys fixed_zero missing touch
+shares=PASS pins=4 orders=597 keys=214 known=49 signs=12 witnesses=1415
+withdrawal=PASS thresholds=36 budgets=621 groups=585 singles=344 opposite=15
+special_date=PASS known=5 opposite=2 edges=2,13 EXPD=UNKNOWN
+USD synthetic=PASS cap_cases=450 zero_touch=1 opposite=2
+USD audit=PASS links=465 bounds=144 witnesses=22320 free=19776 fixed=2544
+USD withdrawals=PASS key_contributions=772 paths=200 budgets=8 single_flips=6
+USD versus shares=PASS shared_strict=8 shares_only_strict=4 neither_strict=132
+
+[D23]
+{"account_credit_and_spendability": "UNKNOWN", "all_dates_consistent": 151, "cash_envelope_rows": 2232, "cash_ledger_rows": 4320, "cash_states": 36, "cash_summary_rows": 72, "cash_variant_rows": 8928, "central_dates_consistent": 30, "dates_after_conditional_pay": 0, "dates_after_record": 59, "delay_dates_unknown_or_outside": 0, "delayed_open_rows": 120, "event_date_rows": 210, "events": 30, "global_minimums_usd": {"ALL": {"combined": "-50.409580", "delay_only": "78.950420", "ex_only": "147.827920"}, "CONSISTENT": {"combined": "-3.629580", "delay_only": "78.950420", "ex_only": "163.991965"}}, "input_scenarios": 840, "negative_cash_states": [{"first_budget": 2, "minimum_usd": "-50.409580", "scope": "ALL", "series": "B", "signal": "2020-11-30"}, {"first_budget": 3, "minimum_usd": "-3.629580", "scope": "CONSISTENT", "series": "B", "signal": "2020-11-30"}], "pair_budget_control_sha256": "2fa1fa31a7ad2a8f5e6876463212406037685ae3f03057bb030c38bd4ffad65a", "pair_budgets": 186, "pair_full_bounds_equal_D22": 6, "pair_single_shifts": 1080, "scope": "CONDITIONAL_GROSS_RIGHTS_AND_CASH_STRESS_NOT_ACCOUNT_FACTS_OR_RETURNS", "single_sign_reversals": 4, "status": "PASS", "unknown_cash_variants": 0, "unknown_pair_budgets": 0}
+{"checks": {"DG_deadline_and_three_account_substitutions": "REJECTED_AS_EXPECTED", "calendar_gap_edge_and_opening_equality": "PASS", "common_delay_no_double_credit_and_threshold": "PASS", "exhaustive_small_budget_and_witness": "PASS", "same_day_ex_and_CAG_given_scenarios": "PASS", "shared_date_touch_zero_and_empty_reversals": "PASS", "tampered_cash_and_pair_outputs": "REJECTED_AS_EXPECTED", "unknown_zero_and_three_value_chronology": "PASS"}, "status": "PASS"}
+
+[N5]
+Independently checked 96 N4 frontiers and the R18 joint radii
+48 packages / 768 N5 cases / 384 paired hypotheses
+0/extended 20
+0/rescued 50
+0/same 26
+1/extended 20
+1/rescued 50
+1/same 26
+10/extended 19
+10/rescued 45
+10/same 32
+100/extended 16
+100/rescued 31
+100/same 49
+Optimizer calls 0; trading engine calls 0
+
+[A27]
+PASS вычисление A27, 16 файлов, 759 закрытий, 3 начальные строки, 0 STOP/UNKNOWN
+test_exact_caps (__main__.BoundaryProbes.test_exact_caps) ... ok
+test_exhaustive_duration_window (__main__.BoundaryProbes.test_exhaustive_duration_window) ... ok
+test_gap_censor_and_independent_minima (__main__.BoundaryProbes.test_gap_censor_and_independent_minima) ... ok
+test_missing_dated_mark_keeps_proven_checks (__main__.BoundaryProbes.test_missing_dated_mark_keeps_proven_checks) ... ok
+test_sale_exit_needs_no_mark (__main__.BoundaryProbes.test_sale_exit_needs_no_mark) ... ok
+test_switch_worst_and_signal_keep_same_issue_episode (__main__.BoundaryProbes.test_switch_worst_and_signal_keep_same_issue_episode) ... ok
+test_cash_term_unknown_preserves_confirmed_units (__main__.CashProbes.test_cash_term_unknown_preserves_confirmed_units) ... ok
+test_confirmed_zero_dividend_is_no_accrual (__main__.CashProbes.test_confirmed_zero_dividend_is_no_accrual) ... ok
+test_ex_precedes_sale_and_receipt_reclassifies (__main__.CashProbes.test_ex_precedes_sale_and_receipt_reclassifies) ... ok
+test_projected_dates_and_tampered_pin_stop (__main__.CashProbes.test_projected_dates_and_tampered_pin_stop) ... ok
+test_actual_denominators_and_cash_closes (__main__.ReleaseProbes.test_actual_denominators_and_cash_closes) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.081s
+
+OK
+PASS independent 33 inputs, 759 marked closes, 3 opening rows, 72 A25 stages, 666 A25 issues, 72 R18 flags and 7 priority bridges
+Days {'H': [38, 146, 146], 'B': [3, 140, 140], 'M': [30, 167, 167], 'union': [41, 193]}
+H Counter({'issue': 39, '10': 13, 'either': 13, '80': 2})
+B Counter({'issue': 45, '10': 19, 'either': 19, '80': 3})
+M Counter({'issue': 46, '10': 15, 'either': 15, '80': 2})
+{'model': 'H', 'limit': '80', 'start': '2020-11-02', 'last_excess': '2020-11-30', 'previous': '2020-10-30', 'sessions': 20, 'duration_upper': 20, 'recovery': '2020-12-01', 'right_censored': False, 'minimum_usd': Fraction(-1364129893, 1250000), 'minimum_usd_date': '2020-11-16', 'minimum_ratio': Fraction(-5456519572, 595142038035), 'minimum_ratio_date': '2020-11-16', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': '2020-10-01', 'previous_close_ok': True}
+{'model': 'H', 'limit': 'CUSIP.256677105', 'start': '2020-01-02', 'last_excess': '2020-01-02', 'previous': '2019-12-31', 'sessions': 1, 'duration_upper': 1, 'recovery': '2020-01-03', 'right_censored': False, 'minimum_usd': Fraction(-209226563, 10000000), 'minimum_usd_date': '2020-01-02', 'minimum_ratio': Fraction(-209226563, 999763734370), 'minimum_ratio_date': '2020-01-02', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': None, 'previous_close_ok': None}
+{'model': 'B', 'limit': 'CUSIP.256677105', 'start': '2020-01-02', 'last_excess': '2020-01-02', 'previous': '2019-12-31', 'sessions': 1, 'duration_upper': 1, 'recovery': '2020-01-03', 'right_censored': False, 'minimum_usd': Fraction(-104711881, 5000000), 'minimum_usd_date': '2020-01-02', 'minimum_ratio': Fraction(-104711881, 499880881190), 'minimum_ratio_date': '2020-01-02', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': None, 'previous_close_ok': None}
+{'model': 'M', 'limit': 'CUSIP.256677105', 'start': '2020-01-02', 'last_excess': '2020-01-02', 'previous': '2019-12-31', 'sessions': 1, 'duration_upper': 1, 'recovery': '2020-01-03', 'right_censored': False, 'minimum_usd': Fraction(-41845843, 2000000), 'minimum_usd_date': '2020-01-02', 'minimum_ratio': Fraction(-41845843, 199952741570), 'minimum_ratio_date': '2020-01-02', 'with_fills': True, 'signal': False, 'execution_session': True, 'previous_close': None, 'previous_close_ok': None}
+PASS равенство входит в допустимую область
+PASS частичное покрытие не затирает установленное превышение
+PASS UNKNOWN разрывает наблюдаемый эпизод и расширяет интервал
+PASS начальный Close вынесен из знаменателя, 31.12 дает правую цензуру
+PASS USD и долю NAV минимизируют отдельно, неизвестный знаменатель не равен нулю
+PASS одна отсутствующая цена сохраняет архивный агрегат и известный выпуск
+PASS без единой подтвержденной цены нет положительного минимума по живым выпускам
+PASS доказанный отрицательный выпуск сохраняется при неизвестном втором
+PASS смена худшего выпуска не переопределяет идентификаторы эпизодов
+PASS продажа всей позиции дает ноль без подстановки цены и закрывает превышение
+PASS межпакетный счетчик различает UNKNOWN Close, дату сигнала и допустимый прошлый пакет
+PASS дни трех книг и объединение дат делят на разные знаменатели
+PASS неизвестные реквизиты доказанного дивиденда сохраняют подтвержденное количество
+PASS подтвержденный нулевой дивиденд сохраняет известную кассу без даты выплаты
+PASS смена основы 1 × 9 → 2 × 4.5 сохраняет стоимость без нового денежного потока
+PASS 759 Close, 3 начала, дневные оценки и статусы
+PASS 7767 положительных позиций и 126 нулевых строк около границ и заявок
+PASS 759 независимых денежных мостов Close → Close
+PASS 137 наблюдаемых эпизодов, обе даты минимумов и цензура
+PASS 231 переходов после OK с фильтром предыдущего пакета и реального исполнения
+PASS 126 выпусков по книгам, 15 итогов, 253 объединенные даты и знаменатели 253/759/253
+PASS 274 границ с точным вкладом цены, количества, комиссии и прав
+PASS 7 именных мостов DG, H и CAG, включая начисление и выплату CAG
+PASS 36 контрольных пакетов, 666 выпусков и хеши всех таблиц; STOP/UNKNOWN на исходных данных нет
+
+[M5]
+kelly.csv 8 3c5163eb0c438b70aaebd8b89dbc68a0769b67cdae67d4e71a4f32a9a05e4f1b
+S09-M5 55 files verified fa83022fc110dd7c7e9e1f5317bc9f842a53ad4259f27fb8a63b2c6634f9e439
+check_lower.py PASS 16 mutations rejected
+check_upper.py PASS 13 mutations rejected
+minimum trade bounds 0.000000000000012097412594015848332392318811999640520466 0.000000000000234700837086937531676862939987247040285767
+PASS 3.13.16 43 inputs, 804 cells, 1608 trade sides, 176 holds b664b04df0d86cfceca2da5f8efc3031bb31e09ffa23c757c7f8063ed335c067
+
+[Independent D23]
+PASS: 186 pair bounds, 1080 single shifts, 4320 event contributions, 8928 fixed-delay bounds, 2232 envelopes, 72 summaries
+negative states {('B', '2020-11-30', 'ALL'): (2, -50409580), ('B', '2020-11-30', 'CONSISTENT'): (3, -3629580)}
+PASS: calendar edge, zero and UNKNOWN, zero versus sign reversal, no initial strict sign, empty CSV, central chronology, sale on ex, opening on or after signal
+PASS: end-to-end no reversals and unknown center chronology
+
+[Independent N5]
+N5 controls: exact equality on jump, open upper edge, no sales, one-name valuation, fill switch, limit reserve, exhaustive small boxes
+Altered source bytes rejected before parsing
+B 2020-02-28 real fixed WMT worst mask switches at 3 bp for sale CUSIP.233331107
+Initial N4 zero-rho and R18 radii, masks and flags matched for 96 cases [(1, 28), (10, 18), (100, 7)]
+N5 independent exact bisection and direct witnesses for 768 cases
+N5 status counts [(('limit', 0, 'I', 'REDUCED'), 16), (('limit', 0, 'I', 'STOP'), 32), (('limit', 0, 'II', 'FULL'), 5), (('limit', 0, 'II', 'REDUCED'), 30), (('limit', 0, 'II', 'STOP'), 13), (('limit', 1, 'I', 'REDUCED'), 16), (('limit', 1, 'I', 'STOP'), 32), (('limit', 1, 'II', 'FULL'), 5), (('limit', 1, 'II', 'REDUCED'), 30), (('limit', 1, 'II', 'STOP'), 13), (('limit', 10, 'I', 'REDUCED'), 16), (('limit', 10, 'I', 'STOP'), 32), (('limit', 10, 'II', 'FULL'), 5), (('limit', 10, 'II', 'REDUCED'), 29), (('limit', 10, 'II', 'STOP'), 14), (('limit', 100, 'I', 'REDUCED'), 11), (('limit', 100, 'I', 'STOP'), 37), (('limit', 100, 'II', 'FULL'), 3), (('limit', 100, 'II', 'REDUCED'), 21), (('limit', 100, 'II', 'STOP'), 24), (('mark', 0, 'I', 'FULL'), 4), (('mark', 0, 'I', 'REDUCED'), 13), (('mark', 0, 'I', 'STOP'), 31), (('mark', 0, 'II', 'FULL'), 48), (('mark', 1, 'I', 'FULL'), 4), (('mark', 1, 'I', 'REDUCED'), 13), (('mark', 1, 'I', 'STOP'), 31), (('mark', 1, 'II', 'FULL'), 48), (('mark', 10, 'I', 'REDUCED'), 16), (('mark', 10, 'I', 'STOP'), 32), (('mark', 10, 'II', 'FULL'), 32), (('mark', 10, 'II', 'REDUCED'), 11), (('mark', 10, 'II', 'STOP'), 5), (('mark', 100, 'I', 'REDUCED'), 13), (('mark', 100, 'I', 'STOP'), 35), (('mark', 100, 'II', 'FULL'), 14), (('mark', 100, 'II', 'REDUCED'), 17), (('mark', 100, 'II', 'STOP'), 17)]
+N5 after confirmed sales [((0, 'limit', 'expanded'), 7), ((0, 'limit', 'rescued'), 19), ((0, 'limit', 'same'), 22), ((0, 'mark', 'expanded'), 13), ((0, 'mark', 'rescued'), 31), ((0, 'mark', 'same'), 4), ((1, 'limit', 'expanded'), 7), ((1, 'limit', 'rescued'), 19), ((1, 'limit', 'same'), 22), ((1, 'mark', 'expanded'), 13), ((1, 'mark', 'rescued'), 31), ((1, 'mark', 'same'), 4), ((10, 'limit', 'expanded'), 7), ((10, 'limit', 'rescued'), 18), ((10, 'limit', 'same'), 23), ((10, 'mark', 'expanded'), 12), ((10, 'mark', 'rescued'), 27), ((10, 'mark', 'same'), 9), ((100, 'limit', 'expanded'), 7), ((100, 'limit', 'rescued'), 13), ((100, 'limit', 'same'), 28), ((100, 'mark', 'expanded'), 9), ((100, 'mark', 'rescued'), 18), ((100, 'mark', 'same'), 21)]
+N5 B 2020-02-28 [(('limit', 0, 'I'), ('REDUCED', Fraction(112, 333), Fraction(33, 98), 645, ['CUSIP.760759100'])), (('limit', 0, 'II'), ('REDUCED', Fraction(112, 333), Fraction(33, 98), 645, ['CUSIP.760759100'])), (('limit', 1, 'I'), ('REDUCED', Fraction(110, 333), Fraction(1, 3), 649, ['CUSIP.760759100'])), (('limit', 1, 'II'), ('REDUCED', Fraction(110, 333), Fraction(1, 3), 649, ['CUSIP.760759100'])), (('limit', 10, 'I'), ('REDUCED', Fraction(74, 255), Fraction(23, 79), 689, ['CUSIP.760759100'])), (('limit', 10, 'II'), ('REDUCED', Fraction(74, 255), Fraction(23, 79), 689, ['CUSIP.760759100'])), (('limit', 100, 'I'), ('STOP', None, Fraction(0, 1), None, ['CUSIP.760759100'])), (('limit', 100, 'II'), ('STOP', None, Fraction(0, 1), None, ['CUSIP.760759100'])), (('mark', 0, 'I'), ('REDUCED', Fraction(226, 333), Fraction(36, 53), 314, ['ALL'])), (('mark', 0, 'II'), ('FULL', Fraction(1, 1), None, 0, [])), (('mark', 1, 'I'), ('REDUCED', Fraction(226, 333), Fraction(36, 53), 314, ['ALL'])), (('mark', 1, 'II'), ('FULL', Fraction(1, 1), None, 0, [])), (('mark', 10, 'I'), ('REDUCED', Fraction(226, 333), Fraction(36, 53), 314, ['ALL'])), (('mark', 10, 'II'), ('FULL', Fraction(1, 1), None, 0, [])), (('mark', 100, 'I'), ('REDUCED', Fraction(29, 43), Fraction(172, 255), 318, ['ALL'])), (('mark', 100, 'II'), ('REDUCED', Fraction(332, 333), Fraction(1, 1), 9, ['CUSIP.760759100']))]
+Each recorded constraint witness reproduced by direct valuation 11745
+Each reported search point and paired comparison independently matched (3502, 384)
+All N5 published frontier rows, endpoints, limiting constraints and selected residuals matched 768
+Altered published status rejected by the independent recomputation
+Optimizer calls 0; trading engine calls 0
