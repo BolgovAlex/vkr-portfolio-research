@@ -1,0 +1,13 @@
+Development errors, corrected before final output:
+1. Input SHA assertion failed due to a truncated digest literal. Corrected against the pinned protocol digest
+2. pathlib.Path.write_text newline keyword was unsupported by local Python. Replaced with write_bytes
+
+Final command: python3 research/mop_dynamic_policy/a26_r18/shares.py --check
+shares_signs.csv 12 f0efa9d3191cb8c1713fc542e2f58a55efc73f5c42388346defcb1dee1741123
+shares_witness.csv 1415 bac4abc6fe824476333b7420d00a9515e84ba11bf7eaaf3a6ca51f2d3d52db55
+shares_thresholds.csv 36 a5ded6f0d707387cc477d9c69563abab425945bf5d0794e06776aae7f3a53a13
+shares_budgets.csv 621 10873ad342c270d6a6aa79c1d327f5fe0d2437f5342ce56da24415090c1f120c
+shares_groups.csv 585 0201954070820d8d9e89aeb237b5e455c2331f600293babfc690cc5e1b1d834c
+shares_singles.csv 344 b231c4cb38e8998a9e0df30ddd02a690d39217c72e73b796af6735bb3f7ed38e
+shares_expd_candidate.csv 1 47a37b25a444d7255496d71f24aea399b9449355fbe3572a62868e1c3f1f6781
+self-tests PASS; input SHA-256 PASS; 12 A24 bounds PASS
