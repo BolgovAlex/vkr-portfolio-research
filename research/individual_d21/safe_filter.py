@@ -2,7 +2,10 @@
 """D21 structured filtering: never log or return fields from rejected source rows."""
 import datetime as dt
 from decimal import Decimal, InvalidOperation
+import html
 import re
+import unicodedata
+from urllib.parse import unquote, urlsplit
 
 DATE_FIELDS={'ex','record','payable','declaration','issuer_paid'}
 OTHER_FIELDS={'gross','listing'}
@@ -75,3 +78,47 @@ def known_before_decision(published, decision):
     except (ValueError,TypeError):
         return 'UNKNOWN'
     return 'YES' if p<=d else 'NO'
+
+
+def filter_urls(rows, authorized):
+    """Allow only exact, pre-bound historical URLs; never reveal rejected links."""
+    accepted=[]
+    rejected=0
+    for row in rows:
+        if type(row) is not dict:
+            rejected+=1
+            continue
+        sid=row.get('security_id');ex=row.get('ex_date');symbol=row.get('symbol')
+        security_class=row.get('security_class');url=row.get('url')
+        if not all(isinstance(x,str) for x in (sid,ex,symbol,security_class,url)):
+            rejected+=1
+            continue
+        expected=authorized.get((sid,ex))
+        if type(expected) is not dict or symbol!=expected.get('symbol') or security_class!=expected.get('security_class'):
+            rejected+=1
+            continue
+        urls=expected.get('urls')
+        if type(urls) is not dict or url not in urls:
+            rejected+=1
+            continue
+        meta=urls[url]
+        if type(meta) is not dict or meta.get('event_specific') is not True or meta.get('document_year') not in (2019,2020,2021):
+            rejected+=1
+            continue
+        decoded=unicodedata.normalize('NFKC',html.unescape(url))
+        for _ in range(4):
+            next_value=unquote(decoded)
+            if next_value==decoded:
+                break
+            decoded=next_value
+        try:
+            parts=urlsplit(decoded)
+        except ValueError:
+            rejected+=1
+            continue
+        if (len(url)>2048 or parts.scheme!='https' or not parts.hostname or parts.username or parts.password
+                or re.search(r'20(?:2[2-9]|[3-9][0-9])',decoded) or re.search(r'%[0-9a-fA-F]{2}',decoded)):
+            rejected+=1
+            continue
+        accepted.append({'security_id':sid,'ex_date':ex,'symbol':symbol,'security_class':security_class,'url':url})
+    return accepted,{'accepted':len(accepted),'rejected':rejected}
