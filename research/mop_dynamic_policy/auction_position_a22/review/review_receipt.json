@@ -1,0 +1,75 @@
+{
+  "candidate_output_sha256": {
+    "basis.csv": "6fa8da325cc8e2161364ead516e318203a7c3b7c6a8cc16b146188c8c62bd951",
+    "chains.csv": "a38776ea7f0d89d57defb30e8edf7ea47b01472d859e065245a99e2face5eaca",
+    "coverage.csv": "cc958173327310ca5ef74c5606acbfe0c2e3b6226985b0c610ad724a457bff4e",
+    "examples.csv": "d9a4679e921a8e33500c3e39131910f2ab4e05d827e4747a4fc0c872e7968c7f",
+    "first_violations.csv": "32cdecf2f7d19bf5469ae13760cb71a8f4bbdd370110f2e59c4f626e41114e8d",
+    "receipt.json": "efa3273bcb8774e1faaaa956fd1284bb385d8a5c1dceb66f61015eb71ecbd0a8",
+    "rows.csv": "87806822f245af0066fdee846bb46eb2995ac447cfccc77c16851cef95bfb1db",
+    "summary.csv": "fb2e1f5c5ce88b401e6fa54b87c473de4aca5651a6b2a790b827f3e64856d1cd",
+    "witnesses.csv": "941d0748b03d9b1f2b3040b26431e1de5ed2d19c58324674bd5fe5c315290cce"
+  },
+  "candidate_source_sha256": {
+    "PROTOCOL.md": "71fefa8653ec027b92952af35efa072b00cb021ab7af1c29fed499aafe4160c9",
+    "basis_a22.py": "8e06d23d36a009f2dc5749d433f46c88163bb73a659a963be0710ee53ebaf799",
+    "inputs.json": "90026ceadd753076b78565845c0451179bab854dac3e734cdbc2c964f45b1dde",
+    "inputs_a22.py": "46f37fa423b47648d2ee011b56d4b420f19e74c2cd59f70b7b122f7d299a52b8",
+    "inventory.py": "b246e0b689c37e9dbcacc1596e656879260b5a9607811f61d2a294df448a5025",
+    "probes.py": "7b838b5774a1a020a3639235254a546338e2537fe67c2aeebb86534bc2bae95f",
+    "verify.py": "54d50ac92bac5a6f8ef0a1e266767af67463653698813451d7a0d25489df32dc"
+  },
+  "checks": {
+    "author_probes": 7,
+    "basis_sessions": [
+      12792,
+      13199
+    ],
+    "chain_mode_keys": 1292,
+    "independent_probe_groups": 8,
+    "materialized_rows": 4724,
+    "pinned_git_inputs": 23,
+    "published_outputs_reproduced": 9,
+    "source_chain_keys": 323,
+    "submitted_orders": [
+      584,
+      597
+    ]
+  },
+  "github_clone": {
+    "branch": "research/a22-r16",
+    "url": "https://github.com/BolgovAlex/vkr-portfolio-research.git",
+    "uses_git_alternates": false
+  },
+  "limits": {
+    "actual_delivery": "UNKNOWN",
+    "historical_early_report_availability": "UNKNOWN",
+    "late_volume": "retrospective diagnostic",
+    "scope": "2019–2020 fixed order quantities, no trading replay"
+  },
+  "open_material_findings": [],
+  "protocol_commit": "64b561090943207652e6138ab8dde280ded90d6f",
+  "resolved": [
+    {
+      "finding": "An unsupported noncash event with unit ratio was treated as constant basis",
+      "location": "basis_a22.py:basis_transition",
+      "severity": "P2",
+      "verification": "Three mismatched type/ratio probes return UNKNOWN on the reviewed commit"
+    }
+  ],
+  "review_sha256": {
+    "REVIEW.md": "69f69b199f0723dc71aff63f177d16e725d0a515cc78ff0c40c15cb362584b41",
+    "compare_release.py": "2f7e848a294a88528b5edc85c16e2dc09fb3c59a510fff5f9366314a6edb3a37",
+    "independent.py": "5329dd97ee552dffaecd8d11024c562da0a97a2d39d9fa07b78aa8b724f20818",
+    "inventory_probes.py": "835f208524f7102ca54abb86b2ba407624da41cebe884ab5b4114ae642896a5d",
+    "review_release.sh": "e60a7ce12b252dc63f000a31a4dfd8d40b5fb399d5d6ade3b0e764dc0fa89054",
+    "review_result.log": "4f0b3be645f5beaa3088f1bc3e283756d48a57b0ed63853334308d062ca174ea"
+  },
+  "reviewed_commit": "5f66a56e7082161cff3b0393cb4574107db5e581",
+  "runtime": {
+    "cpython": "3.13.16",
+    "pyarrow": "22.0.0"
+  },
+  "task": "R16 / Sol 2 / A22",
+  "verdict": "PASS"
+}
