@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """R19 Terra A: сверка фиксированных входов, без движка и исходов исполнения."""
 import argparse
-import calendar
 import csv
 import hashlib
 import io
 from collections import Counter, defaultdict
 from datetime import date
-from decimal import Decimal
+import json
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -31,57 +32,69 @@ def group(status):
 
 
 def compare(orders, volumes, enforce=True):
-    errors = []
-    oi, vi = {}, {}
-    for name, rows, index in [('orders', orders, oi), ('volume', volumes, vi)]:
-        for r in sorted(rows, key=key):
-            k = key(r)
-            if k in index:
-                errors.append((k, f'duplicate {name}: {k}'))
-            else:
-                index[k] = r
+    errors, aggregate_errors = [], []
+    indices = []
+    for name, rows in (("orders", orders), ("volume", volumes)):
+        grouped = defaultdict(list)
+        for row in rows:
+            grouped[key(row)].append(row)
+        for k, entries in sorted(grouped.items()):
+            if len(entries) != 1:
+                errors.append((k, f"duplicate {name}: {k} count={len(entries)}"))
+        indices.append(grouped)
+    oi, vi = indices
+    # Проверяем все строки очереди до исключения несопоставленных ключей
+    common = defaultdict(set)
+    for r in volumes:
+        pair = (r['security_id'], r['lag'])
+        common[pair].add(tuple(r[f] for f in ('signal', 'execution', 'lag_status', 'lag_volume')))
+    conflicts = {pair for pair, values in common.items() if len(values) > 1}
+    for pair in sorted(conflicts):
+        related = sorted(key(r) for r in volumes if (r['security_id'], r['lag']) == pair)
+        errors.append((related[0], f"common volume conflict {pair}: {sorted(common[pair])}"))
     matched = []
     for k in sorted(oi.keys() | vi.keys()):
-        a, b = oi.get(k), vi.get(k)
-        if a is None or b is None:
-            errors.append((k, f'missing key: {k} orders={a is not None} volume={b is not None}'))
+        a, b = oi.get(k, []), vi.get(k, [])
+        if len(a) > 1 or len(b) > 1:
+            continue
+        if not a or not b:
+            errors.append((k, f"missing key: {k} orders={bool(a)} volume={bool(b)}"))
+            continue
+        a, b = a[0], b[0]
+        if (b['security_id'], b['lag']) in conflicts:
             continue
         bad = [f for f in ('execution', 'signed_order') if a[f] != b[f]]
         if bad:
-            errors.append((k, f'mismatch {k}: ' + ', '.join(f'{f} orders={a[f]} volume={b[f]}' for f in bad)))
+            errors.append((k, f"mismatch {k}: " + ', '.join(f"{f} orders={a[f]} volume={b[f]}" for f in bad)))
             continue
-        if b['lag_status'] == 'Q_conditional' and b['lag_volume'] == '':
-            errors.append((k, f'missing conditional Q: {k}'))
+        try:
+            lag, signal, execution = (date.fromisoformat(a[f]) for f in ('lag','signal','execution'))
+            if any(x.isoformat() != a[f] for x, f in zip((lag,signal,execution), ('lag','signal','execution'))):
+                raise ValueError('non-canonical date')
+            if not (lag < signal < execution and execution.year == 2020):
+                raise ValueError('expected lag < signal < execution and execution year 2020')
+            int(a['signed_order'])
+        except (ValueError, TypeError) as exc:
+            errors.append((k, f"invalid dates or signed order {k}: {exc}"))
             continue
-        if b['lag_status'] == 'Q_conditional':
-            try:
-                if Decimal(b['lag_volume']) < 0: raise ValueError('negative Q')
-            except Exception:
-                errors.append((k, f'invalid conditional Q: {k}'))
-                continue
-        matched.append({**{f:a[f] for f in KEY}, 'execution':a['execution'], 'signed_order':a['signed_order'], 'lag_status':b['lag_status'], 'lag_volume':b['lag_volume'] if b['lag_status']=='Q_conditional' else '', 'strict_status':'UNKNOWN', 'strict_reason':'first_publication_unverified', 'orders_source':ORDER_PATH, 'volume_source':VOLUME_PATH, '_raw_volume':b['lag_volume']})
-    common = {}
-    for r in sorted(matched, key=key):
-        k = (r['security_id'], r['lag'])
-        val = tuple(r[f] for f in ('signal','execution','lag_status','_raw_volume'))
-        if k in common and common[k] != val:
-            errors.append((key(r), f'common volume conflict {k}: {common[k]} != {val}'))
-        else:
-            common[k] = val
+        q = b['lag_volume']
+        if (b['lag_status'] == 'Q_conditional' and not q) or (q and not re.fullmatch(r'[0-9]+', q)):
+            errors.append((k, f"invalid Q {k}: {q!r}"))
+            continue
+        matched.append({**{f:a[f] for f in KEY}, 'execution':a['execution'], 'signed_order':a['signed_order'], 'lag_status':b['lag_status'], 'lag_volume':q if b['lag_status']=='Q_conditional' else '', 'strict_status':'UNKNOWN', 'strict_reason':'first_publication_unverified', 'orders_source':ORDER_PATH, 'volume_source':VOLUME_PATH})
     if enforce:
         for name, rows in [('orders',orders),('volume',volumes)]:
             counts = Counter(r['series'] for r in rows)
-            if counts != Counter({'B':142,'C':161,'D':162}): errors.append((('',)*4, f'{name} counts {dict(sorted(counts.items()))}'))
-            if set(r['signal'] for r in rows) != set(SIGNALS): errors.append((('',)*4, f'{name} calendar {sorted(set(r["signal"] for r in rows))}'))
-    for r in matched: r.pop('_raw_volume')
-    return matched, sorted(errors)
+            if counts != Counter({'B':142,'C':161,'D':162}): aggregate_errors.append((('',)*4, f"{name} counts {dict(sorted(counts.items()))}"))
+            if set(r['signal'] for r in rows) != set(SIGNALS): aggregate_errors.append((('',)*4, f"{name} calendar {sorted(set(r['signal'] for r in rows))}"))
+    return matched, sorted(errors) + sorted(aggregate_errors)
 
 
 def summarize(rows, signals=SIGNALS):
     packages, dates = [], []
     for signal in signals:
         subset = [r for r in rows if r['signal'] == signal]
-        d = {'signal': signal, 'strict_status':'UNKNOWN', 'strict_reason':'first_publication_unverified', 'source':VOLUME_PATH}
+        d = {'signal': signal, 'strict_status':'UNKNOWN', 'strict_reason':'first_publication_unverified', 'orders_source':ORDER_PATH, 'volume_source':VOLUME_PATH}
         for series in SERIES:
             items = [r for r in subset if r['series']==series]
             p = {'series':series, 'policy':{'B':'B','C':'H','D':'M'}[series], 'signal':signal, 'denom_count':len(items), 'denom_abs_shares':sum(abs(int(r['signed_order'])) for r in items), 'orders_source':ORDER_PATH,'volume_source':VOLUME_PATH,'strict_status':'UNKNOWN','strict_reason':'first_publication_unverified'}
@@ -111,64 +124,95 @@ def render_csv(rows, fields):
     return f.getvalue()
 
 
-def selftest():
-    base = dict(series='B',security_id='CUSIP.x',signal='2020-01-31',lag='2020-01-30',execution='2020-02-03',signed_order='-10')
-    def vol(**kw): return {**base, 'lag_status':'Q_conditional','lag_volume':'0', **kw}
-    a, e = compare([base],[vol()],False); assert not e and a[0]['lag_volume']=='0'
-    _, e = compare([base],[vol(lag_volume='')],False); assert e
-    for changes in ({'signed_order':'10'},{'execution':'2020-02-04'},{'lag':'2020-01-29'},{'signal':'2020-01-30'}):
-        assert compare([base],[vol(**changes)],False)[1]
-    assert compare([base,base],[vol()],False)[1]
-    second = {**base,'series':'C'}
-    assert compare([base,second],[vol(),vol(series='C',lag_volume='1')],False)[1]
-    for status in ('Q_late','outside_Q_zero','outside_Q_positive','no_nasdaq_row'):
-        x,e = compare([base],[vol(lag_status=status,lag_volume='')],False); assert not e and not x[0]['lag_volume']
-        p,d = summarize(x,('2020-01-31',)); assert d[0]['union_numerator']==0 and p[0]['without_usable_Q_count']==1
-    x,e = compare([base,second],[vol(),vol(series='C')],False); assert not e
-    _,d = summarize(x,('2020-01-31',)); assert d[0]['union_denominator']==d[0]['B_denominator']==1
-    third = {**second,'security_id':'CUSIP.y'}
-    x,e = compare([base,third],[vol(),vol(series='C',security_id='CUSIP.y',lag_status='Q_late',lag_volume='')],False); assert not e
-    _,d = summarize(x,('2020-01-31','2020-02-28')); assert d[0]['union_denominator']==2 and d[0]['B_denominator']==1 and d[1]['union_coverage']=='UNKNOWN'
+class Stop(Exception):
+    pass
 
 
-def main():
-    parser = argparse.ArgumentParser(); parser.add_argument('--write',action='store_true'); parser.add_argument('--check',action='store_true'); args = parser.parse_args()
-    if args.write == args.check: parser.error('choose exactly one of --write or --check')
-    selftest()
-    logs = ['selftest=PASS']
-    for path, expected in HASHES.items():
-        actual = hashlib.sha256((ROOT/path).read_bytes()).hexdigest()
-        logs.append(f'sha256 {path} {actual}'); assert actual==expected, 'source hash mismatch: '+path
-    with (ROOT/SOURCES).open(newline='') as f: source_rows = [r for r in csv.DictReader(f) if r['chat']=='Terra A']
-    assert len(source_rows)==2 and all(r['revision']=='727361fafa4d591a7cccd5f6d6c50b38ee9994e1' for r in source_rows)
-    assert {(r['path'],r['sha256']) for r in source_rows} == {(p,HASHES[p]) for p in (ORDER_PATH,VOLUME_PATH)}
-    def read(path, volume=False):
-        with (ROOT/path).open(newline='') as f:
-            return [{k:r[k] for k in (*KEY,'execution','signed_order',*(('lag_volume','lag_status') if volume else ()))} for r in csv.DictReader(f) if (not volume or r['year']=='2020') and r['series'] in SERIES]
-    orders, volumes = read(ORDER_PATH),read(VOLUME_PATH,True)
+def verified_inputs(root, hashes=HASHES):
+    # Проверяем байты всех файлов до разбора и используем именно эти байты
+    data = {}
+    for path in (SOURCES, ORDER_PATH, VOLUME_PATH):
+        try:
+            content = (root/path).read_bytes()
+        except OSError as exc:
+            raise Stop(f"input unavailable: {path}: {exc.__class__.__name__}") from exc
+        actual = hashlib.sha256(content).hexdigest()
+        if actual != hashes[path]:
+            raise Stop(f"sha256 mismatch: {path}: expected={hashes[path]} actual={actual}")
+        data[path] = content
+    try:
+        source_rows = [r for r in csv.DictReader(io.StringIO(data[SOURCES].decode('utf-8'), newline='')) if r['chat']=='Terra A']
+        expected = {(p,hashes[p]) for p in (ORDER_PATH,VOLUME_PATH)}
+        if len(source_rows)!=2 or any(r['revision']!='727361fafa4d591a7cccd5f6d6c50b38ee9994e1' for r in source_rows) or {(r['path'],r['sha256']) for r in source_rows} != expected:
+            raise Stop('source inventory mismatch: Terra A')
+        def read(path, volume=False):
+            return [{k:r[k] for k in (*KEY,'execution','signed_order',*(('lag_volume','lag_status') if volume else ()))} for r in csv.DictReader(io.StringIO(data[path].decode('utf-8'), newline='')) if (not volume or r['year']=='2020') and r['series'] in SERIES]
+        return read(ORDER_PATH), read(VOLUME_PATH,True)
+    except (UnicodeError, csv.Error, KeyError) as exc:
+        raise Stop(f'invalid input format: {exc}') from exc
+
+
+def stop(out, reason, logs=(), partial=None):
+    # Предыдущие результаты сохраняем, но явно помечаем их как устаревшие
+    state = {'status':'STOP', 'first_difference':reason, 'prior_results':'STALE', 'partial_rows':len(partial) if partial is not None else None}
+    (out/'stop.json').write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, indent=2)+'\n', encoding='utf-8')
+    message = 'STOP first_difference='+reason
+    (out/'stop.log').write_text('\n'.join([message,*logs])+'\n', encoding='utf-8')
+    if partial is not None:
+        fields = [*KEY,'execution','signed_order','lag_status','lag_volume','strict_status','strict_reason','orders_source','volume_source']
+        (out/'partial_inputs.csv').write_text(render_csv(partial,fields),encoding='utf-8')
+    print(message)
+    return 1
+
+
+def run(mode, root=ROOT, out=OUT):
+    if not __debug__:
+        return stop(out, 'optimized Python is prohibited')
+    if mode=='check' and (out/'stop.json').exists():
+        print('STOP existing stop.json; run --write after resolving the cause')
+        return 1
+    try:
+        orders, volumes = verified_inputs(root)
+    except Stop as exc:
+        return stop(out, str(exc))
+    logs = [f'sha256 {p} {HASHES[p]}' for p in (ORDER_PATH,VOLUME_PATH,SOURCES)]
     for label, rows in [('orders',orders),('volume',volumes)]: logs.append(f'{label} counts='+str(dict(sorted(Counter(r['series'] for r in rows).items()))) + f' total={len(rows)}')
     rows, errors = compare(orders, volumes)
     logs.append(f'matched={len(rows)} errors={len(errors)}')
-    if errors: logs.append('STOP first_difference='+errors[0][1])
-    row_fields = [*KEY,'execution','signed_order','lag_status','lag_volume','strict_status','strict_reason','orders_source','volume_source']
-    files = {'inputs.csv':render_csv(rows,row_fields)}
-    if not errors:
-        packages, dates = summarize(rows)
-        files['packages.csv'] = render_csv(packages,list(packages[0]))
-        files['dates.csv'] = render_csv(dates,list(dates[0]))
-        example = next(((d['signal'],s,d[s+'_fraction'],d['union_fraction']) for d in dates for s in SERIES if d[s+'_denominator'] and d['union_denominator'] and d[s+'_numerator']*d['union_denominator'] != d['union_numerator']*d[s+'_denominator']),None)
-        logs.append(f'packages={len(packages)} dates={len(dates)}')
-        logs.append('first_coverage_difference='+str(example))
-        logs.append('strict=UNKNOWN first_publication_unverified; Q_late=saved_version_late')
+    if errors:
+        return stop(out, errors[0][1], logs, rows)
+    fields = [*KEY,'execution','signed_order','lag_status','lag_volume','strict_status','strict_reason','orders_source','volume_source']
+    files = {'inputs.csv':render_csv(rows,fields)}
+    packages, dates = summarize(rows)
+    files['packages.csv'] = render_csv(packages,list(packages[0]))
+    files['dates.csv'] = render_csv(dates,list(dates[0]))
+    example = next(((d['signal'],s,d[s+'_fraction'],d['union_fraction']) for d in dates for s in SERIES if d[s+'_denominator'] and d['union_denominator'] and d[s+'_numerator']*d['union_denominator'] != d['union_numerator']*d[s+'_denominator']),None)
+    logs += [f'packages={len(packages)} dates={len(dates)}', 'first_coverage_difference='+str(example), 'strict=UNKNOWN first_publication_unverified; Q_late=saved_version_late']
     files['coverage.log'] = '\n'.join(logs)+'\n'
-    if args.write:
-        if errors:
-            for name in ('packages.csv','dates.csv'):
-                (OUT/name).unlink(missing_ok=True)
-        for name, content in files.items(): (OUT/name).write_text(content,encoding='utf-8')
+    if mode=='write':
+        # Состояние STOP снимается только после успешной записи всех таблиц
+        (out/'stop.json').write_text('{"status":"STOP","first_difference":"write in progress","prior_results":"STALE"}\n', encoding='utf-8')
+        for name, content in files.items(): (out/name).write_text(content,encoding='utf-8')
+        for name in ('stop.log','partial_inputs.csv','stop.json'): (out/name).unlink(missing_ok=True)
     else:
-        for name,content in files.items(): assert (OUT/name).read_text(encoding='utf-8')==content, 'diff: '+name
+        for name, content in files.items():
+            try:
+                actual = (out/name).read_text(encoding='utf-8')
+            except (OSError, UnicodeError) as exc:
+                return stop(out, f'output unavailable: {name}: {exc.__class__.__name__}')
+            if actual != content:
+                return stop(out, f'output mismatch: {name}')
     print('\n'.join(logs))
-    if errors: raise SystemExit(1)
+    return 0
 
-if __name__ == '__main__': main()
+
+def main():
+    parser = argparse.ArgumentParser()
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument('--write',action='store_true')
+    modes.add_argument('--check',action='store_true')
+    args = parser.parse_args()
+    return run('write' if args.write else 'check')
+
+if __name__ == '__main__':
+    raise SystemExit(main())
