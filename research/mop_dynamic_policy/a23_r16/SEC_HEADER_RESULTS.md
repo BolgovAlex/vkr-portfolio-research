@@ -15,5 +15,7 @@ SHA-256 `filing_header_extract.csv` - `56e6158451253ce41b0e0277684bfa0996077a0d5
 
 ```sh
 python3 -I -B research/mop_dynamic_policy/a23_r16/extract_filing_headers.py --selftest
-python3 -I -B research/mop_dynamic_policy/a23_r16/extract_filing_headers.py --source <каталог_полных_источников> > повтор.csv
+python3 -I -B research/mop_dynamic_policy/a23_r16/extract_filing_headers.py --source "$SEC_SOURCE_DIR" > sec_headers_repeat.csv
 ```
+
+Перед повтором переменная `SEC_SOURCE_DIR` должна указывать на каталог полных исходных файлов без символических ссылок. Проверка 108 строк через `audit.py --check` эти внешние файлы не требует
