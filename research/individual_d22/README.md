@@ -47,9 +47,10 @@ Python 3, только стандартная библиотека. `--check` п
 ```sh
 python3 -B research/individual_d22/run_d22.py --check
 python3 -B research/individual_d22/test_d22.py
+python3 -B research/individual_d22/independent/verify_d22.py | cmp - research/individual_d22/independent/result.json
 ```
 
-Для чистой копии получить ветку из GitHub, выбрать SHA из карточки сдачи и материализовать только разрешенные входы и эту папку
+Для чистой копии получить ветку из GitHub, задать переменную D22_SHA опубликованным SHA из карточки сдачи и материализовать только разрешенные входы и эту папку
 
 ```sh
 git clone --filter=blob:none --no-checkout --single-branch --branch research/terra-b-d22-r17 https://github.com/BolgovAlex/vkr-portfolio-research.git d22-clean
@@ -57,9 +58,10 @@ cd d22-clean
 git sparse-checkout init --no-cone
 printf '/research/hq_reviews/r17/HQ_REVIEW_R17.md\n/research/hq_reviews/r17/events.csv\n/research/hq_reviews/r17/windows.csv\n/research/hq_reviews/r17/calendar.csv\n/research/individual_d22/\n' > .git/info/sparse-checkout
 git read-tree -mu HEAD
-git checkout --detach <SHA_из_карточки>
+git checkout --detach "$D22_SHA"
 GIT_NO_LAZY_FETCH=1 python3 -B research/individual_d22/run_d22.py --check
 GIT_NO_LAZY_FETCH=1 python3 -B research/individual_d22/test_d22.py
+GIT_NO_LAZY_FETCH=1 python3 -B research/individual_d22/independent/verify_d22.py | cmp - research/individual_d22/independent/result.json
 ```
 
-При изменении входа или результата сверка должна завершиться ошибкой. Проверка не превращает входной статус источника или модельную дату в факт по счету
+[Независимое ревью](independent/REVIEW.md), [журнал повтора кандидата](CLEAN_REPLAY.md). При изменении входа или результата сверка должна завершиться ошибкой. Проверка не превращает входной статус источника или модельную дату в факт по счету
