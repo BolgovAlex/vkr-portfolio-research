@@ -29,6 +29,14 @@ class Problem(Exception):
 
 def read_table(path, fields):
     reader = None
+    if fields == ORDER_FIELDS:
+        identity = KEY
+    elif fields == MARK_FIELDS:
+        identity = ("signal", "security_id")
+    elif fields == CLOSE_FIELDS:
+        identity = ("date", "security_id")
+    else:
+        identity = ("date",)
     try:
         with path.open(encoding="utf-8", newline="") as handle:
             reader = csv.DictReader(handle, strict=True)
@@ -36,8 +44,12 @@ def read_table(path, fields):
                 raise Problem("STOP", f"{path.name}: invalid header")
             rows = []
             for row in reader:
-                if None in row or any(value is None for value in row.values()):
-                    raise Problem("STOP", f"{path.name}: malformed row near line {reader.line_num}")
+                malformed = None in row or any(value is None for value in row.values())
+                if malformed:
+                    if any(not row.get(field) for field in identity):
+                        raise Problem("STOP", f"{path.name}: malformed row without key near line {reader.line_num}")
+                    row = {field: row.get(field) or "" for field in fields}
+                    row["_problem"] = f"{path.name}: malformed row near line {reader.line_num}"
                 rows.append(row)
             return rows
     except FileNotFoundError as exc:
@@ -83,6 +95,9 @@ def calendar_dates(input_dir):
     rows = read_table(input_dir / "calendar.csv", ("date",))
     if not rows:
         raise Problem("UNKNOWN", "empty calendar")
+    for row in rows:
+        if row.get("_problem"):
+            raise Problem("STOP", row["_problem"])
     dates = [iso(row["date"], "calendar date") for row in rows]
     if any(left >= right for left, right in zip(dates, dates[1:])):
         raise Problem("STOP", "calendar dates duplicate or out of order")
@@ -117,6 +132,8 @@ def unique(rows, key_func, key, label):
         raise Problem("UNKNOWN", f"missing {label}")
     if len(matches) != 1:
         raise Problem("STOP", f"duplicate {label}")
+    if matches[0].get("_problem"):
+        raise Problem("STOP", matches[0]["_problem"])
     return matches[0]
 
 
@@ -158,7 +175,8 @@ def evaluate(order, input_dir, dates, cache):
     if quantity < 0 and -quantity > held:
         raise Problem("STOP", "sale exceeds available shares")
     marks = market_table(input_dir, signal_text, "marks", cache)
-    mark = unique(marks, lambda row: row["security_id"], security, "signal mark")
+    mark = unique(marks, lambda row: (row["signal"], row["security_id"]),
+                  (signal_text, security), "signal mark")
     if mark["signal"] != signal_text:
         raise Problem("STOP", "mark has wrong signal")
     signal_time(mark["signal_at_utc"], signal)
@@ -188,6 +206,39 @@ def evaluate(order, input_dir, dates, cache):
     return key + (str(quantity), price_text), key + ("CONDITIONAL_FULL", "close within limit", price_text)
 
 
+def market_issues(cache, groups, dates):
+    """Report identifiable unused defects without suppressing independent fills."""
+    result = []
+    used_marks = {(key[1], key[3]) for key in groups}
+    used_closes = {(key[1], key[2], key[3]) for key in groups}
+    for (signal, kind), rows in cache.items():
+        if isinstance(rows, Problem):
+            continue
+        buckets = defaultdict(list)
+        if kind == "marks":
+            for row in rows:
+                if row["signal"] == signal:
+                    buckets[(signal, row["security_id"])].append(row)
+            for key, entries in buckets.items():
+                if key not in used_marks and (len(entries) > 1 or any(r.get("_problem") for r in entries)):
+                    reason = "duplicate unused signal mark" if len(entries) > 1 else entries[0]["_problem"]
+                    result.append(("", signal, "", key[1], "STOP", reason, ""))
+        else:
+            try:
+                signal_date = date.fromisoformat(signal)
+                idx = dates.index(signal_date)
+                next_session = dates[idx + 1].isoformat()
+            except (ValueError, IndexError):
+                continue
+            for row in rows:
+                if row["date"] == next_session:
+                    buckets[(signal, row["date"], row["security_id"])].append(row)
+            for key, entries in buckets.items():
+                if key not in used_closes and (len(entries) > 1 or any(r.get("_problem") for r in entries)):
+                    reason = "duplicate unused execution close" if len(entries) > 1 else entries[0]["_problem"]
+                    result.append(("", signal, key[1], key[2], "STOP", reason, ""))
+    return result
+
 def compute(input_dir):
     try:
         orders = read_table(input_dir / "archive_orders.csv", ORDER_FIELDS)
@@ -208,6 +259,8 @@ def compute(input_dir):
         try:
             if len(groups[key]) != 1:
                 raise Problem("STOP", "duplicate order key")
+            if groups[key][0].get("_problem"):
+                raise Problem("STOP", groups[key][0]["_problem"])
             if calendar_problem is not None:
                 raise calendar_problem
             fill, diagnostic = evaluate(groups[key][0], input_dir, dates, cache)
@@ -215,6 +268,8 @@ def compute(input_dir):
             diagnostics.append(diagnostic)
         except Problem as issue:
             diagnostics.append(key + (issue.status, issue.reason, issue.close))
+    diagnostics.extend(market_issues(cache, groups, dates))
+    diagnostics.sort(key=lambda x: (x[2], x[1], x[0], x[3]))
     return fills, diagnostics
 
 

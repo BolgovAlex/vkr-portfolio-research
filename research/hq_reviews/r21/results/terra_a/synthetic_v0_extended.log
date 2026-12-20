@@ -1,0 +1,55 @@
+buy_limit_boundary_inclusive: PASS
+buy_beyond_limit_explicit_rejection: PASS
+sale_limit_boundary_inclusive: PASS
+sale_beyond_limit_explicit_rejection: PASS
+inactive_entry_stop_preserves_other: PASS
+inactive_existing_position_exit_allowed: PASS
+negative_holding_stop: PASS
+sale_exceeds_available_stop: PASS
+duplicate_orders_preserves_other: PASS
+duplicate_marks_preserves_other: PASS
+duplicate_closes_preserves_other: PASS
+price_missing_unknown_preserves_other: PASS
+price_blank_unknown_preserves_other: PASS
+price_status_blank_unknown_preserves_other: PASS
+price_status_unverified_unknown_preserves_other: PASS
+invalid_close_nan_stop: PASS
+invalid_close_negative_stop: PASS
+invalid_close_zero_stop: PASS
+invalid_close_division_zero_stop: PASS
+zero_order_stop: PASS
+fractional_order_stop: PASS
+fractional_holding_stop: PASS
+mark_disagreement_stop: PASS
+wrong_limit_stop: PASS
+wrong_utc_time_stop: PASS
+wrong_market_next_session_stop: PASS
+invalid_active_stop: PASS
+invalid_mark_stop: PASS
+order_not_next_session_stop: PASS
+later_mark_same_security_ignored_when_early_exists: FAIL: неверный код 1: STOP keys=2 fills=1 CONDITIONAL_FULL=1 LIMIT_REFUSAL=0 UNKNOWN=0 STOP=1
+STOP ('H', '2019-12-31', '2020-01-02', 'SYN.A') duplicate signal mark
+
+later_mark_does_not_replace_missing_early_mark: FAIL: ('H', '2019-12-31', '2020-01-02', 'SYN.A'): статус 'STOP' вместо 'UNKNOWN'
+missing_signal_mark_unknown: PASS
+new_issue_before_admission_unknown: PASS
+missing_later_snapshot_preserves_earlier: PASS
+later_market_and_close_independence: PASS
+synthetic_archive_decoy_ignored: PASS
+changed_input_changes_only_affected_key: PASS
+rational_prices_and_exact_rounding: PASS
+integer_above_float_precision: PASS
+malformed_marks_csv_preserves_other_signal: PASS
+malformed_marks_utf8_preserves_other_signal: PASS
+malformed_closes_csv_preserves_other_signal: PASS
+malformed_closes_utf8_preserves_other_signal: PASS
+malformed_orders_csv_stops_all: PASS
+malformed_orders_utf8_stops_all: PASS
+malformed_keyed_orders_missing_preserves_other: FAIL: состав diagnostics {('', '', '', '')} != {('H', '2019-12-31', '2020-01-02', 'SYN.B'), ('H', '2019-12-31', '2020-01-02', 'SYN.A')}
+malformed_keyed_orders_extra_preserves_other: FAIL: состав diagnostics {('', '', '', '')} != {('H', '2019-12-31', '2020-01-02', 'SYN.B'), ('H', '2019-12-31', '2020-01-02', 'SYN.A')}
+malformed_keyed_marks_missing_preserves_other: FAIL: ('H', '2019-12-31', '2020-01-02', 'SYN.B'): статус 'STOP' вместо 'CONDITIONAL_FULL'
+malformed_keyed_marks_extra_preserves_other: FAIL: ('H', '2019-12-31', '2020-01-02', 'SYN.B'): статус 'STOP' вместо 'CONDITIONAL_FULL'
+malformed_keyed_closes_missing_preserves_other: FAIL: ('H', '2019-12-31', '2020-01-02', 'SYN.B'): статус 'STOP' вместо 'CONDITIONAL_FULL'
+malformed_keyed_closes_extra_preserves_other: FAIL: ('H', '2019-12-31', '2020-01-02', 'SYN.B'): статус 'STOP' вместо 'CONDITIONAL_FULL'
+existing_output_not_overwritten: PASS
+FAILURES: later_mark_same_security_ignored_when_early_exists, later_mark_does_not_replace_missing_early_mark, malformed_keyed_orders_missing_preserves_other, malformed_keyed_orders_extra_preserves_other, malformed_keyed_marks_missing_preserves_other, malformed_keyed_marks_extra_preserves_other, malformed_keyed_closes_missing_preserves_other, malformed_keyed_closes_extra_preserves_other
