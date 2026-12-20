@@ -5,6 +5,12 @@ from source import F, U, V, need, read, select, MOP, CASES
 
 
 def integer_proposal(n,p,nav,proven,lower,upper):
+    """One exact-money synthetic example, not a consensus of representations.
+
+    Here proven refers to x = n*p/nav in exact cash units. The implication
+    does not hold for a separate binary64 variable, even at its own kink.
+    No portfolio rule calls this helper.
+    """
     need(0<=lower<=upper and p>0 and nav>0,'range')
     if proven:
         need(lower<=n*p/nav<=upper,'wrong account mapping')
