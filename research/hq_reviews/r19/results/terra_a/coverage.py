@@ -199,7 +199,7 @@ def run(mode, root=ROOT, out=OUT):
     if mode=='write':
         # Состояние STOP снимается только после успешной записи всех таблиц
         (out/'stop.json').write_text(json.dumps({'status':'STOP','first_difference':'write in progress','prior_results':'STALE','partial_status':'STALE' if (out/'partial_inputs.csv').exists() else 'ABSENT'}, sort_keys=True)+'\n', encoding='utf-8')
-        for name, content in files.items(): (out/name).write_text(content,encoding='utf-8')
+        for name, content in files.items(): (out/name).write_bytes(content.encode('utf-8'))
         for name in ('stop.log','partial_inputs.csv','stop.json'): (out/name).unlink(missing_ok=True)
     else:
         for name, content in files.items():

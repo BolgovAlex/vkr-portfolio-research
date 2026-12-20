@@ -132,6 +132,26 @@ class NegativeTests(unittest.TestCase):
                 self.assertEqual(json.loads((out/'stop.json').read_text())['partial_status'],'ABSENT')
                 EXAMPLES['crlf'] = output.getvalue().strip()
 
+    def test_normal_outputs_are_written_as_utf8_lf_bytes(self):
+        rows, errors = c.compare([self.base],[self.v],False)
+        self.assertFalse(errors)
+        original_write_text = Path.write_text
+        normal_files = {'inputs.csv','packages.csv','dates.csv','coverage.log'}
+        def guard_text(path, *args, **kwargs):
+            if path.name in normal_files:
+                raise AssertionError('normal output used text-mode write: '+path.name)
+            return original_write_text(path, *args, **kwargs)
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            with patch.object(c,'verified_inputs',return_value=([self.base],[self.v])), patch.object(c,'compare',return_value=(rows,[])), patch.object(Path,'write_text',guard_text), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(c.run('write',out=out),0)
+                self.assertEqual(c.run('check',out=out),0)
+            for name in sorted(normal_files):
+                data = (out/name).read_bytes()
+                self.assertIn(b'\n',data)
+                self.assertNotIn(b'\r',data)
+                self.assertEqual(data.decode('utf-8').encode('utf-8'),data)
+
     def test_two_stops_mark_previous_partial_stale(self):
         safe = {**self.base, 'security_id':'CUSIP.safe'}
         with tempfile.TemporaryDirectory() as d:
