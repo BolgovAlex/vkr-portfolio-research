@@ -8,9 +8,11 @@ import io
 import json
 from pathlib import Path
 import re
+import sys
 
 from bounded_request import run_bound_request
 from controlled_table import valid_schema
+from safe_filter import filter_urls, _date
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -43,10 +45,30 @@ def validate_binding(item,queue,prior,source_map):
               and Decimal(str(anchor['gross']))==Decimal(old['gross_per_historical_share']))
     except (InvalidOperation,KeyError,TypeError):return 'ANCHOR_NOT_BOUND'
     if not same:return 'ANCHOR_MISMATCH'
-    refs=item.get('identity_source_ids')
-    if type(refs) is not list or len(set(refs))<2 or not all(isinstance(x,str) and x in source_map for x in refs):return 'IDENTITY_NOT_BOUND'
-    if any(not re.fullmatch(r'[0-9a-f]{64}',source_map[x].get('sha256',source_map[x].get('source_sha256',''))) for x in refs):return 'IDENTITY_NOT_BOUND'
+    proofs=item.get('identity_evidence')
+    if type(proofs) is not list or len(proofs)<2 or any(type(x) is not dict for x in proofs):return 'IDENTITY_NOT_BOUND'
+    if {x.get('role') for x in proofs}!={'CUSIP','PRIMARY_LISTING'}:return 'IDENTITY_NOT_BOUND'
+    if item.get('primary_listing_mic') not in ('XNYS','XNAS'):return 'IDENTITY_NOT_BOUND'
+    ids=[];hashes=[];urls=[];origins=[]
+    for proof in proofs:
+        ref=proof.get('id');source=source_map.get(ref) if isinstance(ref,str) else None
+        if source is None:return 'IDENTITY_NOT_BOUND'
+        sha=source.get('sha256',source.get('source_sha256',''));url=source.get('url')
+        if not isinstance(sha,str) or not re.fullmatch(r'[0-9a-f]{64}',sha) or not isinstance(url,str):return 'IDENTITY_NOT_BOUND'
+        if any(proof.get(k)!=item[k] for k in ('security_id','symbol','security_class','primary_listing_mic')):return 'IDENTITY_MISMATCH'
+        document_date=proof.get('document_date')
+        if (proof.get('source_sha256')!=sha or not isinstance(proof.get('locator'),str) or not proof['locator']
+                or not isinstance(proof.get('originating_entity'),str) or not proof['originating_entity']
+                or not isinstance(document_date,str) or _date(document_date)!=document_date
+                or not isinstance(source.get('observed_utc'),str)):return 'IDENTITY_NOT_BOUND'
+        ids.append(ref);hashes.append(sha);urls.append(url);origins.append(proof['originating_entity'])
+    if min(len(set(ids)),len(set(hashes)),len(set(urls)),len(set(origins)))<2:return 'IDENTITY_NOT_BOUND'
     if item.get('identity_binding')!='INDEPENDENTLY_VERIFIED_SINGLE_COMMON':return 'IDENTITY_NOT_BOUND'
+    candidate={k:item[k] for k in ('security_id','ex_date','symbol','security_class','url')}
+    meta={k:v for k,v in item.items() if k not in ('id','security_id','ex_date','symbol','security_class','url')}
+    authorized={(item['security_id'],item['ex_date']):{'symbol':item['symbol'],'security_class':'COMMON','urls':{item['url']:meta}}}
+    approved,_=filter_urls([candidate],authorized)
+    if len(approved)!=1:return 'URL_REJECTED'
     return 'OK'
 
 
@@ -78,8 +100,13 @@ def run_from_bytes(source_id,manifest_raw,queue_raw,prior_raw,old_sources_raw,ne
     except (ValueError,TypeError,KeyError,UnicodeDecodeError,json.JSONDecodeError):return {'state':'MANIFEST_INVALID'}
 
 
+class _QuietParser(argparse.ArgumentParser):
+    def error(self,message):
+        self.exit(2,'ERROR INVALID_ARGUMENTS\n')
+
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--verify',action='store_true');parser.add_argument('--source-id')
+    parser=_QuietParser();parser.add_argument('--verify',action='store_true');parser.add_argument('--source-id')
     args=parser.parse_args()
     if args.verify and args.source_id:raise ValueError('Choose verify or source id')
     if not args.verify and args.source_id is None:raise ValueError('Choose verify or source id')
@@ -89,6 +116,8 @@ def main():
     result=run_from_bytes('' if args.verify else args.source_id,*raw)
     if args.verify and result.get('state')=='SOURCE_NOT_APPROVED':result={'state':'PASS','approved_sources':len(json.loads(raw[0])['sources']),'network_requests':0}
     print(json.dumps(result,sort_keys=True))
+    if args.verify and result.get('state')!='PASS':sys.exit(1)
+    if not args.verify and result.get('state')!='ONE_TARGET_ROW':sys.exit(1)
 
 
 if __name__=='__main__':main()
