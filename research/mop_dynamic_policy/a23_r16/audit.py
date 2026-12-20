@@ -1,0 +1,245 @@
+"""Воспроизводимая классификация 108 закрепленных ключей R16 A23."""
+
+import argparse
+import bisect
+import collections
+import csv
+import hashlib
+import io
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+PINS = {
+    'research/hq_reviews/r16/terra_a.csv': '99a59c469366d0c1ce740d65b0f67afd15be2382108668cc02f636df175249a2',
+    'research/mop_dynamic_policy/a19_r15/lag_2019.csv': 'ca970e093042797183343c1d35dac0fc40e1bc4344e2e7c1b20159a991ed07e4',
+    'research/mop_dynamic_policy/a20_r14b/lag_2020.csv': 'fff2f1d63b641aba9239dc21f8c31365e534d9569759b1028a606c24c437f55c',
+    'research/mop_dynamic_policy/a20_r14b/lag_2021.csv': 'ee153b6f5f00f29a02ee90e3282219159c3ff6348bc1361b079b7b232013a2df',
+    'research/mop_dynamic_policy/a23_r16/sec13f_extract.csv': '60314d1e10d90032cca183307a2657630467ceb1bdced420c37ec465db4fcc17',
+    'research/mop_dynamic_policy/a23_r16/filing_coverage.csv': 'ce61347e953a2d7fd0d71b61c7903346865b561f99e51e08dc9ee705e24765d4',
+    'data/release_v1/market_inputs/sessions.csv': '0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655',
+}
+OUT = HERE / 'results.csv'
+FIELDS = [
+    'year', 'lag', 'signal', 'execution', 'security_id', 'symbol_hint', 'group',
+    'issue_lag_status', 'issue_signal_status', 'issue_execution_status',
+    'ticker_lag_status', 'ticker_signal_status', 'ticker_execution_status',
+    'class_lag_status', 'class_signal_status', 'class_execution_status',
+    'share_unit_status', 'primary_listing_lag_status', 'primary_listing_signal_status',
+    'primary_listing_execution_status', 'crossstats_listing_code_model_match',
+    'crossstats_q_closing_shares_candidate', 'other_venue_shares_not_primary',
+    'volume_status', 'publication_time_status', 'version_status', 'strict_signal_status',
+    'reason', 'crossstats_file', 'crossstats_sha256', 'prior_sec_filing_date',
+    'prior_sec_filing_path', 'prior_sec_filing_status', 'sec13f_q1_class_diagnostic',
+    'sec13f_q3_class_diagnostic', 'sec13f_class_scope',
+]
+KEY_FIELDS = ('lag', 'signal', 'execution', 'security_id')
+
+
+def load(relative):
+    raw = (ROOT / relative).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PINS[relative]:
+        raise ValueError('input SHA mismatch: ' + relative)
+    return list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'), newline='')))
+
+
+def key(row):
+    return tuple(row[name] for name in KEY_FIELDS)
+
+
+def validate_dates(row):
+    values = [date.fromisoformat(row[name]) for name in KEY_FIELDS[:3]]
+    if not (date(2018, 1, 1) <= values[0] < values[1] < values[2] <= date(2021, 12, 31)):
+        raise ValueError('date outside allowed window or unordered')
+    if int(row['year']) != values[2].year:
+        raise ValueError('execution year mismatch')
+
+
+def candidate_filing(row):
+    if row['prior_filing_status'] != 'candidate_not_independent_identity':
+        raise ValueError('unexpected filing status')
+    if date.fromisoformat(row['prior_filing_date']) > date.fromisoformat(row['lag']):
+        raise ValueError('filing later than lag')
+    if not row['prior_filing_path'].startswith('edgar/data/'):
+        raise ValueError('unexpected filing path')
+    return row['prior_filing_date'], row['prior_filing_path'], row['prior_filing_status']
+
+
+def classify_volume(group, row):
+    observed = row['volume_status']
+    q = row['nasdaq_q_closing_shares']
+    other = row['other_venue_closing_shares']
+    if group in ('critical_pair', 'critical_sale'):
+        if observed != 'Q_positive' or not q.isdigit() or int(q) <= 0 or other:
+            raise ValueError('unexpected Nasdaq candidate')
+        return q, '', 'nasdaq_q_candidate_not_independently_identified', 'first_publication_and_version_unproven'
+    if observed != group or q:
+        raise ValueError('unexpected non-primary volume')
+    if group == 'no_nasdaq_row':
+        if other:
+            raise ValueError('missing row must not become zero')
+        return '', '', 'unknown_missing_nasdaq_row', 'no_primary_auction_volume_or_identity'
+    if group == 'outside_Q_zero':
+        if other != '0':
+            raise ValueError('outside Q zero not preserved')
+    elif group == 'outside_Q_positive':
+        if not other.isdigit() or int(other) <= 0:
+            raise ValueError('outside Q positive not preserved')
+    else:
+        raise ValueError('unexpected group')
+    return '', other, 'unknown_primary_other_venue_observed', 'no_primary_auction_volume_or_identity'
+
+
+def diagnostic_class(q1, q3):
+    if not q1 and not q3:
+        return 'no_sec13f_extract_for_key'
+    if not q1 or not q3:
+        raise ValueError('incomplete quarter list')
+    return 'quarterly_diagnostic_same_class_not_dated_identity' if q1 == q3 else 'quarterly_diagnostic_different_classes_review_required'
+
+
+def assemble(queue, previous, coverage, classes, sessions):
+    qkeys = set()
+    for row in queue:
+        validate_dates(row)
+        if key(row) in qkeys:
+            raise ValueError('duplicate queue key')
+        qkeys.add(key(row))
+    if len(qkeys) != 108:
+        raise ValueError('expected 108 unique keys')
+    sec2021 = {x['security_id'] for x in queue if x['year'] == '2021'}
+    if len(sec2021) != 27:
+        raise ValueError('expected 27 securities in 2021')
+    c = {}
+    for item in classes:
+        if item['security_id'] not in sec2021 or item['period'] not in ('2021-Q1', '2021-Q3'):
+            raise ValueError('unexpected SEC 13F class extract')
+        ck = item['security_id'], item['period']
+        if ck in c:
+            raise ValueError('duplicate SEC 13F class')
+        c[ck] = item['class']
+    if len(c) != 54:
+        raise ValueError('expected 54 SEC 13F classes')
+    old = {}
+    for record in previous:
+        # Отбор до вывода и использования дополнительных полей
+        k = (record['lag'], record['signal'], record.get('execution') or record.get('planned_session'), record['security_id'])
+        if k not in qkeys:
+            continue
+        if k in old:
+            raise ValueError('duplicate old key')
+        old[k] = record
+    cov = {}
+    for item in coverage:
+        if key(item) not in qkeys or key(item) in cov:
+            raise ValueError('coverage key mismatch')
+        cov[key(item)] = item
+    if set(old) != qkeys or set(cov) != qkeys:
+        raise ValueError('coverage mismatch')
+    allowed_sessions = sorted({r['session_date'] for r in sessions if '2018-01-01' <= r['session_date'] <= '2021-12-31'})
+    out = []
+    for item in queue:
+        k = key(item)
+        lag, signal, execution, sid = k
+        pos = bisect.bisect_left(allowed_sessions, signal)
+        if pos == 0 or pos + 1 >= len(allowed_sessions) or allowed_sessions[pos-1:pos+2] != [lag, signal, execution]:
+            raise ValueError('queue calendar mismatch')
+        prior = old[k]
+        if prior['signal_symbol'] != item['prior_symbol']:
+            raise ValueError('model symbol hint mismatch')
+        filing_date, filing_path, filing_status = candidate_filing(cov[k])
+        qvol, other, volume_status, reason = classify_volume(item['group'], prior)
+        q1, q3 = c.get((sid, '2021-Q1'), ''), c.get((sid, '2021-Q3'), '')
+        class_scope = diagnostic_class(q1, q3)
+        row = dict(zip(FIELDS, [''] * len(FIELDS)))
+        row.update({name: item[name] for name in ('year', 'lag', 'signal', 'execution', 'security_id', 'group')})
+        row.update({
+            'symbol_hint': item['prior_symbol'],
+            'issue_lag_status': 'UNKNOWN', 'issue_signal_status': 'UNKNOWN', 'issue_execution_status': 'UNKNOWN',
+            'ticker_lag_status': 'UNKNOWN_model_hint_only', 'ticker_signal_status': 'UNKNOWN_model_hint_only',
+            'ticker_execution_status': 'UNKNOWN_model_hint_only',
+            'class_lag_status': 'UNKNOWN', 'class_signal_status': 'UNKNOWN', 'class_execution_status': 'UNKNOWN',
+            'share_unit_status': 'UNKNOWN_issue_basis',
+            'primary_listing_lag_status': 'UNKNOWN', 'primary_listing_signal_status': 'UNKNOWN',
+            'primary_listing_execution_status': 'UNKNOWN',
+            'crossstats_listing_code_model_match': prior['reported_listing_market'],
+            'crossstats_q_closing_shares_candidate': qvol, 'other_venue_shares_not_primary': other,
+            'volume_status': volume_status,
+            'publication_time_status': 'UNKNOWN_first_publication', 'version_status': 'UNKNOWN_asof_version',
+            'strict_signal_status': 'UNKNOWN', 'reason': reason,
+            'crossstats_file': prior['source_file'], 'crossstats_sha256': prior['source_sha256'],
+            'prior_sec_filing_date': filing_date, 'prior_sec_filing_path': filing_path,
+            'prior_sec_filing_status': filing_status, 'sec13f_q1_class_diagnostic': q1,
+            'sec13f_q3_class_diagnostic': q3, 'sec13f_class_scope': class_scope,
+        })
+        out.append(row)
+    return out
+
+
+def render(rows):
+    stream = io.StringIO(newline='')
+    writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue().encode('utf-8')
+
+
+def selftest():
+    missing = {'volume_status': 'no_nasdaq_row', 'nasdaq_q_closing_shares': '', 'other_venue_closing_shares': ''}
+    assert classify_volume('no_nasdaq_row', missing)[:2] == ('', '')
+    invalid = dict(missing, other_venue_closing_shares='0')
+    try:
+        classify_volume('no_nasdaq_row', invalid)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('missing row silently converted to zero')
+    zero = {'volume_status': 'outside_Q_zero', 'nasdaq_q_closing_shares': '', 'other_venue_closing_shares': '0'}
+    assert classify_volume('outside_Q_zero', zero)[:2] == ('', '0')
+    assert diagnostic_class('COM', 'CL A') == 'quarterly_diagnostic_different_classes_review_required'
+    assert diagnostic_class('COM', 'COM') == 'quarterly_diagnostic_same_class_not_dated_identity'
+    late = {'prior_filing_status': 'candidate_not_independent_identity', 'prior_filing_date': '2021-11-02',
+            'lag': '2021-10-28', 'prior_filing_path': 'edgar/data/1/x.txt'}
+    try:
+        candidate_filing(late)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('late filing accepted')
+    print('PASS synthetic missing/zero, other venue, class change, late filing')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--selftest', action='store_true')
+    parser.add_argument('--write', action='store_true')
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    if sum((args.selftest, args.write, args.check)) != 1:
+        parser.error('choose exactly one mode')
+    if args.selftest:
+        selftest()
+        return
+    queue = load('research/hq_reviews/r16/terra_a.csv')
+    previous = []
+    for path in ('research/mop_dynamic_policy/a19_r15/lag_2019.csv',
+                 'research/mop_dynamic_policy/a20_r14b/lag_2020.csv',
+                 'research/mop_dynamic_policy/a20_r14b/lag_2021.csv'):
+        previous.extend(load(path))
+    rows = assemble(queue, previous,
+                    load('research/mop_dynamic_policy/a23_r16/filing_coverage.csv'),
+                    load('research/mop_dynamic_policy/a23_r16/sec13f_extract.csv'),
+                    load('data/release_v1/market_inputs/sessions.csv'))
+    output = render(rows)
+    if args.write:
+        OUT.write_bytes(output)
+    elif OUT.read_bytes() != output:
+        raise ValueError('published output differs from fixed inputs')
+    counts = collections.Counter(row['group'] for row in rows)
+    print('PASS rows=108 unique=108 strict_unknown=108 groups=' + str(dict(sorted(counts.items()))))
+    print('results_sha256=' + hashlib.sha256(output).hexdigest())
+
+
+if __name__ == '__main__':
+    main()
