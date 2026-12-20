@@ -33,7 +33,7 @@ def test():
         raise AssertionError('Incorrect synthetic filter counts')
     if marker in capture.getvalue() or marker in json.dumps(filtered) or marker in json.dumps(counts):
         raise AssertionError('Rejected text leaked')
-    if set(filtered[0])!={'security_id','ex_date','symbol','security_class','field','value','qualifier'}:
+    if set(filtered[0])!={'security_id','ex_date','symbol','security_class','field','value','qualifier','event_match'}:
         raise AssertionError('Unexpected output fields')
     if known_before_decision('2020-01-02T10:00:00+00:00','2020-01-02T09:00:00+00:00')!='NO':
         raise AssertionError('Late information admitted')
@@ -41,8 +41,18 @@ def test():
         raise AssertionError('Timezone not enforced')
     if known_before_decision('2020-01-02T10:00:00Z','2020-01-02T11:00:00+00:00')!='YES':
         raise AssertionError('Earlier information rejected')
+    if known_before_decision('2022-01-01T10:00:00Z','2022-01-01T11:00:00Z')!='UNKNOWN':
+        raise AssertionError('Decision outside permitted period')
+    alternate=dict(base,value='2020-06-02')
+    result,_=filter_rows([alternate],allowed)
+    if len(result)!=1 or result[0]['event_match']!='CONFLICT_UNBOUND':
+        raise AssertionError('Unbound conflicting ex not labeled')
+    plan=dict(base,field='issuer_paid',value='2020-06-15',qualifier='ON_OR_BEFORE')
+    if filter_rows([plan],allowed)[0]:
+        raise AssertionError('Plan promoted to actual payment')
     return {'status':'PASS','artificial_rows':len(rows),'accepted':counts['accepted'],
-            'discarded':counts['rejected'],'discarded_text_logged':False,'timing_controls':3}
+            'discarded':counts['rejected'],'discarded_text_logged':False,'timing_controls':4,
+            'conflict_labeled':True,'plan_as_payment_rejected':True}
 
 
 if __name__=='__main__':
