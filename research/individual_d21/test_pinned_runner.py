@@ -34,8 +34,8 @@ def test():
          'expected_headers':['ex date','record','payable','amount'],'event_anchor':{'record_date':'2020-06-02','payable_date':'2020-06-15','gross':'0.45'},
          'primary_listing_mic':'XNYS','identity_binding':'INDEPENDENTLY_VERIFIED_SINGLE_COMMON'}
     src['identity_evidence']=[
-        {'id':'proof1','role':'CUSIP','security_id':src['security_id'],'symbol':src['symbol'],'security_class':'COMMON','primary_listing_mic':'XNYS','source_sha256':'a'*64,'locator':'synthetic locator 1','originating_entity':'synthetic_filer_1','document_date':'2020-05-01'},
-        {'id':'proof2','role':'PRIMARY_LISTING','security_id':src['security_id'],'symbol':src['symbol'],'security_class':'COMMON','primary_listing_mic':'XNYS','source_sha256':'b'*64,'locator':'synthetic locator 2','originating_entity':'synthetic_filer_2','document_date':'2020-05-02'},
+        {'id':'proof1','role':'CUSIP','security_id':src['security_id'],'symbol':src['symbol'],'security_class':'COMMON','primary_listing_mic':'XNYS','source_sha256':'a'*64,'locator':'synthetic locator 1','originating_entity':'CIK:0000000001','document_date':'2020-05-01'},
+        {'id':'proof2','role':'PRIMARY_LISTING','security_id':src['security_id'],'symbol':src['symbol'],'security_class':'COMMON','primary_listing_mic':'XNYS','source_sha256':'b'*64,'locator':'synthetic locator 2','originating_entity':'CIK:0000000002','document_date':'2020-05-02'},
     ]
     def manifest(items):return json.dumps({'schema_version':1,'queue_sha256':digest(qraw),'sources':items},sort_keys=True).encode()
     names=('MANIFEST_SHA','QUEUE_SHA','D20_SHA','D20_SOURCES_SHA','NEW_SOURCES_SHA')
@@ -59,17 +59,19 @@ def test():
             no_schema=copy.deepcopy(src);del no_schema['expected_headers'];bad_schema=run([no_schema])
             no_proof=copy.deepcopy(src);no_proof['identity_evidence']=no_proof['identity_evidence'][:1];bad_proof=run([no_proof])
             wrong_identity=copy.deepcopy(src);wrong_identity['identity_evidence'][0]['security_id']='CUSIP.999999999';bad_identity=run([wrong_identity])
-            duplicate_proof=copy.deepcopy(src);duplicate_proof['identity_evidence'][1].update({'id':'proof1','source_sha256':'a'*64,'originating_entity':'synthetic_filer_1'});same_proof=run([duplicate_proof])
+            duplicate_proof=copy.deepcopy(src);duplicate_proof['identity_evidence'][1].update({'id':'proof1','source_sha256':'a'*64,'originating_entity':'CIK:0000000001'});same_proof=run([duplicate_proof])
+            third_proof=copy.deepcopy(src);third_proof['identity_evidence'].append(copy.deepcopy(third_proof['identity_evidence'][1]));too_many=run([third_proof])
+            same_origin=copy.deepcopy(src);same_origin['identity_evidence'][1]['originating_entity']='  cik:0000000001  ';same_filer=run([same_origin])
             future_url=copy.deepcopy(src);future_url['url']='https://issuer.example/archive/2026/future';bad_url=run([future_url])
             accepted=run([src])
     finally:
         root.removeHandler(handler)
         for name,value in original.items():setattr(p,name,value)
-    states=[x['state'] for x in (empty,tampered,bad_class,bad_anchor,bad_terms,bad_key,bad_schema,bad_proof,bad_identity,same_proof,bad_url,accepted)]
-    expected=['SOURCE_NOT_APPROVED','MANIFEST_MISMATCH','CLASS_MISMATCH','ANCHOR_NOT_BOUND','ANCHOR_MISMATCH','BINDING_MISMATCH','SCHEMA_NOT_BOUND','IDENTITY_NOT_BOUND','IDENTITY_MISMATCH','IDENTITY_NOT_BOUND','URL_REJECTED','ONE_TARGET_ROW']
+    states=[x['state'] for x in (empty,tampered,bad_class,bad_anchor,bad_terms,bad_key,bad_schema,bad_proof,bad_identity,same_proof,too_many,same_filer,bad_url,accepted)]
+    expected=['SOURCE_NOT_APPROVED','MANIFEST_MISMATCH','CLASS_MISMATCH','ANCHOR_NOT_BOUND','ANCHOR_MISMATCH','BINDING_MISMATCH','SCHEMA_NOT_BOUND','IDENTITY_NOT_BOUND','IDENTITY_MISMATCH','IDENTITY_NOT_BOUND','IDENTITY_NOT_BOUND','IDENTITY_NOT_BOUND','URL_REJECTED','ONE_TARGET_ROW']
     if states!=expected or len(calls)!=1 or accepted.get('accepted_facts')!=4:raise AssertionError('Pinned runner controls failed')
-    if marker in capture.getvalue() or marker in json.dumps([empty,tampered,bad_class,bad_anchor,bad_terms,bad_key,bad_schema,bad_proof,bad_identity,same_proof,bad_url,accepted]):raise AssertionError('Rejected content leaked')
-    return {'status':'PASS','rejected_before_network':11,'accepted_synthetic_request':1,'discarded_text_logged':False,'cli_overrides':False}
+    if marker in capture.getvalue() or marker in json.dumps([empty,tampered,bad_class,bad_anchor,bad_terms,bad_key,bad_schema,bad_proof,bad_identity,same_proof,too_many,same_filer,bad_url,accepted]):raise AssertionError('Rejected content leaked')
+    return {'status':'PASS','rejected_before_network':13,'accepted_synthetic_request':1,'discarded_text_logged':False,'cli_overrides':False}
 
 
 if __name__=='__main__':print(json.dumps(test(),sort_keys=True))
