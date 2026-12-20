@@ -37,6 +37,8 @@ def check_case(c, key, ids, outside, positions, nav, matrix):
          key, "incomplete coordinates", "UNKNOWN")
     book = (model, day)
     labels = dict(zip(ids, c["face"]))
+    for k, face in labels.items():
+        need(type(face) is str, book+(k, interpolation, rep), "malformed face")
     caps = [k for k in ids if labels[k].startswith("upper_")]
     holds = [k for k in ids if labels[k] == "hold"]
     zeros = [k for k in ids if labels[k] == "zero"]
@@ -93,12 +95,14 @@ def check_case(c, key, ids, outside, positions, nav, matrix):
         if face == "hold":
             margin = number(c["margin"][k], row)
             need(n > 0 and l <= w <= r and l > 0, row, "HOLD position")
-            need(0 < margin <= h1 and h0 > max(abs(d0), abs(d1)),
+            need(0 < margin <= h0-max(abs(d0), abs(d1)),
                  row, "unproved strict HOLD", "UNKNOWN")
             l = r = w
         elif face == "zero":
-            need(r == 0 and number(c["zero_slack"][k], row) > 0 and
-                 d1 < (-h1 if w else h0), row, "zero slack")
+            saved = number(c["zero_slack"][k], row)
+            guaranteed = (-h1 if w else h0)-d1
+            need(r == 0 and 0 < saved <= (-h0 if w else h1)-d0 and guaranteed > 0,
+                 row, "zero slack")
         elif face in ("buy", "upper_buy", "sell", "upper_sell"):
             buy = face.endswith("buy")
             need((l > w if buy else 0 < l <= r < w), row, "side of trade")

@@ -38,7 +38,7 @@ def targets(directory):
                 if model != "M":
                     kelly.check_projection(row, data["kelly_evidence"], info)
                 rows.append(row+(status, target))
-        except (KeyError, IndexError, TypeError) as err:
+        except (KeyError, IndexError, TypeError, AttributeError) as err:
             raise Rejected(key, "missing or malformed certificate field: "+str(err), "UNKNOWN") from err
     return rows
 
@@ -61,7 +61,7 @@ def main():
     except Rejected as err:
         print(json.dumps(err.detail, ensure_ascii=True), file=sys.stderr)
         return 3 if err.detail["status"] == "UNKNOWN" else 2
-    except (OSError, ValueError, TypeError, ArithmeticError, csv.Error, KeyError) as err:
+    except (OSError, ValueError, TypeError, ArithmeticError, AttributeError, csv.Error, KeyError) as err:
         print(json.dumps(dict(status="STOP", key=[getattr(err, "filename", None) or "input"],
                               reason=str(err))), file=sys.stderr)
         return 2
