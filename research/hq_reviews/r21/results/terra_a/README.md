@@ -41,3 +41,4 @@ shasum -a 256 -c research/hq_reviews/r21/results/terra_a/SHA256SUMS.txt
 - [19 проверок сверки](compare_tests.py) и [журнал](compare_tests.log)
 - [Первоначальное ревью](REVIEW_V0.md), [повторное ревью](REVIEW_V1.md), [итоговое ревью](REVIEW.md)
 - [Версии источников](sources.log), [контрольные суммы фиксации](frozen_sha256.txt), [статус](RESULT.md)
+- [Повтор из чистой копии GitHub](clean_reproduction.log)
