@@ -47,6 +47,8 @@ R=research/hq_reviews/r18
   "$py" -I -S -B "$R/radius.py"
   "$py" -I -S -B "$R/kelly.py"
   "$py" -I -S -B "$R/queues.py"
+  "$py" -I -S -B "$R/review/verify_radius.py"
+  "$py" -I -S -B "$R/review/independent_proofs.py"
   echo PASS
 ) > "$out/HQ" 2>&1 & h=$!
 rc=0
