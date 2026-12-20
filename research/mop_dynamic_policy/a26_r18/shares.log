@@ -1,0 +1,24 @@
+Development errors, corrected before final output:
+1. Input SHA assertion failed due to a truncated digest literal. Corrected against the pinned protocol digest
+2. pathlib.Path.write_text newline keyword was unsupported by local Python. Replaced with write_bytes
+3. Independent review found ticker-to-CUSIP association in earlier candidate unsupported by permitted inputs. Candidate preserved unchanged as an unaccepted attempt; EXPD mapping UNKNOWN. All five conditional Q on the date are reported without assigning ticker identity
+
+Final command: python3 research/mop_dynamic_policy/a26_r18/shares.py --check
+shares_signs.csv 12 f0efa9d3191cb8c1713fc542e2f58a55efc73f5c42388346defcb1dee1741123
+shares_witness.csv 1415 bac4abc6fe824476333b7420d00a9515e84ba11bf7eaaf3a6ca51f2d3d52db55
+shares_thresholds.csv 36 a5ded6f0d707387cc477d9c69563abab425945bf5d0794e06776aae7f3a53a13
+shares_budgets.csv 621 10873ad342c270d6a6aa79c1d327f5fe0d2437f5342ce56da24415090c1f120c
+shares_groups.csv 585 0201954070820d8d9e89aeb237b5e455c2331f600293babfc690cc5e1b1d834c
+shares_singles.csv 344 b231c4cb38e8998a9e0df30ddd02a690d39217c72e73b796af6735bb3f7ed38e
+shares_expd_unknown.csv 1 51f59b4668ad11b30fc3243258c2877dfa119cfdc98ec1d34d0add3094626395
+shares_date_2020_03_30.csv 5 4e910568760e7f44598424e159dc00c2fae29f3833b11c2bfa5a654329d2036b
+self-tests PASS; input SHA-256 PASS; 12 A24 bounds PASS
+
+Byte comparison with df03418af0dbb0c4bbf4d51b7d9b49dfc60264f7:
+shares_signs.csv UNCHANGED
+shares_witness.csv UNCHANGED
+shares_thresholds.csv UNCHANGED
+shares_budgets.csv UNCHANGED
+shares_groups.csv UNCHANGED
+shares_singles.csv UNCHANGED
+shares_expd_candidate.csv UNCHANGED
