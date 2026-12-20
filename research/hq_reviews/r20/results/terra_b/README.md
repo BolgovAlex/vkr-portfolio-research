@@ -43,6 +43,7 @@ python3 -I -S -B "$Z/role.py" prepare terra_b "$R20_WORK/input"
 python3 -I -B "$Z/results/terra_b/run.py" "$R20_WORK/input" "$R20_WORK/output"
 python3 -I -S -B "$Z/role.py" check terra_b "$R20_WORK/output"
 python3 -I -B "$Z/results/terra_b/test_run.py"
+python3 -I -B "$Z/results/terra_b/independent/verify_r20.py" | cmp - "$Z/results/terra_b/independent/result.txt"
 ```
 
 Для чистой копии указать `R20_SHA` из карточки сдачи и материализовать только общие правила и разрешенные файлы
@@ -57,3 +58,7 @@ git checkout --detach "$R20_SHA"
 ```
 
 [Предыдущее поведение, обнаруженное ревью](prior_review_findings.json) сохранено: UNKNOWN на неторговую дату и чтение файла под другим именем устранены
+
+[Независимое ревью](independent/REVIEW.md)
+
+[Журнал чистого повтора кандидата](CLEAN_REPLAY.md)
