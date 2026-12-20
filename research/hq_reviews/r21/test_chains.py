@@ -55,6 +55,12 @@ class Joint(unittest.TestCase):
     def extension(self):
         return reconstruct(self.account,a.event_evidence(self.dividends,self.account))
 
+    def from_cli(self):
+        dest = self.work/"extended"
+        a.cli(a.HERE/"assemble.py","--ledger",self.dividends,self.account,"--out",dest)
+        return [(r["book"],r["date"],*(F(r[c]) for c in ledger.HEADER[2:]))
+                for r in a.rows(dest/ledger.OUTPUT)]
+
     def test_explicit_zero_position(self):
         for file, extra in (
             ("rights.csv",dict(per_share_usd="0.615",scheduled_date="2020-02-03")),
@@ -65,7 +71,7 @@ class Joint(unittest.TestCase):
         self.assertEqual(len(a.rows(self.account/ledger.EVENTS)),15)
         with self.assertRaisesRegex(ledger.Rejected, "nonpositive_dividend"):
             ledger.reconstruct(self.account)
-        self.assertEqual(self.extension(),self.ref)
+        self.assertEqual(self.from_cli(),self.ref)
 
     def test_zero_rate(self):
         self.regenerate("H",DG,per_share_usd="0")
@@ -82,7 +88,7 @@ class Joint(unittest.TestCase):
             ledger.reconstruct(self.account)
         schedule = a.rows(self.account/ledger.EVENTS)
         self.assertEqual(lookup(schedule,model="H",type=ledger.PAYMENT,security_id=DG)["date"],"2020-01-11")
-        result = self.extension()
+        result = self.from_cli()
         self.assertEqual(len(result),69)
         for old,new in zip(self.ref,result):
             shift = F("20.48") if old[0]=="H" and "2020-01-13"<=old[1]<"2020-01-21" else 0
@@ -129,6 +135,13 @@ class Joint(unittest.TestCase):
         replace(p,data)
         with self.assertRaisesRegex(ledger.Rejected,"dividend_payment_amount_mismatch"):
             reconstruct(self.account)
+
+    def test_combined_missing_event(self):
+        p = self.account/ledger.EVENTS
+        replace(p,[r for r in a.rows(p) if not (r["model"]=="H" and r["security_id"]==DG)])
+        with self.assertRaisesRegex(ValueError,"event coverage"):
+            self.from_cli()
+        self.assertFalse((self.work/"extended"/ledger.OUTPUT).exists())
 
     def test_missing_input_is_not_zero(self):
         p = self.dividends/"rights.csv"

@@ -1,6 +1,7 @@
 """Интеграция двух независимых цепочек R20 в чистых папках"""
 import argparse
 import csv
+from datetime import date
 from collections import Counter
 from fractions import Fraction as F
 import hashlib
@@ -105,8 +106,8 @@ def wire(work):
     consumer(work/"sol_1-in", ("instruments.csv", "balances.csv"), {"astra": out["astra"]})
     consumer(work/"sol_2-in", ("calendar.csv", "archive_fills.csv", "marks.csv"),
              {name: out[name] for name in ("terra_a", "terra_b")})
-    for name in ("sol_1", "sol_2"):
-        out[name] = produce(name, work/(name+"-in"), work/name)
+    out["sol_1"] = produce("sol_1", work/"sol_1-in", work/"sol_1")
+    out["sol_2"] = post_ledger(work/"terra_b-in", work/"sol_2-in", work/"sol_2")
     return out
 
 
@@ -124,7 +125,7 @@ def event_evidence(terra, directory):
         paid = row["scheduled_date"]
         need(ex in prev and k in overnight and overnight[k]["previous_close"] == prev[ex], k)
         held, rate = int(overnight[k]["held"]), F(row["per_share_usd"])
-        need(held >= 0 and rate >= 0 and paid >= ex, k)
+        need(held >= 0 and rate >= 0 and date.fromisoformat(paid).isoformat() == paid and paid >= ex, k)
         evidence[k] = held, rate
         expected[book,ex,sid,ledger.ENTITLEMENT,ex] = held*rate
         if paid <= dates[-1]:
@@ -133,6 +134,14 @@ def event_evidence(terra, directory):
     for k, amount in expected.items():
         need(F(actual[k]["amount_usd"]) == amount, k)
     return evidence
+
+
+def post_ledger(terra, directory, dest):
+    evidence = event_evidence(terra,directory)
+    data = reconstruct(directory,evidence)
+    dest.mkdir()
+    ledger.write_output(dest,data)
+    return dest/ledger.OUTPUT
 
 
 def verify_balances(work, output):
@@ -160,7 +169,7 @@ def verify_balances(work, output):
         need(prior == int(row["held_shares"]), (model,signal,sid))
 
 
-def summarize(work, output):
+def summarize(output):
     targets, orders = (index(output[r],KEY) for r in ("astra","sol_1"))
     need(targets.keys()==orders.keys() and len(orders)==106, "targets")
     fees = rows(output["terra_a"])
@@ -192,11 +201,9 @@ def assemble(work):
         cli(R20/"role.py","check",name,path.parent)
     verify_balances(work,output)
     directory = work/"sol_2-in"
-    evidence = event_evidence(work/"terra_b-in",directory)
-    extra = work/"extended"
-    extra.mkdir()
-    ledger.write_output(extra,reconstruct(directory,evidence))
-    need(digest(extra/ledger.OUTPUT) == digest(output["sol_2"]), "posting compatibility")
+    # Независимый нулевой контроль исходного Sol 2 только на архивных событиях
+    native = produce("sol_2", directory, work/"sol_2-original")
+    need(digest(native) == digest(output["sol_2"]), "posting compatibility")
     links = []
     for producer,consumer_name in (("astra","sol_1"),("terra_a","sol_2"),("terra_b","sol_2")):
         path = output[producer]
@@ -205,14 +212,26 @@ def assemble(work):
         links.append(dict(producer=producer,consumer=consumer_name,file=path.name,
                           rows=len(rows(path)),sha256=digest(path)))
     write_csv(work/"links.csv",links)
-    write_csv(work/"summary.csv",summarize(work,output))
+    write_csv(work/"summary.csv",summarize(output))
     return output
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,help="новая папка для входов, выходов и сверок")
+    parser.add_argument("--ledger", nargs=2, type=Path, metavar=("TERRA_B_IN", "SOL_2_IN"),
+                        help="проверить события и пересчитать только расширенный счет")
     args = parser.parse_args()
+    if args.ledger:
+        if not args.out:
+            parser.error("--ledger требует --out")
+        try:
+            file = post_ledger(*args.ledger,args.out)
+        except (ledger.Rejected, KeyError, OSError, ValueError, ZeroDivisionError, csv.Error) as exc:
+            detail = getattr(exc,"detail",{"status":"STOP","reason":str(exc)})
+            parser.exit(1,json.dumps(detail,ensure_ascii=False)+"\n")
+        print("PASS",file.name,len(rows(file)),digest(file))
+        return
     verify_sources()
     with tempfile.TemporaryDirectory() as tmp:
         work = args.out or (Path(tmp)/"check")
