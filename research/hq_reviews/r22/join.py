@@ -314,7 +314,7 @@ def assemble(work):
     archive(part, JAN)
     decisions(work, part / "ledger")
     packages, changes = compare_orders(work)
-    # Полное окно открываем после выдачи всех контрольных количеств на срезе по январь
+    # Полный расчет выполняем после выдачи контрольных количеств на срезе по январь
     archive(full, END)
     check_prefix(part, full)
     report = work / "report"
