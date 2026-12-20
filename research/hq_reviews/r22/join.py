@@ -91,7 +91,7 @@ def same(left, right, fields, numeric, label):
 def call(script, *args):
     proc = subprocess.run([sys.executable, "-I", "-S", "-B", str(script), *map(str, args)],
                           cwd=ROOT, capture_output=True, text=True)
-    require(proc.returncode == 0, (script.relative_to(ROOT), proc.stderr[-850:], proc.stdout[-550:]))
+    require(proc.returncode == 0, (script.parent.name, script.name, proc.stderr[-850:], proc.stdout[-550:]))
 
 
 def program(role, script="run", wave=R21):
@@ -217,11 +217,28 @@ def check_prefix(part, full):
         require(read(part / name) == dated(read(full / name), field, JAN), ("prefix", name))
 
 
+def prepare_astra(destination):
+    # В описи Astra закреплена дорожная карта именно на старте R21
+    script = program("astra", "prepare")
+    folder = script.parent.relative_to(ROOT)
+    spec = json.loads((script.parent / "inputs.json").read_text())
+    rev = json.loads((HERE / "inputs.json").read_text())["trees"]["astra"]["commit"]
+    files = [Path(name) for name in spec["sha256"] if name != spec["check_only"]]
+    files.extend(folder / f for f in ("prepare.py", "common.py", "inputs.json"))
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in files:
+            require(not name.is_absolute() and ".." not in name.parts, name)
+            path = Path(tmp) / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(subprocess.check_output(
+                ["git", "cat-file", "blob", f"{rev}:{name.as_posix()}"], cwd=ROOT))
+        call(Path(tmp) / folder / script.name, destination)
+
+
 def decisions(work, ledger):
     # Из подготовки R21 берем прогноз, отметки и свидетельство, состояние подает Sol 2
-    for role in ("astra", "sol_1"):
-        args = (ROOT,) if role == "sol_1" else ()
-        call(program(role, "prepare"), *args, work / ("fixed-"+role))
+    prepare_astra(work / "fixed-astra")
+    call(program("sol_1", "prepare"), ROOT, work / "fixed-sol_1")
     states = index(read(ledger / "state.csv"), KEY[:2])
     held = read(ledger / "holdings.csv")
     require(set(states) == {(m,d) for m in "HBM" for d in DAYS}, "state keys")
