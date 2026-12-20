@@ -176,7 +176,27 @@ def common_dates(groups):
     return result
 
 
-def cash_test(released):
+def vector_change(events, vector, scope, budget):
+    require(len(events) == 30 and len(vector) <= budget and set(vector) <= events.keys(),
+            "состав вектора")
+    require(all(type(v) is int and 1 <= abs(v) <= 3 for v in vector.values()), "сдвиги")
+    change = F(0)
+    for event, row in events.items():
+        field = "shift_" + str(vector.get(event, 0))
+        require(row["availability_status"] == "KNOWN" and
+                (scope == "ALL" or row[field+"_consistent"] == "YES"), event)
+        change += F(row[field+"_delta_usd"])
+    return change
+
+
+def cash_test(released, states):
+    free = {(r["model"], r["signal"]): F(r["archive_free_usd"]) for r in states}
+    ledger = defaultdict(dict)
+    for row in read("research/individual_d23", "cash_ledger"):
+        selected = ledger[row["signal"], row["delay_sessions"], row["series"]]
+        event = row["security_id"] + "@" + row["ex_date_queue"]
+        require(event not in selected, event)
+        selected[event] = row
     dims = ("signal","delay_sessions","scope")
     at = dims + ("budget_at_most",)
     prior = index(read("research/individual_d23","cash_variants"), *at, "series")
@@ -199,7 +219,8 @@ def cash_test(released):
             for series, model in SERIES.items():
                 item = prior[q+(series,)]
                 value = F(item["minimum_conditional_reserve_usd"])
-                require(value == F(row[PREFIX[model]+"_lower_reserve_usd"]) and
+                require(F(item["initial_cash_after_reserve_usd"]) == free[model,signal] and
+                        value == F(row[PREFIX[model]+"_lower_reserve_usd"]) and
                         value == F(item["initial_cash_after_reserve_usd"])+F(item["minimum_change_usd"]),q)
                 old[model] = value
                 new[model] = value + released[model,signal]
@@ -219,7 +240,13 @@ def cash_test(released):
                     used.add(w)
                     require(example["same_shared_vector"] == flags[key]["witness_vector"] and
                             example["policy"] == model, w)
-                    amount = F(example["shared_vector_reserve_usd"]) + released[model,signal]
+                    delta = vector_change(ledger[signal,key[1],series],
+                                          json.loads(example["same_shared_vector"]), key[2], budget)
+                    require(delta == F(example["shared_vector_change_usd"]) and
+                            F(example["archive_cash_after_reserve_usd"]) == free[model,signal] and
+                            free[model,signal]+delta == F(example["shared_vector_reserve_usd"]) and
+                            F(example["own_individual_minimum_usd"]) == old[model], w)
+                    amount = free[model,signal]+delta+released[model,signal]
                     require(amount >= new[model] and (model != worst or amount == new[model]),w)
                     line["witness_"+model+"_usd"] = usd(amount)
         if "first_budget" not in line:
@@ -309,7 +336,7 @@ if __name__ == "__main__":
     groups, changes = orders()
     states, released = packets(groups)
     results = dict(packets=states, changes=changes, coverage=common_dates(groups),
-                   cash=cash_test(released))
+                   cash=cash_test(released, states))
     for label, rows in results.items():
         save(label, rows, write)
     print("PASS R19")
