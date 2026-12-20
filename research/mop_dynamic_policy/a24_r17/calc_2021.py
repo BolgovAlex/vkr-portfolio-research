@@ -105,7 +105,7 @@ def main():
                for r in rows if r['scope'] == 'unresolved_active')
     keys = [(r['security_id'], r['lag']) for r in rows]
     assert len(set(keys)) == len(keys), 'STOP: общий V повторяется, нельзя суммировать независимо'
-    output, points, totals = [], [], collections.defaultdict(lambda: [0, 0])
+    output, points, checked, totals = [], [], [], collections.defaultdict(lambda: [0, 0])
     names = ('D_1', 'D_10', 'G_1_to_10')
     for r in rows:
         qb, qa = int(r['quantity_before_5pct']), int(r['quantity_after_5pct'])
@@ -119,6 +119,30 @@ def main():
             conditional = None
         assert (r['scope'] == 'already_zero') == (r['volume_status'] == 'not_searched_already_zero')
         if r['scope'] == 'already_zero': assert c == 0
+        # Обе лестницы проверяются на всем интервале до насыщения a
+        # После этого все три показателя постоянны и равны нулю
+        changes = {step * k for step in (1000, 10000) for k in range(1, a + 1)}
+        probes = {0}
+        for v in changes:
+            probes.update((v - 1, v, v + 1))
+        if conditional is not None:
+            probes.update(v for v in (conditional - 1, conditional, conditional + 1) if v >= 0)
+        scanned = [(v, values(a, c, v)) for v in sorted(probes)]
+        for i, name in enumerate(names):
+            lo = min(x[i] for _, x in scanned)
+            hi = max(x[i] for _, x in scanned)
+            vl = next(v for v, x in scanned if x[i] == lo)
+            vh = next(v for v, x in scanned if x[i] == hi)
+            assert (lo, vl, hi, vh) == bounds(a, c)[i], (r['security_id'], r['lag'], name)
+            if conditional is not None:
+                x = values(a, c, conditional)[i]
+                assert bounds(a, c, conditional)[i] == (x, conditional, x, conditional)
+            checked.append(dict(security_id=r['security_id'], lag=r['lag'], scope=r['scope'],
+                                metric=name, floor_events_1000=a, floor_events_10000=a,
+                                distinct_changes=len(changes), checked_volumes=len(probes),
+                                conditional_V_checked=conditional if conditional is not None else '',
+                                minimum=lo, V_min_first=vl, maximum=hi, V_max_first=vh,
+                                result='PASS'))
         base = {k: r[k] for k in ('signal', 'security_id', 'prior_symbol', 'lag', 'execution', 'scope', 'volume_status', 'quantity_before_5pct', 'quantity_after_5pct', 'lag_volume')}
         for mode, fixed in (('conditional_Q', conditional), ('all_free', None)):
             for name, (lo, vl, hi, vh) in zip(names, bounds(a, c, fixed)):
@@ -146,8 +170,15 @@ def main():
     summary = [dict(mode=m, scope=s, metric=n, minimum=v[0], maximum=v[1]) for (m, s, n), v in sorted(totals.items())]
     log = ('input_sha256=' + SHA + '\nrows=155\nunique_CUSIP_lag=155\ncheck_Q=34\nunresolved_active=103\nalready_zero=18\n'
            'D_b=reduced_before-reduced_after\nG=allowed_after_b10-allowed_after_b1\n'
-           'synthetic_exhaustive=PASS\nthreshold_neighbors=PASS\nengine_calls=0\n').encode()
-    outputs = {'output_2021_rows.csv': csv_bytes(output), 'output_2021_summary.csv': csv_bytes(summary), 'output_2021_thresholds.csv': csv_bytes(points), 'log_2021.txt': log}
+           'synthetic_exhaustive=PASS\n'
+           'characteristic_points_only=2259\n'
+           'real_floor_events_1000=' + str(sum(int(x['floor_events_1000']) for x in checked[::3])) + '\n'
+           'real_floor_events_10000=' + str(sum(int(x['floor_events_10000']) for x in checked[::3])) + '\n'
+           'real_distinct_change_volumes=' + str(sum(int(x['distinct_changes']) for x in checked[::3])) + '\n'
+           'real_checked_volumes_including_neighbors=' + str(sum(int(x['checked_volumes']) for x in checked[::3])) + '\n'
+           'real_fixed_volumes_checked=' + str(sum(bool(x['conditional_V_checked'] != '') for x in checked[::3])) + '\n'
+           'real_all_changes_neighbors_and_first_witnesses=PASS\nengine_calls=0\n').encode()
+    outputs = {'output_2021_rows.csv': csv_bytes(output), 'output_2021_summary.csv': csv_bytes(summary), 'output_2021_thresholds.csv': csv_bytes(points), 'output_2021_validation.csv': csv_bytes(checked), 'log_2021.txt': log}
     for name, data in outputs.items():
         p = HERE / name
         if args.check:
