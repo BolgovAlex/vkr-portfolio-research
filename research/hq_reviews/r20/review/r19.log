@@ -1,0 +1,130 @@
+[terra_a]
+40a05a6b030ba6dc1a200c1fee914c44c9cd29c1
+3996c33c02c80d7cf6b4b06bc6e1517fc8631864
+sha256 research/hq_reviews/r18/orders.csv 7190e11cdfd095533342e19fd1773d8730f71b99472a0925e315fc247fae3134
+sha256 research/hq_reviews/r17/volume_2019_2020.csv 5be0ca584a0cbff31e8b4d327580b7685a65ca5194502155cba59bd4d5a5f7f0
+sha256 research/hq_reviews/r19/sources.csv 087cc0b96467efd3980941ad20ef2b473d25e5bd4147e19d4b1cf2ce150d1d84
+orders counts={'B': 142, 'C': 161, 'D': 162} total=465
+volume counts={'B': 142, 'C': 161, 'D': 162} total=465
+matched=465 errors=0
+packages=36 dates=12
+first_coverage_difference=('2019-12-31', 'B', '3/8', '3/14')
+strict=UNKNOWN first_publication_unverified; Q_late=saved_version_late
+test_common_conflict_isolates_all_books: PASS
+test_crlf_corruption_is_detected_bytewise: PASS
+test_duplicates_isolate_every_spurious_row: PASS
+test_inventory_and_hash: PASS
+test_key_stop_partial_and_preserved_aggregates: PASS
+test_mismatch_and_absent_keys: PASS
+test_normal_outputs_are_written_as_utf8_lf_bytes: PASS
+test_optimized_python_stops: PASS
+test_q_and_dates: PASS
+test_statuses_and_union: PASS
+test_stop_marks_stale_and_check_refuses: PASS
+test_two_stops_mark_previous_partial_stale: PASS
+STOP examples:
+STOP first_difference=duplicate orders: ('B', 'CUSIP.x', '2020-01-31', '2020-01-30') count=2
+STOP first_difference=common volume conflict ('CUSIP.x', '2020-01-30'): [('2020-01-31', '2020-02-03', 'Q_conditional', '0'), ('2020-01-31', '2020-02-03', 'Q_conditional', '1')]
+STOP first_difference=sha256 mismatch: research/hq_reviews/r19/sources.csv: expected=090fb5058eb1649352ddce5577d2a5936ec8f2ccab9601264dae99411b9095e4 actual=d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57
+STOP first_difference=source inventory mismatch: Terra A
+STOP first_difference=output mismatch: inputs.csv
+STOP first_difference=sha256 mismatch: synthetic
+STOP first_difference=optimized Python is prohibited
+STOP existing stop.json; run --write after resolving the cause
+PASS 465/465 rows, 213 distinct pairs, 36 packages, 12 dates
+PASS 0/12 complete union dates, 0/36 complete books, strict UNKNOWN
+PASS first difference: 2019-12-31 B 3/8, union 3/14
+research/hq_reviews/r19/results/terra_a/inputs.csv: OK
+research/hq_reviews/r19/results/terra_a/packages.csv: OK
+research/hq_reviews/r19/results/terra_a/dates.csv: OK
+research/hq_reviews/r19/results/terra_a/coverage.py: OK
+research/hq_reviews/r19/results/terra_a/coverage.log: OK
+research/hq_reviews/r19/results/terra_a/negative_tests.py: OK
+research/hq_reviews/r19/results/terra_a/negative_tests.log: OK
+research/hq_reviews/r19/results/terra_a/independent_check.py: OK
+research/hq_reviews/r19/results/terra_a/independent_check.log: OK
+terra_a PASS
+[terra_b]
+aa84b8e1b267de50e3a8deb21339d8dd54be14fc
+a6f59521b0af813c4d687b9830931e93c180803b
+{"B_november_control_rows": 32, "actual_account_credit_usd": "UNKNOWN", "cash_keys": 36, "deficit_possible_cells": 2, "first_deficits": [{"delay_sessions": 20, "first_deficit_budget": 2, "scope": "ALL", "signal": "2020-11-30", "witness_policy": "B"}, {"delay_sessions": 20, "first_deficit_budget": 3, "scope": "CONSISTENT", "signal": "2020-11-30", "witness_policy": "B"}], "grid_budget_rows": 2976, "grid_cells": 96, "grid_control_sha256": "fc18aca51047c6540e1a1ed8de24398dace60206d627428155844f254c63c605", "input_revision": "3a10cbb6ce77641b5bd4973550cb4a222263ed6e", "no_deficit_through_30": 94, "reserved_purchase_requirement_usd": "UNKNOWN", "scope": "US_DEVELOPMENT_CONDITIONAL_SEPARATE_BOOKS_NOT_ACTUAL_SPENDABLE_FUNDS", "source_revision": "727361fafa4d591a7cccd5f6d6c50b38ee9994e1", "source_validation": {"baseline_keys": 36, "event_keys_per_book_signal": 30, "lower_bounds_verified": 8928, "upper_bounds_verified": 8928, "variant_rows_checked": 8928, "variant_rows_complete": 8928, "witnesses_reconstructed": 17856}, "spendable_account_funds_usd": "UNKNOWN", "status": "PASS", "unknown_cells": 0, "witness_book_rows": 6, "witness_event_rows": 5}
+{"checks": {"STOP_archives_prior_outputs_and_preserves_known_cash": "REJECTED_AS_EXPECTED", "first_reference_difference_stops_dependent_grid": "REJECTED_AS_EXPECTED", "one_shift_per_event_and_empty_witness_tables": "PASS", "partial_earlier_budget_remains_unknown": "PASS", "partial_maximum_preserves_known_lower": "PASS", "shared_vector_distinct_minima_and_B_budget_zero": "PASS", "zero_unknown_and_first_budget": "PASS"}, "status": "PASS"}
+terra_b PASS
+[sol_1]
+00ccca0c0b4d8d580f96698f597f14a579a4adef
+6ccb7cf559f69a14cb61dde4d100e5cd21ae10ee
+36 US decision states, 666 keys; stopped 0
+H {"archive_orders": 161, "control_orders": 143, "current_representation_changes_lot": 21, "interpolation_changes_lot": 0, "keys": 229, "raw_changes": 20, "representation_convention_rows": 25, "rule": {"CELL": 189, "HOLD": 40}, "sent_changes": 20, "text_changes_corresponding_lot": 25, "text_differs_from_rule": 16}
+B {"archive_orders": 142, "control_orders": 138, "current_representation_changes_lot": 2, "interpolation_changes_lot": 0, "keys": 211, "raw_changes": 4, "representation_convention_rows": 2, "rule": {"CELL": 207, "HOLD": 4}, "sent_changes": 4, "text_changes_corresponding_lot": 2, "text_differs_from_rule": 2}
+M {"archive_orders": 162, "control_orders": 150, "current_representation_changes_lot": 13, "interpolation_changes_lot": 0, "keys": 226, "raw_changes": 12, "representation_convention_rows": 16, "rule": {"CELL": 200, "HOLD": 26}, "sent_changes": 12, "text_changes_corresponding_lot": 16, "text_differs_from_rule": 14}
+All pinned inputs and archived packets linked; exact cash is not imputed
+Optimizer calls 0; trading engine calls 0
+sol_1 PASS
+[sol_2]
+cdc4f2a8814b19282aec9bef512878272fa0db01
+4e5ef4f1abf7ff48033843aa16c94cbf9d6f0c95
+PASS архив: SHA 12/12, полных сверок 12/12; STOP старая попытка M: 0/4; новая сопоставимая M UNKNOWN
+test_correct_external_slice (__main__.ArchiveProbes.test_correct_external_slice) ... ok
+test_cutoff_substitution_on_cut_tables (__main__.ArchiveProbes.test_cutoff_substitution_on_cut_tables) ... ok
+test_existing_output_cannot_mix_two_runs (__main__.ArchiveProbes.test_existing_output_cannot_mix_two_runs) ... ok
+test_malformed_book_keeps_other_books (__main__.ArchiveProbes.test_malformed_book_keeps_other_books) ... ok
+test_missing_daily_row (__main__.ArchiveProbes.test_missing_daily_row) ... ok
+test_missing_table_keeps_independent_coverage (__main__.ArchiveProbes.test_missing_table_keeps_independent_coverage) ... ok
+test_object_properties_inside_row_may_move (__main__.ArchiveProbes.test_object_properties_inside_row_may_move) ... ok
+test_one_money_value (__main__.ArchiveProbes.test_one_money_value) ... ok
+test_pinned_input_tamper (__main__.ArchiveProbes.test_pinned_input_tamper) ... ok
+test_published_archive_and_old_stop (__main__.ArchiveProbes.test_published_archive_and_old_stop) ... ok
+test_replace_cutoff_with_december_31_same_length (__main__.ArchiveProbes.test_replace_cutoff_with_december_31_same_length) ... ok
+test_signals_date_order_has_same_hash (__main__.ArchiveProbes.test_signals_date_order_has_same_hash) ... ok
+test_submission_packets_swap (__main__.ArchiveProbes.test_submission_packets_swap) ... ok
+test_submission_rows_swap_within_one_packet (__main__.ArchiveProbes.test_submission_rows_swap_within_one_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.616s
+
+OK
+H,signals,12,12,39a9856f04d628474ffa81477df9b47d865bad2e73d30a9ed9f131b2218432a8
+H,submitted,12,12,0e1dd46eeb877782e7c1af1b303cfdace5374b87a80c1b33dec221904ff02b2d
+H,fills,154,154,bc9b486bcbe3a10ad49af3e667f3d65a7f993ad01fc29df354352f667909e8ea
+H,daily,254,253,369acf165372feed2b09e711f633c95349a0ea01833b5dda689b119c3f0bd266
+B,signals,12,12,27a09ea58a0d557be583982246e0e53b3dcfccb9504d312dff2f552650b30802
+B,submitted,12,12,d03c23964ce824272c7eedfc8108fb283a4f2270d5e95e2f89c6966b59e0d0a8
+B,fills,134,134,5603150c7cd195c88311e3085dabea25391c180850ce15bc92da60bfa99b33a8
+B,daily,254,253,c03c2ea2ac9bf78b2271768cc6836b0aa2555be82926f8b3d6853a4ed89a8467
+M,signals,12,12,4100d63c65f097a584d970ed2ce5930ab78052dfc375d914d27adc4ba48e576e
+M,submitted,12,12,0b16ce41e54854bf7d203e93fc7722bd9cbd6b11f3e361b48c94501538f0a408
+M,fills,154,154,128b3e694bc3b34fe565ed956b35cb92e2809db1d0c2b80cca36a0068ac226bc
+M,daily,254,253,9c749062b143feda3b5163ef9fc0d0f08dd2424bf097fb7495bfa3dba43a786e
+historical_STOP,signals,f3050834ea00a05102170be2fd3dd86dd9ded817e7c351bce878e0f8892ca694,['2019-12-31', 'targets', 'CUSIP.018802108']
+historical_STOP,submitted,ef4ee2d1bc05d589bf3bb419e4a4cd10005b9a549d8b65744b3ba9513e774a02,[1, 2]
+historical_STOP,fills,90086859942011f88a2172cb3db4a391469d0e96ed3ef57ac7606db4c84dfb9f,[]
+historical_STOP,daily,06e6306133c66e280cee867c6389db0488999095a3079e1ee9d85eef41eaa55c,[22, 'drawdown']
+PASS 7 work inputs and 4 common pins; 12/12 archive hashes; historical M 0/4
+PASS 254 original / 253 sliced valuations per book including opening; 252 transitions
+PASS first archived divergence, three integer cases and first monetary bridge
+UNKNOWN matched implementation of archived M; standalone M and H-M/B-M risk
+PASS checked independent tuples against both published matrices
+PASS actual_archive_path
+PASS actual_cut_path
+PASS json_row_properties_are_not_row_order
+PASS actual_key_cut_does_not_read_excluded_value
+PASS rejected_30_to_31_one_row_no_duplicate
+PASS rejected_30_to_31_in_archive_duplicate
+PASS rejected_submitted_batch_order
+PASS rejected_submitted_same_day_order
+PASS rejected_signal_order_with_matching_hash
+PASS rejected_one_cent_money_difference
+PASS rejected_missing_daily_row
+PASS malformed H preserves independent B and M coverage
+PASS existing report not overwritten by unsuccessful retry
+PASS 13 independent CLI probes, including a matching hash with wrong row order
+sol_2 PASS
+[astra]
+14c1c8bf02b8f573b7547b76440419eff3a79141
+dbe6663660bd0cf83966242844db863a75ffac5f
+PASS risk 14 mutations rejected
+PASS gate 15 mutations rejected
+PASS 3.13.16 5 inputs, 9 paths, 20 control comparisons, 36 signals, 2277 date keys
+outputs aab57cad4eb3beaa9183750fe557e04042c863fdf3f1a9ac74657f77e29c9d9c checksums 04ac33c610fea8305a0e92ae9d7ec062413cca294fdfc327309066d63c451ead
+H and B: summaries only. M2 identity STOP 0/4. M, H-M, B-M and daily replay UNKNOWN.
+astra PASS
