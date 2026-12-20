@@ -20,12 +20,18 @@ M=dc02f40d0f6042b04ba0924e8da8ca48fec16d28
   mkdir "$out/m5_tree"
   "$py" -I -S -B - "$M" "$out/m5_tree" <<'PY'
 import json, pathlib, subprocess, sys
-files = json.loads(pathlib.Path("S09_M5/inputs.json").read_bytes())["files"]
-subprocess.run(["git", "archive", "--format=tar", sys.argv[1], "S09_M5", *files],
-               check=True, stdout=open(sys.argv[2] + "/replay.tar", "wb"))
+commit, target = sys.argv[1:]
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+manifest = json.loads(git("show", commit+":S09_M5/inputs.json"))
+release = git("ls-tree", "-r", "--name-only", commit, "S09_M5").decode().splitlines()
+for name in release + list(manifest["files"]):
+    file = pathlib.Path(target, name)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_bytes(git("cat-file", "blob", commit+":"+name))
 PY
   cd "$out/m5_tree"
-  tar -xf replay.tar
   "$py" -I -S -B S09_M5/check.py
 ) > "$out/M5.log" 2>&1 & m=$!
 (
