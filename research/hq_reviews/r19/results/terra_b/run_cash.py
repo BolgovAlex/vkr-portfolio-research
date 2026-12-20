@@ -439,7 +439,8 @@ def grid_analysis(data, verified):
                                           'spendable_account_funds_usd': UNKNOWN, 'reserved_purchase_requirement_usd': UNKNOWN,
                                           'status': 'COMPLETE' if reserve is not None else UNKNOWN,
                                           'reason': 'ONE_VECTOR_APPLIED_SEPARATELY_TO_THREE_BOOKS',
-                                          'source_cash': INPUTS['cash.csv'][0], 'source_ledger': INPUTS['cash_ledger.csv'][0], 'input_revision': SOURCE})
+                                          'source_cash': INPUTS['cash.csv'][0], 'source_ledger': INPUTS['cash_ledger.csv'][0],
+                                          'source_variants': INPUTS['cash_variants.csv'][0], 'input_revision': SOURCE})
                 for event, k in sorted(vector.items()):
                     book_rows = {s: data['ledger'][(s, signal, *event, str(delay))] for s in SERIES}
                     selected_row = book_rows[book]
@@ -518,7 +519,7 @@ WITNESS_BOOK_FIELDS = ['signal', 'delay_sessions', 'scope', 'budget_at_most', 'w
                        'shared_vector_change_usd', 'shared_vector_reserve_usd', 'own_individual_minimum_usd',
                        'attains_own_individual_minimum', 'shared_vector_deficit', 'known_event_contributions_numerator',
                        'event_contributions_denominator', 'spendable_account_funds_usd', 'reserved_purchase_requirement_usd',
-                       'status', 'reason', 'source_cash', 'source_ledger', 'input_revision']
+                       'status', 'reason', 'source_cash', 'source_ledger', 'source_variants', 'input_revision']
 WITNESS_EVENT_FIELDS = ['signal', 'delay_sessions', 'scope', 'budget_at_most', 'witness_origin_series', 'security_id', 'symbol',
                         'ex_date_queue', 'shift_sessions', 'record_status', 'chronology_consistent', 'B_event_delta_usd',
                         'H_C_event_delta_usd', 'M_D_event_delta_usd', 'book_deltas_known_numerator',
