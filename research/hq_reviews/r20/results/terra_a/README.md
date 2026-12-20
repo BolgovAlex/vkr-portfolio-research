@@ -39,3 +39,4 @@ shasum -a 256 -c research/hq_reviews/r20/results/terra_a/SHA256SUMS.txt
 - [Сверка версий источников](sources.log)
 - [Первая версия и замечания ревью](REVIEW_V0.md), [первый журнал ошибок](synthetic_pre_fix.log), [повтор старой версии](synthetic_v0_replay.log)
 - [Итоговое независимое ревью](REVIEW.md) и [статус](RESULT.md)
+- [Повтор из чистой копии GitHub](clean_reproduction.log)
