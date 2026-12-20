@@ -20,7 +20,7 @@
 - [Сводка шести пар](pair_summary.csv)
 - [Все 1080 одиночных сдвигов](pair_single_shifts.csv)
 - [Четыре смены знака](pair_sign_reversals.csv)
-[Сценарии CAG](cag_cd.csv)
+- [Сценарии CAG](cag_cd.csv)
 
 ## Кассовый стресс
 
@@ -44,7 +44,7 @@
 - [4320 вкладов событий](cash_ledger.csv)
 - [8928 диапазонов по задержкам и бюджетам](cash_variants.csv)
 - [2232 оболочки по общим задержкам](cash_envelopes.csv)
-[36 состояний в двух областях](cash_summary.csv)
+- [36 состояний в двух областях](cash_summary.csv)
 
 ## Проверки и границы
 
@@ -57,6 +57,7 @@ Python 3, стандартная библиотека, запуск из кор�
 ```sh
 python3 -B research/individual_d23/run_d23.py --check
 python3 -B research/individual_d23/test_d23.py
+python3 -B research/individual_d23/independent/verify_d23.py | cmp - research/individual_d23/independent/result.txt
 ```
 
 Для чистой копии указать `D23_SHA` из карточки сдачи и материализовать только разрешенные входы и эту папку
@@ -70,4 +71,7 @@ git read-tree -mu HEAD
 git checkout --detach "$D23_SHA"
 GIT_NO_LAZY_FETCH=1 python3 -B research/individual_d23/run_d23.py --check
 GIT_NO_LAZY_FETCH=1 python3 -B research/individual_d23/test_d23.py
+GIT_NO_LAZY_FETCH=1 python3 -B research/individual_d23/independent/verify_d23.py | cmp - research/individual_d23/independent/result.txt
 ```
+
+[Независимое ревью](independent/REVIEW.md), [журнал чистого повтора кандидата](CLEAN_REPLAY.md)
