@@ -201,3 +201,100 @@ def save(name, rows, write):
         file.write_bytes(raw)
     require(file.read_bytes() == raw, name)
     print(name, len(rows), hashlib.sha256(raw).hexdigest())
+
+
+def dividends():
+    rights = index((r for r in read("A27", "output/witnesses") if r["witness"] == "CAG"), "book")
+    shifts = index(read("D23", "cag_cd"), "shift_sessions")
+    control = index((r for r in read(HQ, "checks") if r["unit"] == "USD"), "series")
+    initial, moved = shifts["0",], shifts["1",]
+    for book, series in (("H", "C"), ("M", "D")):
+        row = rights[book,]
+        q = int(row["units_before_ex"])
+        value = q * D("0.2125")
+        require(row["date"] == initial["assumed_ex_date"] == "2020-08-03" and
+                row["security_id"] == initial["security_id"] and
+                q == -int(row["signed_fill"]) == int(initial[series+"_units"]) and
+                value == D(row["specific_entitlement_usd"]) == D(initial[series+"_gross_usd"])
+                == D(control[series,]["reference"]) and D(moved[series+"_gross_usd"]) == 0, book)
+    pair = index(read("D23", "pair_budgets"), "series_left", "series_right", "budget_at_most")
+    cd = pair["C", "D", "1"]
+    delta = D(moved["C_minus_D_usd"]) - D(initial["C_minus_D_usd"])
+    require(moved["assumed_ex_date"] == moved["record_date"] == "2020-08-04" and
+            D(cd["central_difference_usd"]) + delta == D(cd["maximum_difference_usd"]) ==
+            D(control["C-D",]["changed"]) == D("6.49"), "CAG")
+    flips = read("D23", "pair_sign_reversals")
+    require(len(flips) == 4 and {(r["series_left"], r["series_right"]) for r in flips} ==
+            {("C", "D")} and sum(r["chronology_consistent"] == "YES" for r in flips) == 2,
+            "одиночные сдвиги")
+    cash = index(read(HQ, "cash"), "series", "signal")
+    scenarios = index(read("D23", "cash_summary"), "series", "signal", "scope")
+    require(len(scenarios) == 72 and len(cash) == 36, "касса")
+    for (series, date), row in cash.items():
+        for scope, budget, worst in (("ALL", 2, "-50.409580"), ("CONSISTENT", 3, "-3.629580")):
+            item = scenarios[series, date, scope]
+            require(item["status"] == "COMPLETE" and D(item["initial_cash_after_reserve_usd"])
+                    == D(row["cash_after_reserve_usd"]), (series, date))
+            low = D(item["combined_min_reserve_usd"])
+            if (series, date) == ("B", "2020-11-30"):
+                require(low == D(worst) and int(item["first_budget_negative_for_any_delay"])
+                        == budget, scope)
+            else:
+                require(low >= 0, (series, date))
+
+
+def frontier(row):
+    # При одинаковом правом крае важна включенность самой границы
+    if row["status"] == "STOP":
+        return -1, 0
+    return Fraction(row["alpha_supremum"]), int(row["alpha_supremum_attained"])
+
+
+def sales():
+    rows = read("N5", "results/frontiers")
+    grid = index(rows, "model", "signal", "rule", "prices", "rho_bp", "hypothesis")
+    require(Counter(r["status"] for r in rows) == {"FULL": 168, "REDUCED": 252, "STOP": 348}, "N5")
+    packets = {(r["model"], r["signal"], "archive") for r in read(HQ, "close")}
+    packets.update({(b, d, "hold") for b, d, _ in packets if b == "M"})
+    require(len(packets) == 48, "пакеты N5")
+    result = []
+    for stress in ("0", "1", "10", "100"):
+        stats = Counter()
+        for packet, price in product(sorted(packets), ("mark", "limit")):
+            key = packet + (price, stress)
+            first, second = [frontier(grid[key+(h,)]) for h in ("I", "II")]
+            require(first <= second, key)
+            stats["I"] += first[0] >= 0
+            stats["II"] += second[0] >= 0
+            stats["restored"] += first[0] < 0 <= second[0]
+            stats["expanded"] += first[0] >= 0 and first < second
+        result.append(dict(rho_bp=stress, pairs=96, **stats,
+                           unchanged=96-stats["restored"]-stats["expanded"]))
+    return result
+
+
+def precision():
+    trades, holds = read("M5", "trades"), read("M5", "holds")
+    require(Counter(r["status"] for r in trades) == {"IMPOSSIBLE": 500, "BOUNDED": 1108}, "M5")
+    bounded = [r for r in trades if r["status"] == "BOUNDED"]
+    lower = min(bounded, key=lambda r: D(r["lower"]))
+    upper = min(bounded, key=lambda r: D(r["upper"]))
+    require(lower["row_id"] == "T1451" and upper["row_id"] == "T0628" and
+            upper["attained"] == "YES" and D("1.20974e-14") <= D(lower["lower"]) <=
+            D(upper["upper"]) <= D("2.34701e-13"), "внешние границы")
+    exact = [r for r in holds if r["current"] == "exact"]
+    require(len(holds) == 176 and len(exact) == 88 and all(
+            r["status"] == "ZERO" and r["side"] == "down" and r["attained"] == "NO"
+            for r in exact), "удержание")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--write", action="store_true")
+    write = cli.parse_args().write
+    check_trees()
+    dividends()
+    precision()
+    for label, fn in (("windows", windows), ("auction", auction), ("sales", sales)):
+        save(label, fn(), write)
+    print("PASS R18")
