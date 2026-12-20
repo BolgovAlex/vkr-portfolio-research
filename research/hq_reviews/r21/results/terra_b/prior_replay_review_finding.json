@@ -1,0 +1,10 @@
+{
+  "status": "PRIOR_REVIEW_FINDING_NOT_FINAL",
+  "severity": "P1",
+  "pre_fix_sha256": "61624c43964cb1e425c7117e7b871dd3832f02063d737b0c10901b6c317d0e3b",
+  "case": "test_run was called while the reference was not present in the clean sparse checkout",
+  "observed": "reference substitution undetected: comparison received a missing file instead of the expected changed amount",
+  "evidence": "independent reviewer reproduced in a temporary local sparse Git clone",
+  "fix": "form the independent full and prefix outputs first, add and compare the reference, then run reference-dependent negative control",
+  "limit": "the independent reproduction used local Git transport, not GitHub"
+}
