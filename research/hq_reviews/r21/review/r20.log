@@ -1,0 +1,177 @@
+[astra]
+93bb04b249c0637d168f2df85d7a71bf2f456f03
+b765e495b8918347a5e104ccd57f4b06843c57cc
+Python 3.13.16
+INPUT astra 9
+{"status": "PASS", "rows": 106, "HOLD": 8, "CELL": 98}
+PASS expected_targets.csv 106
+PASS boundaries, no epsilon, missing or conflicting modes
+INPUT astra 9
+{"status": "PASS", "rows": 106, "HOLD": 8, "CELL": 98}
+PASS expected_targets.csv 106
+{"M missing combination": {"key": ["M", "2020-01-31", "once/exact"], "reason": "missing M evidence", "status": "UNKNOWN"}, "M negative lower": {"key": ["M", "2020-01-31", "CUSIP.018802108", "once", "exact"], "reason": "bound multiplier or complementarity", "status": "STOP"}, "M no exit": {"key": ["M", "2020-01-31", "separate", "exact"], "reason": "M turnover incl exits", "status": "STOP"}, "M risk multiplier": {"key": ["M", "2020-01-31", "once", "exact"], "reason": "M multiplier, width or capital", "status": "STOP"}, "M wrong target units": {"key": ["M", "2020-01-31", "separate", "exact"], "reason": "M scenario capital", "status": "STOP"}, "M zero left margin": {"key": ["M", "2020-01-31", "CUSIP.713448108", "once", "exact"], "reason": "M strict margin", "status": "UNKNOWN"}, "beta sign": {"key": ["H", "2020-01-31", "CUSIP.337932107", "separate", "exact"], "reason": "name multiplier", "status": "STOP"}, "drop exit": {"key": ["H", "2020-01-31", "separate", "binary64"], "reason": "incomplete coordinates", "status": "UNKNOWN"}, "duplicate balances.csv": {"key": ["B", "2019-12-31"], "reason": "duplicate balances", "status": "STOP"}, "duplicate instruments.csv": {"key": ["B", "2019-12-31", "CUSIP.018802108"], "reason": "duplicate instruments", "status": "STOP"}, "duplicate kelly_evidence.csv": {"key": ["H", "2020-01-31", "CUSIP.018802108"], "reason": "duplicate kelly_evidence", "status": "STOP"}, "duplicate markowitz_evidence.csv": {"key": ["M", "2020-01-31", "CUSIP.018802108", "separate", "exact"], "reason": "duplicate markowitz_evidence", "status": "STOP"}, "duplicate representation": {"key": ["H", "2020-01-31", "separate", "exact"], "reason": "duplicate representation", "status": "STOP"}, "foreign model": {"key": ["H", "2020-01-31"], "reason": "certificate identity", "status": "STOP"}, "fractional position": {"key": ["B", "2019-12-31", "CUSIP.018802108"], "reason": "expected nonnegative integer", "status": "STOP"}, "inflated margin": {"key": ["H", "2020-01-31", "CUSIP.704326107", "separate", "exact"], "reason": "unproved strict HOLD", "status": "UNKNOWN"}, "lambda sign": {"key": ["H", "2020-01-31", "separate", "exact"], "reason": "total multiplier", "status": "STOP"}, "matrix substitution": {"key": ["H", "2020-01-31", "once", "exact"], "reason": "matrix fingerprint", "status": "STOP"}, "missing balances.csv": {"key": ["M", "2020-01-31"], "reason": "missing balance", "status": "STOP"}, "missing instruments.csv": {"key": ["M", "2020-01-31", "CUSIP.94106L109", "once", "binary64"], "reason": "unexpected M evidence", "status": "STOP"}, "missing kelly_evidence.csv": {"key": ["B", "2020-01-31", "CUSIP.256677105"], "reason": "missing Kelly evidence", "status": "UNKNOWN"}, "missing markowitz_evidence.csv": {"key": ["M", "2019-12-31", "CUSIP.931142103", "once", "binary64"], "reason": "missing M evidence", "status": "UNKNOWN"}, "missing representation": {"key": ["H", "2020-01-31", "once", "binary64"], "reason": "missing M4 evidence", "status": "UNKNOWN"}, "negative holding": {"key": ["B", "2019-12-31", "CUSIP.018802108"], "reason": "expected nonnegative integer", "status": "STOP"}, "null face": {"key": ["H", "2020-01-31", "CUSIP.22160K105", "separate", "exact"], "reason": "malformed face", "status": "STOP"}, "wrong holding": {"key": ["H", "2020-01-31", "CUSIP.713448108"], "reason": "position or mark", "status": "STOP"}, "wrong signal": {"key": ["H", "2020-01-31"], "reason": "certificate identity", "status": "STOP"}, "zero margin": {"key": ["H", "2020-01-31", "CUSIP.713448108", "separate", "binary64"], "reason": "unproved strict HOLD", "status": "UNKNOWN"}, "zero target": {"key": ["H", "2020-01-31", "CUSIP.018802108", "separate", "exact"], "reason": "zero slack", "status": "STOP"}}
+PASS 29 rejected mutations, output collision rejected 72a20ddd326c7da1e46034046dcf555e023bb6d0145f00ca9135cfa3adb3e90b
+astra PASS
+[sol_1]
+d4de124f0e72f10884735918a0bf6bb6dff74421
+3ee587adcabf76516024daa7f6acccba367ec32e
+Python 3.13.2
+INPUT sol_1 3
+PASS expected_orders.csv 106
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.588s
+
+OK
+sol_1 PASS
+[terra_a]
+83e173d43f321330623aa2f96c5cbd386b72cef8
+2b1c88116c934e8c52e0257b4c0df87c15fcbac4
+Python 3.13.16
+INPUT terra_a 2
+PASS expected_cost.csv rows=67
+PASS expected_cost.csv 67
+partial_buy_exact_fee: PASS
+partial_sale_exact_fee: PASS
+explicit_zero_rejection: PASS
+buy_exact_limit: PASS
+sale_exact_limit: PASS
+rational_mark_limit_price: PASS
+integer_and_price_above_float_precision: PASS
+input_replacement_changes_fee: PASS
+ignored_expected_cost_decoy: PASS
+join_by_full_key_not_row_order: PASS
+same_issue_on_two_signals: PASS
+execution_order_across_signals: PASS
+same_issue_in_two_books: PASS
+empty_inputs_are_unknown_or_stop: PASS
+missing_fill_row: PASS
+orphan_fill_row: PASS
+duplicate_order_key: PASS
+duplicate_fill_key: PASS
+wrong_fill_sign: PASS
+quantity_exceeds_order: PASS
+sale_exceeds_available: PASS
+buy_price_above_limit: PASS
+sale_price_below_limit: PASS
+incorrect_buy_limit: PASS
+incorrect_sale_limit: PASS
+fractional_order: PASS
+fractional_fill: PASS
+fractional_holding: PASS
+negative_holding: PASS
+zero_signal_mark: PASS
+nan_signal_mark: PASS
+negative_fill_price: PASS
+missing_fill_price: PASS
+nan_fill_price: PASS
+infinite_fill_price: PASS
+invalid_date: PASS
+execution_before_signal: PASS
+missing_fills_file: PASS
+missing_order_column: PASS
+unclosed_quote_in_fill_price: PASS
+invalid_utf8_in_fills: PASS
+unclosed_quote_in_order_limit: PASS
+invalid_utf8_in_orders: PASS
+existing_output_directory: PASS
+ALL SYNTHETIC TESTS: PASS
+PASS independent exact comparison 67/67
+H fills=24 commission_usd=41400633/1000000
+B fills=20 commission_usd=22571991/500000
+M fills=23 commission_usd=41304147/1000000
+research/hq_reviews/r20/results/terra_a/run.py: OK
+research/hq_reviews/r20/results/terra_a/expected_cost.csv: OK
+research/hq_reviews/r20/results/terra_a/archive.log: OK
+research/hq_reviews/r20/results/terra_a/synthetic_tests.py: OK
+research/hq_reviews/r20/results/terra_a/synthetic_tests.log: OK
+research/hq_reviews/r20/results/terra_a/synthetic_pre_fix.log: OK
+research/hq_reviews/r20/results/terra_a/synthetic_v0_replay.log: OK
+research/hq_reviews/r20/results/terra_a/independent_check.py: OK
+research/hq_reviews/r20/results/terra_a/independent_check.log: OK
+research/hq_reviews/r20/results/terra_a/sources.log: OK
+research/hq_reviews/r20/results/terra_a/clean_reproduction.log: OK
+terra_a PASS
+[terra_b]
+894e90229d33a9e50987e8adfe48971e388bffca
+0c701d8557ffc2028e7a4c1755ee6bc454584fe9
+Python 3.13.16
+INPUT terra_b 3
+{"account_credit": "UNKNOWN", "entitlements": 8, "payments": 5, "pending_rights": 3, "status": "PASS"}
+PASS expected_events.csv 13
+{"checks": {"ex_day_sale_and_input_isolation": "PASS", "explicit_zero_holding_and_rate": "PASS", "horizon_boundary_same_day_and_non_session_payment": "PASS", "invalid_missing_duplicate_and_calendar_cases": "REJECTED_AS_EXPECTED", "output_integrity_missing_file_malformed_and_path_escape": "REJECTED_AS_EXPECTED", "two_rights_same_payment_and_fraction": "PASS", "unrelated_unique_overnight_positions": "PASS"}, "status": "PASS", "synthetic_cases": 31}
+terra_b PASS
+[sol_2]
+fe1368a5f6f4793726c5b2cb1a3463f856bc081a
+e731d402b6f349c60401384b0f0f391b5aefccb1
+Python 3.13.16
+INPUT sol_2 5
+PASS expected_daily.csv 69
+PASS expected_daily.csv 69
+H {'fills': 24, 'accruals': 3, 'payments': 2, 'marks': 242} terminal ('173389407/125000', '39307834111/1000000', '1798/25', '3067919/50', '102125249367/1000000')
+B {'fills': 20, 'accruals': 2, 'payments': 1, 'marks': 176} terminal ('1714827149/1000000', '52188108869/1000000', '3627/50', '4884471/100', '51410093009/500000')
+M {'fills': 23, 'accruals': 3, 'payments': 2, 'marks': 242} terminal ('741456809/500000', '7816164447/200000', '3627/50', '3074313/50', '102122535853/1000000')
+PASS 6 pins, 69 valuations and 345 exact money fields against reference
+PASS independent arithmetic against published output
+PASS 5 exact CSV reads, decoy expected_daily ignored, 69 valuations
+PASS substitute Terra A positive fraction: cash and NAV, no changes to other books
+PASS substitute positive sale fee: unsettled and NAV only
+PASS substitute Terra B exact fraction: entitlement then cash, NAV changes once
+PASS missing full-key fee is UNKNOWN
+PASS rejects negative fee
+PASS rejects duplicate full-key fee
+PASS held mark missing at final date, no carry-forward
+PASS final price revision changes one date of one book only
+PASS payout without original claim rejected
+PASS second payout for same claim rejected across dates
+PASS same-day dividend payout unavailable before purchases
+PASS unsettled sale proceeds unavailable before purchases
+PASS two overlapping rights for one CUSIP distinguished by origin
+PASS entitlement on full liquidation date based on previously held shares
+PASS coherent omitted partial fill/fee pair is detected by separate reference check
+PASS 16 independent CLI probes
+PASS 5 входов, 1 эталон и 7 источников правил из Git
+INPUT sol_2 5
+PASS expected_daily.csv 69
+PASS expected_daily.csv 69
+PASS 67 исполнений, 660 отметок, 8 начислений, 5 выплат и 69 оценок
+PASS побайтный повтор expected_daily.csv 41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694
+test_any_input_row_order (__main__.Probes.test_any_input_row_order) ... ok
+test_archive_fixture_has_no_look_at_own_reference (__main__.Probes.test_archive_fixture_has_no_look_at_own_reference) ... ok
+test_duplicate_keys (__main__.Probes.test_duplicate_keys) ... test_duplicate_keys {"status": "STOP", "source": "archive_fills.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.209115104"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "expected_cost.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.209115104"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-06", "security_id": "CUSIP.256677105", "type": "dividend_entitlement", "origin": "2020-01-06"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "marks.csv", "key": {"book": "H", "date": "2020-01-02", "security_id": "CUSIP.209115104"}, "reason": "duplicate_key"}
+test_duplicate_keys {"status": "STOP", "source": "calendar.csv", "key": {"date": "2019-12-31"}, "reason": "duplicate_key"}
+ok
+test_existing_output_is_not_rewritten (__main__.Probes.test_existing_output_is_not_rewritten) ... ok
+test_final_mark_changes_only_final_row_of_that_book (__main__.Probes.test_final_mark_changes_only_final_row_of_that_book) ... ok
+test_linked_missing_fill_is_caught_by_separate_reference (__main__.Probes.test_linked_missing_fill_is_caught_by_separate_reference) ... STOP эталона test_linked_missing_fill_is_caught_by_separate_reference
+ok
+test_mismatched_payment_amount (__main__.Probes.test_mismatched_payment_amount) ... test_mismatched_payment_amount {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-21", "security_id": "CUSIP.256677105", "type": "dividend_payment", "origin": "2020-01-06"}, "reason": "dividend_payment_amount_mismatch"}
+ok
+test_missing_dated_mark_has_no_fallback (__main__.Probes.test_missing_dated_mark_has_no_fallback) ... test_missing_dated_mark_has_no_fallback {"status": "UNKNOWN", "source": "marks.csv", "key": {"book": "H", "date": "2020-02-03", "security_id": "CUSIP.337932107"}, "reason": "missing_dated_close"}
+ok
+test_missing_or_negative_commission (__main__.Probes.test_missing_or_negative_commission) ... test_missing_or_negative_commission {"status": "UNKNOWN", "source": "expected_cost.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.256677105"}, "reason": "missing_commission"}
+test_missing_or_negative_commission {"status": "STOP", "source": "expected_cost.csv", "key": {"model": "H", "signal": "2019-12-31", "execution": "2020-01-02", "security_id": "CUSIP.256677105"}, "reason": "negative_commission"}
+ok
+test_payment_without_right (__main__.Probes.test_payment_without_right) ... test_payment_without_right {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-21", "security_id": "CUSIP.256677105", "type": "dividend_payment", "origin": "2020-01-06"}, "reason": "dividend_without_entitlement"}
+ok
+test_repeat_payment_after_first_date (__main__.Probes.test_repeat_payment_after_first_date) ... test_repeat_payment_after_first_date {"status": "STOP", "source": "expected_events.csv", "key": {"model": "H", "date": "2020-01-22", "security_id": "CUSIP.256677105", "type": "dividend_payment", "origin": "2020-01-06"}, "reason": "dividend_paid_twice"}
+ok
+test_replaced_cost_changes_purchase_cash_or_sale_pending (__main__.Probes.test_replaced_cost_changes_purchase_cash_or_sale_pending) ... STOP эталона test_replaced_cost_changes_purchase_cash_or_sale_pending
+STOP эталона test_replaced_cost_changes_purchase_cash_or_sale_pending
+ok
+test_replaced_events_change_right_then_cash (__main__.Probes.test_replaced_events_change_right_then_cash) ... STOP эталона test_replaced_events_change_right_then_cash
+ok
+test_sales_and_current_day_payout_do_not_fund_buys (__main__.Probes.test_sales_and_current_day_payout_do_not_fund_buys) ... test_sales_and_current_day_payout_do_not_fund_buys {"status": "STOP", "source": "archive_fills.csv", "key": {"model": "B", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.931142103"}, "reason": "insufficient_settled_cash_before_payments"}
+test_sales_and_current_day_payout_do_not_fund_buys {"status": "STOP", "source": "archive_fills.csv", "key": {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.931142103"}, "reason": "insufficient_settled_cash_before_payments"}
+ok
+test_same_day_full_sale_preserves_pretrade_entitlement (__main__.Probes.test_same_day_full_sale_preserves_pretrade_entitlement) ... ok
+test_second_right_by_original_ex_date (__main__.Probes.test_second_right_by_original_ex_date) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.021s
+
+OK
+sol_2 PASS
