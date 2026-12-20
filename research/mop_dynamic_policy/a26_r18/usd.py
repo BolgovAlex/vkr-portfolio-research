@@ -69,6 +69,18 @@ def tests():
     assert sign(Decimal(0), Decimal(1)) == 'non_strict'
     assert sign(Decimal('-0.01'), Decimal('-0.01')) == 'negative'
     assert scenario([(1, Decimal('2.5'), 3)], 1, 0, False, 'min') == (0, Decimal('7.5'))
+    # При равенстве экстремумов выбираем минимальное t, одно V для двух цен
+    tie = [(1, Decimal('1'), 2), (-1, Decimal('1'), 2)]
+    assert scenario(tie, 10, None, True, 'min') == (0, ZERO)
+    assert scenario(tie, 10, None, True, 'max') == (0, ZERO)
+    different_prices = [(1, Decimal('1'), 3), (-1, Decimal('2'), 2)]
+    for direction in ('min', 'max'):
+        assigned_v, assigned_value = scenario(different_prices, 1, None, True, direction)
+        assert assigned_value == value(different_prices, assigned_v // 10000)
+        brute = [value(different_prices, t) for t in range(5)]
+        assert assigned_value == (min(brute) if direction == 'min' else max(brute))
+    assert scenario(different_prices, 10, 1234, False, 'min')[0] == 1234
+    assert scenario(different_prices, 10, 1234, False, 'max')[0] == 1234
     # Независимый полный перебор совместного t и всех отзывов на трех ключах
     data = [([(1, Decimal('1.23'), 3), (-1, Decimal('2.71'), 2)], 10000),
             ([(1, Decimal('0.25'), 2), (-1, Decimal('0.51'), 3)], 20000),
@@ -121,12 +133,13 @@ def main():
             k = tuple(r[c] for c in ('series_x','series_y','support','b','regime','side'))
             assert k not in shareidx
             shareidx[k] = r['shared_sign']
-    bounds, contributions, paths, singles, budgets = [], [], [], [], []
+    bounds, contributions, paths, singles, budgets, witnesses = [], [], [], [], [], []
     for x, y in (('B','C'),('B','D'),('C','D')):
         keysx = {k for s,k in byseries if s == x}; keysy = {k for s,k in byseries if s == y}
         for support, keys in (('full', keysx | keysy), ('common', keysx & keysy)):
             for b, side, pricecol, regime in itertools.product((1,10), ('buy','sell','both'), (1,2), ('conditional_Q','all_free')):
                 case = {'series_x':x,'series_y':y,'support':support,'b':str(b),'side':side,'price':('mark_usd' if pricecol == 1 else 'limit_usd'),'regime':regime}
+                case_id = f'USD{len(bounds) + 1:03d}'
                 items = []
                 for key in sorted(keys):
                     entries = []
@@ -139,6 +152,11 @@ def main():
                     q = shared[key][3]
                     free = regime == 'all_free' or q is None
                     mn = scenario(entries,b,q,free,'min'); mx = scenario(entries,b,q,free,'max')
+                    for assign in (mn, mx):
+                        assert isinstance(assign[0], int) and assign[0] >= 0
+                        assert free or assign[0] == q
+                        assert value(entries, b * assign[0] // 10000) == assign[1]
+                    witnesses.append({'case_id':case_id,**case,'key_id':'|'.join(key),'status':shared[key][2], 'observed_Q': '' if q is None else q, 'min_V':mn[0], 'min_usd':str(mn[1]), 'max_V':mx[0], 'max_usd':str(mx[1])})
                     items.append((key, entries, q, free, mn, mx))
                 lo = sum((i[4][1] for i in items), ZERO); hi = sum((i[5][1] for i in items), ZERO)
                 sg = sign(lo,hi)
@@ -171,13 +189,23 @@ def main():
                     if (edge < 0 if sg == 'positive' else edge > 0):
                         singles.append({**case,'key_id':kid,'edge_usd':str(edge)})
     assert len(bounds) == 144
+    assert len(witnesses) == 22320
+    # Проверяем агрегацию сохраненных десятичных строк отдельно от расчета границ
+    for index, row in enumerate(bounds, 1):
+        case_id = f'USD{index:03d}'
+        selected = [w for w in witnesses if w['case_id'] == case_id]
+        assert len(selected) == row['keys']
+        assert len({w['key_id'] for w in selected}) == len(selected)
+        assert sum((Decimal(w['min_usd']) for w in selected), ZERO) == Decimal(row['min_usd'])
+        assert sum((Decimal(w['max_usd']) for w in selected), ZERO) == Decimal(row['max_usd'])
     assert len(shareidx) == 72
+    write('usd_bound_witnesses.csv', witnesses)
     write('usd_budgets.csv', budgets)
     write('usd_bounds.csv', bounds)
     write('usd_key_contributions.csv', contributions)
     write('usd_budget_paths.csv', paths)
     write('usd_single_flips.csv', singles, list(bounds[0])[:7]+['key_id','edge_usd'])
-    print(f'PASS linked={len(om)} bounds={len(bounds)} strict_conditional={sum(r["regime"] == "conditional_Q" and r["usd_sign"] in ("positive","negative") for r in bounds)} contributions={len(contributions)} paths={len(paths)} single_flips={len(singles)}')
+    print(f'PASS linked={len(om)} bounds={len(bounds)} strict_conditional={sum(r["regime"] == "conditional_Q" and r["usd_sign"] in ("positive","negative") for r in bounds)} contributions={len(contributions)} paths={len(paths)} single_flips={len(singles)} bound_witnesses={len(witnesses)}')
 
 
 def write(name, rows, empty_fields=None):

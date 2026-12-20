@@ -185,11 +185,15 @@ def main(check):
                     edge1 = base - direction * groups[g]
                     out['shares_singles.csv'].append(dict(id=ident,group=g,improvement=groups[g],edge=edge1,loss=int(direction*edge1 <= 0),opposite=int(direction*edge1 < 0)))
     assert len(out['shares_witness.csv']) == sum(int(r['keys']) for r in signs)
-    candidate = [r for r in out['shares_witness.csv'] if r['id'] == 'S01' and r['cusip'] == 'CUSIP.302130109' and r['lag'] == '2020-03-30']
-    assert len(candidate) == 1 and candidate[0]['base_kind'] == 'fixed'
-    r = candidate[0]
+    # Ticker-to-CUSIP mapping is absent from the allowed inputs
+    out['shares_expd_unknown.csv'].append(dict(ticker='EXPD',lag='2020-03-30',cusip='',mapping='UNKNOWN',reason='Permitted inputs contain no ticker-to-CUSIP mapping'))
+    date_rows = [r for r in out['shares_witness.csv'] if r['id'] == 'S01' and r['lag'] == '2020-03-30' and r['base_kind'] == 'fixed']
+    assert len(date_rows) == 5
+    singles = {r['group']: r for r in out['shares_singles.csv'] if r['id'] == 'S01'}
     base_edge = out['shares_signs.csv'][0]['upper']
-    out['shares_expd_candidate.csv'].append(dict(id='S01',cusip=r['cusip'],lag=r['lag'],ticker_mapping='UNKNOWN',mapping_hint='previously known association, unverified in permitted inputs',observed_Q=r['observed_Q'],qx=r['qx'],qy=r['qy'],base_contribution=r['base_contribution'],free_V=r['free_V'],free_contribution=r['free_contribution'],base_edge=base_edge,withdrawn_edge=base_edge+r['improvement']))
+    for r in date_rows:
+        single = singles[r['key_group']]
+        out['shares_date_2020_03_30.csv'].append(dict(id='S01',cusip=r['cusip'],lag=r['lag'],observed_Q=r['observed_Q'],qx=r['qx'],qy=r['qy'],base_V=r['base_V'],base_contribution=r['base_contribution'],free_V=r['free_V'],free_contribution=r['free_contribution'],improvement=r['improvement'],base_edge=base_edge,withdrawn_edge=single['edge'],loss=single['loss'],opposite=single['opposite']))
     for name, rs in out.items():
         import io
         f = io.StringIO(newline='')
