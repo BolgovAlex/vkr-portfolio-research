@@ -1,0 +1,87 @@
+GitHub https://github.com/BolgovAlex/vkr-portfolio-research.git
+Candidate c701023c3a279c25af727d48c8ecb84e1955d768
+CPython 3.13.16
+PASS full calendar.csv=23, archive_fills.csv=67, expected_cost.csv=67, all_events.csv=24, marks.csv=38, closes.csv=358, planned_dates.csv=5
+PASS prefix calendar.csv=22, archive_fills.csv=30, expected_cost.csv=30, all_events.csv=21, marks.csv=38, closes.csv=336, planned_dates.csv=5
+PASS физически убраны 100 строк 03.02: дата, 37 исполнений, 37 комиссий, 3 перевода, 22 отметки Close
+PASS R21 Sol 2 daily=69 state=6 holdings=106
+PASS R21 Sol 2 daily=66 state=6 holdings=106
+UNKNOWN штатного R20 на 22 датах: {"status": "UNKNOWN", "source": "calendar.csv", "key": {"date": "2020-02-03"}, "reason": "missing_required_session"}
+PASS archive_orders=67, daily=69, money=345, state=6, holdings=106, open_rights=9
+PASS archive_orders=30, daily=66, money=330, state=6, holdings=106, open_rights=9
+PASS неизменны 6 состояний, 106 ключей выпусков, 66 дневных строк и 9 открытых прав
+PASS expected_daily.csv 41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694
+PASS holdings.csv 7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6
+PASS open_rights.csv 7c64e41ef501f849ffa149248ee78f3524c6c414bb22a7e5986cab1a5b6baca0
+PASS planned_open_rights.csv aa61370f0649d5d818fd51bc9c6a48e048d0b60360df2e8ceafa027fe90fe694
+PASS prefix/expected_daily.csv 4371f09a5f89999a5727f3d19c2419a6da94304d215d0f47f1a58a2b20f6aef5
+PASS prefix/holdings.csv 7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6
+PASS prefix/open_rights.csv 7c64e41ef501f849ffa149248ee78f3524c6c414bb22a7e5986cab1a5b6baca0
+PASS prefix/planned_open_rights.csv aa61370f0649d5d818fd51bc9c6a48e048d0b60360df2e8ceafa027fe90fe694
+PASS prefix/state.csv aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f
+PASS state.csv aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f
+PASS independent arithmetic equals both published-format runs
+PASS 8 input pins, 2 plan-evidence pins, 4 reference pins and 9 rule pins
+PASS 69/66 rows, 345/330 monetary fields, 6 states, 106 positions and 67 archive-order keys
+H 2020-01-31 ('102702513437/1000000', '21241643437/1000000', '0', '3766/25') 20
+B 2020-01-31 ('51332968119/500000', '10292058119/500000', '0', '3627/50') 18
+M 2020-01-31 ('20535752157/200000', '4246560157/200000', '0', '15249/100') 20
+RIGHT B 2020-01-31 CUSIP.018802108 2020-01-30 2020-02-18 0
+RIGHT B 2020-01-31 CUSIP.704326107 2020-01-31 2020-02-20 3627/50
+RIGHT B 2020-01-31 CUSIP.92343V104 2020-01-09 2020-02-03 0
+RIGHT H 2020-01-31 CUSIP.018802108 2020-01-30 2020-02-18 0
+RIGHT H 2020-01-31 CUSIP.704326107 2020-01-31 2020-02-20 1798/25
+RIGHT H 2020-01-31 CUSIP.92343V104 2020-01-09 2020-02-03 1968/25
+RIGHT M 2020-01-31 CUSIP.018802108 2020-01-30 2020-02-18 0
+RIGHT M 2020-01-31 CUSIP.704326107 2020-01-31 2020-02-20 3627/50
+RIGHT M 2020-01-31 CUSIP.92343V104 2020-01-09 2020-02-03 1599/20
+PASS физический префикс 66 строк и совпадение обоих сигналов, 9 открытых требований
+PASS реальные чтения ограничены шестью входными CSV
+PASS неизмененный загрузчик R20 отверг 22-дневный календарь
+PASS подмена цены 03.02 меняет только зависимую переоценку
+PASS отсутствие комиссии блокирует только зависимое последнее закрытие H
+PASS отдельные архивные подачи обнаруживают согласованный пропуск исполнения и комиссии
+PASS одноименные выходы Terra с общими заголовками подключаются напрямую
+PASS выплата воскресенья доступна до сделки, выплата понедельника после сделки
+PASS явный ноль подчиняется однократности выплаты
+PASS пустой CUSIP последней оценки не стирает предшествующие состояния и независимое закрытие
+PASS пробел в CUSIP нулевого активного лота отклоняется без потери дневных данных
+PASS поздняя комиссия с неизвестной книгой сохраняет весь предыдущий префикс
+PASS проверяющий не принимает полные дневные таблицы с STOP расчета
+PASS проверяющий отклоняет подмену известной плановой даты без платежного исхода
+test_active_key_with_whitespace_stops_not_invents_zero_lot (__main__.Probes.test_active_key_with_whitespace_stops_not_invents_zero_lot) ... test_active_key_with_whitespace_stops_not_invents_zero_lot {"status": "STOP", "rows_retained": {"daily": 69, "state": 3, "holdings": 58}, "diagnostics": [{"status": "STOP", "source": "marks.csv", "key": {"signal": "2019-12-31", "security_id": "CUSIP.018802108 "}, "reason": "invalid_security_id", "affected_date": "2019-12-31"}, {"status": "UNKNOWN", "source": "marks.csv", "key": {"model": "H", "signal": "2019-12-31"}, "reason": "incomplete_active_universe", "model": "H", "affected_date": "2019-12-31"}, {"status": "UNKNOWN", "source": "marks.csv", "key": {"model": "B", "signal": "2019-12-31"}, "reason": "incomplete_active_universe", "model": "B", "affected_date": "2019-12-31"}, {"status": "UNKNOWN", "source": "marks.csv", "key": {"model": "M", "signal": "2019-12-31"}, "reason": "incomplete_active_universe", "model": "M", "affected_date": "2019-12-31"}]}
+ok
+test_checker_cannot_accept_output_with_stop (__main__.Probes.test_checker_cannot_accept_output_with_stop) ... STOP проверки выходного статуса {"status": "STOP", "source": "closes.csv", "key": {"date": "2020-02-04", "security_id": "CUSIP.94106L109"}, "reason": "quote_outside_calendar", "diagnostics": [{"status": "STOP", "source": "closes.csv", "key": {"date": "2020-02-04", "security_id": "CUSIP.94106L109"}, "reason": "quote_outside_calendar", "affected_date": "2020-02-04"}], "rows_retained": {"daily": 69, "state": 6, "holdings": 106}}
+ok
+test_checker_preserves_global_unknown_when_runtime_has_no_csv (__main__.Probes.test_checker_preserves_global_unknown_when_runtime_has_no_csv) ... UNKNOWN проверки исходного статуса {"status": "UNKNOWN", "source": "closes.csv", "key": {}, "reason": "missing_input_file"}
+ok
+test_checker_rejects_replaced_plan_without_reading_future_payment (__main__.Probes.test_checker_rejects_replaced_plan_without_reading_future_payment) ... STOP плановой даты {"status": "STOP", "source": "planned_dates.csv", "key": {"origin": "2020-01-09", "security_id": "CUSIP.92343V104", "expected": "2020-02-03", "observed": "2020-02-04"}, "reason": "срок выплаты не совпадает с закрепленным планом"}
+ok
+test_future_close_only_changes_exposed_final_rows (__main__.Probes.test_future_close_only_changes_exposed_final_rows) ... ok
+test_lost_commission_preserves_other_books_and_past (__main__.Probes.test_lost_commission_preserves_other_books_and_past) ... test_lost_commission_preserves_other_books_and_past {"status": "UNKNOWN", "rows_retained": {"daily": 68, "state": 6, "holdings": 106}, "diagnostics": [{"status": "UNKNOWN", "source": "expected_cost.csv", "key": {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.704326107"}, "reason": "missing_commission", "model": "H", "affected_date": "2020-02-03"}]}
+ok
+test_malformed_late_close_key_keeps_independent_prefix (__main__.Probes.test_malformed_late_close_key_keeps_independent_prefix) ... test_malformed_late_close_key_keeps_independent_prefix {"status": "UNKNOWN", "rows_retained": {"daily": 69, "state": 6, "holdings": 106}, "diagnostics": [{"status": "UNKNOWN", "source": "closes.csv", "key": {"date": "2020-02-03", "security_id": ""}, "reason": "missing_security_id", "affected_date": "2020-02-03"}]}
+ok
+test_missing_exit_quote_stops_only_dependent_signal (__main__.Probes.test_missing_exit_quote_stops_only_dependent_signal) ... test_missing_exit_quote_stops_only_dependent_signal {"status": "UNKNOWN", "rows_retained": {"daily": 69, "state": 4, "holdings": 66}, "diagnostics": [{"status": "UNKNOWN", "source": "marks.csv", "key": {"model": "H", "signal": "2020-01-31", "security_id": "CUSIP.209115104"}, "reason": "missing_signal_mark_for_held_exit", "model": "H", "affected_date": "2020-01-31"}, {"status": "UNKNOWN", "source": "marks.csv", "key": {"model": "M", "signal": "2020-01-31", "security_id": "CUSIP.209115104"}, "reason": "missing_signal_mark_for_held_exit", "model": "M", "affected_date": "2020-01-31"}]}
+ok
+test_missing_final_quote_preserves_previous_signals (__main__.Probes.test_missing_final_quote_preserves_previous_signals) ... test_missing_final_quote_preserves_previous_signals {"status": "UNKNOWN", "rows_retained": {"daily": 67, "state": 6, "holdings": 106}, "diagnostics": [{"status": "UNKNOWN", "source": "closes.csv", "key": {"book": "H", "date": "2020-02-03", "security_id": "CUSIP.337932107"}, "reason": "missing_dated_close", "model": "H", "affected_date": "2020-02-03"}, {"status": "UNKNOWN", "source": "closes.csv", "key": {"book": "M", "date": "2020-02-03", "security_id": "CUSIP.337932107"}, "reason": "missing_dated_close", "model": "M", "affected_date": "2020-02-03"}]}
+ok
+test_neighbor_names_and_row_order (__main__.Probes.test_neighbor_names_and_row_order) ... ok
+test_off_session_payment_funds_next_open_same_day_payment_cannot (__main__.Probes.test_off_session_payment_funds_next_open_same_day_payment_cannot) ... test_off_session_payment_funds_next_open_same_day_payment_cannot {"status": "STOP", "rows_retained": {"daily": 68, "state": 6, "holdings": 106}, "diagnostics": [{"status": "STOP", "source": "archive_fills.csv", "key": {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.931142103"}, "reason": "insufficient_settled_cash_before_payments", "model": "H", "affected_date": "2020-02-03"}]}
+ok
+test_order_check_catches_consistent_missing_fill_and_cost (__main__.Probes.test_order_check_catches_consistent_missing_fill_and_cost) ... STOP независимой сверки archive_orders {"status": "STOP", "source": "archive_orders.csv", "key": {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.704326107", "missing": ["fill", "cost"]}, "reason": "архивная подача без зависимой строки"}
+ok
+test_physical_prefix_and_preserved_state (__main__.Probes.test_physical_prefix_and_preserved_state) ... ok
+test_runtime_independent_of_control_and_plan_files (__main__.Probes.test_runtime_independent_of_control_and_plan_files) ... ok
+test_unknown_book_in_late_fee_keeps_all_past_days (__main__.Probes.test_unknown_book_in_late_fee_keeps_all_past_days) ... test_unknown_book_in_late_fee_keeps_all_past_days {"status": "UNKNOWN", "rows_retained": {"daily": 66, "state": 6, "holdings": 106}, "diagnostics": [{"status": "UNKNOWN", "source": "expected_cost.csv", "key": {"model": "UNKNOWN", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.704326107"}, "reason": "unknown_book", "affected_date": "2020-02-03"}]}
+ok
+test_zero_payment_cannot_repeat (__main__.Probes.test_zero_payment_cannot_repeat) ... test_zero_payment_cannot_repeat {"status": "STOP", "rows_retained": {"daily": 63, "state": 5, "holdings": 88}, "diagnostics": [{"status": "STOP", "source": "all_events.csv", "key": {"model": "B", "date": "2020-01-27", "security_id": "CUSIP.871829107", "type": "dividend_payment", "origin": "2020-01-02"}, "reason": "dividend_paid_twice", "model": "B", "affected_date": "2020-01-27"}]}
+ok
+test_zero_payment_needs_prior_zero_entitlement (__main__.Probes.test_zero_payment_needs_prior_zero_entitlement) ... test_zero_payment_needs_prior_zero_entitlement {"status": "STOP", "rows_retained": {"daily": 68, "state": 6, "holdings": 106}, "diagnostics": [{"status": "STOP", "source": "all_events.csv", "key": {"model": "B", "date": "2020-02-03", "security_id": "CUSIP.92343V104", "type": "dividend_payment", "origin": "2020-01-09"}, "reason": "dividend_without_entitlement", "model": "B", "affected_date": "2020-02-03"}]}
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.042s
+
+OK
+PASS exact clean GitHub checkout, no Git alternates and offline verification
