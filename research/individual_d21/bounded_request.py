@@ -10,7 +10,7 @@ import sys
 import urllib.error
 import urllib.request
 
-from controlled_table import extract_target
+from controlled_table import extract_target, valid_schema
 from safe_filter import filter_urls, known_before_decision
 
 MAX_BYTES=2_000_000
@@ -41,6 +41,8 @@ def run_bound_request(candidate, authorized, published_at=None, decision_at=None
     expected_hash=meta.get('expected_sha256')
     if not isinstance(expected_hash,str) or not re.fullmatch(r'[0-9a-f]{64}',expected_hash):
         return {**empty,'state':'VERSION_NOT_BOUND'}
+    if not valid_schema(meta.get('expected_headers')):
+        return {**empty,'state':'SCHEMA_NOT_BOUND'}
     capture=io.StringIO();old_disable=logging.root.manager.disable
     try:
         logging.disable(sys.maxsize)

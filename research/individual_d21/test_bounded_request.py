@@ -24,6 +24,7 @@ def test():
     meta=auth[('CUSIP.000000001','2020-06-01')]['urls'][good]
     meta['expected_sha256']=hashlib.sha256(mixed).hexdigest()
     meta['expected_headers']=['ex dividend','unused','record','payable','amount','extra']
+    meta['event_anchor']={'record_date':'2020-06-02','payable_date':'2020-06-15','gross':'0.45'}
     calls=[]
     def fake(url):
         calls.append(1)
@@ -46,6 +47,8 @@ def test():
             wrong_class=run_bound_request(dict(row,security_class='PREFERRED'),auth,transport=fake)
             no_identity=copy.deepcopy(auth);del no_identity[('CUSIP.000000001','2020-06-01')]['urls'][good]['identity_binding']
             unbound=run_bound_request(row,no_identity,transport=fake)
+            no_schema=copy.deepcopy(auth);del no_schema[('CUSIP.000000001','2020-06-01')]['urls'][good]['expected_headers']
+            unbound_schema=run_bound_request(row,no_schema,transport=fake)
             redirect_result=run_bound_request(row,auth,transport=redirect)
             error_result=run_bound_request(row,auth,transport=noisy_error)
             encoding_auth=copy.deepcopy(auth);encoding_auth[('CUSIP.000000001','2020-06-01')]['urls'][good]['expected_sha256']=hashlib.sha256(b'\xff').hexdigest()
@@ -58,16 +61,16 @@ def test():
         raise AssertionError('Target event or timing failed')
     if unbound_time['asof_decision']!='UNKNOWN':
         raise AssertionError('Unbound publication time accepted')
-    if rejected['state']!='URL_REJECTED' or wrong_class['state']!='URL_REJECTED' or unbound['state']!='IDENTITY_NOT_BOUND' or len(calls)!=2:
+    if rejected['state']!='URL_REJECTED' or wrong_class['state']!='URL_REJECTED' or unbound['state']!='IDENTITY_NOT_BOUND' or unbound_schema['state']!='SCHEMA_NOT_BOUND' or len(calls)!=2:
         raise AssertionError('Unbound source or class reached transport')
     if redirect_result['state']!='REDIRECT_BLOCKED' or error_result['state']!='NETWORK_ERROR' or encoding_result['state']!='INVALID_ENCODING':
         raise AssertionError('Redirect or error not blocked')
     if version_result['state']!='VERSION_MISMATCH' or unbound_version['state']!='VERSION_NOT_BOUND':
         raise AssertionError('Unbound source version accepted')
-    if marker in capture.getvalue() or marker in json.dumps([good_result,unbound_time,rejected,wrong_class,unbound,redirect_result,error_result,encoding_result,version_result,unbound_version]):
+    if marker in capture.getvalue() or marker in json.dumps([good_result,unbound_time,rejected,wrong_class,unbound,unbound_schema,redirect_result,error_result,encoding_result,version_result,unbound_version]):
         raise AssertionError('Non-target content leaked')
     return {'status':'PASS','target_facts':good_result['accepted_facts'],'discarded_rows':good_result['discarded_rows'],
-            'unbound_requests_blocked':3,'redirect_blocked':True,'error_sanitized':True,
+            'unbound_requests_blocked':4,'redirect_blocked':True,'error_sanitized':True,
             'invalid_encoding_blocked':True,'late_publication_blocked':True,'discarded_text_logged':False,
             'wrong_version_blocked':True,'unbound_version_blocked':True}
 

@@ -32,6 +32,7 @@ def test():
             changed=sample.replace('06/01/2020</td><td>'+marker,'06/02/2020</td><td>'+marker,1).replace('06/02/2020</td><td>06/15/2020','06/03/2020</td><td>06/15/2020',1)
             conflict,conflict_stats=extract_target(changed,binding,schema,{'record_date':'2020-06-03','payable_date':'2020-06-15','gross':'0.45'})
             chronology,chronology_stats=extract_target(sample.replace('06/15/2020','05/30/2020',1),binding,schema)
+            terms,terms_stats=extract_target(sample.replace('$0.45','$0.50',1),binding,schema,{'record_date':'2020-06-02','payable_date':'2020-06-15','gross':'0.45'})
     finally:root.removeHandler(handler)
     if stats!={'accepted_facts':4,'discarded_rows':2,'status':'ONE_TARGET_ROW'}:
         raise AssertionError('Mixed HTML result')
@@ -39,19 +40,21 @@ def test():
         raise AssertionError('Ambiguous or invalid input accepted')
     if class_stats['status']!='ONE_TARGET_ROW' or class_stats['discarded_rows']!=1 or len(class_facts)!=4:
         raise AssertionError('Wrong issuer or class not rejected')
-    if duplicate or duplicate_stats['status']!='SCHEMA_CONFLICT' or preferred or preferred_stats['status']!='NO_TARGET_ROW':
+    if duplicate or duplicate_stats['status'] not in ('SCHEMA_NOT_BOUND','SCHEMA_CONFLICT') or preferred or preferred_stats['status']!='NO_TARGET_ROW':
         raise AssertionError('Ambiguous class header or preferred class accepted')
     if conflict_stats['status']!='CONFLICT_EVENT_BOUND' or next(x for x in conflict if x['field']=='ex')['event_match']!='CONFLICT_UNBOUND':
         raise AssertionError('Bound ex disagreement not preserved')
     if chronology_stats['status']!='CHRONOLOGY_CONFLICT':
         raise AssertionError('Contradictory chronology not marked')
+    if terms_stats['status']!='TERMS_CONFLICT':
+        raise AssertionError('Contradictory terms not marked')
     if marker in capture.getvalue() or marker in json.dumps(facts) or marker in json.dumps(stats):
         raise AssertionError('Non-target content leaked')
     if {r['field'] for r in facts}!={'ex','record','payable','gross'}:
         raise AssertionError('Missing expected target fields')
     return {'status':'PASS','target_rows':1,'accepted_facts':4,'discarded_rows':stats['discarded_rows'],
             'discarded_text_logged':False,'ambiguous_rows_rejected':True,'invalid_binding_rejected':True,'wrong_class_rejected':True,
-            'duplicate_header_rejected':True,'conflict_recorded':True,'chronology_conflict_recorded':True}
+            'duplicate_header_rejected':True,'conflict_recorded':True,'chronology_conflict_recorded':True,'terms_conflict_recorded':True}
 
 
 if __name__=='__main__':print(json.dumps(test(),sort_keys=True))

@@ -64,6 +64,12 @@ def _header(row):
     return result,duplicate
 
 
+def valid_schema(expected_headers):
+    if type(expected_headers) is not list or not expected_headers or not all(isinstance(x,str) for x in expected_headers):return False
+    found,duplicate=_header(expected_headers)
+    return found is not None and not duplicate and _labels(expected_headers)==expected_headers
+
+
 def _amount(value):
     if not isinstance(value,str):return None
     value=value.removeprefix('$').strip()
@@ -87,7 +93,7 @@ def extract_target(document,binding,expected_headers,event_anchor=None):
     if not isinstance(document,str) or type(binding) is not dict:return empty('INVALID_INPUT')
     keys=('security_id','ex_date','symbol','security_class')
     if not all(isinstance(binding.get(k),str) for k in keys):return empty('INVALID_BINDING')
-    if type(expected_headers) is not list or not expected_headers or not all(isinstance(x,str) for x in expected_headers):return empty('SCHEMA_NOT_BOUND')
+    if not valid_schema(expected_headers):return empty('SCHEMA_NOT_BOUND')
     parser=_Tables()
     try:parser.feed(document);parser.close()
     except Exception:return empty('PARSE_ERROR')
@@ -103,16 +109,17 @@ def extract_target(document,binding,expected_headers,event_anchor=None):
             if not _identity(row,headers,binding):discarded+=1;continue
             ex=_date(row[headers['ex']]);record=_date(row[headers['record']]);payable=_date(row[headers['payable']]);gross=_amount(row[headers['gross']])
             if ex is None:discarded+=1;continue
-            matches=ex==binding['ex_date']
-            if not matches and type(event_anchor) is dict and record and payable and gross:
+            same_terms=None
+            if type(event_anchor) is dict and record and payable and gross:
                 try:
-                    matches=(record==event_anchor.get('record_date') and payable==event_anchor.get('payable_date')
-                             and Decimal(gross)==Decimal(str(event_anchor.get('gross'))))
-                except InvalidOperation:matches=False
+                    same_terms=(record==event_anchor.get('record_date') and payable==event_anchor.get('payable_date')
+                                and Decimal(gross)==Decimal(str(event_anchor.get('gross'))))
+                except InvalidOperation:same_terms=False
+            matches=ex==binding['ex_date'] or same_terms is True
             if not matches:discarded+=1;continue
-            selected.append((ex,record,payable,gross))
+            selected.append((ex,record,payable,gross,same_terms))
     if len(selected)!=1:return empty('NO_TARGET_ROW' if not selected and schema_seen else ('SCHEMA_NOT_FOUND' if not selected else 'AMBIGUOUS_TARGET_ROWS'),discarded)
-    ex,record,payable,gross=selected[0]
+    ex,record,payable,gross,same_terms=selected[0]
     candidates=[]
     for field,value in (('ex',ex),('record',record),('payable',payable),('gross',gross)):
         candidates.append({**{k:binding[k] for k in keys},'field':field,'value':value,'qualifier':'UNKNOWN' if field=='payable' else 'EXACT'})
@@ -120,6 +127,7 @@ def extract_target(document,binding,expected_headers,event_anchor=None):
     facts,stats=filter_rows(candidates,allowed)
     if len(facts)!=4:status='TARGET_ROW_INCOMPLETE'
     elif not ex<=record<=payable:status='CHRONOLOGY_CONFLICT'
+    elif same_terms is False:status='TERMS_CONFLICT'
     elif ex!=binding['ex_date']:status='CONFLICT_EVENT_BOUND'
     else:status='ONE_TARGET_ROW'
     return facts,{'accepted_facts':len(facts),'discarded_rows':discarded+stats['rejected'],'status':status}
