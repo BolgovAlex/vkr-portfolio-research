@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from itertools import combinations
 from pathlib import Path
 
@@ -14,6 +15,66 @@ SOURCE = ROOT / 'research/hq_reviews/r17/volume_2019_2020.csv'
 SHA = '5be0ca584a0cbff31e8b4d327580b7685a65ca5194502155cba59bd4d5a5f7f0'
 SERIES = 'ABCD'
 SIDES = ('buy', 'sell', 'both')
+
+
+def validate_calendar(rows):
+    signals = defaultdict(dict)
+    for r in rows:
+        lag = date.fromisoformat(r['lag'])
+        signal = date.fromisoformat(r['signal'])
+        execution = date.fromisoformat(r['execution'])
+        assert lag < signal < execution, (r['year'], lag, signal, execution)
+        assert execution.year == int(r['year']), (r['year'], execution)
+        pairs = signals[r['year']].setdefault(signal, set())
+        pairs.add((lag, execution))
+        assert len(pairs) == 1, (r['year'], signal, pairs)
+    assert set(signals) == {'2019', '2020'}, set(signals)
+    for year, by_signal in signals.items():
+        assert len(by_signal) == 12, (year, len(by_signal))
+
+
+def calendar_selftest():
+    rows = []
+    for year in (2019, 2020):
+        for month in range(1, 13):
+            signal = date(year, month, 15)
+            rows.append(dict(year=str(year), signal=signal.isoformat(),
+                             lag=(signal - timedelta(days=1)).isoformat(),
+                             execution=(signal + timedelta(days=1)).isoformat()))
+    validate_calendar(rows)
+    bad_cases = []
+    for field in ('lag', 'execution'):
+        bad = [r.copy() for r in rows]
+        bad[0][field] = bad[0]['signal']
+        bad_cases.append(bad)
+    bad = [r.copy() for r in rows]
+    bad[0].update(lag='2018-12-29', signal='2018-12-30', execution='2018-12-31')
+    bad_cases.append(bad)
+    bad_cases.append([r.copy() for r in rows[1:]])
+    bad = [r.copy() for r in rows]
+    extra = bad[0].copy()
+    extra['lag'] = '2019-01-13'
+    bad.append(extra)
+    bad_cases.append(bad)
+    bad = [r.copy() for r in rows]
+    extra = bad[0].copy()
+    extra['execution'] = '2019-01-17'
+    bad.append(extra)
+    bad_cases.append(bad)
+    bad = [r.copy() for r in rows]
+    bad.append(dict(year='2019', lag='2019-01-19', signal='2019-01-20',
+                    execution='2019-01-21'))
+    bad_cases.append(bad)
+    bad = [r.copy() for r in rows]
+    bad[0]['signal'] = '2019-02-30'
+    bad_cases.append(bad)
+    bad_cases.append([r.copy() for r in rows if r['year'] == '2019'])
+    for bad in bad_cases:
+        try:
+            validate_calendar(bad)
+        except (AssertionError, ValueError):
+            continue
+        raise AssertionError('calendar violation was accepted')
 
 
 def contribution(q, t, metric):
@@ -52,6 +113,7 @@ def sign(lo, hi):
 
 
 def selftest():
+    calendar_selftest()
     for b in (1, 10):
         for x in range(-4, 5):
             for y in range(-4, 5):
@@ -84,12 +146,16 @@ def csv_bytes(fields, rows):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--check', action='store_true')
+    p.add_argument('--selftest', action='store_true')
     args = p.parse_args()
     selftest()
+    if args.selftest and not args.check:
+        return
     raw = SOURCE.read_bytes()
     assert hashlib.sha256(raw).hexdigest() == SHA
     rows = list(csv.DictReader(io.StringIO(raw.decode())))
     assert Counter(r['year'] for r in rows) == {'2019':584,'2020':597}
+    validate_calendar(rows)
     groups = defaultdict(list)
     for r in rows:
         assert r['series'] in SERIES and int(r['signed_order']) != 0
