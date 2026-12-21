@@ -3,7 +3,6 @@
 import csv
 import hashlib
 import json
-import math
 import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime
@@ -239,7 +238,7 @@ def parquet_rows(root,windows,ids,expected):
              'share_factor_from_anchor','cash_failure','basis_failure']
     require(all(name in schema.names for name in columns), 'daily parquet schema')
     result=defaultdict(list)
-    for signal,window in sorted(windows.items()):
+    for signal in sorted(windows):
         dates=sorted({datetime.fromisoformat(d) for s,d,_ in expected if s==signal})
         filters=[('signal_date','=',datetime.fromisoformat(signal)),
                  ('date','in',dates),
@@ -289,7 +288,7 @@ def compare_r21(root, lookup, verified, issues):
     return output
 
 
-def compare_pilot(root,lookup,verified,issues):
+def compare_pilot(root,lookup,verified,issues,windows):
     checks=[]
     for model in MODELS:
         a,b=PILOT+model+'/submitted.csv',PILOT+model+'/fills.csv'
@@ -309,12 +308,15 @@ def compare_pilot(root,lookup,verified,issues):
         require(set(subs)==set(fils), 'pilot key mismatch '+model)
         for key in sorted(subs):
             _,signal,d,sid=key
-            require(signal in ('2019-12-31','2020-01-31') and d<='2020-02-03', 'pilot date '+str(key))
             submitted_qty=int(subs[key]['signed_order'])
             filled=int(fils[key]['archived_fill'])
             reason=''
             outcome='NOT_FILLED' if filled==0 else 'OK'
-            if submitted_qty==0 or (filled!=0 and filled!=submitted_qty):
+            if signal not in ('2019-12-31','2020-01-31') or signal not in windows:
+                reason='INVALID_SHORT_SIGNAL'
+            elif d != windows[signal]['execution']:
+                reason='NOT_FIRST_SESSION'
+            elif submitted_qty==0 or (filled!=0 and filled!=submitted_qty):
                 reason='FILL_QUANTITY_MISMATCH'
             elif filled:
                 source=lookup.get((signal,d,sid))
@@ -401,7 +403,7 @@ def audit(root,out):
         issue(issues,'r21',str(error),'STOP',source=R21)
         r21=[]
     try:
-        pilot=compare_pilot(root,lookup,verified,issues)
+        pilot=compare_pilot(root,lookup,verified,issues,windows)
     except (Stop,OSError,ValueError,KeyError,csv.Error) as error:
         issue(issues,'pilot',str(error),'STOP',source=PILOT)
         pilot=[]

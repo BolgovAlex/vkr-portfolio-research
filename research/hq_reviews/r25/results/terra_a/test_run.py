@@ -3,7 +3,6 @@
 import csv
 import datetime
 import importlib.util
-import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -144,13 +143,13 @@ class References(unittest.TestCase):
                 csvfile(root/b,['model','signal','execution','security_id','archived_fill','fill_price_usd','commission_usd'],fills)
                 verified[a]=verified[b]={'status':'OK'}
             issues=[]
-            checked=r.compare_pilot(root,lookup,verified,issues)
+            checked=r.compare_pilot(root,lookup,verified,issues,{"2019-12-31":{"execution":"2020-01-02"},"2020-01-31":{"execution":"2020-02-03"}})
             self.assertEqual(len(checked),64)
             self.assertTrue(all(x['status']=='OK' for x in checked))
             self.assertFalse(issues)
             lookup[('2019-12-31','2020-01-02','CUSIP.H00')]=r.output_row(('2019-12-31','2020-01-02','CUSIP.H00'),[row(share_factor_from_anchor=2)])
             issues=[]
-            checked=r.compare_pilot(root,lookup,verified,issues)
+            checked=r.compare_pilot(root,lookup,verified,issues,{"2019-12-31":{"execution":"2020-01-02"},"2020-01-31":{"execution":"2020-02-03"}})
             self.assertTrue(any(x['reason']=='FIRST_CLOSE_UNKNOWN' and x['status']=='UNKNOWN' for x in checked))
             self.assertTrue(any(x['reason']=='FIRST_CLOSE_UNKNOWN' for x in issues))
             lookup[('2019-12-31','2020-01-02','CUSIP.H00')]=r.output_row(('2019-12-31','2020-01-02','CUSIP.H00'),[row()])
@@ -162,8 +161,24 @@ class References(unittest.TestCase):
             entries[0]['order_limit_usd']='100.24'
             csvfile(root/rel,fields,entries)
             issues=[]
-            checked=r.compare_pilot(root,lookup,verified,issues)
+            checked=r.compare_pilot(root,lookup,verified,issues,{"2019-12-31":{"execution":"2020-01-02"},"2020-01-31":{"execution":"2020-02-03"}})
             self.assertTrue(any(x['reason']=='LIMIT_MISMATCH' and x['status']=='STOP' for x in checked))
+            entries[0]['order_limit_usd']='100.25'
+            entries[0]['execution']='2020-01-03'
+            csvfile(root/rel,fields,entries)
+            fillrel=r.PILOT+'H/fills.csv'
+            with (root/fillrel).open(newline='',encoding='utf-8') as f:
+                reader=csv.DictReader(f)
+                fillfields=reader.fieldnames
+                fillrows=list(reader)
+            fillrows[0]['execution']='2020-01-03'
+            csvfile(root/fillrel,fillfields,fillrows)
+            key=('2019-12-31','2020-01-03','CUSIP.H00')
+            lookup[key]=r.output_row(key,[row()])
+            issues=[]
+            checked=r.compare_pilot(root,lookup,verified,issues,{'2019-12-31':{'execution':'2020-01-02'},'2020-01-31':{'execution':'2020-02-03'}})
+            self.assertTrue(any(x['reason']=='NOT_FIRST_SESSION' and x['status']=='STOP' for x in checked))
+            self.assertEqual(sum(x['status']=='OK' for x in checked),63)
 
 
 if __name__=='__main__':

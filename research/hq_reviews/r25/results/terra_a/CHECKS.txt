@@ -1,0 +1,29 @@
+CPython 3.13.16, PyArrow 21.0.0, локальный кеш без сетевой загрузки
+
+Первое построение:
+UNKNOWN {"admissible": 10276, "closes": 10319, "execution": 490, "issues": {"UNKNOWN": 43}, "pilot_filled": 64, "pilot_ok": 64, "pilot_rows": 64, "pyarrow_version": "21.0.0", "python_version": "3.13.16", "r21_ok": 358, "r21_rows": 358, "sessions": 252, "signal_security_keys": 490, "status": "UNKNOWN", "unknown": 43, "unknown_reasons": {"CASH_FAILURE": 13, "SOURCE_MISSING": 21, "UNSUPPORTED_QUOTE_STATUS;INVALID_PRICE": 8, "UNSUPPORTED_QUOTE_STATUS;INVALID_PRICE;BASIS_FAILURE": 1}, "windows": 12}
+
+После исправления проверки даты - только затронутая сверка короткого опыта:
+PASS first-session control 64/64, pilot_checks.csv byte-identical to first run
+
+Авторские синтетические проверки:
+test_duplicate_never_selects_one_source_value (__main__.Admission.test_duplicate_never_selects_one_source_value) ... ok
+test_factor_and_flags_must_match_r21 (__main__.Admission.test_factor_and_flags_must_match_r21) ... ok
+test_filtered_parquet_excludes_other_sessions_and_securities (__main__.Admission.test_filtered_parquet_excludes_other_sessions_and_securities) ... ok
+test_grid_short_or_bad_date_fails_closed (__main__.Admission.test_grid_short_or_bad_date_fails_closed) ... ok
+test_no_forward_fill_across_basis_change (__main__.Admission.test_no_forward_fill_across_basis_change) ... ok
+test_nonpositive_nonfinite_or_missing_prices_are_unknown (__main__.Admission.test_nonpositive_nonfinite_or_missing_prices_are_unknown) ... ok
+test_valid_is_conditional_not_actual_execution (__main__.Admission.test_valid_is_conditional_not_actual_execution) ... ok
+test_pilot_price_and_inclusive_limits_without_new_trades (__main__.References.test_pilot_price_and_inclusive_limits_without_new_trades) ... ok
+test_r21_all_keys_and_exact_decimal_mismatch (__main__.References.test_r21_all_keys_and_exact_decimal_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.063s
+
+OK
+
+Проверка построенного набора и подмен производных файлов:
+PASS author checks: 10319 daily keys, 490 execution keys, 43 UNKNOWN, 358 R21 rows, 64 saved pilot orders, 19 input SHA
+PASS detected execution.csv
+PASS detected issues.csv
+PASS detected r21_checks.csv
