@@ -74,4 +74,4 @@ R24_PYTHON=python3 sh research/hq_reviews/r24/results/terra_b/replay_clean.sh П
 - `first_attempt/`, `second_attempt/` - первая и исправленная попытки с контролями, границами и свидетелями
 - `INDEPENDENT_ARITHMETIC.md`, `synthetic_test.py`, `synthetic_*_attempt.json` - доказательство и искусственные проверки
 - `REVIEW.md`, `independent_review.py`, `independent_review.json`, `prior_review_findings.json` - независимое ревью и результаты до исправлений
-- `experiment.json`, `preparation_checks.json`, `replay_clean.sh` - журнал, входные проверки и команда чистого повтора
+- `experiment.json`, `preparation_checks.json`, `replay_clean.sh`, `CLEAN_REPLAY.md` - журнал, входные проверки и чистый повтор
