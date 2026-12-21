@@ -83,6 +83,7 @@ def validate_snapshot(snapshot, expected_symbol, expected_bound):
     if status == 'UNKNOWN':
         require(reason in ('NO_PREVIOUS', 'HALTED', 'STALE', 'EMPTY_SIDE', 'LOCKED_OR_CROSSED'), 'snapshot: reason')
         require(snapshot['asks'] == [] and snapshot['bids'] == [], 'snapshot: unknown levels')
+        require((reason == 'NO_PREVIOUS') == (snapshot['row'] is None), 'snapshot: previous row inconsistent')
         if reason == 'STALE':
             require(snapshot['age_ps'] is not None and integer(snapshot['age_ps'], 'age_ps') > MAX_AGE, 'snapshot: stale')
         return
