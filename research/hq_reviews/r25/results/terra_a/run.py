@@ -279,6 +279,8 @@ def compare_r21(root, lookup, verified, issues):
                         reason='PRICE_OR_STATUS_MISMATCH'
                 except InvalidOperation:
                     reason='PRICE_NOT_DECIMAL'
+                if not reason and row['admissible']!='OK':
+                    reason='R21_ADMISSION_MISMATCH'
             if reason:
                 issue(issues,'r21',reason,'STOP',signal,d,key[2],source=rel)
             output.append(dict(signal=signal,date=d,security_id=key[2],status='STOP' if reason else 'OK',reason=reason))
@@ -294,53 +296,75 @@ def compare_pilot(root,lookup,verified,issues,windows):
         a,b=PILOT+model+'/submitted.csv',PILOT+model+'/fills.csv'
         if any(verified[p]['status']!='OK' for p in (a,b)):
             continue
-        submitted=read_csv(root/a,'model,signal,execution,security_id,held_at_signal,signed_order,signal_mark_usd,order_limit_usd')
-        fills=read_csv(root/b,'model,signal,execution,security_id,archived_fill,fill_price_usd,commission_usd')
-        def keyed(rows):
-            data={}
-            for row in rows:
+        try:
+            submitted=read_csv(root/a,'model,signal,execution,security_id,held_at_signal,signed_order,signal_mark_usd,order_limit_usd')
+            fills=read_csv(root/b,'model,signal,execution,security_id,archived_fill,fill_price_usd,commission_usd')
+        except (Stop,OSError,ValueError,KeyError,csv.Error) as error:
+            issue(issues,'pilot','PILOT_SOURCE_UNREADABLE: '+str(error),'STOP',model=model,source=a+';'+b)
+            continue
+        expected={'H':22,'B':20,'M':22}[model]
+        for name,records in ((a,submitted),(b,fills)):
+            if len(records)!=expected:
+                issue(issues,'pilot','PILOT_ROW_COUNT_MISMATCH','STOP',model=model,source=name)
+        def keyed(records):
+            data=defaultdict(list)
+            for row in records:
                 key=(row['model'],row['signal'],row['execution'],row['security_id'])
-                require(key not in data and row['model']==model, 'pilot duplicate/key '+str(key))
-                data[key]=row
+                data[key].append(row)
             return data
         subs,fils=keyed(submitted),keyed(fills)
-        require(len(subs)==len(fils)=={'H':22,'B':20,'M':22}[model], 'pilot count '+model)
-        require(set(subs)==set(fils), 'pilot key mismatch '+model)
-        for key in sorted(subs):
-            _,signal,d,sid=key
-            submitted_qty=int(subs[key]['signed_order'])
-            filled=int(fils[key]['archived_fill'])
+        for key in sorted(set(subs)|set(fils)):
+            observed_model,signal,d,sid=key
+            if observed_model!=model:
+                issue(issues,'pilot','PILOT_MODEL_MISMATCH:'+observed_model,'STOP',signal,d,sid,
+                      observed_model,source=a+';'+b)
+                continue
+            left,right=subs.get(key,[]),fils.get(key,[])
             reason=''
-            outcome='NOT_FILLED' if filled==0 else 'OK'
-            if signal not in ('2019-12-31','2020-01-31') or signal not in windows:
-                reason='INVALID_SHORT_SIGNAL'
-            elif d != windows[signal]['execution']:
-                reason='NOT_FIRST_SESSION'
-            elif submitted_qty==0 or (filled!=0 and filled!=submitted_qty):
-                reason='FILL_QUANTITY_MISMATCH'
-            elif filled:
-                source=lookup.get((signal,d,sid))
-                if source is None or source['admissible']!='OK':
-                    reason='FIRST_CLOSE_UNKNOWN'
-                    outcome='UNKNOWN'
+            outcome='STOP'
+            model_fill='UNKNOWN'
+            if len(left)>1 or len(right)>1:
+                reason='PILOT_DUPLICATE_KEY'
+            elif not left or not right:
+                reason='PILOT_MISSING_SUBMITTED' if not left else 'PILOT_MISSING_FILL'
+            else:
+                try:
+                    submitted_qty=int(left[0]['signed_order'])
+                    filled=int(right[0]['archived_fill'])
+                except (ValueError,TypeError,KeyError):
+                    reason='INVALID_ORDER_OR_FILL_QUANTITY'
                 else:
-                    try:
-                        price=Fraction(fils[key]['fill_price_usd'])
-                        close=Fraction(source['admissible_close_usd'])
-                        limit=Fraction(subs[key]['order_limit_usd'])
-                        sign=1 if submitted_qty>0 else -1
-                        if price!=close:
-                            reason='FILL_PRICE_MISMATCH'
-                        elif sign*(limit-close)<0:
-                            reason='LIMIT_MISMATCH'
-                    except (ValueError,ZeroDivisionError):
-                        reason='INVALID_FILL_PRICE_OR_LIMIT'
+                    model_fill='YES' if filled else 'NO'
+                    outcome='NOT_FILLED' if filled==0 else 'OK'
+                    if signal not in ('2019-12-31','2020-01-31') or signal not in windows:
+                        reason='INVALID_SHORT_SIGNAL'
+                    elif d != windows[signal]['execution']:
+                        reason='NOT_FIRST_SESSION'
+                    elif submitted_qty==0 or (filled!=0 and filled!=submitted_qty):
+                        reason='FILL_QUANTITY_MISMATCH'
+                    elif filled:
+                        source=lookup.get((signal,d,sid))
+                        if source is None or source['admissible']!='OK':
+                            reason='FIRST_CLOSE_UNKNOWN'
+                            outcome='UNKNOWN'
+                        else:
+                            try:
+                                price=Fraction(right[0]['fill_price_usd'])
+                                close=Fraction(source['admissible_close_usd'])
+                                limit=Fraction(left[0]['order_limit_usd'])
+                                sign=1 if submitted_qty>0 else -1
+                                if price!=close:
+                                    reason='FILL_PRICE_MISMATCH'
+                                elif sign*(limit-close)<0:
+                                    reason='LIMIT_MISMATCH'
+                            except (ValueError,TypeError,KeyError,ZeroDivisionError):
+                                reason='INVALID_FILL_PRICE_OR_LIMIT'
             if reason and outcome!='UNKNOWN':
                 outcome='STOP'
             if reason:
                 issue(issues,'pilot',reason,outcome,signal,d,sid,model,source=a+';'+b)
             checks.append(dict(model=model,signal=signal,date=d,security_id=sid,
-                               model_fill='YES' if filled else 'NO',status=outcome,reason=reason))
+                               model_fill=model_fill,status=outcome,reason=reason))
     return checks
 
 

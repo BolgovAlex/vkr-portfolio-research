@@ -5,7 +5,7 @@
   "reason_for_run": "Проверка дневных цен и первых закрытий на готовой сетке США до выбора позиций",
   "stage": "development",
   "protocol_id": "7c25082ebb3c066e1e73b93bb4141d10f5ac1f8c",
-  "code_version_or_hash": "5acc8e56c18dc885663b1030bb25a1343588dcb3aba6c2eb7a48c0ed1481b7f8",
+  "code_version_or_hash": "c21ef22679fd340a20e2a8f20521f9b5cc69cc1436e1760e5c672430d849d3f9",
   "input_hashes": {
     "research/data_foundation/s04/development_daily_paths.parquet": {
       "expected_sha256": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
@@ -162,18 +162,22 @@
   "errors": [
     "Первый проверяющий скрипт неверно использовал форму ключа окна, исправлен",
     "В первой квитанции вручную неверно скопирован SHA summary.json, исправлен",
-    "После первой сборки добавлена явная проверка даты первой сессии в коротком опыте"
+    "После первой сборки добавлена явная проверка даты первой сессии в коротком опыте",
+    "Независимое ревью: локальная ошибка pilot теряла остальные проверки, исправлено",
+    "Независимое ревью: R21 принимал недопущенную цену при совпадающих сыром статусе и цене, исправлено",
+    "Повтор ревью: посторонняя модель дублировала ключ проверки pilot, исправлено"
   ],
   "review": {
-    "reviewer": null,
+    "reviewer": "independent_reviewer",
     "checks": [
-      "9 synthetic tests",
-      "author output validation",
-      "3 output mutations"
+      "all 10319 source keys and 43 UNKNOWN",
+      "all 490 first closes",
+      "358 R21 and 64 pilot checks",
+      "localized duplicate, missing, invalid quantity, wrong model and R21 admission mutations"
     ],
     "evidence": [
-      "CHECKS.txt",
-      "HISTORY.md"
+      "REVIEW.md",
+      "test_review.py"
     ],
     "unresolved": [
       "43 UNKNOWN, включая одно первое закрытие"
