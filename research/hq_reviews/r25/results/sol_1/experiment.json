@@ -1,11 +1,11 @@
 {
-  "run_id": "r25-sol-1-first",
-  "status": "STOP",
+  "run_id": "r25-sol-1",
+  "status": "UNKNOWN",
   "question_id": "R25 Sol 1",
   "reason_for_run": "Проверка условных цен, состава и выходов для годовых входов",
   "stage": "development",
   "protocol_id": "1c75b8dc6b930b1f231e67372694d7749b9d5ab5",
-  "code_version_or_hash": "6fe50b530b3a189022c08c5e947587bee9ea75ea",
+  "code_version_or_hash": "6deb5089e20db40a24ce5a67bcc780a946d28546",
   "input_hashes": {
     "research/hq_reviews/r25/inputs/kit.csv": "50b35dfb993d640bf7ac882202e0572f8a7ae4564fe15c4b1c84052956b4132c",
     "research/hq_reviews/r25/inputs/sessions.csv": "9a27fff93a8e96697aa8c4dc16625e0b9fb4b32137a0e0b7e8d256ec04ed184b",
@@ -56,7 +56,7 @@
   },
   "seed": null,
   "started_at": "2026-12-21T11:33:15Z",
-  "ended_at": "2026-12-21T11:33:16Z",
+  "ended_at": "2026-12-21T11:36:22Z",
   "outputs": [
     {
       "path": "output/exits.csv",
@@ -64,7 +64,7 @@
     },
     {
       "path": "output/issues.csv",
-      "sha256": "4773f20978dc9c5b32ff211b654f38bbaf8b2174e9729b3339c831900c79d1c8"
+      "sha256": "257819969d6ca331a38a9f2918c1d96bef075088fd023eda4b562209aea6829f"
     },
     {
       "path": "output/marks.csv",
@@ -72,11 +72,11 @@
     },
     {
       "path": "output/report.json",
-      "sha256": "153e69e7754a1eec635d78f9aadc8b98d885af4ca42b65b725830a7f12fbf38a"
+      "sha256": "4ea939fdcd84e7db485488e7a262e4510b289e7e4872d42d49f75ea0c3e4c39a"
     }
   ],
   "metrics": {
-    "status": "STOP",
+    "status": "UNKNOWN",
     "python": "3.13.2",
     "marks": 490,
     "conditional_marks": 489,
@@ -183,10 +183,35 @@
         "B": 34,
         "M": 36
       },
-      "holds": []
+      "holds": [
+        {
+          "signal": "2020-01-31",
+          "security_id": "CUSIP.704326107",
+          "held_shares": 117,
+          "certified_cases": 4
+        },
+        {
+          "signal": "2020-01-31",
+          "security_id": "CUSIP.713448108",
+          "held_shares": 28,
+          "certified_cases": 4
+        },
+        {
+          "signal": "2020-01-31",
+          "security_id": "CUSIP.760759100",
+          "held_shares": 26,
+          "certified_cases": 4
+        },
+        {
+          "signal": "2020-01-31",
+          "security_id": "CUSIP.92343V104",
+          "held_shares": 130,
+          "certified_cases": 4
+        }
+      ]
     },
     "issues": {
-      "STOP": 1,
+      "STOP": 0,
       "UNKNOWN": 1
     },
     "optimizer_runs": 0,
@@ -196,20 +221,27 @@
     "output_sha256": {
       "marks.csv": "5dd1d3919ec2fd43073d17f4f10ed49443ba1f8cd63fbf1e86f893a5569314d0",
       "exits.csv": "2e0b1e377c91b43bc8f4b543c20ee7f608b952b930feb3ef1a4c42fc2ca890ff",
-      "issues.csv": "4773f20978dc9c5b32ff211b654f38bbaf8b2174e9729b3339c831900c79d1c8"
+      "issues.csv": "257819969d6ca331a38a9f2918c1d96bef075088fd023eda4b562209aea6829f"
     }
   },
   "errors": [
-    "Синтетический тест отбора Parquet сначала получил ValueError на tuple в columns. Исправлено на list до основного расчета",
-    "STOP 31.01.2020 M: сверка сертификата сопоставила 16 активных меток со всеми 20 позициями",
-    "UNKNOWN 30.11.2020 PFE: источник не допустил номинальную отметку"
+    "Исправлено до расчета: PyArrow 21.0.0 требует list в columns",
+    "Исправлено после первого STOP: 16 меток сертификата сопоставлены с активными, 20 позиций с полным пакетом",
+    "UNKNOWN CUSIP.717081103 на 2020-11-30: insufficient_published_nominal_anchors"
   ],
   "review": {
     "reviewer": null,
-    "checks": [],
-    "evidence": [],
+    "checks": [
+      "11 авторских тестов",
+      "Повтор архивных проверок после исправления HOLD",
+      "Контроль ключей, покрытия, выходов и выходных хешей"
+    ],
+    "evidence": [
+      "tests.log",
+      "run.log"
+    ],
     "unresolved": []
   },
   "student_decision": null,
-  "supersedes": null
+  "supersedes": "r25-sol-1-first@1e166a4dafd4311359c86a1e82b7a5c7a83f4f95"
 }
