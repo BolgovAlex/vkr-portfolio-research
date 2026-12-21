@@ -1,0 +1,119 @@
+{
+  "run_id": "r24-terra-a-common-liquidity",
+  "status": "PASS_development_sample",
+  "question_id": "R24-Terra-A",
+  "reason_for_run": "Независимо восстановить архивные подачи, счета и общий объем на двух датах",
+  "stage": "development",
+  "protocol_id": "45b2d04259ce8cb90bb0bbe085f111a29457abb3 + b576cbfa746a763087e57ff806140a0c45209b6d",
+  "code_version_or_hash": "7e32f319a9e9461763828ade58cbb595eda069fb",
+  "input_hashes": {
+    "r24/inputs/sources.csv": "85b2fde10a9f0c12be819ed20062076fcfe980873d72b3fd97712a8ae128d7ce",
+    "r24/inputs/kit.csv": "0306f01a57011bef0c5111a5a321121431305c6810d5bae391127f30a6188d2a",
+    "r24/inputs/orders.csv": "a03c81e7188d793efb3776de9d7b642c8e33b90eb20cb8790128e3942f0fe300",
+    "r24/inputs/accounts.csv": "75a4b23f6b5855239a040901f30b4b9375857101399547d6e89f3f48b5da96ec",
+    "r24/inputs/positions.csv": "19f5b97e278e61c8ba7f5e4df02ea2f39852331da81f131c0da0aefc611b3740",
+    "r20/prefix/archive_orders.csv": "adbc807c624d0ec8b1f82e09156c3c197a8bb997bcd2adcb5afc1e7f8d06c287",
+    "r22/results/terra_a/first_answer/full/fills.csv": "b3585babdacf788d3a7da9d0e3e908ad49e52b6c0df63e94d107c9c713c8ca48",
+    "r22/results/terra_a/first_answer/full/expected_cost.csv": "c156b123eb5c5263a6d9ca814d8fabdf39022052cc789f6630641e0dd0de03f3",
+    "r22/results/sol_2/output/full/holdings.csv": "7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6",
+    "r22/results/sol_2/output/full/state.csv": "aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f",
+    "r23/cash.csv": "469ebebff8a4cde483819c828c9afe5de4aec57a3cf3ef69d405f7a6a19f6df3",
+    "r22/results/sol_2/output/full/expected_daily.csv": "41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694",
+    "r21/market/2019-12-31/closes.csv": "1f5ac788282222eb242bf5db186d0681603c472b4ff810a023096ae3a5c070ed",
+    "r21/market/2020-01-31/closes.csv": "794dbb43c0172ff21061ab397cb2290b68eafdd01ad4b806c7dfed729c73f9fd"
+  },
+  "data_period": "2019-12-31..2020-02-03, два независимых сигнала и два закрытия",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "models": [
+      "H",
+      "B",
+      "M"
+    ],
+    "radius_bp": [
+      "0",
+      "1",
+      "10",
+      "100",
+      "LIMIT"
+    ],
+    "modes": [
+      "FULL_CAP",
+      "FREE_CAP"
+    ],
+    "fee": "3/10000",
+    "python": "3.13.16",
+    "math": "Fraction, exact, no float",
+    "scope": "фиксированные архивные заявки, без дальнейшего торгового пути"
+  },
+  "seed": null,
+  "started_at": "2026-12-21T10:38:56.217052+00:00",
+  "ended_at": "2026-12-21T10:38:56.253905+00:00",
+  "outputs": [
+    {
+      "path": "orders_audit.csv",
+      "sha256": "98e1a94e2f85a7fdc8e24681eb6d599fac329b168820c19d5bf0820b28a2db3a"
+    },
+    {
+      "path": "positions_audit.csv",
+      "sha256": "4f6cdbe3c5e0eda617faa714721fccd95de6c372889298b6715f3968a03a907a"
+    },
+    {
+      "path": "accounts_audit.csv",
+      "sha256": "286591af6272cc79da30d66e565e72bee018dae88936a22ee53036eac65f1eb2"
+    },
+    {
+      "path": "pools.csv",
+      "sha256": "b2918084dda695ccaf8e1ee13160979b58abc17c0d26edbd503d67952d83bc20"
+    },
+    {
+      "path": "controls.csv",
+      "sha256": "5b113b7ee4b010188853cb0954865a3f81603f03e939821149e33b213a634fb7"
+    },
+    {
+      "path": "summary.csv",
+      "sha256": "6f8df7bfc65bc40a20cebb9442a3113debaa44648c2d715ebbf7955a022001de"
+    },
+    {
+      "path": "input_hashes.json",
+      "sha256": "f27c0356ffd6ad0b82fac146640108fbd951e6ab29827af7d9e10073955b9af0"
+    },
+    {
+      "path": "stops.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "metrics": {
+    "orders": 67,
+    "positions": 106,
+    "accounts": 6,
+    "pools": 32,
+    "controls": 670,
+    "unknown": 0,
+    "pools_multiple_positive_sizes": 18,
+    "pools_width_changes_10_to_100": 32,
+    "pools_limit_reached_10_to_100": 0,
+    "orders_walk_changed_full": 56,
+    "orders_walk_changed_free": 61
+  },
+  "errors": [
+    "До первого расчета независимое ревью обнаружило обработку отсутствующих цен и количеств, дублей и локального STOP, исправлено",
+    "До первого расчета независимое ревью обнаружило подмену состава пула и неподтвержденный конечный остаток, исправлено"
+  ],
+  "review": {
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "independent source and NAV reconstruction",
+      "independent 670 literal ladders",
+      "synthetic identity, date, missing rows, 149/148 and local STOP"
+    ],
+    "evidence": [
+      "REVIEW.md",
+      "review_mutation.py",
+      "review_scan.py"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
