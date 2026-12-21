@@ -1,0 +1,6 @@
+compare_archive_sha256=ae9aeb6c579ad9c12bd8362ba4b930fd60f808d61e8fa69eefe958bfbc55270b
+valid_prefix_calendar PASS exit=0 outputs=True PASS archive prefix={'MATCH': 1} full={'MATCH': 2}
+full_as_prefix_with_full_calendar PASS exit=1 outputs=False STOP archive comparison: prefix calendar boundary must be 2019-12-31 to 2020-01-31
+non_iso_calendar_end PASS exit=1 outputs=False STOP archive comparison: prefix calendar invalid ISO date 'zzz'
+excess_calendar_column PASS exit=1 outputs=False STOP archive comparison: prefix calendar malformed near line 4
+FAILURES=0
