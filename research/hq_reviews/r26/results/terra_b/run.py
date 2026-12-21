@@ -118,7 +118,7 @@ def exact_rows(data, fields):
     return Counter(tuple(Decimal(r[f]) if f == 'amount_usd' else r[f] for f in fields) for r in data)
 
 
-def short_example(root):
+def short_example(root, calendar):
     universe = [r for r in rows(root / f'{R25}/inputs/universe.csv') if r['signal'] == '2019-12-31' and r['active'] == '1']
     active = {r['security_id'] for r in universe}
     if len(universe) != len(active) or len(active) != 16:
@@ -155,7 +155,7 @@ def short_example(root):
                 r['scheduled_date'] != x['scheduled_date'] or x['usability'] != 'CONDITIONAL'):
             raise ValueError('события R21 и R25 не согласуются')
         input_events.append(source_event(x, '2020-01-31'))
-    state, events, pretrade = ledger.new_state(True, 'R25_PLAN_AND_PREFIX_STATE_SHA256_IN_INPUT_VERSIONS'), [], []
+    state, events, pretrade = ledger.new_state(True, 'R25_PLAN_AND_PREFIX_STATE_SHA256_IN_INPUT_VERSIONS', calendar), [], []
     prefix_dates = sorted({e['origin'] for e in input_events} | {e['scheduled_date'] for e in input_events if e['scheduled_date'] <= '2020-01-31'})
     for current in prefix_dates:
         day_events = [e for e in input_events if e['origin'] == current]
@@ -172,18 +172,18 @@ def short_example(root):
                                      quantity_before=qty, lot_ref='UNKNOWN',
                                      evidence_ref='R25_PREFIX_HOLDINGS_AND_FILLS_SHA256_IN_INPUT_VERSIONS',
                                      basis='начальная опись плюс сохраненные исполнения строго до даты права'))
-        state, ent = ledger.accrue_before_trades(state, current, list(ledger.MODELS), positions, day_events)
+        state, ent = ledger.accrue_before_trades(state, current, list(ledger.MODELS), positions, day_events, calendar)
         events.extend(ent)
-        state, paid = ledger.pay_after_trades(state, current, True)
+        state, paid = ledger.pay_after_trades(state, current, True, calendar)
         events.extend(paid)
     prefix_events, prefix_state = deepcopy(events), deepcopy(state)
     prefix_open = ledger.open_rights(prefix_state)
     second = rows(root / 'research/hq_reviews/r21/market/2020-01-31/events.csv')
     if second:
         raise ValueError('сохраненный второй срез R21 неожиданно содержит события')
-    state, ent = ledger.accrue_before_trades(state, '2020-02-03', list(ledger.MODELS), {}, [])
+    state, ent = ledger.accrue_before_trades(state, '2020-02-03', list(ledger.MODELS), {}, [], calendar)
     events.extend(ent)
-    state, paid = ledger.pay_after_trades(state, '2020-02-03', True)
+    state, paid = ledger.pay_after_trades(state, '2020-02-03', True, calendar)
     events.extend(paid)
     return dict(prefix_events=prefix_events, full_events=events, prefix_open=prefix_open,
                 full_open=ledger.open_rights(state), prefix_state=prefix_state, full_state=state,
@@ -226,18 +226,18 @@ def t_calendar(root):
             for sale, r in sorted(by_sale.items())]
 
 
-def t_scenarios():
+def t_scenarios(calendar):
     output = []
     for name, quantities in [('ONE_SOLD_AFTER_08', {'2020-10-08': 1, '2020-10-09': 0}),
                              ('ONE_HELD_BOTH', {'2020-10-08': 1, '2020-10-09': 1})]:
         for origin in ('2020-10-08', '2020-10-09'):
-            state = ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS')
+            state = ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', calendar)
             paid_total = ledger.money('0')
             for current in ('2020-10-08', '2020-10-09', '2020-11-02'):
                 events = [synthetic_event(origin, '2020-11-02', '0.52', 'CUSIP.00206R102', '2020-09-30', '2020-10-30')] if current == origin else []
                 positions = {('H', 'CUSIP.00206R102'): position(quantities[current], 'SYNTHETIC_LOT')} if events else {}
-                state, ent = ledger.accrue_before_trades(state, current, ['H'], positions, events)
-                state, paid = ledger.pay_after_trades(state, current, True)
+                state, ent = ledger.accrue_before_trades(state, current, ['H'], positions, events, calendar)
+                state, paid = ledger.pay_after_trades(state, current, True, calendar)
                 paid_total += sum((ledger.money(r['amount_usd']) for r in paid), start=ledger.money('0'))
                 outstanding = sum((ledger.money(r['amount_usd']) for r in ledger.open_rights(state)), start=ledger.money('0'))
                 output.append(dict(scenario=name, assumed_ex=origin, date=current,
@@ -251,16 +251,16 @@ def t_scenarios():
     return output
 
 
-def pfe_scenarios(root):
+def pfe_scenarios(root, calendar):
     source = [r for r in rows(root / f'{R25}/results/terra_b/final/events.csv')
               if (r['signal'], r['date'], r['security_id']) == ('2020-10-30', '2020-11-17', 'CUSIP.717081103')]
     if len(source) != 1 or source[0]['basis_failure'] != 'True' or source[0]['usability'] != 'STOP':
         raise ValueError('неверный исходный статус PFE')
-    sid, state = 'CUSIP.717081103', ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS')
+    sid, state = 'CUSIP.717081103', ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', calendar)
     zero = {('H', sid): position(0)}
     qevent = synthetic_event('2020-11-02', '2020-11-27', '0.25', sid, '2020-10-30', '2020-11-30')
-    with_zero_right, _ = ledger.accrue_before_trades(state, '2020-11-02', ['H'], zero, [qevent])
-    with_zero_right, _ = ledger.pay_after_trades(with_zero_right, '2020-11-02', True)
+    with_zero_right, _ = ledger.accrue_before_trades(state, '2020-11-02', ['H'], zero, [qevent], calendar)
+    with_zero_right, _ = ledger.pay_after_trades(with_zero_right, '2020-11-02', True, calendar)
     cases = [('known_zero_no_rights', state, zero, [sid], True, True, 'SKIP_CONDITIONAL_ON_PROOF'),
              ('positive_position', state, {('H', sid): position(1)}, [sid], True, True, 'STOP'),
              ('unknown_position', state, {}, [sid], True, True, 'STOP'),
@@ -279,7 +279,7 @@ def pfe_scenarios(root):
     return out
 
 
-def repeat_scenarios(root):
+def repeat_scenarios(root, calendar):
     source = rows(root / f'{R25}/results/terra_b/review_addendum/source_repeats.csv')
     groups = defaultdict(list)
     for r in source:
@@ -296,11 +296,11 @@ def repeat_scenarios(root):
                         source_evidence=r['event_evidence'], source_grade=r['cash_source_grade'],
                         raw_cash_usd=r['cash_usd'], raw_split_ratio=r['split_ratio']) for r in group]
         pos = {('H', sid): position(1, 'SYNTHETIC_LOT')}
-        _, emitted = ledger.accrue_before_trades(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS'), origin, ['H'], pos, records)
+        _, emitted = ledger.accrue_before_trades(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', calendar), origin, ['H'], pos, records, calendar)
         changed = [dict(r) for r in records]
         changed[0]['per_share_usd'] = '999'
         try:
-            ledger.accrue_before_trades(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS'), origin, ['H'], pos, changed)
+            ledger.accrue_before_trades(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', calendar), origin, ['H'], pos, changed, calendar)
             conflict = 'MISSED'
         except ledger.Stop:
             conflict = 'STOP'
@@ -309,17 +309,17 @@ def repeat_scenarios(root):
     return out
 
 
-def future_right(root):
+def future_right(root, calendar):
     source = [r for r in rows(root / f'{R25}/results/terra_b/final/events.csv')
               if (r['signal'], r['date'], r['security_id']) == ('2020-11-30', '2020-12-30', 'CUSIP.609207105')]
     if len(source) != 1 or source[0]['usability'] != 'CONDITIONAL' or source[0]['scheduled_date'] != '2021-01-14':
         raise ValueError('неверное контрольное право с поздней выплатой')
     e = source_event(source[0], '2020-12-30')
-    state, ent = ledger.accrue_before_trades(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS'), e['origin'], ['H'],
-                                            {('H', e['security_id']): position(1, 'SYNTHETIC_LOT')}, [e])
-    state, paid = ledger.pay_after_trades(state, e['origin'], True)
+    state, ent = ledger.accrue_before_trades(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', calendar), e['origin'], ['H'],
+                                            {('H', e['security_id']): position(1, 'SYNTHETIC_LOT')}, [e], calendar)
+    state, paid = ledger.pay_after_trades(state, e['origin'], True, calendar)
     try:
-        ledger.accrue_before_trades(state, '2021-01-04', ['H'], {}, [])
+        ledger.accrue_before_trades(state, '2021-01-04', ['H'], {}, [], calendar)
         boundary = 'MISSED'
     except ledger.Stop:
         boundary = 'STOP'
@@ -364,12 +364,14 @@ def main(root, output):
         term_rows, term_issues = term_result
         output_tables['terms.csv'] = (terms_fields, term_rows)
         issues.extend(term_issues)
+    calendar_path = 'research/s04_next/daily_calendar.csv'
+    calendar = run_part('опись торговых сессий', {calendar_path}, lambda: ledger.TradingCalendar(root / calendar_path))
     short_required = {f'{R25}/inputs/universe.csv', f'{R25}/results/terra_b/final/events.csv',
                       f'{R25}/pilot/nominal/prefix/fills.csv', f'{R25}/pilot/nominal/prefix/holdings.csv',
                       f'{R25}/pilot/nominal/prefix/state.csv', f'{R25}/PLAN.md',
                       'research/hq_reviews/r21/market/2019-12-31/events.csv',
-                      'research/hq_reviews/r21/market/2020-01-31/events.csv'}
-    short = run_part('короткий пример', short_required, lambda: short_example(root))
+                      'research/hq_reviews/r21/market/2020-01-31/events.csv', calendar_path}
+    short = run_part('короткий пример', short_required, lambda: short_example(root, calendar))
     if short is not None:
         for key, name in [('prefix_events', 'prefix_events.csv'), ('full_events', 'full_events.csv'),
                           ('prefix_open', 'prefix_open_rights.csv'), ('full_open', 'full_open_rights.csv'),
@@ -381,16 +383,16 @@ def main(root, output):
         checks = run_part('сверка короткого примера', controls, lambda: compare_short(root, short, issues))
         if checks is not None:
             output_tables['short_checks.csv'] = (output_tables['short_checks.csv'][0], checks)
-    calendar = run_part('календарь T', {f'{R25}/results/terra_b/final/settlements.csv', 'research/s04_next/daily_calendar.csv'}, lambda: t_calendar(root))
-    if calendar is not None:
-        output_tables['t_calendar.csv'] = (output_tables['t_calendar.csv'][0], calendar)
-    scenarios = run_part('синтетика T', set(), t_scenarios)
+    t_calendar_rows = run_part('календарь T', {f'{R25}/results/terra_b/final/settlements.csv', 'research/s04_next/daily_calendar.csv'}, lambda: t_calendar(root))
+    if t_calendar_rows is not None:
+        output_tables['t_calendar.csv'] = (output_tables['t_calendar.csv'][0], t_calendar_rows)
+    scenarios = run_part('синтетика T', {calendar_path}, lambda: t_scenarios(calendar))
     if scenarios is not None:
         output_tables['t_sensitivity.csv'] = (output_tables['t_sensitivity.csv'][0], scenarios)
     for name, filename, required, fn in [
-        ('PFE', 'pfe_cases.csv', {f'{R25}/results/terra_b/final/events.csv'}, lambda: pfe_scenarios(root)),
-        ('повторы', 'repeat_cases.csv', {f'{R25}/results/terra_b/review_addendum/source_repeats.csv'}, lambda: repeat_scenarios(root)),
-        ('позднее право', 'future_right.csv', {f'{R25}/results/terra_b/final/events.csv'}, lambda: future_right(root)),
+        ('PFE', 'pfe_cases.csv', {f'{R25}/results/terra_b/final/events.csv', calendar_path}, lambda: pfe_scenarios(root, calendar)),
+        ('повторы', 'repeat_cases.csv', {f'{R25}/results/terra_b/review_addendum/source_repeats.csv', calendar_path}, lambda: repeat_scenarios(root, calendar)),
+        ('позднее право', 'future_right.csv', {f'{R25}/results/terra_b/final/events.csv', calendar_path}, lambda: future_right(root, calendar)),
     ]:
         data = run_part(name, required, fn)
         if data is not None:

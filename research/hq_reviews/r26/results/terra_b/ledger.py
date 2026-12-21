@@ -1,14 +1,19 @@
 """Права до торгов и условные выплаты после торгов, без выбора позиций"""
 
+import csv
+import hashlib
+import io
 from copy import deepcopy
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
+from types import MappingProxyType
 
 
 MODELS = ('B', 'H', 'M')
 FIRST = '2019-12-31'
 LAST = '2020-12-30'
+CALENDAR_SHA256 = 'ac418f9cb54e62f3a564afd55d7103c262cd6fbeb1862c35b2d7304f6420cdf4'
 
 
 class Stop(ValueError):
@@ -67,23 +72,71 @@ def shares(value):
     return value
 
 
+class TradingCalendar:
+    """Только допустимые даты из закрепленного календаря S04"""
+
+    def __init__(self, path):
+        payload = path.read_bytes()
+        if hashlib.sha256(payload).hexdigest() != CALENDAR_SHA256:
+            raise Stop('не совпал хеш календаря S04')
+        days = {}
+        with io.TextIOWrapper(io.BytesIO(payload), encoding='utf-8', newline='') as handle:
+            for row in csv.DictReader(handle):
+                current = row['date']
+                if current < FIRST:
+                    continue
+                if current > LAST:
+                    break
+                day(current)
+                if (current in days or row['xnys_trading_session'] not in ('0', '1')
+                        or row['candidate_standard_equity_settlement_day'] not in ('0', '1')):
+                    raise Stop('повтор или неизвестный признак календаря')
+                days[current] = (row['xnys_trading_session'] == '1',
+                                 row['candidate_standard_equity_settlement_day'] == '1')
+        current = date.fromisoformat(FIRST)
+        while current <= date.fromisoformat(LAST):
+            if current.isoformat() not in days:
+                raise Stop('календарь неполон в разрешенном окне')
+            current += timedelta(days=1)
+        self._days = MappingProxyType(days)
+        self.sha256 = CALENDAR_SHA256
+
+    def require_trading_session(self, session):
+        session = day(session)
+        if session not in self._days or not self._days[session][0]:
+            raise Stop(f'неподтвержденная торговая сессия: {session}')
+
+    def settlement_day(self, session):
+        session = day(session)
+        if session not in self._days:
+            raise Stop(f'дата вне календарного окна: {session}')
+        return self._days[session][1]
+
+
+def _calendar(value):
+    if not isinstance(value, TradingCalendar) or value.sha256 != CALENDAR_SHA256:
+        raise Stop('нет проверенного календаря S04')
+    return value
+
+
 def _evidence(value):
-    if not isinstance(value, str) or not value.strip() or value == 'UNKNOWN':
+    if not isinstance(value, str) or not value.strip() or value.strip().upper() in ('UNKNOWN', 'NONE', 'NULL', 'N/A'):
         raise Stop('нет ссылки на проверенную опись')
     return value
 
 
-def new_state(initial_rights_complete, inventory_evidence_ref):
+def new_state(initial_rights_complete, inventory_evidence_ref, calendar):
     if initial_rights_complete is not True:
         raise Stop('не доказана полнота начальной описи прав')
+    _calendar(calendar)
     return {'rights': [], 'active_date': '', 'last_closed_date': FIRST, 'rights_complete': True,
-            'inventory_evidence_ref': _evidence(inventory_evidence_ref)}
+            'inventory_evidence_ref': _evidence(inventory_evidence_ref), 'calendar_sha256': calendar.sha256}
 
 
 def _validate_state(state):
-    if not isinstance(state, dict) or set(state) != {'rights', 'active_date', 'last_closed_date', 'rights_complete', 'inventory_evidence_ref'}:
+    if not isinstance(state, dict) or set(state) != {'rights', 'active_date', 'last_closed_date', 'rights_complete', 'inventory_evidence_ref', 'calendar_sha256'}:
         raise Stop('неполное состояние прав')
-    if state['rights_complete'] is not True or not isinstance(state['rights'], list):
+    if state['rights_complete'] is not True or state['calendar_sha256'] != CALENDAR_SHA256 or not isinstance(state['rights'], list):
         raise Stop('нет полной описи прав')
     _evidence(state['inventory_evidence_ref'])
     last = day(state['last_closed_date'])
@@ -139,6 +192,8 @@ def _validate_state(state):
         if not ((signature.get('admission') == 'SOURCE_CONDITIONAL' and signature.get('source_status') == 'cash_amount_and_payable_supported')
                 or (signature.get('admission') == 'SYNTHETIC' and signature.get('source_status') == 'SYNTHETIC')):
             raise Stop('право не имеет условного допуска источника')
+        if signature.get('admission') == 'SOURCE_CONDITIONAL' and money(signature.get('raw_cash_usd')) != rate:
+            raise Stop('сумма права расходится с исходной записью')
         if r['status'] == 'PAID_CONDITIONAL':
             if not r['paid_date'] or day(r['paid_date']) != r['scheduled_date'] or r['paid_date'] > last:
                 raise Stop('неверная дата условной выплаты')
@@ -203,10 +258,11 @@ def _eligible_events(session, events):
     return sorted(selected, key=lambda r: (r['security_id'], r['origin'], r['event_type']))
 
 
-def accrue_before_trades(state, session, models, positions_before, events):
+def accrue_before_trades(state, session, models, positions_before, events, calendar):
     """Вернуть новое состояние и начисления, не исполняя торговлю"""
     _validate_state(state)
     session = day(session)
+    _calendar(calendar).require_trading_session(session)
     if not FIRST < session <= LAST or state['active_date'] or (state['last_closed_date'] and session <= state['last_closed_date']):
         raise Stop('неверная последовательность или дата за пределом разрешенного окна')
     overdue = [r for r in state['rights'] if r['status'] == 'OPEN' and r['scheduled_date'] < session]
@@ -235,6 +291,12 @@ def accrue_before_trades(state, session, models, positions_before, events):
             rate, due = money(event.get('per_share_usd')), day(event.get('scheduled_date'))
         except Stop as error:
             raise Stop(f'{event_key}: {error}') from error
+        if event.get('admission') == 'SOURCE_CONDITIONAL':
+            try:
+                if money(event.get('raw_cash_usd')) != rate:
+                    raise Stop('применяемая сумма расходится с исходной')
+            except Stop as error:
+                raise Stop(f'{event_key}: {error}') from error
         if due < session:
             raise Stop(f'{event_key}: плановый срок раньше возникновения права')
         signature = _signature(event)
@@ -267,10 +329,11 @@ def accrue_before_trades(state, session, models, positions_before, events):
     return out, emitted
 
 
-def pay_after_trades(state, session, trade_phase_complete):
+def pay_after_trades(state, session, trade_phase_complete, calendar):
     """Вернуть условные выплаты, не объявляя их расходуемой кассой"""
     _validate_state(state)
     session = day(session)
+    _calendar(calendar).require_trading_session(session)
     if state['active_date'] != session or trade_phase_complete is not True:
         raise Stop('фаза торгов дня не подтверждена завершенной')
     overdue = [r for r in state['rights'] if r['status'] == 'OPEN' and r['scheduled_date'] < session]

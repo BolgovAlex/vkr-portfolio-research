@@ -119,6 +119,7 @@ def verify(root, out):
     for scope, open_count in (('prefix', 9), ('full', 6)):
         state = json.loads((out / f'{scope}_state.json').read_text(encoding='utf-8'))
         assert state['rights_complete'] is True and state['inventory_evidence_ref'] != 'UNKNOWN'
+        assert state['calendar_sha256'] == 'ac418f9cb54e62f3a564afd55d7103c262cd6fbeb1862c35b2d7304f6420cdf4'
         assert len(state['rights']) == 15 and sum(r['status'] == 'OPEN' for r in state['rights']) == open_count
         assert all(r['actual_credit'] == r['cash_available'] == 'UNKNOWN' for r in state['rights'])
         assert all(all(lot['lot_ref'] == 'UNKNOWN' for lot in r['lots']) for r in state['rights'])
