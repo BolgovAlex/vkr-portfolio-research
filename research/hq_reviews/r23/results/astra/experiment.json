@@ -1,0 +1,126 @@
+{
+  "run_id": "R23-Astra-2012-06-21",
+  "status": "PASS",
+  "question_id": "R23-Astra",
+  "reason_for_run": "Чувствительность условного исполнения к глубине, размеру и задержке",
+  "stage": "development",
+  "protocol_id": "119a5f8b6cbff81a7314ff73594d4af80a15bdfa",
+  "code_version_or_hash": "4aa693e4a1ba73f977db83dc601444083a1b8d67",
+  "input_hashes": {
+    "AMZN": {
+      "archive": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+      "orders": "a32324d87094f64f41d9dfc62603a3e3309d31a8d48a773187e2816f8cff3323",
+      "snapshots": "d5f4af6eba601552796333fec323b794c62fe68dd6d90cd736972bf3ed6ce936"
+    },
+    "INTC": {
+      "archive": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6",
+      "orders": "27fc72bc525142bf7553b46cb041699f421a9d5008d9c8191e017f3ba1ed41a6",
+      "snapshots": "d0502bffb5128ff03c4b5964a3f19c8e5c814572866ac32a73284062f30694c7"
+    },
+    "MSFT": {
+      "archive": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c",
+      "orders": "14adbc4178f3fe8cab14c001b6353b3b210ba84251435c0b1da31ff9eefdf531",
+      "snapshots": "e60d90e833665604690085307513fa4447e80032aea54d96337ba31d7144271b"
+    }
+  },
+  "data_period": [
+    "2012-06-21",
+    "2012-06-21"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "venue": "Nasdaq",
+    "timezone": "America/New_York",
+    "signals": "10:00-15:30/30min",
+    "symbols": [
+      "AMZN",
+      "INTC",
+      "MSFT"
+    ],
+    "levels": 10,
+    "side": [
+      "BUY",
+      "SELL"
+    ],
+    "order_type": "IOC",
+    "shares": [
+      100,
+      500,
+      2000,
+      10000
+    ],
+    "offset_bp": [
+      0,
+      10,
+      100
+    ],
+    "delay_ms": [
+      0,
+      100,
+      1000
+    ],
+    "fee_bp": 3,
+    "price_reference_bp": 10,
+    "age_max_s": 60,
+    "python": "CPython 3.13.5",
+    "platform": "macOS arm64",
+    "optimizer_calls": 0,
+    "engine_calls": 0,
+    "annual_runs": 0
+  },
+  "seed": null,
+  "started_at": "2026-12-21T09:07:47Z",
+  "ended_at": "2026-12-21T09:07:47Z",
+  "outputs": [
+    "cases.csv",
+    "common.csv",
+    "fills.csv",
+    "liquidity.csv",
+    "pairs.csv",
+    "private/prices.csv",
+    "summary.csv",
+    "symbol_summary.csv",
+    "thresholds.csv",
+    "limits.csv",
+    "checks/"
+  ],
+  "metrics": {
+    "snapshots": 108,
+    "orders": 864,
+    "cases": 2592,
+    "full": 2025,
+    "partial": 288,
+    "reject": 28,
+    "unknown_depth": 251,
+    "common_exact": 774,
+    "common_positive": 746,
+    "threshold_depth_found": 256,
+    "threshold_10_found": 7,
+    "threshold_10_unknown": 127,
+    "threshold_10_none": 514
+  },
+  "errors": [],
+  "review": {
+    "reviewer": [
+      "r23_audit",
+      "independent_reviewer"
+    ],
+    "checks": [
+      "keys",
+      "cash",
+      "coverage",
+      "pairs",
+      "thresholds",
+      "mutations"
+    ],
+    "evidence": [
+      "checks/groups.json",
+      "checks/review.json",
+      "checks/mutations.json",
+      "checks/guard.json"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
