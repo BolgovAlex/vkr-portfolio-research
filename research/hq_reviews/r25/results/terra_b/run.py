@@ -37,7 +37,7 @@ PINNED = {
 }
 R21 = ["research/hq_reviews/r21/market/2019-12-31/events.csv", "research/hq_reviews/r21/market/2020-01-31/events.csv"]
 
-EVENT_FIELDS = "signal date security_id event_type source_status cash_per_share_usd source_cash_usd split_ratio scheduled_date basis_failure cash_failure cash_source_grade v1_security_id source_symbol event_evidence usability pay_after_window pay_after_year actual_payment cash_available".split()
+EVENT_FIELDS = "signal date security_id event_type source_status cash_per_share_usd source_cash_usd split_ratio source_split_ratio scheduled_date basis_failure cash_failure cash_source_grade v1_security_id source_symbol event_evidence usability pay_after_window pay_after_year actual_payment cash_available".split()
 ISSUE_FIELDS = "signal date security_id source reason status impact unblock".split()
 SETTLEMENT_FIELDS = "sale_date settlement_t_plus_2 first_open_on_or_after first_open_strictly_after actual_cash_available r22_short_queue".split()
 LINK_FIELDS = "kind model date security_id origin source_signal source_per_share scheduled_date saved_amount implied_integer_multiple status detail".split()
@@ -152,21 +152,24 @@ def normalize_event(row, end):
                       and scheduled != '' and scheduled >= day)
     supported_split = (kind == 'splits' and status == 'quantity_split_with_document'
                        and basis_ok and cash_ok and ratio is not None and ratio > 0)
-    is_cash = kind == 'dividends'
+    def after(bound):
+        if scheduled:
+            return str(int(scheduled > bound))
+        return 'NOT_APPLICABLE' if supported_split else 'UNKNOWN'
     return dict(signal=daystr(row['signal_date']), date=day, security_id=row['security_id'],
                 event_type=kind, source_status=status,
                 cash_per_share_usd=str(amount) if supported_cash else '',
                 source_cash_usd='' if row['cash_usd'] is None else str(row['cash_usd']),
-                split_ratio='' if row['split_ratio'] is None else str(row['split_ratio']),
+                split_ratio=str(ratio) if supported_split else '',
+                source_split_ratio='' if row['split_ratio'] is None else str(row['split_ratio']),
                 scheduled_date=scheduled, basis_failure=str(row['basis_failure']),
                 cash_failure=str(row['cash_failure']), cash_source_grade=row['cash_source_grade'] or '',
                 v1_security_id=row['v1_security_id'] or '', source_symbol=row['source_symbol'] or '',
                 event_evidence=row['event_evidence'] or '',
                 usability='CONDITIONAL' if supported_cash or supported_split else 'STOP',
-                pay_after_window=str(int(bool(scheduled and scheduled > end))),
-                pay_after_year=str(int(bool(scheduled and scheduled > LAST.isoformat()))),
-                actual_payment='UNKNOWN' if is_cash else 'NOT_APPLICABLE',
-                cash_available='UNKNOWN' if is_cash else 'NOT_APPLICABLE')
+                pay_after_window=after(end), pay_after_year=after(LAST.isoformat()),
+                actual_payment='NOT_APPLICABLE' if supported_split else 'UNKNOWN',
+                cash_available='NOT_APPLICABLE' if supported_split else 'UNKNOWN')
 
 
 def build_events(root, win, ds, ids, keys, issues):
@@ -192,7 +195,7 @@ def build_events(root, win, ds, ids, keys, issues):
         if event['usability'] == 'STOP':
             add_issue(issues, 'неподтверждено событие, база, сумма или срок', 'STOP', EVENT_SOURCE,
                       'блокировать зависимый учет события', 'подтвердить тип, базу, сумму и дату на разрешенном источнике', sig, day, sid)
-        if event['event_type'] == 'dividends':
+        if event['actual_payment'] == 'UNKNOWN':
             add_issue(issues, 'фактическая выплата и расходуемость неизвестны', 'UNKNOWN', EVENT_SOURCE,
                       'срок источника не устанавливает зачисление и свободную кассу',
                       'получить выписку исследуемого счета и правило доступности', sig, day, sid)

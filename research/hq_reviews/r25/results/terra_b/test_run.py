@@ -29,6 +29,7 @@ class EventTests(unittest.TestCase):
         self.assertEqual((good['cash_per_share_usd'], good['usability']), ('0.0', 'CONDITIONAL'))
         self.assertEqual((bad['source_cash_usd'], bad['cash_per_share_usd'], bad['usability']), ('0.0', '', 'STOP'))
         self.assertEqual((good['pay_after_window'], good['pay_after_year']), ('1', '0'))
+        self.assertEqual((bad['pay_after_window'], bad['pay_after_year']), ('UNKNOWN', 'UNKNOWN'))
         self.assertEqual(good['cash_available'], 'UNKNOWN')
 
     def test_split_is_not_a_zero_dividend(self):
@@ -36,9 +37,18 @@ class EventTests(unittest.TestCase):
                                           split_ratio=3.0, payable_on=None), '2020-01-31')
         self.assertEqual((split['cash_per_share_usd'], split['usability']), ('', 'CONDITIONAL'))
         self.assertEqual(split['cash_available'], 'NOT_APPLICABLE')
+        self.assertEqual((split['split_ratio'], split['source_split_ratio'], split['pay_after_window']),
+                         ('3.0', '3.0', 'NOT_APPLICABLE'))
         bad = run.normalize_event(event(event_type='splits', event_status='quantity_split_with_document',
                                         split_ratio=3.0, basis_failure=True), '2020-01-31')
         self.assertEqual(bad['usability'], 'STOP')
+        self.assertEqual((bad['split_ratio'], bad['source_split_ratio'], bad['cash_available']),
+                         ('', '3.0', 'UNKNOWN'))
+        unresolved = run.normalize_event(event(event_type='splits',
+                                               event_status='unresolved_basis_distribution_or_multiple_actions',
+                                               split_ratio=1.0, basis_failure=True, payable_on=None), '2020-01-31')
+        self.assertEqual((unresolved['split_ratio'], unresolved['pay_after_window'], unresolved['actual_payment']),
+                         ('', 'UNKNOWN', 'UNKNOWN'))
 
     def test_bad_amount_and_pay_date_are_blocked(self):
         for changes in (dict(cash_usd=float('nan')), dict(cash_usd=-1),
