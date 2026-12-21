@@ -1,0 +1,194 @@
+{
+  "code_version_or_hash": "3aa6ec0a374c4a0fb425f0fe99a7f53a5b8e3afe",
+  "configuration": {
+    "age_limit_seconds": 60,
+    "cases": 2592,
+    "commission": "3/10000",
+    "delay_ms": [
+      0,
+      100,
+      1000
+    ],
+    "max_levels_per_side": 10,
+    "offset_bp": [
+      0,
+      10,
+      100
+    ],
+    "orders": 864,
+    "price_units_per_usd": 10000,
+    "ratio_bin_upper": [
+      "1",
+      "2",
+      "5"
+    ],
+    "shares": [
+      100,
+      500,
+      2000,
+      10000
+    ],
+    "sides": [
+      "BUY",
+      "SELL"
+    ],
+    "signals_per_symbol": 12,
+    "snapshots": 108
+  },
+  "data_period": {
+    "market": "Nasdaq",
+    "session": "2012-06-21",
+    "timezone": "America/New_York"
+  },
+  "ended_at": "2026-12-21T09:13:37Z",
+  "errors": [
+    {
+      "evidence": "review/PREFLIGHT.md",
+      "phase": "preflight",
+      "status": "FIXED"
+    }
+  ],
+  "fit_label_cutoff": null,
+  "input_hashes": {
+    "archive_sha256": {
+      "AMZN": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+      "INTC": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6",
+      "MSFT": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c"
+    },
+    "manifest_sha256": "de50312227d4edf24cc87bd77286a6c9f9adefc306a536b04ac630356ea55e92",
+    "prepared_sha256": {
+      "AMZN": {
+        "orders.csv": "a32324d87094f64f41d9dfc62603a3e3309d31a8d48a773187e2816f8cff3323",
+        "snapshots.jsonl": "d5f4af6eba601552796333fec323b794c62fe68dd6d90cd736972bf3ed6ce936"
+      },
+      "INTC": {
+        "orders.csv": "27fc72bc525142bf7553b46cb041699f421a9d5008d9c8191e017f3ba1ed41a6",
+        "snapshots.jsonl": "d0502bffb5128ff03c4b5964a3f19c8e5c814572866ac32a73284062f30694c7"
+      },
+      "MSFT": {
+        "orders.csv": "14adbc4178f3fe8cab14c001b6353b3b210ba84251435c0b1da31ff9eefdf531",
+        "snapshots.jsonl": "e60d90e833665604690085307513fa4447e80032aea54d96337ba31d7144271b"
+      }
+    }
+  },
+  "metrics": {
+    "coverage": {
+      "AMZN": {
+        "cases": 864,
+        "monotonicity": {
+          "groups_checked": 177,
+          "pairs_by_side": {
+            "BUY": 924,
+            "SELL": 930
+          },
+          "pairs_checked": 1854,
+          "violations": []
+        },
+        "snapshots": 36,
+        "status": "PASS",
+        "usable_snapshots": 36
+      },
+      "INTC": {
+        "cases": 864,
+        "monotonicity": {
+          "groups_checked": 184,
+          "pairs_by_side": {
+            "BUY": 888,
+            "SELL": 876
+          },
+          "pairs_checked": 1764,
+          "violations": []
+        },
+        "snapshots": 36,
+        "status": "PASS",
+        "usable_snapshots": 36
+      },
+      "MSFT": {
+        "cases": 864,
+        "monotonicity": {
+          "groups_checked": 196,
+          "pairs_by_side": {
+            "BUY": 792,
+            "SELL": 780
+          },
+          "pairs_checked": 1572,
+          "violations": []
+        },
+        "snapshots": 36,
+        "status": "PASS",
+        "usable_snapshots": 36
+      }
+    },
+    "optimizer_calls": 0,
+    "scope_unknown": {
+      "R22": {
+        "orders": 67,
+        "reason": "нет синхронного L2 в R23"
+      }
+    },
+    "totals": {
+      "axis": "TOTAL",
+      "cases": 2592,
+      "fill_fraction_lower": "5690297/8164800",
+      "fill_fraction_upper": "6920167/8164800",
+      "filled_shares_upper": 6920167,
+      "full": 2025,
+      "group": "ALL",
+      "mean_depth_cost_visible_usd": "545107/32050",
+      "more_than_one_level": 575,
+      "partial": 288,
+      "positive_visible_cases": 2564,
+      "reject": 28,
+      "requested_shares": 8164800,
+      "unknown_arrival": 0,
+      "unknown_depth": 251,
+      "unknown_signal": 0,
+      "visible_shares_lower": 5690297
+    },
+    "trading_engine_calls": 0
+  },
+  "outputs": [
+    {
+      "path": "output/delay_transitions.csv",
+      "sha256": "e83e1ef7923cd5aebfcc5c98f93bd383eed0562414317563fa676c5ea282c266"
+    },
+    {
+      "path": "output/depth_summary.csv",
+      "sha256": "444546eafa6bc37e0deb8338853d8d10df099a68bc6b80930ce01f79f0af5889"
+    },
+    {
+      "path": "output/fills.csv",
+      "sha256": "ffa5c5ed431079bb1e6718374e0313aa073a14038518f37ce749cf87fda3d473"
+    },
+    {
+      "path": "output/stops.csv",
+      "sha256": "f99f8a15846fd534135e28483813cc199080fa22e0de5e4c16f449bff86bde22"
+    },
+    {
+      "path": "output/report.json",
+      "sha256": "46ba30b59ac3b53b886aa2ec55b33866453398ad32fffe8033b4960cb66996e7"
+    },
+    {
+      "name": "levels.csv",
+      "published": false,
+      "rows": 6256,
+      "sha256": "fd1e120c59bff487a761881ba7e007544592d248dbff63da736bd4abb58e1337"
+    }
+  ],
+  "protocol_id": "46f00eec996993e0086c1d3d0b93d2d96438cc7c",
+  "question_id": "R23 Sol 1",
+  "reason_for_run": "Проверка немедленного исполнения по видимой встречной глубине Nasdaq",
+  "review": {
+    "checks": [],
+    "evidence": [],
+    "reviewer": null,
+    "unresolved": []
+  },
+  "run_id": "r23-sol-1-nasdaq-ioc-2012-06-21",
+  "seed": null,
+  "stage": "development",
+  "started_at": "2026-12-21T09:13:37Z",
+  "status": "PASS",
+  "student_decision": null,
+  "supersedes": null
+}
