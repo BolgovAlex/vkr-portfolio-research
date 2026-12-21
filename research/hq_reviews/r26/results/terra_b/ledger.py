@@ -67,17 +67,25 @@ def shares(value):
     return value
 
 
-def new_state(initial_rights_complete):
+def _evidence(value):
+    if not isinstance(value, str) or not value.strip() or value == 'UNKNOWN':
+        raise Stop('нет ссылки на проверенную опись')
+    return value
+
+
+def new_state(initial_rights_complete, inventory_evidence_ref):
     if initial_rights_complete is not True:
         raise Stop('не доказана полнота начальной описи прав')
-    return {'rights': [], 'active_date': '', 'last_closed_date': FIRST, 'rights_complete': True}
+    return {'rights': [], 'active_date': '', 'last_closed_date': FIRST, 'rights_complete': True,
+            'inventory_evidence_ref': _evidence(inventory_evidence_ref)}
 
 
 def _validate_state(state):
-    if not isinstance(state, dict) or set(state) != {'rights', 'active_date', 'last_closed_date', 'rights_complete'}:
+    if not isinstance(state, dict) or set(state) != {'rights', 'active_date', 'last_closed_date', 'rights_complete', 'inventory_evidence_ref'}:
         raise Stop('неполное состояние прав')
     if state['rights_complete'] is not True or not isinstance(state['rights'], list):
         raise Stop('нет полной описи прав')
+    _evidence(state['inventory_evidence_ref'])
     last = day(state['last_closed_date'])
     if not FIRST <= last <= LAST:
         raise Stop('дата состояния вне разрешенного окна')
@@ -87,7 +95,8 @@ def _validate_state(state):
     seen = set()
     for r in state['rights']:
         required = {'model', 'security_id', 'origin', 'scheduled_date', 'per_share_usd', 'amount_usd',
-                    'quantity_before', 'lots', 'source_signature', 'status', 'paid_date', 'actual_credit', 'cash_available'}
+                    'quantity_before', 'lots', 'source_signature', 'status', 'paid_date', 'actual_credit',
+                    'cash_available', 'position_evidence_ref'}
         if not isinstance(r, dict) or set(r) != required:
             raise Stop('неполная запись требования')
         key = (r['model'], r['security_id'], day(r['origin']))
@@ -98,6 +107,7 @@ def _validate_state(state):
         if not FIRST < r['origin'] <= latest or day(r['scheduled_date']) < r['origin'] or r['status'] not in ('OPEN', 'PAID_CONDITIONAL'):
             raise Stop('неверный срок или статус права')
         qty = shares(r['quantity_before'])
+        _evidence(r['position_evidence_ref'])
         rate = money(r['per_share_usd'])
         if money(r['amount_usd']) != qty * rate or not isinstance(r['lots'], list) or not r['lots']:
             raise Stop('сумма или лоты права не сходятся')
@@ -139,6 +149,7 @@ def _validate_state(state):
 def _position(value):
     if not isinstance(value, dict) or value.get('complete') is not True or 'quantity' not in value:
         raise Stop('не доказаны количество и полнота описи до торгов')
+    _evidence(value.get('evidence_ref'))
     qty = shares(value['quantity'])
     allocations = value.get('lots')
     if allocations is None:
@@ -198,6 +209,10 @@ def accrue_before_trades(state, session, models, positions_before, events):
     session = day(session)
     if not FIRST < session <= LAST or state['active_date'] or (state['last_closed_date'] and session <= state['last_closed_date']):
         raise Stop('неверная последовательность или дата за пределом разрешенного окна')
+    overdue = [r for r in state['rights'] if r['status'] == 'OPEN' and r['scheduled_date'] < session]
+    if overdue:
+        keys = [(r['model'], r['security_id'], r['origin'], r['scheduled_date']) for r in overdue]
+        raise Stop(f'пропущен плановый срок до торгов, перенос не разрешен: {keys}')
     if not isinstance(models, (tuple, list)) or not models or len(set(models)) != len(models) or any(m not in MODELS for m in models):
         raise Stop('некорректная опись моделей')
     if not isinstance(positions_before, dict) or not isinstance(events, list):
@@ -206,18 +221,22 @@ def accrue_before_trades(state, session, models, positions_before, events):
     rights = {(r['model'], r['security_id'], r['origin']): r for r in out['rights']}
     emitted = []
     for event in _eligible_events(session, events):
+        event_key = (event['security_id'], session)
         if event.get('event_type') != 'dividends' or event.get('unit') != 'USD_PER_SHARE':
-            raise Stop('неподтвержденный тип или единица события')
+            raise Stop(f'{event_key}: неподтвержденный тип или единица события')
         if event.get('basis_failure') is not False or event.get('cash_failure') is not False:
-            raise Stop('исходный флаг базы или денег не снят')
+            raise Stop(f'{event_key}: исходный флаг базы или денег не снят')
         if event.get('admission') == 'SOURCE_CONDITIONAL':
             if event.get('source_status') != 'cash_amount_and_payable_supported':
-                raise Stop('исходное денежное событие не допущено')
+                raise Stop(f'{event_key}: исходное денежное событие не допущено')
         elif event.get('admission') != 'SYNTHETIC' or event.get('source_status') != 'SYNTHETIC':
-            raise Stop('кандидат не допущен к учету')
-        rate, due = money(event.get('per_share_usd')), day(event.get('scheduled_date'))
+            raise Stop(f'{event_key}: кандидат не допущен к учету')
+        try:
+            rate, due = money(event.get('per_share_usd')), day(event.get('scheduled_date'))
+        except Stop as error:
+            raise Stop(f'{event_key}: {error}') from error
         if due < session:
-            raise Stop('плановый срок раньше возникновения права')
+            raise Stop(f'{event_key}: плановый срок раньше возникновения права')
         signature = _signature(event)
         for model in sorted(models):
             key = (model, event['security_id'], session)
@@ -228,14 +247,18 @@ def accrue_before_trades(state, session, models, positions_before, events):
                 continue
             if key[:2] not in positions_before:
                 raise Stop(f'нет явного количества до торгов: {key[:2]}')
-            qty, lots = _position(positions_before[key[:2]])
+            try:
+                qty, lots = _position(positions_before[key[:2]])
+            except Stop as error:
+                raise Stop(f'{key}: {error}') from error
             amount = rate * qty
             parts = [{'lot_ref': lot['lot_ref'], 'quantity': lot['quantity'],
                       'amount_usd': decimal_text(rate * lot['quantity'])} for lot in lots]
             right = dict(model=model, security_id=event['security_id'], origin=session, scheduled_date=due,
                          per_share_usd=decimal_text(rate), amount_usd=decimal_text(amount), quantity_before=qty,
                          lots=parts, source_signature=signature, status='OPEN', paid_date='',
-                         actual_credit='UNKNOWN', cash_available='UNKNOWN')
+                         actual_credit='UNKNOWN', cash_available='UNKNOWN',
+                         position_evidence_ref=positions_before[key[:2]]['evidence_ref'])
             out['rights'].append(right)
             rights[key] = right
             emitted.append(dict(model=model, date=session, security_id=event['security_id'],
@@ -250,8 +273,10 @@ def pay_after_trades(state, session, trade_phase_complete):
     session = day(session)
     if state['active_date'] != session or trade_phase_complete is not True:
         raise Stop('фаза торгов дня не подтверждена завершенной')
-    if any(r['status'] == 'OPEN' and r['scheduled_date'] < session for r in state['rights']):
-        raise Stop('пропущен плановый срок, автоматический перенос не разрешен')
+    overdue = [r for r in state['rights'] if r['status'] == 'OPEN' and r['scheduled_date'] < session]
+    if overdue:
+        keys = [(r['model'], r['security_id'], r['origin'], r['scheduled_date']) for r in overdue]
+        raise Stop(f'пропущен плановый срок, перенос не разрешен: {keys}')
     out = deepcopy(state)
     payments = []
     for r in out['rights']:
@@ -269,7 +294,7 @@ def open_rights(state):
     return [{k: r[k] for k in fields} for r in state['rights'] if r['status'] == 'OPEN']
 
 
-def gate_ambiguous_basis(state, model, security_id, positions, related_ids, rights_complete, relation_complete):
+def gate_ambiguous_basis(state, model, security_id, positions, related_ids, rights_complete, relation_complete, relation_evidence_ref):
     """Пропуск только при доказанном отсутствии затронутых активов и прав"""
     _validate_state(state)
     if (model not in MODELS or not isinstance(related_ids, (list, tuple)) or security_id not in related_ids
@@ -277,6 +302,7 @@ def gate_ambiguous_basis(state, model, security_id, positions, related_ids, righ
         raise Stop('нет полной идентификации затронутого выпуска')
     if rights_complete is not True or relation_complete is not True:
         raise Stop('не доказана полнота связанных прав и их идентификации')
+    _evidence(relation_evidence_ref)
     if not isinstance(positions, dict):
         raise Stop('нет описи затронутых позиций')
     for sid in related_ids:
@@ -287,4 +313,4 @@ def gate_ambiguous_basis(state, model, security_id, positions, related_ids, righ
             raise Stop('неизвестная база при положительной позиции')
     if any(r['model'] == model and r['security_id'] in related_ids and r['status'] == 'OPEN' for r in state['rights']):
         raise Stop('есть связанное открытое право, в том числе нулевое')
-    return 'SKIP_PROVEN_NO_EXPOSURE'
+    return 'SKIP_CONDITIONAL_ON_PROOF'
