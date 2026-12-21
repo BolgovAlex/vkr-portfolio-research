@@ -8,7 +8,9 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from month_ledger import AFTER, ON, Calendar, Settlement, advance, initial, measure, money, restore, signal_rows, snapshot
+from month_ledger import (
+    AFTER, ON, Calendar, Settlement, advance, initial, measure, money, restore, signal_rows, snapshot, validate,
+)
 from probes import event, expected_error, frozen, session, trade
 
 
@@ -88,12 +90,20 @@ class AccountTests(unittest.TestCase):
         sold = advance(self.open, CALENDAR, session(D1, fills=self.sale.fills, events=(accrued,)))
         payload = snapshot(sold.state)
         self.assertEqual(restore(json.loads(json.dumps(payload)), CALENDAR), sold.state)
-        duplicate = dict(payload, queue=payload["queue"] + payload["queue"])
-        expected_error("STOP", "duplicate_obligation", restore, duplicate, CALENDAR)
+        duplicate = replace(sold.state, queue=sold.state.queue * 2)
+        expected_error("STOP", "duplicate_obligation", validate, duplicate, CALENDAR)
         expected_error("STOP", "settlement_changed_since_snapshot", restore, payload,
                        Calendar(CALENDAR.sessions, {D1: Settlement(D3, D4, None)}))
-        expected_error("STOP", "invalid_open_right", restore,
-                       dict(payload, paid_rights=(("TEST_A", D1),)), CALENDAR)
+        expected_error("STOP", "invalid_open_right", validate,
+                       replace(sold.state, paid_rights=(("TEST_A", D1),)), CALENDAR)
+
+    def test_incomplete_position_list_cannot_pass_checkpoint_hash(self):
+        complete = snapshot(self.open)
+        truncated = dict(complete, positions=())
+        expected_error("STOP", "snapshot_hash_mismatch", restore, truncated, CALENDAR)
+        forged = snapshot(replace(self.open, positions=()))
+        with self.assertRaisesRegex(ValueError, "snapshot_hash_mismatch"):
+            restore(forged, CALENDAR, expected_sha256=complete["sha256"])
 
     def test_handoff_uses_own_held_and_supplied_active_order_marks(self):
         close = measure(self.open, {"TEST_A": money(100)})

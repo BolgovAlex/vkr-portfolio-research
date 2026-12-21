@@ -1,7 +1,6 @@
 """Искусственные книги для двух режимов расчетов"""
 
 import json
-from hashlib import sha256
 
 from month_ledger import (
     AFTER, ENTITLEMENT, MODES, ON, PAYMENT, RATE, Event, LedgerError, Session, Trade,
@@ -18,7 +17,7 @@ def frozen(state):
 
 
 def signature(state):
-    return sha256(frozen(state).encode()).hexdigest()
+    return snapshot(state)["sha256"]
 
 
 def trade(signal, date, sid, shares, price="100", *, model="H"):
@@ -72,7 +71,7 @@ def month_edge(calendar, mode):
     weekend = expected_error("STOP", "nonconsecutive_or_replayed_session", advance, closing.state, calendar,
                              session("2020-02-01"))
     assert frozen(closing.state) == old_snapshot
-    replayed = restore(json.loads(old_snapshot), calendar)
+    replayed = restore(json.loads(old_snapshot), calendar, expected_sha256=signature(closing.state))
     continued = []
     previous = closing.state
     for d, events in ((feb3, ()), (feb4, ()), (feb5, (event(feb5, "TEST_A", signal, "1.5"),))):

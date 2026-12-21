@@ -1,9 +1,11 @@
 """Дневной счет с точными платежами и переносимой очередью расчетов"""
 
 from bisect import bisect_right
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields
 from datetime import date
 from fractions import Fraction
+from hashlib import sha256
+import json
 
 
 ON = "first_open_on_or_after"
@@ -248,6 +250,10 @@ def measure(state, closes):
                  sum((r.amount for r in state.rights), ZERO), equity)
 
 
+def payload_hash(payload):
+    return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
+
+
 def snapshot(state):
     """Снимок в формате JSON с точными суммами и списками проведенных ключей"""
     validate(state)
@@ -255,11 +261,17 @@ def snapshot(state):
     data["cash"] = str(state.cash)
     data["rights"] = [{**asdict(r), "amount": str(r.amount)} for r in state.rights]
     data["queue"] = [{**asdict(s), "net": str(s.net)} for s in state.queue]
-    return {"version": 1, **data}
+    payload = {"version": 1, **data}
+    return {**payload, "sha256": payload_hash(payload)}
 
 
-def restore(snap, calendar):
+def restore(snap, calendar, *, expected_sha256=None):
     require(snap.get("version") == 1, "checkpoint", "snapshot_version")
+    payload = {key: value for key, value in snap.items() if key != "sha256"}
+    require(set(payload) == {"version"} | {field.name for field in fields(State)}, "checkpoint", "snapshot_fields")
+    digest = payload_hash(payload)
+    require(digest == snap.get("sha256") and (expected_sha256 is None or digest == expected_sha256),
+            "checkpoint", "snapshot_hash_mismatch")
     try:
         state = State(
             snap["model"], snap["as_of"], snap["mode"], money(snap["cash"]),

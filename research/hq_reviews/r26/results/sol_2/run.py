@@ -57,7 +57,7 @@ def report_checkpoint(label, mode, book, result, calendar):
     scale = {d.date: d for d in result[0]}
     for when, raw in sorted(result[4].items()):
         obs = scale[when]
-        snap = restore(raw, calendar)
+        snap = restore(raw, calendar, expected_sha256=raw["sha256"])
         known = [s.release for s in snap.queue if s.release]
         yield dict(zip(CHECK_FIELDS, (label, mode, book, when, obs.settled, obs.unsettled, obs.rights,
                                       obs.equity, obs.nav, len(snap.queue), len(snap.rights), len(snap.paid_rights),
@@ -72,7 +72,9 @@ def reconcile(full_feed, proper, partial, calendar):
             require(old[0] == [d for d in new[0] if d.date <= JAN] and old[1:4] == new[1:4] and
                     old[4][JAN] == new[4][JAN], "pilot_compare", "prefix_changed", date=JAN, model=book)
             prefix_matched += len(old[0])
-            continued = roll(full_feed, calendar, mode, book, restore(old[4][JAN], calendar))
+            snap = old[4][JAN]
+            continued = roll(full_feed, calendar, mode, book,
+                             restore(snap, calendar, expected_sha256=snap["sha256"]))
             require(continued[0] == [d for d in new[0] if d.date > JAN] and continued[5] == new[5],
                     "pilot_compare", "saved_state_changed_continuation", date=PILOT_END, model=book)
             resumed += 1
