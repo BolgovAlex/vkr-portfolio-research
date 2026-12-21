@@ -17,7 +17,7 @@ role_check() (
   git remote add origin "$url"
   git config core.autocrlf false
   git fetch -q --no-tags --filter=blob:none origin "$rev"
-  printf '/%s\n' AGENTS.md research/experiment_template.json "$h/PLAN.md" "$h/HQ_REVIEW_R23.md" "$h/kit.csv" "$h/sources.csv" "$h/prepare.py" "$h/test_prepare.py" "$r/" | git sparse-checkout set --no-cone --stdin
+  printf '/%s\n' AGENTS.md ROADMAP.md research/acceptance_criteria.md research/experiment_template.json "$h/README.md" "$h/review/RESULT.md" "$h/PLAN.md" "$h/HQ_REVIEW_R23.md" "$h/kit.csv" "$h/sources.csv" "$h/prepare.py" "$h/test_prepare.py" "$r/" | git sparse-checkout set --no-cone --stdin
   git checkout -q --detach "$rev"
   export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=''
   test "$(git rev-parse HEAD)" = "$rev"
