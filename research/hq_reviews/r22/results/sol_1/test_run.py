@@ -32,9 +32,11 @@ import os
 from pathlib import Path
 import runpy
 import sys
+import sysconfig
 
 reads = set()
 calls = 0
+numpy_metadata = (Path(sysconfig.get_path("purelib")) / "numpy-2.3.5.dist-info" / "direct_url.json").resolve()
 
 def observe(event, args):
     if event != "open" or isinstance(args[0], int):
@@ -44,7 +46,9 @@ def observe(event, args):
         return
     path = Path(os.fsdecode(args[0]))
     if path.suffix in (".csv", ".json"):
-        reads.add(str(path.resolve()))
+        resolved = path.resolve()
+        if resolved != numpy_metadata:
+            reads.add(str(resolved))
 
 def observe_optimizer(frame, event, arg):
     global calls
