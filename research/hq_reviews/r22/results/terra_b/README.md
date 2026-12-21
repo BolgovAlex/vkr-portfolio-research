@@ -79,3 +79,4 @@ sh "$R22_PART/results/terra_b/replay_clean.sh" ПОЛНЫЙ_SHA
 - `comparison_prefix.json`, `comparison_full.json` - отдельная сверка с R21
 - `synthetic_*`, `INDEPENDENT_ARITHMETIC.md` - закрепленные искусственные описи, первая попытка, исправленный набор и независимые числа
 - `REVIEW.md`, `independent_review.py`, `independent_review.json`, `prior_review_findings.json` - независимое ревью и результаты до исправления
+- `CLEAN_REPLAY.md`, `replay_clean.sh` - журнал и команда проверки из новой GitHub-копии
