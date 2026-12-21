@@ -1,0 +1,45 @@
+"""Один совместный повтор пяти ролей из чистой копии, без запуска портфелей"""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+ROLES = HERE.parent/"r25/results"
+EXPECTED = {"terra_a":("",0),"terra_b":("final",0),"sol_1":("output",1),"sol_2":("output",0),"astra":("",0)}
+
+
+def run(name,py,work):
+    folder,code = EXPECTED[name]
+    src = ROLES/name
+    out = work/name
+    result = subprocess.run([py,"-I","-B",src/"run.py",ROOT,out],cwd=ROOT,
+                            capture_output=True,text=True)
+    if result.returncode!=code:
+        raise RuntimeError(name,result.returncode,result.stdout[-400:],result.stderr[-400:])
+    files = {f.relative_to(out) for f in out.rglob("*") if f.is_file()}
+    if folder:
+        expected = {f.relative_to(src/folder) for f in (src/folder).rglob("*") if f.is_file()}
+    elif name=="terra_a":
+        expected = {Path(x) for x in ("closes.csv","execution.csv","issues.csv","r21_checks.csv",
+                                       "pilot_checks.csv","input_hashes.json","summary.json")}
+    else:
+        expected = {Path(x) for x in ("balances.csv","checks.csv","forecasts.csv","intervals.csv",
+                                       "issues.csv","matrices.csv","result.json")}
+        expected.update(f.relative_to(src) for f in (src/"matrices").glob("*.csv"))
+    if files!=expected:
+        raise ValueError(name,"coverage",sorted(files^expected))
+    for f in sorted(files):
+        if (src/folder/f).read_bytes()!=(out/f).read_bytes():
+            raise ValueError(name,"difference",f)
+    print(name,"exit",code,"matched",len(files),flush=True)
+
+
+if __name__=="__main__":
+    for py in sys.argv[1:]:
+        subprocess.run([py,"-I","-B","-c","import sys,pyarrow; print(sys.version.split()[0],pyarrow.__version__)"],check=True)
+    old,new = sys.argv[1:]
+    with tempfile.TemporaryDirectory() as temp:
+        for name in EXPECTED:
+            run(name,old if name in ("sol_1","terra_b") else new,Path(temp))
