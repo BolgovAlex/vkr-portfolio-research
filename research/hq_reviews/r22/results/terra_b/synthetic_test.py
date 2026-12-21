@@ -122,6 +122,27 @@ def fixture(root, full):
     return canonical(pinned)
 
 
+def fixture_empty_packets(root):
+    # Опись отдельного примера закреплена до удаления любого входа
+    fixture(root, True)
+    groups, submissions, fills, _ = fixture_rows(True)
+    submissions = [row for row in submissions if row['model'] != 'M']
+    fills = [row for row in fills if row['model'] != 'M']
+    name = 'synthetic_packets_empty_full.csv'
+    path = HERE / name
+    pinned = rows(path)
+    manifest = json.loads((HERE / 'synthetic_commitments.json').read_text(encoding='utf-8'))[name]
+    require(hashlib.sha256(path.read_bytes()).hexdigest() == manifest['sha256'], 'повреждена опись пустых пакетов')
+    require(canonical(pinned) == manifest['canonical_sha256'], 'повреждена семантика описи пустых пакетов')
+    require(pinned == packets.seal(groups, submissions), 'опись пустых пакетов не совпадает с фикстурой')
+    require(all(row['order_count'] == '0' for row in pinned if row['model'] == 'M') and
+            sum(row['model'] == 'M' for row in pinned) == 2, 'у M должны быть два подтвержденных пустых пакета')
+    save(root / 'packets.csv', PACK_FIELDS, pinned)
+    save(root / 'orders.csv', ORDER_FIELDS, submissions)
+    save(root / 'fills.csv', FILL_FIELDS, fills)
+    return canonical(pinned)
+
+
 def edit(path, fields, fn):
     data = rows(path)
     fn(data)
@@ -316,6 +337,32 @@ def missing_ledger_preserves_first_session():
     rejected(mutate, ('UNKNOWN',), verify)
 
 
+def missing_table_with_empty_packets(filename):
+    with TemporaryDirectory(prefix='r22-terra-b-empty-packets-') as name:
+        root = Path(name)
+        inp = root / 'input'
+        pin = fixture_empty_packets(inp)
+        (root / 'independent_packet_pin.txt').write_text(pin + '\n', encoding='ascii')
+        (inp / filename).unlink()
+        require(canonical(rows(inp / 'packets.csv')) == pin, 'потеряна независимая опись')
+        summary, events, opened = result(root, ('UNKNOWN',))
+        expected = {row for row in expected_events(True)
+                    if row[0] == 'M' or (row[0] in ('H', 'B') and row[4] == '2020-01-02')}
+        expected_rights = {row for row in expected_open() if row[0] == 'M'}
+        require(len(expected) == 11 and len(expected_rights) == 1, 'неверный независимый счет фикстуры')
+        require(event_set(events) == expected, 'при отсутствии ' + filename + ' не сохранены известные права')
+        require(open_set(opened) == expected_rights, 'при отсутствии ' + filename + ' не сохранено нулевое право M')
+        require(filename in json.dumps(summary, ensure_ascii=False), 'в диагностике нет имени отсутствующего файла')
+
+
+def missing_fills_with_empty_packets():
+    missing_table_with_empty_packets('fills.csv')
+
+
+def missing_orders_with_empty_packets():
+    missing_table_with_empty_packets('orders.csv')
+
+
 def value_substitution():
     def mutate(inp):
         def change(data):
@@ -422,7 +469,7 @@ def plausible_alternative_fill():
 def main():
     cases = [base_prefix, base_full, reorder, duplicate_fill, duplicate_late_fill_preserves_prior_rights, duplicate_packet, lost_empty_packet,
              lost_packet_with_dependencies, synchronous_order_fill_loss, missing_one_fill, missing_ledger_preserves_first_session,
-             value_substitution, price_outside_limit,
+             missing_fills_with_empty_packets, missing_orders_with_empty_packets, value_substitution, price_outside_limit,
              refusal_with_price, unknown_rate, missing_payment_basis, missing_second_market, duplicate_market_event,
              non_session_ex, changed_registry_and_packet, plausible_alternative_fill]
     checks = {}
