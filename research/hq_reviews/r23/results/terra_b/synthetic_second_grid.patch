@@ -1,0 +1,135 @@
+--- synthetic_second_test.py
++++ synthetic_test.py
+@@ -1,11 +1,16 @@
+ #!/usr/bin/env python3
+ """Независимые искусственные проверки исполнения и издержек R23 Terra B"""
+ import copy
++import csv
+ from fractions import Fraction
++import hashlib
+ import importlib.util
++import io
++import itertools
+ import json
+ from pathlib import Path
+ import sys
++from tempfile import TemporaryDirectory
+ 
+ HERE = Path(__file__).resolve().parent
+ SIGNAL_NS = 36_000_000_000_000
+@@ -221,6 +226,105 @@
+     require(len({item['limit_1e4'] for item in orders}) == 1, 'лимит изменился при задержке')
+     for fill, _ in forward:
+         equal(fill['visible_shares'], 200, 'независимая видимая ликвидность')
++
++
++def delay_keeps_signal_limit(module):
++    orders = [order('BUY', 100, 1000100, delay=delay, label='fixed') for delay in (0, 100, 1000)]
++    signal = book(SIGNAL_NS)
++    arrivals = [book(orders[0]['arrival_ns']),
++                book(orders[1]['arrival_ns'], [[1000200, 100]], [[1000000, 100]]),
++                book(orders[2]['arrival_ns'], [[1000000, 100]], [[999800, 100]])]
++    before = copy.deepcopy((orders, signal, arrivals))
++    forward = [call(module, ticket, signal, arrival) for ticket, arrival in zip(orders, arrivals)]
++    reverse = [call(module, ticket, signal, arrival)
++               for ticket, arrival in reversed(list(zip(orders, arrivals)))][::-1]
++    require(forward == reverse and (orders, signal, arrivals) == before, 'альтернативы изменили состояние')
++    require([fill['status'] for fill, _ in forward] == ['FULL', 'REJECT', 'FULL'],
++            'лимит сигнала изменился при задержке')
++    equal(forward[1][0]['visible_shares'], 0, 'отказ при ухудшении цены')
++    equal(forward[2][1]['movement_usd'], -1, 'движение цены при улучшении')
++
++
++def synthetic_release_grid(module):
++    # Полностью выдуманные снимки и заявки используются только во временной папке
++    seconds = list(range(36000, 55801, 1800))
++    delays, sides, sizes, offsets = (0, 100, 1000), ('BUY', 'SELL'), (100, 500, 2000, 10000), (0, 10, 100)
++    snapshots = [book(sec * 10**9 + delay * 10**6) for sec in seconds for delay in delays]
++    orders = []
++    for sec, side, size, offset, delay in itertools.product(seconds, sides, sizes, offsets, delays):
++        order_id = f'{SYMBOL}-{sec}-{side}-{size}-{offset}'
++        best = BASE_ASKS[0][0] if side == 'BUY' else BASE_BIDS[0][0]
++        limit = (best * (10000 + offset) // 1_000_000 * 100 if side == 'BUY'
++                 else (best * (10000 - offset) + 999_999) // 1_000_000 * 100)
++        orders.append({'case_id': f'{order_id}-{delay}', 'order_id': order_id, 'symbol': SYMBOL,
++                       'signal_ns': sec * 10**9, 'arrival_ns': sec * 10**9 + delay * 10**6,
++                       'delay_ms': delay, 'side': side, 'shares': size, 'offset_bp': offset,
++                       'limit_1e4': limit})
++    fields = ('case_id', 'order_id', 'symbol', 'signal_ns', 'arrival_ns', 'delay_ms',
++              'side', 'shares', 'offset_bp', 'limit_1e4')
++    require(len(orders) == 864 and len({row['case_id'] for row in orders}) == 864, 'искусственная сетка')
++    require(len(snapshots) == 36, 'искусственные границы')
++
++    def save(root, submitted, observed):
++        folder = root / SYMBOL
++        folder.mkdir(parents=True, exist_ok=True)
++        output = io.StringIO(newline='')
++        writer = csv.DictWriter(output, fieldnames=fields, lineterminator='\n')
++        writer.writeheader()
++        writer.writerows(submitted)
++        order_raw = output.getvalue().encode('utf-8')
++        snap_raw = (''.join(json.dumps(item, sort_keys=True, separators=(',', ':')) + '\n'
++                            for item in observed)).encode('utf-8')
++        (folder / 'orders.csv').write_bytes(order_raw)
++        (folder / 'snapshots.jsonl').write_bytes(snap_raw)
++        return {'orders_sha256': hashlib.sha256(order_raw).hexdigest(),
++                'snapshots_sha256': hashlib.sha256(snap_raw).hexdigest(),
++                'snapshots': '36', 'ok': '36', 'cases': '864'}
++
++    def indexed(rows):
++        result = {row['case_id']: row for row in rows}
++        require(len(result) == len(rows), 'дублирован выходной ключ')
++        return result
++
++    def rejected(root, label, submitted, observed, old_manifest=None):
++        manifest = save(root, submitted, observed)
++        try:
++            module.load_symbol(root, SYMBOL, old_manifest or manifest)
++        except ValueError:
++            return
++        raise AssertionError('не обнаружена подмена релиза: ' + label)
++
++    with TemporaryDirectory(prefix='r23-synthetic-grid-') as name:
++        root = Path(name)
++        original_manifest = save(root, orders, snapshots)
++        fills, costs = module.load_symbol(root, SYMBOL, original_manifest)
++        original_fills, original_costs = indexed(fills), indexed(costs)
++        require(len(original_fills) == len(original_costs) == 864, 'неполный искусственный выпуск')
++        equal(original_fills['AMZN-36000-BUY-100-0-0']['status'], 'FULL', 'best level')
++        equal(original_fills['AMZN-36000-BUY-500-0-0']['status'], 'PARTIAL', 'limit stop')
++        equal(original_fills['AMZN-36000-BUY-500-100-0']['status'], 'UNKNOWN', 'depth stop')
++        reverse_manifest = save(root, orders[::-1], snapshots[::-1])
++        reverse_fills, reverse_costs = module.load_symbol(root, SYMBOL, reverse_manifest)
++        require(indexed(reverse_fills) == original_fills and indexed(reverse_costs) == original_costs,
++                'перестановка входов изменила результаты')
++
++        changed = copy.deepcopy(orders)
++        changed[0]['limit_1e4'] += 100
++        rejected(root, 'hash', changed, snapshots, original_manifest)
++        rejected(root, 'limit with updated hash', changed, snapshots)
++        duplicate = copy.deepcopy(orders)
++        duplicate[-1] = copy.deepcopy(duplicate[0])
++        rejected(root, 'duplicate case', duplicate, snapshots)
++        rejected(root, 'missing case', orders[:-1], snapshots)
++        changed = copy.deepcopy(orders)
++        changed[0]['side'] = 'SELL'
++        rejected(root, 'side', changed, snapshots)
++        changed_snapshots = copy.deepcopy(snapshots)
++        changed_snapshots[0]['asks'].reverse()
++        rejected(root, 'level order', orders, changed_snapshots)
++        duplicate_snapshots = copy.deepcopy(snapshots)
++        duplicate_snapshots[-1] = copy.deepcopy(duplicate_snapshots[0])
++        rejected(root, 'duplicate bound', orders, duplicate_snapshots)
+ 
+ 
+ def valid_time_boundaries(module):
+@@ -257,7 +361,8 @@
+     cases = (buy_200, sell_200, exact_boundary_and_depth, zero_reject,
+              improvement_buy_different_denominators, improvement_sell_different_denominators,
+              improvement_unknown_visible_part, missing_snapshot, unrounded_fractional_midpoint,
+-             same_level_monotonicity, independent_delays_no_mutation, valid_time_boundaries,
++             same_level_monotonicity, independent_delays_no_mutation, delay_keeps_signal_limit,
++             synthetic_release_grid, valid_time_boundaries,
+              invalid_snapshot_mutations)
+     for case in cases:
+         try:
