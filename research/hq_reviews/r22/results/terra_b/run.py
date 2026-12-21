@@ -213,52 +213,84 @@ def packet_info(root, dates, issues):
                 for signal in SIGNALS if signal < dates[-1] for model in MODELS}
     try:
         registry = read_csv(root, 'packets.csv')
-        orders = read_csv(root, 'orders.csv')
-        fills = read_csv(root, 'fills.csv')
-        registry_map = packets.unique(registry, packets.PACKAGE)
-        order_map = packets.unique(orders)
-        fill_map = packets.unique(fills)
-        for row in orders + fills:
-            fill_key(row, set(dates))
+        raw_orders = read_csv(root, 'orders.csv')
+        raw_fills = read_csv(root, 'fills.csv')
     except Problem as error:
         issues.append(error.detail)
-        return expected, {}, {}, {k: UNKNOWN for k in expected}
+        return expected, {}, {}, {k: UNKNOWN for k in expected}, set()
+
+    def valid_rows(rows):
+        result = []
+        for row in rows:
+            try:
+                fill_key(row, set(dates))
+                result.append(row)
+            except Problem as error:
+                issues.append(error.detail)
+        return result
+
+    orders, fills = valid_rows(raw_orders), valid_rows(raw_fills)
+
+    def collect(rows, names, name):
+        found, duplicates = {}, set()
+        for row in rows:
+            key = next(iter(packets.unique([row], names)))
+            if key in found:
+                duplicates.add(key)
+                issues.append(issue('STOP', dict(zip(names, key)), name, 'дублирующая строка'))
+            else:
+                found[key] = row
+        return found, duplicates
+
+    try:
+        registry_map, duplicate_packets = collect(registry, packets.PACKAGE, 'packet')
+        order_map, duplicate_orders = collect(orders, packets.TRADE, 'order')
+        fill_map, duplicate_fills = collect(fills, packets.TRADE, 'fill')
     except (ValueError, KeyError, TypeError) as error:
         issues.append(issue('STOP', {'file': 'packets/orders/fills'}, 'key', str(error)))
-        return expected, {}, {}, {k: 'STOP' for k in expected}
-    issue_count = len(issues)
-    bad = {}
+        return expected, {}, {}, {k: 'STOP' for k in expected}, set()
+    initial_issue_count = len(issues)
+    bad = {key: 'STOP' for key in duplicate_packets if key in expected}
+    bad_keys = set(duplicate_orders) | set(duplicate_fills)
     for key in sorted(expected - registry_map.keys()):
         bad[key] = UNKNOWN
         issues.append(issue(UNKNOWN, dict(zip(packets.PACKAGE, key)), 'packet', 'ожидаемый пакет отсутствует'))
     for key in sorted(registry_map.keys() - expected):
         issues.append(issue('STOP', dict(zip(packets.PACKAGE, key)), 'packet', 'лишний пакет или сессия'))
-    for key in sorted((order_map.keys() | fill_map.keys())):
+    for key in sorted(order_map.keys() | fill_map.keys()):
         if key[:3] not in expected:
             issues.append(issue('STOP', dict(zip(packets.TRADE, key)), 'packet', 'строка вне ожидаемого расписания'))
     global_error = None
     try:
-        packets.verify(registry, orders, fills=fills)
+        packets.verify(registry, raw_orders, fills=raw_fills)
     except (ValueError, KeyError, TypeError) as error:
         global_error = str(error)
-    for key in sorted(expected & registry_map.keys()):
-        group_orders = [row for item, row in order_map.items() if item[:3] == key]
-        group_fills = [row for item, row in fill_map.items() if item[:3] == key]
+    for group in sorted(expected & registry_map.keys()):
+        if group in bad:
+            continue
+        group_orders = [row for key, row in order_map.items() if key[:3] == group]
+        group_fills = [row for key, row in fill_map.items() if key[:3] == group]
         try:
-            packets.verify([registry_map[key]], group_orders)
+            packets.verify([registry_map[group]], group_orders)
         except (ValueError, KeyError, TypeError) as error:
-            bad[key] = 'STOP'
-            issues.append(issue(bad[key], dict(zip(packets.PACKAGE, key)), 'packet', str(error)))
+            bad[group] = 'STOP'
+            issues.append(issue('STOP', dict(zip(packets.PACKAGE, group)), 'packet', str(error)))
             continue
         try:
-            packets.verify([registry_map[key]], group_orders, fills=group_fills)
+            packets.verify([registry_map[group]], group_orders, fills=group_fills)
         except (ValueError, KeyError, TypeError) as error:
             order_keys, fill_keys = set(packets.unique(group_orders)), set(packets.unique(group_fills))
-            bad[key] = UNKNOWN if order_keys - fill_keys and not fill_keys - order_keys else 'STOP'
-            issues.append(issue(bad[key], dict(zip(packets.PACKAGE, key)), 'packet', str(error)))
-    if global_error is not None and len(issues) == issue_count:
+            for key in sorted(order_keys - fill_keys):
+                bad_keys.add(key)
+                issues.append(issue(UNKNOWN, dict(zip(packets.TRADE, key)), 'fill', 'исход отсутствует'))
+            for key in sorted(fill_keys - order_keys):
+                issues.append(issue('STOP', dict(zip(packets.TRADE, key)), 'fill', 'исход без подтвержденной подачи'))
+            if order_keys == fill_keys:
+                bad[group] = 'STOP'
+                issues.append(issue('STOP', dict(zip(packets.PACKAGE, group)), 'packet', str(error)))
+    if global_error is not None and len(issues) == initial_issue_count and not bad_keys and not bad:
         issues.append(issue('STOP', {'file': 'packets.csv'}, 'verify', global_error))
-    return expected, order_map, fill_map, bad
+    return expected, order_map, fill_map, bad, bad_keys
 
 
 def order_check(row, position):
@@ -301,7 +333,7 @@ def fill_check(row, order):
 def compute(root):
     issues = []
     dates = calendar_info(read_csv(root, 'calendar.csv'))
-    expected, orders, fills, bad_packets = packet_info(root, dates, issues)
+    expected, orders, fills, bad_packets, bad_keys = packet_info(root, dates, issues)
     sources = []
     for signal in SIGNALS:
         if signal < dates[-1]:
@@ -358,16 +390,19 @@ def compute(root):
             if group in bad_packets:
                 lost_books.add(model)
                 continue
-            for key, row in sorted(fills.items()):
+            for key in sorted(orders):
                 if key[:3] != group:
                     continue
                 poskey = (model, key[3])
                 if model in lost_books:
                     continue
+                if key in bad_keys:
+                    positions[poskey] = None
+                    continue
                 try:
                     if key not in order_state or order_state[key] is None:
                         fail(UNKNOWN, dict(zip(packets.TRADE, key)), 'order', 'подача не подтверждена')
-                    quantity = fill_check(row, order_state[key])
+                    quantity = fill_check(fills[key], order_state[key])
                     old = positions.get(poskey, 0)
                     if old is None:
                         continue
@@ -403,7 +438,8 @@ def compute(root):
                          'unknown_rights': uncertain, 'status': 'COMPLETE' if not issues and not uncertain else 'PARTIAL'}
     summary = {'status': result_status, 'cutoff': dates[-1], 'calendar_sessions': len(dates),
                'initial_date': START, 'initial_positions': {model: 'ALL_SECURITIES_ZERO' for model in MODELS},
-               'packet_coverage': 'VERIFIED_AGAINST_PROVIDED_REGISTRY' if not bad_packets else UNKNOWN,
+               'packet_coverage': 'VERIFIED_AGAINST_PROVIDED_REGISTRY' if not bad_packets and not bad_keys
+                                  and not any(x['field'] in ('packet', 'fill', 'order', 'verify') for x in issues) else UNKNOWN,
                'expected_packets': len(expected), 'fill_keys_count': len(fills),
                'packet_registry_origin': 'INDEPENDENT_PREPARER_ATTESTATION_REQUIRED',
                'fill_values_origin': 'PROVIDED_INPUT_VALUES_NOT_INDEPENDENTLY_AUTHENTICATED_BY_RUN',
