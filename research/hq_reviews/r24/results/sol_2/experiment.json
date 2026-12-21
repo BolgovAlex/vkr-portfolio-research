@@ -1,0 +1,106 @@
+{
+  "run_id": "r24-sol_2-us-fixed-close",
+  "status": "PASS",
+  "question_id": "R24-sol_2",
+  "reason_for_run": "Проверка кассы, позиций, резерва и NAV на фиксированных пакетах",
+  "stage": "development",
+  "protocol_id": "R24-sol_2-PROTOCOL.md",
+  "code_version_or_hash": "a19d4c3a326e1d0deec7f1f23f615ac91af9f0d0",
+  "input_hashes": {
+    "orders.csv": "a03c81e7188d793efb3776de9d7b642c8e33b90eb20cb8790128e3942f0fe300",
+    "accounts.csv": "75a4b23f6b5855239a040901f30b4b9375857101399547d6e89f3f48b5da96ec",
+    "positions.csv": "19f5b97e278e61c8ba7f5e4df02ea2f39852331da81f131c0da0aefc611b3740"
+  },
+  "data_period": {
+    "signals": [
+      "2019-12-31",
+      "2020-01-31"
+    ],
+    "executions": [
+      "2020-01-02",
+      "2020-02-03"
+    ]
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "orders": 67,
+    "positions": 106,
+    "accounts": 6,
+    "pools": 32,
+    "controls": 670,
+    "ledger": 60,
+    "radii_bp": [
+      0,
+      1,
+      10,
+      100,
+      "LIMIT"
+    ],
+    "modes": [
+      "FULL_CAP",
+      "FREE_CAP"
+    ],
+    "rate": "3/10000",
+    "new_trading_simulations": 0,
+    "optimizer_calls": 0,
+    "annual_risk_calls": 0
+  },
+  "seed": null,
+  "started_at": "2026-12-21T10:30:49.353183+00:00",
+  "ended_at": "2026-12-21T10:30:49.786518+00:00",
+  "outputs": [
+    {
+      "path": "output/controls.csv",
+      "sha256": "5b113b7ee4b010188853cb0954865a3f81603f03e939821149e33b213a634fb7"
+    },
+    {
+      "path": "output/ledger.csv",
+      "sha256": "b5f471b2ded8510f60aea5fa0f2b6a8b434d1665b2d0ac39df60622919e85616"
+    },
+    {
+      "path": "output/status.json",
+      "sha256": "06084bdc40ffe83249ae52954fefa677856a922f246ab62a8d875088a6716352"
+    }
+  ],
+  "metrics": {
+    "prepared_input_hashes": 3,
+    "archival_source_hashes": 9,
+    "distinct_orders": 67,
+    "orders_by_execution": {
+      "2020-01-02": 30,
+      "2020-02-03": 37
+    },
+    "common_keys": 32,
+    "input_positions": 106,
+    "control_rows": 670,
+    "verified_ledger_rows": 60,
+    "verified_archive_packages": 6,
+    "nav_identities": 60,
+    "funded_packages": 6,
+    "minimum_free_after_reserve_usd": "90637897/250000",
+    "test_prepare": 6,
+    "synthetic_probes": 13,
+    "market_depth": "UNKNOWN"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Независимый субагент",
+    "reviewed_commit": "09b535e6b669cdb604804bf5f91aa8055b124f39",
+    "checks": [
+      "Независимо пересчитаны все поля 670 исполнений, 60 счетов и шести нулевых архивных контролей",
+      "Пять подмен входов локализованы, преждевременная касса и двойная комиссия отклонены",
+      "Три файла побайтно совпали из чистого клона GitHub без сети и рабочей копии автора"
+    ],
+    "resolved": [
+      "Локализована ошибка ширины CSV с сохранением независимых пакетов"
+    ],
+    "evidence": [
+      "review/REVIEW.md",
+      "review/receipt.json",
+      "review/exact_replay.log"
+    ],
+    "unresolved": []
+  },
+  "student_decision": "Условный учет первого закрытия подтвержден для шести фиксированных пакетов. Рыночная глубина двух дат остается UNKNOWN",
+  "supersedes": null
+}
