@@ -1,0 +1,89 @@
+{
+  "run_id": "r23-terra-a-nasdaq-20120621",
+  "status": "PASS_conditional_timezone",
+  "question_id": "R23-Terra-A",
+  "reason_for_run": "Независимая сверка происхождения и покрытия L2 на фиксированной сетке",
+  "stage": "development",
+  "protocol_id": "b61b3d6b442f75e7e9ff307833f326129000332e",
+  "code_version_or_hash": "18bf9ed0f57bc4ca6fe505607dc8b07e04c40a6f",
+  "input_hashes": {
+    "sources.csv": "736e4b89dddeec96afb495249ab4679e5fc066aa35f31e0a871d6856f792dfe2",
+    "kit.csv": "88576ce9691d83f194c545c77fa07a223f50172e2daa9a42eb438ffa25e8707b",
+    "AMZN.zip": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+    "INTC.zip": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6",
+    "MSFT.zip": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c"
+  },
+  "data_period": "2012-06-21",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "venue": "Nasdaq",
+    "symbols": [
+      "AMZN",
+      "INTC",
+      "MSFT"
+    ],
+    "levels": 10,
+    "signal_clock": "America/New_York protocol convention, source FAQ EST without explicit summer offset",
+    "delays_ms": [
+      0,
+      100,
+      1000
+    ],
+    "python": "3.13.16",
+    "time_precision": "exact integer picoseconds"
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    {
+      "path": "coverage.csv",
+      "sha256": "7f4beeb1159cd05b01cfef172b049677df15224f7a0c189d02ce78f2498c8892"
+    },
+    {
+      "path": "summary.csv",
+      "sha256": "6db7b5d85739007a404bb16e05d262a2fc47b576660fcadeec9e80ad0aada146"
+    },
+    {
+      "path": "source_receipts.json",
+      "sha256": "df0f1f2f10f1ba1233c2ec38b0628f8b65cd6b9143bf541c0becd56a0c9acb12"
+    },
+    {
+      "path": "stops.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "metrics": {
+    "raw_pairs": 1562553,
+    "checked_snapshot_requests": 108,
+    "orders": 864,
+    "cases": 2592,
+    "available_per_delay": 864,
+    "cases_per_delay": 864,
+    "unknown": 0,
+    "physical_prefixes": 3,
+    "checked_visible_transitions": 1440530,
+    "observed_halts": 0
+  },
+  "errors": [
+    "Синтетическая фикстура без хвоста: 2 FAIL после усиления проверки, исправлена до расчета",
+    "zsh обертка после успешной подготовки пыталась присвоить зарезервированной переменной status, исправлена"
+  ],
+  "review": {
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "independent raw rescan",
+      "rehashed row-swap mutation",
+      "all case keys and exact notionals",
+      "partial release and tail STOP"
+    ],
+    "evidence": [
+      "REVIEW.md",
+      "review_scan.py",
+      "review_mutation.py"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
