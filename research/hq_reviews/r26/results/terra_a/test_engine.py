@@ -213,9 +213,11 @@ class GateTests(unittest.TestCase):
 
 
 class ExecutionTests(unittest.TestCase):
-    def run_order(self, o=None, h=None, m=None, q=None, *, inventory=True, day="2020-02-03"):
+    def run_order(self, o=None, h=None, m=None, q=None, *, inventory=True,
+                  mark_verified=False, day="2020-02-03"):
         return engine.execute_order(o or order(), h or holding(), m or mark(), day,
-                                    get_quote() if q is None else q, inventory_complete=inventory)
+                                    get_quote() if q is None else q, inventory_complete=inventory,
+                                    mark_verified=mark_verified)
 
     def test_touch_buy_and_sell_limit_inclusive_exact_commission(self):
         buy = self.run_order(q=get_quote(source_close_usd="105.01", admissible_close_usd="105.01"))
@@ -259,6 +261,31 @@ class ExecutionTests(unittest.TestCase):
     def test_unsupported_model_stops_even_when_holding_key_matches(self):
         with self.assertRaises(engine.Stop):
             self.run_order(o=order(model="X"), h=holding(model="X"))
+
+    def test_r21_six_fields_require_explicit_mark_attestation(self):
+        fields = ("signal", "security_id", "active", "signal_at_utc", "next_session", "mark_usd")
+        r21 = {field: mark()[field] for field in fields}
+        self.assertEqual(self.run_order(m=r21)["status"], "UNKNOWN")
+        self.assertEqual(self.run_order(m=r21, mark_verified=True)["status"], "FULL")
+        self.assertEqual(self.run_order(m=mark(), mark_verified=False)["status"], "FULL")
+        for extra in ({"admission": "CONDITIONAL"},
+                      {"admission": "CONDITIONAL", "nominal_mark_admitted": "1"},
+                      {"admission": "CONDITIONAL", "nominal_mark_admitted": "0",
+                       "mark_status": "conditional_nominal_close"},
+                      {"admission": "UNKNOWN", "nominal_mark_admitted": "1",
+                       "mark_status": "conditional_nominal_close"}):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.run_order(m=dict(r21, **extra), mark_verified=True)["status"], "UNKNOWN")
+        for replacement in ({"signal": "2020-01-30"}, {"security_id": "CUSIP.OTHER"},
+                            {"signal_at_utc": "2020-01-31T22:00:00+00:00"},
+                            {"mark_usd": "100.02"}, {"next_session": "2020-02-04"}):
+            with self.subTest(replacement=replacement), self.assertRaises(engine.Stop):
+                self.run_order(m=dict(r21, **replacement), mark_verified=True)
+
+    def test_oversell_from_declared_holding_stops_without_holding(self):
+        o = order(held_at_signal="2", signed_order="-3", order_limit_usd="95.01")
+        with self.assertRaises(engine.Stop):
+            engine.execute_order(o, None, None, "", None, inventory_complete=False)
 
     def test_known_conflicts_stop_even_if_other_fields_are_missing(self):
         zero_o = order(held_at_signal="0")

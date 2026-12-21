@@ -258,18 +258,20 @@ def _missing(mapping, fields):
     return not isinstance(mapping, dict) or any(mapping.get(field) in (None, "") for field in fields)
 
 
-def execute_order(order, holding, mark, next_session, quote, *, inventory_complete):
+def execute_order(order, holding, mark, next_session, quote, *, inventory_complete, mark_verified=False):
     """Условный полный исход либо отказ по готовой заявке, без будущих данных подачи.
 
     Все известные противоречия проверяются даже при других отсутствующих данных.
     Полноту описи для нулевого остатка подтверждает вызывающая сторона.
+    mark_verified=True - отдельная аттестация вызывающим допуска именно этой
+    шестипольной отметки R21; ключ, время, цену и календарь модуль сверяет сам.
     """
     if not isinstance(order, dict) or any(not _text(order.get(k)) for k in ORDER_FIELDS[:4]):
         raise Stop("order has no complete key")
     if order["model"] not in MODELS:
         raise Stop("unsupported order model")
-    if type(inventory_complete) is not bool:
-        raise Stop("inventory completeness must be explicit")
+    if type(inventory_complete) is not bool or type(mark_verified) is not bool:
+        raise Stop("inventory and mark attestations must be bool")
     result = {key: order[key] for key in ORDER_FIELDS[:4]}
     result.update(archived_fill="", fill_price_usd="", commission_usd="",
                   status="UNKNOWN", reason="")
@@ -296,6 +298,9 @@ def execute_order(order, holding, mark, next_session, quote, *, inventory_comple
                 or (amount is not None and amount == 0)
                 or (limit is not None and limit < 0)):
             raise Stop("invalid order or holding quantity")
+        if (target_held is not None and amount is not None
+                and amount < 0 and -amount > target_held):
+            raise Stop("order oversells declared holding")
         if amount is not None and signal_mark is not None and limit is not None:
             cents = (105 if amount > 0 else 95) * signal_mark
             boundary = (cents.numerator // cents.denominator if amount > 0 else
@@ -368,8 +373,12 @@ def execute_order(order, holding, mark, next_session, quote, *, inventory_comple
                 raise Stop("invalid active flag")
             elif amount is not None and amount > 0 and active == "0":
                 raise Stop("buying inactive security")
-            if (mark.get("admission") != "CONDITIONAL" or mark.get("nominal_mark_admitted") != "1"
-                    or mark.get("mark_status") != "conditional_nominal_close"):
+            admission = {"admission": "CONDITIONAL", "nominal_mark_admitted": "1",
+                         "mark_status": "conditional_nominal_close"}
+            if any(field in mark for field in admission):
+                if any(mark.get(field) != expected for field, expected in admission.items()):
+                    missing.append("SIGNAL_MARK_NOT_ADMITTED")
+            elif not mark_verified:
                 missing.append("SIGNAL_MARK_NOT_ADMITTED")
         price = None
         if quote is None:

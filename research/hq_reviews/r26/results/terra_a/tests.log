@@ -6,6 +6,8 @@ test_known_conflicts_stop_even_if_other_fields_are_missing (__main__.ExecutionTe
 test_missing_holding_calendar_or_mark_is_unknown (__main__.ExecutionTests.test_missing_holding_calendar_or_mark_is_unknown) ... ok
 test_observed_partial_or_wrong_sign_stop (__main__.ExecutionTests.test_observed_partial_or_wrong_sign_stop) ... ok
 test_outside_limit_rejects_but_unknown_is_not_reject (__main__.ExecutionTests.test_outside_limit_rejects_but_unknown_is_not_reject) ... ok
+test_oversell_from_declared_holding_stops_without_holding (__main__.ExecutionTests.test_oversell_from_declared_holding_stops_without_holding) ... ok
+test_r21_six_fields_require_explicit_mark_attestation (__main__.ExecutionTests.test_r21_six_fields_require_explicit_mark_attestation) ... ok
 test_sell_inactive_allowed_zero_requires_complete_inventory (__main__.ExecutionTests.test_sell_inactive_allowed_zero_requires_complete_inventory) ... ok
 test_touch_buy_and_sell_limit_inclusive_exact_commission (__main__.ExecutionTests.test_touch_buy_and_sell_limit_inclusive_exact_commission) ... ok
 test_unsupported_model_stops_even_when_holding_key_matches (__main__.ExecutionTests.test_unsupported_model_stops_even_when_holding_key_matches) ... ok
@@ -22,7 +24,7 @@ test_ok_is_exact_and_unknown_and_missing_do_not_become_zero (__main__.PriceTests
 test_pfe_basis_discontinuity_and_absent_source_remain_unknown (__main__.PriceTests.test_pfe_basis_discontinuity_and_absent_source_remain_unknown) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.006s
+Ran 21 tests in 0.006s
 
 OK
 
@@ -32,12 +34,13 @@ test_duplicate_position_is_stop (test_run.InventoryTests.test_duplicate_position
 test_inactive_positive_exit_permitted_zero_forbidden (test_run.InventoryTests.test_inactive_positive_exit_permitted_zero_forbidden) ... ok
 test_missing_active_position_is_stop (test_run.InventoryTests.test_missing_active_position_is_stop) ... ok
 test_missing_book_and_different_mark_are_stop (test_run.InventoryTests.test_missing_book_and_different_mark_are_stop) ... ok
+test_removed_inactive_positive_position_breaks_nav (test_run.InventoryTests.test_removed_inactive_positive_position_breaks_nav) ... ok
 test_changed_kit_is_stop (test_run.LockTests.test_changed_kit_is_stop) ... ok
 test_trusted_kit_and_changed_used_input (test_run.LockTests.test_trusted_kit_and_changed_used_input) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.004s
+Ran 8 tests in 0.004s
 
 OK
 
-After restricting models to H, B, M: regenerated output matched saved output byte-for-byte, diff -ru exit 0
+After independent review fixes: 64 full and 30 prefix rows retained the same results, all 94 R21 mark adapter checks passed, other outputs were byte-identical

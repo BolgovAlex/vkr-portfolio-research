@@ -113,6 +113,10 @@ def validate_inventory(holdings, states, universe, marks, signals):
             require(sid in active or shares > 0, ("inactive zero", model, signal, sid))
             require((signal, sid) in mark, ("missing mark", signal, sid))
             require(Fraction(row["mark_usd"]) == Fraction(mark[(signal, sid)]["mark_usd"]), ("mark differs", model, signal, sid))
+        state_row = state[(model, signal)]
+        book_value = sum((Fraction(h[(model, signal, sid)]["held_shares"]) * Fraction(h[(model, signal, sid)]["mark_usd"]) for sid in actual), Fraction(0))
+        components = sum((Fraction(state_row[name]) for name in ("settled_usd", "unsettled_usd", "rights_usd")), Fraction(0))
+        require(Fraction(state_row["nav_usd"]) == book_value + components, ("NAV differs", model, signal))
     require({k[:2] for k in h} == expected_states, "holding groups incomplete")
     return h, mark
 
@@ -162,8 +166,14 @@ def short_example(inputs, kind, output):
         key = (order["model"], order["signal"], order["security_id"])
         require(key in h, ("order holding missing", key))
         q = book.quote(order["signal"], order["execution"], order["security_id"])
-        result = engine.execute_order(order, h[key], m[(order["signal"], order["security_id"])], windows[(order["signal"],)]["execution"], q, inventory_complete=True)
+        mark = m[(order["signal"], order["security_id"])]
+        result = engine.execute_order(order, h[key], mark, windows[(order["signal"],)]["execution"], q, inventory_complete=True)
         require(result["status"] in ("FULL", "REJECT"), ("short example unresolved", key, result["reason"]))
+        # Допуск той же отметки уже проверен по закрепленному R25-источнику
+        r21_fields = ("signal", "security_id", "active", "signal_at_utc", "next_session", "mark_usd")
+        r21_mark = {field: mark[field] for field in r21_fields}
+        adapted = engine.execute_order(order, h[key], r21_mark, windows[(order["signal"],)]["execution"], q, inventory_complete=True, mark_verified=True)
+        require(adapted == result, ("R21 mark adapter differs", key))
         got.append(result)
     # Эталон читается только после формирования всех исходов соответствующего примера
     reference = index(inputs.rows(prefix + "fills.csv"), TRADE)
@@ -176,8 +186,9 @@ def short_example(inputs, kind, output):
         compare_fill(calculated[key], reference[key])
         row = dict(calculated[key])
         row["match"] = "PASS"
+        row["r21_mark_adapter"] = "PASS"
         checks.append(row)
-    fields = (*TRADE, "archived_fill", "fill_price_usd", "commission_usd", "status", "reason", "match")
+    fields = (*TRADE, "archived_fill", "fill_price_usd", "commission_usd", "status", "reason", "match", "r21_mark_adapter")
     write_csv(output / (kind + "_checks.csv"), checks, fields)
     return Counter(row["status"] for row in checks)
 

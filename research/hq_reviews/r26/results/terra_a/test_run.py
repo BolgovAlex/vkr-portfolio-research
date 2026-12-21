@@ -14,7 +14,7 @@ class InventoryTests(unittest.TestCase):
         self.signal = "2019-12-31"
         self.universe = [dict(signal=self.signal, security_id=f"CUSIP.{i:09d}", active="1") for i in range(16)]
         self.marks = [dict(signal=x["signal"], security_id=x["security_id"], mark_usd="2.50") for x in self.universe]
-        self.states = [dict(model=m, signal=self.signal) for m in "BHM"]
+        self.states = [dict(model=m, signal=self.signal, nav_usd="100", settled_usd="100", unsettled_usd="0", rights_usd="0") for m in "BHM"]
         self.holdings = [dict(model=m, signal=self.signal, security_id=x["security_id"], held_shares="0", mark_usd="2.5") for m in "BHM" for x in self.universe]
 
     def validate(self):
@@ -40,6 +40,7 @@ class InventoryTests(unittest.TestCase):
         self.marks.append(dict(signal=self.signal, security_id=inactive["security_id"], mark_usd="2.5"))
         position = dict(model="B", signal=self.signal, security_id=inactive["security_id"], held_shares="1", mark_usd="2.5")
         self.holdings.append(position)
+        self.states[0]["nav_usd"] = "102.5"
         self.validate()
         position["held_shares"] = "0"
         with self.assertRaises(ValueError):
@@ -49,9 +50,20 @@ class InventoryTests(unittest.TestCase):
         self.states.pop()
         with self.assertRaises(ValueError):
             self.validate()
-        self.states.append(dict(model="M", signal=self.signal))
+        self.states.append(dict(model="M", signal=self.signal, nav_usd="100", settled_usd="100", unsettled_usd="0", rights_usd="0"))
         self.holdings[0]["mark_usd"] = "2.51"
         with self.assertRaises(ValueError):
+            self.validate()
+
+    def test_removed_inactive_positive_position_breaks_nav(self):
+        inactive = dict(signal=self.signal, security_id="CUSIP.INACTIVE", active="0")
+        self.universe.append(inactive)
+        self.marks.append(dict(signal=self.signal, security_id=inactive["security_id"], mark_usd="2.5"))
+        self.holdings.append(dict(model="B", signal=self.signal, security_id=inactive["security_id"], held_shares="81", mark_usd="2.5"))
+        self.states[0]["nav_usd"] = "302.5"
+        self.validate()
+        self.holdings.pop()
+        with self.assertRaisesRegex(ValueError, "NAV differs"):
             self.validate()
 
 
