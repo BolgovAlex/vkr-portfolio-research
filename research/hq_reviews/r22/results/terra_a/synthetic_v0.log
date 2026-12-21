@@ -1,0 +1,30 @@
+full_boundary_refusal_empty_packet: PASS
+prefix_without_future: PASS
+order_and_packet_permutation: PASS
+synthetic_archive_decoys_ignored: PASS
+unknown_missing_close_preserves_other_packets: PASS
+unknown_blank_price_preserves_other_packets: PASS
+unknown_close_status_preserves_other_packets: PASS
+inactive_buy_stop_preserves_other_packets: PASS
+held_at_signal_tamper: PASS
+missing_holding_unknown: PASS
+duplicate_holding_stop: PASS
+sale_exceeds_available: PASS
+duplicate_order: PASS
+duplicate_packet: PASS
+lost_nonempty_packet: PASS
+lost_empty_packet: PASS
+lost_packet_and_orders_together: PASS
+changed_order_same_key: PASS
+held_field_changed_before_commitment_vs_holding: PASS
+held_field_changed_after_commitment: PASS
+changed_order_and_packet_trusted_sha: PASS
+same_key_removed_from_fills_and_cost: PASS
+commission_changed_one_millionth_usd: PASS
+refusal_nonzero_commission: PASS
+changed_fill_price_within_limit: FAIL: changed execution price accepted: PASS outputs packets=6 orders=6
+
+changed_fill_price_outside_limit: PASS
+existing_output_not_overwritten: PASS
+exact_rational_mark: PASS
+FAILURES: changed_fill_price_within_limit
