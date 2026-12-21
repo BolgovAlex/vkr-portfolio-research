@@ -133,7 +133,8 @@ def new_state(initial_rights_complete, inventory_evidence_ref, calendar):
             'inventory_evidence_ref': _evidence(inventory_evidence_ref), 'calendar_sha256': calendar.sha256}
 
 
-def _validate_state(state):
+def _validate_state(state, calendar):
+    calendar = _calendar(calendar)
     if not isinstance(state, dict) or set(state) != {'rights', 'active_date', 'last_closed_date', 'rights_complete', 'inventory_evidence_ref', 'calendar_sha256'}:
         raise Stop('неполное состояние прав')
     if state['rights_complete'] is not True or state['calendar_sha256'] != CALENDAR_SHA256 or not isinstance(state['rights'], list):
@@ -142,9 +143,11 @@ def _validate_state(state):
     last = day(state['last_closed_date'])
     if not FIRST <= last <= LAST:
         raise Stop('дата состояния вне разрешенного окна')
+    calendar.require_trading_session(last)
     if state['active_date']:
         if not last < day(state['active_date']) <= LAST:
             raise Stop('неверная активная дата состояния')
+        calendar.require_trading_session(state['active_date'])
     seen = set()
     for r in state['rights']:
         required = {'model', 'security_id', 'origin', 'scheduled_date', 'per_share_usd', 'amount_usd',
@@ -159,6 +162,7 @@ def _validate_state(state):
         latest = state['active_date'] or last
         if not FIRST < r['origin'] <= latest or day(r['scheduled_date']) < r['origin'] or r['status'] not in ('OPEN', 'PAID_CONDITIONAL'):
             raise Stop('неверный срок или статус права')
+        calendar.require_trading_session(r['origin'])
         qty = shares(r['quantity_before'])
         _evidence(r['position_evidence_ref'])
         rate = money(r['per_share_usd'])
@@ -197,6 +201,7 @@ def _validate_state(state):
         if r['status'] == 'PAID_CONDITIONAL':
             if not r['paid_date'] or day(r['paid_date']) != r['scheduled_date'] or r['paid_date'] > last:
                 raise Stop('неверная дата условной выплаты')
+            calendar.require_trading_session(r['paid_date'])
         elif r['paid_date']:
             raise Stop('открытое право не может быть выплаченным')
 
@@ -260,7 +265,7 @@ def _eligible_events(session, events):
 
 def accrue_before_trades(state, session, models, positions_before, events, calendar):
     """Вернуть новое состояние и начисления, не исполняя торговлю"""
-    _validate_state(state)
+    _validate_state(state, calendar)
     session = day(session)
     _calendar(calendar).require_trading_session(session)
     if not FIRST < session <= LAST or state['active_date'] or (state['last_closed_date'] and session <= state['last_closed_date']):
@@ -331,7 +336,7 @@ def accrue_before_trades(state, session, models, positions_before, events, calen
 
 def pay_after_trades(state, session, trade_phase_complete, calendar):
     """Вернуть условные выплаты, не объявляя их расходуемой кассой"""
-    _validate_state(state)
+    _validate_state(state, calendar)
     session = day(session)
     _calendar(calendar).require_trading_session(session)
     if state['active_date'] != session or trade_phase_complete is not True:
@@ -351,15 +356,15 @@ def pay_after_trades(state, session, trade_phase_complete, calendar):
     return out, payments
 
 
-def open_rights(state):
-    _validate_state(state)
+def open_rights(state, calendar):
+    _validate_state(state, calendar)
     fields = ('model', 'security_id', 'origin', 'scheduled_date', 'amount_usd')
     return [{k: r[k] for k in fields} for r in state['rights'] if r['status'] == 'OPEN']
 
 
-def gate_ambiguous_basis(state, model, security_id, positions, related_ids, rights_complete, relation_complete, relation_evidence_ref):
+def gate_ambiguous_basis(state, model, security_id, positions, related_ids, rights_complete, relation_complete, relation_evidence_ref, calendar):
     """Пропуск только при доказанном отсутствии затронутых активов и прав"""
-    _validate_state(state)
+    _validate_state(state, calendar)
     if (model not in MODELS or not isinstance(related_ids, (list, tuple)) or security_id not in related_ids
             or any(not isinstance(sid, str) or not sid for sid in related_ids) or len(set(related_ids)) != len(related_ids)):
         raise Stop('нет полной идентификации затронутого выпуска')

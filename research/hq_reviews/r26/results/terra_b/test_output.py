@@ -143,7 +143,8 @@ def verify(root, out):
     assert all(Decimal(t_map[('ONE_HELD_BOTH', ex, '2020-11-02')]['conditional_payment']) == Decimal('0.52') for ex in ('2020-10-08', '2020-10-09'))
 
     pfe = rows(out / 'pfe_cases.csv')
-    assert len(pfe) == 7 and all(r['status'] == 'PASS' and r['source_event_status'] == 'STOP' and r['actual_position'] == 'UNKNOWN' for r in pfe)
+    assert len(pfe) == 8 and all(r['status'] == 'PASS' and r['source_event_status'] == 'STOP' and r['actual_position'] == 'UNKNOWN' for r in pfe)
+    assert next(r for r in pfe if r['case'] == 'conditional_paid_right')['observed'] == 'SKIP_CONDITIONAL_ON_PROOF'
     repeats = rows(out / 'repeat_cases.csv')
     assert len(repeats) == 5 and all((r['copies'], r['emitted'], r['conflict'], r['status']) == ('2', '1', 'STOP', 'PASS') for r in repeats)
     future = rows(out / 'future_right.csv')

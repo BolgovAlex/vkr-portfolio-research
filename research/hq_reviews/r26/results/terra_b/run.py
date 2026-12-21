@@ -177,7 +177,7 @@ def short_example(root, calendar):
         state, paid = ledger.pay_after_trades(state, current, True, calendar)
         events.extend(paid)
     prefix_events, prefix_state = deepcopy(events), deepcopy(state)
-    prefix_open = ledger.open_rights(prefix_state)
+    prefix_open = ledger.open_rights(prefix_state, calendar)
     second = rows(root / 'research/hq_reviews/r21/market/2020-01-31/events.csv')
     if second:
         raise ValueError('сохраненный второй срез R21 неожиданно содержит события')
@@ -186,7 +186,7 @@ def short_example(root, calendar):
     state, paid = ledger.pay_after_trades(state, '2020-02-03', True, calendar)
     events.extend(paid)
     return dict(prefix_events=prefix_events, full_events=events, prefix_open=prefix_open,
-                full_open=ledger.open_rights(state), prefix_state=prefix_state, full_state=state,
+                full_open=ledger.open_rights(state, calendar), prefix_state=prefix_state, full_state=state,
                 pretrade=pretrade)
 
 
@@ -207,6 +207,11 @@ def compare_short(root, result, issues):
 
 
 def t_calendar(root):
+    t_source = [r for r in rows(root / terms.SOURCE_PATHS['r3'])
+                if r['date'] == '2020-10-08' and r['security_id'] == 'CUSIP.00206R102']
+    if len(t_source) != 1 or t_source[0]['record_date'] != '2020-10-12':
+        raise ValueError('нет подтвержденной сохраненной даты реестра T')
+    record_date = t_source[0]['record_date']
     by_sale = {r['sale_date']: r for r in rows(root / f'{R25}/results/terra_b/final/settlements.csv')
                if r['sale_date'] in ('2020-10-07', '2020-10-08')}
     days = {}
@@ -220,8 +225,8 @@ def t_calendar(root):
         raise ValueError('не совпала календарная граница T+2')
     if (days['2020-10-12']['xnys_trading_session'], days['2020-10-12']['candidate_standard_equity_settlement_day']) != ('1', '0'):
         raise ValueError('12.10 не является торговым нерасчетным днем')
-    return [dict(sale_date=sale, settlement_date=r['settlement_t_plus_2'], record_date='2020-10-12',
-                 relation='ON_OR_BEFORE' if r['settlement_t_plus_2'] <= '2020-10-12' else 'AFTER',
+    return [dict(sale_date=sale, settlement_date=r['settlement_t_plus_2'], record_date=record_date,
+                 relation='ON_OR_BEFORE' if r['settlement_t_plus_2'] <= record_date else 'AFTER',
                  trading_2020_10_12='1', settlement_2020_10_12='0', date_usa='UNKNOWN')
             for sale, r in sorted(by_sale.items())]
 
@@ -239,7 +244,7 @@ def t_scenarios(calendar):
                 state, ent = ledger.accrue_before_trades(state, current, ['H'], positions, events, calendar)
                 state, paid = ledger.pay_after_trades(state, current, True, calendar)
                 paid_total += sum((ledger.money(r['amount_usd']) for r in paid), start=ledger.money('0'))
-                outstanding = sum((ledger.money(r['amount_usd']) for r in ledger.open_rights(state)), start=ledger.money('0'))
+                outstanding = sum((ledger.money(r['amount_usd']) for r in ledger.open_rights(state, calendar)), start=ledger.money('0'))
                 output.append(dict(scenario=name, assumed_ex=origin, date=current,
                                    quantity_before=quantities.get(current, ''),
                                    new_entitlement=ent[0]['amount_usd'] if ent else '0',
@@ -261,17 +266,23 @@ def pfe_scenarios(root, calendar):
     qevent = synthetic_event('2020-11-02', '2020-11-27', '0.25', sid, '2020-10-30', '2020-11-30')
     with_zero_right, _ = ledger.accrue_before_trades(state, '2020-11-02', ['H'], zero, [qevent], calendar)
     with_zero_right, _ = ledger.pay_after_trades(with_zero_right, '2020-11-02', True, calendar)
+    paid_event = synthetic_event('2020-11-02', '2020-11-06', '0.25', sid, '2020-10-30', '2020-11-30')
+    with_paid_right, _ = ledger.accrue_before_trades(state, '2020-11-02', ['H'], zero, [paid_event], calendar)
+    with_paid_right, _ = ledger.pay_after_trades(with_paid_right, '2020-11-02', True, calendar)
+    with_paid_right, _ = ledger.accrue_before_trades(with_paid_right, '2020-11-06', ['H'], {}, [], calendar)
+    with_paid_right, _ = ledger.pay_after_trades(with_paid_right, '2020-11-06', True, calendar)
     cases = [('known_zero_no_rights', state, zero, [sid], True, True, 'SKIP_CONDITIONAL_ON_PROOF'),
              ('positive_position', state, {('H', sid): position(1)}, [sid], True, True, 'STOP'),
              ('unknown_position', state, {}, [sid], True, True, 'STOP'),
              ('unknown_right_inventory', state, zero, [sid], False, True, 'STOP'),
              ('unknown_relation_inventory', state, zero, [sid], True, False, 'STOP'),
              ('open_zero_right', with_zero_right, zero, [sid], True, True, 'STOP'),
+             ('conditional_paid_right', with_paid_right, zero, [sid], True, True, 'SKIP_CONDITIONAL_ON_PROOF'),
              ('affected_other_position', state, {**zero, ('H', 'SYNTHETIC_CHILD'): position(1)}, [sid, 'SYNTHETIC_CHILD'], True, True, 'STOP')]
     out = []
     for name, state, positions, related, complete, relations, expected in cases:
         try:
-            got = ledger.gate_ambiguous_basis(state, 'H', sid, positions, related, complete, relations, 'SYNTHETIC_RELATION_PROOF')
+            got = ledger.gate_ambiguous_basis(state, 'H', sid, positions, related, complete, relations, 'SYNTHETIC_RELATION_PROOF', calendar)
         except ledger.Stop:
             got = 'STOP'
         out.append(dict(case=name, expected=expected, observed=got, status='PASS' if got == expected else 'STOP',
@@ -323,7 +334,7 @@ def future_right(root, calendar):
         boundary = 'MISSED'
     except ledger.Stop:
         boundary = 'STOP'
-    right = ledger.open_rights(state)
+    right = ledger.open_rights(state, calendar)
     if len(right) != 1 or paid or boundary != 'STOP':
         raise ValueError('право на границе окна не сохранено')
     return [dict(scenario='SYNTHETIC_ONE_SHARE', origin=e['origin'], security_id=e['security_id'],
@@ -383,7 +394,7 @@ def main(root, output):
         checks = run_part('сверка короткого примера', controls, lambda: compare_short(root, short, issues))
         if checks is not None:
             output_tables['short_checks.csv'] = (output_tables['short_checks.csv'][0], checks)
-    t_calendar_rows = run_part('календарь T', {f'{R25}/results/terra_b/final/settlements.csv', 'research/s04_next/daily_calendar.csv'}, lambda: t_calendar(root))
+    t_calendar_rows = run_part('календарь T', {f'{R25}/results/terra_b/final/settlements.csv', 'research/s04_next/daily_calendar.csv', terms.SOURCE_PATHS['r3']}, lambda: t_calendar(root))
     if t_calendar_rows is not None:
         output_tables['t_calendar.csv'] = (output_tables['t_calendar.csv'][0], t_calendar_rows)
     scenarios = run_part('синтетика T', {calendar_path}, lambda: t_scenarios(calendar))

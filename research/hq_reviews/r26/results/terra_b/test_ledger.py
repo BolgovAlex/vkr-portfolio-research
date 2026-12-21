@@ -53,7 +53,7 @@ class LedgerTests(unittest.TestCase):
             accrue(s, '2020-01-02', ['H'], {('H', 'TEST'): {'quantity': 0, 'complete': True}}, [event()])
         s, emitted = accrue(s, '2020-01-02', ['H'], {('H', 'TEST'): position(0)}, [event()])
         self.assertEqual(emitted[0]['amount_usd'], '0')
-        self.assertEqual(ledger.open_rights(s)[0]['amount_usd'], '0')
+        self.assertEqual(ledger.open_rights(s, CAL)[0]['amount_usd'], '0')
 
     def test_pretrade_right_survives_sale_and_lot(self):
         s = ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', CAL)
@@ -70,7 +70,7 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(paid[0]['amount_usd'], '78.72')
         self.assertEqual(s['rights'][0]['lots'][0]['lot_ref'], 'LOT-A')
         self.assertEqual(s['rights'][0]['status'], 'PAID_CONDITIONAL')
-        self.assertEqual(ledger.open_rights(s), [])
+        self.assertEqual(ledger.open_rights(s, CAL), [])
         with self.assertRaises(ledger.Stop):
             pay(s, '2020-01-24', True)
 
@@ -117,12 +117,43 @@ class LedgerTests(unittest.TestCase):
         changed = json.loads(json.dumps(state))
         changed['rights'][0]['cash_available'] = '0'
         with self.assertRaises(ledger.Stop):
-            ledger.open_rights(changed)
+            ledger.open_rights(changed, CAL)
         changed = json.loads(json.dumps(state))
         changed['rights'].append(changed['rights'][0].copy())
         with self.assertRaises(ledger.Stop):
-            ledger.open_rights(changed)
+            ledger.open_rights(changed, CAL)
 
+    def test_checkpoint_dates_must_be_trading_sessions(self):
+        state, _ = accrue(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', CAL), '2020-01-03', ['H'],
+                          {('H', 'TEST'): position(1)}, [event(origin='2020-01-03', due='2020-01-06')])
+        state, _ = pay(state, '2020-01-03', True)
+        cases = []
+        bad_last = json.loads(json.dumps(state))
+        bad_last['last_closed_date'] = '2020-01-04'
+        cases.append(bad_last)
+        bad_origin = json.loads(json.dumps(state))
+        bad_origin['last_closed_date'] = '2020-01-06'
+        bad_origin['rights'][0]['origin'] = '2020-01-04'
+        for item in bad_origin['rights'][0]['source_signature']:
+            if item[0] == 'origin':
+                item[1] = '2020-01-04'
+        cases.append(bad_origin)
+        bad_payment = json.loads(json.dumps(state))
+        bad_payment['last_closed_date'] = '2020-01-06'
+        right = bad_payment['rights'][0]
+        right['status'], right['scheduled_date'], right['paid_date'] = 'PAID_CONDITIONAL', '2020-01-05', '2020-01-05'
+        for item in right['source_signature']:
+            if item[0] == 'scheduled_date':
+                item[1] = '2020-01-05'
+        cases.append(bad_payment)
+        for changed in cases:
+            with self.assertRaises(ledger.Stop):
+                ledger.open_rights(changed, CAL)
+            with self.assertRaises(ledger.Stop):
+                accrue(changed, '2020-01-07', ['H'], {}, [])
+            with self.assertRaises(ledger.Stop):
+                ledger.gate_ambiguous_basis(changed, 'H', 'TEST', {('H', 'TEST'): position(0)}, ['TEST'],
+                                            True, True, 'SYNTHETIC_RELATION', CAL)
     def test_missed_due_date_never_moves_automatically(self):
         s, _ = accrue(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', CAL), '2020-01-02', ['H'],
                                            {('H', 'TEST'): position(1)}, [event(due='2020-01-05')])
@@ -188,12 +219,22 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(a[0]['amount_usd'], '0.76')
         self.assertEqual(resumed['rights'][0]['lots'][0]['lot_ref'], 'LOT-ORIGINAL')
 
+    def test_retry_from_old_state_requires_caller_deduplication(self):
+        old = ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', CAL)
+        args = (old, '2020-01-02', ['H'], {('H', 'TEST'): position(1)}, [event()])
+        first_state, first_events = accrue(*args)
+        second_state, second_events = accrue(*args)
+        self.assertEqual((first_state, first_events), (second_state, second_events))
+        committed, _ = pay(first_state, '2020-01-02', True)
+        with self.assertRaises(ledger.Stop):
+            accrue(committed, '2020-01-02', ['H'], {('H', 'TEST'): position(1)}, [event()])
+
     def test_year_end_right_stays_open(self):
         e = event('2020-12-30', '2021-01-14', '0.315', signal='2020-11-30', end='2020-12-30')
         s, _ = accrue(ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', CAL), '2020-12-30', ['H'], {('H', 'TEST'): position(2)}, [e])
         s, paid = pay(s, '2020-12-30', True)
         self.assertFalse(paid)
-        self.assertEqual(ledger.open_rights(s)[0]['scheduled_date'], '2021-01-14')
+        self.assertEqual(ledger.open_rights(s, CAL)[0]['scheduled_date'], '2021-01-14')
         with self.assertRaises(ledger.Stop):
             accrue(s, '2021-01-04', ['H'], {}, [])
 
@@ -207,18 +248,23 @@ class LedgerTests(unittest.TestCase):
     def test_pfe_gate_requires_zero_positions_and_all_rights(self):
         s = ledger.new_state(True, 'SYNTHETIC_EMPTY_RIGHTS', CAL)
         pos = {('H', 'PFE'): position(0)}
-        self.assertEqual(ledger.gate_ambiguous_basis(s, 'H', 'PFE', pos, ['PFE'], True, True, 'SYNTHETIC_RELATION'), 'SKIP_CONDITIONAL_ON_PROOF')
+        self.assertEqual(ledger.gate_ambiguous_basis(s, 'H', 'PFE', pos, ['PFE'], True, True, 'SYNTHETIC_RELATION', CAL), 'SKIP_CONDITIONAL_ON_PROOF')
         for bad, complete in (({}, True), ({('H', 'PFE'): position(1)}, True), (pos, False)):
             with self.assertRaises(ledger.Stop):
-                ledger.gate_ambiguous_basis(s, 'H', 'PFE', bad, ['PFE'], complete, True, 'SYNTHETIC_RELATION')
+                ledger.gate_ambiguous_basis(s, 'H', 'PFE', bad, ['PFE'], complete, True, 'SYNTHETIC_RELATION', CAL)
         with self.assertRaises(ledger.Stop):
-            ledger.gate_ambiguous_basis(s, 'H', 'PFE', {**pos, ('H', 'CHILD'): position(1)}, ['PFE', 'CHILD'], True, True, 'SYNTHETIC_RELATION')
+            ledger.gate_ambiguous_basis(s, 'H', 'PFE', {**pos, ('H', 'CHILD'): position(1)}, ['PFE', 'CHILD'], True, True, 'SYNTHETIC_RELATION', CAL)
         s, _ = accrue(s, '2020-01-02', ['H'], pos, [event(sid='PFE')])
         s, _ = pay(s, '2020-01-02', True)
         with self.assertRaises(ledger.Stop):
-            ledger.gate_ambiguous_basis(s, 'H', 'PFE', pos, ['PFE'], True, True, 'SYNTHETIC_RELATION')
+            ledger.gate_ambiguous_basis(s, 'H', 'PFE', pos, ['PFE'], True, True, 'SYNTHETIC_RELATION', CAL)
+        s, _ = accrue(s, '2020-01-24', ['H'], {}, [])
+        s, _ = pay(s, '2020-01-24', True)
+        self.assertEqual(s['rights'][0]['actual_credit'], 'UNKNOWN')
+        self.assertEqual(ledger.gate_ambiguous_basis(s, 'H', 'PFE', pos, ['PFE'], True, True,
+                                                    'SYNTHETIC_RELATION', CAL), 'SKIP_CONDITIONAL_ON_PROOF')
         with self.assertRaises(ledger.Stop):
-            ledger.gate_ambiguous_basis(ledger.new_state(True, 'SYNTHETIC', CAL), 'H', 'PFE', pos, ['PFE'], True, True, 'UNKNOWN')
+            ledger.gate_ambiguous_basis(ledger.new_state(True, 'SYNTHETIC', CAL), 'H', 'PFE', pos, ['PFE'], True, True, 'UNKNOWN', CAL)
 
 
 if __name__ == '__main__':
