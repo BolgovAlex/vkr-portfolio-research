@@ -56,6 +56,14 @@ def run(name,py,work):
         if (src/folder/f).read_bytes()!=(out/f).read_bytes():
             raise ValueError(name,"difference",f)
     print(name,"exit",code,"matched",len(files),flush=True)
+    if name=="terra_b":
+        repeats = work/"source_repeats"
+        subprocess.run([py,"-I","-B",src/"check_source_repeats.py",ROOT,repeats],
+                       cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
+        capture = lambda path:{f.name:f.read_bytes() for f in path.iterdir() if f.is_file()}
+        if capture(repeats)!=capture(src/"review_addendum"):
+            raise ValueError(name,"repeat diagnostics")
+        print("terra_b repeated events matched",flush=True)
 
 
 if __name__=="__main__":
