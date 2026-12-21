@@ -12,7 +12,12 @@ def verify(packet_file, manifest_file, role, name):
         reader = csv.DictReader(handle, strict=True)
         if reader.fieldnames != ["role", "file", "sha256"]:
             raise ValueError("invalid trusted manifest header")
-        matches = [row for row in reader if row["role"] == role and row["file"] == name]
+        matches = []
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"malformed trusted manifest row {(row.get('role'), row.get('file'))}")
+            if row["role"] == role and row["file"] == name:
+                matches.append(row)
     if len(matches) != 1:
         raise ValueError(f"trusted manifest entry not unique: {(role, name)}")
     expected = matches[0]["sha256"]

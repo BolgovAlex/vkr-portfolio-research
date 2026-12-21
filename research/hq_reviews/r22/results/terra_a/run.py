@@ -49,6 +49,33 @@ def expected_packets(dates):
     return expected
 
 
+def packet_table(path):
+    reader = None
+    try:
+        with path.open(encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle, strict=True)
+            if reader.fieldnames != list(PACKET_FIELDS):
+                raise core.Problem("STOP", "packets.csv: invalid header")
+            rows = []
+            for row in reader:
+                malformed = None in row or any(value is None for value in row.values())
+                if malformed:
+                    if any(not row.get(field) for field in PACKAGE):
+                        raise core.Problem("STOP", f"packets.csv: malformed row without key near line {reader.line_num}")
+                    row = {field: row.get(field) or "" for field in PACKET_FIELDS}
+                    row["_problem"] = f"packets.csv: malformed row near line {reader.line_num}"
+                rows.append(row)
+            return rows
+    except FileNotFoundError as exc:
+        raise core.Problem("UNKNOWN", "missing packets.csv") from exc
+    except UnicodeError as exc:
+        raise core.Problem("STOP", "packets.csv: invalid UTF-8") from exc
+    except csv.Error as exc:
+        line = reader.reader.line_num if reader is not None else "unknown"
+        raise core.Problem("STOP", f"packets.csv: invalid CSV near line {line}") from exc
+    except OSError as exc:
+        raise core.Problem("UNKNOWN", f"cannot read packets.csv: {exc}") from exc
+
 def holdings_table(path):
     reader = None
     try:
@@ -95,7 +122,7 @@ def compute(input_dir):
     try:
         dates = core.calendar_dates(input_dir)
         expected = expected_packets(dates)
-        packet_rows = core.read_table(input_dir / "packets.csv", PACKET_FIELDS)
+        packet_rows = packet_table(input_dir / "packets.csv")
         orders = core.read_table(input_dir / "orders.csv", ORDER_FIELDS)
     except core.Problem as issue:
         return [], [], [("", "", "", issue.status, issue.reason, "")], [], 0
@@ -118,6 +145,9 @@ def compute(input_dir):
             continue
         if len(group) != 1:
             packet_diagnostics.append(key + ("STOP", "duplicate packet", str(len(submissions))))
+            continue
+        if group[0].get("_problem"):
+            packet_diagnostics.append(key + ("STOP", group[0]["_problem"], str(len(submissions))))
             continue
         try:
             packets.verify(group, submissions)
@@ -189,7 +219,7 @@ def run(input_dir, output_dir):
     status = "STOP" if any(row[3] == "STOP" for row in bad) else "UNKNOWN" if bad else "PASS"
     if status == "PASS":
         try:
-            packet_rows = core.read_table(input_dir / "packets.csv", PACKET_FIELDS)
+            packet_rows = packet_table(input_dir / "packets.csv")
             order_rows = core.read_table(input_dir / "orders.csv", ORDER_FIELDS)
             packets.verify(packet_rows, order_rows, fills=fills, expected_cost=costs)
         except (core.Problem, ValueError, KeyError, TypeError) as exc:
