@@ -1,0 +1,24 @@
+{
+  "status": "PRIOR_FINDINGS_NOT_FINAL",
+  "candidate_commit": "081e1ab",
+  "candidate_sha256": "7e01572e06883422df5cc3e90d31f7f7d3ca2d3fa775608062a8b3dc853870f9",
+  "findings": [
+    {
+      "priority": "P3",
+      "field": "independent.csv pair ordering",
+      "observed": ["B-H", "B-M", "H-M"],
+      "required": ["B-H", "H-M", "B-M"],
+      "reason": "string sorting overrides the specified pair order"
+    },
+    {
+      "priority": "P2",
+      "field": "partial account results",
+      "tested_commit": "2401322",
+      "tested_sha256": "cde432d3ca93450f743f513da10bf4e5fff33933199280a986bdbd58dfe59e35",
+      "case": "after verified input, change archive_nav_usd for B on 2020-01-31 to zero",
+      "observed": {"status": "STOP", "controls": 670, "position_totals": 6, "costs": 0, "independent": 0},
+      "expected_independent": {"costs": 50, "independent": 40},
+      "reason": "one account contradiction discarded independent costs and comparison intervals"
+    }
+  ]
+}
