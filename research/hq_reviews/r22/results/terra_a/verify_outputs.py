@@ -43,10 +43,10 @@ def check(input_dir, output_dir):
     actual_packages = set(packets.unique(packet_rows, packets.PACKAGE))
     missing = expected_packages - actual_packages
     extra = actual_packages - expected_packages
-    if missing:
-        raise core.Problem("UNKNOWN", f"missing expected packet {min(missing)}")
     if extra:
         raise core.Problem("STOP", f"unexpected packet {min(extra)}")
+    if missing:
+        raise core.Problem("UNKNOWN", f"missing expected packet {min(missing)}")
     packets.verify(packet_rows, order_rows, fills=fills, expected_cost=costs)
     recalculated_fills, recalculated_costs, diagnostics, _, _ = candidate.compute(input_dir)
     problems = [row for row in diagnostics if row[3] in ("STOP", "UNKNOWN")]
