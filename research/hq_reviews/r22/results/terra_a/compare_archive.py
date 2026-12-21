@@ -5,6 +5,7 @@ import csv
 import json
 import sys
 from collections import Counter
+from datetime import date
 from fractions import Fraction
 from pathlib import Path
 
@@ -68,9 +69,22 @@ def run(prefix, full, calendar, archive_fills_file, archive_cost_file, output):
         reader = csv.DictReader(handle, strict=True)
         if reader.fieldnames != ["date"]:
             raise ValueError("prefix calendar header")
-        dates = [row["date"] for row in reader]
+        dates = []
+        for row in reader:
+            if None in row or row.get("date") is None:
+                raise ValueError(f"prefix calendar malformed near line {reader.line_num}")
+            value = row["date"]
+            try:
+                parsed = date.fromisoformat(value)
+            except ValueError as exc:
+                raise ValueError(f"prefix calendar invalid ISO date {value!r}") from exc
+            if parsed.isoformat() != value:
+                raise ValueError(f"prefix calendar invalid ISO date {value!r}")
+            dates.append(value)
     if not dates or dates != sorted(set(dates)):
         raise ValueError("prefix calendar empty, duplicated or unsorted")
+    if dates[0] != "2019-12-31" or dates[-1] != "2020-01-31":
+        raise ValueError("prefix calendar boundary must be 2019-12-31 to 2020-01-31")
     fills, costs = table(archive_fills_file, FILL_FIELDS), table(archive_cost_file, COST_FIELDS)
     if fills.keys() != costs.keys():
         raise ValueError(("archive fill/cost keys", min(fills.keys() ^ costs.keys())))
