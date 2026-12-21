@@ -1,0 +1,43 @@
+CPython: Python 3.13.16
+
+Command: python3.13 -I -B research/hq_reviews/r26/results/terra_a/test_engine.py
+test_invalid_order_holdings_mark_and_time_stop (__main__.ExecutionTests.test_invalid_order_holdings_mark_and_time_stop) ... ok
+test_known_conflicts_stop_even_if_other_fields_are_missing (__main__.ExecutionTests.test_known_conflicts_stop_even_if_other_fields_are_missing) ... ok
+test_missing_holding_calendar_or_mark_is_unknown (__main__.ExecutionTests.test_missing_holding_calendar_or_mark_is_unknown) ... ok
+test_observed_partial_or_wrong_sign_stop (__main__.ExecutionTests.test_observed_partial_or_wrong_sign_stop) ... ok
+test_outside_limit_rejects_but_unknown_is_not_reject (__main__.ExecutionTests.test_outside_limit_rejects_but_unknown_is_not_reject) ... ok
+test_sell_inactive_allowed_zero_requires_complete_inventory (__main__.ExecutionTests.test_sell_inactive_allowed_zero_requires_complete_inventory) ... ok
+test_touch_buy_and_sell_limit_inclusive_exact_commission (__main__.ExecutionTests.test_touch_buy_and_sell_limit_inclusive_exact_commission) ... ok
+test_unsupported_model_stops_even_when_holding_key_matches (__main__.ExecutionTests.test_unsupported_model_stops_even_when_holding_key_matches) ... ok
+test_zero_limit_from_cent_floor_is_valid_and_rejects_positive_close (__main__.ExecutionTests.test_zero_limit_from_cent_floor_is_valid_and_rejects_positive_close) ... ok
+test_gate_distinguishes_zero_unknown_pending_and_rights (__main__.GateTests.test_gate_distinguishes_zero_unknown_pending_and_rights) ... ok
+test_altered_deleted_duplicate_or_extra_order (__main__.PacketTests.test_altered_deleted_duplicate_or_extra_order) ... ok
+test_mutated_manifest_even_with_matching_mutated_orders (__main__.PacketTests.test_mutated_manifest_even_with_matching_mutated_orders) ... ok
+test_order_independent_and_expected_empty_package (__main__.PacketTests.test_order_independent_and_expected_empty_package) ... ok
+test_sha_and_verifier_are_separate_trust_inputs (__main__.PacketTests.test_sha_and_verifier_are_separate_trust_inputs) ... ok
+test_unsupported_model_in_manifest_and_orders_stops (__main__.PacketTests.test_unsupported_model_in_manifest_and_orders_stops) ... ok
+test_cash_failure_confirmation_is_exact_separate_and_never_promoted (__main__.PriceTests.test_cash_failure_confirmation_is_exact_separate_and_never_promoted) ... ok
+test_duplicate_incomplete_invalid_or_contradictory_rows_stop (__main__.PriceTests.test_duplicate_incomplete_invalid_or_contradictory_rows_stop) ... ok
+test_ok_is_exact_and_unknown_and_missing_do_not_become_zero (__main__.PriceTests.test_ok_is_exact_and_unknown_and_missing_do_not_become_zero) ... ok
+test_pfe_basis_discontinuity_and_absent_source_remain_unknown (__main__.PriceTests.test_pfe_basis_discontinuity_and_absent_source_remain_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.006s
+
+OK
+
+Command: python3.13 -I -B -m unittest discover -s research/hq_reviews/r26/results/terra_a -p test_run.py -v
+test_complete_inventory_and_equal_decimals (test_run.InventoryTests.test_complete_inventory_and_equal_decimals) ... ok
+test_duplicate_position_is_stop (test_run.InventoryTests.test_duplicate_position_is_stop) ... ok
+test_inactive_positive_exit_permitted_zero_forbidden (test_run.InventoryTests.test_inactive_positive_exit_permitted_zero_forbidden) ... ok
+test_missing_active_position_is_stop (test_run.InventoryTests.test_missing_active_position_is_stop) ... ok
+test_missing_book_and_different_mark_are_stop (test_run.InventoryTests.test_missing_book_and_different_mark_are_stop) ... ok
+test_changed_kit_is_stop (test_run.LockTests.test_changed_kit_is_stop) ... ok
+test_trusted_kit_and_changed_used_input (test_run.LockTests.test_trusted_kit_and_changed_used_input) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+
+After restricting models to H, B, M: regenerated output matched saved output byte-for-byte, diff -ru exit 0
