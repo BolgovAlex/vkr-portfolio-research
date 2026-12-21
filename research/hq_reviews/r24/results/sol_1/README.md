@@ -27,7 +27,7 @@
 
 ## Повтор
 
-Из корня клона с историей. CPython 3.13.2 и стандартная библиотека. [Замороженные входы](manifest.json), [первый запуск](review/primary.log) и [синтетические проверки](review/synthetic.log)
+Из корня клона с историей. CPython 3.13.2 и стандартная библиотека. [Замороженные входы](manifest.json), [первый запуск](review/primary.log), [синтетические проверки](review/synthetic.log) и [квитанция повтора из GitHub](review/github_clean.log)
 
 ```sh
 set -e
