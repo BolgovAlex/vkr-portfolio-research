@@ -237,19 +237,43 @@ def rejected(mutation, statuses=('STOP', 'UNKNOWN'), extra=None):
     with_case(True, mutation, statuses, verify)
 
 
+def independent_books(events, opened, models):
+    actual_events = {row for row in event_set(events) if row[0] in models}
+    expected = {row for row in expected_events(True) if row[0] in models}
+    require(actual_events == expected, 'утрачены независимые события книг ' + ''.join(models))
+    actual_open = {row for row in open_set(opened) if row[0] in models}
+    expected_rights = {row for row in expected_open() if row[0] in models}
+    require(actual_open == expected_rights, 'утрачены независимые права книг ' + ''.join(models))
+
+
 def duplicate_fill():
-    rejected(lambda inp: edit(inp / 'fills.csv', FILL_FIELDS, lambda data: data.append(dict(data[0]))), ('STOP',))
+    rejected(lambda inp: edit(inp / 'fills.csv', FILL_FIELDS, lambda data: data.append(dict(data[0]))), ('STOP',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('B', 'M')))
+
+
+def duplicate_late_fill_preserves_prior_rights():
+    def mutate(inp):
+        def duplicate(data):
+            data.append(dict(next(r for r in data if r['model'] == 'H' and r['signal'] == SECOND and r['security_id'] == ALPHA)))
+        edit(inp / 'fills.csv', FILL_FIELDS, duplicate)
+    def verify(inp, summary, events, opened):
+        require(event_set(events) == expected_events(True), 'поздний дубль изменил предыдущие права')
+        require(open_set(opened) == expected_open(), 'поздний дубль изменил предыдущие открытые права')
+    rejected(mutate, ('STOP',), verify)
 
 
 def duplicate_packet():
-    rejected(lambda inp: edit(inp / 'packets.csv', PACK_FIELDS, lambda data: data.append(dict(data[0]))), ('STOP',))
+    # Описи отсортированы по книге, первая строка относится к B
+    rejected(lambda inp: edit(inp / 'packets.csv', PACK_FIELDS, lambda data: data.append(dict(data[0]))), ('STOP',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('H', 'M')))
 
 
 def lost_empty_packet():
     def mutate(inp):
         edit(inp / 'packets.csv', PACK_FIELDS,
              lambda data: data.__setitem__(slice(None), [r for r in data if not (r['model'] == 'M' and r['signal'] == SECOND)]))
-    rejected(mutate)
+    rejected(mutate, ('UNKNOWN',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('H', 'B')))
 
 
 def lost_packet_with_dependencies():
@@ -257,7 +281,8 @@ def lost_packet_with_dependencies():
         for name, fields in [('packets.csv', PACK_FIELDS), ('orders.csv', ORDER_FIELDS), ('fills.csv', FILL_FIELDS)]:
             edit(inp / name, fields,
                  lambda data: data.__setitem__(slice(None), [r for r in data if not (r['model'] == 'B' and r['signal'] == FIRST)]))
-    rejected(mutate)
+    rejected(mutate, ('UNKNOWN',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('H', 'M')))
 
 
 def synchronous_order_fill_loss():
@@ -265,7 +290,30 @@ def synchronous_order_fill_loss():
         for name, fields in [('orders.csv', ORDER_FIELDS), ('fills.csv', FILL_FIELDS)]:
             edit(inp / name, fields, lambda data: data.__setitem__(slice(None), [r for r in data if not (
                 r['model'] == 'H' and r['signal'] == FIRST and r['security_id'] == ALPHA)]))
-    rejected(mutate)
+    rejected(mutate, ('STOP',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('B', 'M')))
+
+
+def missing_one_fill():
+    def mutate(inp):
+        edit(inp / 'fills.csv', FILL_FIELDS, lambda data: data.__setitem__(slice(None), [r for r in data if not (
+            r['model'] == 'H' and r['signal'] == FIRST and r['security_id'] == ALPHA)]))
+    def verify(inp, summary, events, opened):
+        independent_books(events, opened, ('B', 'M'))
+        known_zero = {row for row in expected_events(True) if row[0] == 'H' and row[2] == ZERO}
+        actual_zero = {row for row in event_set(events) if row[0] == 'H' and row[2] == ZERO}
+        require(actual_zero == known_zero, 'потерян исход ALPHA, но независимое право H по ZERO должно сохраниться')
+    rejected(mutate, ('UNKNOWN',), verify)
+
+
+def missing_ledger_preserves_first_session():
+    def mutate(inp):
+        (inp / 'fills.csv').unlink()
+    def verify(inp, summary, events, opened):
+        expected = {row for row in expected_events(True) if row[4] == '2020-01-02'}
+        require(event_set(events) == expected, 'не сохранены права до первого возможного исполнения')
+        require(not opened, 'нельзя утверждать позднее открытое право без ленты')
+    rejected(mutate, ('UNKNOWN',), verify)
 
 
 def value_substitution():
@@ -273,7 +321,8 @@ def value_substitution():
         def change(data):
             next(r for r in data if r['model'] == 'H' and r['signal'] == FIRST and r['security_id'] == ALPHA)['archived_fill'] = '2'
         edit(inp / 'fills.csv', FILL_FIELDS, change)
-    rejected(mutate, ('STOP',))
+    rejected(mutate, ('STOP',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('B', 'M')))
 
 
 def price_outside_limit():
@@ -281,7 +330,8 @@ def price_outside_limit():
         def change(data):
             next(r for r in data if r['model'] == 'H' and r['signal'] == FIRST and r['security_id'] == ALPHA)['fill_price_usd'] = '10.51'
         edit(inp / 'fills.csv', FILL_FIELDS, change)
-    rejected(mutate, ('STOP',))
+    rejected(mutate, ('STOP',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('B', 'M')))
 
 
 def refusal_with_price():
@@ -289,7 +339,8 @@ def refusal_with_price():
         def change(data):
             next(r for r in data if r['model'] == 'M' and r['security_id'] == ALPHA)['fill_price_usd'] = '10'
         edit(inp / 'fills.csv', FILL_FIELDS, change)
-    rejected(mutate, ('STOP',))
+    rejected(mutate, ('STOP',),
+             lambda inp, summary, events, opened: independent_books(events, opened, ('H', 'B')))
 
 
 def unknown_rate():
@@ -299,7 +350,9 @@ def unknown_rate():
         edit(inp / 'market' / FIRST / 'events.csv', MARKET_FIELDS, change)
     def verify(inp, summary, events, opened):
         require(not any(r['security_id'] == ZERO and r['origin'] == '2020-01-03' for r in events), 'неизвестную ставку заменили нулем')
-        require(any(r['security_id'] == ALPHA and r['origin'] == '2020-01-03' for r in events), 'независимое право потеряно')
+        expected = {row for row in expected_events(True) if row[2] == ALPHA}
+        require({row for row in event_set(events) if row[2] == ALPHA} == expected, 'независимые права ALPHA потеряны')
+        require(open_set(opened) == expected_open(), 'независимые открытые права ALPHA потеряны')
     rejected(mutate, ('UNKNOWN',), verify)
 
 
@@ -367,8 +420,9 @@ def plausible_alternative_fill():
 
 
 def main():
-    cases = [base_prefix, base_full, reorder, duplicate_fill, duplicate_packet, lost_empty_packet,
-             lost_packet_with_dependencies, synchronous_order_fill_loss, value_substitution, price_outside_limit,
+    cases = [base_prefix, base_full, reorder, duplicate_fill, duplicate_late_fill_preserves_prior_rights, duplicate_packet, lost_empty_packet,
+             lost_packet_with_dependencies, synchronous_order_fill_loss, missing_one_fill, missing_ledger_preserves_first_session,
+             value_substitution, price_outside_limit,
              refusal_with_price, unknown_rate, missing_payment_basis, missing_second_market, duplicate_market_event,
              non_session_ex, changed_registry_and_packet, plausible_alternative_fill]
     checks = {}
