@@ -1,0 +1,95 @@
+Выписка из журналов чистых повторов R23
+Первая попытка. PASS у Terra A, Terra B и Astra. В сокращенной копии двух ролей отсутствовал ROADMAP.md
+Sol 1 STOP missing ROADMAP.md
+Sol 2 STOP missing be13b4ec:ROADMAP.md, probe_sources.py KeyError missing_symbols
+Повтор с исправленной описью
+
+terra_a
+d4260add3e97ac6d96d0bae9dc1319e5bf4706a6
+db46ba13c5945eb431568a7b2fa404d0659daed2
+Python 3.13.16
+Ran 10 tests in 0.002s
+OK
+PASS AMZN 269748 36 864
+PASS INTC 624040 36 864
+PASS MSFT 668765 36 864
+Ran 5 tests in 0.000s
+OK
+Ran 9 tests in 0.050s
+OK
+PASS clean paired stream, exact-boundary exclusion, row order and physical prefix
+PASS cases=2592 orders=864 snapshots=108 archives=3 physical_prefixes=3
+terra_a PASS d4260add3e97ac6d96d0bae9dc1319e5bf4706a6
+
+terra_b
+fbd83f049768748334bc27593dc9f6a3b4fa9617
+6bb1f4e87b44885fc861323615782ca2ade84dd8
+Python 3.13.16
+Ran 10 tests in 0.002s
+OK
+PASS AMZN 269748 36 864
+PASS INTC 624040 36 864
+PASS MSFT 668765 36 864
+terra_b PASS fbd83f049768748334bc27593dc9f6a3b4fa9617
+
+sol_1
+cbb9e48ad323876b5da58dbd4e19805528c80a28
+671ea252684b0d987c92afbf5ebdbf7493880641
+Python 3.13.16
+Ran 10 tests in 0.002s
+OK
+PASS AMZN 269748 36 864
+PASS INTC 624040 36 864
+PASS MSFT 668765 36 864
+PASS 3 archives and 6 prepared files SHA-256
+Ran 14 tests in 0.003s
+OK
+PASS Sol 1 2592 cases, 36 signals, 864 orders
+PASS 2592 keyed fills, exact fee and VWAP, private levels SHA-256 fd1e120c59bff487a761881ba7e007544592d248dbff63da736bd4abb58e1337
+PASS 5 public files byte-identical
+PASS 6 input SHA-256, 108 available snapshots, 2592/2592 full-key fills, 17 aggregate rows, 2 paired delays
+PASS 6256 private trace rows and SHA-256 fd1e120c59bff487a761881ba7e007544592d248dbff63da736bd4abb58e1337
+PASS 5190 exact VWAP pairs 557 groups
+PASS semantic mutation at AMZN-36000-BUY-10000-10-1000 DEPTH UNKNOWN to PARTIAL rejected with all amounts unchanged
+sol_1 PASS cbb9e48ad323876b5da58dbd4e19805528c80a28
+
+sol_2
+6ae25112b1edf001f9df4cec24306b17f02f845d
+8a697e3b2c4855a843e9da7d1171fd059cd80462
+Python 3.13.16
+PASS Git origin, chronology, scope and clean tree at 6ae25112b1edf001f9df4cec24306b17f02f845d
+Ran 10 tests in 0.002s
+OK
+PASS AMZN 269748 36 864
+PASS INTC 624040 36 864
+PASS MSFT 668765 36 864
+PASS cases=2592 final=2341 visible=251 UNKNOWN=251 diagnostics=0
+PASS 2592 ledger keys, exact inventory, reserve, pending, fee and NAV
+PASS 251 separate visible-only balances without final-account claim
+PASS nine coverage groups and receipt agree with independently reconstructed classifications
+PASS 2592 independent keys and fills, six official prepared SHA-256
+PASS statuses {'FULL': 2025, 'PARTIAL': 288, 'REJECT': 28, 'UNKNOWN': 251}
+PASS AMZN {'FULL': 366, 'PARTIAL': 235, 'REJECT': 12, 'UNKNOWN': 251}
+PASS INTC {'FULL': 836, 'PARTIAL': 20, 'REJECT': 8}
+PASS MSFT {'FULL': 823, 'PARTIAL': 33, 'REJECT': 8}
+PASS synthetic grid both directions, inclusive top and strict depth boundary
+PASS one halted arrival affects exactly its 24 cases, all numeric fill fields blank
+sol_2 PASS 6ae25112b1edf001f9df4cec24306b17f02f845d
+
+astra
+2e1825553ef32a7ccf9d83f41dcc06b2f88753d4
+f0b27d3f74299f5ffe7f51243c3f4f1e83b827f3
+Python 3.13.16
+PASS test_prepare.py
+PASS prepare.py
+PASS test_astra.py
+PASS synthetic_audit.py
+PASS run.py
+PASS 9 hashes including private comparison
+PASS audit.py
+PASS audit_groups.py
+PASS mutations.py
+PASS guard_tests.py
+PASS review.py
+PASS R23 Astra
+astra PASS 2e1825553ef32a7ccf9d83f41dcc06b2f88753d4
