@@ -1,0 +1,51 @@
+PASS Git origin, chronology, scope and clean tree at 653e0fd607fbb01e6d5915efe11ebd914b3cddeb
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+PASS AMZN 269748 36 864
+PASS INTC 624040 36 864
+PASS MSFT 668765 36 864
+PASS cases=2592 final=2341 visible=251 UNKNOWN=251 diagnostics=0
+PASS 2592 ledger keys, exact inventory, reserve, pending, fee and NAV
+PASS 251 separate visible-only balances without final-account claim
+PASS nine coverage groups and receipt agree with independently reconstructed classifications
+PASS 2592 independent keys and fills, six official prepared SHA-256
+PASS statuses {'FULL': 2025, 'PARTIAL': 288, 'REJECT': 28, 'UNKNOWN': 251}
+PASS AMZN {'FULL': 366, 'PARTIAL': 235, 'REJECT': 12, 'UNKNOWN': 251}
+PASS INTC {'FULL': 836, 'PARTIAL': 20, 'REJECT': 8}
+PASS MSFT {'FULL': 823, 'PARTIAL': 33, 'REJECT': 8}
+PASS synthetic grid both directions, inclusive top and strict depth boundary
+PASS one halted arrival affects exactly its 24 cases, all numeric fill fields blank
+PASS one halted signal affects exactly its 72 cases, SIGNAL takes precedence
+PASS STOP late_clock; 1728 independent INTC/MSFT cases retained
+PASS STOP limit_follows_arrival; 1728 independent INTC/MSFT cases retained
+PASS STOP missing_symbol; 1728 independent INTC/MSFT cases retained
+PASS sequential 200 then 50, exactly exhausted without reusing volume
+PASS mirrored sale and premature settled proceeds rejected with unchanged NAV
+PASS HQ 200/300 example, spread and depth split, exact/ranged/zero outcomes
+PASS missing fee and repeated fee debit rejected
+PASS verified-source missing ZIP gives STOP, 864 UNKNOWN SIGNAL, all other 1728 fills unchanged, five STOP hashes match
+test_depth_keeps_conditional_not_final_balance (__main__.Probes.test_depth_keeps_conditional_not_final_balance) ... ok
+test_double_debit_even_when_other_fields_are_adjusted (__main__.Probes.test_double_debit_even_when_other_fields_are_adjusted) ... ok
+test_exact_buy_and_decomposition (__main__.Probes.test_exact_buy_and_decomposition) ... ok
+test_exact_partial_at_visible_boundary (__main__.Probes.test_exact_partial_at_visible_boundary) ... ok
+test_known_refusal_releases_full_reserve (__main__.Probes.test_known_refusal_releases_full_reserve) ... ok
+test_known_unfilled_below_next_price (__main__.Probes.test_known_unfilled_below_next_price) ... ok
+test_lost_fee_on_account_even_if_cash_matches (__main__.Probes.test_lost_fee_on_account_even_if_cash_matches) ... ok
+test_mirror_sale_and_pending_cash (__main__.Probes.test_mirror_sale_and_pending_cash) ... ok
+test_missing_commission_is_rejected (__main__.Probes.test_missing_commission_is_rejected) ... ok
+test_premature_sale_cash_even_if_nav_matches (__main__.Probes.test_premature_sale_cash_even_if_nav_matches) ... ok
+test_second_order_cannot_reuse_consumed_volume (__main__.Probes.test_second_order_cannot_reuse_consumed_volume) ... ok
+test_unknown_signal_and_arrival_have_blank_fill_values (__main__.Probes.test_unknown_signal_and_arrival_have_blank_fill_values) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+PASS exact fills.csv
+PASS exact ledger.csv
+PASS exact visible_ledger.csv
+PASS exact coverage.csv
+PASS exact status.json
