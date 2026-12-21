@@ -1,15 +1,27 @@
 {
   "run_id": "r23-sol_2-nasdaq-20120621",
-  "status": "preregistered",
+  "status": "PASS",
   "question_id": "R23-sol_2",
   "reason_for_run": "Сверка IOC, кассы, позиций и NAV на видимой глубине",
   "stage": "development",
   "protocol_id": "R23-sol_2-PROTOCOL.md",
-  "code_version_or_hash": null,
+  "code_version_or_hash": "23b12d584d5d4b9924bde7b4258f87ad39122a68",
   "input_hashes": {
-    "AMZN": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
-    "INTC": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6",
-    "MSFT": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c"
+    "AMZN": {
+      "zip_sha256": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+      "orders_sha256": "a32324d87094f64f41d9dfc62603a3e3309d31a8d48a773187e2816f8cff3323",
+      "snapshots_sha256": "d5f4af6eba601552796333fec323b794c62fe68dd6d90cd736972bf3ed6ce936"
+    },
+    "INTC": {
+      "zip_sha256": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6",
+      "orders_sha256": "27fc72bc525142bf7553b46cb041699f421a9d5008d9c8191e017f3ba1ed41a6",
+      "snapshots_sha256": "d0502bffb5128ff03c4b5964a3f19c8e5c814572866ac32a73284062f30694c7"
+    },
+    "MSFT": {
+      "zip_sha256": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c",
+      "orders_sha256": "14adbc4178f3fe8cab14c001b6353b3b210ba84251435c0b1da31ff9eefdf531",
+      "snapshots_sha256": "e60d90e833665604690085307513fa4447e80032aea54d96337ba31d7144271b"
+    }
   },
   "data_period": "2012-06-21",
   "fit_label_cutoff": null,
@@ -27,10 +39,51 @@
     "trading_engine_calls": 0
   },
   "seed": null,
-  "started_at": null,
-  "ended_at": null,
-  "outputs": [],
-  "metrics": {},
+  "started_at": "2026-12-21T09:12:48.524328+00:00",
+  "ended_at": "2026-12-21T09:12:52.799830+00:00",
+  "outputs": [
+    {
+      "path": "output/fills.csv",
+      "sha256": "f7bd55ab2595af1f2861e8ad20ea47e899bf5049c8a1be973c40d34ec303eb78"
+    },
+    {
+      "path": "output/ledger.csv",
+      "sha256": "79aba0dab62ece4fda9c226d89b2cb65f35654113995496f48c845c0ccc1b3e1"
+    },
+    {
+      "path": "output/visible_ledger.csv",
+      "sha256": "108bb3de8fabf64e319e359df531b7642416c9e30aa1b909f8be8db765a04998"
+    },
+    {
+      "path": "output/coverage.csv",
+      "sha256": "c4a64f26eb9d8af10afaf554c0472fc9d0b6f22a13ce1d6534b91c2f60b2d415"
+    },
+    {
+      "path": "output/status.json",
+      "sha256": "aed52ceac4fca64e36685899fb4407f892aba04d0a5727518a5f8e1ccaffbd58"
+    }
+  ],
+  "metrics": {
+    "symbol_signal_pairs": 36,
+    "distinct_orders": 864,
+    "prepared_ok_snapshots": 108,
+    "cases": 2592,
+    "classifications": {
+      "FULL": 2025,
+      "PARTIAL": 288,
+      "REJECT": 28,
+      "UNKNOWN": 251
+    },
+    "unknown": {
+      "DEPTH": 251
+    },
+    "final_nav_bridges": 2341,
+    "visible_only_nav_bridges": 251,
+    "synthetic_tests_prepare": 10,
+    "synthetic_tests_sol_2": 12,
+    "r22_synchronous_l2_missing": 67,
+    "r22_slippage": "UNKNOWN"
+  },
   "errors": [],
   "review": {
     "reviewer": null,
@@ -38,6 +91,6 @@
     "evidence": [],
     "unresolved": []
   },
-  "student_decision": null,
+  "student_decision": "Учет условной IOC подтвержден в заданной выборке. Синхронный стакан и издержки 67 архивных заявок R22 остаются UNKNOWN",
   "supersedes": null
 }
