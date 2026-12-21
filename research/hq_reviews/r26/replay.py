@@ -1,5 +1,7 @@
 """Один совместный повтор пяти ролей из чистой копии, без запуска портфелей"""
 from pathlib import Path
+import hashlib
+import json
 import subprocess
 import sys
 import tempfile
@@ -10,11 +12,31 @@ ROLES = HERE.parent/"r25/results"
 EXPECTED = {"terra_a":("",0),"terra_b":("final",0),"sol_1":("output",1),"sol_2":("output",0),"astra":("",0)}
 
 
+def original_inputs(src,dest):
+    # Sol 2 сверяет и байты задания, дорожной карты и правил на момент выдачи
+    spec = json.loads((src/"input_pins.json").read_text())
+    rev = spec["assignment_commit"]
+    if rev!="9e22a7e13173ae7b35980c4b300721d85ccf4cf2":
+        raise ValueError("assignment")
+    for group in ("grid","markets","reference","pilot","rules"):
+        for item in spec[group]:
+            name = item["path"]
+            data = (subprocess.check_output(["git","show",rev+":"+name],cwd=ROOT)
+                    if group=="rules" else (ROOT/name).read_bytes())
+            if hashlib.sha256(data).hexdigest()!=item["sha256"]:
+                raise ValueError(group,name)
+            path = dest/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(data)
+    return dest
+
+
 def run(name,py,work):
     folder,code = EXPECTED[name]
     src = ROLES/name
     out = work/name
-    result = subprocess.run([py,"-I","-B",src/"run.py",ROOT,out],cwd=ROOT,
+    root = original_inputs(src,work/"assignment") if name=="sol_2" else ROOT
+    result = subprocess.run([py,"-I","-B",src/"run.py",root,out],cwd=ROOT,
                             capture_output=True,text=True)
     if result.returncode!=code:
         raise RuntimeError(name,result.returncode,result.stdout[-400:],result.stderr[-400:])
