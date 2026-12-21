@@ -1,0 +1,30 @@
+Synthetic run 1, e9d1fda8, exit 1, 0 archived searches
+label STOP ('M', '2024-06-03', 'separate/exact', 'SYNTH.00'): заявленная грань не прошла nonnegative_lower_multiplier
+multiplier STOP ('M', '2024-06-03', 'separate/exact', 'risk_multiplier'): значение свидетельства не совпадает с точным расчетом
+matrix STOP ('M', '2024-06-03', 'separate/exact'): изменилась матрица сценариев
+missing_case UNKNOWN ('M', '2024-06-03', 'once/binary64'): нет свидетельства представления
+existing_output STOP data_reads=0 search_calls=0
+missing_parent STOP data_reads=0 search_calls=0
+test_active_constraints_change_on_artificial_inputs (__main__.SyntheticMarkowitzTests.test_active_constraints_change_on_artificial_inputs) ... ok
+test_one_signal_reads_only_its_four_inputs (__main__.SyntheticMarkowitzTests.test_one_signal_reads_only_its_four_inputs) ... FAIL
+test_rebuilds_matching_proofs_without_numerical_search (__main__.SyntheticMarkowitzTests.test_rebuilds_matching_proofs_without_numerical_search) ... ok
+test_rejects_false_active_label (__main__.SyntheticMarkowitzTests.test_rejects_false_active_label) ... ok
+test_rejects_negative_multiplier (__main__.SyntheticMarkowitzTests.test_rejects_negative_multiplier) ... ok
+test_rejects_replaced_matrix_in_admissible_forecast (__main__.SyntheticMarkowitzTests.test_rejects_replaced_matrix_in_admissible_forecast) ... ok
+test_reports_unknown_for_missing_case_evidence (__main__.SyntheticMarkowitzTests.test_reports_unknown_for_missing_case_evidence) ... ok
+test_unavailable_output_stops_before_reading_or_searching (__main__.SyntheticMarkowitzTests.test_unavailable_output_stops_before_reading_or_searching) ... ok
+
+======================================================================
+FAIL: test_one_signal_reads_only_its_four_inputs (__main__.SyntheticMarkowitzTests.test_one_signal_reads_only_its_four_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/research/hq_reviews/r22/results/sol_1/test_run.py", line 293, in test_one_signal_reads_only_its_four_inputs
+    self.assertEqual(set(evidence["reads"]), {str((first / name).resolve()) for name in INPUT_FILES})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'<scratch>/venv/lib/python3.13/site-packages/numpy-2.3.5.dist-info/direct_url.json'
+
+----------------------------------------------------------------------
+Ran 8 tests
+
+FAILED (failures=1)
