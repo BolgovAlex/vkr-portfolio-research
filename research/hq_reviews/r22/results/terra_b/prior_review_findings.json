@@ -30,6 +30,19 @@
     "expected_independent_events": 21, "open_rights": 0, "expected_open_rights": 3,
     "reason": "missing orders.csv erased independently confirmed empty packets"
   },
+  "output_write_failure": {
+    "candidate_commit": "aa4627e", "status": "STOP",
+    "cases": ["summary.json write", "events temporary write", "final events rename"],
+    "observed": "ordinary open_rights.csv remained in the failed output directory",
+    "files_after_injection": {
+      "rights_diagnostics.csv": ["summary.json"],
+      "open_rights.csv": ["rights_diagnostics.csv", "summary.json"],
+      "summary.json": ["open_rights.csv", "rights_diagnostics.csv", "summary.json"],
+      ".events.tmp": ["open_rights.csv", "rights_diagnostics.csv", "summary.json"],
+      "events_rename": [".events.tmp", "open_rights.csv", "rights_diagnostics.csv", "summary.json"]
+    },
+    "reason": "a partial package could look like an accepted open-rights result"
+  },
   "other_cases": {"missing_second_market": "UNKNOWN", "missing_rate": "UNKNOWN", "missing_schedule": "UNKNOWN", "changed_fill_qty": "STOP", "reordered": "PASS"},
   "reason": "duplicate or missing one fill incorrectly contaminated unrelated positions and events"
 }

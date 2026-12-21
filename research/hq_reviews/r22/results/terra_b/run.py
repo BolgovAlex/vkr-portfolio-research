@@ -7,7 +7,9 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 
 MODELS = ('H', 'B', 'M')
 START = '2019-12-31'
@@ -471,10 +473,8 @@ def fatal_result(error):
 
 
 def write_outputs(output, events, diagnostics, open_rights, summary):
-    try:
-        output.mkdir()
-    except OSError as error:
-        fail('STOP', {'path': str(output)}, 'output', 'невозможно создать новую папку: ' + type(error).__name__)
+    if output.exists() or output.is_symlink():
+        fail('STOP', {'path': str(output)}, 'output', 'папка выхода уже существует')
     complete = summary['status'] == 'PASS'
     event_name = 'events.csv' if complete else 'partial_events.csv'
     artifacts = {
@@ -482,20 +482,30 @@ def write_outputs(output, events, diagnostics, open_rights, summary):
         'open_rights.csv' if complete else 'partial_open_rights.csv': csv_bytes(OPEN_FIELDS, open_rights),
         'summary.json': (json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode('utf-8'),
     }
+    staging = None
     try:
+        staging = Path(tempfile.mkdtemp(prefix='.' + output.name + '.', dir=output.parent))
         for name, payload in artifacts.items():
-            (output / name).write_bytes(payload)
-        temporary = output / '.events.tmp'
-        temporary.write_bytes(csv_bytes(EVENT_FIELDS, events))
-        temporary.replace(output / event_name)
+            (staging / name).write_bytes(payload)
+        (staging / event_name).write_bytes(csv_bytes(EVENT_FIELDS, events))
+        if output.exists() or output.is_symlink():
+            fail('STOP', {'path': str(output)}, 'output', 'папка выхода уже существует')
+        staging.rename(output)
+    except Problem:
+        if staging is not None:
+            shutil.rmtree(staging, ignore_errors=True)
+        raise
     except OSError as error:
+        if staging is not None:
+            shutil.rmtree(staging, ignore_errors=True)
         failed = {'status': 'STOP', 'key': {'path': str(output)}, 'field': 'output',
-                  'reason': 'не удалось записать диагностику: ' + type(error).__name__}
+                  'reason': 'не удалось записать или опубликовать результат: ' + type(error).__name__}
         try:
+            output.mkdir()
             (output / 'summary.json').write_text(json.dumps(failed, ensure_ascii=False, sort_keys=True) + '\n', encoding='utf-8')
         except OSError:
             pass
-        fail('STOP', {'path': str(output)}, 'output', 'не удалось записать диагностику: ' + type(error).__name__)
+        fail('STOP', {'path': str(output)}, 'output', failed['reason'])
 
 
 def main():
