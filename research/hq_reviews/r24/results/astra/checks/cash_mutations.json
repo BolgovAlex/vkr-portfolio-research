@@ -1,0 +1,104 @@
+[
+  {
+    "accounts": 360,
+    "archive_accounts": 6,
+    "bounds": 60,
+    "case": "original",
+    "control_accounts": 60,
+    "controls": 670,
+    "edges": 120,
+    "exit_code": 0,
+    "status": "PASS",
+    "witnesses": 1920
+  },
+  {
+    "case": "controls.duplicate",
+    "exit_code": 2,
+    "reason": "controls.csv ('2020-02-03', 'CUSIP.931142103', 'BUY', 'M', 'LIMIT', 'FULL_CAP') duplicate",
+    "status": "STOP"
+  },
+  {
+    "case": "controls.missing",
+    "exit_code": 2,
+    "reason": "controls sort or count",
+    "status": "STOP"
+  },
+  {
+    "case": "controls.gross_usd",
+    "exit_code": 2,
+    "reason": "('2020-01-02', 'CUSIP.025537101', 'BUY', 'B', '0', 'FREE_CAP') gross_usd",
+    "status": "STOP"
+  },
+  {
+    "case": "controls.fee_usd",
+    "exit_code": 2,
+    "reason": "('2020-01-02', 'CUSIP.025537101', 'BUY', 'B', '0', 'FREE_CAP') fee_usd",
+    "status": "STOP"
+  },
+  {
+    "case": "control_accounts.nav_usd",
+    "exit_code": 2,
+    "reason": "('2019-12-31', '2020-01-02', '0', 'FULL_CAP', 'H') nav_usd",
+    "status": "STOP"
+  },
+  {
+    "case": "witnesses.missing",
+    "exit_code": 2,
+    "reason": "witnesses unexpected or missing key ('2020-01-31', '2020-02-03', 'B-M', 'LIMIT', 'FREE_CAP', 'HI', 'CUSIP.931142103', 'BUY')",
+    "status": "STOP"
+  },
+  {
+    "case": "witnesses.capacity",
+    "exit_code": 2,
+    "reason": "('2020-01-02', 'CUSIP.025537101', 'BUY') capacity or prefix",
+    "status": "STOP"
+  },
+  {
+    "case": "witnesses.at_close",
+    "exit_code": 2,
+    "reason": "('2020-01-02', 'CUSIP.025537101', 'BUY') capacity or prefix",
+    "status": "STOP"
+  },
+  {
+    "case": "witnesses.tail_price_usd",
+    "exit_code": 2,
+    "reason": "('2020-01-02', 'CUSIP.025537101', 'BUY') prices",
+    "status": "STOP"
+  },
+  {
+    "case": "accounts.missing",
+    "exit_code": 2,
+    "reason": "accounts unexpected or missing key ('2020-01-31', '2020-02-03', 'B-M', 'LIMIT', 'FREE_CAP', 'HI', 'M')",
+    "status": "STOP"
+  },
+  {
+    "case": "accounts.pending_to_cash",
+    "exit_code": 2,
+    "reason": "('2020-01-31', '2020-02-03', 'B-H', '0', 'FULL_CAP', 'LO', 'H') cash_usd",
+    "status": "STOP"
+  },
+  {
+    "case": "accounts.return_bp",
+    "exit_code": 2,
+    "reason": "('2019-12-31', '2020-01-02', 'B-H', '0', 'FULL_CAP', 'LO', 'H') return_bp",
+    "status": "STOP"
+  },
+  {
+    "case": "bounds.common_lo_bp",
+    "exit_code": 2,
+    "reason": "('2019-12-31', '2020-01-02', 'B-H', '0', 'FULL_CAP') common_lo_bp",
+    "status": "STOP"
+  },
+  {
+    "case": "bounds.common_hi_bp",
+    "exit_code": 2,
+    "reason": "('2019-12-31', '2020-01-02', 'B-H', '0', 'FULL_CAP') common_hi_bp",
+    "status": "STOP"
+  },
+  {
+    "case": "bounds.archive_bp",
+    "exit_code": 2,
+    "reason": "('2019-12-31', '2020-01-02', 'B-H', '0', 'FULL_CAP') archive_bp",
+    "status": "STOP"
+  }
+]
