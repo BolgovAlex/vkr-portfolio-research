@@ -1,0 +1,78 @@
+{
+  "candidate_commit": "23b12d584d5d4b9924bde7b4258f87ad39122a68",
+  "control": {
+    "affected_cases": 864,
+    "description": "Скопированы только AMZN.zip и MSFT.zip в новый кеш вне Git, запуск verify.py first без --download",
+    "exit_code": 1,
+    "output_sha256": {
+      "coverage.csv": "771f4c974ca9798855e3f995c09cf2a3a56eeb7edd3ed8b77b3d3c0383c389c4",
+      "fills.csv": "b64b446c6344c31936117253103ba81136b4852a41488e097e3da6c041f6915a",
+      "ledger.csv": "abf8929c69ac2c586bfb6c2c949bc77368721f85589ec8b329c810a9cd78c7e7",
+      "status.json": "f2ed52bcc78bb49511bf98ac8e9bbbaf34bd01eff8bf2b91c12fed4f168467ad",
+      "visible_ledger.csv": "108bb3de8fabf64e319e359df531b7642416c9e30aa1b909f8be8db765a04998"
+    },
+    "unaffected_fill_rows_identical": 1728
+  },
+  "ended_at": "2026-12-21T09:13:48.011577+00:00",
+  "missing_symbols": [
+    "INTC"
+  ],
+  "output_status": {
+    "cases": 2592,
+    "classifications": {
+      "FULL": 1189,
+      "PARTIAL": 268,
+      "REJECT": 20,
+      "UNKNOWN": 1115
+    },
+    "diagnostics": [
+      {
+        "key": {
+          "symbol": "INTC"
+        },
+        "reason": "missing_symbol",
+        "source": "input",
+        "status": "STOP"
+      }
+    ],
+    "final_balances": 1477,
+    "status": "STOP",
+    "unknown": {
+      "DEPTH": 251,
+      "SIGNAL": 864
+    },
+    "visible_balances": 251
+  },
+  "per_symbol_retries": [
+    {
+      "code": 1,
+      "stderr": "STOP INTC.zip missing",
+      "stdout": "",
+      "symbol": "INTC"
+    },
+    {
+      "code": 0,
+      "stderr": "",
+      "stdout": "PASS MSFT 668765 36 864",
+      "symbol": "MSFT"
+    }
+  ],
+  "prepare": {
+    "code": 1,
+    "stderr": "STOP INTC.zip missing",
+    "stdout": "PASS AMZN 269748 36 864"
+  },
+  "python": "3.13.16",
+  "run": {
+    "code": 1,
+    "stderr": "{\"key\": {\"symbol\": \"INTC\"}, \"reason\": \"missing_symbol\", \"source\": \"input\", \"status\": \"STOP\"}",
+    "stdout": "STOP cases=2592 final=1477 visible=251 UNKNOWN=1115 diagnostics=1"
+  },
+  "started_at": "2026-12-21T09:13:46.423217+00:00",
+  "status": "STOP",
+  "test_prepare": {
+    "code": 0,
+    "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.002s\n\nOK",
+    "stdout": ""
+  }
+}
