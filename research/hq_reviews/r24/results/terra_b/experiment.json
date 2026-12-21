@@ -1,0 +1,127 @@
+{
+  "code_version_or_hash": {
+    "candidate_commit": "6c167cdcd86ecafb8a6d3f5fed59aa65056a5434",
+    "sha256": "36d69f046cd0740a16093b9f0661922d4f9d95f1ae214d0bad5df0ba7d939be5"
+  },
+  "configuration": {
+    "accounts": 6,
+    "commission_bps": 3,
+    "isolation": "-I -B",
+    "modes": [
+      "FULL_CAP",
+      "FREE_CAP"
+    ],
+    "orders": 67,
+    "pools": 32,
+    "positions": 106,
+    "python": "3.13.16",
+    "radii_bps": [
+      0,
+      1,
+      10,
+      100,
+      "LIMIT"
+    ],
+    "timing_note": "exact start and end were not captured"
+  },
+  "data_period": "signals 2019-12-31 and 2020-01-31, executions 2020-01-02 and 2020-02-03",
+  "ended_at": null,
+  "errors": [
+    {
+      "reason": "pair sorting changed required order",
+      "resolution": "fixed in 2401322",
+      "stage": "independent_review",
+      "status": "P3"
+    },
+    {
+      "reason": "one invalid account discarded independent results",
+      "resolution": "fixed in 6c167cd",
+      "stage": "independent_review",
+      "status": "P2"
+    }
+  ],
+  "fit_label_cutoff": null,
+  "input_hashes": {
+    "accounts.csv": "75a4b23f6b5855239a040901f30b4b9375857101399547d6e89f3f48b5da96ec",
+    "kit.csv": "0306f01a57011bef0c5111a5a321121431305c6810d5bae391127f30a6188d2a",
+    "orders.csv": "a03c81e7188d793efb3776de9d7b642c8e33b90eb20cb8790128e3942f0fe300",
+    "positions.csv": "19f5b97e278e61c8ba7f5e4df02ea2f39852331da81f131c0da0aefc611b3740",
+    "source/r20/prefix/archive_orders.csv": "adbc807c624d0ec8b1f82e09156c3c197a8bb997bcd2adcb5afc1e7f8d06c287",
+    "source/r21/market/2019-12-31/closes.csv": "1f5ac788282222eb242bf5db186d0681603c472b4ff810a023096ae3a5c070ed",
+    "source/r21/market/2020-01-31/closes.csv": "794dbb43c0172ff21061ab397cb2290b68eafdd01ad4b806c7dfed729c73f9fd",
+    "source/r22/results/sol_2/output/full/expected_daily.csv": "41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694",
+    "source/r22/results/sol_2/output/full/holdings.csv": "7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6",
+    "source/r22/results/sol_2/output/full/state.csv": "aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f",
+    "source/r22/results/terra_a/first_answer/full/expected_cost.csv": "c156b123eb5c5263a6d9ca814d8fabdf39022052cc789f6630641e0dd0de03f3",
+    "source/r22/results/terra_a/first_answer/full/fills.csv": "b3585babdacf788d3a7da9d0e3e908ad49e52b6c0df63e94d107c9c713c8ca48",
+    "source/r23/cash.csv": "469ebebff8a4cde483819c828c9afe5de4aec57a3cf3ef69d405f7a6a19f6df3",
+    "sources.csv": "85b2fde10a9f0c12be819ed20062076fcfe980873d72b3fd97712a8ae128d7ce"
+  },
+  "metrics": {
+    "controls": 670,
+    "costs": 60,
+    "independent": 60,
+    "independent_intervals_crossing_zero": 40,
+    "independent_intervals_strict_negative": 5,
+    "independent_intervals_strict_positive": 15,
+    "witness_rows": 13440,
+    "witness_scenarios": 840
+  },
+  "outputs": [
+    {
+      "file": "second_attempt/controls.csv",
+      "sha256": "5b113b7ee4b010188853cb0954865a3f81603f03e939821149e33b213a634fb7"
+    },
+    {
+      "file": "second_attempt/costs.csv",
+      "sha256": "9b70200c53484b9fed6b139a7a150dde4fa89b0a109aa34cc5cf4321f0f62f19"
+    },
+    {
+      "file": "second_attempt/independent.csv",
+      "sha256": "e7ee26728d39b42c3231fcf24a30a395f9a4affafb62be78476962f18bf089ed"
+    },
+    {
+      "file": "second_attempt/position_totals.csv",
+      "sha256": "c8ea8cdd54dedba2394c6bdf6beba7b24dce786a29cc7574ed7908caec8cede3"
+    },
+    {
+      "file": "second_attempt/witnesses.csv",
+      "sha256": "73460c589f16afe0d4e820c4e04aa2acc849ed7fab6918bbe860959a96681f3f"
+    },
+    {
+      "file": "second_attempt/summary.json",
+      "sha256": "5ec3270754785c4c73c4458b1092d7d25df791ddf073d8490e19a6a91bad8ea4"
+    }
+  ],
+  "protocol_id": "c1f1c52",
+  "question_id": "R24-Terra-B-transaction-cost-and-independent-bounds",
+  "reason_for_run": "Точные границы издержек и внешний интервал раздельных рядов",
+  "review": {
+    "checks": [
+      "670 controls",
+      "60 cost bounds",
+      "60 independent intervals",
+      "840 witnesses",
+      "all six account zero-capacity cases",
+      "input substitutions",
+      "publication failures"
+    ],
+    "evidence": [
+      "independent_review.py",
+      "independent_review.json"
+    ],
+    "reviewer": "independent_reviewer",
+    "unresolved": [
+      "actual market depth",
+      "execution evidence",
+      "shared-row sign inferred from independent outer interval"
+    ]
+  },
+  "run_id": "R24-TERRA-B-INDEPENDENT-BOUNDS",
+  "seed": null,
+  "stage": "development",
+  "started_at": null,
+  "status": "PASS_CONDITIONAL",
+  "student_decision": null,
+  "supersedes": "first_attempt candidate 081e1ab"
+}
