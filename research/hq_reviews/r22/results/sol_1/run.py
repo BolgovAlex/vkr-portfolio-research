@@ -67,7 +67,6 @@ def evaluate(source):
 
 
 def write_result(directory, rows, candidates, report):
-    directory.mkdir()
     candidate_log = {key: report[key] for key in ("status", "model", "signal", "search_calls")}
     candidate_log["cases"] = candidates
     for name, value in (("candidates.json", candidate_log), ("certificates.json", report)):
@@ -88,11 +87,17 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
+        args.output.mkdir()
+    except OSError as err:
+        print(f"STOP {args.output}: {err}", file=sys.stderr)
+        return 1
+    try:
         rows, candidates, report = evaluate(args.input)
     except Refusal as err:
         key = err.issue["key"]
         rows, candidates = None, {}
-        report = {"status": err.issue["status"], "model": "M", "signal": key[1] if len(key) > 1 else None,
+        signal = key[1] if len(key) > 1 and key[0] == "M" and isinstance(key[1], str) and "-" in key[1] else None
+        report = {"status": err.issue["status"], "model": "M", "signal": signal,
                   "search_calls": 0, "cases": {}, "issues": [err.issue]}
     try:
         write_result(args.output, rows, candidates, report)

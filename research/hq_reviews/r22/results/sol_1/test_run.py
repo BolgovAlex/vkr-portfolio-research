@@ -34,6 +34,7 @@ import runpy
 import sys
 
 reads = set()
+calls = 0
 
 def observe(event, args):
     if event != "open" or isinstance(args[0], int):
@@ -45,13 +46,21 @@ def observe(event, args):
     if path.suffix in (".csv", ".json"):
         reads.add(str(path.resolve()))
 
+def observe_optimizer(frame, event, arg):
+    global calls
+    if (event == "call" and frame.f_code.co_name == "minimize"
+            and frame.f_globals.get("__name__", "").startswith("scipy.optimize")):
+        calls += 1
+
 script = sys.argv[1]
 sys.argv = sys.argv[1:]
 sys.addaudithook(observe)
+sys.setprofile(observe_optimizer)
 try:
     runpy.run_path(script, run_name="__main__")
 finally:
-    print("READ_DATA", json.dumps(sorted(reads)))
+    sys.setprofile(None)
+    print("AUDIT", json.dumps({"reads": sorted(reads), "search_calls": calls}))
 """
 
 VERIFY_AUDIT = """
@@ -169,6 +178,10 @@ class SyntheticMarkowitzTests(unittest.TestCase):
             result[security] = (status, int(quantity))
         return result
 
+    def audit(self, result):
+        record, = (line for line in result.stdout.splitlines() if line.startswith("AUDIT "))
+        return json.loads(record.removeprefix("AUDIT "))
+
     def test_active_constraints_change_on_artificial_inputs(self):
         expected = {security: ("CELL", 0) for security in (*NAMES, EXIT)}
         expected[HOLDING] = ("HOLD", 50)
@@ -246,6 +259,23 @@ class SyntheticMarkowitzTests(unittest.TestCase):
 
         self.reject_modified_certificate(change, "UNKNOWN", "missing_case")
 
+    def test_unavailable_output_stops_before_reading_or_searching(self):
+        existing = self.scratch / "existing"
+        existing.mkdir()
+        sentinel = existing / "keep.txt"
+        sentinel.write_bytes(b"already present\n")
+        missing_parent = self.scratch / "missing-parent"
+        for label, out in (("existing_output", existing), ("missing_parent", missing_parent / "out")):
+            with self.subTest(label=label):
+                result = launch("run.py", self.early_input, out, READ_AUDIT)
+                self.assertNotEqual(result.returncode, 0, (result.stdout, result.stderr))
+                self.assertTrue(result.stderr.startswith("STOP"), result.stderr)
+                self.assertEqual(self.audit(result), {"reads": [], "search_calls": 0})
+                print(f"{label} STOP data_reads=0 search_calls=0")
+        self.assertEqual(list(existing.iterdir()), [sentinel])
+        self.assertEqual(sentinel.read_bytes(), b"already present\n")
+        self.assertFalse(missing_parent.exists())
+
     def test_one_signal_reads_only_its_four_inputs(self):
         first = self.scratch / "first"
         next_day = self.scratch / "next-day"
@@ -259,9 +289,9 @@ class SyntheticMarkowitzTests(unittest.TestCase):
             out = self.scratch / tag
             result = launch("run.py", first, out, READ_AUDIT)
             self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
-            record, = (line for line in result.stdout.splitlines() if line.startswith("READ_DATA "))
-            reads = set(json.loads(record.removeprefix("READ_DATA ")))
-            self.assertEqual(reads, {str((first / name).resolve()) for name in INPUT_FILES})
+            evidence = self.audit(result)
+            self.assertEqual(set(evidence["reads"]), {str((first / name).resolve()) for name in INPUT_FILES})
+            self.assertEqual(evidence["search_calls"], 4)
             for name in OUTPUT_FILES:
                 self.assertEqual((out / name).read_bytes(), (self.early_out / name).read_bytes(), name)
 
