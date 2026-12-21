@@ -52,10 +52,10 @@ def archive(source, cache, download):
     return data
 
 
-def nanos(s):
+def picoseconds(s):
     seconds, _, part = s.partition(b".")
-    require(seconds.isdigit() and (not part or part.isdigit()) and len(part) <= 9, "timestamp")
-    return int(seconds) * NS + int(part.ljust(9, b"0"))
+    require(seconds.isdigit() and (not part or part.isdigit()) and len(part) <= 12, "timestamp")
+    return int(seconds) * NS * 1000 + int(part.ljust(12, b"0"))
 
 
 def levels(values, side):
@@ -72,18 +72,18 @@ def levels(values, side):
 
 
 def snapshot(bound, prev):
-    state = dict(bound_ns=bound, row=None, time_ns=None, age_ns=None,
+    state = dict(bound_ns=bound, row=None, time_ps=None, age_ps=None,
                  asks=[], bids=[], status="UNKNOWN", reason="NO_PREVIOUS")
     if prev is None:
         return state
     n, t, halted, raw = prev
     values = list(map(int, raw.split(b",")))
-    require(len(values) == 40 and t < bound, "snapshot alignment")
+    require(len(values) == 40 and t < bound * 1000, "snapshot alignment")
     asks, bids = levels(values, 1), levels(values, -1)
-    state.update(row=n, time_ns=t, age_ns=bound-t)
+    state.update(row=n, time_ps=t, age_ps=bound*1000-t)
     if halted:
         state["reason"] = "HALTED"
-    elif bound-t > 60*NS:
+    elif bound*1000-t > 60*NS*1000:
         state["reason"] = "STALE"
     elif not asks or not bids:
         state["reason"] = "EMPTY_SIDE"
@@ -103,9 +103,9 @@ def select(messages, books, bounds):
         require(msg is not None and book is not None, f"pair {n}")
         fields = msg.rstrip().split(b",")
         require(len(fields) == 6 and book.count(b",") == 39, f"columns {n}")
-        t = nanos(fields[0])
+        t = picoseconds(fields[0])
         require(prev is None or t >= prev[1], f"time {n}")
-        while bound is not None and t >= bound:
+        while bound is not None and t >= bound * 1000:
             history[bound] = snapshot(bound, prev)
             bound = next(pending, None)
         if fields[1] == b"7":
