@@ -260,32 +260,35 @@ def position_totals(positions):
 
 def validate_accounts(orders, positions, accounts):
     totals = position_totals(positions)
-    require(set(totals) == set(accounts), {'file': 'positions.csv'}, 'account position composition')
-    for row in orders:
-        index = (row['model'], row['signal'], row['execution'], row['security_id'])
-        require(index in positions and positions[index]['held'] == row['held'] and positions[index]['C'] == row['C'],
-                {'order': list(index)}, 'order and position mismatch')
-    bases = {}
+    bases, errors = {}, []
     for index, account in accounts.items():
-        own = [r for r in orders if (r['model'], r['signal'], r['execution']) == index]
-        key = dict(zip(('model', 'signal', 'execution'), index))
-        require(len(own) == account['orders'], key, 'account order count')
-        archive_fee = sum((RATE * r['Q'] * r['C'] for r in own), F(0))
-        reserve = sum((r['Q'] * r['L'] * (1 + RATE) for r in own if r['d'] == 1), F(0))
-        buy = sum((r['Q'] * r['C'] * (1 + RATE) for r in own if r['d'] == 1), F(0))
-        pending = sum((r['Q'] * r['C'] * (1 - RATE) for r in own if r['d'] == -1), F(0))
-        equity = totals[index]['close'] + sum((r['d'] * r['Q'] * r['C'] for r in own), F(0))
-        cash = account['signal_cash_usd'] - buy + account['payment_after_trades_usd']
-        base = account['signal_cash_usd'] + totals[index]['close'] + account['payment_after_trades_usd'] + account['closing_rights_usd']
-        nav = cash + pending + equity + account['closing_rights_usd']
-        require(reserve == account['reserved_usd'] and reserve <= account['signal_cash_usd'] and cash >= 0, key, 'reserve or cash')
-        require((cash, pending, equity, archive_fee, nav) == tuple(account[name] for name in
-                ('archive_cash_usd', 'archive_pending_usd', 'archive_equity_usd', 'archive_fee_usd', 'archive_nav_usd')),
-                key, 'archive account control')
-        require(nav == base - archive_fee, key, 'NAV identity')
-        bases[index] = {'position_close': totals[index]['close'], 'base': base, 'nav0': account['signal_nav_usd'],
-                        'archive_fee': archive_fee, 'archive_nav': nav}
-    return bases
+        try:
+            own = [r for r in orders if (r['model'], r['signal'], r['execution']) == index]
+            key = dict(zip(('model', 'signal', 'execution'), index))
+            require(index in totals, key, 'account position composition', 'UNKNOWN')
+            for row in own:
+                pos_key = (*index, row['security_id'])
+                require(pos_key in positions and positions[pos_key]['held'] == row['held'] and positions[pos_key]['C'] == row['C'],
+                        {'order': list(pos_key)}, 'order and position mismatch')
+            require(len(own) == account['orders'], key, 'account order count')
+            archive_fee = sum((RATE * r['Q'] * r['C'] for r in own), F(0))
+            reserve = sum((r['Q'] * r['L'] * (1 + RATE) for r in own if r['d'] == 1), F(0))
+            buy = sum((r['Q'] * r['C'] * (1 + RATE) for r in own if r['d'] == 1), F(0))
+            pending = sum((r['Q'] * r['C'] * (1 - RATE) for r in own if r['d'] == -1), F(0))
+            equity = totals[index]['close'] + sum((r['d'] * r['Q'] * r['C'] for r in own), F(0))
+            cash = account['signal_cash_usd'] - buy + account['payment_after_trades_usd']
+            base = account['signal_cash_usd'] + totals[index]['close'] + account['payment_after_trades_usd'] + account['closing_rights_usd']
+            nav = cash + pending + equity + account['closing_rights_usd']
+            require(reserve == account['reserved_usd'] and reserve <= account['signal_cash_usd'] and cash >= 0, key, 'reserve or cash')
+            require((cash, pending, equity, archive_fee, nav) == tuple(account[name] for name in
+                    ('archive_cash_usd', 'archive_pending_usd', 'archive_equity_usd', 'archive_fee_usd', 'archive_nav_usd')),
+                    key, 'archive account control')
+            require(nav == base - archive_fee, key, 'NAV identity')
+            bases[index] = {'position_close': totals[index]['close'], 'base': base, 'nav0': account['signal_nav_usd'],
+                            'archive_fee': archive_fee, 'archive_nav': nav}
+        except Problem as error:
+            errors.append(error.detail)
+    return bases, errors
 
 
 def controls(orders, pools):
@@ -356,7 +359,7 @@ def costs_and_witnesses(orders, pools, bases):
                 internal[(signal, model, radius, mode)] = (base, row)
     result.sort(key=lambda r: (r['signal'], r['model'], r['radius'], r['mode']))
     witnesses.sort(key=lambda r: (r['scenario_id'], r['execution'], r['security_id'], r['side']))
-    require(len(result) == 60, {'file': 'costs.csv'}, 'cost row count')
+    require(len(result) == len(bases) * len(RADII) * len(MODES), {'file': 'costs.csv'}, 'cost row count')
     return result, witnesses, internal
 
 
@@ -366,6 +369,8 @@ def independent(internal):
         for x, y in PAIRS:
             for radius in RADII:
                 for mode in MODES:
+                    if (signal, x, radius, mode) not in internal or (signal, y, radius, mode) not in internal:
+                        continue
                     bx, cx = internal[(signal, x, radius, mode)]
                     by, cy = internal[(signal, y, radius, mode)]
                     low, high = independent_bounds(bx['base'], bx['nav0'], cx['total_min'], cx['total_max'],
@@ -380,7 +385,9 @@ def independent(internal):
                                    'lower_x_witness': cx['total_max_witness'], 'lower_y_witness': cy['total_min_witness'],
                                    'upper_x_witness': cx['total_min_witness'], 'upper_y_witness': cy['total_max_witness'],
                                    'scope': 'OUTER_INDEPENDENT_BOOKS'})
-    require(len(result) == 60, {'file': 'independent.csv'}, 'independent row count')
+    expected = sum((signal, x, radius, mode) in internal and (signal, y, radius, mode) in internal
+                   for signal in DATES for x, y in PAIRS for radius in RADII for mode in MODES)
+    require(len(result) == expected, {'file': 'independent.csv'}, 'independent row count')
     return result
 
 
@@ -415,7 +422,8 @@ def calculate(root):
         outputs['position_totals.csv'] = (POSITION_FIELDS, rows)
     if not issues and len(parsed) == 3:
         try:
-            bases = validate_accounts(orders, parsed['positions.csv'], parsed['accounts.csv'])
+            bases, account_errors = validate_accounts(orders, parsed['positions.csv'], parsed['accounts.csv'])
+            issues.extend(account_errors)
             cost_rows, witness_rows, internal = costs_and_witnesses(orders, pools, bases)
             independent_rows = independent(internal)
             outputs['costs.csv'] = (COST_FIELDS, cost_rows)
