@@ -9,9 +9,9 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import digest, verified_sources
+from common import DAILY_SOURCE, SIGNAL_SOURCE, digest, verified_sources
 from pilot_check import nav_check, remaining_rights
-from windows import Quote, Window, close, evaluate, link, mark
+from windows import Quote, Window, close, evaluate, link, mark, read_prices
 
 
 W = Window("2020-10-30", "2020-11-02", "2020-11-30", ("2020-11-02", "2020-11-30"), {"A": 0})
@@ -98,6 +98,35 @@ class Boundaries(unittest.TestCase):
             (folder / "bad").write_bytes(b"changed")
             self.assertEqual(verified_sources(folder, specs, issue), {Path("good")})
             self.assertEqual([(r["source"], r["status"]) for r in issue], [("bad", "STOP")])
+
+    def test_parquet_projection_and_exact_grid_membership(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            for path in (SIGNAL_SOURCE, DAILY_SOURCE):
+                (root / path).parent.mkdir(parents=True)
+            dec = datetime.fromisoformat(DEC.signal)
+            old = datetime.fromisoformat(W.signal)
+            all_marks = [
+                dict(m(DEC), signal_date=dec, security_id="A"),
+                dict(m(W), signal_date=old, security_id="A"),
+                dict(m(W), signal_date=old, security_id="B"),
+            ]
+            all_closes = [
+                dict(c(), signal_date=dec, date=datetime.fromisoformat(day), security_id=sid)
+                for day, sid in ((DEC.end, "A"), ("2020-12-31", "A"), ("2020-12-15", "A"), (DEC.end, "C"))
+            ]
+            for path, records in ((SIGNAL_SOURCE, all_marks), (DAILY_SOURCE, all_closes)):
+                table = pa.Table.from_pylist(records)
+                schema = pa.schema(
+                    [field.with_type(pa.timestamp("ns", field.type.tz)) if pa.types.is_timestamp(field.type) else field
+                     for field in table.schema]
+                )
+                pq.write_table(table.cast(schema), root / path)
+            self.assertEqual(set(read_prices(root, [W, DEC], SIGNAL_SOURCE)), {(W.signal, "A"), (DEC.signal, "A")})
+            self.assertEqual(set(read_prices(root, [W, DEC], DAILY_SOURCE)), {(DEC.signal, "A", DEC.end)})
 
 
 if __name__ == "__main__":

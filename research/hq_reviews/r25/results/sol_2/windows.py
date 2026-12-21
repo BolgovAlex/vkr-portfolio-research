@@ -94,7 +94,7 @@ def read_prices(root, windows, path):
             keys.append(("date", "in", [datetime.fromisoformat(d) for d in w.days]))
         filters.append(keys)
     result = defaultdict(list)
-    for row in pq.read_table(root / path, columns=columns, filters=filters).to_pylist():
+    for row in pq.read_table(root / path, columns=list(columns), filters=filters).to_pylist():
         start, sid = row["signal_date"].date().isoformat(), row["security_id"]
         key = (start, sid, row["date"].date().isoformat()) if is_daily else (start, sid)
         result[key].append(row)
@@ -202,7 +202,9 @@ def check_r21(root, verified, marks, closes, log):
             for row in rows(root / mfile):
                 sid = row["security_id"]
                 quote = marks.get((signal, sid))
-                if quote is not None and quote.status == "PASS" and quote.price == amount(row["mark_usd"]):
+                if quote is None or quote.status != "PASS":
+                    issue(log, "UNKNOWN", mfile, "reference_mark_unavailable", signal=signal, security_id=sid)
+                elif quote.price == amount(row["mark_usd"]):
                     checked_marks += 1
                 else:
                     issue(log, "STOP", mfile, "reference_mark_mismatch", signal=signal, security_id=sid)
@@ -212,7 +214,9 @@ def check_r21(root, verified, marks, closes, log):
                 if not signal < day <= SHORT_END:
                     continue
                 quote = closes.get((signal, sid, day))
-                if quote is not None and quote.status == "PASS" and quote.price == amount(row["close_usd"]):
+                if quote is None or quote.status != "PASS":
+                    issue(log, "UNKNOWN", cfile, "reference_close_unavailable", signal=signal, date=day, security_id=sid)
+                elif quote.price == amount(row["close_usd"]):
                     checked_closes += 1
                 else:
                     issue(log, "STOP", cfile, "reference_close_mismatch", signal=signal, date=day, security_id=sid)
