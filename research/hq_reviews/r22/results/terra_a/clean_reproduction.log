@@ -1,0 +1,220 @@
+source_commit=f67291f5b5cddbf9f7c4f35593d8606422bf7939
+Python 3.9.6
+precommit_candidate_precomparison_ancestry=PASS
+PASS terra_a 14 files
+PASS packet SHA ('terra_a', 'prefix/packets.csv') 0a32ffa2b3a38282d9e4e7d799e40699a243078c15caf34a6c4678102bbd80d1
+PASS prefix trusted kit files=6
+PASS prefix isolation full_read=DENIED repo_read=DENIED
+PASS packets=3/3 orders=30
+PASS outputs packets=3 orders=30
+PASS independent money prefix 30/30
+prefix H rows=11 buy=11 sell=0 refusal=0 commission_usd=23626563/1000000
+prefix B rows=8 buy=8 sell=0 refusal=0 commission_usd=11911881/500000
+prefix M rows=11 buy=11 sell=0 refusal=0 commission_usd=4725843/200000
+PASS prefix trusted kit files=6
+PASS math isolation full_read=DENIED
+prefix PACKETS=3 ORDERS=30 SCHEDULE=PASS SHA=PASS COMMITMENTS=PASS VERIFY=PASS
+prefix EMPTY_PACKETS=0
+PASS packet SHA ('terra_a', 'full/packets.csv') e8cb1f8a0a2e3fdfe67a159ec8d27c7ba19ec7a6bad31d8f633c050f848c23a0
+PASS packets=6/6 orders=67
+PASS outputs packets=6 orders=67
+PASS independent money full 67/67
+full H rows=24 buy=18 sell=6 refusal=0 commission_usd=41400633/1000000
+full B rows=20 buy=14 sell=6 refusal=0 commission_usd=22571991/500000
+full M rows=23 buy=18 sell=5 refusal=0 commission_usd=41304147/1000000
+full PACKETS=6 ORDERS=67 SCHEDULE=PASS SHA=PASS COMMITMENTS=PASS VERIFY=PASS
+full EMPTY_PACKETS=0
+PASS fills.csv prefix=30 full=67 common=30
+PASS expected_cost.csv prefix=30 full=67 common=30
+COMMON_PACKETS=3 COMMON_ORDERS=30 EXACT_ROWS=PASS
+PASS shared prefix/full 30/30
+H=11 B=8 M=11
+full_boundary_refusal_empty_packet: PASS
+prefix_without_future: PASS
+order_and_packet_permutation: PASS
+synthetic_archive_decoys_ignored: PASS
+unknown_missing_close_preserves_other_packets: PASS
+unknown_blank_price_preserves_other_packets: PASS
+unknown_close_status_preserves_other_packets: PASS
+inactive_buy_stop_preserves_other_packets: PASS
+held_at_signal_tamper: PASS
+missing_holding_unknown: PASS
+duplicate_holding_stop: PASS
+sale_exceeds_available: PASS
+duplicate_order: PASS
+duplicate_packet: PASS
+lost_nonempty_packet: PASS
+lost_empty_packet: PASS
+lost_packet_and_orders_together: PASS
+changed_order_same_key: PASS
+held_field_changed_before_commitment_vs_holding: PASS
+held_field_changed_after_commitment: PASS
+changed_order_and_packet_trusted_sha: PASS
+same_key_removed_from_fills_and_cost: PASS
+commission_changed_one_millionth_usd: PASS
+refusal_nonzero_commission: PASS
+changed_fill_quantity_partial: PASS
+false_refusal_inside_limit: PASS
+changed_fill_price_within_limit: PASS
+changed_fill_price_outside_limit: PASS
+existing_output_not_overwritten: PASS
+later_market_independence: PASS
+commitment_checked_before_close: PASS
+malformed_keyed_order_preserves_other: PASS
+malformed_packet_missing_preserves_other: PASS
+malformed_packet_extra_preserves_other: PASS
+blank_trusted_manifest_sha_stop: PASS
+verifier_missing_zero_packet_stop: PASS
+verifier_extra_packet_priority_stop: PASS
+exact_rational_mark: PASS
+ALL SYNTHETIC TESTS: PASS
+helper_sha256=465f3a74634c7d46c63ecaa271f605a732d09d266915ec8af19dfa11aa534523
+helper_exit=1
+STOP prefix isolation: prefix file set mismatch: ['market/2019-12-31/closes.csv']
+PASS full window rejected before creating output
+PASS reference SHA archive_fills.csv bace5bcf8806b601e24b77285ef5563a476ff5f463e1985585cf31bbe2f20cf7
+PASS reference SHA expected_cost.csv 56d95f28f6cf8232d7a3c818eaf25cf7ff5cba2a0bc23e91a0e282ce7a34d0ef
+prefix_reference_sha256 calendar.csv cde2df198356bed3463f3afb4994cc46274825c9bcd3766db14ecd17c2d93dbb
+prefix_reference_sha256 archive_fills.csv 7b77ff5f0d4ed014f7e0ab40d3e14a44ff9c6bab635ff4f7f4d273c3f991fd80
+prefix_reference_sha256 expected_cost.csv 3d6c21be0533a26c83fcea156ac8f07391a1d98741f5521c0a8ff89b2fd089b1
+PASS prefix reference cutoff=2020-01-31 rows=30
+PASS trusted prefix reference and output SHA
+PASS archive isolation full_archive=DENIED full_result=DENIED full_workspace=DENIED
+PASS independent archive prefix 30/30
+H=11 B=8 M=11
+PASS archive prefix={'MATCH': 30} full={'MATCH': 67}
+PASS independent archive full 67/67
+H=24 B=20 M=23
+PASS independent prefix/full 30/30
+compare_archive_sha256=ae9aeb6c579ad9c12bd8362ba4b930fd60f808d61e8fa69eefe958bfbc55270b
+valid_prefix_calendar PASS exit=0 outputs=True PASS archive prefix={'MATCH': 1} full={'MATCH': 2}
+full_as_prefix_with_full_calendar PASS exit=1 outputs=False STOP archive comparison: prefix calendar boundary must be 2019-12-31 to 2020-01-31
+non_iso_calendar_end PASS exit=1 outputs=False STOP archive comparison: prefix calendar invalid ISO date 'zzz'
+excess_calendar_column PASS exit=1 outputs=False STOP archive comparison: prefix calendar malformed near line 4
+FAILURES=0
+isolate_archive_prefix_sha256=223c9d1c0413af1f46564388c36d49527d21616609d950a5fe40c71e47ab3cd7
+jointly_substituted_reference_and_manifest PASS exit=1
+STOP archive isolation: trusted manifest SHA mismatch: substituted.txt
+substituted_reference_with_frozen_manifest PASS exit=1
+STOP archive isolation: prefix reference SHA mismatch: archive_fills.csv
+missing_manifest PASS exit=1
+STOP archive isolation: [Errno 2] No such file or directory: '<fixture>/missing.txt'
+late_reference_with_new_manifest_sha PASS exit=1
+STOP archive isolation: invalid prefix calendar bounds or order
+FAILURES=0
+isolate_archive_prefix_sha256=223c9d1c0413af1f46564388c36d49527d21616609d950a5fe40c71e47ab3cd7
+PASS output mutation between validation and copy: prefix output snapshot SHA mismatch: expected_cost.csv
+PASS reference mutation between validation and copy: prefix reference SHA mismatch: expected_cost.csv
+PASS trusted prefix reference and output SHA
+PASS archive isolation full_archive=DENIED full_result=DENIED full_workspace=DENIED
+PASS independent archive prefix 30/30
+H=11 B=8 M=11
+PASS sandbox write to runtime denied
+research/hq_reviews/r22/results/terra_a/run.py: OK
+research/hq_reviews/r22/results/terra_a/verify_manifest.py: OK
+research/hq_reviews/r22/results/terra_a/verify_outputs.py: OK
+research/hq_reviews/r22/results/terra_a/packets.py: OK
+research/hq_reviews/r22/results/terra_a/r21_core.py: OK
+research/hq_reviews/r22/results/terra_a/isolate_prefix.py: OK
+research/hq_reviews/r22/results/terra_a/independent_money.py: OK
+research/hq_reviews/r22/results/terra_a/overlap.py: OK
+research/hq_reviews/r22/results/terra_a/synthetic_tests.py: OK
+research/hq_reviews/r22/results/terra_a/synthetic_tests.log: OK
+research/hq_reviews/r22/results/terra_a/isolation_test.py: OK
+research/hq_reviews/r22/results/terra_a/isolation_test.log: OK
+research/hq_reviews/r22/results/terra_a/prepared_kit.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/fills.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/expected_cost.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/packet_diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/summary.json: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/fills.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/expected_cost.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/packet_diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/summary.json: OK
+research/hq_reviews/r22/results/terra_a/CANDIDATE.md: OK
+research/hq_reviews/r22/results/terra_a/COMPARE_V0.md: OK
+research/hq_reviews/r22/results/terra_a/FIRST_RESULT.md: OK
+research/hq_reviews/r22/results/terra_a/FIX_V1.md: OK
+research/hq_reviews/r22/results/terra_a/FIX_V2.md: OK
+research/hq_reviews/r22/results/terra_a/ISOLATION_REVIEW.md: OK
+research/hq_reviews/r22/results/terra_a/PROTOCOL.md: OK
+research/hq_reviews/r22/results/terra_a/REVIEW_V0.md: OK
+research/hq_reviews/r22/results/terra_a/archive_calendar_test.log: OK
+research/hq_reviews/r22/results/terra_a/archive_calendar_test.py: OK
+research/hq_reviews/r22/results/terra_a/archive_calendar_v0.log: OK
+research/hq_reviews/r22/results/terra_a/archive_comparison.log: OK
+research/hq_reviews/r22/results/terra_a/archive_isolation_test.log: OK
+research/hq_reviews/r22/results/terra_a/archive_isolation_test.py: OK
+research/hq_reviews/r22/results/terra_a/archive_isolation_v0_test.log: OK
+research/hq_reviews/r22/results/terra_a/archive_isolation_v0_test.py: OK
+research/hq_reviews/r22/results/terra_a/archive_isolation_v1_test.log: OK
+research/hq_reviews/r22/results/terra_a/archive_snapshot_tests.log: OK
+research/hq_reviews/r22/results/terra_a/archive_snapshot_tests.py: OK
+research/hq_reviews/r22/results/terra_a/archive_snapshot_v2.log: OK
+research/hq_reviews/r22/results/terra_a/compare_archive.py: OK
+research/hq_reviews/r22/results/terra_a/comparison_summary.json: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/expected_cost.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/fills.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/packet_diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/full/summary.json: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/expected_cost.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/fills.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/packet_diagnostics.csv: OK
+research/hq_reviews/r22/results/terra_a/first_answer/prefix/summary.json: OK
+research/hq_reviews/r22/results/terra_a/frozen_sha256.txt: OK
+research/hq_reviews/r22/results/terra_a/full_check.log: OK
+research/hq_reviews/r22/results/terra_a/full_comparison.csv: OK
+research/hq_reviews/r22/results/terra_a/full_manifest.log: OK
+research/hq_reviews/r22/results/terra_a/full_run.log: OK
+research/hq_reviews/r22/results/terra_a/independent_archive.py: OK
+research/hq_reviews/r22/results/terra_a/independent_archive_overlap.log: OK
+research/hq_reviews/r22/results/terra_a/independent_archive_v0.log: OK
+research/hq_reviews/r22/results/terra_a/independent_archive_v0.py: OK
+research/hq_reviews/r22/results/terra_a/independent_full.log: OK
+research/hq_reviews/r22/results/terra_a/independent_full_archive.log: OK
+research/hq_reviews/r22/results/terra_a/independent_full_packets.log: OK
+research/hq_reviews/r22/results/terra_a/independent_money.py: OK
+research/hq_reviews/r22/results/terra_a/independent_overlap.log: OK
+research/hq_reviews/r22/results/terra_a/independent_packets.py: OK
+research/hq_reviews/r22/results/terra_a/independent_packets_overlap.log: OK
+research/hq_reviews/r22/results/terra_a/independent_prefix_archive.log: OK
+research/hq_reviews/r22/results/terra_a/independent_prefix_packets.log: OK
+research/hq_reviews/r22/results/terra_a/isolate_archive_prefix.py: OK
+research/hq_reviews/r22/results/terra_a/isolate_archive_v0.py: OK
+research/hq_reviews/r22/results/terra_a/isolate_archive_v1.py: OK
+research/hq_reviews/r22/results/terra_a/isolate_archive_v2.py: OK
+research/hq_reviews/r22/results/terra_a/isolate_math.py: OK
+research/hq_reviews/r22/results/terra_a/isolate_prefix.py: OK
+research/hq_reviews/r22/results/terra_a/isolate_v0.py: OK
+research/hq_reviews/r22/results/terra_a/isolation_test.log: OK
+research/hq_reviews/r22/results/terra_a/isolation_test.py: OK
+research/hq_reviews/r22/results/terra_a/isolation_v0_test.log: OK
+research/hq_reviews/r22/results/terra_a/isolation_v0_test.py: OK
+research/hq_reviews/r22/results/terra_a/overlap.log: OK
+research/hq_reviews/r22/results/terra_a/overlap.py: OK
+research/hq_reviews/r22/results/terra_a/packets.py: OK
+research/hq_reviews/r22/results/terra_a/prefix_comparison.csv: OK
+research/hq_reviews/r22/results/terra_a/prefix_isolation.log: OK
+research/hq_reviews/r22/results/terra_a/prefix_manifest.log: OK
+research/hq_reviews/r22/results/terra_a/prefix_reference_prepare.log: OK
+research/hq_reviews/r22/results/terra_a/prefix_reference_sha256.txt: OK
+research/hq_reviews/r22/results/terra_a/prepare.log: OK
+research/hq_reviews/r22/results/terra_a/prepared_kit.csv: OK
+research/hq_reviews/r22/results/terra_a/r21_core.py: OK
+research/hq_reviews/r22/results/terra_a/reference_sha.log: OK
+research/hq_reviews/r22/results/terra_a/run.py: OK
+research/hq_reviews/r22/results/terra_a/sources.log: OK
+research/hq_reviews/r22/results/terra_a/synthetic_tests.log: OK
+research/hq_reviews/r22/results/terra_a/synthetic_tests.py: OK
+research/hq_reviews/r22/results/terra_a/synthetic_v0.log: OK
+research/hq_reviews/r22/results/terra_a/synthetic_v0_extended.log: OK
+research/hq_reviews/r22/results/terra_a/synthetic_v0_extended_tests.py: OK
+research/hq_reviews/r22/results/terra_a/synthetic_v0_tests.py: OK
+research/hq_reviews/r22/results/terra_a/verify_manifest.py: OK
+research/hq_reviews/r22/results/terra_a/verify_outputs.py: OK
+research/hq_reviews/r22/results/terra_a/verify_reference.py: OK
+clean_tree=PASS

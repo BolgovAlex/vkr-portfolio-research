@@ -73,3 +73,4 @@ shasum -a 256 -c "$r22_dir/SHA256SUMS.txt"
 - [Независимая математика пакетов](independent_packets.py), [денежная проверка](independent_money.py), [независимая архивная проверка](independent_archive.py)
 - [Синтетические проверки](synthetic_tests.log), [изоляция prefix](ISOLATION_REVIEW.md), [история замечаний](REVIEW_V0.md), [итоговое ревью](REVIEW.md)
 - [Изолированная архивная сверка prefix](independent_prefix_archive.log), [проверка ее границ](archive_isolation_test.log), [проверка снимка](archive_snapshot_tests.log)
+- [Повтор из чистой копии GitHub](clean_reproduction.log)
