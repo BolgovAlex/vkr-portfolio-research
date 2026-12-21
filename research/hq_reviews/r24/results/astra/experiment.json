@@ -1,0 +1,140 @@
+{
+  "run_id": "R24-US-Astra-01",
+  "status": "PASS",
+  "question_id": "R24/Astra",
+  "reason_for_run": "Может ли неизвестная общая глубина изменить знак разности доходностей от сигнала до первого закрытия",
+  "stage": "development",
+  "protocol_id": "23fc6be753a973b3886d92794d12f49ae310ba8f",
+  "code_version_or_hash": "5c88b80b15556830910045f8184871e9c3ba826a",
+  "input_hashes": {
+    "research/hq_reviews/r24/prepare.py": "8fbb3e457de92acbcd28201cafa0825da83c4ce54dd9395670e96011c21301fd",
+    "research/hq_reviews/r24/PLAN.md": "d9aafab17f5df63419b9bf3d6eaa8c2ada66ed0b3533b780cb43d1fa70a59ca9",
+    "research/hq_reviews/r24/HQ_REVIEW_R24.md": "c9b255a8b5c88da3cfad7035eb9169cec1662fb048439656ff7dad351463163c",
+    "research/hq_reviews/r24/inputs/accounts.csv": "75a4b23f6b5855239a040901f30b4b9375857101399547d6e89f3f48b5da96ec",
+    "research/hq_reviews/r24/inputs/kit.csv": "0306f01a57011bef0c5111a5a321121431305c6810d5bae391127f30a6188d2a",
+    "research/hq_reviews/r24/inputs/orders.csv": "a03c81e7188d793efb3776de9d7b642c8e33b90eb20cb8790128e3942f0fe300",
+    "research/hq_reviews/r24/inputs/positions.csv": "19f5b97e278e61c8ba7f5e4df02ea2f39852331da81f131c0da0aefc611b3740",
+    "research/hq_reviews/r24/inputs/sources.csv": "85b2fde10a9f0c12be819ed20062076fcfe980873d72b3fd97712a8ae128d7ce",
+    "research/hq_reviews/r20/prefix/archive_orders.csv": "adbc807c624d0ec8b1f82e09156c3c197a8bb997bcd2adcb5afc1e7f8d06c287",
+    "research/hq_reviews/r22/results/terra_a/first_answer/full/fills.csv": "b3585babdacf788d3a7da9d0e3e908ad49e52b6c0df63e94d107c9c713c8ca48",
+    "research/hq_reviews/r22/results/terra_a/first_answer/full/expected_cost.csv": "c156b123eb5c5263a6d9ca814d8fabdf39022052cc789f6630641e0dd0de03f3",
+    "research/hq_reviews/r22/results/sol_2/output/full/holdings.csv": "7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6",
+    "research/hq_reviews/r22/results/sol_2/output/full/state.csv": "aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f",
+    "research/hq_reviews/r23/cash.csv": "469ebebff8a4cde483819c828c9afe5de4aec57a3cf3ef69d405f7a6a19f6df3",
+    "research/hq_reviews/r22/results/sol_2/output/full/expected_daily.csv": "41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694",
+    "research/hq_reviews/r21/market/2019-12-31/closes.csv": "1f5ac788282222eb242bf5db186d0681603c472b4ff810a023096ae3a5c070ed",
+    "research/hq_reviews/r21/market/2020-01-31/closes.csv": "794dbb43c0172ff21061ab397cb2290b68eafdd01ad4b806c7dfed729c73f9fd"
+  },
+  "data_period": [
+    [
+      "2019-12-31",
+      "2020-01-02"
+    ],
+    [
+      "2020-01-31",
+      "2020-02-03"
+    ]
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "5a955206ba601a0da34e2921781e3841cddefc82",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.5",
+    "arithmetic": "Fraction",
+    "pairs": [
+      "B-H",
+      "H-M",
+      "B-M"
+    ],
+    "radius_bp": [
+      "0",
+      "1",
+      "10",
+      "100",
+      "LIMIT"
+    ],
+    "modes": [
+      "FULL_CAP",
+      "FREE_CAP"
+    ],
+    "fee": "3/10000",
+    "series": [
+      "common",
+      "independent"
+    ],
+    "ties": "min K, min t",
+    "carry": false,
+    "fit": false,
+    "optimizer_runs": 0,
+    "primary_runs": 1,
+    "command": "python3 -I -B \"$p/results/astra/run.py\" \"$p/inputs\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-21T10:28:07Z",
+  "ended_at": "2026-12-21T10:28:08Z",
+  "outputs": [
+    "accounts.csv",
+    "bounds.csv",
+    "control_accounts.csv",
+    "controls.csv",
+    "thresholds.csv",
+    "witness_fills.csv",
+    "witnesses.csv",
+    "zero.csv",
+    "result.json",
+    "checks/first.log"
+  ],
+  "metrics": {
+    "rows": {
+      "accounts": 360,
+      "bounds": 60,
+      "control_accounts": 60,
+      "controls": 670,
+      "thresholds": 24,
+      "witness_fills": 5760,
+      "witnesses": 1920,
+      "zero": 486
+    },
+    "edges": 120,
+    "narrower": 54,
+    "zero_attained": 33,
+    "common": {
+      "contains_zero": 33,
+      "opposite": 33,
+      "strict": 27,
+      "touch": 0
+    },
+    "independent": {
+      "contains_zero": 40,
+      "opposite": 40,
+      "strict": 20,
+      "touch": 0
+    }
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "independent_reviewer / r24_review",
+    "checks": [
+      "prefix sums",
+      "NAV by share",
+      "zero witnesses",
+      "thresholds",
+      "mutations",
+      "input isolation"
+    ],
+    "evidence": [
+      "REVIEW.md",
+      "checks/audit_cash.json",
+      "checks/audit_math.json",
+      "checks/cash_mutations.json",
+      "checks/math_mutations.json",
+      "checks/prefixes.json",
+      "checks/review.json",
+      "checks/verification.log"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
