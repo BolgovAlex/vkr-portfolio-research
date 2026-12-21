@@ -10,6 +10,8 @@
 - [США, приемка R20 и проверка CPython](research/hq_reviews/r21/README.md)
 - [США, приемка R21 и четыре изменения в заявках](research/hq_reviews/r22/README.md)
 - [США, общее задание R22 для пяти чатов](research/hq_reviews/r22/HQ_REVIEW_R22.md)
+- [США, приемка R22 на шести сохраненных состояниях](research/hq_reviews/r23/README.md)
+- [США, R23 для пяти чатов - проскальзывание в стакане Nasdaq](research/hq_reviews/r23/HQ_REVIEW_R23.md)
 - [Московская биржа](ROADMAP.md#moex) - пилот RU1 сохранен, RU2-RU6 отложены до приемки США
 - [Карта артефактов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md)
 - [Допуск исследовательских данных](research/acceptance_criteria.md#research-data) - правило выбора цены и проверка чувствительности

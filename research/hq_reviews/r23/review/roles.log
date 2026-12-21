@@ -1,0 +1,69 @@
+Выписка из журналов отдельных чистых копий R22, 21.12.2026
+Первая проверка ролей. Новых торговых путей нет
+
+terra_a
+89a9a2abebf364375f1f4c259aa4558c075e015e
+31bf69b79a4c246b670073e3f1c3d957761819fc
+Python 3.9.6
+PASS terra_a 14 files
+PASS prefix isolation full_read=DENIED repo_read=DENIED
+ALL SYNTHETIC TESTS: PASS
+PASS independent archive full 67/67
+PASS independent prefix/full 30/30
+terra_a PASS (identical)
+
+terra_b
+3234b52cee3276816396911996ecc13b6c4bc6ce
+b72b62a88a0faa92a5a3eace6c46261e1526a9b0
+Python 3.13.16
+PASS terra_b 11 files
+terra_b PASS (identical)
+
+sol_1
+19bcb20af3b783232ce75bd68f115ab7e0eb8099
+2a39c5beb7131fbbbbc20c6f77a4af0e8f5848a7
+Python 3.13.2
+PASS sol_1 8 files
+PASS M 2019-12-31 16 keys 4 certificates 4 searches
+PASS M 2019-12-31 16 keys 4 exact certificates, searches 0
+PASS M 2020-01-31 20 keys 4 certificates 4 searches
+PASS M 2020-01-31 20 keys 4 exact certificates, searches 0
+PASS M 2019-12-31 16 keys HOLD=0 CELL=16
+PASS M 2020-01-31 20 keys HOLD=4 CELL=16
+PASS M 2019-12-31 independent primal/dual KKT 4/4, holdings 16, exits 0, HOLD 0, CELL 16
+PASS M 2020-01-31 independent primal/dual KKT 4/4, holdings 20, exits 4, HOLD 4, CELL 16
+PASS M 2019-12-31 16 keys 4 exact certificates, searches 0
+PASS 4 isolated mutations, searches 0
+sol_1 PASS (identical)
+
+sol_2
+b9fe72df83fb109873bab26a81c4390ae40e9092
+11accf1c61e1f7e201a017d2fbcf2f863d5dbe1d
+Python 3.13.16
+fatal: bad object c2643fa66bf20102c2f48ac7d2e881f3252ba2bf:research/hq_reviews/r22/outputs.csv
+STOP offline, added research/hq_reviews/r22/outputs.csv to sparse checkout, retry Sol 2 only
+PASS sol_2 18 files
+PASS R22 Sol 2 daily=66 state=6 holdings=106 signal_rights=9 open_rights=9 checks=6
+PASS R22 Sol 2 daily=69 state=6 holdings=106 signal_rights=9 open_rights=6 checks=12
+PASS independent prefix 66 6 106 9 9 3
+PASS independent full 69 6 106 9 6 6
+PASS повтор full/state.csv aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f
+
+astra
+dda9e678712db54f91b9a4afc5e3faaf6572f187
+c1fc40667afb91b3026c10522c156f9a3c0be4c0
+Python 3.13.5
+PASS astra 16 files
+PASS H_2019-12-31
+PASS B_2019-12-31
+PASS H_2020-01-31
+PASS B_2020-01-31
+PASS Astra R22
+astra PASS (identical)
+
+Повтор proofs, исторические поиски отключены
+terra_a PASS (proofs)
+terra_b PASS (proofs)
+sol_1 PASS (proofs)
+sol_2 PASS (proofs)
+astra PASS (proofs)
