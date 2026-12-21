@@ -141,9 +141,7 @@ class Catalog:
         self.fixed[model,signal,False] = encode(lock)
         return Packet(model, signal, encode(lock), {"forecast.json":raw}, matrix_files)
 
-    def nominal(self, packet):
-        """Собственные остатки до 31.01 включительно, без результата следующего закрытия"""
-        m, t = packet.model, packet.signal
+    def _short_pins(self, m, t):
         require(t in SHORT, "no nominal inventory", "UNKNOWN")
         label = f"{m}_{t}"
         events = [json.loads(s) for s in self.read(PILOT/"journal.jsonl").splitlines()]
@@ -158,6 +156,12 @@ class Catalog:
         require(ref["status"] == "PASS" and ref["forecast_sha256"] == pins["forecast.json"]
                 and ref["own_state_sha256"] == pins["state.csv"]
                 and ref["own_holdings_sha256"] == pins["holdings.csv"], label+" own inputs")
+        return pins
+
+    def nominal(self, packet):
+        """Собственные остатки до 31.01 включительно, без результата следующего закрытия"""
+        m, t = packet.model, packet.signal
+        pins = self._short_pins(m,t)
         def own(name):
             return [r for r in self.csv(PILOT/"prefix"/name) if (r["model"],r["signal"]) == (m,t)]
         marks = [r for r in self.csv(R25/"results/sol_1/output/marks.csv") if r["signal"] == t]
@@ -180,10 +184,8 @@ class Catalog:
         require(set(pins) == set(files) | {"forecast.json"} and
                 pins["forecast.json"] == lock["hashes"]["forecast.json"], "fixed forecast")
         if t in SHORT:
-            ref = unique((r for r in self.csv(ASTRA/"balances.csv") if (r["model"],r["signal"]) == (m,t)), m+t)
-            require(pins["state.csv"] == ref["own_state_sha256"] and
-                    pins["holdings.csv"] == ref["own_holdings_sha256"], "nominal state replaced")
-        if t not in SHORT:
+            require(pins == self._short_pins(m,t), "nominal state replaced")
+        else:
             # После короткого примера обязателен общий формат R21 с датой следующей сессии
             marks = csv.DictReader(io.StringIO(files["marks.csv"].decode()),strict=True)
             require(marks.fieldnames == MARKS, "marks header")
