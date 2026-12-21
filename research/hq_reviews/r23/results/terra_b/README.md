@@ -91,4 +91,4 @@ R23_PYTHON=python3 sh research/hq_reviews/r23/results/terra_b/replay_clean.sh П
 - `experiment.json`, `preparation_checks.json` - журнал по шаблону и проверка входов
 - `synthetic_*`, `INDEPENDENT_ARITHMETIC.md` - тесты, история четырех попыток и независимая арифметика на искусственных данных
 - `REVIEW.md`, `independent_review.py`, `independent_review.json`, `prior_snapshot_finding.json` - независимое ревью и первоначальное замечание
-- `replay_clean.sh` - проверка полного опубликованного комплекта из чистой копии
+- `replay_clean.sh`, `CLEAN_REPLAY.md` - команда и журнал проверки опубликованного комплекта из чистой копии
