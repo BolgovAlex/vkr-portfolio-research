@@ -139,7 +139,10 @@ def archives(root, availability, marks, issues):
             for signal in EARLY:
                 folder = decision_path(signal)
                 if all(available(availability, folder / name) for name in ("targets.csv", "certificates.json")):
-                    result = checked(lambda: check_hold(root, signal, saved_m, states), issues, folder, signal, "M")
+                    keys = by_date.get(signal)
+                    active = {sid for sid, row in keys.items() if row["active"] == "1"} if keys else None
+                    result = checked(lambda: check_hold(root, signal, saved_m, states, active),
+                                     issues, folder, signal, "M")
                     if result is not None:
                         matched, differences = result
                         holds.extend(matched)

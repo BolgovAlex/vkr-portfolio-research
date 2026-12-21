@@ -11,7 +11,7 @@ import unittest
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from archive import CASES, compare_mark, hold_quantity
+from archive import CASES, check_case_roster, compare_mark, hold_quantity
 from marks import MARK_SOURCE, Failure, Window, check_order, mark_rows, parquet_rows, track_membership, validated_price
 from run import verify_inputs
 
@@ -164,6 +164,20 @@ class ArchiveTests(unittest.TestCase):
             hold_quantity(rows, forged, nav)
         with self.assertRaisesRegex(Failure, "исходной доли"):
             hold_quantity({**rows, "mark_usd": "54.73"}, panel, nav)
+
+    def test_certificate_labels_cover_active_and_positions_also_cover_exits(self):
+        labels = {f"active{i}": "zero" for i in range(16)}
+        active = set(labels)
+        exits = {f"old{i}" for i in range(4)}
+        positions = {sid: {"face_label": "zero"} for sid in active}
+        positions.update({sid: {"classification": "exit", "weight": "0"} for sid in exits})
+        case = {"labels": labels, "proof": {"positions": positions}}
+        check_case_roster(case, active | exits, active)
+        with self.assertRaisesRegex(Failure, "активных меток"):
+            check_case_roster(case, active | exits, set(sorted(active)[1:]) | {"old0"})
+        positions["old0"]["weight"] = "1/100"
+        with self.assertRaisesRegex(Failure, "выйти в ноль"):
+            check_case_roster(case, active | exits, active)
 
     def test_input_hash_failure_preserves_other_sources(self):
         with TemporaryDirectory() as directory:

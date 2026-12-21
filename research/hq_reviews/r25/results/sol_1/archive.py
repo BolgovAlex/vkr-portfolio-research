@@ -107,7 +107,20 @@ def hold_quantity(rows, panel, nav):
     return qty
 
 
-def check_hold(root, signal, saved, states):
+def check_case_roster(case, ids, active):
+    labels = case["labels"]
+    positions = case["proof"]["positions"]
+    require(len(labels) == 16 and positions.keys() == ids and labels.keys() <= ids,
+            "состав меток и позиций сертификата отличается от пакета")
+    require(active is None or labels.keys() == active, "состав активных меток отличается от сетки")
+    exits = ids - labels.keys()
+    require(all(positions[sid]["face_label"] == label for sid, label in labels.items()),
+            "метка грани расходится с позицией")
+    require(all(positions[sid]["classification"] == "exit" and Fraction(positions[sid]["weight"]) == 0
+                for sid in exits), "неактивная позиция должна выйти в ноль")
+
+
+def check_hold(root, signal, saved, states, active):
     folder = decision_path(signal)
     controls = index(read_csv(root / folder / "targets.csv"), *PILOT_KEY)
     rows = {key: row for key, row in saved.items() if key[:2] == ("M", signal)}
@@ -122,8 +135,10 @@ def check_hold(root, signal, saved, states):
         proof = case["proof"]
         require(proof.get("status") == "CERTIFIED" and not proof.get("errors"),
                 f"{name}: нет принятого строгого сертификата", "UNKNOWN")
-        require(set(case["labels"]) == set(proof["positions"]) == ids and len(case["labels"]) == len(ids),
-                f"{name}: выпуск в сертификате не совпадает с пакетом")
+        try:
+            check_case_roster(case, ids, active)
+        except Failure as err:
+            raise Failure(f"{name}: {err}") from err
     nav = Fraction(states["M", signal]["nav_usd"])
     require(nav > 0, "неположительный NAV на сигнале")
     holds, issues = [], []
