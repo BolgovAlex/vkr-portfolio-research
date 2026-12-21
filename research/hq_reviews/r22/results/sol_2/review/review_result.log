@@ -1,0 +1,56 @@
+PASS HTTPS GitHub exact code 9751ee5cc2aeab06344972a2c5c344566f6749d5
+PASS HTTPS GitHub exact first output ac4665ca906059f7f71e5b422b5f21000c9ec70c
+PASS CPython 3.13.16, no Git alternates, network and original worktrees denied during replay
+PASS sol_2 18 files
+PASS R22 Sol 2 daily=66 state=6 holdings=106 signal_rights=9 open_rights=9 checks=6
+PASS R22 Sol 2 daily=69 state=6 holdings=106 signal_rights=9 open_rights=6 checks=12
+PASS independent prefix 66 6 106 9 9 3
+PASS independent full 69 6 106 9 6 6
+PASS prefix 66 / 69 full, 6 states, 106 positions, 9 signal rights, closing rights 9 to 6
+PASS independent packet ('B', '2019-12-31', '2020-01-02') {'settled_at_signal_usd': '100000', 'reserve_usd': '83705974261/1000000', 'available_before_trades_usd': '100000', 'buy_spent_usd': '39718181881/500000', 'sale_pending_usd': '0'}
+PASS independent packet ('B', '2020-01-31', '2020-02-03') {'settled_at_signal_usd': '10292058119/500000', 'reserve_usd': '160738207/8000', 'available_before_trades_usd': '10292058119/500000', 'buy_spent_usd': '18869289089/1000000', 'sale_pending_usd': '52188108869/1000000'}
+PASS independent packet ('H', '2019-12-31', '2020-01-02') {'settled_at_signal_usd': '100000', 'reserve_usd': '8313183207/100000', 'available_before_trades_usd': '100000', 'buy_spent_usd': '78778836563/1000000', 'sale_pending_usd': '0'}
+PASS independent packet ('H', '2020-01-31', '2020-02-03') {'settled_at_signal_usd': '21241643437/1000000', 'reserve_usd': '20879091849/1000000', 'available_before_trades_usd': '21241643437/1000000', 'buy_spent_usd': '19933248181/1000000', 'sale_pending_usd': '39307834111/1000000'}
+PASS independent packet ('M', '2019-12-31', '2020-01-02') {'settled_at_signal_usd': '100000', 'reserve_usd': '41560954547/500000', 'available_before_trades_usd': '100000', 'buy_spent_usd': '15757535843/200000', 'sale_pending_usd': '0'}
+PASS independent packet ('M', '2020-01-31', '2020-02-03') {'settled_at_signal_usd': '4246560157/200000', 'reserve_usd': '519585829/25000', 'available_before_trades_usd': '4246560157/200000', 'buy_spent_usd': '19829837167/1000000', 'sale_pending_usd': '7816164447/200000'}
+PASS all nine CSV in reverse row order
+PASS reject whole_package UNKNOWN missing_packet
+PASS reject coordinated_pair_loss UNKNOWN missing_dependent_key
+PASS reject duplicate_late_fill STOP duplicate_key
+PASS reject late_fill_bad_key STOP unexpected_dependent_key
+PASS reject wrong_fill_same_key STOP conditional_fill_mismatch
+PASS reject micro_commission STOP commission_mismatch
+PASS reject exit_price_book_scope UNKNOWN missing_value
+PASS unknown inactive exit price does not stop independent B
+PASS isolated prefix reads exactly nine approved CSV and no control/full inputs
+PASS independent reserve STOP before payment 50
+PASS independent reserve STOP before payment 105.031499
+PASS independent exact reserve and payment timing 2020-02-02
+PASS independent exact reserve and payment timing 2020-02-03
+PASS independent execution cash excludes same-session sale even at one microdollar shortage
+Ran 17 tests in 1.063s
+OK
+STOP ожидаемой подмены только позднего исхода {"status": "STOP", "diagnostics": [{"status": "STOP", "source": "fills.csv", "key": {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.209115104"}, "reason": "conditional_fill_mismatch", "phase": "execution", "model": "H", "affected_date": "2020-02-03"}], "rows_retained": {"daily": 68, "states": 6, "holdings": 106, "signal_rights": 9, "ending_rights": 4, "checks": 11}}
+PASS R21 prefix/expected_daily.csv 66
+PASS R21 prefix/state.csv 6
+PASS R21 prefix/holdings.csv 106
+PASS R21 prefix/planned_open_rights.csv 9
+PASS prefix/open_rights.csv 9
+PASS R21 full/expected_daily.csv 69
+PASS R21 full/state.csv 6
+PASS R21 full/holdings.csv 106
+PASS R21 full/planned_open_rights.csv 9
+PASS full/open_rights.csv 6
+PASS 66 ранних оценок, шесть состояний и состав на обоих сигналах; 9 → 6 прав через 3 перевода
+PASS повтор prefix/expected_daily.csv 4371f09a5f89999a5727f3d19c2419a6da94304d215d0f47f1a58a2b20f6aef5
+PASS повтор prefix/holdings.csv 7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6
+PASS повтор prefix/open_rights.csv dd487a3adcb2128716094e36cf60cecb7fbb80c217ad7bf2a635780c06775f64
+PASS повтор prefix/packet_checks.csv 7c4769e61817dcb67ba86ef624613b136dc3ae7b7c55dd5d48ee8216bbef6392
+PASS повтор prefix/planned_open_rights.csv aa61370f0649d5d818fd51bc9c6a48e048d0b60360df2e8ceafa027fe90fe694
+PASS повтор prefix/state.csv aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f
+PASS повтор full/expected_daily.csv 41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694
+PASS повтор full/holdings.csv 7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6
+PASS повтор full/open_rights.csv 0be6184bd5c1682fc8303c8c715ec942082b6d5138987548617dafcaf510ca1d
+PASS повтор full/packet_checks.csv fc4408d15a805c62db6cd07319aeba02a2e035afc178b6c5a82fac2f9d37fdb0
+PASS повтор full/planned_open_rights.csv aa61370f0649d5d818fd51bc9c6a48e048d0b60360df2e8ceafa027fe90fe694
+PASS повтор full/state.csv aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f

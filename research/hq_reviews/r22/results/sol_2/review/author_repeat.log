@@ -1,0 +1,26 @@
+Reviewed first output ac4665ca906059f7f71e5b422b5f21000c9ec70c
+STOP ожидаемой подмены только позднего исхода {"status": "STOP", "diagnostics": [{"status": "STOP", "source": "fills.csv", "key": {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03", "security_id": "CUSIP.209115104"}, "reason": "conditional_fill_mismatch", "phase": "execution", "model": "H", "affected_date": "2020-02-03"}], "rows_retained": {"daily": 68, "states": 6, "holdings": 106, "signal_rights": 9, "ending_rights": 4, "checks": 11}}
+{"candidate_commit": "ac4665ca906059f7f71e5b422b5f21000c9ec70c", "python": "3.13.16", "prepare": {"code": 0, "stdout": "PASS sol_2 18 files", "stderr": ""}, "removed_from_prefix": {"calendar.csv": 1, "packets.csv": 3, "orders.csv": 37, "fills.csv": 37, "expected_cost.csv": 37, "events.csv": 3, "closes.csv": 22}, "prefix": {"code": 0, "stdout": "PASS R22 Sol 2 daily=66 state=6 holdings=106 signal_rights=9 open_rights=9 checks=6\nISOLATED_READS calendar.csv,closes.csv,events.csv,expected_cost.csv,fills.csv,marks.csv,orders.csv,packets.csv,planned_dates.csv", "stderr": ""}, "full": {"code": 0, "stdout": "PASS R22 Sol 2 daily=69 state=6 holdings=106 signal_rights=9 open_rights=6 checks=12", "stderr": ""}}
+PASS R21 prefix/expected_daily.csv 66
+PASS R21 prefix/state.csv 6
+PASS R21 prefix/holdings.csv 106
+PASS R21 prefix/planned_open_rights.csv 9
+PASS prefix/open_rights.csv 9
+PASS R21 full/expected_daily.csv 69
+PASS R21 full/state.csv 6
+PASS R21 full/holdings.csv 106
+PASS R21 full/planned_open_rights.csv 9
+PASS full/open_rights.csv 6
+PASS 66 ранних оценок, шесть состояний и состав на обоих сигналах; 9 → 6 прав через 3 перевода
+PASS повтор prefix/expected_daily.csv 4371f09a5f89999a5727f3d19c2419a6da94304d215d0f47f1a58a2b20f6aef5
+PASS повтор prefix/holdings.csv 7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6
+PASS повтор prefix/open_rights.csv dd487a3adcb2128716094e36cf60cecb7fbb80c217ad7bf2a635780c06775f64
+PASS повтор prefix/packet_checks.csv 7c4769e61817dcb67ba86ef624613b136dc3ae7b7c55dd5d48ee8216bbef6392
+PASS повтор prefix/planned_open_rights.csv aa61370f0649d5d818fd51bc9c6a48e048d0b60360df2e8ceafa027fe90fe694
+PASS повтор prefix/state.csv aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f
+PASS повтор full/expected_daily.csv 41a4588e91acaf65735a1b6eac77194119e06106b32baf7491b8af889d66c694
+PASS повтор full/holdings.csv 7da5331bfb49d11da0161228c7daf40e5f45b80a3c069bef5699244e0da849f6
+PASS повтор full/open_rights.csv 0be6184bd5c1682fc8303c8c715ec942082b6d5138987548617dafcaf510ca1d
+PASS повтор full/packet_checks.csv fc4408d15a805c62db6cd07319aeba02a2e035afc178b6c5a82fac2f9d37fdb0
+PASS повтор full/planned_open_rights.csv aa61370f0649d5d818fd51bc9c6a48e048d0b60360df2e8ceafa027fe90fe694
+PASS повтор full/state.csv aab3ec2a0e23a3673dde0c90af2cafff838d7ef7d74905f169e5e4f80372f61f
