@@ -1,0 +1,61 @@
+[
+  {
+    "case": "missing_file",
+    "code": 3,
+    "result": "{'status': 'UNKNOWN', 'key': ['H', '2020-01-31', 'proof.json'], 'reason': 'missing file'}"
+  },
+  {
+    "case": "missing_mode",
+    "code": 3,
+    "result": "{'status': 'UNKNOWN', 'key': ['H', '2020-01-31'], 'reason': 'missing proof or candidate'}"
+  },
+  {
+    "case": "matrix",
+    "code": 2,
+    "result": "{'status': 'STOP', 'key': ['H', '2020-01-31', 'separate', 'exact'], 'reason': 'matrix mismatch'}"
+  },
+  {
+    "case": "face",
+    "code": 2,
+    "result": "{'status': 'STOP', 'key': ['H', '2020-01-31', 'separate', 'exact', 'face'], 'reason': 'inconsistent candidate'}"
+  },
+  {
+    "case": "negative_lambda",
+    "code": 2,
+    "result": "{'status': 'STOP', 'key': ['H', '2020-01-31', 'separate', 'exact'], 'reason': 'certificate mismatch'}"
+  },
+  {
+    "case": "missing_marks",
+    "code": 3,
+    "result": "{'status': 'UNKNOWN', 'key': ['input', 'marks.csv'], 'reason': 'missing input'}"
+  },
+  {
+    "case": "rank_order",
+    "code": 2,
+    "result": "{'status': 'STOP', 'key': ['H', '2020-01-31', 'forecast.json'], 'reason': 'input SHA-256'}"
+  },
+  {
+    "case": "other_date",
+    "code": 2,
+    "result": "{'status': 'STOP', 'key': ['H', '2020-01-31', 'CUSIP.018802108'], 'reason': 'mark or session'}"
+  },
+  {
+    "case": "wrong_total",
+    "code": 2,
+    "result": "{'status': 'STOP', 'key': ['H', '2020-01-31'], 'reason': 'NAV identity'}"
+  },
+  {
+    "case": "different_returns_with_new_hash",
+    "code": 3,
+    "result": {
+      "key": [
+        "H",
+        "2020-01-31",
+        "separate",
+        "exact"
+      ],
+      "reason": "contraction not proved",
+      "status": "UNKNOWN"
+    }
+  }
+]
