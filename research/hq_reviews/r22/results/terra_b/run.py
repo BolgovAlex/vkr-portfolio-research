@@ -213,11 +213,19 @@ def packet_info(root, dates, issues):
                 for signal in SIGNALS if signal < dates[-1] for model in MODELS}
     try:
         registry = read_csv(root, 'packets.csv')
-        raw_orders = read_csv(root, 'orders.csv')
-        raw_fills = read_csv(root, 'fills.csv')
     except Problem as error:
         issues.append(error.detail)
         return expected, {}, {}, {k: UNKNOWN for k in expected}, set()
+    source_issues = {}
+    raw = {}
+    for name in ('orders.csv', 'fills.csv'):
+        try:
+            raw[name] = read_csv(root, name)
+        except Problem as error:
+            issues.append(error.detail)
+            source_issues[name] = error.detail['status']
+            raw[name] = []
+    raw_orders, raw_fills = raw['orders.csv'], raw['fills.csv']
 
     def valid_rows(rows):
         result = []
@@ -273,8 +281,8 @@ def packet_info(root, dates, issues):
         try:
             packets.verify([registry_map[group]], group_orders)
         except (ValueError, KeyError, TypeError) as error:
-            bad[group] = 'STOP'
-            issues.append(issue('STOP', dict(zip(packets.PACKAGE, group)), 'packet', str(error)))
+            bad[group] = source_issues.get('orders.csv', 'STOP')
+            issues.append(issue(bad[group], dict(zip(packets.PACKAGE, group)), 'packet', str(error)))
             continue
         try:
             packets.verify([registry_map[group]], group_orders, fills=group_fills)
