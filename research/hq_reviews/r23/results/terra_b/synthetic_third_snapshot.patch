@@ -1,0 +1,12 @@
+--- synthetic_third_test.py
++++ synthetic_test.py
+@@ -344,6 +344,9 @@
+         'bid_order': lambda x: x['bids'].reverse(),
+         'zero_size': lambda x: x['asks'][0].__setitem__(1, 0),
+         'locked': lambda x: x['bids'][0].__setitem__(0, x['asks'][0][0]),
++        'no_previous_with_row': lambda x: x.update(status='UNKNOWN', reason='NO_PREVIOUS', asks=[], bids=[]),
++        'stale_with_fresh_time': lambda x: x.update(status='UNKNOWN', reason='STALE', asks=[], bids=[]),
++        'unknown_with_levels': lambda x: x.update(status='UNKNOWN', reason='HALTED'),
+     }
+     for name, change in mutations.items():
+         snap = book(SIGNAL_NS)

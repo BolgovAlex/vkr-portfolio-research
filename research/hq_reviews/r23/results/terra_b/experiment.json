@@ -1,0 +1,113 @@
+{
+  "code_version_or_hash": {
+    "candidate_commit": "e38d2b9838ed12fb3ebf0d3168d1e24e5d8b18a8",
+    "sha256": "56a987f2e2ae3a4659c22c36a26ee4e2cead42b9ca62cc123861195f97ffeb9d"
+  },
+  "configuration": {
+    "cases": 2592,
+    "commission_bps": 3,
+    "delays_ms": [
+      0,
+      100,
+      1000
+    ],
+    "isolation": "-I -S -B",
+    "levels_per_side": 10,
+    "offset_bps": [
+      0,
+      10,
+      100
+    ],
+    "orders": 864,
+    "python": "3.13.16",
+    "signals": 36,
+    "sizes": [
+      100,
+      500,
+      2000,
+      10000
+    ],
+    "symbols": 3,
+    "timing_note": "exact start and end were not captured"
+  },
+  "data_period": "2012-06-21 NASDAQ AMZN INTC MSFT",
+  "ended_at": null,
+  "errors": [
+    {
+      "reason": "HALTED fixture lacked previous row",
+      "resolution": "fixture corrected, full suite PASS",
+      "stage": "synthetic_test_first_attempt",
+      "status": "FAIL"
+    },
+    {
+      "reason": "NO_PREVIOUS allowed a previous row",
+      "resolution": "fixed in e38d2b9 and rechecked",
+      "stage": "independent_review",
+      "status": "P3"
+    }
+  ],
+  "fit_label_cutoff": null,
+  "input_hashes": {
+    "AMZN.zip": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+    "AMZN/orders.csv": "a32324d87094f64f41d9dfc62603a3e3309d31a8d48a773187e2816f8cff3323",
+    "AMZN/snapshots.jsonl": "d5f4af6eba601552796333fec323b794c62fe68dd6d90cd736972bf3ed6ce936",
+    "INTC.zip": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6",
+    "INTC/orders.csv": "27fc72bc525142bf7553b46cb041699f421a9d5008d9c8191e017f3ba1ed41a6",
+    "INTC/snapshots.jsonl": "d0502bffb5128ff03c4b5964a3f19c8e5c814572866ac32a73284062f30694c7",
+    "MSFT.zip": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c",
+    "MSFT/orders.csv": "14adbc4178f3fe8cab14c001b6353b3b210ba84251435c0b1da31ff9eefdf531",
+    "MSFT/snapshots.jsonl": "e60d90e833665604690085307513fa4447e80032aea54d96337ba31d7144271b",
+    "kit.csv": "88576ce9691d83f194c545c77fa07a223f50172e2daa9a42eb438ffa25e8707b",
+    "sources.csv": "736e4b89dddeec96afb495249ab4679e5fc066aa35f31e0a871d6856f792dfe2"
+  },
+  "metrics": {
+    "FULL": 2025,
+    "PARTIAL": 288,
+    "REJECT": 28,
+    "UNKNOWN_DEPTH": 251,
+    "cases": 2592
+  },
+  "outputs": [
+    {
+      "file": "second_attempt/fills.csv",
+      "sha256": "f7bd55ab2595af1f2861e8ad20ea47e899bf5049c8a1be973c40d34ec303eb78"
+    },
+    {
+      "file": "second_attempt/costs.csv",
+      "sha256": "b04d8d550d3993e84b45237c1a031cdefad8d38350a99ab4a25f48389b781559"
+    },
+    {
+      "file": "second_attempt/summary.json",
+      "sha256": "40e6b8091c6100d7c639fe8fc93aad61f536d9aafc6113c46433202504243cb5"
+    }
+  ],
+  "protocol_id": "55da2dc",
+  "question_id": "R23-Terra-B-IOC-cost-decomposition",
+  "reason_for_run": "Разложить условные издержки фиксированной сетки IOC по видимому L2",
+  "review": {
+    "checks": [
+      "2592 keys and exact costs",
+      "20 synthetic cases",
+      "4 publication failures",
+      "one changed limit",
+      "one missing symbol"
+    ],
+    "evidence": [
+      "independent_review.py",
+      "independent_review.json"
+    ],
+    "reviewer": "independent_reviewer",
+    "unresolved": [
+      "real execution",
+      "depth beyond visible ten levels",
+      "application to R22 orders"
+    ]
+  },
+  "run_id": "R23-TERRA-B-NASDAQ-20120621",
+  "seed": null,
+  "stage": "development",
+  "started_at": null,
+  "status": "PASS_CONDITIONAL",
+  "student_decision": null,
+  "supersedes": "first_attempt candidate 4f3f3de"
+}

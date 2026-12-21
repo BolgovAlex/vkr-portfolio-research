@@ -1,0 +1,16 @@
+--- synthetic_first_test.py
++++ synthetic_test.py
+@@ -40,8 +40,11 @@
+ 
+ 
+ def unknown_book(bound, reason='NO_PREVIOUS'):
+-    return {'symbol': SYMBOL, 'bound_ns': bound, 'row': None, 'time_ps': None,
+-            'age_ps': None, 'asks': [], 'bids': [], 'status': 'UNKNOWN', 'reason': reason}
++    has_previous = reason != 'NO_PREVIOUS'
++    return {'symbol': SYMBOL, 'bound_ns': bound, 'row': 42 if has_previous else None,
++            'time_ps': bound * 1000 - 2_000_000_000 if has_previous else None,
++            'age_ps': 2_000_000_000 if has_previous else None, 'asks': [], 'bids': [],
++            'status': 'UNKNOWN', 'reason': reason}
+ 
+ 
+ def order(side, shares, limit, delay=0, label='SYN'):
