@@ -96,6 +96,15 @@ def carry(possible,active,mark,quote):
 def join(out):
     for pin in read(R/"inputs/kit.csv"):
         need(sha(R/"inputs"/pin["file"])==pin["sha256"],pin)
+    for pin in read(HERE/"inputs/kit.csv"):
+        need(sha(ROOT/pin["path"])==pin["sha256"],pin)
+    controls = ((A,"pilot_checks",64,"OK"),(A,"r21_checks",358,"OK"),
+                (B,"r21_check",5,"MATCH"),(B,"short_linkage",30,"MATCH"),
+                (L,"pilot_checks",69,"PASS"),(L,"pilot_state",6,"PASS"),
+                (K,"balances",6,"PASS"),(K,"checks",12,"PASS"))
+    for folder,name,total,status in controls:
+        rows = read(folder/(name+".csv"))
+        need(len(rows)==total and all(r["status"]==status for r in rows),folder,name)
     win = {r["signal"]:r for r in read(R/"inputs/windows.csv")}
     grid = index(read(R/"inputs/universe.csv"),PAIR)
     days = defaultdict(list)
@@ -112,7 +121,11 @@ def join(out):
     cover = index(read(B/"coverage.csv"),KEY,daily)
     reports = index(read(L/"coverage.csv"),PAIR,grid)
     links = index(read(L/"links.csv"),PAIR,[k for k in grid if win[k[0]]["end"]!=LAST])
-    index(read(B/"settlements.csv"),("sale_date",),[(d,) for dates in days.values() for d in dates])
+    settlements = index(read(B/"settlements.csv"),("sale_date",),[(d,) for dates in days.values() for d in dates])
+    need([d for (d,),r in sorted(settlements.items()) if r["settlement_t_plus_2"]=="UNKNOWN"]==
+         ["2020-12-29","2020-12-30"],"T+2")
+    need(settlements[("2020-10-07",)]["settlement_t_plus_2"]=="2020-10-09" and
+         settlements[("2020-10-08",)]["settlement_t_plus_2"]=="2020-10-13","T record boundary")
     possible,trace,gaps,monthly = set(),[],[],[]
     for s,w in sorted(win.items()):
         stats = Counter()
