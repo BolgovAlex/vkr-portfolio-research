@@ -46,6 +46,9 @@ if __name__ == "__main__":
     except Reject as err:
         print(err)
         sys.exit(err.code)
-    except (OSError, KeyError, TypeError, IndexError, ValueError, ArithmeticError) as err:
+    except (OSError, KeyError) as err:
+        print("UNKNOWN", sys.argv[1], type(err).__name__, err)
+        sys.exit(3)
+    except (TypeError, IndexError, ValueError, ArithmeticError) as err:
         print("STOP", sys.argv[1], type(err).__name__, err)
         sys.exit(2)
