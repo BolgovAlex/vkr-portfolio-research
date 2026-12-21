@@ -14,6 +14,9 @@
 - [США, R23 для пяти чатов - проскальзывание в стакане Nasdaq](research/hq_reviews/r23/HQ_REVIEW_R23.md)
 - [США, приемка R23 - 575 случаев дополнительного объема и 251 неизвестный итог](research/hq_reviews/r24/README.md)
 - [США, R24 для пяти чатов - общий ряд цен и сравнение H, B и M](research/hq_reviews/r24/HQ_REVIEW_R24.md)
+- [США, приемка R24 - как общий ряд цен сузил 54 из 60 интервалов](research/hq_reviews/r25/README.md)
+- [США, два решения из собственного счета и нулевая замена R25](research/hq_reviews/r25/SHORT.md)
+- [США, R25 для пяти чатов - проверить входы на 12 сигналов](research/hq_reviews/r25/HQ_REVIEW_R25.md)
 - [Московская биржа](ROADMAP.md#moex) - пилот RU1 сохранен, RU2-RU6 отложены до приемки США
 - [Карта артефактов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md)
 - [Допуск исследовательских данных](research/acceptance_criteria.md#research-data) - правило выбора цены и проверка чувствительности
