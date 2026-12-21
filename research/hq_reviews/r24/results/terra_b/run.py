@@ -380,7 +380,6 @@ def independent(internal):
                                    'lower_x_witness': cx['total_max_witness'], 'lower_y_witness': cy['total_min_witness'],
                                    'upper_x_witness': cx['total_min_witness'], 'upper_y_witness': cy['total_max_witness'],
                                    'scope': 'OUTER_INDEPENDENT_BOOKS'})
-    result.sort(key=lambda r: (r['signal'], r['pair'], r['radius'], r['mode']))
     require(len(result) == 60, {'file': 'independent.csv'}, 'independent row count')
     return result
 
