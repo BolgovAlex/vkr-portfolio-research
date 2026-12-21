@@ -105,7 +105,12 @@ def canonical(packets_rows):
 
 def fixture(root, full):
     groups, submissions, fills, market = fixture_rows(full)
-    pinned = rows(HERE / ('synthetic_packets_full.csv' if full else 'synthetic_packets_prefix.csv'))
+    filename = 'synthetic_packets_full.csv' if full else 'synthetic_packets_prefix.csv'
+    pin_path = HERE / filename
+    pinned = rows(pin_path)
+    manifest = json.loads((HERE / 'synthetic_commitments.json').read_text(encoding='utf-8'))[filename]
+    require(hashlib.sha256(pin_path.read_bytes()).hexdigest() == manifest['sha256'], 'повреждена закрепленная опись')
+    require(canonical(pinned) == manifest['canonical_sha256'], 'повреждена семантическая опись')
     require(pinned == packets.seal(groups, submissions), 'исходная опись не совпадает с заранее закрепленной')
     save(root / 'calendar.csv', ('date',), cal(full))
     save(root / 'packets.csv', PACK_FIELDS, pinned)
@@ -143,15 +148,15 @@ def result(root, expected='PASS'):
 
 def event_set(table):
     keys = ('model', 'date', 'security_id', 'type', 'origin')
+    require(len({tuple(row[x] for x in keys) for row in table}) == len(table), 'дубль ключа события')
     result = {tuple(row[x] for x in keys) + (Fraction(row['amount_usd']),) for row in table}
-    require(len(result) == len(table), 'дубль события')
     return result
 
 
 def open_set(table):
     keys = ('model', 'security_id', 'origin', 'scheduled_date')
+    require(len({tuple(row[x] for x in keys) for row in table}) == len(table), 'дубль ключа открытого права')
     result = {tuple(row[x] for x in keys) + (Fraction(row['amount_usd']),) for row in table}
-    require(len(result) == len(table), 'дубль открытого права')
     return result
 
 
@@ -338,8 +343,11 @@ def changed_registry_and_packet():
         changed = [r for r in submissions if not (r['model'] == 'H' and r['signal'] == FIRST and r['security_id'] == ZERO)]
         changed_seal = packets.seal(groups, changed)
         changed_fills = [r for r in fills if not (r['model'] == 'H' and r['signal'] == FIRST and r['security_id'] == ZERO)]
-        packets.verify(changed_seal, changed, fills=changed_fills)
-        require(canonical(changed_seal) != pin, 'внешняя фиксация не обнаружила замену описи')
+        save(inp / 'packets.csv', PACK_FIELDS, changed_seal)
+        save(inp / 'orders.csv', ORDER_FIELDS, changed)
+        save(inp / 'fills.csv', FILL_FIELDS, changed_fills)
+        packets.verify(rows(inp / 'packets.csv'), rows(inp / 'orders.csv'), fills=rows(inp / 'fills.csv'))
+        require(canonical(rows(inp / 'packets.csv')) != pin, 'внешняя фиксация не обнаружила замену описи')
     with_case(True, None, 'PASS', verify)
 
 
