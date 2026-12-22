@@ -20,6 +20,8 @@
 - [США, итоги R25 - 43 пропуска и три потенциально значимых события](research/hq_reviews/r26/README.md)
 - [США, R26 для пяти чатов - переход между месяцами](research/hq_reviews/r26/HQ_REVIEW_R26.md)
 - [США, итоги R26 - перенос счета и открытые права](research/hq_reviews/r27/README.md)
+- [США, R28 для пяти чатов - передача непустого счета и обработка спорных событий](research/hq_reviews/r28/HQ_REVIEW_R28.md)
+- [США, итоги R27 - 106 целей, 64 подачи и две причины остановки](research/hq_reviews/r28/README.md)
 - [США, R27 для пяти чатов - сборка модулей годового опыта](research/hq_reviews/r27/HQ_REVIEW_R27.md)
 - [Московская биржа](ROADMAP.md#moex) - пилот RU1 сохранен, RU2-RU6 отложены до приемки США
 - [Карта артефактов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md)
