@@ -47,7 +47,7 @@ PFE = ("2020-10-30", "2020-11-17", "CUSIP.717081103")
 
 
 def fixture(key=T, *, model="H", close="31.75", amount="0.13", neighbor=False,
-            broken_basis=False, base_ok=False, with_order=False):
+            broken_basis=False, base_ok=False, base_stop=False, with_order=False):
     module = quote.bridge(ROOT)
     cond = quote.conditional(ROOT)
     signal, day, security_id = key
@@ -69,6 +69,8 @@ def fixture(key=T, *, model="H", close="31.75", amount="0.13", neighbor=False,
         price.update(basis_failure="true", reason="CASH_FAILURE;BASIS_FAILURE")
     if base_ok:
         price.update(cash_failure="false", admissible="OK", admissible_close_usd=close, reason="")
+    if base_stop:
+        price.update(source_status="synthetic_inconsistent_source", admissible_close_usd=close)
     price_rows = [price]
     if neighbor:
         price_rows.append(dict(price, date=next_day, source_close_usd="21.25"))
@@ -109,13 +111,14 @@ def synthetic_cases():
     """Показать условные и отвергнутые варианты без реальных разрешений"""
     cases = []
 
-    def add(name, f, outcome, expected, value=""):
+    def add(name, f, outcome, expected, value="", base_status="UNKNOWN"):
         actual = "" if outcome["value_usd"] is None else str(outcome["value_usd"])
-        if outcome["base_status"] != "UNKNOWN" or outcome["status"] != expected or actual != value:
+        if outcome["base_status"] != base_status or outcome["status"] != expected or actual != value:
             raise AssertionError((name, outcome, expected, value))
         cases.append(dict(case=name, origin="SYNTHETIC", real_approval="NONE",
                           model=outcome["model"], signal=outcome["signal"], date=outcome["date"],
                           security_id=outcome["security_id"], base_status=outcome["base_status"],
+                          base_reason=outcome["base_reason"], base_source_status=outcome["base_source_status"],
                           valuation_status=outcome["status"], value_usd=actual, source=outcome["source"],
                           reason=outcome["reason"], check="PASS"))
 
@@ -127,6 +130,8 @@ def synthetic_cases():
     add("mrk_dec_valuation", dec, evaluate(dec), "CONDITIONAL_ONLY", str(Fraction("19.67")))
     add("t_valuation", t, evaluate(t), "CONDITIONAL_ONLY", str(Fraction("31.75")))
     add("zero_no_order", t, evaluate(t, held_after=0), "NOT_REQUIRED")
+    stopped = fixture(T, base_stop=True)
+    add("zero_source_stop", stopped, evaluate(stopped, held_after=0), "NOT_REQUIRED", base_status="STOP")
     add("unknown_position", t, evaluate(t, held_after=None), "UNKNOWN")
     add("open_order", t, evaluate(t, held_after=0, pending_order=1), "UNKNOWN")
     add("missing_scope_digest", t, evaluate(t, trusted=()), "UNKNOWN")
@@ -165,19 +170,49 @@ class QuoteTests(unittest.TestCase):
 
     def test_synthetic_cases_are_all_checked(self):
         cases = synthetic_cases()
-        self.assertEqual(len(cases), 16)
+        self.assertEqual(len(cases), 17)
         self.assertTrue(all(row["origin"] == "SYNTHETIC" and row["real_approval"] == "NONE" and row["check"] == "PASS" for row in cases))
+        by_name = {row["case"]: row for row in cases}
+        self.assertEqual((by_name["zero_no_order"]["base_reason"], by_name["zero_no_order"]["base_source_status"]),
+                         ("CASH_FAILURE", "conditional_nominal_vendor_close"))
+        self.assertEqual((by_name["zero_source_stop"]["base_status"], by_name["zero_source_stop"]["base_reason"],
+                          by_name["zero_source_stop"]["base_source_status"]),
+                         ("STOP", "CONTRADICTORY_UNKNOWN_ROW", "synthetic_inconsistent_source"))
 
     def test_base_unknown_and_zero_are_distinct(self):
         f = fixture()
         zero = evaluate(f, held_after=0)
         self.assertEqual((zero["base_status"], zero["base_price_usd"], zero["status"], zero["value_usd"]),
                          ("UNKNOWN", None, "NOT_REQUIRED", None))
+        self.assertEqual((zero["base_reason"], zero["base_source_status"]),
+                         ("CASH_FAILURE", "conditional_nominal_vendor_close"))
         open_order = evaluate(f, held_after=0, pending_order=1)
         self.assertEqual((open_order["base_status"], open_order["status"], open_order["value_usd"]),
                          ("UNKNOWN", "UNKNOWN", None))
         self.assertEqual(evaluate(f, held_after=0, position_verified=False)["status"], "UNKNOWN")
         self.assertEqual(evaluate(f, held_after=0, pending_order=None)["status"], "UNKNOWN")
+
+    def test_base_stop_retained_when_valuation_not_required(self):
+        stopped = evaluate(fixture(base_stop=True), held_after=0)
+        self.assertEqual((stopped["base_status"], stopped["base_reason"], stopped["base_source_status"]),
+                         ("STOP", "CONTRADICTORY_UNKNOWN_ROW", "synthetic_inconsistent_source"))
+        self.assertEqual((stopped["status"], stopped["value_usd"]), ("NOT_REQUIRED", None))
+
+    def test_invalid_key_stops_before_not_required_gate(self):
+        f = fixture()
+        _, day, security_id = f["key"]
+        for invalid in ("", " " + security_id, security_id + " ", None, 17):
+            with self.subTest(security_id=invalid), self.assertRaises(quote.Stop) as caught:
+                f["window"].valuation("H", day, invalid, held_after=0, pending_order=0,
+                                      position_verified=True)
+            self.assertEqual(caught.exception.key["security_id"], invalid)
+            self.assertEqual((caught.exception.action, caught.exception.reason), ("valuation", "invalid security key"))
+        for invalid in ([], "", " H", 17):
+            with self.subTest(model=invalid), self.assertRaises(quote.Stop) as caught:
+                f["window"].valuation(invalid, day, security_id, held_after=0, pending_order=0,
+                                      position_verified=True)
+            self.assertEqual(caught.exception.key["model"], invalid)
+            self.assertEqual((caught.exception.action, caught.exception.reason), ("valuation", "invalid model key"))
 
     def test_scope_and_book_cannot_be_substituted(self):
         f = fixture()
@@ -243,6 +278,8 @@ class QuoteTests(unittest.TestCase):
                                   position_verified=True, allow_conditional=True)
         self.assertEqual((result["base_status"], result["status"], result["value_usd"]), ("UNKNOWN", "UNKNOWN", None))
         self.assertEqual(result["reason"], "HISTORICAL_AUTHORIZATION_ABSENT")
+        self.assertEqual((result["base_reason"], result["base_source_status"]),
+                         ("CASH_FAILURE", "conditional_nominal_vendor_close"))
         synthetic = fixture(T)
         result = window.valuation("H", day, security_id, held_after=1, pending_order=0,
                                   position_verified=True, allow_conditional=True,

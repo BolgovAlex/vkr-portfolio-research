@@ -143,6 +143,10 @@ class QuoteWindow:
                   evidence=None, trusted_evidence_sha256=()):
         """Отдельно оценить зависимость от цены и синтетического разрешения"""
         key = dict(model=model, signal=self.signal, date=day, security_id=security_id)
+        if not isinstance(model, str) or not model or model != model.strip():
+            raise Stop("invalid model key", key=key, action="valuation")
+        if not isinstance(security_id, str) or not security_id or security_id != security_id.strip():
+            raise Stop("invalid security key", key=key, action="valuation")
         if model not in self._models:
             raise Stop("model absent from verified packet", key=key, action="valuation")
         if not isinstance(action, str) or not action or action != action.strip():
@@ -164,6 +168,7 @@ class QuoteWindow:
             raise Stop(getattr(error, "reason", str(error)), key=detail,
                        action=getattr(error, "action", "quote_price")) from error
         result = dict(key, base_status=base["status"], base_price_usd=base["value_usd"],
+                      base_reason=base["reason"], base_source_status=base["source_status"],
                       status="UNKNOWN", value_usd=None, action=action, scope="",
                       source="", reason="", rights_status="NOT_ASSESSED",
                       source_price_sha256=self._prices_sha,

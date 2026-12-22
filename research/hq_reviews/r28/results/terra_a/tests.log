@@ -1,9 +1,11 @@
 CPython: Python 3.13.16
 
 Command: python3.13 -I -B research/hq_reviews/r28/results/terra_a/test_quote.py
+test_base_stop_retained_when_valuation_not_required (__main__.QuoteTests.test_base_stop_retained_when_valuation_not_required) ... ok
 test_base_unknown_and_zero_are_distinct (__main__.QuoteTests.test_base_unknown_and_zero_are_distinct) ... ok
 test_conditional_does_not_change_base_fills_mark_or_limit (__main__.QuoteTests.test_conditional_does_not_change_base_fills_mark_or_limit)
 Остаток задан отдельно и не выводится из UNKNOWN исхода продажи ... ok
+test_invalid_key_stops_before_not_required_gate (__main__.QuoteTests.test_invalid_key_stops_before_not_required_gate) ... ok
 test_nonvaluation_action_preserved_and_proof_not_used (__main__.QuoteTests.test_nonvaluation_action_preserved_and_proof_not_used) ... ok
 test_ordinary_price_uses_base_without_conditional_approval (__main__.QuoteTests.test_ordinary_price_uses_base_without_conditional_approval) ... ok
 test_real_sources_remain_unknown_without_creating_approval (__main__.QuoteTests.test_real_sources_remain_unknown_without_creating_approval) ... ok
@@ -13,7 +15,7 @@ test_synthetic_fixture_defaults_to_empty_committed_packet (__main__.QuoteTests.t
 test_wrong_trust_key_date_or_mutated_window_is_stopped (__main__.QuoteTests.test_wrong_trust_key_date_or_mutated_window_is_stopped) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests
+Ran 11 tests
 
 OK
 
@@ -27,4 +29,4 @@ Ran 3 tests
 
 OK
 
-After switching synthetic cases to empty packets: output matched byte-for-byte, diff -ru exit 0
+After review fixes: 43 keys and statuses and all 64/30 fills unchanged; base diagnostics and one synthetic STOP case added

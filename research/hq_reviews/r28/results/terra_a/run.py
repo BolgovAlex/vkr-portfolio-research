@@ -234,10 +234,11 @@ def actual_quotes(inputs, packets, session_bytes, price_bytes, condition_bytes, 
                                       allow_conditional=True, action=action) for action in ("EXECUTION", "SIGNAL_MARK", "LIMIT")]
         values = (zero, positive, unknown_position, open_order, unverified, no_approval, *forbidden)
         require(all(value["base_status"] == "UNKNOWN" and value["base_price_usd"] is None and value["value_usd"] is None for value in values), ("real price promoted", key), key=key_fields, action="valuation")
+        require(all(value["base_reason"] == base["reason"] == original["reason"] and value["base_source_status"] == base["source_status"] for value in values), ("base diagnostics lost", key), key=key_fields, action="valuation")
         require(zero["status"] == "NOT_REQUIRED" and all(value["status"] == "UNKNOWN" for value in (positive, unknown_position, open_order, unverified, no_approval)) and all(value["status"] == "NOT_PERMITTED" for value in forbidden), ("action gate differs", key), key=key_fields, action="valuation")
         require(all(value["rights_status"] == "NOT_ASSESSED" for value in values), ("rights changed", key), key=key_fields, action="valuation")
         output_rows.append(dict(zip(PRICE, key), symbol=condition["symbol"], scenario_model="H", position_stage="POST_TRADE", origin="REAL_SOURCE_SYNTHETIC_POSITIONS", base_status=base["status"],
-                           base_price_usd="", source_reason=original["reason"], event_source_status=condition["event"],
+                           base_price_usd="", base_source_status=zero["base_source_status"], source_reason=zero["base_reason"], event_source_status=condition["event"],
                            zero_action=zero["status"], zero_base_status=zero["base_status"], positive_action=positive["status"],
                            unknown_position_action=unknown_position["status"], open_order_action=open_order["status"],
                            unverified_zero_action=unverified["status"], optin_without_approval=no_approval["status"],
@@ -250,13 +251,14 @@ def actual_quotes(inputs, packets, session_bytes, price_bytes, condition_bytes, 
             disputed.append(dict(zip(PRICE, key), symbol=condition["symbol"], scenario_model="H", raw_source_price_not_admitted=original["source_close_usd"],
                                  event_amount_candidate=condition["candidate_usd"], event_unit="USD/share", date_status=condition["date_status"],
                                  alternative_date=condition["alternative"], planned_date=condition["planned"], base_status=base["status"],
-                                 conditional_status=no_approval["status"], conditional_price_usd="", real_approval="NONE"))
+                                 base_source_status=no_approval["base_source_status"], base_reason=no_approval["base_reason"],
+                                 conditional_status=no_approval["status"], conditional_price_usd="", action_reason=no_approval["reason"], real_approval="NONE"))
     require({tuple(row[field] for field in PRICE) for row in disputed} == DISPUTED, "disputed cases missing")
-    write_csv(output / "quotes.csv", output_rows, (*PRICE, "symbol", "scenario_model", "position_stage", "origin", "base_status", "base_price_usd", "source_reason", "event_source_status",
+    write_csv(output / "quotes.csv", output_rows, (*PRICE, "symbol", "scenario_model", "position_stage", "origin", "base_status", "base_price_usd", "base_source_status", "source_reason", "event_source_status",
               "zero_action", "zero_base_status", "positive_action", "unknown_position_action", "open_order_action", "unverified_zero_action",
               "optin_without_approval", "no_approval_reason", "execution_conditional", "signal_mark_conditional", "limit_conditional", "rights_status", "real_approval"))
     write_csv(output / "disputed.csv", disputed, (*PRICE, "symbol", "scenario_model", "raw_source_price_not_admitted", "event_amount_candidate", "event_unit", "date_status",
-              "alternative_date", "planned_date", "base_status", "conditional_status", "conditional_price_usd", "real_approval"))
+              "alternative_date", "planned_date", "base_status", "base_source_status", "base_reason", "conditional_status", "conditional_price_usd", "action_reason", "real_approval"))
     write_csv(output / "issues.csv", issues, ISSUE_FIELDS)
     return {"total": len(source), "unknown": len(conditions), "event_status": dict(sorted(Counter(row["event"] for row in conditions.values()).items())), "disputed": len(disputed), "real_approvals": 0}
 
