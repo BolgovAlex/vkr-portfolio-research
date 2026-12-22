@@ -206,6 +206,17 @@ def position_document(payload, expected_sha, model, session, scope, required_ids
     evidence(doc['evidence_ref'])
     if not set(required_ids).issubset(doc['positions']):
         raise Stop('positions', 'incomplete_security_inventory', model=model, date=session)
+    for sid, value in doc['positions'].items():
+        if (not isinstance(sid, str) or not sid or not isinstance(value, dict)
+                or type(value.get('quantity')) is not int or value['quantity'] < 0):
+            raise Stop('positions', 'unknown_or_invalid_inventory_quantity', model=model, date=session, security_id=str(sid))
+        if 'lots' in value:
+            lots = value['lots']
+            if (not isinstance(lots, list) or not lots or any(not isinstance(lot, dict) or set(lot) != {'lot_ref', 'quantity'}
+                    or not isinstance(lot['lot_ref'], str) or not lot['lot_ref']
+                    or type(lot['quantity']) is not int or lot['quantity'] < 0 for lot in lots)
+                    or sum(lot['quantity'] for lot in lots) != value['quantity']):
+                raise Stop('positions', 'invalid_lot_inventory', model=model, date=session, security_id=sid)
     return doc
 
 
@@ -248,7 +259,8 @@ def synthetic_row(signal, session, sid, rate, due):
 
 
 def process_window(catalog, model, signal, end, checkpoint_payload, checkpoint_sha,
-                   positions_provider, phase_provider, *, synthetic_rows=None, accept_fixed_tape=False):
+                   positions_provider, phase_provider, *, position_pins, phase_pins,
+                   synthetic_rows=None, accept_fixed_tape=False):
     """Одна книга и одно окно, без исполнения заявок и выбора позиций"""
     if model not in catalog.ledger.MODELS or signal not in catalog.windows:
         raise Stop('window', 'unknown_model_or_signal', model=model, signal=signal)
@@ -284,7 +296,8 @@ def process_window(catalog, model, signal, end, checkpoint_payload, checkpoint_s
                 events.append(ledger_event(r, catalog.windows[r['signal']]['end'], scope))
             positions = {}
             if selected:
-                payload, pin = positions_provider(current)
+                payload, _ = positions_provider(current)
+                pin = position_pins.get(current) if isinstance(position_pins, dict) else None
                 snapshot = position_document(payload, pin, model, current, scope, catalog.universe[signal])
                 for sid in {r['security_id'] for r in selected}:
                     if sid not in snapshot['positions']:
@@ -295,7 +308,8 @@ def process_window(catalog, model, signal, end, checkpoint_payload, checkpoint_s
                     value['complete'], value['evidence_ref'] = True, snapshot['evidence_ref']
                     positions[(model, sid)] = value
             state, ent = catalog.ledger.accrue_before_trades(state, current, [model], positions, events, catalog.calendar)
-            payload, pin = phase_provider(current)
+            payload, _ = phase_provider(current)
+            pin = phase_pins.get(current) if isinstance(phase_pins, dict) else None
             phase_document(payload, pin, model, current, scope)
             state, paid = catalog.ledger.pay_after_trades(state, current, True, catalog.calendar)
             daily = ent + paid
@@ -306,7 +320,7 @@ def process_window(catalog, model, signal, end, checkpoint_payload, checkpoint_s
                                      origin=event['origin'], planned=right['scheduled_date'], per_share=right['per_share_usd']))
             emitted.extend(daily)
             history.append(dict(date=current, events=daily, open_rights=catalog.ledger.open_rights(state, catalog.calendar)))
-        except (Stop, catalog.ledger.Stop, KeyError, TypeError, ValueError) as error:
+        except (Stop, catalog.ledger.Stop, KeyError, TypeError, ValueError, OSError) as error:
             state = before
             stop = error if isinstance(error, Stop) else Stop('window', str(error), model=model, signal=signal, date=current)
             cp = checkpoint(catalog, model, state, scope, True, doc['evidence_ref'])

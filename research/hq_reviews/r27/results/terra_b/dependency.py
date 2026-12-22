@@ -8,7 +8,9 @@ PFE = 'CUSIP.717081103'
 
 def _one_term(catalog, signal, session, sid):
     found = [r for r in catalog.terms if (r['signal'], r['date'], r['security_id']) == (signal, session, sid)]
-    if len(found) != 1 or found[0]['original_status'] != 'STOP':
+    raw = [r for r in catalog.events if (r['signal'], r['date'], r['security_id']) == (signal, session, sid)]
+    if (len(found) != 1 or found[0]['original_status'] != 'STOP' or len(raw) != 1
+            or raw[0]['event_type'] != 'dividends' or raw[0]['cash_failure'] != 'True' or raw[0]['usability'] != 'STOP'):
         raise window.Stop('dependency', 'missing_original_stopped_term', signal=signal, date=session, security_id=sid)
     return found[0]
 
@@ -24,16 +26,23 @@ def _queue(catalog, model, checkpoint_payload, checkpoint_sha, session):
 
 
 def cash_dependency(catalog, model, signal, session, sid, checkpoint_payload, checkpoint_sha,
-                    date_proof_payload, date_proof_sha, positions_provider):
+                    date_proof_payload, date_proof_sha, positions_provider, position_pins):
     """Только новое начисление, старые права остаются в неизменном снимке"""
     term = _one_term(catalog, signal, session, sid)
     doc, old = _queue(catalog, model, checkpoint_payload, checkpoint_sha, session)
     proof = window.pinned_document(date_proof_payload, date_proof_sha, 'date_proof')
-    required = {'model', 'signal', 'date', 'security_id', 'scope', 'complete', 'evidence_ref', 'possible_dates'}
+    required = {'model', 'signal', 'date', 'security_id', 'scope', 'complete', 'evidence_ref', 'possible_dates',
+                'basis_complete', 'cash_only', 'basis_evidence_ref', 'links_complete', 'linked_ids', 'links_evidence_ref'}
     if (set(proof) != required or proof['model'] != model or proof['signal'] != signal or proof['date'] != session
-            or proof['security_id'] != sid or proof['scope'] != doc['scope'] or proof['complete'] is not True):
+            or proof['security_id'] != sid or proof['scope'] != doc['scope'] or proof['complete'] is not True
+            or proof['basis_complete'] is not True or proof['cash_only'] is not True or proof['links_complete'] is not True):
         raise window.Stop('dependency', 'incomplete_date_domain', model=model, signal=signal, date=session, security_id=sid)
-    window.evidence(proof['evidence_ref'])
+    for field in ('evidence_ref', 'basis_evidence_ref', 'links_evidence_ref'):
+        window.evidence(proof[field])
+    linked = proof['linked_ids']
+    if (not isinstance(linked, list) or not linked or any(not isinstance(x, str) or not x for x in linked)
+            or len(set(linked)) != len(linked) or sid not in linked):
+        raise window.Stop('dependency', 'incomplete_linked_securities', model=model, signal=signal, date=session, security_id=sid)
     dates = proof['possible_dates']
     if (not isinstance(dates, list) or not dates or any(not isinstance(d, str) for d in dates)
             or len(set(dates)) != len(dates) or session not in dates):
@@ -45,13 +54,15 @@ def cash_dependency(catalog, model, signal, session, sid, checkpoint_payload, ch
     for day in dates:
         if day not in catalog.sessions[signal]:
             raise window.Stop('dependency', 'date_outside_window', model=model, signal=signal, date=day, security_id=sid)
-        payload, pin = positions_provider(day)
+        payload, _ = positions_provider(day)
+        pin = position_pins.get(day) if isinstance(position_pins, dict) else None
         inv = window.position_document(payload, pin, model, day, doc['scope'], catalog.universe[signal])
-        if sid not in inv['positions'] or not isinstance(inv['positions'][sid], dict):
-            raise window.Stop('dependency', 'missing_explicit_position', model=model, signal=signal, date=day, security_id=sid)
-        pos = inv['positions'][sid]
-        if type(pos.get('quantity')) is not int or pos['quantity'] != 0:
-            raise window.Stop('dependency', 'position_not_proven_zero', model=model, signal=signal, date=day, security_id=sid)
+        for related_sid in linked:
+            if related_sid not in inv['positions'] or not isinstance(inv['positions'][related_sid], dict):
+                raise window.Stop('dependency', 'missing_explicit_position', model=model, signal=signal, date=day, security_id=related_sid)
+            pos = inv['positions'][related_sid]
+            if type(pos.get('quantity')) is not int or pos['quantity'] != 0:
+                raise window.Stop('dependency', 'position_not_proven_zero', model=model, signal=signal, date=day, security_id=related_sid)
     return dict(decision='NO_NEW_RIGHT_CONDITIONAL', source_status='STOP', date_status=term['date_status'],
                 scope=doc['scope'], old_open=len(old), old_positive=sum(catalog.ledger.money(r['amount_usd']) > 0 for r in old),
                 old_zero=sum(catalog.ledger.money(r['amount_usd']) == 0 for r in old),
@@ -64,6 +75,9 @@ def pfe_dependency(catalog, model, session, checkpoint_payload, checkpoint_sha,
     """Отделить cash-ноль от иных прав только в доказанной полной описи"""
     if session != '2020-11-17':
         raise window.Stop('pfe', 'wrong_basis_event_date', model=model, date=session, security_id=PFE)
+    raw = [r for r in catalog.events if (r['signal'], r['date'], r['security_id']) == ('2020-10-30', session, PFE)]
+    if len(raw) != 1 or raw[0]['event_type'] != 'splits' or raw[0]['basis_failure'] != 'True' or raw[0]['usability'] != 'STOP':
+        raise window.Stop('pfe', 'missing_original_stopped_basis', model=model, date=session, security_id=PFE)
     doc, old = _queue(catalog, model, checkpoint_payload, checkpoint_sha, session)
     positions = window.position_document(positions_payload, positions_sha, model, session, doc['scope'], catalog.universe['2020-10-30'])
     proof = window.pinned_document(proof_payload, proof_sha, 'pfe_proof')
@@ -91,6 +105,13 @@ def pfe_dependency(catalog, model, session, checkpoint_payload, checkpoint_sha,
         if not isinstance(p, dict) or type(p.get('quantity')) is not int or p['quantity'] != 0:
             raise window.Stop('pfe', 'affected_position_not_zero', model=model, date=session, security_id=sid)
     related = [r for r in old if r['security_id'] in relevant]
+    dividend = [r for r in catalog.events if (r['signal'], r['date'], r['security_id']) ==
+                ('2020-10-30', '2020-11-05', PFE)]
+    audit = [r for r in related if r['security_id'] == PFE and r['origin'] == '2020-11-05']
+    if (len(dividend) != 1 or dividend[0]['event_type'] != 'dividends' or len(audit) != 1
+            or audit[0]['scheduled_date'] != dividend[0]['scheduled_date']
+            or catalog.ledger.money(audit[0]['per_share_usd']) != catalog.ledger.money(dividend[0]['cash_per_share_usd'])):
+        raise window.Stop('pfe', 'missing_or_changed_zero_cash_audit', model=model, date=session, security_id=PFE)
     keys = {'|'.join((r['model'], r['security_id'], r['origin'])) for r in related}
     if set(claims) != keys:
         raise window.Stop('pfe', 'incomplete_claim_inventory', model=model, date=session, security_id=PFE)

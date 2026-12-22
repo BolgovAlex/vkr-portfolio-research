@@ -47,6 +47,34 @@ def exact(data, fields):
     return Counter(tuple(Decimal(r[f]) if f == 'amount_usd' else r[f] for f in fields) for r in data)
 
 
+def process(catalog, model, signal, end, cp, pin, pos, phase, **options):
+    asof = window.pinned_document(cp, pin, 'checkpoint')['asof']
+    days = [d for d in catalog.sessions[signal] if asof < d <= end]
+    synthetic = options.get('synthetic_rows')
+    tape = catalog.events if synthetic is None else synthetic
+    grouped = defaultdict(list)
+    for row in tape:
+        if row.get('signal') == signal and row.get('date') in days:
+            grouped[row['date']].append(row)
+    safe_dates = []
+    for day, group in grouped.items():
+        try:
+            for row in group:
+                window.base_gate(row)
+            safe_dates.append(day)
+        except window.Stop:
+            pass
+    return window.process_window(catalog, model, signal, end, cp, pin, pos, phase,
+                                 position_pins=fixtures.anchors(pos, safe_dates),
+                                 phase_pins=fixtures.anchors(phase, days), **options)
+
+
+def cash(catalog, model, signal, session, sid, cp, pin, proof, proof_pin, provider):
+    dates = window.pinned_document(proof, proof_pin, 'date_proof')['possible_dates']
+    return dependency.cash_dependency(catalog, model, signal, session, sid, cp, pin, proof, proof_pin,
+                                      provider, fixtures.anchors(provider, dates))
+
+
 def source_row(catalog, signal, session, sid):
     found = [r for r in catalog.events if (r['signal'], r['date'], r['security_id']) == (signal, session, sid)]
     if len(found) != 1:
@@ -114,10 +142,10 @@ def initial_archive(catalog):
 
 def archive(catalog, output):
     positions, init_ref, prefix_ref = initial_archive(catalog)
-    first, first_meta, first_cp = [], [], {}
+    first, first_meta, first_cp, status_rows = [], [], {}, []
     for model in catalog.ledger.MODELS:
         cp, pin = fixtures.fresh(catalog, model, '2019-12-31', 'ARCHIVE', init_ref)
-        result = window.process_window(catalog, model, '2019-12-31', '2020-01-31', cp, pin,
+        result = process(catalog, model, '2019-12-31', '2020-01-31', cp, pin,
                                        fixtures.positions(model, 'ARCHIVE', positions[model], evidence_ref='R25_PREFIX_HOLDINGS_FILLS_PINNED'),
                                        fixtures.phase(model, 'ARCHIVE', prefix_ref), accept_fixed_tape=True)
         if result['status'] != 'CONDITIONAL':
@@ -125,6 +153,8 @@ def archive(catalog, output):
         first.extend(result['events'])
         first_meta.extend(result['event_terms'])
         first_cp[model] = result['checkpoint']
+        status_rows.append(dict(model=model, scope='prefix', status=result['status'],
+                                source_completeness=result['source_completeness'], actual_cash=result['actual_cash_available']))
     second_source = read(catalog, 'research/hq_reviews/r21/market/2020-01-31/events.csv')
     if second_source:
         raise window.Stop('archive', 'unexpected_events_before_03feb')
@@ -135,7 +165,7 @@ def archive(catalog, output):
     all_events, all_meta, full_cp = list(first), list(first_meta), {}
     for model in catalog.ledger.MODELS:
         cp = first_cp[model]
-        result = window.process_window(catalog, model, '2020-01-31', '2020-02-03', cp, window.sha(cp),
+        result = process(catalog, model, '2020-01-31', '2020-02-03', cp, window.sha(cp),
                                        fixtures.positions(model, 'ARCHIVE', {}, evidence_ref='ARCHIVE_NOT_USED'),
                                        fixtures.phase(model, 'ARCHIVE', full_ref), accept_fixed_tape=True)
         if result['status'] != 'CONDITIONAL':
@@ -143,13 +173,18 @@ def archive(catalog, output):
         all_events.extend(result['events'])
         all_meta.extend(result['event_terms'])
         full_cp[model] = result['checkpoint']
+        status_rows.append(dict(model=model, scope='full', status=result['status'],
+                                source_completeness=result['source_completeness'], actual_cash=result['actual_cash_available']))
     opened = {}
+    checkpoint_rows = []
     for name, items in [('prefix', first_cp), ('full', full_cp)]:
         opened[name] = []
         for model, payload in items.items():
             doc = window.restore_checkpoint(catalog, model, payload, window.sha(payload))
             opened[name].extend(catalog.ledger.open_rights(doc['ledger_state'], catalog.calendar))
-            (output / f'{name}_{model}_checkpoint.json').write_bytes(payload + b'\n')
+            filename = f'{name}_{model}_checkpoint.json'
+            (output / filename).write_bytes(payload)
+            checkpoint_rows.append(dict(file=filename, model=model, asof=doc['asof'], sha256=window.sha(payload)))
     checks = []
     for scope, kind, actual, fields in [('prefix', 'events', first, EVENT_FIELDS), ('prefix', 'open_rights', opened['prefix'], RIGHT_FIELDS),
                                          ('full', 'events', all_events, EVENT_FIELDS), ('full', 'open_rights', opened['full'], RIGHT_FIELDS)]:
@@ -160,7 +195,7 @@ def archive(catalog, output):
         if not match:
             raise window.Stop('archive', 'saved_control_mismatch', scope=scope, kind=kind)
     return dict(prefix_events=first, full_events=all_events, prefix_open=opened['prefix'], full_open=opened['full'],
-                prefix_meta=first_meta, full_meta=all_meta, checks=checks)
+                prefix_meta=first_meta, full_meta=all_meta, checks=checks, statuses=status_rows, checkpoints=checkpoint_rows)
 
 
 def gates(catalog):
@@ -181,6 +216,7 @@ def gates(catalog):
             raise AssertionError('quantity was read')
     for (signal, session, sid), checks in sorted(grouped.items()):
         if ({r['isolated_quantity'] for r in checks} != {'0', '1'} or
+                len({r['possible_stock'] for r in checks}) != 1 or
                 any(r['gate'] != 'STOP' or r['reason'] != 'CASH_FAILURE_BEFORE_QUANTITY' for r in checks)):
             raise window.Stop('gates', 'hq_baseline_mismatch', signal=signal, date=session, security_id=sid)
         raw, term = source_row(catalog, signal, session, sid), terms[(signal, session, sid)]
@@ -200,11 +236,22 @@ def gates(catalog):
             before_quantity = 'YES' if not poison.touched else 'NO'
         if base != 'STOP' or before_quantity != 'YES':
             raise window.Stop('gates', 'base_gate_not_before_quantity', signal=signal, date=session, security_id=sid)
+        observed = []
+        for quantity in (0, 1):
+            try:
+                catalog.ledger.accrue_before_trades(state, session, ['H'],
+                    {('H', sid): {'quantity': quantity, 'complete': True, 'evidence_ref': 'SYNTHETIC'}},
+                    [event], catalog.calendar)
+                observed.append('MISSED')
+            except catalog.ledger.Stop:
+                observed.append('STOP')
+        if observed != ['STOP', 'STOP']:
+            raise window.Stop('gates', 'quantity_baseline_mismatch', signal=signal, date=session, security_id=sid)
         cp, pin = fixtures.fresh(catalog, 'H', signal)
         dates = [session] + ([term['alternative_date']] if term['alternative_date'] else [])
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', signal, session, sid, dates)
         zero_provider = fixtures.positions('H', 'SYNTHETIC', {d: {sid: 0} for d in dates}, catalog=catalog)
-        assessed = dependency.cash_dependency(catalog, 'H', signal, session, sid, cp, pin, proof, proof_pin, zero_provider)
+        assessed = cash(catalog, 'H', signal, session, sid, cp, pin, proof, proof_pin, zero_provider)
         def rejected(value, bad_queue=False):
             payload = cp
             if bad_queue:
@@ -213,12 +260,12 @@ def gates(catalog):
                 payload = window.encode(doc)
             try:
                 provider = fixtures.positions('H', 'SYNTHETIC', {d: {sid: value} for d in dates}, catalog=catalog)
-                dependency.cash_dependency(catalog, 'H', signal, session, sid, payload, window.sha(payload), proof, proof_pin, provider)
+                cash(catalog, 'H', signal, session, sid, payload, window.sha(payload), proof, proof_pin, provider)
                 return 'MISSED'
             except window.Stop:
                 return 'STOP'
         out.append(dict(signal=signal, date=session, security_id=sid, symbol=checks[0]['symbol'],
-                        possible_stock=checks[0]['possible_stock'], baseline_q0=base, baseline_q1=base,
+                        possible_stock=checks[0]['possible_stock'], baseline_q0=observed[0], baseline_q1=observed[1],
                         before_quantity=before_quantity, synthetic_zero=assessed['decision'],
                         synthetic_positive=rejected(1), synthetic_unknown=rejected(None), incomplete_queue=rejected(0, True),
                         date_status=term['date_status'], alternative_date=term['alternative_date'],
@@ -234,9 +281,9 @@ def old_right_case(catalog):
     old = fixtures.synthetic_right(catalog, signal, '2020-03-02', '2020-03-12', sid, '0.5', session, 1)
     cp, pin = old['checkpoint'], window.sha(old['checkpoint'])
     proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', signal, session, sid, [session])
-    assessed = dependency.cash_dependency(catalog, 'H', signal, session, sid, cp, pin, proof, proof_pin,
+    assessed = cash(catalog, 'H', signal, session, sid, cp, pin, proof, proof_pin,
                                          fixtures.positions('H', 'SYNTHETIC', {session: {sid: 0}}, catalog=catalog))
-    follow = window.process_window(catalog, 'H', signal, session, cp, pin, fixtures.positions('H', 'SYNTHETIC', {}, catalog=catalog),
+    follow = process(catalog, 'H', signal, session, cp, pin, fixtures.positions('H', 'SYNTHETIC', {}, catalog=catalog),
                                   fixtures.phase('H', 'SYNTHETIC'), synthetic_rows=[])
     paid = [r for r in follow['events'] if r['type'] == 'dividend_payment']
     if (assessed['old_positive'], assessed['payments_due'], len(paid), follow['status']) != (1, 1, 1, 'CONDITIONAL'):
@@ -247,7 +294,7 @@ def old_right_case(catalog):
                  source_status='STOP', actual_cash='UNKNOWN')]
 
 
-def pfe_cases(catalog):
+def pfe_cases(catalog, output):
     sid, signal, origin, event_date = dependency.PFE, '2020-10-30', '2020-11-05', '2020-11-17'
     raw_dividend, raw_basis = source_row(catalog, signal, origin, sid), source_row(catalog, signal, event_date, sid)
     if (raw_dividend['cash_per_share_usd'], raw_dividend['scheduled_date'], raw_basis['usability']) != ('0.38', '2020-12-01', 'STOP'):
@@ -263,6 +310,14 @@ def pfe_cases(catalog):
     links, claims = {sid: 'RELATED'}, {f'H|{sid}|{origin}': 'FIXED_CASH_ONLY'}
     proof, proof_sha = fixtures.pfe_proof('H', event_date, cp_sha, pos_sha, links, claims, catalog=catalog)
     result = dependency.pfe_dependency(catalog, 'H', event_date, cp, cp_sha, pos, pos_sha, proof, proof_sha)
+    payloads = {'pfe_zero_checkpoint.json': cp, 'pfe_zero_positions.json': pos, 'pfe_zero_proof.json': proof}
+    for name, payload in payloads.items():
+        (output / name).write_bytes(payload)
+    proof_hashes = [dict(file=name, sha256=window.sha(payload), scope='SYNTHETIC_ONLY') for name, payload in sorted(payloads.items())]
+    context = [dict(signal=signal, date=event_date, security_id=sid, origin=origin,
+                    cash_per_share_usd=raw_dividend['cash_per_share_usd'], scheduled_date=raw_dividend['scheduled_date'],
+                    source_grade=raw_dividend['cash_source_grade'], zero_cash_records=result['related_zero_cash'],
+                    source_status='STOP', proof_scope='SYNTHETIC_ONLY', actual_position='UNKNOWN', actual_rights='UNKNOWN')]
     out = [dict(case='BASELINE_REAL_SOURCE', expected='STOP', observed=baseline, scope='FIXED_SOURCE',
                 source_status='STOP', old_record='UNKNOWN', actual_position='UNKNOWN'),
            dict(case='COMPLETE_SYNTHETIC_ZERO_CASH', expected='MODEL_ZERO_CASH_ONLY_CONDITIONAL',
@@ -302,7 +357,7 @@ def pfe_cases(catalog):
                     source_status='STOP', old_record='PRESERVED_POSITIVE_OPEN', actual_position='UNKNOWN'))
     if any(r['expected'] != r['observed'] for r in out):
         raise window.Stop('pfe', 'synthetic_gate_mismatch')
-    return out
+    return out, context, proof_hashes
 
 
 def t_comparison(catalog):
@@ -317,12 +372,12 @@ def t_comparison(catalog):
             cp, pin = fixtures.fresh(catalog, 'H', signal)
             row = window.synthetic_row(signal, origin, sid, term['amount_usd'], term['scheduled_date'])
             positions = fixtures.positions('H', 'SYNTHETIC', {origin: {sid: quantities[origin]}}, catalog=catalog)
-            first = window.process_window(catalog, 'H', signal, '2020-10-30', cp, pin, positions,
+            first = process(catalog, 'H', signal, '2020-10-30', cp, pin, positions,
                                           fixtures.phase('H', 'SYNTHETIC'), synthetic_rows=[row])
             if first['status'] != 'CONDITIONAL':
                 raise window.Stop('t', 'synthetic_october_stop', detail=str(first['stop']))
             cp2 = first['checkpoint']
-            second = window.process_window(catalog, 'H', '2020-10-30', '2020-11-02', cp2, window.sha(cp2),
+            second = process(catalog, 'H', '2020-10-30', '2020-11-02', cp2, window.sha(cp2),
                                            fixtures.positions('H', 'SYNTHETIC', {}, catalog=catalog),
                                            fixtures.phase('H', 'SYNTHETIC'), synthetic_rows=[])
             if second['status'] != 'CONDITIONAL':
@@ -370,7 +425,7 @@ def isolated_windows(catalog):
         session, sid = catalog.sessions[signal][0], catalog.universe[signal][0]
         cp, pin = fixtures.fresh(catalog, 'H', signal)
         row = window.synthetic_row(signal, session, sid, '0.01', session)
-        result = window.process_window(catalog, 'H', signal, session, cp, pin,
+        result = process(catalog, 'H', signal, session, cp, pin,
                                        fixtures.positions('H', 'SYNTHETIC', {session: {sid: 0}}, catalog=catalog),
                                        fixtures.phase('H', 'SYNTHETIC'), synthetic_rows=[row])
         if result['status'] != 'CONDITIONAL' or len(result['events']) != 2 or any(Decimal(r['amount_usd']) != 0 for r in result['events']):
@@ -390,8 +445,12 @@ def main(root, output):
         'archive_prefix_open_rights.csv': (RIGHT_FIELDS, []), 'archive_full_open_rights.csv': (RIGHT_FIELDS, []),
         'archive_prefix_event_terms.csv': (META_FIELDS, []), 'archive_full_event_terms.csv': (META_FIELDS, []),
         'archive_checks.csv': ('scope kind actual reference status'.split(), []),
+        'archive_status.csv': ('model scope status source_completeness actual_cash'.split(), []),
+        'checkpoint_hashes.csv': ('file model asof sha256'.split(), []),
         'old_right_case.csv': ('scenario signal date security_id new_entitlement old_origin old_amount old_payment checkpoint_unchanged source_status actual_cash'.split(), []),
         'pfe_cases.csv': ('case expected observed scope source_status old_record actual_position'.split(), []),
+        'pfe_context.csv': ('signal date security_id origin cash_per_share_usd scheduled_date source_grade zero_cash_records source_status proof_scope actual_position actual_rights'.split(), []),
+        'pfe_proof_hashes.csv': ('file sha256 scope'.split(), []),
         't_comparison.csv': ('scenario date q_before_08 q_before_09 delta_right_usd delta_paid_usd delta_component_usd source_status date_usa actual_cash scope'.split(), []),
         'mrk_case.csv': ('scenario signal date security_id amount_usd scheduled_date right_status source_status next_year_observation actual_cash'.split(), []),
         'isolated_windows.csv': ('signal first_session model cash_input_usd positions queue zero_events status scope'.split(), []),
@@ -415,11 +474,14 @@ def main(root, output):
             for key, file in [('prefix_events', 'archive_prefix_events.csv'), ('full_events', 'archive_full_events.csv'),
                               ('prefix_open', 'archive_prefix_open_rights.csv'), ('full_open', 'archive_full_open_rights.csv'),
                               ('prefix_meta', 'archive_prefix_event_terms.csv'), ('full_meta', 'archive_full_event_terms.csv'),
-                              ('checks', 'archive_checks.csv')]:
+                              ('checks', 'archive_checks.csv'), ('statuses', 'archive_status.csv'), ('checkpoints', 'checkpoint_hashes.csv')]:
                 tables[file] = (tables[file][0], archive_result[key])
+        pfe_result = part('pfe', lambda: pfe_cases(catalog, output))
+        if pfe_result is not None:
+            for name, data in zip(('pfe_cases.csv', 'pfe_context.csv', 'pfe_proof_hashes.csv'), pfe_result):
+                tables[name] = (tables[name][0], data)
         for name, file, function in [('gates', 'gates.csv', lambda: gates(catalog)),
                                      ('old_right', 'old_right_case.csv', lambda: old_right_case(catalog)),
-                                     ('pfe', 'pfe_cases.csv', lambda: pfe_cases(catalog)),
                                      ('t', 't_comparison.csv', lambda: t_comparison(catalog)),
                                      ('mrk', 'mrk_case.csv', lambda: mrk_case(catalog)),
                                      ('isolated', 'isolated_windows.csv', lambda: isolated_windows(catalog))]:

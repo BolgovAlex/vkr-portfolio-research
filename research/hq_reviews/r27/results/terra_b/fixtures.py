@@ -38,18 +38,28 @@ def phase(model, scope, evidence_ref=None):
     return provide
 
 
+def anchors(provider, dates):
+    """Только для заранее построенных искусственных или закрепленных архивных входов"""
+    return {day: provider(day)[1] for day in dates}
+
+
 def date_proof(model, scope, signal, session, sid, dates):
     payload = window.encode(dict(model=model, signal=signal, date=session, security_id=sid, scope=scope,
-                                 complete=True, evidence_ref=f'{scope}_COMPLETE_DATE_DOMAIN', possible_dates=dates))
+                                 complete=True, evidence_ref=f'{scope}_COMPLETE_DATE_DOMAIN', possible_dates=dates,
+                                 basis_complete=True, cash_only=True, basis_evidence_ref=f'{scope}_COMPLETE_CASH_BASIS',
+                                 links_complete=True, linked_ids=[sid], links_evidence_ref=f'{scope}_COMPLETE_LINKS'))
     return payload, window.sha(payload)
 
 
 def synthetic_right(catalog, signal, origin, end, sid, rate, due, quantity, model='H'):
     cp, pin = fresh(catalog, model, signal)
     row = window.synthetic_row(signal, origin, sid, rate, due)
+    pos = positions(model, 'SYNTHETIC', {origin: {sid: quantity}}, catalog=catalog)
+    done = phase(model, 'SYNTHETIC')
+    days = [d for d in catalog.sessions[signal] if d <= end]
     result = window.process_window(catalog, model, signal, end, cp, pin,
-                                   positions(model, 'SYNTHETIC', {origin: {sid: quantity}}, catalog=catalog),
-                                   phase(model, 'SYNTHETIC'), synthetic_rows=[row])
+                                   pos, done, position_pins=anchors(pos, [origin]),
+                                   phase_pins=anchors(done, days), synthetic_rows=[row])
     if result['status'] != 'CONDITIONAL':
         raise window.Stop('fixture', 'synthetic_right_failed', model=model, date=origin, security_id=sid)
     return result

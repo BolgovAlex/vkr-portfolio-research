@@ -26,22 +26,46 @@ def pfe_proof(*args, **kwargs):
     return fixtures.pfe_proof(*args, catalog=CAT, **kwargs)
 
 
+def cash(catalog, model, signal, session, sid, cp, pin, proof, proof_pin, provider):
+    dates = json.loads(proof)['possible_dates']
+    return dependency.cash_dependency(catalog, model, signal, session, sid, cp, pin, proof, proof_pin,
+                                      provider, fixtures.anchors(provider, dates))
+
+
+def process(catalog, model, signal, end, cp, pin, pos, phase, **options):
+    asof = json.loads(cp)['asof']
+    days = [d for d in catalog.sessions[signal] if asof < d <= end]
+    return window.process_window(catalog, model, signal, end, cp, pin, pos, phase,
+                                 position_pins={}, phase_pins=fixtures.anchors(phase, days), **options)
+
+
 class DependencyTests(unittest.TestCase):
     def test_cash_zero_needs_full_proofs_and_nonzero_stops(self):
         cp, pin = fixtures.fresh(CAT, 'H', '2020-02-28')
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-02-28', '2020-03-13', DTE, ['2020-03-13'])
         provider = positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: 0}})
-        result = dependency.cash_dependency(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin, provider)
+        result = cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin, provider)
         self.assertEqual((result['decision'], result['source_status'], result['old_open']), ('NO_NEW_RIGHT_CONDITIONAL', 'STOP', 0))
+        for field in ('basis_complete', 'cash_only', 'links_complete'):
+            changed = json.loads(proof)
+            changed[field] = False
+            altered = window.encode(changed)
+            with self.assertRaises(window.Stop):
+                cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, altered, window.sha(altered), provider)
+        changed = json.loads(proof)
+        changed['linked_ids'] = [DTE, 'CHILD']
+        altered = window.encode(changed)
+        with self.assertRaises(window.Stop):
+            cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, altered, window.sha(altered), provider)
         for value in (1, None):
             with self.assertRaises(window.Stop):
-                dependency.cash_dependency(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin,
+                cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin,
                                            positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: value}}))
         bad = json.loads(cp)
         bad['queue_complete'] = False
         payload = window.encode(bad)
         with self.assertRaises(window.Stop):
-            dependency.cash_dependency(CAT, 'H', '2020-02-28', '2020-03-13', DTE, payload, window.sha(payload), proof, proof_pin, provider)
+            cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, payload, window.sha(payload), proof, proof_pin, provider)
 
     def test_t_conflict_needs_both_dates(self):
         sid = 'CUSIP.00206R102'
@@ -49,20 +73,35 @@ class DependencyTests(unittest.TestCase):
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-09-30', '2020-10-08', sid, ['2020-10-08'])
         provider = positions('H', 'SYNTHETIC', {'2020-10-08': {sid: 0}, '2020-10-09': {sid: 0}})
         with self.assertRaises(window.Stop):
-            dependency.cash_dependency(CAT, 'H', '2020-09-30', '2020-10-08', sid, cp, pin, proof, proof_pin, provider)
+            cash(CAT, 'H', '2020-09-30', '2020-10-08', sid, cp, pin, proof, proof_pin, provider)
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-09-30', '2020-10-08', sid, ['2020-10-08', '2020-10-09'])
-        result = dependency.cash_dependency(CAT, 'H', '2020-09-30', '2020-10-08', sid, cp, pin, proof, proof_pin, provider)
+        result = cash(CAT, 'H', '2020-09-30', '2020-10-08', sid, cp, pin, proof, proof_pin, provider)
         self.assertEqual(result['decision'], 'NO_NEW_RIGHT_CONDITIONAL')
         self.assertEqual(result['date_status'], 'UNKNOWN_CONFLICT')
+
+    def test_self_rehashed_zero_is_not_an_independent_position_pin(self):
+        cp, pin = fixtures.fresh(CAT, 'H', '2020-02-28')
+        proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-02-28', '2020-03-13', DTE, ['2020-03-13'])
+        trusted = positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: 1}})
+        pins = fixtures.anchors(trusted, ['2020-03-13'])
+        def altered(session):
+            data, _ = trusted(session)
+            doc = json.loads(data)
+            doc['positions'][DTE]['quantity'] = 0
+            data = window.encode(doc)
+            return data, window.sha(data)
+        with self.assertRaises(window.Stop):
+            dependency.cash_dependency(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin,
+                                       altered, pins)
 
     def test_old_positive_right_is_preserved_and_paid_after_phase(self):
         old = fixtures.synthetic_right(CAT, '2020-02-28', '2020-03-02', '2020-03-12', DTE, '0.5', '2020-03-13', 1)
         cp, pin = old['checkpoint'], window.sha(old['checkpoint'])
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-02-28', '2020-03-13', DTE, ['2020-03-13'])
-        result = dependency.cash_dependency(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin,
+        result = cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin,
                                             positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: 0}}))
         self.assertEqual((result['old_positive'], result['payments_due'], result['checkpoint_sha256']), (1, 1, pin))
-        follow = window.process_window(CAT, 'H', '2020-02-28', '2020-03-13', cp, pin,
+        follow = process(CAT, 'H', '2020-02-28', '2020-03-13', cp, pin,
                                        positions('H', 'SYNTHETIC', {}), fixtures.phase('H', 'SYNTHETIC'), synthetic_rows=[])
         self.assertEqual(follow['status'], 'CONDITIONAL')
         self.assertEqual([(r['type'], r['origin'], r['amount_usd']) for r in follow['events']], [('dividend_payment', '2020-03-02', '0.5')])
@@ -99,6 +138,19 @@ class DependencyTests(unittest.TestCase):
         proof, proof_sha = pfe_proof('H', '2020-11-17', cp_sha, pos_sha, {PFE: 'RELATED'}, claims)
         with self.assertRaises(window.Stop):
             dependency.pfe_dependency(CAT, 'H', '2020-11-17', cp, cp_sha, pos, pos_sha, proof, proof_sha)
+
+    def test_pfe_missing_or_altered_zero_audit_blocks(self):
+        original = fixtures.synthetic_right(CAT, '2020-10-30', '2020-11-05', '2020-11-16', PFE, '0.38', '2020-12-01', 0)
+        document = json.loads(original['checkpoint'])
+        document['ledger_state']['rights'] = []
+        missing = window.encode(document)
+        altered = fixtures.synthetic_right(CAT, '2020-10-30', '2020-11-05', '2020-11-16', PFE, '0.39', '2020-12-01', 0)['checkpoint']
+        pos, pos_sha = positions('H', 'SYNTHETIC', {'2020-11-17': {PFE: 0}})('2020-11-17')
+        for cp, claims in ((missing, {}), (altered, {f'H|{PFE}|2020-11-05': 'FIXED_CASH_ONLY'})):
+            pin = window.sha(cp)
+            proof, proof_sha = pfe_proof('H', '2020-11-17', pin, pos_sha, {PFE: 'RELATED'}, claims)
+            with self.assertRaisesRegex(window.Stop, 'missing_or_changed_zero_cash_audit'):
+                dependency.pfe_dependency(CAT, 'H', '2020-11-17', cp, pin, pos, pos_sha, proof, proof_sha)
 
 
 if __name__ == '__main__':
