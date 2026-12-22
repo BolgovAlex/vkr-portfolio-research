@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fixtures
 import window
 
 
@@ -72,6 +73,28 @@ class WindowTests(unittest.TestCase):
         s, _ = CAT.ledger.pay_after_trades(s, '2020-01-02', True, CAT.calendar)
         with self.assertRaises(window.Stop):
             window.checkpoint(CAT, 'H', s, 'SYNTHETIC', True, 'SYNTHETIC')
+
+    def test_synthetic_right_cannot_enter_external_or_archive_scope(self):
+        cases = [('2020-09-30', '2020-10-08', '2020-10-30', 'CUSIP.00206R102', '0.52', '2020-11-02', 1),
+                 ('2020-10-30', '2020-11-05', '2020-11-16', 'CUSIP.717081103', '0.38', '2020-12-01', 0)]
+        for signal, origin, end, sid, rate, due, qty in cases:
+            result = fixtures.synthetic_right(CAT, signal, origin, end, sid, rate, due, qty)
+            doc = json.loads(result['checkpoint'])
+            for scope in ('ARCHIVE', 'EXTERNAL'):
+                with self.subTest(sid=sid, scope=scope):
+                    with self.assertRaisesRegex(window.Stop, 'source_provenance_or_scope_mismatch'):
+                        window.checkpoint(CAT, 'H', doc['ledger_state'], scope, True, 'INDEPENDENT_REFERENCE')
+                    doc['scope'] = scope
+                    forged = window.encode(doc)
+                    with self.assertRaisesRegex(window.Stop, 'source_provenance_or_scope_mismatch'):
+                        window.restore_checkpoint(CAT, 'H', forged, window.sha(forged))
+            if sid == 'CUSIP.00206R102':
+                signature = doc['ledger_state']['rights'][0]['source_signature']
+                fields = {'admission': 'SOURCE_CONDITIONAL', 'source_status': 'cash_amount_and_payable_supported',
+                          'raw_cash_usd': rate}
+                doc['ledger_state']['rights'][0]['source_signature'] = [[k, fields.get(k, v)] for k, v in signature]
+                with self.assertRaisesRegex(window.Stop, 'source_provenance_or_scope_mismatch'):
+                    window.checkpoint(CAT, 'H', doc['ledger_state'], 'EXTERNAL', True, 'INDEPENDENT_REFERENCE')
 
     def test_supported_event_and_sidecar(self):
         cp, pin = initial('2019-12-31')

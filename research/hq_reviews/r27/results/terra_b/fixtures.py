@@ -14,6 +14,18 @@ def fresh(catalog, model, signal, scope='SYNTHETIC', evidence_ref=None):
     return payload, window.sha(payload)
 
 
+def empty_before(catalog, model, signal, session):
+    """Искусственная полная очередь на предыдущей закрытой сессии"""
+    days = catalog.sessions[signal]
+    index = days.index(session)
+    previous = days[index - 1] if index else signal
+    ref = 'SYNTHETIC_EMPTY_COMPLETE_QUEUE_ASOF_PREVIOUS_SESSION'
+    state = catalog.ledger.new_state(True, ref, catalog.calendar)
+    state['last_closed_date'] = previous
+    payload = window.checkpoint(catalog, model, state, 'SYNTHETIC', True, ref)
+    return payload, window.sha(payload)
+
+
 def positions(model, scope, by_date, evidence_ref=None, catalog=None):
     def provide(session):
         entries = dict(by_date.get(session, {}))

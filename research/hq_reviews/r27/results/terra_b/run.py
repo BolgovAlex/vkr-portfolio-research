@@ -247,7 +247,7 @@ def gates(catalog):
                 observed.append('STOP')
         if observed != ['STOP', 'STOP']:
             raise window.Stop('gates', 'quantity_baseline_mismatch', signal=signal, date=session, security_id=sid)
-        cp, pin = fixtures.fresh(catalog, 'H', signal)
+        cp, pin = fixtures.empty_before(catalog, 'H', signal, session)
         dates = [session] + ([term['alternative_date']] if term['alternative_date'] else [])
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', signal, session, sid, dates)
         zero_provider = fixtures.positions('H', 'SYNTHETIC', {d: {sid: 0} for d in dates}, catalog=catalog)

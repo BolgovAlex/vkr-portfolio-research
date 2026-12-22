@@ -15,10 +15,16 @@ def _one_term(catalog, signal, session, sid):
     return found[0]
 
 
-def _queue(catalog, model, checkpoint_payload, checkpoint_sha, session):
+def _queue(catalog, model, signal, checkpoint_payload, checkpoint_sha, session):
     doc = window.restore_checkpoint(catalog, model, checkpoint_payload, checkpoint_sha)
-    if doc['asof'] >= session:
-        raise window.Stop('dependency', 'queue_not_before_event', model=model, date=session)
+    sessions = catalog.sessions.get(signal, ())
+    if session not in sessions:
+        raise window.Stop('dependency', 'event_outside_signal_window', model=model, signal=signal, date=session)
+    index = sessions.index(session)
+    previous = sessions[index - 1] if index else signal
+    if doc['asof'] != previous:
+        raise window.Stop('dependency', 'queue_not_at_previous_session', model=model, signal=signal,
+                          date=session, expected=previous, actual=doc['asof'])
     open_rows = [r for r in doc['ledger_state']['rights'] if r['status'] == 'OPEN']
     if any(r['scheduled_date'] < session for r in open_rows):
         raise window.Stop('dependency', 'old_right_overdue', model=model, date=session)
@@ -29,7 +35,7 @@ def cash_dependency(catalog, model, signal, session, sid, checkpoint_payload, ch
                     date_proof_payload, date_proof_sha, positions_provider, position_pins):
     """Только новое начисление, старые права остаются в неизменном снимке"""
     term = _one_term(catalog, signal, session, sid)
-    doc, old = _queue(catalog, model, checkpoint_payload, checkpoint_sha, session)
+    doc, old = _queue(catalog, model, signal, checkpoint_payload, checkpoint_sha, session)
     proof = window.pinned_document(date_proof_payload, date_proof_sha, 'date_proof')
     required = {'model', 'signal', 'date', 'security_id', 'scope', 'complete', 'evidence_ref', 'possible_dates',
                 'basis_complete', 'cash_only', 'basis_evidence_ref', 'links_complete', 'linked_ids', 'links_evidence_ref'}
@@ -54,7 +60,13 @@ def cash_dependency(catalog, model, signal, session, sid, checkpoint_payload, ch
     for day in dates:
         if day not in catalog.sessions[signal]:
             raise window.Stop('dependency', 'date_outside_window', model=model, signal=signal, date=day, security_id=sid)
-        payload, _ = positions_provider(day)
+        try:
+            payload, _ = positions_provider(day)
+        except window.Stop:
+            raise
+        except (KeyError, OSError, TypeError, ValueError) as error:
+            raise window.Stop('positions', 'position_provider_unavailable', model=model, signal=signal,
+                              date=day, security_id=sid) from error
         pin = position_pins.get(day) if isinstance(position_pins, dict) else None
         inv = window.position_document(payload, pin, model, day, doc['scope'], catalog.universe[signal])
         for related_sid in linked:
@@ -78,7 +90,7 @@ def pfe_dependency(catalog, model, session, checkpoint_payload, checkpoint_sha,
     raw = [r for r in catalog.events if (r['signal'], r['date'], r['security_id']) == ('2020-10-30', session, PFE)]
     if len(raw) != 1 or raw[0]['event_type'] != 'splits' or raw[0]['basis_failure'] != 'True' or raw[0]['usability'] != 'STOP':
         raise window.Stop('pfe', 'missing_original_stopped_basis', model=model, date=session, security_id=PFE)
-    doc, old = _queue(catalog, model, checkpoint_payload, checkpoint_sha, session)
+    doc, old = _queue(catalog, model, '2020-10-30', checkpoint_payload, checkpoint_sha, session)
     positions = window.position_document(positions_payload, positions_sha, model, session, doc['scope'], catalog.universe['2020-10-30'])
     proof = window.pinned_document(proof_payload, proof_sha, 'pfe_proof')
     required = {'model', 'date', 'scope', 'source_status', 'links_complete', 'basis_complete', 'rights_complete',

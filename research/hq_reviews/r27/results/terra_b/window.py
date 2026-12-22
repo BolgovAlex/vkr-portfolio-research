@@ -166,6 +166,31 @@ class Catalog:
         return [r for r in self.events if r['signal'] == signal and r['date'] == session]
 
 
+def _validate_scope_provenance(catalog, model, state, scope):
+    for right in state['rights']:
+        signature = right['source_signature']
+        admission = dict(signature).get('admission')
+        if scope == 'SYNTHETIC':
+            if admission != 'SYNTHETIC':
+                raise Stop('checkpoint', 'non_synthetic_right_in_synthetic_scope', model=model,
+                           date=right['origin'], security_id=right['security_id'])
+            continue
+        matches = []
+        for source in catalog.events:
+            if (source['date'], source['security_id'], source['event_type']) != (right['origin'], right['security_id'], 'dividends'):
+                continue
+            try:
+                base_gate(source)
+            except Stop:
+                continue
+            event = ledger_event(source, catalog.windows[source['signal']]['end'], scope)
+            if catalog.ledger._signature(event) == signature:
+                matches.append(source)
+        if admission != 'SOURCE_CONDITIONAL' or not matches:
+            raise Stop('checkpoint', 'source_provenance_or_scope_mismatch', model=model,
+                       date=right['origin'], security_id=right['security_id'])
+
+
 def checkpoint(catalog, model, state, scope, queue_complete, evidence_ref):
     if model not in catalog.ledger.MODELS or queue_complete is not True or scope not in ('ARCHIVE', 'SYNTHETIC', 'EXTERNAL'):
         raise Stop('checkpoint', 'incomplete_queue_or_scope', model=model)
@@ -176,6 +201,7 @@ def checkpoint(catalog, model, state, scope, queue_complete, evidence_ref):
         raise Stop('checkpoint', str(error), model=model) from error
     if state['active_date'] or any(r['model'] != model for r in state['rights']):
         raise Stop('checkpoint', 'active_day_or_other_model', model=model)
+    _validate_scope_provenance(catalog, model, state, scope)
     return encode(dict(model=model, asof=state['last_closed_date'], queue_complete=True,
                        evidence_ref=evidence_ref, scope=scope, ledger_state=state))
 
@@ -194,6 +220,7 @@ def restore_checkpoint(catalog, model, payload, expected_sha):
     state = doc['ledger_state']
     if doc['asof'] != state['last_closed_date'] or state['active_date'] or any(r['model'] != model for r in state['rights']):
         raise Stop('checkpoint', 'wrong_date_active_or_other_model', model=model)
+    _validate_scope_provenance(catalog, model, state, doc['scope'])
     return doc
 
 

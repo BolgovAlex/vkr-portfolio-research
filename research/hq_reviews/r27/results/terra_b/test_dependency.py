@@ -41,7 +41,7 @@ def process(catalog, model, signal, end, cp, pin, pos, phase, **options):
 
 class DependencyTests(unittest.TestCase):
     def test_cash_zero_needs_full_proofs_and_nonzero_stops(self):
-        cp, pin = fixtures.fresh(CAT, 'H', '2020-02-28')
+        cp, pin = fixtures.empty_before(CAT, 'H', '2020-02-28', '2020-03-13')
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-02-28', '2020-03-13', DTE, ['2020-03-13'])
         provider = positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: 0}})
         result = cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin, provider)
@@ -69,7 +69,7 @@ class DependencyTests(unittest.TestCase):
 
     def test_t_conflict_needs_both_dates(self):
         sid = 'CUSIP.00206R102'
-        cp, pin = fixtures.fresh(CAT, 'H', '2020-09-30')
+        cp, pin = fixtures.empty_before(CAT, 'H', '2020-09-30', '2020-10-08')
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-09-30', '2020-10-08', sid, ['2020-10-08'])
         provider = positions('H', 'SYNTHETIC', {'2020-10-08': {sid: 0}, '2020-10-09': {sid: 0}})
         with self.assertRaises(window.Stop):
@@ -80,7 +80,7 @@ class DependencyTests(unittest.TestCase):
         self.assertEqual(result['date_status'], 'UNKNOWN_CONFLICT')
 
     def test_self_rehashed_zero_is_not_an_independent_position_pin(self):
-        cp, pin = fixtures.fresh(CAT, 'H', '2020-02-28')
+        cp, pin = fixtures.empty_before(CAT, 'H', '2020-02-28', '2020-03-13')
         proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-02-28', '2020-03-13', DTE, ['2020-03-13'])
         trusted = positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: 1}})
         pins = fixtures.anchors(trusted, ['2020-03-13'])
@@ -93,6 +93,29 @@ class DependencyTests(unittest.TestCase):
         with self.assertRaises(window.Stop):
             dependency.cash_dependency(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin,
                                        altered, pins)
+
+    def test_dependency_rejects_stale_queue_even_with_valid_hash(self):
+        cp, pin = fixtures.fresh(CAT, 'H', '2020-02-28')
+        proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-02-28', '2020-03-13', DTE, ['2020-03-13'])
+        provider = positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: 0}})
+        with self.assertRaisesRegex(window.Stop, 'queue_not_at_previous_session'):
+            cash(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin, proof, proof_pin, provider)
+        first_cp, first_pin = fixtures.empty_before(CAT, 'H', '2020-02-28', '2020-03-02')
+        first, _ = dependency._queue(CAT, 'H', '2020-02-28', first_cp, first_pin, '2020-03-02')
+        self.assertEqual(first['asof'], '2020-02-28')
+
+    def test_missing_position_provider_returns_keyed_stop(self):
+        cp, pin = fixtures.empty_before(CAT, 'H', '2020-02-28', '2020-03-13')
+        proof, proof_pin = fixtures.date_proof('H', 'SYNTHETIC', '2020-02-28', '2020-03-13', DTE, ['2020-03-13'])
+        def missing_file(_):
+            raise FileNotFoundError('missing inventory')
+        for provider in ({}.__getitem__, missing_file):
+            with self.assertRaises(window.Stop) as caught:
+                dependency.cash_dependency(CAT, 'H', '2020-02-28', '2020-03-13', DTE, cp, pin,
+                                           proof, proof_pin, provider, {})
+            self.assertEqual(caught.exception.reason, 'position_provider_unavailable')
+            self.assertEqual(caught.exception.key['date'], '2020-03-13')
+            self.assertEqual(caught.exception.key['security_id'], DTE)
 
     def test_old_positive_right_is_preserved_and_paid_after_phase(self):
         old = fixtures.synthetic_right(CAT, '2020-02-28', '2020-03-02', '2020-03-12', DTE, '0.5', '2020-03-13', 1)
@@ -137,6 +160,18 @@ class DependencyTests(unittest.TestCase):
         claims = {f'H|{PFE}|2020-11-05': 'FIXED_CASH_ONLY'}
         proof, proof_sha = pfe_proof('H', '2020-11-17', cp_sha, pos_sha, {PFE: 'RELATED'}, claims)
         with self.assertRaises(window.Stop):
+            dependency.pfe_dependency(CAT, 'H', '2020-11-17', cp, cp_sha, pos, pos_sha, proof, proof_sha)
+
+    def test_pfe_rejects_stale_but_complete_rehashed_queue(self):
+        original = fixtures.synthetic_right(CAT, '2020-10-30', '2020-11-05', '2020-11-16', PFE, '0.38', '2020-12-01', 0)
+        document = json.loads(original['checkpoint'])
+        document['asof'] = document['ledger_state']['last_closed_date'] = '2020-11-05'
+        cp = window.encode(document)
+        cp_sha = window.sha(cp)
+        pos, pos_sha = positions('H', 'SYNTHETIC', {'2020-11-17': {PFE: 0}})('2020-11-17')
+        claims = {f'H|{PFE}|2020-11-05': 'FIXED_CASH_ONLY'}
+        proof, proof_sha = pfe_proof('H', '2020-11-17', cp_sha, pos_sha, {PFE: 'RELATED'}, claims)
+        with self.assertRaisesRegex(window.Stop, 'queue_not_at_previous_session'):
             dependency.pfe_dependency(CAT, 'H', '2020-11-17', cp, cp_sha, pos, pos_sha, proof, proof_sha)
 
     def test_pfe_missing_or_altered_zero_audit_blocks(self):
