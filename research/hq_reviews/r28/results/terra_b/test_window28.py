@@ -56,6 +56,24 @@ class Window28Tests(unittest.TestCase):
                                        lambda _: None, lambda _: None, position_pins={}, phase_pins={},
                                        accept_fixed_tape=True)
 
+    def test_provider_cannot_change_pinned_catalog_during_day(self):
+        for field in ('positions_provider', 'phase_provider'):
+            with self.subTest(provider=field):
+                args = self.prepare()
+                original = args[field]
+                original_events = self.cat.events
+                def tamper(day):
+                    result = original(day)
+                    self.cat.events = original_events[1:]
+                    return result
+                args[field] = tamper
+                try:
+                    result = self.run_window(args)
+                finally:
+                    self.cat.events = original_events
+                self.assert_stopped(result, '2020-03-13')
+                self.assertEqual(result['events'], [])
+
     def prepare(self, signal='2020-02-28', day='2020-03-13', model='H', quantities=None,
                 dates=None, checkpoint=None):
         cat, f = self.cat, self.f

@@ -6,6 +6,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import sys
 from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
@@ -440,6 +441,7 @@ def main():
     output, issues = args.output, []
     module, bundle = None, None
     summary = dict(status='STOP', status_scope='WORK_CHECKS', source_status='UNKNOWN',
+                   python=sys.version.split()[0], python_implementation=sys.implementation.name,
                    source_event_count=0, source_flags=0, windows=0,
                    scope='US_DEVELOPMENT_2019-12-31_TO_2020-12-30',
                    source_completeness='UNKNOWN', actual_cash_available='UNKNOWN',

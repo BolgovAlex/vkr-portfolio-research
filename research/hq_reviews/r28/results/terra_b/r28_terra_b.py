@@ -97,13 +97,20 @@ class Bundle:
     def _catalog_digest(self):
         c = self.catalog
         data = dict(events=[dict(row) for row in c.events], terms=[dict(row) for row in c.terms],
+                    cash_checks=[dict(row) for row in c.cash_checks], pfe=[dict(row) for row in c.pfe],
                     windows={key: dict(value) for key, value in c.windows.items()},
                     sessions={key: list(value) for key, value in c.sessions.items()},
-                    universe={key: list(value) for key, value in c.universe.items()})
+                    universe={key: list(value) for key, value in c.universe.items()},
+                    calendar_sha256=c.calendar.sha256,
+                    calendar_days={key: list(value) for key, value in c.calendar._days.items()})
         return digest(self.window.encode(data))
 
     def verify_catalog(self):
-        if self._catalog_digest() != self._catalog_sha:
+        try:
+            matches = self._catalog_digest() == self._catalog_sha
+        except (AttributeError, TypeError, ValueError):
+            matches = False
+        if not matches:
             raise self.window.Stop('source', 'live_catalog_modified')
 
 
@@ -193,7 +200,9 @@ def process_window(bundle, model, signal, end, checkpoint_payload, checkpoint_sh
 
     def safe_positions(day):
         try:
-            return positions_provider(day)
+            value = positions_provider(day)
+            bundle.verify_catalog()
+            return value
         except w.Stop:
             raise
         except Exception as error:
@@ -202,7 +211,9 @@ def process_window(bundle, model, signal, end, checkpoint_payload, checkpoint_sh
 
     def safe_phase(day):
         try:
-            return phase_provider(day)
+            value = phase_provider(day)
+            bundle.verify_catalog()
+            return value
         except w.Stop:
             raise
         except Exception as error:
