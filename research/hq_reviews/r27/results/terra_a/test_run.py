@@ -1,12 +1,15 @@
 """Искусственные тесты происхождения состояния и стыка с отметкой Sol 1."""
 
 import copy
+import csv
 import hashlib
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -87,6 +90,27 @@ class LockTests(unittest.TestCase):
                 lock.read("example.csv")
             with self.assertRaisesRegex(ValueError, "missing independent input SHA"):
                 lock.read("unlisted.csv")
+
+
+class StopOutputTests(unittest.TestCase):
+    def test_packet_and_calendar_stop_keep_known_keys_and_actions(self):
+        failures = [
+            ("prepare", run.bridge.Stop("order commitment", key={"model": "H", "signal": "2020-01-31", "execution": "2020-02-03"}, action="verify_packet_manifest")),
+            ("open_window", run.bridge.Stop("sessions missing for signal", key={"signal": "2019-12-31", "execution": "2020-01-02"}, action="open_window_calendar")),
+        ]
+        for target, error in failures:
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "out"
+                with patch.object(run.bridge, target, side_effect=error), self.assertRaises(run.bridge.Stop):
+                    run.main(ROOT, output)
+                with (output / "issues.csv").open(newline="", encoding="utf-8") as handle:
+                    issues = list(csv.DictReader(handle))
+                self.assertEqual(len(issues), 1)
+                for name, value in error.key.items():
+                    self.assertEqual(issues[0][name], value)
+                self.assertEqual((issues[0]["status"], issues[0]["dependent_action"], issues[0]["reason"]),
+                                 ("STOP", error.action, error.reason))
+                self.assertEqual(json.loads((output / "summary.json").read_text())["code_status"], "STOP")
 
 
 if __name__ == "__main__":

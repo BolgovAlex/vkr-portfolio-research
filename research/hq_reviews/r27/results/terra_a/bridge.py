@@ -32,14 +32,53 @@ _TOKEN = object()
 
 
 class Stop(ValueError):
-    """Нарушение контракта, а не неизвестная цена."""
+    """Нарушение контракта с известным ключом и зависимым действием."""
+
+    def __init__(self, reason, *, key=None, action=""):
+        self.reason = str(reason)
+        self.key = dict(key or {})
+        self.action = action
+        super().__init__(self.reason)
+
+
+def _with_context(error, *, key=None, action=""):
+    combined = dict(key or {})
+    combined.update(getattr(error, "key", {}))
+    return Stop(getattr(error, "reason", str(error)), key=combined,
+                action=getattr(error, "action", "") or action)
+
+
+def _r22_details(error):
+    """Восстановить известный ключ из цепочки исключений R26/R22."""
+    current = error
+    fallback = str(error)
+    while current is not None:
+        details = current.args[0] if current.args else None
+        if isinstance(details, tuple) and details and isinstance(details[0], str):
+            reason = details[0]
+            key = {}
+            if (len(details) >= 3 and isinstance(details[1], tuple)
+                    and isinstance(details[2], tuple)):
+                for name, value in zip(details[1], details[2]):
+                    if name in ("model", "signal", "execution", "security_id", "date") and value:
+                        key[name] = value
+            elif len(details) >= 2 and isinstance(details[1], tuple):
+                values = details[1]
+                if len(values) in (3, 4):
+                    key = dict(zip(ORDER_FIELDS[:len(values)], values))
+            return reason, key
+        if isinstance(current, ValueError) and str(current):
+            fallback = str(current)
+        current = current.__cause__
+    return fallback, {}
 
 
 def _checked(raw, expected, label):
     if (not isinstance(raw, bytes) or not isinstance(expected, str)
             or not HEX256.fullmatch(expected)
             or hashlib.sha256(raw).hexdigest() != expected):
-        raise Stop(f"{label}: SHA mismatch or missing trusted SHA")
+        raise Stop(f"{label}: SHA mismatch or missing trusted SHA",
+                   action=f"verify_{label.replace(' ', '_')}_sha")
     return raw
 
 
@@ -200,17 +239,37 @@ def prepare(root, order_bytes, trusted_orders_sha, manifest_bytes, trusted_manif
             raise Stop("prefix manifest covers different signals")
         orders = [row for row in orders if row["signal"] == signal_filter]
     if legacy:
-        orders = [dict(row, signal_mark_usd=_legacy_mark(row["signal_mark_usd"])) for row in orders]
+        normalized = []
+        for row in orders:
+            try:
+                normalized.append(dict(row, signal_mark_usd=_legacy_mark(row["signal_mark_usd"])))
+            except Stop as error:
+                key = {name: row[name] for name in ORDER_FIELDS[:4] if row.get(name)}
+                raise _with_context(error, key=key, action="normalize_legacy_mark") from error
+        orders = normalized
+    for row in orders:
+        try:
+            int(row["signed_order"])
+        except (ValueError, TypeError) as error:
+            key = {name: row[name] for name in ORDER_FIELDS[:4] if row.get(name)}
+            raise Stop("invalid signed_order", key=key, action="verify_packet_manifest") from error
     for row in packets:
-        signal = _iso(row["signal"], "packet signal")
-        execution = _iso(row["execution"], "packet execution")
+        key = {name: row[name] for name in ORDER_FIELDS[:3] if row.get(name)}
+        try:
+            signal = _iso(row["signal"], "packet signal")
+            execution = _iso(row["execution"], "packet execution")
+        except Stop as error:
+            raise _with_context(error, key=key, action="verify_packet_manifest") from error
         if not (date(2019, 12, 31) <= signal <= date(2020, 12, 30)
                 and signal < execution <= date(2020, 12, 30)):
-            raise Stop("packet date outside allowed development period")
+            raise Stop("packet date outside allowed development period", key=key,
+                       action="verify_packet_manifest")
     try:
         engine.verify_packets(root, manifest_bytes, trusted_manifest_sha, orders)
     except ValueError as error:
-        raise Stop("R22 packet verification failed") from error
+        reason, key = _r22_details(error)
+        raise Stop(f"R22 packet verification failed: {reason}", key=key,
+                   action="verify_packet_manifest") from error
     return VerifiedPacket(_TOKEN, engine, orders, packets, trusted_orders_sha,
                           trusted_manifest_sha, legacy)
 
@@ -219,14 +278,17 @@ def _index(rows, fields, label, signal):
     result = {}
     for row in rows:
         if not isinstance(row, dict):
-            raise Stop(f"{label}: invalid row")
+            raise Stop(f"{label}: invalid row", key={"signal": signal}, action=f"index_{label}")
         key = tuple(row.get(field) for field in fields)
+        details = {"signal": signal}
+        details.update({name: row[name] for name in fields if row.get(name)})
         if any(not isinstance(value, str) or not value or value != value.strip() for value in key):
-            raise Stop(f"{label}: incomplete key")
+            raise Stop(f"{label}: incomplete key", key=details, action=f"index_{label}")
         if row.get("signal") != signal:
-            raise Stop(f"{label}: different signal")
+            raise Stop(f"{label}: different signal, expected {signal}", key=details,
+                       action=f"index_{label}")
         if key in result:
-            raise Stop(f"{label}: duplicate key {key}")
+            raise Stop(f"{label}: duplicate key {key}", key=details, action=f"index_{label}")
         result[key] = row
     return result
 
@@ -243,13 +305,18 @@ class Window:
         self._book = packet._engine.PriceBook(prices)
 
     def quote(self, day, security_id):
+        key = {"signal": self.signal, "date": day, "security_id": security_id}
         if day not in self.sessions:
-            raise Stop(f"price date outside window: {(self.signal, day, security_id)}")
-        return self._book.quote(self.signal, day, security_id)
+            raise Stop(f"price date outside window: {(self.signal, day, security_id)}",
+                       key=key, action="quote_price")
+        answer = self._book.quote(self.signal, day, security_id)
+        answer["action"] = "quote_price"
+        return answer
 
     def fills(self, holdings_rows, marks_rows, *, inventory_complete=False, mark_verified=False):
         if type(inventory_complete) is not bool or type(mark_verified) is not bool:
-            raise Stop("inventory and mark attestations must be bool")
+            raise Stop("inventory and mark attestations must be bool",
+                       key={"signal": self.signal}, action="execute_order")
         holdings = _index(holdings_rows, ("model", "signal", "security_id"), "holdings", self.signal)
         marks = _index(marks_rows, ("signal", "security_id"), "marks", self.signal)
         result = []
@@ -259,46 +326,69 @@ class Window:
             holding = holdings.get((order["model"], self.signal, order["security_id"]))
             mark = marks.get((self.signal, order["security_id"]))
             quote = self.quote(order["execution"], order["security_id"])
+            key = {name: order[name] for name in ORDER_FIELDS[:4]}
+            if quote["status"] == "STOP":
+                raise Stop(f"invalid execution price: {quote['reason']}", key=key,
+                           action="execute_order")
             try:
                 answer = self._packet._engine.execute_order(
                     order, holding, mark, self.sessions[0], quote,
                     inventory_complete=inventory_complete, mark_verified=mark_verified)
             except ValueError as error:
-                key = tuple(order[k] for k in ORDER_FIELDS[:4])
-                raise Stop(f"execution {key}: {error}") from error
+                raise Stop(f"execution {tuple(key.values())}: {error}", key=key,
+                           action="execute_order") from error
+            if quote["status"] == "UNKNOWN" and answer["status"] == "UNKNOWN":
+                answer["reason"] += f";PRICE_SOURCE:{quote['reason']}"
+            answer["action"] = "execute_order"
             result.append(answer)
         return result
 
 
 def open_window(packet, signal, session_bytes, trusted_sessions_sha, price_bytes, trusted_prices_sha):
     """Проверить календарь и цены после приема пакета, выделить одно окно."""
+    context = {"signal": signal} if signal else {}
     if not isinstance(packet, VerifiedPacket):
-        raise Stop("window requires a verified packet")
-    _iso(signal, "window signal")
+        raise Stop("window requires a verified packet", key=context, action="open_window")
+    try:
+        signal_day = _iso(signal, "window signal")
+    except Stop as error:
+        raise _with_context(error, key=context, action="open_window") from error
     packages = [row for row in packet.packets if row["signal"] == signal]
     if not packages:
-        raise Stop("signal absent from verified packet")
+        raise Stop("signal absent from verified packet", key=context, action="open_window")
+    if len(packages) == 1:
+        context["model"] = packages[0]["model"]
     executions = {row["execution"] for row in packages}
     if len(executions) != 1:
-        raise Stop("different execution sessions in the same window")
-    _checked(session_bytes, trusted_sessions_sha, "sessions")
-    calendar = _csv(session_bytes, ("signal", "date"), "sessions", exact=True)
-    days = [row["date"] for row in calendar if row["signal"] == signal]
-    if not days:
-        raise Stop("sessions missing for signal")
-    parsed = [_iso(day, "session") for day in days]
-    if (len(set(days)) != len(days) or parsed != sorted(parsed)
-            or any(day <= _iso(signal, "window signal") or day > date(2020, 12, 30) for day in parsed)):
-        raise Stop("invalid window sessions")
-    if days[0] != next(iter(executions)):
-        raise Stop("execution is not the first session")
-    _checked(price_bytes, trusted_prices_sha, "prices")
-    prices = _window_prices(price_bytes, signal)
+        raise Stop("different execution sessions in the same window", key=context,
+                   action="open_window_calendar")
+    context["execution"] = next(iter(executions))
+    try:
+        _checked(session_bytes, trusted_sessions_sha, "sessions")
+        calendar = _csv(session_bytes, ("signal", "date"), "sessions", exact=True)
+        days = [row["date"] for row in calendar if row["signal"] == signal]
+        if not days:
+            raise Stop("sessions missing for signal")
+        parsed = [_iso(day, "session") for day in days]
+        if (len(set(days)) != len(days) or parsed != sorted(parsed)
+                or any(day <= signal_day or day > date(2020, 12, 30) for day in parsed)):
+            raise Stop("invalid window sessions")
+        if days[0] != context["execution"]:
+            raise Stop("execution is not the first session")
+    except Stop as error:
+        raise _with_context(error, key=context, action="open_window_calendar") from error
+    try:
+        _checked(price_bytes, trusted_prices_sha, "prices")
+        prices = _window_prices(price_bytes, signal)
+    except Stop as error:
+        raise _with_context(error, key=context, action="load_window_prices") from error
     seen = set()
     for row in prices:
         key = (row["signal"], row["date"], row["security_id"])
         if (any(not isinstance(item, str) or not item or item != item.strip() for item in key)
                 or row["date"] not in days or key in seen):
-            raise Stop(f"invalid or duplicate window price key: {key}")
+            details = {name: value for name, value in zip(("signal", "date", "security_id"), key) if value}
+            raise Stop(f"invalid or duplicate window price key: {key}", key=details,
+                       action="load_window_prices")
         seen.add(key)
     return Window(_TOKEN, packet, signal, days, prices)

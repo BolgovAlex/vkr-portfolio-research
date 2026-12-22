@@ -1,11 +1,12 @@
 {
   "code_version_or_hash": {
-    "bridge.py": "4617245865f83ceae61459e22cdf78a4aecadd17b0353620abd8b7fbb51160f2",
+    "bridge.py": "d9747e3bcd9b0b3070fc2f4df55b41fc015d0a4f83501c25e288a1f542e85b84",
     "conditional.py": "d374c8c3f9aec392d39e207a076794e792a02f809ec525edf24d3846ea6a82ac",
-    "run.py": "6b61d5ede7112d9512ba759b6b534cacad90bc7295bc5729d9acda3e1ae93ef3",
-    "test_bridge.py": "0b1bb06d3402f584a29ef3a07f96ef511586ef14c84dcfa9141da0289c690e8b",
+    "run.py": "0ebabaac0880e4930078c7bb95fe1c886f7fa79884ae70048af370bf5adf4521",
+    "test_bridge.py": "63b50ef9163642b416c3fd5c136c061b0cc67bf51ef39c5513b0020d6fbe95b0",
     "test_conditional.py": "565dcd19790a19193c66cc9deea2a1c1931dfda773c26bcf8b03680aee5335bf",
-    "test_run.py": "6f233624c7e0979a78d6077c4bfbe04ca4208ae5148d7b83a119695c91e24f17"
+    "test_run.py": "829e6a9b3b8fcfecdc5b4a0d852675685f4448aea700b606de353c4937d27c05",
+    "test_zero_states.py": "817950a0c12e6b2eaa6ee01b62bf8865cf9dc0023780b295502d781de11ff30a"
   },
   "configuration": {
     "cash_evidence": "only artificial confirmations, base remains UNKNOWN",
@@ -19,7 +20,7 @@
     ],
     "new_packet": "independently committed raw bytes without normalization",
     "new_trades_or_risk_run": false,
-    "zero_states": "10 independent signals by 3 models, no transfer"
+    "zero_states": "10 independent signals by 3 models, enumerated complete synthetic holdings, empty committed packets, no transfer"
   },
   "data_period": {
     "from_signal": "2019-12-31",
@@ -112,6 +113,7 @@
     "output/prices.csv",
     "output/summary.json",
     "output/synthetic_conditions.csv",
+    "output/zero_holdings.csv",
     "output/zero_states.csv"
   ],
   "protocol_id": "b12496b98e1b77ac84e141ae7253bd4adc5ce3cb",
@@ -119,12 +121,16 @@
   "reason_for_run": "Prepare a verified packet and single-window price interface on saved and synthetic inputs",
   "review": {
     "checks": [
-      "Independent review pending, see REVIEW.md"
+      "Initial review at d8a528a requested isolated packet/window checks and structured STOP diagnostics",
+      "Corrected revision awaits independent re-review"
     ],
-    "evidence": [],
-    "reviewer": null,
+    "evidence": [
+      "d8a528adfe7182b492b5259c6229f148867e8b98",
+      "tests.log"
+    ],
+    "reviewer": "independent_reviewer",
     "unresolved": [
-      "Independent review pending"
+      "Corrected SHA awaits independent review"
     ]
   },
   "run_id": "r27_terra_a_saved_short_and_session_gates",

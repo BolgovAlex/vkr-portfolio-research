@@ -130,6 +130,24 @@ class PacketTests(unittest.TestCase):
         with self.assertRaises(bridge.Stop):
             self.prepare(raw=table(bridge.ORDER_FIELDS, altered_orders), manifest=altered_manifest)
 
+    def test_missing_and_replaced_security_report_r22_package_context(self):
+        expected_key = {"model": "H", "signal": "2020-01-31", "execution": "2020-02-03"}
+        for rows in ([], [dict(self.orders[0], security_id="CUSIP.OTHER")]):
+            with self.subTest(rows=rows), self.assertRaises(bridge.Stop) as caught:
+                self.prepare(raw=table(bridge.ORDER_FIELDS, rows))
+            error = caught.exception
+            self.assertEqual(error.key, expected_key)
+            self.assertEqual(error.action, "verify_packet_manifest")
+            self.assertIn("order commitment", error.reason)
+            self.assertIn("order commitment", str(error))
+            self.assertIsInstance(error, ValueError)
+        invalid = [dict(self.orders[0], signed_order="not-integer")]
+        with self.assertRaises(bridge.Stop) as caught:
+            self.prepare(raw=table(bridge.ORDER_FIELDS, invalid))
+        self.assertEqual(caught.exception.key, dict(expected_key, security_id="CUSIP.SYNTHH"))
+        self.assertEqual(caught.exception.action, "verify_packet_manifest")
+        self.assertIn("signed_order", caught.exception.reason)
+
     def test_reorder_and_empty_committed_package(self):
         second = order(model="B", security_id="CUSIP.SYNTHB", held_at_signal="0",
                        signed_order="5", signal_mark_usd="94", order_limit_usd="98.70")
@@ -214,6 +232,8 @@ class WindowTests(unittest.TestCase):
         window = self.window(data=table(bridge.PRICE_REQUIRED, []))
         result = window.fills([holding()], [mark()], inventory_complete=True, mark_verified=True)
         self.assertEqual((result[0]["status"], result[0]["archived_fill"]), ("UNKNOWN", ""))
+        self.assertEqual(result[0]["action"], "execute_order")
+        self.assertIn("SOURCE_ROW_MISSING", result[0]["reason"])
         window = self.window()
         result = window.fills([], [mark()], inventory_complete=True, mark_verified=True)
         self.assertEqual((result[0]["status"], result[0]["archived_fill"]), ("UNKNOWN", ""))
@@ -249,6 +269,35 @@ class WindowTests(unittest.TestCase):
         with self.assertRaises(bridge.Stop):
             bridge.open_window(None, "2020-01-31", self.session, sha(self.session),
                                self.prices, sha(self.prices))
+
+    def test_calendar_quote_and_execution_report_known_keys_and_actions(self):
+        with self.assertRaises(bridge.Stop) as caught:
+            self.window(session=sessions())
+        self.assertEqual(caught.exception.key["signal"], "2020-01-31")
+        self.assertEqual(caught.exception.key["execution"], "2020-02-03")
+        self.assertEqual(caught.exception.action, "open_window_calendar")
+        self.assertIn("sessions missing", caught.exception.reason)
+        with self.assertRaises(bridge.Stop) as caught:
+            self.window().quote("2020-02-05", "CUSIP.SYNTHH")
+        self.assertEqual(caught.exception.key, {"signal": "2020-01-31", "date": "2020-02-05",
+                                                "security_id": "CUSIP.SYNTHH"})
+        self.assertEqual(caught.exception.action, "quote_price")
+        self.assertEqual(self.window(data=table(bridge.PRICE_REQUIRED, [])).quote(
+            "2020-02-03", "CUSIP.SYNTHH")["action"], "quote_price")
+        oversell = order(held_at_signal="1", signed_order="-2")
+        package = ("H", "2020-01-31", "2020-02-03")
+        raw = table(bridge.ORDER_FIELDS, [oversell])
+        manifest = seal([package], [oversell])
+        packet = bridge.prepare(ROOT, raw, sha(raw), manifest, sha(manifest))
+        window = bridge.open_window(packet, "2020-01-31", self.session, sha(self.session),
+                                    self.prices, sha(self.prices))
+        with self.assertRaises(bridge.Stop) as caught:
+            window.fills([holding(held_shares="1")], [mark()],
+                         inventory_complete=True, mark_verified=True)
+        self.assertEqual(caught.exception.key, {"model": "H", "signal": "2020-01-31",
+                                                "execution": "2020-02-03", "security_id": "CUSIP.SYNTHH"})
+        self.assertEqual(caught.exception.action, "execute_order")
+        self.assertIn("oversells", caught.exception.reason)
 
     def test_duplicate_prices_and_positions_stop(self):
         with self.assertRaises(bridge.Stop):

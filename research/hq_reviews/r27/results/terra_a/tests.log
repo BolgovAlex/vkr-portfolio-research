@@ -6,8 +6,10 @@ test_engine_sha_and_packet_constructor_are_guarded (__main__.PacketTests.test_en
 test_exact_legacy_mark_and_limit_byte_preservation (__main__.PacketTests.test_exact_legacy_mark_and_limit_byte_preservation) ... ok
 test_legacy_canonicalization_is_exact_beyond_decimal_context (__main__.PacketTests.test_legacy_canonicalization_is_exact_beyond_decimal_context) ... ok
 test_legacy_prefix_filter_requires_matching_manifest (__main__.PacketTests.test_legacy_prefix_filter_requires_matching_manifest) ... ok
+test_missing_and_replaced_security_report_r22_package_context (__main__.PacketTests.test_missing_and_replaced_security_report_r22_package_context) ... ok
 test_reorder_and_empty_committed_package (__main__.PacketTests.test_reorder_and_empty_committed_package) ... ok
 test_verified_packet_cannot_be_accidentally_reassigned_or_deleted (__main__.PacketTests.test_verified_packet_cannot_be_accidentally_reassigned_or_deleted) ... ok
+test_calendar_quote_and_execution_report_known_keys_and_actions (__main__.WindowTests.test_calendar_quote_and_execution_report_known_keys_and_actions) ... ok
 test_daily_prices_are_separate_and_missing_is_not_forward_filled (__main__.WindowTests.test_daily_prices_are_separate_and_missing_is_not_forward_filled) ... ok
 test_duplicate_prices_and_positions_stop (__main__.WindowTests.test_duplicate_prices_and_positions_stop) ... ok
 test_expected_empty_package_without_submissions (__main__.WindowTests.test_expected_empty_package_without_submissions) ... ok
@@ -17,7 +19,7 @@ test_signed_sell_and_exact_commission (__main__.WindowTests.test_signed_sell_and
 test_unknown_price_or_missing_position_is_not_zero_fill (__main__.WindowTests.test_unknown_price_or_missing_position_is_not_zero_fill) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests
+Ran 16 tests
 
 OK
 
@@ -45,10 +47,22 @@ test_used_input_tampering_and_unlisted_path_stop (__main__.LockTests.test_used_i
 test_mismatched_or_missing_mark_is_stop (__main__.StateTests.test_mismatched_or_missing_mark_is_stop) ... ok
 test_six_field_mark_joins_admitted_source (__main__.StateTests.test_six_field_mark_joins_admitted_source) ... ok
 test_unadmitted_original_and_nav_mismatch_are_stop (__main__.StateTests.test_unadmitted_original_and_nav_mismatch_are_stop) ... ok
+test_packet_and_calendar_stop_keep_known_keys_and_actions (__main__.StopOutputTests.test_packet_and_calendar_stop_keep_known_keys_and_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r27/results/terra_a/test_zero_states.py
+test_changed_calendar_sha_and_incomplete_universe_stop (__main__.IndependentZeroStateTests.test_changed_calendar_sha_and_incomplete_universe_stop) ... ok
+test_each_book_passes_packet_window_price_and_separate_complete_inventory (__main__.IndependentZeroStateTests.test_each_book_passes_packet_window_price_and_separate_complete_inventory) ... ok
+test_open_failure_cannot_emit_successful_states (__main__.IndependentZeroStateTests.test_open_failure_cannot_emit_successful_states) ... ok
+test_prepare_failure_cannot_emit_successful_states (__main__.IndependentZeroStateTests.test_prepare_failure_cannot_emit_successful_states) ... ok
 
 ----------------------------------------------------------------------
 Ran 4 tests
 
 OK
 
-After packet immutability fix: saved output matched the first result byte-for-byte, diff -ru exit 0
+After review fixes: 64 and 30 fills, 43 price keys and 6 conditional cases unchanged; 30 complete synthetic states and structured STOP diagnostics added
