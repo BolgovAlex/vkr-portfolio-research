@@ -87,6 +87,36 @@ def gaps():
     return result
 
 
+def cash_checks():
+    """Проверка каждой денежной остановки отдельно, без переноса одной книги"""
+    source = index([r for r in rows(SOURCE / "events.csv") if r["cash_failure"] == "True"], KEY)
+    proposals = index(rows(Z / "candidates.csv"), KEY)
+    check(source.keys() == proposals.keys() and len(source) == 13, "cash keys")
+    windows = index(rows(R / "inputs/windows.csv"), ("signal",))
+    mod = rights.ledger
+    calendar = mod.TradingCalendar(ROOT / "research/s04_next/daily_calendar.csv")
+    result = []
+    for key in sorted(source):
+        row = source[key]
+        signal, day, sid = key
+        window = windows[signal,]
+        check(window["execution"] < day <= window["end"], key, "event timing")
+        event = rights.source_event(row, window["end"])
+        for qty in (0, 1):
+            state = mod.new_state(True, "ISOLATED_EMPTY", calendar)
+            pos = {("H", sid): rights.position(qty)}
+            try:
+                mod.accrue_before_trades(state, day, ["H"], pos, [event], calendar)
+            except mod.Stop as exc:
+                check("исходный флаг базы или денег не снят" in str(exc), key, exc)
+            else:
+                raise ValueError(("cash flag ignored", key, qty))
+            result.append(dict(signal=signal, date=day, security_id=sid, symbol=row["source_symbol"],
+                               possible_stock=proposals[key]["possible"], isolated_quantity=qty,
+                               prior_rights=0, gate="STOP", reason="CASH_FAILURE_BEFORE_QUANTITY"))
+    return result
+
+
 def pfe():
     # Изолированная проверка текущего правила Terra B на исходных датах с заданным нулем
     source = index([r for r in rows(SOURCE / "events.csv") if r[SID] == PFE], ("date",))
@@ -151,6 +181,7 @@ if __name__ == "__main__":
     dest = Path(sys.argv[1])
     schedule = timing()
     outputs = {"settlement": schedule, "conditions": gaps(), "pfe": pfe(), "october": october(schedule)}
+    outputs["cash_checks"] = cash_checks()
     for name, items in outputs.items():
         emit(dest / (name+".csv"), items)
         print(name, len(items))

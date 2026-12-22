@@ -48,6 +48,14 @@ class Transfer(unittest.TestCase):
         with self.assertRaises(ValueError):
             gates.october([dict(signal="2020-09-30", execution="2020-10-08")])
 
+    def test_cash_flags(self):
+        tests = gates.cash_checks()
+        self.assertEqual(len(tests), 26)
+        excluded = [r for r in tests if r["possible_stock"] == "0" and not r["isolated_quantity"]]
+        self.assertEqual(len(excluded), 10)
+        self.assertEqual((excluded[0]["symbol"], excluded[0]["date"]), ("DTE", "2020-03-13"))
+        self.assertEqual({r["gate"] for r in tests}, {"STOP"})
+
     def test_open_zero(self):
         item, = gates.pfe()
         self.assertEqual((item["amount_usd"], item["open_records"], item["gate"]), (0, 1, "STOP"))
