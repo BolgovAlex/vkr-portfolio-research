@@ -14,8 +14,9 @@ TEST_STOCK = "TEST.EXIT"
 MRK = "CUSIP.58933Y105"
 CASE_FIELDS = (
     "case", "kind", "model", "mode", "signal", "execution", "boundary", "through", "sessions", "rows", "status",
-    "action", "reason", "next_signal", "fe_shares", "cash_usd", "pending_usd", "rights_usd", "equity_usd", "nav_usd",
-    "queue_count", "rights_count", "from_snapshot_sha256", "snapshot_sha256",
+    "action", "reason", "security_id", "next_signal", "fe_shares", "cash_usd", "pending_usd", "rights_usd",
+    "equity_usd", "nav_usd", "queue_count", "first_queued_due", "first_queued_open", "rights_count",
+    "first_planned_payment", "from_snapshot_sha256", "snapshot_sha256",
 )
 
 
@@ -23,18 +24,23 @@ def evidence(label, kind, window, result, start_sha, detail=None):
     if result is None:
         return dict(case=label, kind=kind, mode=window.mode, boundary=window.boundary, **window.key,
                     through=detail.get("date", window.execution), status=detail["status"],
-                    action=detail["action"], reason=detail["reason"], from_snapshot_sha256=start_sha)
+                    action=detail["action"], reason=detail["reason"], security_id=detail.get("security_id", ""),
+                    from_snapshot_sha256=start_sha)
     last = result.daily[-1]
     mark = next((r["held_shares"] for r in result.next_decision.holdings if r["security_id"] == FE), "") if (
         result.next_decision is not None
     ) else ""
     issue = detail or (result.issues[0] if result.issues else {})
+    queue, rights = result.checkpoint["queue"], result.checkpoint["rights"]
     return dict(zip(CASE_FIELDS, (
         label, kind, window.model, window.mode, window.signal, window.execution, window.boundary, last.date,
         result.sessions_processed, len(result.daily), issue.get("status", "PASS"), issue.get("action", ""),
-        issue.get("reason", ""), result.next_decision.state["signal"] if result.next_decision else "", mark,
-        last.settled, last.unsettled, last.rights, last.equity, last.nav, len(result.checkpoint["queue"]),
-        len(result.checkpoint["rights"]), start_sha, result.checkpoint_sha256,
+        issue.get("reason", ""), issue.get("security_id", ""),
+        result.next_decision.state["signal"] if result.next_decision else "", mark,
+        last.settled, last.unsettled, last.rights, last.equity, last.nav, len(queue),
+        min((row["due"] for row in queue if row["due"]), default=""),
+        min((row["release"] for row in queue if row["release"]), default=""), len(rights),
+        min((row["planned"] for row in rights), default=""), start_sha, result.checkpoint_sha256,
     )))
 
 

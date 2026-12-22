@@ -76,6 +76,13 @@ class WindowTests(unittest.TestCase):
                      feed, self.trust, NoPrices(), through=W.execution)
         self.assertEqual(why["security_id"], "TEST.SUBSTITUTE")
 
+    def test_duplicate_fill_reports_its_full_key(self):
+        duplicated = replace(self.files, fills=encode_csv(FILL_FIELDS, [self.fill, self.fill]))
+        why = expect("STOP", "duplicate_packet_or_trade_key", execute_window, W, CAL, self.snap,
+                     duplicated, self.trust, NoPrices(), through=W.execution)
+        self.assertEqual(tuple(why[k] for k in packets.TRADE),
+                         (W.model, W.signal, W.execution, TEST_STOCK))
+
     def test_missing_fill_is_unknown_and_empty_declared_package_passes(self):
         empty = seal_files(W, [], [])
         expect("UNKNOWN", "missing_fill", execute_window, W, CAL, self.snap,

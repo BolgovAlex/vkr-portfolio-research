@@ -137,6 +137,9 @@ def bind_trades(window, files, trust, held):
             reason = "unexpected_fill_key" if unexpected else "missing_fill"
             raise ledger.LedgerError("STOP" if unexpected else "UNKNOWN", "packet", reason,
                                      **dict(zip(packets.TRADE, bad_key))) from exc
+        if isinstance(detail, tuple) and len(detail) == 2 and detail[0] == "duplicate":
+            raise ledger.LedgerError("STOP", "packet", "duplicate_packet_or_trade_key",
+                                     **(window.key | dict(zip(packets.TRADE, detail[1])))) from exc
         raise ledger.LedgerError("STOP", "packet", "r22_manifest_or_keys", **window.key) from exc
 
     by_order = packets.unique(orders)
