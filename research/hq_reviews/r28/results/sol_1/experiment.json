@@ -1,11 +1,11 @@
 {
-  "run_id": "r28-sol-1-first",
-  "status": "STOP",
+  "run_id": "r28-sol-1",
+  "status": "PASS",
   "question_id": "R28 Sol 1",
   "reason_for_run": "Привязка собственного состояния и проверка сохраненных подач",
   "stage": "development",
   "protocol_id": "8d1cffe8271184ff33022098f3fa75f2bdd4f184",
-  "code_version_or_hash": "0bcdfa017230a373184e66235119136609a067fd",
+  "code_version_or_hash": "dcfed097bbb16e1ffded90b15b38f94a2c157e75",
   "input_hashes": {
     "research/hq_reviews/r26/results/astra/intake.py": "2020588cea46bdf23c9212bd1dc17b6e1708bb70153e21aab01eaac66336c87d",
     "research/hq_reviews/r26/results/astra/inputs.json": "9c1b22e88d1032b1eb5bbe3f3136e0f4dfe420991db11594d064e30f1b16da3a",
@@ -128,8 +128,20 @@
       "sha256": "4c6ccd5db2a6c910bd648c1eb5ec2d206774a81bb56cec9964d4ccae6867b474"
     },
     {
+      "path": "output/commitments.sha256",
+      "sha256": "75afb19b8365b6e8ae3ee79ff73e105dc6aba472603cb3908286f9028dcf6746"
+    },
+    {
       "path": "output/issues.csv",
-      "sha256": "0b2ca5867ba3a521c6137be72053ae7453763ff996a0d36eedc1b7b290ba2db6"
+      "sha256": "be6ffbfb5c452751031a093ef6c756a03947ae79a6016a4792e9f4ac372f2e40"
+    },
+    {
+      "path": "output/orders.csv",
+      "sha256": "dbf96b73b58e0f718c20748c8437eec77664aa2057845d32fdc868dcd489af50"
+    },
+    {
+      "path": "output/packets.csv",
+      "sha256": "6429922c05ed01e3a9c8eb19113ff709076e8729d4b48c83255f8ab6a5a1471f"
     },
     {
       "path": "output/probes.csv",
@@ -137,37 +149,42 @@
     },
     {
       "path": "output/report.json",
-      "sha256": "0ada02b956c7c960016f4e888f2c000e468d420bbbc32359234bcb6c9df9e910"
+      "sha256": "445ccaeb0f8e22e31a277672b40f8883e1c08f8612db28235f52f72ede1b2604"
     }
   ],
   "metrics": {
-    "status": "STOP",
+    "status": "PASS",
     "source_status": "UNKNOWN",
     "python": "3.13.2",
     "bindings": 36,
     "preparations_m": 10,
     "probes": 4,
-    "archived_targets": 0,
-    "nonzero_orders": 0,
-    "packages": 0,
+    "archived_targets": 106,
+    "nonzero_orders": 64,
+    "packages": 6,
     "searches": 0,
     "new_decisions": 0,
     "fills": 0,
     "output_sha256": {
       "bindings.csv": "4c6ccd5db2a6c910bd648c1eb5ec2d206774a81bb56cec9964d4ccae6867b474",
       "probes.csv": "63da590fdf6738429e1f30fb1a61a1f8ae88af154cfaa4da6d533608c0cd90cc",
-      "issues.csv": "0b2ca5867ba3a521c6137be72053ae7453763ff996a0d36eedc1b7b290ba2db6"
+      "issues.csv": "be6ffbfb5c452751031a093ef6c756a03947ae79a6016a4792e9f4ac372f2e40",
+      "orders.csv": "dbf96b73b58e0f718c20748c8437eec77664aa2057845d32fdc868dcd489af50",
+      "packets.csv": "6429922c05ed01e3a9c8eb19113ff709076e8729d4b48c83255f8ab6a5a1471f",
+      "commitments.sha256": "75afb19b8365b6e8ae3ee79ff73e105dc6aba472603cb3908286f9028dcf6746"
     }
   },
   "errors": [
-    "STOP после численного совпадения 64 ненулевых подач: точные байты orders.csv отличаются от nominal",
+    "Исправлено после первого STOP: orders.csv упорядочен по сигналу до книги, денежные значения совпали до исправления",
     "UNKNOWN исходной отметки CUSIP.717081103 на 2020-11-30"
   ],
   "review": {
     "reviewer": null,
     "checks": [
-      "8 авторских тестов",
-      "36 входов и 10 подготовок M"
+      "9 авторских тестов и четыре подмены",
+      "30 отдельно закрепленных описей и десять подготовок M",
+      "Шесть сохраненных состояний, 106 целей, 64 подачи и шесть пакетов R22",
+      "Совпадение точных байтов заявок и описи с nominal R25"
     ],
     "evidence": [
       "tests.log",
@@ -176,5 +193,5 @@
     "unresolved": []
   },
   "student_decision": null,
-  "supersedes": null
+  "supersedes": "r28-sol-1-first@ba1e7e30066ca7fe8467469ed092c40c2456fa86"
 }
