@@ -114,6 +114,9 @@ def origin_terms(window, data, expected_sha, through):
 def index_events(window, day, rows, action, issues):
     result = {}
     for row in rows:
+        if not isinstance(row, dict):
+            issues.append(issue(window, day, "STOP", action, "invalid_event_row"))
+            continue
         key = tuple(row.get(k, "") for k in EVENT_KEY)
         model, date, sid, kind, origin = key
         extra = dict(date=date or day, security_id=sid, type=kind, origin=origin)
@@ -134,6 +137,9 @@ def events_for_day(window, day, previous, supplied, anchors):
     if supplied.complete is not True:
         notes.append(issue(window, day, "UNKNOWN", "events", "unproved_event_completeness"))
     for row in supplied.conditions:
+        if not isinstance(row, dict):
+            notes.append(issue(window, day, "STOP", "event_condition", "invalid_event_condition"))
+            continue
         sid, origin, kind = (row.get(k, "") for k in ("security_id", "origin", "type"))
         source, action_status = row.get("source_status"), row.get("action_status")
         extra = dict(security_id=sid, origin=origin, type=kind, source_status=source or "")
@@ -267,7 +273,9 @@ def stopped_prefix(window, calendar, snapshot, files, trust, feed, bad_day, issu
     daily = ()
     if good:
         try:
-            daily = r27.execute_window(window, calendar, snapshot, files, trust, good, through=good[-1].date).daily
+            prefix = r27.execute_window(window, calendar, snapshot, files, trust, good, through=good[-1].date)
+            daily = prefix.daily
+            issues = (*prefix.issues, *issues)
         except ledger.LedgerError as exc:
             issues = (*issues, r27.normalized_error(exc, window))
     return Assembly(status_of(issues), daily=daily, issues=tuple(issues))

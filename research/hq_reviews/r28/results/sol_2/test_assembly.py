@@ -13,6 +13,7 @@ from research.hq_reviews.r26.results.astra import intake
 from research.hq_reviews.r26.results.sol_1.decision import DecisionInput
 from research.hq_reviews.r26.results.sol_2 import month_ledger as ledger
 from research.hq_reviews.r27.results.sol_2 import inputs, window as r27
+from research.hq_reviews.r27.results.sol_2.checks import sample_order
 from research.hq_reviews.r28.results.sol_2.assembly import (
     TERM_FIELDS, EventDay, assemble_window, inventory_bytes, make_handoff,
 )
@@ -106,6 +107,25 @@ class AssemblyTests(unittest.TestCase):
                            through=DATES[0])
         self.assertEqual((result.status,result.issues[0]["reason"]),("UNKNOWN","missing_anchored_entitlement"))
         self.assertIsNone(result.last_valuation)
+        self.assertIsNone(result.checkpoint)
+
+    def test_existing_unknown_settlement_survives_later_stop(self):
+        order, fill = sample_order(W,"TEST.A",-1,-1,held=1)
+        files = inputs.seal_files(W,[order],[fill])
+        snap = ledger.snapshot(self.opening)
+        unproved = replace(CAL,by_sale={})
+        def feed(date):
+            c = dict(model=W.model,signal=W.signal,date=date,security_id="TEST.B",origin=date,
+                     type=ledger.ENTITLEMENT,source_status="STOP",action_status="STOP",reason="CASH_FAILURE")
+            return replace(empty_feed(W,date),conditions=(c,) if date==DATES[1] else ())
+        result = assemble_window(
+            W,unproved,snap,files,inputs.trusted(snap["sha256"],files),quote=self.quote,event_day=feed,
+            origin_tape=NO_RATES,origin_sha256=sha256(NO_RATES).hexdigest(),through=DATES[1]
+        )
+        self.assertEqual(result.status,"STOP")
+        self.assertEqual({(r["date"],r["security_id"],r["status"],r["action"]) for r in result.issues},
+                         {(DATES[0],"TEST.A","UNKNOWN","cash_release"),(DATES[1],"TEST.B","STOP","accrual")})
+        self.assertEqual(result.last_valuation.unsettled,ledger.money("99.97"))
         self.assertIsNone(result.checkpoint)
 
     def test_scope_keeps_source_stop_even_with_claimed_action_pass(self):

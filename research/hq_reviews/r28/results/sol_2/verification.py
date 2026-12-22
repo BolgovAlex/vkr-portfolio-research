@@ -28,12 +28,12 @@ FIELDS = (
     "case", "kind", "model", "mode", "signal", "execution", "boundary", "through", "daily_rows", "orders",
     "status", "blocked_keys", "last_valuation", "nav_usd", "cash_usd", "pending_usd", "rights_usd",
     "equity_usd", "positions_next", "fe_shares_next", "open_rights", "queued_sales", "initial_snapshot_sha256",
-    "snapshot_sha256", "inventory_sha256", "binding_sha256", "certificate_status",
+    "snapshot_sha256", "inventory_sha256", "binding_sha256", "certificate_check",
 )
 ISSUE_FIELDS = ("scope", "source", "status", "source_status", "action", "model", "signal", "execution", "date",
                 "security_id", "type", "origin", "reason")
 INVENTORY_FIELDS = ("model", "signal", "security_id", "held_shares", "positions", "nav_usd",
-                    "expected_sha256", "inventory_sha256", "status", "certificate_status")
+                    "expected_sha256", "inventory_sha256", "status", "certificate_check")
 
 
 def require(ok, action, reason, **key):
