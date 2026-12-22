@@ -1,0 +1,26 @@
+case,model,signal,security_id,action,expected,observed,reason,test_status
+active_two_exits_queues_H,H,2020-02-28,,prepare,PASS,PASS,18 positions,PASS
+active_two_exits_queues_B,B,2020-02-28,,prepare,PASS,PASS,18 positions,PASS
+bare_empty,H,2020-02-28,,prepare,PASS,PASS,16 positions,PASS
+bare_nonempty,H,2020-02-28,,inventory,STOP,STOP,independent manifest mismatch,PASS
+bare_changed_nominal,H,2020-01-31,,inventory,STOP,STOP,holdings.csv mismatch,PASS
+forged_position_nav_inventory,H,2020-02-28,,inventory,STOP,STOP,external SHA-256,PASS
+forged_files_old_inventory,H,2020-02-28,,inventory,STOP,STOP,holdings.csv SHA-256,PASS
+other_book,B,2020-02-28,,inventory,STOP,STOP,book or signal,PASS
+other_signal,H,2020-03-31,,inventory,STOP,STOP,book or signal,PASS
+foreign_state,H,2020-02-28,,account,STOP,STOP,book or signal,PASS
+foreign_forecast,H,2020-02-28,,forecast,STOP,STOP,R26 forecast or order,PASS
+foreign_matrices,H,2020-02-28,,forecast,STOP,STOP,matrix mismatch,PASS
+replaced_lock,H,2020-02-28,,inventory,STOP,STOP,packet manifest mismatch,PASS
+extra_file,H,2020-02-28,,inventory,STOP,STOP,file set,PASS
+incomplete,H,2020-02-28,,inventory,UNKNOWN,UNKNOWN,incomplete inventory,PASS
+bad_nav,H,2020-02-28,,account,STOP,STOP,NAV 2507793/25 отличается от 10031171/100,PASS
+missing_exit_mark,H,2020-02-28,CUSIP.337932107,account,UNKNOWN,UNKNOWN,missing marks,PASS
+wrong_price,H,2020-02-28,CUSIP.337932107,account,STOP,STOP,mismatch marks,PASS
+missing_active_zero,H,2020-02-28,CUSIP.00206R102,account,UNKNOWN,UNKNOWN,missing holdings,PASS
+duplicate_exit,H,2020-02-28,CUSIP.337932107,account,STOP,STOP,повтор ключа в остатки,PASS
+zero_exit,H,2020-02-28,,account,STOP,STOP,composition or order holdings,PASS
+fractional_exit,H,2020-02-28,CUSIP.337932107,account,STOP,STOP,остаток должен быть целым неотрицательным,PASS
+unconfirmed_source_price,H,2020-11-30,CUSIP.717081103,account,UNKNOWN,UNKNOWN,отметка не допущена: insufficient_published_nominal_anchors,PASS
+old_proof_other_state,H,2020-02-28,,verify,STOP,STOP,"{'status': 'STOP', 'key': ['H', '2020-02-28'], 'reason': 'source binding'}",PASS
+bad_pin_before_proof,H,2020-02-28,,inventory,STOP,STOP,external SHA-256,PASS
