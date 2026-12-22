@@ -1,0 +1,54 @@
+CPython: Python 3.13.16
+
+Command: python3.13 -I -B research/hq_reviews/r27/results/terra_a/test_bridge.py
+test_altered_orders_manifest_missing_and_duplicate_stop (__main__.PacketTests.test_altered_orders_manifest_missing_and_duplicate_stop) ... ok
+test_engine_sha_and_packet_constructor_are_guarded (__main__.PacketTests.test_engine_sha_and_packet_constructor_are_guarded) ... ok
+test_exact_legacy_mark_and_limit_byte_preservation (__main__.PacketTests.test_exact_legacy_mark_and_limit_byte_preservation) ... ok
+test_legacy_canonicalization_is_exact_beyond_decimal_context (__main__.PacketTests.test_legacy_canonicalization_is_exact_beyond_decimal_context) ... ok
+test_legacy_prefix_filter_requires_matching_manifest (__main__.PacketTests.test_legacy_prefix_filter_requires_matching_manifest) ... ok
+test_reorder_and_empty_committed_package (__main__.PacketTests.test_reorder_and_empty_committed_package) ... ok
+test_verified_packet_cannot_be_accidentally_reassigned_or_deleted (__main__.PacketTests.test_verified_packet_cannot_be_accidentally_reassigned_or_deleted) ... ok
+test_daily_prices_are_separate_and_missing_is_not_forward_filled (__main__.WindowTests.test_daily_prices_are_separate_and_missing_is_not_forward_filled) ... ok
+test_duplicate_prices_and_positions_stop (__main__.WindowTests.test_duplicate_prices_and_positions_stop) ... ok
+test_expected_empty_package_without_submissions (__main__.WindowTests.test_expected_empty_package_without_submissions) ... ok
+test_prefix_does_not_consume_future_price_fields (__main__.WindowTests.test_prefix_does_not_consume_future_price_fields) ... ok
+test_signal_session_and_sha_guards (__main__.WindowTests.test_signal_session_and_sha_guards) ... ok
+test_signed_sell_and_exact_commission (__main__.WindowTests.test_signed_sell_and_exact_commission) ... ok
+test_unknown_price_or_missing_position_is_not_zero_fill (__main__.WindowTests.test_unknown_price_or_missing_position_is_not_zero_fill) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r27/results/terra_a/test_conditional.py
+test_absence_or_self_derived_proof_is_not_external_trust (__main__.ConditionalTests.test_absence_or_self_derived_proof_is_not_external_trust) ... ok
+test_changed_source_file_and_changed_condition_do_not_reuse_proof (__main__.ConditionalTests.test_changed_source_file_and_changed_condition_do_not_reuse_proof) ... ok
+test_duplicate_keys_or_missing_fields_are_stop (__main__.ConditionalTests.test_duplicate_keys_or_missing_fields_are_stop) ... ok
+test_invalid_source_flags_currency_price_and_condition_stop (__main__.ConditionalTests.test_invalid_source_flags_currency_price_and_condition_stop) ... ok
+test_key_missing_invalid_proof_and_outside_scope_do_not_admit (__main__.ConditionalTests.test_key_missing_invalid_proof_and_outside_scope_do_not_admit) ... ok
+test_mrk_both_dates_and_late_planned_date_are_conditional_only (__main__.ConditionalTests.test_mrk_both_dates_and_late_planned_date_are_conditional_only) ... ok
+test_neighbor_price_cannot_be_substituted (__main__.ConditionalTests.test_neighbor_price_cannot_be_substituted) ... ok
+test_pfe_basis_failure_and_unresolved_source_never_admit_cash (__main__.ConditionalTests.test_pfe_basis_failure_and_unresolved_source_never_admit_cash) ... ok
+test_sha_checked_for_both_files_before_any_csv_parsing (__main__.ConditionalTests.test_sha_checked_for_both_files_before_any_csv_parsing) ... ok
+test_synthetic_cases_for_output_are_checked (__main__.ConditionalTests.test_synthetic_cases_for_output_are_checked) ... ok
+test_synthetic_confirmation_returns_only_separate_raw_price (__main__.ConditionalTests.test_synthetic_confirmation_returns_only_separate_raw_price) ... ok
+test_wrong_date_amount_price_source_or_unit_even_with_new_digest (__main__.ConditionalTests.test_wrong_date_amount_price_source_or_unit_even_with_new_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r27/results/terra_a/test_run.py
+test_used_input_tampering_and_unlisted_path_stop (__main__.LockTests.test_used_input_tampering_and_unlisted_path_stop) ... ok
+test_mismatched_or_missing_mark_is_stop (__main__.StateTests.test_mismatched_or_missing_mark_is_stop) ... ok
+test_six_field_mark_joins_admitted_source (__main__.StateTests.test_six_field_mark_joins_admitted_source) ... ok
+test_unadmitted_original_and_nav_mismatch_are_stop (__main__.StateTests.test_unadmitted_original_and_nav_mismatch_are_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests
+
+OK
+
+After packet immutability fix: saved output matched the first result byte-for-byte, diff -ru exit 0
