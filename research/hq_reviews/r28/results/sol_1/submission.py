@@ -52,6 +52,12 @@ def canonical_mark(text):
     return value.rstrip("0").rstrip(".") if "." in value else value
 
 
+def nominal_orders(orders):
+    fields = ("signal", "model", "execution", "security_id")
+    return sorted((dict(row, signal_mark_usd=canonical_mark(row["signal_mark_usd"])) for row in orders),
+                  key=lambda row: tuple(row[field] for field in fields))
+
+
 def build(sources, bound_decisions):
     checks = sources.module(CHECKS, local_imports=True)
     sealer = sources.module(R22)
@@ -74,8 +80,7 @@ def build(sources, bound_decisions):
     compare(submissions, csv_rows(prior), POSITION_KEY, ("held_shares", "mark_usd", "target", "raw", "sent"))
     archive_orders = sources.read(f"{PILOT}/full/orders.csv")
     compare(orders, csv_rows(archive_orders), ORDER_KEY, ("held_at_signal", "signed_order", "signal_mark_usd"))
-    normalized = sorted((dict(row, signal_mark_usd=canonical_mark(row["signal_mark_usd"])) for row in orders),
-                        key=lambda r: tuple(r[field] for field in ORDER_KEY))
+    normalized = nominal_orders(orders)
     payload = intake.table(normalized, ORDERS)
     require(payload == archive_orders, ("orders.csv",), "точные байты подач отличаются от nominal")
     packets = sealer.seal(packages, normalized)

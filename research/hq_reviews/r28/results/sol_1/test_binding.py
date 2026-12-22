@@ -12,7 +12,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from binding import Refusal, Sources, bind_decision, csv_rows, digest, serialize
 from run import archived_input, next_decision, read_control, synthetic_input
-from submission import canonical_mark
+from submission import canonical_mark, nominal_orders
 
 
 ROOT = Path.cwd()
@@ -124,6 +124,16 @@ class BindingTests(unittest.TestCase):
             with self.subTest(previous=previous):
                 self.assertEqual(canonical_mark(previous), result)
                 self.assertEqual(Fraction(previous), Fraction(result))
+
+    def test_orders_use_signal_before_book_and_keep_limit_cents(self):
+        source = [
+            dict(model="B", signal="2020-01-31", execution="2020-02-03", security_id="1"),
+            dict(model="H", signal="2019-12-31", execution="2020-01-02", security_id="2"),
+            dict(model="B", signal="2019-12-31", execution="2020-01-02", security_id="3"),
+        ]
+        result = nominal_orders(dict(row, signal_mark_usd="94.0", order_limit_usd="99.00") for row in source)
+        self.assertEqual([row["security_id"] for row in result], ["3", "2", "1"])
+        self.assertTrue(all(row["signal_mark_usd"] == "94" and row["order_limit_usd"] == "99.00" for row in result))
 
 
 if __name__ == "__main__":
