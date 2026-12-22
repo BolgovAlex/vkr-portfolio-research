@@ -93,6 +93,14 @@ def tests(root):
         proof.write_bytes(api.encode(altered))
         expect("corrupt_certificate",lambda d:kelly.verify(root,h,evidence,d),"certificate mismatch")
         proof.write_bytes(original)
+        # Положительная проверка охватывает повторное чтение точных границ и запаса HOLD
+        confirmed = base/"good"
+        answer = kelly.verify(root,h,evidence,confirmed)
+        actual = (confirmed/"targets.csv").read_bytes()
+        expected = source.read(old/"targets.csv")
+        equal = actual == expected and answer["certificates"] == 4 and len(records(actual)) == 20
+        cases.append(["roundtrip_CELL_HOLD","PASS","PASS" if equal else "STOP",
+                      "verified rational bounds and HOLD margins","PASS" if equal else "FAIL"])
         targets = evidence/"targets.csv"
         rows = records(targets.read_bytes())
         row = next(r for r in rows if r["security_id"] == "CUSIP.337932107")

@@ -100,7 +100,7 @@ def build(root, data, plans):
         if result != "PASS":
             data["issues"].append(["","",name,"STOP",reason,0])
     if not any(r[-1] == 0 for r in data["issues"]):
-        for name,n in (("readiness",24),("targets",70),("certificates",16),("issues",20),("tests",16)):
+        for name,n in (("readiness",24),("targets",70),("certificates",16),("issues",20),("tests",17)):
             require(len(data[name]) == n,name,"coverage","wrong row count")
         for name,n in (("readiness",2),("targets",3),("certificates",4)):
             require(len({tuple(r[:n]) for r in data[name]}) == len(data[name]),name,"coverage","duplicate keys")

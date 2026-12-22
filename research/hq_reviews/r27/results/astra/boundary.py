@@ -1,4 +1,5 @@
 """Временная копия рядом с модулями R22. Никогда не импортирует поиск"""
+from fractions import Fraction
 import json
 from pathlib import Path
 import sys
@@ -32,8 +33,13 @@ def main():
         from proof import targets
         evidence = Path("evidence")
         count = verify(folder,evidence)
-        verified = {(item["interp"],item["current"]):item
-                    for item in common.read_json(evidence/"proof.json")}
+        # verify уже подтвердил каждый байт свидетельства. В JSON границы и запас HOLD записаны дробями
+        verified = {}
+        for item in common.read_json(evidence/"proof.json"):
+            verified[item["interp"],item["current"]] = dict(
+                face=item["face"],
+                x=[[Fraction(x) for x in bounds] for bounds in item["x"]],
+                hold_margin=[Fraction(x) if x is not None else None for x in item["hold_margin"]])
         quantities = targets(*account,verified)
         raw = common.table(common.TARGET,quantities)
         common.require(len(quantities) == count and raw == (evidence/"targets.csv").read_bytes(),
