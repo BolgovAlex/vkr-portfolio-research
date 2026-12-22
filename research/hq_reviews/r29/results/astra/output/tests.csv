@@ -1,0 +1,41 @@
+case,path,slot,model,signal,observed,reason,test_status
+order,nominal,3,M,2019-12-31,STOP,out of order or repeated slot,PASS
+after_error,nominal,2,B,2019-12-31,STOP,out of order or repeated slot,PASS
+duplicate,nominal,1,H,2019-12-31,STOP,out of order or repeated slot,PASS
+truncated,nominal,1,H,2019-12-31,STOP,truncated schedule,PASS
+string_schema,nominal,1,H,2019-12-31,STOP,CSV strings,PASS
+edited_authorization,nominal,1,H,2019-12-31,STOP,slot differs from HQ,PASS
+edited_forecast,nominal,1,H,2019-12-31,STOP,slot differs from HQ,PASS
+wrong_book,nominal,4,H,2020-01-31,STOP,"previous path, book or slot",PASS
+cross_path_same_forecast,zero,40,H,2020-01-31,STOP,"previous path, book or slot",PASS
+zero_budget_1,nominal,1,H,2019-12-31,STOP,NOT_GRANTED,PASS
+zero_budget_3,nominal,3,M,2019-12-31,STOP,NOT_GRANTED,PASS
+zero_budget_37,zero,37,H,2019-12-31,STOP,NOT_GRANTED,PASS
+zero_budget_39,zero,39,M,2019-12-31,STOP,NOT_GRANTED,PASS
+missing_mode,nominal,4,H,2020-01-31,STOP,mode required,PASS
+bare_packet,nominal,4,H,2020-01-31,STOP,PinnedPacket required,PASS
+other_signal,nominal,1,H,2019-12-31,STOP,inventory book or date,PASS
+other_model,nominal,5,B,2020-01-31,STOP,inventory book or date,PASS
+archive_on_zero,zero,40,H,2020-01-31,STOP,archive scope,PASS
+missing_pin,nominal,4,H,2020-01-31,UNKNOWN,no external inventory,PASS
+old_external_hash,nominal,4,H,2020-01-31,STOP,external inventory SHA-256,PASS
+old_lock,nominal,4,H,2020-01-31,STOP,packet lock,PASS
+wrong_matrix,nominal,4,H,2020-01-31,STOP,forecast or matrices,PASS
+wrong_forecast,nominal,4,H,2020-01-31,STOP,forecast or matrices,PASS
+wrong_nav,nominal,4,H,2020-01-31,STOP,NAV 6418704231/62500 отличается от 3210939303/31250,PASS
+missing_position,nominal,4,H,2020-01-31,UNKNOWN,missing holdings,PASS
+missing_mark,nominal,4,H,2020-01-31,UNKNOWN,missing marks,PASS
+foreign_mark,nominal,4,H,2020-01-31,STOP,mismatch marks,PASS
+incomplete,nominal,4,H,2020-01-31,UNKNOWN,incomplete inventory,PASS
+wrong_archive_proof,nominal,4,H,2020-01-31,STOP,archived evidence source.json,PASS
+packet_stops_sequence,nominal,1,H,2019-12-31,STOP,inventory book or date,PASS
+retry_after_packet_error,nominal,1,H,2019-12-31,STOP,inventory book or date,PASS
+own_1,nominal,1,H,2019-12-31,PASS,16 positions,PASS
+own_2,nominal,2,B,2019-12-31,PASS,16 positions,PASS
+own_3,nominal,3,M,2019-12-31,PASS,16 positions,PASS
+own_43,zero,43,H,2020-02-28,PASS,17 positions,PASS
+nonempty_no_evidence_H,zero,43,H,2020-02-28,UNKNOWN,no evidence,PASS
+own_44,zero,44,B,2020-02-28,PASS,17 positions,PASS
+nonempty_no_evidence_B,zero,44,B,2020-02-28,UNKNOWN,no evidence,PASS
+own_45,zero,45,M,2020-02-28,PASS,17 positions,PASS
+nonempty_no_evidence_M,zero,45,M,2020-02-28,UNKNOWN,no evidence,PASS
