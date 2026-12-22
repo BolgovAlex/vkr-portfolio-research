@@ -1,0 +1,15 @@
+case,path,model,signal,expected,status,issue,cash_usd,order_count,journal_rows,raw,sent,limit_usd,key,reason
+empty_packet,nominal,H,2020-02-28,PASS,PASS,EXAMPLE-01,100.03,0,16,0,0,,,
+cash_at_threshold,nominal,H,2020-02-28,PASS,PASS,EXAMPLE-01,100.03,1,16,1,1,100.00,,
+same_bytes_other_path,zero,H,2020-02-28,PASS,PASS,EXAMPLE-01,100.03,1,16,1,1,100.00,,
+one_cent_short,nominal,H,2020-02-28,PASS,PASS,EXAMPLE-01,100.02,0,16,1,0,,,
+unproved_target,nominal,H,2020-02-28,UNKNOWN,UNKNOWN,EXAMPLE-01,100.03,,,,,,H/2020-02-28/EXAMPLE-01,целое количество не доказано
+unknown_position,nominal,H,2020-02-28,UNKNOWN,UNKNOWN,EXAMPLE-01,100.03,,,,,,H/2020-02-28/EXAMPLE-01,неизвестно held_shares
+inactive_exit,nominal,H,2020-02-28,PASS,PASS,EXAMPLE-EXIT,0.00,1,17,-2,-2,90.48,,
+inactive_exit_nonzero_target,nominal,H,2020-02-28,STOP,STOP,EXAMPLE-EXIT,0.00,,,,,,H/2020-02-28/EXAMPLE-EXIT,доказанная цель не обнуляет остаток к выходу
+foreign_book,nominal,H,2020-02-28,STOP,STOP,EXAMPLE-01,100.03,,,,,,H/2020-02-28/EXAMPLE-01,другая книга или дата: цели
+foreign_date,nominal,H,2020-02-28,STOP,STOP,EXAMPLE-01,100.03,,,,,,H/2020-02-28/EXAMPLE-01,другая книга или дата: цели
+duplicate_target,nominal,H,2020-02-28,STOP,STOP,EXAMPLE-01,100.03,,,,,,H/2020-02-28/EXAMPLE-01,повтор выпуска: цели
+duplicate_position,nominal,H,2020-02-28,STOP,STOP,EXAMPLE-01,100.03,,,,,,H/2020-02-28/EXAMPLE-01,повтор выпуска: остатки
+slot_swap,zero,H,2020-02-28,STOP,STOP,EXAMPLE-01,100.03,,,,,,H/2020-02-28,строка отличается от закрепленного расписания
+stale_target_sha256,nominal,H,2020-02-28,STOP,STOP,EXAMPLE-01,100.03,,,,,,H/2020-02-28,SHA-256 отличается от закрепленного: цели
