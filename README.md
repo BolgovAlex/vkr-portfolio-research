@@ -19,6 +19,8 @@
 - [США, R25 для пяти чатов - проверить входы на 12 сигналов](research/hq_reviews/r25/HQ_REVIEW_R25.md)
 - [США, итоги R25 - 43 пропуска и три потенциально значимых события](research/hq_reviews/r26/README.md)
 - [США, R26 для пяти чатов - переход между месяцами](research/hq_reviews/r26/HQ_REVIEW_R26.md)
+- [США, итоги R26 - перенос счета и открытые права](research/hq_reviews/r27/README.md)
+- [США, R27 для пяти чатов - сборка модулей годового опыта](research/hq_reviews/r27/HQ_REVIEW_R27.md)
 - [Московская биржа](ROADMAP.md#moex) - пилот RU1 сохранен, RU2-RU6 отложены до приемки США
 - [Карта артефактов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) и [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md)
 - [Допуск исследовательских данных](research/acceptance_criteria.md#research-data) - правило выбора цены и проверка чувствительности
