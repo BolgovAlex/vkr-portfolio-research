@@ -1,4 +1,4 @@
-"""Только синтетические цены, условия и подтверждения для R27 Terra A."""
+"""Только синтетические цены, условия и подтверждения для R27 Terra A"""
 
 import csv
 import hashlib
@@ -69,7 +69,7 @@ def assess(item, p, evidence=None, trusted=()):
 
 
 def synthetic_cases():
-    """Воспроизводимые строки для отчета, все значения и proof искусственные."""
+    """Воспроизводимые строки для отчета, все значения и proof искусственные"""
     p, c = price(), condition()
     item, raw_p, raw_c = book([p], [c])
     confirmation = proof(p, c, raw_p, raw_c)

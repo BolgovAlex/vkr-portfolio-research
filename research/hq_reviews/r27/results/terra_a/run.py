@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R27 Terra A: сохраненный короткий пример и изолированные проверки цен."""
+"""R27 Terra A: сохраненный короткий пример и изолированные проверки цен"""
 
 import csv
 import hashlib
@@ -141,7 +141,7 @@ def r26_runner(inputs):
 
 
 def verified_state(inputs, runner, signals):
-    """Проверить зафиксированные собственные позиции и каждую отметку Sol 1."""
+    """Проверить зафиксированные собственные позиции и каждую отметку Sol 1"""
     holdings = select(inputs.data(R26 + "results/sol_1/output/holdings.csv"), signals)
     states = select(inputs.data(R26 + "results/sol_1/output/state.csv"), signals)
     universe = select(inputs.data(R25 + "inputs/universe.csv"), signals)

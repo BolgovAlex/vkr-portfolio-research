@@ -1,8 +1,8 @@
-"""Отдельный условный кандидат цены при доказанном денежном условии.
+"""Отдельный условный кандидат цены при доказанном денежном условии
 
 Хеши файлов и записей связывают переданные сведения, но не подтверждают их
 истинность. Доверенный digest доказательства задается вызывающей стороной
-после проверки первоисточника. Реальные подтверждения модуль не создает.
+после проверки первоисточника. Реальные подтверждения модуль не создает
 """
 
 import csv
@@ -35,7 +35,7 @@ HEX256 = re.compile(r"[0-9a-f]{64}\Z")
 
 
 class Stop(ValueError):
-    """Непроверенный файл, неоднозначный ключ или неверный контракт."""
+    """Непроверенный файл, неоднозначный ключ или неверный контракт"""
 
 
 def _text(value):
@@ -69,7 +69,7 @@ def _positive(value):
 
 
 def row_digest(row):
-    """SHA полной CSV-строки: JSON-объект с отсортированными именами полей."""
+    """SHA полной CSV-строки: JSON-объект с отсортированными именами полей"""
     if (not isinstance(row, dict) or not row
             or any(not isinstance(k, str) or not isinstance(v, str) for k, v in row.items())):
         raise ValueError("invalid row")
@@ -79,7 +79,7 @@ def row_digest(row):
 
 
 def proof_digest(proof):
-    """SHA точной записи условия, независимо закрепляемый вызывающей стороной."""
+    """SHA точной записи условия, независимо закрепляемый вызывающей стороной"""
     if not isinstance(proof, dict) or set(proof) != set(PROOF_FIELDS):
         raise ValueError("invalid proof fields")
     if any(not _text(proof.get(field)) for field in PROOF_FIELDS):
@@ -124,7 +124,7 @@ def _index(data, fields, label):
 
 
 class ConditionalBook:
-    """Условные варианты для двух событий MRK и одного события T."""
+    """Условные варианты для двух событий MRK и одного события T"""
 
     def __init__(self, price_csv_bytes, trusted_price_sha256,
                  conditions_csv_bytes, trusted_conditions_sha256):
@@ -137,12 +137,12 @@ class ConditionalBook:
         self.conditions = _index(conditions_csv_bytes, CONDITION_FIELDS, "conditions")
 
     def assess(self, signal, date, security_id, *, proof=None, trusted_proof_sha256=()):
-        """Вернуть UNKNOWN базы и необязательный отдельный условный кандидат.
+        """Вернуть UNKNOWN базы и необязательный отдельный условный кандидат
 
         Набор trusted_proof_sha256 должен приходить отдельно от proof. Его
         пополнение означает, что вызывающая сторона проверила первоисточник,
         дату, сумму и единицу именно для данного события. Кандидат не является
-        основной ценой или разрешением на исполнение заявки.
+        основной ценой или разрешением на исполнение заявки
         """
         try:
             key = _key(dict(zip(KEY, (signal, date, security_id))))

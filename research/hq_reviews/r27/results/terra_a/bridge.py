@@ -1,7 +1,7 @@
-"""Прием закрепленного пакета и условные цены одного окна R27.
+"""Прием закрепленного пакета и условные цены одного окна R27
 
 Хеши передаются вызывающей стороной из независимой фиксации. Функции не
-подтверждают реальные сделки, полноту состояния или допуск сигнальной отметки.
+подтверждают реальные сделки, полноту состояния или допуск сигнальной отметки
 """
 
 import csv
@@ -32,7 +32,7 @@ _TOKEN = object()
 
 
 class Stop(ValueError):
-    """Нарушение контракта с известным ключом и зависимым действием."""
+    """Нарушение контракта с известным ключом и зависимым действием"""
 
     def __init__(self, reason, *, key=None, action=""):
         self.reason = str(reason)
@@ -49,7 +49,7 @@ def _with_context(error, *, key=None, action=""):
 
 
 def _r22_details(error):
-    """Восстановить известный ключ из цепочки исключений R26/R22."""
+    """Восстановить известный ключ из цепочки исключений R26/R22"""
     current = error
     fallback = str(error)
     while current is not None:
@@ -120,7 +120,7 @@ def _engine(root):
 
 
 def _legacy_mark(text):
-    """Точное числовое представление без изменения остальных строк заявки."""
+    """Точное числовое представление без изменения остальных строк заявки"""
     if not isinstance(text, str) or not text or text != text.strip():
         raise Stop("legacy signal mark: missing or padded")
     try:
@@ -134,7 +134,7 @@ def _legacy_mark(text):
 
 
 def _window_prices(raw, signal):
-    """Разобрать значения только нужного сигнала, не значения будущих окон."""
+    """Разобрать значения только нужного сигнала, не значения будущих окон"""
     reader = io.BytesIO(raw)
     header = reader.readline()
     if not header:
@@ -165,9 +165,9 @@ def _window_prices(raw, signal):
 
 
 class VerifiedPacket:
-    """Неизменяемый результат проверки фиксации, R22 и всех подач.
+    """Неизменяемый результат проверки фиксации, R22 и всех подач
 
-    Защита от случайного изменения, не песочница от произвольного Python-кода.
+    Защита от случайного изменения, не песочница от произвольного Python-кода
     """
 
     __slots__ = ("_engine", "_orders", "_packets", "orders_sha256",
@@ -205,13 +205,13 @@ class VerifiedPacket:
 
 def prepare(root, order_bytes, trusted_orders_sha, manifest_bytes, trusted_manifest_sha,
             *, legacy=False, signal_filter=None, trusted_legacy_sha256=()):
-    """Зафиксировать полные байты, затем сверить нормализованный legacy с R22.
+    """Зафиксировать полные байты, затем сверить нормализованный legacy с R22
 
     signal_filter допустим только для архивного префикса, когда исходный
-    файл подач содержит и следующий сигнал, а независимая опись - только первый.
-    Нормализация нового пакета и самоутверждение его хеша не допускаются.
+    файл подач содержит и следующий сигнал, а независимая опись - только первый
+    Нормализация нового пакета и самоутверждение его хеша не допускаются
     SHA известных архивов закреплены здесь, внешний набор - отдельное
-    утверждение вызывающей стороны о происхождении искусственного архива.
+    утверждение вызывающей стороны о происхождении искусственного архива
     """
     if type(legacy) is not bool:
         raise Stop("legacy flag must be bool")
@@ -294,7 +294,7 @@ def _index(rows, fields, label, signal):
 
 
 class Window:
-    """Только выбранный сигнал, его торговые сессии и заранее проверенный пакет."""
+    """Только выбранный сигнал, его торговые сессии и заранее проверенный пакет"""
 
     def __init__(self, token, packet, signal, dates, prices):
         if token is not _TOKEN:
@@ -345,7 +345,7 @@ class Window:
 
 
 def open_window(packet, signal, session_bytes, trusted_sessions_sha, price_bytes, trusted_prices_sha):
-    """Проверить календарь и цены после приема пакета, выделить одно окно."""
+    """Проверить календарь и цены после приема пакета, выделить одно окно"""
     context = {"signal": signal} if signal else {}
     if not isinstance(packet, VerifiedPacket):
         raise Stop("window requires a verified packet", key=context, action="open_window")
