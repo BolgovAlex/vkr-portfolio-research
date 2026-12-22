@@ -1,0 +1,107 @@
+{
+  "run_id": "R28-US-Astra-01",
+  "status": "PASS_INTERFACE",
+  "question_id": "R28/Astra",
+  "reason_for_run": "Принимаются ли H и B с независимо закрепленным непустым счетом и сохраняется ли проверка доказательств",
+  "stage": "development",
+  "protocol_id": "5a01d7725d8fcf62d6739eb9d2b569175258ad2d",
+  "code_version_or_hash": "196e6c8e518577dbdd58392fbaab261e9a7125e7",
+  "input_hashes": {
+    "inputs.json": "c7b5914f6b70cf1c439816b4bd5c1add50ce00cd281145a308f1790156d963f6"
+  },
+  "data_period": [
+    "2019-12-31",
+    "2020-12-30"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "787b14767795d9ad9b0aa9bf1c99e556a0f1867c",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.5",
+    "libraries": "stdlib",
+    "methods": {
+      "H": "history",
+      "B": "boosted_market"
+    },
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "current": [
+      "exact",
+      "binary64"
+    ],
+    "rows": 60,
+    "columns": 16,
+    "weight": "1/60",
+    "primary_runs": 1,
+    "fit_runs": 0,
+    "optimizer_runs": 0,
+    "trading_runs": 0,
+    "risk_runs": 0,
+    "nominal_signals": [
+      "2019-12-31",
+      "2020-01-31"
+    ],
+    "synthetic": [
+      "../../inputs/fixtures.csv",
+      "other_cases.json"
+    ],
+    "command": "python3.13 -I -B research/hq_reviews/r28/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-22",
+  "ended_at": "2026-12-22",
+  "outputs": [
+    "output/issues.csv",
+    "output/readiness.csv",
+    "output/replay.csv",
+    "output/result.json",
+    "output/tests.csv"
+  ],
+  "metrics": {
+    "expected_missing": 20,
+    "interface_status": "PASS",
+    "new_convergence": "UNKNOWN",
+    "new_targets": 0,
+    "nonempty_prepared": 20,
+    "rows": {
+      "issues": 20,
+      "readiness": 24,
+      "replay": 4,
+      "tests": 25
+    },
+    "searches": 0,
+    "trades": 0,
+    "verified": {
+      "cell": 66,
+      "certificates": 16,
+      "hold": 4,
+      "targets": 70
+    }
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "external inventory",
+      "conditional marks and exact NAV",
+      "R22 verification",
+      "R27 key and value comparison",
+      "negative cases"
+    ],
+    "evidence": [
+      "output/tests.csv",
+      "output/readiness.csv",
+      "output/replay.csv",
+      "output/issues.csv"
+    ],
+    "unresolved": [
+      "20 independent examples without proofs",
+      "new convergence UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
