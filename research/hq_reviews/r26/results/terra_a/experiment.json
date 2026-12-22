@@ -1,0 +1,133 @@
+{
+  "code_version_or_hash": "engine.py sha256:2990a0aa84bdd4623ae3c520666b0a233efb364e12e786d53f73f2674b1a227b; run.py sha256:cb994343b8195499687a37dba38ab30598c9792a8aeca20f3522074522137100",
+  "configuration": {
+    "commission_basis_points_per_side": 3,
+    "inventory": "own complete archived book, not carry candidates",
+    "limit_rounding": "buy floor, sell ceiling to cents",
+    "market": "US",
+    "models": [
+      "H",
+      "B",
+      "M"
+    ],
+    "new_trades_or_risk_run": false,
+    "r21_mark_admission": "six fields require separate explicit verified-source attestation, R25 admission fields checked directly",
+    "randomness": "none",
+    "saved_inventory_check": "pinned holdings and states, active coverage and exact NAV identity; completeness is caller responsibility",
+    "source_prices": "conditional and non-executable when UNKNOWN"
+  },
+  "data_period": {
+    "from_signal": "2019-12-31",
+    "through": "2020-12-30"
+  },
+  "ended_at": "2026-12-21T12:23:28.206271+00:00",
+  "errors": [
+    {
+      "count": 43,
+      "scope": "price",
+      "status": "UNKNOWN"
+    },
+    {
+      "count": 14,
+      "scope": "event source among these price gaps",
+      "status": "STOP"
+    },
+    {
+      "count": 29,
+      "scope": "event source among these price gaps",
+      "status": "NO_SOURCE_ROW"
+    }
+  ],
+  "fit_label_cutoff": null,
+  "input_hashes": {
+    "research/hq_reviews/r22/packets.py": "f8dd92f390074a0d50d26cefb2947a54945c5180584db5eb6396709edc45546f",
+    "research/hq_reviews/r25/inputs/sessions.csv": "9a27fff93a8e96697aa8c4dc16625e0b9fb4b32137a0e0b7e8d256ec04ed184b",
+    "research/hq_reviews/r25/inputs/universe.csv": "07316f2db0fd99e5665af3087a6ba930dc42e03f62eb1a5936359d5dac99bdf6",
+    "research/hq_reviews/r25/inputs/windows.csv": "a5c8444af90bb1e44559f5d6c3e30a7763cd05907ef167ea607e8c8a8a998b28",
+    "research/hq_reviews/r25/pilot/nominal/full/fills.csv": "0eb2b72c9f9d72b345ce0403dbc4ec26dc58afacee5b8ac12013583ea4070fb3",
+    "research/hq_reviews/r25/pilot/nominal/full/holdings.csv": "bfee316f31c35adb6122fbe80aebe7405461557dbb0908147f04129ec7564ee5",
+    "research/hq_reviews/r25/pilot/nominal/full/orders.csv": "dbf96b73b58e0f718c20748c8437eec77664aa2057845d32fdc868dcd489af50",
+    "research/hq_reviews/r25/pilot/nominal/full/packets.csv": "6429922c05ed01e3a9c8eb19113ff709076e8729d4b48c83255f8ab6a5a1471f",
+    "research/hq_reviews/r25/pilot/nominal/full/state.csv": "df6b096c64a4f5fba4a8ee039313e56934f7c0514d7d9708f660feba154bb754",
+    "research/hq_reviews/r25/pilot/nominal/prefix/fills.csv": "cc2168c00b4e681e0f1c07f6669771b58e2c832755baf32f28d000a4c934c98e",
+    "research/hq_reviews/r25/pilot/nominal/prefix/holdings.csv": "bfee316f31c35adb6122fbe80aebe7405461557dbb0908147f04129ec7564ee5",
+    "research/hq_reviews/r25/pilot/nominal/prefix/orders.csv": "b4bc91c00530c892f78bb179881ed15976acc4cdeb2c83125b59a875d4fca912",
+    "research/hq_reviews/r25/pilot/nominal/prefix/packets.csv": "2e48f13ccf5ce8d8a3b8ab6439271e2d0c959eef3432d449b0231381bb71d37f",
+    "research/hq_reviews/r25/pilot/nominal/prefix/state.csv": "df6b096c64a4f5fba4a8ee039313e56934f7c0514d7d9708f660feba154bb754",
+    "research/hq_reviews/r25/results/sol_1/output/marks.csv": "5dd1d3919ec2fd43073d17f4f10ed49443ba1f8cd63fbf1e86f893a5569314d0",
+    "research/hq_reviews/r25/results/terra_a/closes.csv": "5d125888cf9cb727b0d84f33106d3b5416eae9c406d614465da19479f87c657d",
+    "research/hq_reviews/r25/results/terra_a/execution.csv": "d7236a090a6275a1b7884651ffa66d60dddfbbf12d12eff3ed5bfe4fc3ec4c59",
+    "research/hq_reviews/r25/results/terra_a/issues.csv": "a673401e4cd696f1ddead6dc236c3423db181262afad2b4c228475b1eb286cad",
+    "research/hq_reviews/r26/inputs/candidates.csv": "e9fe0cc997cba04c2e9aa04379b24df383087ca607254242ab24eb50f9ba66a8",
+    "research/hq_reviews/r26/inputs/gaps.csv": "d8dd01056e870d143bcaa4af4a9ecb919a0c601c8d29e666aac24cc42400345a",
+    "research/hq_reviews/r26/inputs/kit.csv": "d850352843d3996a2265aed5f527f535f7589aef35fa33e34739c164b48e5f3a"
+  },
+  "logs": [
+    "tests.log",
+    "HISTORY.md"
+  ],
+  "metrics": {
+    "code_status": "PASS",
+    "full": {
+      "FULL": 64
+    },
+    "limitations": [
+      "conditional close is not actual order execution",
+      "cash candidates unconfirmed",
+      "possible holdings are not actual holdings",
+      "old rights require separate evidence"
+    ],
+    "prefix": {
+      "FULL": 30
+    },
+    "price_coverage": {
+      "cash_failure": 13,
+      "event_source_status": {
+        "NO_SOURCE_ROW": 29,
+        "STOP": 14
+      },
+      "source_candidate_status": {
+        "CANDIDATE": 12,
+        "EX_DATE_CONFLICT": 1
+      },
+      "total": 10319,
+      "unknown": 43
+    },
+    "role": "terra_a",
+    "source_status": "UNKNOWN"
+  },
+  "outputs": [
+    "output/full_checks.csv",
+    "output/prefix_checks.csv",
+    "output/price_gate.csv",
+    "output/candidate_checks.csv",
+    "output/issues.csv",
+    "output/summary.json",
+    "output/input_hashes.csv"
+  ],
+  "protocol_id": "67579193299bf07caa02b5aba89934e618f1030f",
+  "question_id": "R26_TERRA_A",
+  "reason_for_run": "Prepare a conditional monthly execution and price interface using the saved short example and 43 known source gaps",
+  "review": {
+    "checks": [
+      "Initial review requested fixes to R21 mark intake and oversell check",
+      "Corrected revision passed independent re-review, including input rows and edge cases",
+      "21 engine and 8 integration tests passed; generated output matched byte-for-byte"
+    ],
+    "evidence": [
+      "74d2f62d6a140955b8a9109c83cd6cb80e320ea6",
+      "b3673ca80d0029e7be508649f8ce5491ed3de740",
+      "REVIEW.md",
+      "tests.log"
+    ],
+    "reviewer": "independent_reviewer",
+    "unresolved": []
+  },
+  "run_id": "r26_terra_a_saved_short_and_gap_gates",
+  "seed": null,
+  "stage": "development",
+  "started_at": null,
+  "status": "CODE_PASS_SOURCE_UNKNOWN_EVENT_STOP",
+  "student_decision": null,
+  "supersedes": null
+}
