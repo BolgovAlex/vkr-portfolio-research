@@ -188,8 +188,9 @@ def process_window(bundle, model, signal, end, checkpoint_payload, checkpoint_sh
         proofs = {}
     if proof_pins is None:
         proof_pins = {}
-    if not isinstance(proofs, dict) or not isinstance(proof_pins, dict):
-        raise w.Stop('proof', 'invalid_proof_inventory', model=model, signal=signal)
+    if not all(isinstance(value, dict) for value in (position_pins, phase_pins, proofs, proof_pins)):
+        raise w.Stop('proof', 'invalid_pin_or_proof_inventory', model=model, signal=signal)
+    position_pins, phase_pins, proofs, proof_pins = map(dict, (position_pins, phase_pins, proofs, proof_pins))
     days = cat.sessions[signal]
     if end not in days or doc['asof'] < signal or doc['asof'] >= end or (doc['asof'] != signal and doc['asof'] not in days):
         raise w.Stop('window', 'wrong_boundary_or_checkpoint', model=model, signal=signal, date=end)
@@ -221,12 +222,16 @@ def process_window(bundle, model, signal, end, checkpoint_payload, checkpoint_sh
                          error_type=type(error).__name__) from error
 
     def stopped(current, records, reason, detail=None):
+        blocked = [rec for rec in records if rec['action'] == 'STOP']
         for rec in records:
             if rec['action'] == 'SKIP_NEW_ACCRUAL_CONDITIONAL':
                 rec['action'] = 'NOT_APPLIED_DAY_STOP'
         stop = dict(model=model, signal=signal, date=current, security_id='', action='window', reason=reason)
         if records:
-            stop.update(security_id=records[0]['security_id'], action='source_or_dependency')
+            stop.update(security_id=blocked[0]['security_id'] if len(blocked) == 1 else '',
+                        action='source_or_dependency',
+                        blocking_keys=[{name: rec[name] for name in ('model', 'signal', 'date', 'security_id',
+                                                                     'event_type', 'origin')} for rec in blocked])
         if detail:
             stop.update(detail)
         return dict(status='STOP', checkpoint=None, checkpoint_sha256=None, events=events, event_terms=terms,

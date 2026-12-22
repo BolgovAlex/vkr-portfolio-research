@@ -74,6 +74,55 @@ class Window28Tests(unittest.TestCase):
                 self.assert_stopped(result, '2020-03-13')
                 self.assertEqual(result['events'], [])
 
+    def test_provider_cannot_replace_independent_position_or_phase_pins(self):
+        args = self.prepare(quantities={'2020-03-13': {DTE: 1}})
+        zero = self.f.positions('H', 'SYNTHETIC', {'2020-03-13': {DTE: 0}}, catalog=self.cat)
+        pins = args['position_pins']
+        def replace_position(day):
+            payload, sha = zero(day)
+            pins[day] = sha
+            return payload, sha
+        args['positions_provider'] = replace_position
+        self.assert_stopped(self.run_window(args), '2020-03-13')
+
+        args = self.prepare()
+        original_phase, pins = args['phase_provider'], args['phase_pins']
+        def replace_phase(day):
+            payload, _ = original_phase(day)
+            doc = json.loads(payload)
+            doc['evidence_ref'] = 'SYNTHETIC_DIFFERENT_PHASE'
+            payload = self.w.encode(doc)
+            pins[day] = self.w.sha(payload)
+            return payload, self.w.sha(payload)
+        args['phase_provider'] = replace_phase
+        result = self.run_window(args)
+        self.assert_stopped(result, '2020-03-13')
+        self.assertEqual(result['events'], [])
+
+    def test_provider_cannot_add_future_proof_during_prior_day(self):
+        signal, day, prior = '2020-02-28', '2020-03-13', '2020-03-12'
+        cp, pin = self.f.empty_before(self.cat, 'H', signal, prior)
+        pos = self.f.positions('H', 'SYNTHETIC', {}, catalog=self.cat)
+        phase = self.f.phase('H', 'SYNTHETIC')
+        position_pins = self.f.anchors(pos, [prior, day])
+        phase_pins = self.f.anchors(phase, [prior, day])
+        prefix = r28.process_window(self.bundle, 'H', signal, prior, cp, pin, pos, phase,
+                                    position_pins=position_pins, phase_pins=phase_pins, accept_fixed_tape=True)
+        self.assertEqual(prefix['status'], 'CONDITIONAL')
+        raw, _ = self.f.date_proof('H', 'SYNTHETIC', signal, day, DTE, [day])
+        key = ('H', signal, day, DTE, 'dividends', day)
+        evidence, evidence_sha = r28.make_evidence(self.bundle, key, prefix['checkpoint_sha256'], position_pins, raw)
+        proofs, proof_pins = {}, {}
+        def add_proof(session):
+            if session == prior:
+                proofs[key], proof_pins[key] = evidence, evidence_sha
+            return phase(session)
+        result = r28.process_window(self.bundle, 'H', signal, day, cp, pin, pos, add_proof,
+                                    position_pins=position_pins, phase_pins=phase_pins, accept_fixed_tape=True,
+                                    enable_synthetic_zero=True, proofs=proofs, proof_pins=proof_pins)
+        self.assert_stopped(result, day)
+        self.assertEqual(result['conditions'][0]['reason'], 'missing_independent_proof')
+
     def prepare(self, signal='2020-02-28', day='2020-03-13', model='H', quantities=None,
                 dates=None, checkpoint=None):
         cat, f = self.cat, self.f
@@ -131,6 +180,8 @@ class Window28Tests(unittest.TestCase):
         self.assertEqual(keys, {('H', '2020-05-29', '2020-06-12', sid, 'dividends', '2020-06-12')
                                 for sid in (DTE, MRK)})
         self.assertTrue(all(r['source_status'] == 'STOP' and r['action'] == 'STOP' for r in result['conditions']))
+        self.assertEqual(result['stop']['security_id'], '')
+        self.assertEqual({key['security_id'] for key in result['stop']['blocking_keys']}, {DTE, MRK})
 
     def test_all_14_original_flags_on_separate_artificial_states(self):
         etr = 'CUSIP.29364G103'
@@ -282,6 +333,8 @@ class Window28Tests(unittest.TestCase):
         self.assertEqual({r['queue_sha256'] for r in by_sid.values()}, {args['checkpoint_sha']})
         self.assertEqual(by_sid[DTE]['action'], 'NOT_APPLIED_DAY_STOP')
         self.assertEqual(by_sid[MRK]['action'], 'STOP')
+        self.assertEqual(result['stop']['security_id'], MRK)
+        self.assertEqual([key['security_id'] for key in result['stop']['blocking_keys']], [MRK])
 
     def test_old_positive_and_zero_rights_survive_skip_and_pay_after_phase(self):
         for quantity in (0, 1):
