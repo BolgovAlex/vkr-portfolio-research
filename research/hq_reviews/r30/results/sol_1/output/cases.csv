@@ -1,0 +1,14 @@
+case,scope,slot,path,model,signal,expected,status,order_count,positions,last_accepted_date,key,reason
+empty_packet,SYNTHETIC_ISOLATED,1,nominal,H,2019-12-31,PASS,PASS,0,16,2019-12-31,,
+nominal_document_in_zero,SYNTHETIC_ISOLATED,40,zero,H,2020-01-31,STOP,STOP,,,2020-01-31,zero/H/2020-01-31/40,"документ решения принадлежит другому слоту, книге или проходу"
+nominal_previous_in_zero,SYNTHETIC_ISOLATED,40,zero,H,2020-01-31,STOP,STOP,,,,zero/H/2020-01-31/40,"предыдущий снимок из другого слота, книги или прохода"
+relabeled_replay_in_zero,SYNTHETIC_ISOLATED,40,zero,H,2020-01-31,STOP,STOP,,,2020-01-31,zero/H/2020-01-31/40,архивное решение доступно только в nominal
+missing_previous,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,UNKNOWN,UNKNOWN,,,,nominal/H/2020-01-31/4,нет отдельно закрепленного предыдущего снимка
+foreign_book_previous,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,,nominal/H/2020-01-31/4,"предыдущий снимок из другого слота, книги или прохода"
+changed_account_under_old_inventory,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,2020-01-31,H/2020-01-31,nav_usd отличается от ожидаемого значения
+changed_account_under_old_decision,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,2020-01-31,nominal/H/2020-01-31/4,ledger_sha256 не совпадает с описью учета
+bound_sha_as_ledger_sha,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,2020-01-31,nominal/H/2020-01-31/4,ledger_sha256 не совпадает с описью учета
+ledger_sha_as_bound_sha,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,2020-01-31,nominal/H/2020-01-31/4,bound_sha256 не совпадает с привязанной описью
+transferred_goal_document,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,2020-01-31,nominal/H/2020-01-31/4,"документ решения принадлежит другому слоту, книге или проходу"
+transferred_targets_bytes,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,2020-01-31,nominal/H/2020-01-31/4,SHA-256 отличается для целей решения
+own_target_gate,SYNTHETIC_ISOLATED,4,nominal,H,2020-01-31,STOP,STOP,,,2020-01-31,nominal/H/2020-01-31/4,в R30 для OWN действует запрет подачи целей
