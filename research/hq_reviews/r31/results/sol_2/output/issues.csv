@@ -1,0 +1,14 @@
+case,scope,authorization,path,model,signal,date,through,reported_path,reported_model,reported_signal,reported_date,security_id,type,origin,status,source_status,action,reason
+baseline,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,,,,UNKNOWN,,events,unproved_event_completeness
+baseline,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,CUSIP.233331107,dividends,2020-06-12,STOP,STOP,STOP,source_stop_before_quantity
+baseline,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,CUSIP.58933Y105,dividends,2020-06-12,STOP,STOP,STOP,source_stop_before_quantity
+baseline,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,CUSIP.92345Y106,dividend_entitlement,2020-06-12,UNKNOWN,,accrual,missing_anchored_entitlement
+baseline,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,,,,STOP,,terra_b_window,source_stop_before_quantity
+wrong_bytes,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,,,,STOP,,terra_b_window,independent_proof_hash_mismatch_or_missing
+held_mrk,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,,,,STOP,,terra_b_window,independent_proof_binding_mismatch
+other_quantity,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,,,,STOP,,terra_b_window,independent_proof_binding_mismatch
+other_path,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,zero,,,UNKNOWN,,,,STOP,,terra_b_window,day_schema_canonical_or_slot_mismatch
+lost_phase,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,,,,STOP,,terra_b_window,phase_sha256_mismatch
+missing_price,TEST_ONLY,NOT_GRANTED,nominal,H,2020-05-29,2020-06-12,2020-06-11,,,,,CUSIP.92345Y106,,,UNKNOWN,UNKNOWN,valuation,missing_required_close
+unknown_rate_zero_shares,TEST_ONLY,NOT_GRANTED,nominal,H,2020-11-30,2020-12-30,2020-12-29,,,,,CUSIP.609207105,,2020-12-30,UNKNOWN,,day_terms,unproved_per_share_rate
+lost_old_right,TEST_ONLY,NOT_GRANTED,nominal,H,2020-01-31,2020-02-03,2020-01-31,,,,,CUSIP.92343V104,,2020-01-09,STOP,,rights,queue_right_disappeared_or_unproved
