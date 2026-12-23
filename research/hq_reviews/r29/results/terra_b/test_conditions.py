@@ -435,6 +435,22 @@ class ConditionsTests(unittest.TestCase):
                 self.assertEqual(by_sid[DTE]['reason'], 'day_stopped_due_to_other_condition')
                 self.assertTrue(all(row['action_status'] == 'STOP' for row in by_sid.values()))
 
+    def test_multiple_same_day_proof_errors_are_all_preserved(self):
+        args = self.case('2020-05-29', '2020-06-12')
+        for reverse in (False, True):
+            def damage(packet):
+                dte = next(item for item in packet['proofs'] if item['key'][3] == DTE)
+                mrk = next(item for item in packet['proofs'] if item['key'][3] == MRK)
+                dte['r28_evidence_sha256'] = '0' * 64
+                mrk['planned_date'] = '2020-07-08'
+                if reverse:
+                    packet['proofs'].reverse()
+            with self.subTest(reverse=reverse):
+                by_sid = {row['security_id']: row for row in invoke(edit_evidence(args, damage))}
+                self.assertEqual(by_sid[DTE]['reason'], 'r28_proof_hash_mismatch')
+                self.assertEqual(by_sid[MRK]['reason'], 'candidate_plan_or_date_domain_mismatch')
+                self.assertTrue(all(row['action_status'] == 'STOP' for row in by_sid.values()))
+
     def test_payload_semantics_are_checked_even_after_repinning(self):
         args = self.case()
         expected = expected_keys('2020-02-28', '2020-03-13')

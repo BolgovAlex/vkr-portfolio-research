@@ -195,7 +195,11 @@ def _reject(slot, rows, before, proof_sha, scope, reason, affected=None):
         raise ConditionError(reason, path=slot['path'], model=slot['model'], signal=slot['signal'])
     def row_reason(row):
         key = (slot['model'], slot['signal'], row['date'], row['security_id'], row['event_type'], row['date'])
-        return reason if affected is None or affected == key or isinstance(affected, set) and key in affected else 'day_stopped_due_to_other_condition'
+        if isinstance(affected, dict):
+            return affected.get(key, 'day_stopped_due_to_other_condition')
+        if affected is None or affected == key or isinstance(affected, set) and key in affected:
+            return reason
+        return 'day_stopped_due_to_other_condition'
     return [_output(slot, row, before, proof_sha, scope, 'STOP', 'STOP', row_reason(row)) for row in rows]
 
 
@@ -311,6 +315,11 @@ def resolve(root, slot, before, result, evidence, evidence_sha256):
             return reject('invalid_proof_inventory')
         expected = {producer.event_key(slot['model'], row): row for row in rows}
         proofs, proof_pins, inner_docs = {}, {}, {}
+        proof_errors, seen = {}, set()
+
+        def proof_error(key, reason):
+            proof_errors.setdefault(key, []).append(reason)
+
         needed = {day}
         if not isinstance(packet['position_pins'], dict):
             return reject('invalid_position_pins')
@@ -319,32 +328,43 @@ def resolve(root, slot, before, result, evidence, evidence_sha256):
                 return reject('invalid_proof_record')
             raw_key = item.get('key')
             key = tuple(raw_key) if isinstance(raw_key, list) and all(isinstance(part, str) for part in raw_key) else ()
-            if set(item) != PROOF_FIELDS:
-                return reject('invalid_proof_record', key if key in expected else None)
             if key not in expected:
                 return reject('unknown_condition_key')
-            if key in proofs:
-                return reject('duplicate_condition_key', key)
+            if key in seen:
+                proof_error(key, 'duplicate_condition_key')
+                continue
+            seen.add(key)
+            if set(item) != PROOF_FIELDS:
+                proof_error(key, 'invalid_proof_record')
+                continue
             try:
                 plan = _plan(bundle, expected[key])
             except ConditionError as error:
-                return reject(error.reason, key)
+                proof_error(key, error.reason)
+                continue
             if any(item[name] != value for name, value in plan.items()):
-                return reject('candidate_plan_or_date_domain_mismatch', key)
+                proof_error(key, 'candidate_plan_or_date_domain_mismatch')
+                continue
             try:
                 raw = _b64(item['r28_evidence_b64'], 'r28_evidence_b64')
                 proof_sha = item['r28_evidence_sha256']
                 if not isinstance(proof_sha, str) or sha(raw) != proof_sha:
-                    return reject('r28_proof_hash_mismatch', key)
+                    proof_error(key, 'r28_proof_hash_mismatch')
+                    continue
                 inner, inner_sha = producer._unpack_evidence(bundle, key, before, packet['position_pins'], raw, proof_sha)
                 inner_doc = w.pinned_document(inner, inner_sha, 'r27_evidence')
             except (ConditionError, w.Stop, KeyError, TypeError, ValueError) as error:
-                return reject(getattr(error, 'reason', 'invalid_r28_proof'), key)
+                proof_error(key, getattr(error, 'reason', 'invalid_r28_proof'))
+                continue
             if expected[key]['event_type'] == 'dividends':
                 if inner_doc.get('possible_dates') != plan['possible_dates']:
-                    return reject('r27_possible_date_domain_mismatch', key)
+                    proof_error(key, 'r27_possible_date_domain_mismatch')
+                    continue
                 needed.update(plan['possible_dates'])
             proofs[key], proof_pins[key], inner_docs[key] = raw, proof_sha, inner_doc
+        if proof_errors:
+            return reject('invalid_condition_evidence',
+                          {key: '|'.join(dict.fromkeys(reasons)) for key, reasons in proof_errors.items()})
         if packet['mode'] == 'BASELINE':
             if proofs or packet['future_rule'] is not None:
                 return reject('baseline_must_not_include_exception')
