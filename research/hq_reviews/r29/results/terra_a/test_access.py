@@ -4,7 +4,9 @@ import csv
 import hashlib
 import io
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from fractions import Fraction
 from pathlib import Path
@@ -15,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path.insert(0, str(HERE))
 import access
-import prices
+prices = access.prices
 
 
 SLOTS_SHA = "02b4bb1ce2a4c2d861cbd2fcb30c787b4e1897aa6e83f401de5d4636132d6fd3"
@@ -64,6 +66,11 @@ def state_pin(slot, raw):
     return access.holdings_commitment(slot["path"], slot["model"], slot["signal"], "1", sha(raw))
 
 
+def packet_pin(slot, orders, packets):
+    return access.packet_commitment(slot["path"], slot["model"], slot["signal"], slot["execution"],
+                                    sha(orders), sha(packets))
+
+
 class AccessTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -98,7 +105,8 @@ class AccessTests(unittest.TestCase):
         client = client or self.clients[slot["path"]]
         package = (slot["model"], slot["signal"], slot["execution"])
         order_raw, packets = order_files(self.bridge, [package], orders)
-        return client.prepare(slot, order_raw, sha(order_raw), packets, sha(packets))
+        return client.prepare(slot, order_raw, sha(order_raw), packets, sha(packets),
+                              packet_pin(slot, order_raw, packets))
 
     def day(self, slot, orders, day=None):
         client = self.clients[slot["path"]]
@@ -144,6 +152,75 @@ class AccessTests(unittest.TestCase):
                 client.open_day(prepared, slot["execution"])
             self.assertEqual(caught.exception.action, "verify_dataset_closes")
 
+    def test_isolated_spec_import_with_foreign_prices_and_changed_source(self):
+        script = r'''
+import csv
+import importlib.util
+import io
+import sys
+import types
+from pathlib import Path
+
+access_path, root = Path(sys.argv[1]), Path(sys.argv[2])
+foreign = types.ModuleType("prices")
+foreign.sentinel = object()
+sys.modules["prices"] = foreign
+original_path = list(sys.path)
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, access_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+first, second = load("isolated_access_first"), load("isolated_access_second")
+assert first.prices is second.prices
+assert first.prices.Dataset is second.prices.Dataset
+assert sys.modules["prices"] is foreign and sys.path == original_path
+dataset = first.prices.build(root, "nominal", trusted_marks_sha256=first.prices.MARKS_SHA256,
+                             trusted_closes_sha256=first.prices.CLOSES_SHA256)
+slots = (root / "research/hq_reviews/r29/inputs/slots.csv").read_bytes()
+sessions = (root / "research/hq_reviews/r25/inputs/sessions.csv").read_bytes()
+conditions = (root / "research/hq_reviews/r27/inputs/conditions.csv").read_bytes()
+slot = next(csv.DictReader(io.StringIO(slots.decode("utf-8"))))
+
+def open_access(module, selected):
+    return module.Access(root, selected, selected.receipt["commitment_sha256"],
+                         slots, sys.argv[3], sessions, sys.argv[4], conditions, sys.argv[5])
+
+client = open_access(second, dataset)
+assert client.mark(slot, "CUSIP.018802108")["status"] == "CONDITIONAL"
+with access_path.with_name("prices.py").open("ab") as handle:
+    handle.write(b"\n# synthetic cache revision\n")
+try:
+    client.mark(slot, "CUSIP.018802108")
+except second.Stop as error:
+    assert error.action == "verify_prices_module"
+else:
+    raise AssertionError("old access accepted a changed prices module")
+third = load("isolated_access_third")
+assert third.prices is not first.prices
+assert third.prices.Dataset is not first.prices.Dataset
+try:
+    open_access(third, dataset)
+except third.Stop as error:
+    assert error.action == "verify_dataset"
+else:
+    raise AssertionError("dataset from previous module revision was accepted")
+fresh = third.prices.build(root, "nominal", trusted_marks_sha256=third.prices.MARKS_SHA256,
+                           trusted_closes_sha256=third.prices.CLOSES_SHA256)
+assert open_access(third, fresh).mark(slot, "CUSIP.018802108")["status"] == "CONDITIONAL"
+assert sys.modules["prices"] is foreign and sys.path == original_path
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            local_access = target / "access.py"
+            local_access.write_bytes((HERE / "access.py").read_bytes())
+            (target / "prices.py").write_bytes((HERE / "prices.py").read_bytes())
+            result = subprocess.run([sys.executable, "-I", "-B", "-c", script, str(local_access), str(ROOT),
+                                     SLOTS_SHA, SESSIONS_SHA, CONDITIONS_SHA], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_fixed_bytes_commitments_and_slot_cannot_be_substituted(self):
         slot = self.slot()
         for kwargs in ({"dataset_sha": "0" * 64}, {"slots_sha": "0" * 64},
@@ -174,20 +251,53 @@ class AccessTests(unittest.TestCase):
         raw, manifest = order_files(self.bridge, [package], [order])
         for order_hash, packet_hash in (("0" * 64, sha(manifest)), (sha(raw), "0" * 64)):
             with self.subTest(order_hash=order_hash), self.assertRaises(access.Stop):
-                client.prepare(slot, raw, order_hash, manifest, packet_hash)
+                client.prepare(slot, raw, order_hash, manifest, packet_hash, packet_pin(slot, raw, manifest))
         for altered in (table(self.bridge.ORDER_FIELDS, []), table(self.bridge.ORDER_FIELDS, [order, order])):
             with self.subTest(size=len(altered)), self.assertRaises(access.Stop):
-                client.prepare(slot, altered, sha(altered), manifest, sha(manifest))
+                client.prepare(slot, altered, sha(altered), manifest, sha(manifest),
+                               packet_pin(slot, altered, manifest))
         extra = ("B", slot["signal"], slot["execution"])
         raw, manifest = order_files(self.bridge, [package, extra], [])
         with self.assertRaises(access.Stop):
-            client.prepare(slot, raw, sha(raw), manifest, sha(manifest))
+            client.prepare(slot, raw, sha(raw), manifest, sha(manifest), packet_pin(slot, raw, manifest))
         other_slot = self.slot(model="B")
         with self.assertRaises(access.Stop):
-            client.prepare(other_slot, raw, sha(raw), manifest, sha(manifest))
+            client.prepare(other_slot, raw, sha(raw), manifest, sha(manifest), packet_pin(other_slot, raw, manifest))
         other = self.slot(signal="2020-01-31")
         with self.assertRaises(access.Stop):
             self.prepared(slot, [row_order(other)])
+
+    def test_packet_commitment_binds_path_book_dates_and_both_hashes(self):
+        slot = self.slot(signal="2020-01-31")
+        client = self.clients["nominal"]
+        package = (slot["model"], slot["signal"], slot["execution"])
+        raw, manifest = order_files(self.bridge, [package], [row_order(slot)])
+        values = [slot["path"], slot["model"], slot["signal"], slot["execution"], sha(raw), sha(manifest)]
+        replacements = ("zero", "B", "2019-12-31", "2020-02-04", "0" * 64, "1" * 64)
+        for index, replacement in enumerate(replacements):
+            altered = list(values)
+            altered[index] = replacement
+            bad_pin = access.packet_commitment(*altered)
+            with self.subTest(field=index), self.assertRaises(access.Stop) as caught:
+                client.prepare(slot, raw, sha(raw), manifest, sha(manifest), bad_pin)
+            self.assertEqual(caught.exception.action, "verify_packet_commitment")
+        for bad_pin in ("", "0" * 64):
+            with self.subTest(pin=bad_pin), self.assertRaises(access.Stop):
+                client.prepare(slot, raw, sha(raw), manifest, sha(manifest), bad_pin)
+        prepared = client.prepare(slot, raw, sha(raw), manifest, sha(manifest), packet_pin(slot, raw, manifest))
+        self.assertEqual(prepared.commitment_sha256, packet_pin(slot, raw, manifest))
+
+    def test_empty_packet_still_requires_external_path_commitment(self):
+        slot = self.slot()
+        client = self.clients["nominal"]
+        package = (slot["model"], slot["signal"], slot["execution"])
+        raw, manifest = order_files(self.bridge, [package], [])
+        for bad_pin in ("", "0" * 64, access.packet_commitment("zero", *package, sha(raw), sha(manifest))):
+            with self.subTest(pin=bad_pin), self.assertRaises(access.Stop) as caught:
+                client.prepare(slot, raw, sha(raw), manifest, sha(manifest), bad_pin)
+            self.assertEqual(caught.exception.action, "verify_packet_commitment")
+        prepared = client.prepare(slot, raw, sha(raw), manifest, sha(manifest), packet_pin(slot, raw, manifest))
+        self.assertEqual(client.open_day(prepared, slot["execution"])._prepared._packet.orders, [])
 
     def test_paths_stay_separate_even_with_identical_price_bytes(self):
         nominal, zero = self.datasets["nominal"], self.datasets["zero"]
@@ -200,6 +310,19 @@ class AccessTests(unittest.TestCase):
         packet = self.prepared(nslot, [row_order(nslot)])
         with self.assertRaises(access.Stop):
             zclient.open_day(packet, zslot["execution"])
+        # Два независимых искусственных источника заявок могут дать равные байты
+        nominal_order = row_order(nslot)
+        zero_order = row_order(zslot)
+        package = (nslot["model"], nslot["signal"], nslot["execution"])
+        nominal_orders, nominal_manifest = order_files(self.bridge, [package], [nominal_order])
+        zero_orders, zero_manifest = order_files(self.bridge, [package], [zero_order])
+        self.assertEqual((nominal_orders, nominal_manifest), (zero_orders, zero_manifest))
+        with self.assertRaises(access.Stop) as caught:
+            zclient.prepare(zslot, zero_orders, sha(zero_orders), zero_manifest, sha(zero_manifest),
+                            packet_pin(nslot, nominal_orders, nominal_manifest))
+        self.assertEqual(caught.exception.action, "verify_packet_commitment")
+        zclient.prepare(zslot, zero_orders, sha(zero_orders), zero_manifest, sha(zero_manifest),
+                        packet_pin(zslot, zero_orders, zero_manifest))
         zday = self.day(zslot, [row_order(zslot)])
         # Независимые искусственные составы имеют одинаковые значения
         nominal_source = [{"security_id": SECURITY, "held_shares": "0"}]

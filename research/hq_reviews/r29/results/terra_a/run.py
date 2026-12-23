@@ -7,7 +7,6 @@ import importlib.util
 import io
 import json
 import sys
-from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
@@ -15,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import access
 import needs
-import prices
+prices = access.prices
 
 R25 = "research/hq_reviews/r25/"
 R26 = "research/hq_reviews/r26/"
@@ -25,9 +24,11 @@ R29 = "research/hq_reviews/r29/"
 HANDOFF = R29 + "inputs/handoff.sha256"
 HANDOFF_SHA = "b597201d0266ebdeae7ab86e6bfbb68ef3e90669f6a39d13968f8d4679927317"
 SAMPLE_PINS = R29 + "results/terra_a/sample_pins.csv"
+PACKET_PINS = R29 + "results/terra_a/packet_pins.csv"
 EXTRA = {
     R29 + "inputs.json": "edefa26c9b4da16c1043f8cb32873b37b1a5f6deb3dbfee4998f1608b3aa6598",
     SAMPLE_PINS: "6e5fe6b8a211a6d68b62e51bbe741f9197fdf8f01846b78697875ca8950c92f5",
+    PACKET_PINS: "1efa5eee1e3f5fb7a031e8de1200cc50887df2577699d808310907d1fa7324de",
     R26 + "results/terra_a/engine.py": "2990a0aa84bdd4623ae3c520666b0a233efb364e12e786d53f73f2674b1a227b",
     R26 + "results/terra_a/run.py": "cb994343b8195499687a37dba38ab30598c9792a8aeca20f3522074522137100",
 }
@@ -166,7 +167,7 @@ def compare_fill(got, expected):
         require((not a and not b) or (a and b and Fraction(a) == Fraction(b)), ("fill value differs", field, tuple(got[f] for f in TRADE)))
 
 
-def short_example(inputs, runner, reader, dataset, slots, pins, output):
+def short_example(inputs, runner, reader, dataset, slots, pins, packet_pins):
     path = dataset.path
     base = R25 + "pilot/nominal/full/"
     # Каждый проход повторно читает закрепленные архивные входы, не исходы другого прохода
@@ -188,6 +189,11 @@ def short_example(inputs, runner, reader, dataset, slots, pins, output):
             slot = slots[(path, model, signal)]
             group = (model, signal, slot["execution"])
             pin = pins[group]
+            packet_pin = packet_pins[(path, *group)]
+            require((packet_pin["orders_sha256"], packet_pin["packets_sha256"]) ==
+                    (pin["orders_sha256"], pin["packets_sha256"]),
+                    ("packet commitments disagree", path, group),
+                    key={"path": path, "model": model, "signal": signal}, action="verify_packet_commitment")
             selected = [row for row in orders if (row["model"], row["signal"], row["execution"]) == group]
             holdings_group = [{name: row[name] for name in holding_fields} for row in holdings if row["model"] == model and row["signal"] == signal]
             order_bytes = csv_bytes(selected, order_fields)
@@ -196,7 +202,8 @@ def short_example(inputs, runner, reader, dataset, slots, pins, output):
             # Сигнальная отметка доступна до подтверждения пакета
             mark = reader.mark(slot, selected[0]["security_id"])
             require(mark["status"] == "CONDITIONAL" and Fraction(mark["mark_usd"]) == Fraction(selected[0]["signal_mark_usd"]), ("signal mark differs", group), key={"path": path, "model": model, "signal": signal}, action="signal_mark")
-            packet = reader.prepare(slot, order_bytes, pin["orders_sha256"], packet_bytes, pin["packets_sha256"])
+            packet = reader.prepare(slot, order_bytes, pin["orders_sha256"], packet_bytes,
+                                    pin["packets_sha256"], packet_pin["commitment_sha256"])
             day = reader.open_day(packet, slot["execution"])
             result = day.fills(holding_bytes, pin["holdings_sha256"], pin[path + "_holdings_commitment"])
             for row in result:
@@ -323,6 +330,9 @@ def main(root, output):
         condition_bytes = inputs.read(R27 + "inputs/conditions.csv")
         pins = index(inputs.data(SAMPLE_PINS), ("model", "signal", "execution"))
         require(len(pins) == 6, "six independent sample commitments required")
+        packet_pins = index(inputs.data(PACKET_PINS), ("path", "model", "signal", "execution"))
+        require(set(packet_pins) == {(path, *group) for path in ("nominal", "zero") for group in pins},
+                "twelve path-specific packet commitments required")
         all_coverage, all_disputed, all_issues, replay, receipts = [], [], [], [], []
         for path in ("nominal", "zero"):
             # Повторное чтение и построение выполняются внутри каждого прохода
@@ -336,7 +346,7 @@ def main(root, output):
             all_coverage.extend(coverage_rows(dataset, windows))
             all_disputed.extend(disputed_rows(inputs, dataset))
             all_issues.extend(issue_rows(inputs, dataset))
-            replay.append(short_example(inputs, runner, reader, dataset, slots, pins, output))
+            replay.append(short_example(inputs, runner, reader, dataset, slots, pins, packet_pins))
             receipts.append(dataset.receipt)
         coverage_fields = ("path", "signal", "execution", "end", "sessions", "marks_count", "mark_ok", "mark_unknown", "mark_available", "closes_count",
                            "close_ok", "close_unknown", "close_raw_available", "close_admissible_available", "marks_sha256", "closes_sha256", "dataset_commitment", "authorization")

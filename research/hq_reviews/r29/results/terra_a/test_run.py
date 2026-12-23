@@ -40,11 +40,20 @@ class ScheduleTests(unittest.TestCase):
         self.assertTrue(all(row["authorization"] == "NOT_GRANTED" for row in slots.values()))
         pins = run.index(inputs.data(run.SAMPLE_PINS), ("model", "signal", "execution"))
         self.assertEqual(len(pins), 6)
+        packet_pins = run.index(inputs.data(run.PACKET_PINS), ("path", "model", "signal", "execution"))
+        self.assertEqual(set(packet_pins), {(path, *key) for path in ("nominal", "zero") for key in pins})
         for (model, signal, _), row in pins.items():
             a = run.access.holdings_commitment("nominal", model, signal, "1", row["holdings_sha256"])
             b = run.access.holdings_commitment("zero", model, signal, "1", row["holdings_sha256"])
             self.assertEqual((a, b), (row["nominal_holdings_commitment"], row["zero_holdings_commitment"]))
             self.assertNotEqual(a, b)
+        for (path, model, signal, execution), row in packet_pins.items():
+            old = pins[(model, signal, execution)]
+            self.assertEqual((row["orders_sha256"], row["packets_sha256"]),
+                             (old["orders_sha256"], old["packets_sha256"]))
+            commitment = run.access.packet_commitment(path, model, signal, execution,
+                                                      row["orders_sha256"], row["packets_sha256"])
+            self.assertEqual(commitment, row["commitment_sha256"])
 
     def test_granted_or_duplicate_slot_cannot_pass(self):
         inputs = run.Locked(ROOT)

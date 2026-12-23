@@ -1,13 +1,13 @@
 {
   "code_version_or_hash": {
-    "access.py": "0d3f1ae4d3b97617a6a9553f05536ee7300e209e3137ef67dd1ba7f4e85ed884",
+    "access.py": "1f1ede65cb1d0b22dde3405fb4795e5757209eb49a5d166c97cd8614fc8c6b3a",
     "needs.py": "e736363155b54598927bb7c5519577550aa827e8fb05801f5092e1bdcf4de5bd",
     "prices.py": "69891b9638ba48b64531ee0130fcfcd93ff8e9bfd9af4981dd775e7dfeaa3152",
-    "run.py": "487805450fd5a2f45a04a753959cd69a446c08ac46513cfaa7521b8f76e8d53f",
-    "test_access.py": "d6d136e1e71c38e23ba51ba8a06e76d45bcccec0c53606e378ba5340cf526e10",
+    "run.py": "210cf91d6cb702dad1ee7e8d3dd368815f130aa7164d5c2ce45cb7088753a7f2",
+    "test_access.py": "a8c7e2d21372cd2f23547138169375213677fe6b9cfe2e08a8cc832193f9382f",
     "test_needs.py": "c36d60817e3aa661f6bbb5ba99f98da2ceeba65186b44885cbd25b57c7d271b5",
     "test_prices.py": "9a2a91501b36ce598ae96d137fd194d2096993e8ea521fc5005f47e81af6a112",
-    "test_run.py": "06cd0610324a3bb2deda5051bcafe4ffec3dc1567fb57411e26e53c17e06e887"
+    "test_run.py": "6898d20f208269a234ffd73906b9a04bc5edc60726a07424eb21b6fc3096361b"
   },
   "configuration": {
     "annual_run": false,
@@ -15,6 +15,7 @@
     "new_optimization": false,
     "new_trades": false,
     "nonzero_synthetic_only": true,
+    "packet_binding": "independently attested path, model, signal, execution and order/manifest hashes",
     "paths": [
       "nominal",
       "zero"
@@ -56,6 +57,7 @@
     "research/hq_reviews/r29/inputs/handoff.sha256": "b597201d0266ebdeae7ab86e6bfbb68ef3e90669f6a39d13968f8d4679927317",
     "research/hq_reviews/r29/inputs/kit.csv": "9ab6d2ff8de8e7437eb5895f5259048d5bbe0364632a6b93867eb4c02161cd47",
     "research/hq_reviews/r29/inputs/slots.csv": "02b4bb1ce2a4c2d861cbd2fcb30c787b4e1897aa6e83f401de5d4636132d6fd3",
+    "research/hq_reviews/r29/results/terra_a/packet_pins.csv": "1efa5eee1e3f5fb7a031e8de1200cc50887df2577699d808310907d1fa7324de",
     "research/hq_reviews/r29/results/terra_a/sample_pins.csv": "6e5fe6b8a211a6d68b62e51bbe741f9197fdf8f01846b78697875ca8950c92f5"
   },
   "metrics": {
@@ -97,11 +99,18 @@
   "question_id": "R29 Terra A",
   "reason_for_run": "Separate price inputs and one-day packet-gated access for future zero control",
   "review": {
-    "checks": [],
-    "evidence": [],
-    "reviewer": null,
+    "checks": [
+      "initial review FAIL, 2 blocking findings corrected",
+      "34 author tests passed",
+      "repeat review pending"
+    ],
+    "evidence": [
+      "3124a8bdc6f42c91f249829f64a8d37cfa09f827",
+      "a9199dd5"
+    ],
+    "reviewer": "independent_reviewer",
     "unresolved": [
-      "independent review pending"
+      "independent repeat review pending"
     ]
   },
   "run_id": "r29_terra_a_price_inputs",

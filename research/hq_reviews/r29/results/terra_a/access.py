@@ -6,15 +6,54 @@
 
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import re
+import sys
+import threading
 import types
 from datetime import date
 from pathlib import Path
 from types import MappingProxyType
 
-import prices
+
+def _load_prices():
+    """Загрузить модуль роли по пути и хешу содержимого без общего имени prices"""
+    path = Path(__file__).resolve().with_name("prices.py")
+    source = path.read_bytes()
+    path_sha = hashlib.sha256(str(path).encode("utf-8")).hexdigest()
+    source_sha = hashlib.sha256(source).hexdigest()
+    name = "_vkr_r29_terra_a_prices_" + path_sha + "_" + source_sha
+    registry_name = "_vkr_r29_terra_a_prices_loader_v1"
+    candidate = types.ModuleType(registry_name)
+    candidate.lock = threading.RLock()
+    registry = sys.modules.setdefault(registry_name, candidate)
+    if not isinstance(registry, types.ModuleType) or not hasattr(registry, "lock"):
+        raise ImportError("R29 prices loader registry conflict")
+    with registry.lock:
+        module = sys.modules.get(name)
+        if module is not None:
+            if (not isinstance(module, types.ModuleType) or Path(module.__file__).resolve() != path
+                    or getattr(module, "_vkr_source_sha256", None) != source_sha):
+                raise ImportError("R29 prices module cache conflict")
+        else:
+            spec = importlib.util.spec_from_file_location(name, path)
+            if spec is None or spec.loader is None:
+                raise ImportError("R29 prices module unavailable")
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                # Исполняется именно проверенное содержимое, без старого pyc
+                exec(compile(source, str(path), "exec"), module.__dict__)
+                module._vkr_source_sha256 = source_sha
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
+    return module, path, source_sha
+
+
+prices, _PRICES_PATH, _PRICES_SOURCE_SHA256 = _load_prices()
 
 
 QUOTE_PATH = "research/hq_reviews/r28/results/terra_a/quote.py"
@@ -131,10 +170,26 @@ def holdings_commitment(path, model, signal, complete, holdings_sha256):
     return _sha(payload)
 
 
+def packet_commitment(path, model, signal, execution, orders_sha256, packets_sha256):
+    """Вычислить привязку пакета к пути без утверждения независимого происхождения"""
+    key = dict(path=path, model=model, signal=signal, execution=execution)
+    if (path not in ("nominal", "zero") or model not in ("H", "B", "M")
+            or not isinstance(orders_sha256, str) or not HEX256.fullmatch(orders_sha256)
+            or not isinstance(packets_sha256, str) or not HEX256.fullmatch(packets_sha256)):
+        raise Stop("invalid packet commitment fields", key=key, action="verify_packet_commitment")
+    first = _day(signal, key=key, action="verify_packet_commitment")
+    second = _day(execution, key=key, action="verify_packet_commitment")
+    if not (date(2019, 12, 31) <= first < second <= date(2020, 12, 30)):
+        raise Stop("packet dates outside development period", key=key, action="verify_packet_commitment")
+    payload = json.dumps([path, model, signal, execution, orders_sha256, packets_sha256],
+                         ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    return _sha(payload)
+
+
 class Prepared:
     """Один закрепленный пакет, принадлежащий конкретному экземпляру доступа"""
 
-    __slots__ = ("_owner", "_slot", "_packet", "_sealed")
+    __slots__ = ("_owner", "_slot", "_packet", "commitment_sha256", "_sealed")
 
     def __setattr__(self, name, value):
         if getattr(self, "_sealed", False):
@@ -146,12 +201,13 @@ class Prepared:
             raise Stop("prepared packet is immutable", action="prepare")
         object.__delattr__(self, name)
 
-    def __init__(self, token, owner, slot, packet):
+    def __init__(self, token, owner, slot, packet, commitment_sha256):
         if token is not _TOKEN:
             raise Stop("packet was not prepared", action="prepare")
         self._owner = owner
         self._slot = tuple(slot[name] for name in SLOT_FIELDS)
         self._packet = packet
+        self.commitment_sha256 = commitment_sha256
         self._sealed = True
 
 
@@ -223,8 +279,14 @@ class Access:
         self._sealed = True
 
     def _check_dataset(self, *, closes=False):
+        try:
+            current = _sha(_PRICES_PATH.read_bytes())
+        except OSError as error:
+            raise Stop("R29 prices module unavailable", action="verify_prices_module") from error
+        if current != _PRICES_SOURCE_SHA256:
+            raise Stop("R29 prices module changed after import", action="verify_prices_module")
         if not isinstance(self._dataset, prices.Dataset):
-            raise Stop("dataset was not built by R29 prices", action="verify_dataset")
+            raise Stop("dataset was not built by access.prices", action="verify_dataset")
         receipt = self._dataset.receipt
         try:
             fixed = (receipt["schema"] == prices.SCHEMA and receipt["path"] == self._dataset.path
@@ -302,9 +364,18 @@ class Access:
             answer["reason"] = row["mark_status"] or "SOURCE_MARK_NOT_ADMITTED"
         return answer
 
-    def prepare(self, slot, orders_bytes, trusted_orders_sha, packets_bytes, trusted_packets_sha):
+    def prepare(self, slot, orders_bytes, trusted_orders_sha, packets_bytes, trusted_packets_sha,
+                trusted_packet_commitment):
         """Проверить все подачи до открытия цен последующих сессий"""
         slot = self._slot(slot)
+        key = _key(slot)
+        _checked(orders_bytes, trusted_orders_sha, "orders", key=key)
+        _checked(packets_bytes, trusted_packets_sha, "packets", key=key)
+        actual = packet_commitment(slot["path"], slot["model"], slot["signal"], slot["execution"],
+                                   trusted_orders_sha, trusted_packets_sha)
+        if (not isinstance(trusted_packet_commitment, str)
+                or not HEX256.fullmatch(trusted_packet_commitment) or actual != trusted_packet_commitment):
+            raise Stop("independent packet commitment mismatch", key=key, action="verify_packet_commitment")
         try:
             packet = self._quote.bridge(self._root).prepare(
                 self._root, orders_bytes, trusted_orders_sha, packets_bytes, trusted_packets_sha, legacy=False)
@@ -316,7 +387,7 @@ class Access:
             raise Stop("exactly one matching packet required", key=_key(slot), action="prepare")
         if any(tuple(row[name] for name in ("model", "signal", "execution")) != required for row in packet.orders):
             raise Stop("orders mix books or signals", key=_key(slot), action="prepare")
-        return Prepared(_TOKEN, self, slot, packet)
+        return Prepared(_TOKEN, self, slot, packet, trusted_packet_commitment)
 
     def open_day(self, prepared, day):
         """Открыть только одну сессию после фиксации полного пакета"""
@@ -324,6 +395,10 @@ class Access:
             raise Stop("prepared packet belongs to another access", action="open_day")
         slot = self._slot(dict(zip(SLOT_FIELDS, prepared._slot)))
         key = dict(_key(slot), date=day)
+        expected = packet_commitment(slot["path"], slot["model"], slot["signal"], slot["execution"],
+                                     prepared._packet.orders_sha256, prepared._packet.manifest_sha256)
+        if prepared.commitment_sha256 != expected:
+            raise Stop("prepared packet commitment differs", key=key, action="verify_packet_commitment")
         _day(day, key=key, action="open_day")
         if day not in self._sessions[slot["signal"]]:
             raise Stop("day outside selected window", key=key, action="open_day")
