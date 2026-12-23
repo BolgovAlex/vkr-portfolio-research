@@ -190,10 +190,13 @@ def _output(slot, row, before, proof_sha, scope, action, status, reason, event_p
                 evidence_sha256=proof_sha, result_sha256=result_sha, actual_cash='UNKNOWN')
 
 
-def _reject(slot, rows, before, proof_sha, scope, reason):
+def _reject(slot, rows, before, proof_sha, scope, reason, affected=None):
     if not rows:
         raise ConditionError(reason, path=slot['path'], model=slot['model'], signal=slot['signal'])
-    return [_output(slot, row, before, proof_sha, scope, 'STOP', 'STOP', reason) for row in rows]
+    def row_reason(row):
+        key = (slot['model'], slot['signal'], row['date'], row['security_id'], row['event_type'], row['date'])
+        return reason if affected is None or affected == key or isinstance(affected, set) and key in affected else 'day_stopped_due_to_other_condition'
+    return [_output(slot, row, before, proof_sha, scope, 'STOP', 'STOP', row_reason(row)) for row in rows]
 
 
 def _plan(bundle, row):
@@ -266,15 +269,24 @@ def resolve(root, slot, before, result, evidence, evidence_sha256):
             or packet['mode'] not in ('BASELINE', 'SYNTHETIC_ZERO')
             or packet['scope'] not in ('SYNTHETIC', 'ARCHIVE', 'EXTERNAL')):
         raise ConditionError('evidence_slot_scope_or_schema_mismatch', path=slot['path'], model=slot['model'], signal=slot['signal'])
-    bundle, producer = ctx.bundle, ctx.producer
+    try:
+        bundle, producer = ctx.bundle, ctx.producer
+    except ConditionError:
+        raise
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        error_key = getattr(error, 'key', {})
+        raise ConditionError('pinned_source_initialization_failed', path=slot['path'], model=slot['model'],
+                             signal=slot['signal'], source_path=error_key.get('path', ''),
+                             source_reason=getattr(error, 'reason', str(error))) from error
     w, cat = bundle.window, bundle.catalog
     day = packet['session']
     if not isinstance(day, str) or day not in cat.sessions[slot['signal']]:
         raise ConditionError('session_outside_slot', path=slot['path'], model=slot['model'], signal=slot['signal'])
     rows = _flagged(bundle, slot['signal'], day)
 
-    def reject(reason):
-        return _reject(slot, rows, before if isinstance(before, str) else '', evidence_sha256, packet['scope'], reason)
+    def reject(reason, affected=None):
+        return _reject(slot, rows, before if isinstance(before, str) else '', evidence_sha256,
+                       packet['scope'], reason, affected)
 
     try:
         cp = _b64(packet['checkpoint_b64'], 'checkpoint_b64')
@@ -303,23 +315,34 @@ def resolve(root, slot, before, result, evidence, evidence_sha256):
         if not isinstance(packet['position_pins'], dict):
             return reject('invalid_position_pins')
         for item in packet['proofs']:
-            if not isinstance(item, dict) or set(item) != PROOF_FIELDS or not isinstance(item['key'], list):
+            if not isinstance(item, dict):
                 return reject('invalid_proof_record')
-            key = tuple(item['key'])
-            if key not in expected or key in proofs:
-                return reject('unknown_or_duplicate_condition_key')
-            plan = _plan(bundle, expected[key])
+            raw_key = item.get('key')
+            key = tuple(raw_key) if isinstance(raw_key, list) and all(isinstance(part, str) for part in raw_key) else ()
+            if set(item) != PROOF_FIELDS:
+                return reject('invalid_proof_record', key if key in expected else None)
+            if key not in expected:
+                return reject('unknown_condition_key')
+            if key in proofs:
+                return reject('duplicate_condition_key', key)
+            try:
+                plan = _plan(bundle, expected[key])
+            except ConditionError as error:
+                return reject(error.reason, key)
             if any(item[name] != value for name, value in plan.items()):
-                return reject('candidate_plan_or_date_domain_mismatch')
-            raw = _b64(item['r28_evidence_b64'], 'r28_evidence_b64')
-            proof_sha = item['r28_evidence_sha256']
-            if not isinstance(proof_sha, str) or sha(raw) != proof_sha:
-                return reject('r28_proof_hash_mismatch')
-            inner, inner_sha = producer._unpack_evidence(bundle, key, before, packet['position_pins'], raw, proof_sha)
-            inner_doc = w.pinned_document(inner, inner_sha, 'r27_evidence')
+                return reject('candidate_plan_or_date_domain_mismatch', key)
+            try:
+                raw = _b64(item['r28_evidence_b64'], 'r28_evidence_b64')
+                proof_sha = item['r28_evidence_sha256']
+                if not isinstance(proof_sha, str) or sha(raw) != proof_sha:
+                    return reject('r28_proof_hash_mismatch', key)
+                inner, inner_sha = producer._unpack_evidence(bundle, key, before, packet['position_pins'], raw, proof_sha)
+                inner_doc = w.pinned_document(inner, inner_sha, 'r27_evidence')
+            except (ConditionError, w.Stop, KeyError, TypeError, ValueError) as error:
+                return reject(getattr(error, 'reason', 'invalid_r28_proof'), key)
             if expected[key]['event_type'] == 'dividends':
                 if inner_doc.get('possible_dates') != plan['possible_dates']:
-                    return reject('r27_possible_date_domain_mismatch')
+                    return reject('r27_possible_date_domain_mismatch', key)
                 needed.update(plan['possible_dates'])
             proofs[key], proof_pins[key], inner_docs[key] = raw, proof_sha, inner_doc
         if packet['mode'] == 'BASELINE':
@@ -353,9 +376,6 @@ def resolve(root, slot, before, result, evidence, evidence_sha256):
                         position_provider, phase_provider, position_pins=dict(packet['position_pins']),
                         phase_pins={day: packet['phase_sha256']} if phase else {}, accept_fixed_tape=True,
                         enable_synthetic_zero=packet['mode'] == 'SYNTHETIC_ZERO', proofs=proofs, proof_pins=proof_pins)
-        reproduced_sha = result_sha256(reproduced)
-        if result_sha256(result) != reproduced_sha:
-            return reject('r28_result_mismatch')
         records = reproduced['conditions']
         actual = {}
         for rec in records:
@@ -365,6 +385,28 @@ def resolve(root, slot, before, result, evidence, evidence_sha256):
             actual[key] = rec
         if set(actual) != set(expected):
             return reject('result_condition_keys_mismatch')
+        if type(result) is not dict or type(result.get('conditions')) is not list:
+            return reject('r28_result_mismatch')
+        supplied, conflicts = {}, set()
+        for rec in result['conditions']:
+            if type(rec) is not dict:
+                return reject('r28_result_mismatch')
+            key = tuple(rec.get(name) for name in ('model', 'signal', 'date', 'security_id', 'event_type', 'origin'))
+            if any(type(part) is not str for part in key) or key not in expected:
+                return reject('r28_result_mismatch')
+            if key in supplied:
+                conflicts.add(key)
+            else:
+                supplied[key] = rec
+        conflicts.update(set(expected) - set(supplied))
+        for key in set(actual) & set(supplied):
+            if result_sha256(supplied[key]) != result_sha256(actual[key]):
+                conflicts.add(key)
+        if conflicts:
+            return reject('r28_result_condition_mismatch', conflicts)
+        reproduced_sha = result_sha256(reproduced)
+        if result_sha256(result) != reproduced_sha:
+            return reject('r28_result_mismatch')
         if not rows and reproduced['status'] != 'CONDITIONAL':
             raise ConditionError('window_stopped_without_source_condition', path=slot['path'],
                                  model=slot['model'], signal=slot['signal'], date=day)
@@ -380,7 +422,7 @@ def resolve(root, slot, before, result, evidence, evidence_sha256):
                         or any(inner.get(name) is not True for name in ('complete', 'basis_complete', 'cash_only', 'links_complete'))
                         or any(sid not in documents[d]['positions'] or documents[d]['positions'][sid]['quantity'] != 0
                                for d in inner['possible_dates'] for sid in linked)):
-                    return reject('independent_zero_verification_failed')
+                    return reject('independent_zero_verification_failed', key)
             out.append(_output(slot, row, before, evidence_sha256, packet['scope'], action,
                                'CONDITIONAL' if conditional else 'STOP', rec['reason'], proof_pins.get(key, ''), reproduced_sha))
         return out

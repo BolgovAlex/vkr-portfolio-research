@@ -4,9 +4,13 @@ import base64
 import copy
 import csv
 import hashlib
+import io
 import json
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stderr
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -16,6 +20,7 @@ sys.path.insert(0, str(HERE))
 
 import conditions
 import fixtures29
+import run as build
 
 
 DTE = 'CUSIP.233331107'
@@ -85,6 +90,23 @@ class ConditionsTests(unittest.TestCase):
     def case(self, signal='2020-02-28', day='2020-03-13', **kwargs):
         return fixtures29.case(ROOT, signal, day, **kwargs)
 
+    def test_failed_build_preserves_stop_and_does_not_overwrite_existing_output(self):
+        with tempfile.TemporaryDirectory() as work:
+            target = Path(work) / 'new'
+            with redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    build.safe_main(['run.py', str(ROOT / 'absent'), str(target)])
+            failure = json.loads((target / 'STOP.json').read_bytes())
+            self.assertEqual((failure['status'], failure['reason'], failure['actual_cash_available']),
+                             ('STOP', 'root_does_not_match_script', 'UNKNOWN'))
+            self.assertIn(sha((target / 'STOP.json').read_bytes()), (target / 'output.sha256').read_text())
+            self.assertNotIn(str(ROOT), (target / 'STOP.json').read_text())
+            (target / 'sentinel').write_text('unchanged')
+            with redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    build.safe_main(['run.py', str(ROOT), str(target)])
+            self.assertEqual((target / 'sentinel').read_text(), 'unchanged')
+
     def assert_denied(self, args, expected):
         try:
             rows = invoke(args)
@@ -142,6 +164,21 @@ class ConditionsTests(unittest.TestCase):
         rows = invoke(altered)
         self.assertEqual(keys(rows), expected_keys('2020-08-31', '2020-09-14'))
         self.assertTrue(all(row['action_status'] == 'STOP' and row['reason'] == 'not_the_next_session' for row in rows))
+
+    def test_pinned_source_initialization_errors_use_public_exception(self):
+        args = self.case('2020-05-29', '2020-06-12')
+        original = Path.read_bytes
+        for target in ('research/hq_reviews/r28/inputs/handoff.sha256',
+                       'research/hq_reviews/r25/results/terra_b/final/events.csv'):
+            with self.subTest(path=target):
+                def altered(path):
+                    payload = original(path)
+                    return payload + b'\n' if path == ROOT / target else payload
+                with patch.object(Path, 'read_bytes', altered):
+                    with self.assertRaises(conditions.ConditionError) as caught:
+                        invoke(args)
+                self.assertEqual(caught.exception.reason, 'pinned_source_initialization_failed')
+                self.assertIn(target, str(caught.exception))
 
     def test_baseline_supported_event_is_replayed_without_fake_condition(self):
         context = conditions.Context(ROOT)
@@ -357,6 +394,46 @@ class ConditionsTests(unittest.TestCase):
         ):
             with self.subTest(change=label):
                 self.assert_denied(edit_evidence(args, edit), expected)
+
+    def test_same_day_error_is_attributed_to_its_own_security(self):
+        signal, day = '2020-05-29', '2020-06-12'
+        args = self.case(signal, day)
+        def mrk_item(doc):
+            return next(item for item in doc['proofs'] if item['key'][3] == MRK)
+        def wrong_plan(doc):
+            mrk_item(doc)['planned_date'] = '2020-07-08'
+        def wrong_hash(doc):
+            mrk_item(doc)['r28_evidence_sha256'] = '0' * 64
+        def duplicate(doc):
+            doc['proofs'].append(copy.deepcopy(mrk_item(doc)))
+        for edit, reason in ((wrong_plan, 'candidate_plan_or_date_domain_mismatch'),
+                             (wrong_hash, 'r28_proof_hash_mismatch'), (duplicate, 'duplicate_condition_key')):
+            with self.subTest(reason=reason):
+                rows = invoke(edit_evidence(args, edit))
+                by_sid = {row['security_id']: row for row in rows}
+                self.assertEqual(set(by_sid), {DTE, MRK})
+                self.assertEqual(by_sid[MRK]['reason'], reason)
+                self.assertEqual(by_sid[DTE]['reason'], 'day_stopped_due_to_other_condition')
+                self.assertTrue(all(row['action_status'] == 'STOP' for row in rows))
+
+    def test_same_day_result_condition_error_is_attributed(self):
+        signal, day = '2020-05-29', '2020-06-12'
+        original = self.case(signal, day)
+        for variant in ('changed', 'missing', 'duplicate'):
+            with self.subTest(variant=variant):
+                args = copy.deepcopy(original)
+                records = args['result']['conditions']
+                index = next(i for i, row in enumerate(records) if row['security_id'] == MRK)
+                if variant == 'changed':
+                    records[index]['action'] = 'STOP'
+                elif variant == 'missing':
+                    records.pop(index)
+                else:
+                    records.append(copy.deepcopy(records[index]))
+                by_sid = {row['security_id']: row for row in invoke(args)}
+                self.assertEqual(by_sid[MRK]['reason'], 'r28_result_condition_mismatch')
+                self.assertEqual(by_sid[DTE]['reason'], 'day_stopped_due_to_other_condition')
+                self.assertTrue(all(row['action_status'] == 'STOP' for row in by_sid.values()))
 
     def test_payload_semantics_are_checked_even_after_repinning(self):
         args = self.case()
