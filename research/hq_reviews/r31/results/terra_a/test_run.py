@@ -63,6 +63,27 @@ class SourceTests(unittest.TestCase):
 
 
 class StopOutputTests(unittest.TestCase):
+    def test_archive_reference_stop_preserves_execution_date(self):
+        original = run.archive_check._read
+
+        def altered_fill(read, path):
+            rows = original(read, path)
+            if path == run.archive_check.FILLS:
+                row = next(item for item in rows if item["model"] == "B" and item["signal"] == "2020-01-31"
+                           and item["security_id"] == "CUSIP.025537101")
+                row["archived_fill"] = "0"
+            return rows
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out"
+            with patch.object(run.archive_check, "_read", side_effect=altered_fill), self.assertRaises(run.archive_check.Stop):
+                run.main(ROOT, output)
+            with (output / "issues.csv").open(newline="", encoding="utf-8") as file:
+                issue, = csv.DictReader(file)
+            self.assertEqual((issue["status"], issue["model"], issue["signal"], issue["date"],
+                              issue["security_id"], issue["action"], issue["last_accepted_date"]),
+                             ("STOP", "B", "2020-01-31", "2020-02-03", "CUSIP.025537101", "verify_reference", "UNKNOWN"))
+
     def test_missing_source_retains_specific_path_and_action(self):
         rel = "research/hq_reviews/r26/inputs/carry.csv"
         original = Path.read_bytes

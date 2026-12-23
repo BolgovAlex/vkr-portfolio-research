@@ -142,6 +142,8 @@ def main(root, output):
         reason = "input/output unavailable" if isinstance(error, OSError) else getattr(error, "reason", str(error))
         key = getattr(error, "key", {})
         issue = {name: key.get(name, "") for name in ("path", "model", "signal", "date", "security_id")} if isinstance(key, dict) else {}
+        if isinstance(key, dict):
+            issue["date"] = key.get("date") or key.get("execution", "")
         issue.update(status="STOP", action=getattr(error, "action", "role_build"), reason=reason, last_accepted_date="UNKNOWN")
         write_csv(output / "issues.csv", [issue], ("path", "model", "signal", "date", "security_id", "status", "action", "reason", "last_accepted_date"))
         (output / "summary.json").write_text(json.dumps({"role": "terra_a", "code_status": "STOP", "source_price_status": "UNKNOWN", "reason": reason}, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
