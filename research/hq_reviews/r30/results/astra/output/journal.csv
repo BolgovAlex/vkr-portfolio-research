@@ -1,0 +1,22 @@
+case,scope,expected,observed,action,key,reason,accepted,last_accepted,authorization,test_status
+structure,SYNTHETIC,PASS,PASS,FINISH,,,72,zero/M/2020-11-30/72,NOT_GRANTED,PASS
+bad_pin,SYNTHETIC,STOP,STOP,HEADER,,external SHA-256,0,,NOT_GRANTED,PASS
+threads,SYNTHETIC,STOP,STOP,HEADER,,runtime or threads,0,,NOT_GRANTED,PASS
+attempt,SYNTHETIC,STOP,STOP,HEADER,,attempt or scope,0,,NOT_GRANTED,PASS
+repeat,SYNTHETIC,STOP,STOP,BEGIN,nominal/B/2019-12-31/2,"slot order, path or repeat",1,nominal/H/2019-12-31/1,NOT_GRANTED,PASS
+missing_begin,SYNTHETIC,STOP,STOP,BEGIN,nominal/B/2019-12-31/2,expected BEGIN,1,nominal/H/2019-12-31/1,NOT_GRANTED,PASS
+gap,SYNTHETIC,STOP,STOP,BEGIN,nominal/B/2019-12-31/2,"slot order, path or repeat",1,nominal/H/2019-12-31/1,NOT_GRANTED,PASS
+wrong_path,SYNTHETIC,STOP,STOP,BEGIN,zero/H/2019-12-31/37,"slot order, path or repeat",36,nominal/M/2020-11-30/36,NOT_GRANTED,PASS
+cross_path_previous,SYNTHETIC,STOP,STOP,BEGIN,zero/H/2020-01-31/40,wrong previous receipt,39,zero/M/2019-12-31/39,NOT_GRANTED,PASS
+wrong_budget,SYNTHETIC,STOP,STOP,BEGIN,nominal/M/2019-12-31/3,remaining budget,2,nominal/B/2019-12-31/2,NOT_GRANTED,PASS
+matrix,SYNTHETIC,STOP,STOP,BEGIN,nominal/M/2019-12-31/3,matrices,2,nominal/B/2019-12-31/2,NOT_GRANTED,PASS
+changed_input,SYNTHETIC,STOP,STOP,BEGIN,nominal/H/2020-01-31/4,OWN inventory,3,nominal/M/2019-12-31/3,NOT_GRANTED,PASS
+changed_lock,SYNTHETIC,STOP,STOP,BEGIN,nominal/H/2019-12-31/1,packet description,0,,NOT_GRANTED,PASS
+wrong_begin,SYNTHETIC,STOP,STOP,END,nominal/B/2019-12-31/2,wrong BEGIN binding,1,nominal/H/2019-12-31/1,NOT_GRANTED,PASS
+repeated_search,SYNTHETIC,STOP,STOP,END,nominal/B/2019-12-31/2,four single searches,1,nominal/H/2019-12-31/1,NOT_GRANTED,PASS
+failed_process,SYNTHETIC,STOP,STOP,END,nominal/M/2019-12-31/3,exit code or error,2,nominal/B/2019-12-31/2,NOT_GRANTED,PASS
+changed_result,SYNTHETIC,STOP,STOP,END,nominal/B/2019-12-31/2,independent output commitment,1,nominal/H/2019-12-31/1,NOT_GRANTED,PASS
+first_stop,SYNTHETIC,STOP,STOP,END,nominal/H/2020-01-31/4,input refusal,3,nominal/M/2019-12-31/3,NOT_GRANTED,PASS
+first_unknown,SYNTHETIC,UNKNOWN,UNKNOWN,END,nominal/M/2019-12-31/3,no proof,2,nominal/B/2019-12-31/2,NOT_GRANTED,PASS
+truncated,SYNTHETIC,UNKNOWN,UNKNOWN,END,nominal/B/2019-12-31/2,missing END,1,nominal/H/2019-12-31/1,NOT_GRANTED,PASS
+restart,SYNTHETIC,STOP,STOP,FINISH,zero/M/2020-11-30/72,extra attempt or entry,72,zero/M/2020-11-30/72,NOT_GRANTED,PASS
