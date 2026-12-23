@@ -84,14 +84,23 @@ class ReaderProxy:
     def __init__(self, reader):
         self.reader = reader
         self.prepare_calls = 0
+        self.marks = []
         self.dates = []
+        self.events = []
 
     def prepare(self, *args):
         self.prepare_calls += 1
+        self.events.append("prepare")
         return self.reader.prepare(*args)
+
+    def mark(self, slot, security_id):
+        self.marks.append(security_id)
+        self.events.append("mark")
+        return self.reader.mark(slot, security_id)
 
     def open_day(self, prepared, date):
         self.dates.append(date)
+        self.events.append("open_day")
         return self.reader.open_day(prepared, date)
 
 
@@ -188,12 +197,71 @@ class MarketTests(unittest.TestCase):
             proxy = ReaderProxy(self.clients[expected_slot["path"]])
             with self.subTest(path=expected_slot["path"]), self.assertRaises(market.Stop):
                 market.prepare(proxy, expected_slot, DECISION, doc, sha(doc), orders, packets, changed_holdings)
-            self.assertEqual((proxy.prepare_calls, proxy.dates), (0, []))
+            self.assertEqual((proxy.prepare_calls, proxy.marks, proxy.dates), (0, [], []))
         proxy = ReaderProxy(self.clients["nominal"])
         opener = market.prepare(proxy, slot, DECISION, doc, sha(doc), orders, packets, holdings)
-        self.assertEqual((proxy.prepare_calls, proxy.dates), (1, []))
+        self.assertEqual((proxy.prepare_calls, proxy.marks, proxy.dates), (1, [SECURITY], []))
+        self.assertEqual(proxy.events, ["prepare", "mark"])
         opener("2020-01-03")
         self.assertEqual(proxy.dates, ["2020-01-03"])
+        self.assertEqual(proxy.events, ["prepare", "mark", "open_day"])
+
+    def test_known_order_contradictions_stop_before_daily_price(self):
+        slot = self.slot()
+        initial = order(slot)
+        cases = [
+            ("bad_limit", dict(initial, order_limit_usd="60.00"), holding(slot)),
+            ("bad_held_with_unknown_position", dict(initial, held_at_signal="garbage"),
+             holding(slot, quantity="")),
+            ("bad_signal_mark_with_consistent_limit", dict(initial, signal_mark_usd="54.00",
+                                                             order_limit_usd="56.70"), holding(slot)),
+            ("known_oversell", dict(initial, signed_order="-1", order_limit_usd="51.99"), holding(slot)),
+            ("known_position_mismatch", dict(initial, held_at_signal="1"), holding(slot)),
+            ("nonpositive_mark", dict(initial, signal_mark_usd="0", order_limit_usd="0"), holding(slot)),
+        ]
+        for label, bad_order, position in cases:
+            proxy = ReaderProxy(self.clients["nominal"])
+            doc, orders, packets, holdings = self.files(slot, orders=[bad_order], holdings=[position])
+            with self.subTest(case=label), self.assertRaises(market.Stop) as caught:
+                market.prepare(proxy, slot, DECISION, doc, sha(doc), orders, packets, holdings)
+            self.assertEqual(caught.exception.action, "verify_known_order")
+            self.assertEqual(caught.exception.key["security_id"], SECURITY)
+            self.assertEqual(proxy.events, ["prepare", "mark"])
+            self.assertEqual(proxy.dates, [])
+
+    def test_integral_decimal_held_is_valid_under_r26_rules(self):
+        slot = self.slot()
+        row = dict(order(slot), held_at_signal="0.00")
+        files = self.files(slot, orders=[row])
+        session = self.prepare(slot, files)(slot["execution"])
+        self.assertIn(session.fills()[0]["status"], ("FULL", "REJECT", "UNKNOWN"))
+
+    def test_signal_mark_from_other_context_cannot_open_prices(self):
+        slot = self.slot()
+        doc, orders, packets, holdings = self.files(slot)
+        for field, altered in (("path", "zero"), ("model", "B"), ("signal", "2020-01-31"),
+                               ("execution", "2020-02-03"), ("security_id", "CUSIP.FORGED"),
+                               ("authorization", "GRANTED"), ("status", "OK")):
+            class AlteredMark(ReaderProxy):
+                def mark(self, selected_slot, security_id):
+                    result = super().mark(selected_slot, security_id)
+                    result[field] = altered
+                    return result
+
+            proxy = AlteredMark(self.clients["nominal"])
+            with self.subTest(field=field), self.assertRaises(market.Stop) as caught:
+                market.prepare(proxy, slot, DECISION, doc, sha(doc), orders, packets, holdings)
+            self.assertEqual(caught.exception.action, "verify_signal_mark")
+            self.assertEqual(proxy.events, ["prepare", "mark"])
+
+    def test_r26_source_pin_is_checked_before_reading_prices(self):
+        slot = self.slot()
+        doc, orders, packets, holdings = self.files(slot)
+        proxy = ReaderProxy(self.clients["nominal"])
+        with patch.object(market, "ENGINE_SHA256", "0" * 64), self.assertRaises(market.Stop) as caught:
+            market.prepare(proxy, slot, DECISION, doc, sha(doc), orders, packets, holdings)
+        self.assertEqual(caught.exception.action, "verify_engine")
+        self.assertEqual(proxy.events, [])
 
     def test_packet_and_holdings_commitment_are_path_specific(self):
         """FIXED_PACKET: отдельный искусственный контроль равных байтов, не решение zero"""
@@ -250,6 +318,19 @@ class MarketTests(unittest.TestCase):
         files = self.files(slot, orders=[], holdings=[])
         quote = self.prepare(slot, files)("2020-12-01").quote("CUSIP.717081103")
         self.assertEqual((quote["status"], quote["authorization"]), ("UNKNOWN", "NOT_GRANTED"))
+
+    def test_unknown_pfe_mark_and_quote_do_not_become_a_fill(self):
+        slot = self.slot(signal="2020-11-30")
+        security = "CUSIP.717081103"
+        hypothetical = dict(order(slot, security=security, held="1", signed="-1"), order_limit_usd="51.99")
+        files = self.files(slot, orders=[hypothetical], holdings=[holding(slot, security=security, quantity="1")])
+        proxy = ReaderProxy(self.clients["nominal"])
+        doc, orders, packets, holdings = files
+        opener = market.prepare(proxy, slot, DECISION, doc, sha(doc), orders, packets, holdings)
+        self.assertEqual(proxy.events, ["prepare", "mark"])
+        fill, = opener(slot["execution"]).fills()
+        self.assertEqual((fill["status"], fill["authorization"]), ("UNKNOWN", "NOT_GRANTED"))
+        self.assertIn("SIGNAL_MARK_MISSING", fill["reason"])
 
 
 if __name__ == "__main__":

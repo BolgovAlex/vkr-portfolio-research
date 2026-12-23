@@ -6,16 +6,21 @@ test_all_three_files_checked_before_reader_and_price (__main__.MarketTests.test_
 test_empty_packet_requires_valid_full_manifest (__main__.MarketTests.test_empty_packet_requires_valid_full_manifest) ... ok
 test_expected_doc_sha_decision_and_slot_before_reader (__main__.MarketTests.test_expected_doc_sha_decision_and_slot_before_reader) ... ok
 test_holdings_sort_keys_completeness_and_contradiction_before_price (__main__.MarketTests.test_holdings_sort_keys_completeness_and_contradiction_before_price) ... ok
+test_integral_decimal_held_is_valid_under_r26_rules (__main__.MarketTests.test_integral_decimal_held_is_valid_under_r26_rules) ... ok
+test_known_order_contradictions_stop_before_daily_price (__main__.MarketTests.test_known_order_contradictions_stop_before_daily_price) ... ok
 test_noncanonical_invalid_extra_and_duplicate_json_rejected (__main__.MarketTests.test_noncanonical_invalid_extra_and_duplicate_json_rejected) ... ok
 test_packet_and_holdings_commitment_are_path_specific (__main__.MarketTests.test_packet_and_holdings_commitment_are_path_specific)
 FIXED_PACKET: отдельный искусственный контроль равных байтов, не решение zero ... ok
 test_pfe_first_session_keeps_unknown (__main__.MarketTests.test_pfe_first_session_keeps_unknown) ... ok
 test_proxy_proves_rejected_inputs_cannot_open_prices (__main__.MarketTests.test_proxy_proves_rejected_inputs_cannot_open_prices) ... ok
+test_r26_source_pin_is_checked_before_reading_prices (__main__.MarketTests.test_r26_source_pin_is_checked_before_reading_prices) ... ok
 test_r29_one_date_session_and_fills (__main__.MarketTests.test_r29_one_date_session_and_fills) ... ok
+test_signal_mark_from_other_context_cannot_open_prices (__main__.MarketTests.test_signal_mark_from_other_context_cannot_open_prices) ... ok
 test_unknown_holding_is_not_zero_or_granted (__main__.MarketTests.test_unknown_holding_is_not_zero_or_granted) ... ok
+test_unknown_pfe_mark_and_quote_do_not_become_a_fill (__main__.MarketTests.test_unknown_pfe_mark_and_quote_do_not_become_a_fill) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests
+Ran 15 tests
 
 OK
 
@@ -47,4 +52,4 @@ Ran 4 tests
 OK
 
 Command: python3.13 -I -B research/hq_reviews/r30/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
-PASS, saved output generated without annual path
+PASS, outcomes and price evidence unchanged, input manifest and packet metadata updated

@@ -16,6 +16,7 @@ import market
 import price_audit
 
 R25 = "research/hq_reviews/r25/"
+R26 = "research/hq_reviews/r26/"
 R27 = "research/hq_reviews/r27/"
 R28 = "research/hq_reviews/r28/"
 R29 = "research/hq_reviews/r29/"
@@ -27,6 +28,7 @@ EXTRA = {
     R30 + "inputs.json": "d51258d6808fece78a425d577179dbf26495d5195825e966c4143c345535e728",
     SAMPLE: "dd2ddec19ca1bf01b421749f95467cf1e3bbf054d0a95227179d664a95d60678",
     R25 + "results/terra_a/input_hashes.json": "16e2a48970235f608de4985fc3d14c19d00b6f5ce832eb15e5fb9397aa304f96",
+    R26 + "results/terra_a/engine.py": "2990a0aa84bdd4623ae3c520666b0a233efb364e12e786d53f73f2674b1a227b",
     "research/data_foundation/s04/development_daily_paths.parquet": "e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c",
     "research/stage_close/s04_causal/nominal_signal_marks.parquet": "262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e",
     "research/data_foundation/s04/README.md": "37cd6013ca5b6fb9349900ab809f64a1327cfceeedce934c50b98fd84605309f",
@@ -40,7 +42,7 @@ ORDER_FIELDS = ("model", "signal", "execution", "security_id", "held_at_signal",
 PACKET_FIELDS = ("model", "signal", "execution", "order_count", "orders_sha256")
 HOLDING_FIELDS = ("model", "signal", "security_id", "held_shares")
 TRADE = ("model", "signal", "execution", "security_id")
-PACKET_OUT = ("case", "test_scope", "path", "slot", "model", "signal", "execution", "orders", "outcomes", "status", "reason", "price_calls", "authorization")
+PACKET_OUT = ("case", "test_scope", "path", "slot", "model", "signal", "execution", "orders", "outcomes", "status", "reason", "last_accepted_date", "price_calls", "authorization")
 FILL_OUT = ("path", "test_scope", "slot", *TRADE, "status", "archived_fill", "fill_price_usd", "commission_usd", "authorization")
 
 
@@ -129,7 +131,7 @@ class Locked:
 
 def load_access(inputs):
     module = R29 + "results/terra_a/access.py"
-    dependencies = (R29 + "results/terra_a/prices.py", R28 + "results/terra_a/quote.py",
+    dependencies = (R29 + "results/terra_a/prices.py", R28 + "results/terra_a/quote.py", R26 + "results/terra_a/engine.py",
                     R27 + "results/terra_a/bridge.py", R27 + "results/terra_a/conditional.py",
                     "research/hq_reviews/r22/packets.py")
     for path in (module, *dependencies):
@@ -195,7 +197,7 @@ def reject_case(case, reader, slot, pin, submission, orders, packets, holdings):
         require(guarded.price_calls == 0, "price read before rejection")
         return dict(case=case, test_scope="SYNTHETIC_TAMPER", path=slot["path"], slot=slot["slot"], model=slot["model"],
                     signal=slot["signal"], execution=slot["execution"], orders="", outcomes="", status="STOP",
-                    reason=getattr(error, "reason", str(error)), price_calls="0", authorization="NOT_GRANTED")
+                    reason=getattr(error, "reason", str(error)), last_accepted_date="UNKNOWN", price_calls="0", authorization="NOT_GRANTED")
     raise Stop("tampered submission accepted", key={"case": case}, action="verify_rejection")
 
 
@@ -242,7 +244,7 @@ def replay(inputs, access, slots_raw, slots, pins, short):
                     outcomes.append({name: (pin["test_scope"] if name == "test_scope" else slot["slot"] if name == "slot" else item[name]) for name in FILL_OUT})
                 reports.append(dict(case="saved_packet", test_scope=pin["test_scope"], path=path, slot=slot["slot"], model=model,
                                     signal=signal, execution=slot["execution"], orders=len(order_rows), outcomes=len(got),
-                                    status="PASS", reason="CONDITIONAL_ONLY", price_calls="", authorization="NOT_GRANTED"))
+                                    status="PASS", reason="CONDITIONAL_ONLY", last_accepted_date="UNKNOWN", price_calls="", authorization="NOT_GRANTED"))
                 if path == "nominal" and model == "H" and signal == "2019-12-31":
                     require(b",0\n" in holding_bytes, "test position unavailable")
                     corrupt = holding_bytes.replace(b",0\n", b",1\n", 1)
@@ -287,8 +289,8 @@ def main(root, output):
         reason = "input/output unavailable" if isinstance(error, OSError) else getattr(error, "reason", str(error))
         key = getattr(error, "key", {})
         issue = {name: key.get(name, "") for name in ("path", "model", "signal", "execution", "date", "security_id")} if isinstance(key, dict) else {}
-        issue.update(status="STOP", action=getattr(error, "action", "role_build"), reason=reason)
-        write_csv(output / "issues.csv", [issue], ("path", "model", "signal", "execution", "date", "security_id", "status", "action", "reason"))
+        issue.update(status="STOP", action=getattr(error, "action", "role_build"), reason=reason, last_accepted_date="UNKNOWN")
+        write_csv(output / "issues.csv", [issue], ("path", "model", "signal", "execution", "date", "security_id", "status", "action", "reason", "last_accepted_date"))
         (output / "summary.json").write_text(json.dumps({"role": "terra_a", "code_status": "STOP", "source_price_status": "UNKNOWN", "reason": reason}, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         raise
     finally:

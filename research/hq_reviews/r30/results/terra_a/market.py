@@ -5,6 +5,8 @@ import hashlib
 import io
 import json
 import re
+import types
+from pathlib import Path
 
 
 DOCUMENT_FIELDS = frozenset(("slot", "decision_sha256", "orders_sha256", "packets_sha256",
@@ -15,6 +17,8 @@ PACKET_FIELDS = ("model", "signal", "execution", "order_count", "orders_sha256")
 HOLDING_FIELDS = ("model", "signal", "security_id", "held_shares")
 HEX256 = re.compile(r"[0-9a-f]{64}\Z")
 NATURAL = re.compile(r"(?:0|[1-9][0-9]*)\Z")
+ENGINE_PATH = "research/hq_reviews/r26/results/terra_a/engine.py"
+ENGINE_SHA256 = "2990a0aa84bdd4623ae3c520666b0a233efb364e12e786d53f73f2674b1a227b"
 
 
 class Stop(ValueError):
@@ -108,21 +112,42 @@ def _holdings_and_orders(slot, holdings, orders, packets, key):
         if security_id not in index:
             raise Stop("order security absent from holdings", key=dict(key, security_id=security_id),
                        action="verify_holdings")
-        holding = index[security_id]["held_shares"]
-        declared = row["held_at_signal"]
-        if holding and declared:
-            try:
-                same = int(holding) == int(declared)
-            except ValueError as error:
-                raise Stop("invalid order holding", key=dict(key, security_id=security_id),
-                           action="verify_orders") from error
-            if not same:
-                raise Stop("holding contradicts order", key=dict(key, security_id=security_id),
-                           action="verify_holdings")
     if len(packet_rows) != 1 or tuple(packet_rows[0][name] for name in ("model", "signal", "execution")) != (
             slot["model"], slot["signal"], slot["execution"]):
         raise Stop("exactly one matching packet required", key=key, action="verify_packets")
-    return holding_rows
+    return order_rows, index
+
+
+def _engine(key):
+    root = Path(__file__).resolve().parents[5]
+    try:
+        raw = (root / ENGINE_PATH).read_bytes()
+    except OSError as error:
+        raise Stop("R26 engine unavailable", key=key, action="verify_engine") from error
+    _checked(raw, ENGINE_SHA256, "engine", key)
+    module = types.ModuleType("r30_pinned_r26_terra_a_engine")
+    exec(compile(raw, ENGINE_PATH, "exec"), module.__dict__)
+    return module
+
+
+def _precheck(reader, engine, slot, orders, holdings, key):
+    for row in orders:
+        security_id = row["security_id"]
+        item_key = dict(key, security_id=security_id)
+        mark = reader.mark(dict(slot), security_id)
+        expected = {name: slot[name] for name in ("path", "model", "signal", "execution")}
+        expected.update(security_id=security_id, authorization="NOT_GRANTED")
+        if (not isinstance(mark, dict) or any(mark.get(name) != value for name, value in expected.items())
+                or mark.get("status") not in ("CONDITIONAL", "UNKNOWN")):
+            raise Stop("signal mark context differs", key=item_key, action="verify_signal_mark")
+        position = dict(holdings[security_id], mark_usd=mark.get("mark_usd", ""))
+        try:
+            outcome = engine.execute_order(row, position, mark, slot["execution"], None,
+                                           inventory_complete=True, mark_verified=False)
+        except engine.Stop as error:
+            raise Stop(str(error), key=item_key, action="verify_known_order") from error
+        if outcome.get("status") != "UNKNOWN":
+            raise Stop("order precheck unexpectedly obtained execution", key=item_key, action="verify_known_order")
 
 
 class Session:
@@ -175,9 +200,11 @@ def prepare(reader, slot, decision_sha256, submission, submission_sha256, orders
         raise Stop("packet commitment differs", key=key, action="verify_packet_commitment")
     if document["holdings_commitment"] != holdings_commitment:
         raise Stop("holdings commitment differs", key=key, action="verify_holdings_commitment")
-    _holdings_and_orders(slot, holdings, orders, packets, key)
+    order_rows, holding_index = _holdings_and_orders(slot, holdings, orders, packets, key)
+    engine = _engine(key)
     prepared = reader.prepare(slot, orders, document["orders_sha256"], packets, document["packets_sha256"],
                               document["packet_commitment"])
+    _precheck(reader, engine, slot, order_rows, holding_index, key)
 
     def open_day(date):
         day = reader.open_day(prepared, date)

@@ -33,6 +33,9 @@ class LockTests(unittest.TestCase):
 
     def test_pins_cover_both_paths_and_preserve_distinct_test_decisions(self):
         inputs = run.Locked(ROOT)
+        run.load_access(inputs)
+        engine = run.R26 + "results/terra_a/engine.py"
+        self.assertEqual(inputs.used[engine], run.EXTRA[engine])
         _, slots = run.schedule(inputs)
         pins = run.index(inputs.data(run.SAMPLE), ("path", "model", "signal", "execution"))
         self.assertEqual(len(pins), 12)
@@ -66,6 +69,7 @@ class ResultTests(unittest.TestCase):
                 row, = csv.DictReader(file)
             self.assertEqual((row["status"], row["path"], row["signal"], row["action"], row["reason"]),
                              ("STOP", "zero", "2020-01-31", "verify_source", "synthetic failure"))
+            self.assertEqual(row["last_accepted_date"], "UNKNOWN")
             self.assertEqual(json.loads((output / "summary.json").read_text())["code_status"], "STOP")
 
 

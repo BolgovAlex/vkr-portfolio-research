@@ -1,11 +1,11 @@
 {
   "code_version_or_hash": {
-    "market.py": "d9828eb5f598b6266274127344070e60e4558501b151f1772a3bb525930f2f4d",
+    "market.py": "cb9b5c9474eb640bbc7b1b71f8db1740a651bcf47b3622efbff961f44d3c8f20",
     "price_audit.py": "06e1b5c7fe0b483a2ce4b59d6f2dc4f3b7b45062687579451a3d981f1debbf10",
-    "run.py": "71b191973446e61f137278c80413ee6230ba375a61086a59c3d42ddb6bbd69a4",
-    "test_market.py": "5e71063f8c8219d41d3ba1549cc53870bc5dd4b5b2ab19ba75cb3b1e43a33675",
+    "run.py": "e25e020f023d61f09eaa4f6b9c32e9e75c367fc992a5538b9fbd40946cc9aa7a",
+    "test_market.py": "7bacfcfe403df4f9fc625c2f2efcb7dca6e6e9929c4202a09154a15682749cd1",
     "test_price_audit.py": "81ea9253df1265e28e5d482e02c1444b88681063543f6b5c65c7cabdf8107ef4",
-    "test_run.py": "419adcfa7c19e686b907d6c1bd7b49fb6675095be503c53d11647ac915e7e04f"
+    "test_run.py": "3803d5824c265b1cc85a1e9787f1f07da307274a242f046c3700976cb905254d"
   },
   "configuration": {
     "annual_run": false,
@@ -16,6 +16,7 @@
       "nominal",
       "zero"
     ],
+    "precheck": "pinned R26 validates known orders against signal mark with no daily quote",
     "pyarrow": "21.0.0",
     "python": "3.13.16",
     "zero_scope": "FIXED_PACKET_TEST"
@@ -42,6 +43,7 @@
     "research/hq_reviews/r25/pilot/nominal/full/packets.csv": "6429922c05ed01e3a9c8eb19113ff709076e8729d4b48c83255f8ab6a5a1471f",
     "research/hq_reviews/r25/results/sol_1/output/marks.csv": "5dd1d3919ec2fd43073d17f4f10ed49443ba1f8cd63fbf1e86f893a5569314d0",
     "research/hq_reviews/r25/results/terra_a/closes.csv": "5d125888cf9cb727b0d84f33106d3b5416eae9c406d614465da19479f87c657d",
+    "research/hq_reviews/r26/results/terra_a/engine.py": "2990a0aa84bdd4623ae3c520666b0a233efb364e12e786d53f73f2674b1a227b",
     "research/hq_reviews/r27/inputs/conditions.csv": "650b0cfc9d6a4dacbe08ea37fd2012bf1a9b2a6754ffbe508e0101f46f9d2672",
     "research/hq_reviews/r27/results/terra_a/bridge.py": "a914b7094e8ef9c9edba600dba5c70641edfbd15c72a523a1ca65d9fb8a83c2f",
     "research/hq_reviews/r27/results/terra_a/conditional.py": "60a481f480764c6615ae5f21515b2219750a75bec41ec8759aa8af1bc78dedb1",
@@ -92,11 +94,17 @@
   "question_id": "R30 Terra A",
   "reason_for_run": "Verify submission to one-session interface and audit the provenance of unknown prices",
   "review": {
-    "checks": [],
-    "evidence": [],
-    "reviewer": null,
+    "checks": [
+      "initial review FAIL, findings corrected",
+      "28 author tests passed",
+      "repeat review pending"
+    ],
+    "evidence": [
+      "3d9e7d38728f1cdad9c248ebe605caa939f9c7ed"
+    ],
+    "reviewer": "independent_reviewer",
     "unresolved": [
-      "independent review pending"
+      "independent repeat review pending"
     ]
   },
   "run_id": "r30_terra_a_market_handoff",
