@@ -70,9 +70,9 @@ class Fixtures:
         verify(inventory, ledger, (slot_id,), "описи в квитанции Astra")
         targets = self.api.table((row for row in self.targets if book(row) == book(slot)), self.api.TARGETS)
         decision = encode(dict(slot=slot, mode=receipt["mode"], **{n: receipt[n] for n in DECISION_HASHES}))
-        return dict(slot=slot, account=account, inventory=inventory, inventory_sha256=ledger, targets=targets,
-                    decision=decision, decision_sha256=self.inputs.notes["replay_decision_sha256"][slot_id],
-                    previous=self.previous(slot, ledger))
+        return ReplayInput(slot=slot, account=account, inventory=inventory, inventory_sha256=ledger, targets=targets,
+                           decision=decision, decision_sha256=self.inputs.notes["replay_decision_sha256"][slot_id],
+                           previous=self.previous(slot, ledger))
 
     def empty_input(self) -> ReplayInput:
         pin = self.inputs.notes["synthetic_empty"]

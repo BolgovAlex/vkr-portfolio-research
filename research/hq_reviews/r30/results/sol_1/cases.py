@@ -40,8 +40,8 @@ def examples(fixtures):
     # Отдельный прогнозируемый контроль R22 на пустой строке описи
     slot_key = [empty["slot"][field] for field in ("model", "signal", "execution")]
     want_orders = api.table((), api.ORDERS)
-    package = dict(zip(("model", "signal", "execution"), slot_key))
-    package.update(order_count="0", orders_sha256=digest(encode([slot_key, []])))
+    package = dict(zip(("model", "signal", "execution"), slot_key),
+                   order_count="0", orders_sha256=digest(encode([slot_key, []])))
     want_packets = api.table((package,), api.PACKETS)
     holdings = api.rows(result["holdings"], HOLDINGS_FIELDS)
     require(result["orders"] == want_orders and result["packets"] == want_packets and len(holdings) == 16 and
@@ -49,7 +49,7 @@ def examples(fixtures):
     inputs.module(f"{HQ}/r27/results/terra_a/bridge.py").prepare(
         inputs.root, result["orders"], digest(want_orders), result["packets"], digest(want_packets), legacy=False,
     )
-    yield _record("empty_packet", empty, "PASS", "PASS", orders=0, positions=len(holdings), last_date=empty["slot"]["signal"])
+    yield _record("empty_packet", empty, "PASS", "PASS", orders="0", positions=str(len(holdings)), last_date=empty["slot"]["signal"])
 
     slot, = (r for r in fixtures.slots.values() if (r["path"], r["model"], r["signal"]) ==
              ("zero", jan["slot"]["model"], jan["slot"]["signal"]))
