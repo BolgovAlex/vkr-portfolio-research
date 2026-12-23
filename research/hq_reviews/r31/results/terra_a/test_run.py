@@ -63,6 +63,24 @@ class SourceTests(unittest.TestCase):
 
 
 class StopOutputTests(unittest.TestCase):
+    def test_missing_source_retains_specific_path_and_action(self):
+        rel = "research/hq_reviews/r26/inputs/carry.csv"
+        original = Path.read_bytes
+
+        def selective_read(path):
+            if path == ROOT / rel:
+                raise FileNotFoundError("synthetic missing input")
+            return original(path)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out"
+            with patch.object(Path, "read_bytes", selective_read), self.assertRaises(run.Stop):
+                run.main(ROOT, output)
+            with (output / "issues.csv").open(newline="", encoding="utf-8") as file:
+                issue, = csv.DictReader(file)
+            self.assertEqual((issue["status"], issue["path"], issue["action"], issue["reason"], issue["last_accepted_date"]),
+                             ("STOP", rel, "verify_input", "input unavailable", "UNKNOWN"))
+
     def test_failed_build_retains_key_reason_and_unknown_last_date(self):
         error = run.Stop("synthetic failure", key={"signal": "2020-06-30", "security_id": "CUSIP.TEST"}, action="verify_source")
         with tempfile.TemporaryDirectory() as tmp:

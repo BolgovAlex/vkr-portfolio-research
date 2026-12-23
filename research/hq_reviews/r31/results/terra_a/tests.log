@@ -20,16 +20,31 @@ Ran 13 tests
 
 OK
 
+Command: python3.13 -I -B research/hq_reviews/r31/results/terra_a/test_archive_check.py
+test_all_fourteen_orders_fully_fill_and_reference_matches (__main__.SavedSalesTests.test_all_fourteen_orders_fully_fill_and_reference_matches) ... ok
+test_hash_mutation_and_wrong_reference_are_rejected (__main__.SavedSalesTests.test_hash_mutation_and_wrong_reference_are_rejected) ... ok
+test_partial_position_is_full_execution_of_a_four_share_order (__main__.SavedSalesTests.test_partial_position_is_full_execution_of_a_four_share_order) ... ok
+test_below_limit_rejects_order_and_preserves_position (__main__.SyntheticSaleTests.test_below_limit_rejects_order_and_preserves_position) ... ok
+test_equal_limit_is_full_and_stress_neighbor_is_exact (__main__.SyntheticSaleTests.test_equal_limit_is_full_and_stress_neighbor_is_exact) ... ok
+test_invalid_order_known_fields_and_known_source_contradictions_stop (__main__.SyntheticSaleTests.test_invalid_order_known_fields_and_known_source_contradictions_stop) ... ok
+test_unknown_mark_or_price_does_not_restore_saved_fill (__main__.SyntheticSaleTests.test_unknown_mark_or_price_does_not_restore_saved_fill) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests
+
+OK
+
 Command: python3.13 -I -B research/hq_reviews/r31/results/terra_a/test_run.py
 test_external_hash_and_path_required (__main__.LockTests.test_external_hash_and_path_required) ... ok
 test_43_unknown_and_14_stop_are_preserved (__main__.SourceTests.test_43_unknown_and_14_stop_are_preserved) ... ok
 test_promoted_price_or_granted_slot_stops (__main__.SourceTests.test_promoted_price_or_granted_slot_stops) ... ok
 test_failed_build_retains_key_reason_and_unknown_last_date (__main__.StopOutputTests.test_failed_build_retains_key_reason_and_unknown_last_date) ... ok
+test_missing_source_retains_specific_path_and_action (__main__.StopOutputTests.test_missing_source_retains_specific_path_and_action) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests
+Ran 5 tests
 
 OK
 
 Command: python3.13 -I -B research/hq_reviews/r31/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
-PASS, one saved-input sensitivity build
+PASS, bounds and synthetic cases unchanged, saved-sale control and diagnostics added

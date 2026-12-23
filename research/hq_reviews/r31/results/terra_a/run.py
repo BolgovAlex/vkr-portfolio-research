@@ -11,6 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import archive_check
 import sensitivity
 
 R29 = "research/hq_reviews/r29/"
@@ -87,7 +88,10 @@ class Locked:
         require(isinstance(rel, str) and rel in self.expected, "missing independent input SHA", key={"path": str(rel)}, action="verify_input")
         path = (self.root / rel).resolve()
         require(path.is_relative_to(self.root), "input path escapes root", key={"path": rel}, action="verify_input")
-        raw = path.read_bytes()
+        try:
+            raw = path.read_bytes()
+        except OSError as error:
+            raise Stop("input unavailable", key={"path": rel}, action="verify_input") from error
         digest = sha(raw)
         require(digest == self.expected[rel], "input SHA mismatch", key={"path": rel}, action="verify_input")
         self.used[rel] = digest
@@ -123,11 +127,14 @@ def main(root, output):
         source, events = verify_sources(inputs)
         bounds = sensitivity.build(inputs.read)
         cases = sensitivity.examples()
+        short = archive_check.build(inputs.read)
+        require(len(short) == 14, "saved-sale control coverage differs")
         write_csv(output / "bounds.csv", bounds, sensitivity.FIELDS)
         write_csv(output / "cases.csv", cases, sensitivity.CASE_FIELDS)
+        write_csv(output / "short.csv", short, archive_check.FIELDS)
         summary = {"role": "terra_a", "code_status": "PASS", "source_price_status": "UNKNOWN", "source_unknown_prices": len(source),
                    "source_event_stop": len(events), "schedule_slots": 72, "schedule_authorization": "NOT_GRANTED",
-                   "stress_bps": [0, 10000], "bounds_rows": len(bounds), "synthetic_cases": len(cases),
+                   "stress_bps": [0, 10000], "bounds_rows": len(bounds), "synthetic_cases": len(cases), "saved_sales_checked": len(short),
                    "limitations": ["full-or-reject model only", "zero position not observed", "no new trades, search or annual portfolio",
                                    "no actual execution or order-book evidence"]}
         (output / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")

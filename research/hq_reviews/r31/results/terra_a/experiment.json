@@ -1,8 +1,10 @@
 {
   "code_version_or_hash": {
-    "run.py": "d03b797e2efa9319dfb85c02220f976fdc64523f8e8a4f732e933bee2eb4c766",
+    "archive_check.py": "cb8d9e033eb4fb0642b32feb6556de1c874a08488fb703f7c96f7c3610af4324",
+    "run.py": "1fe94c40e2a539ef2f25a5bb2222bcbd0f530e6666e37cd79d3b827a17e05939",
     "sensitivity.py": "2327997b30f78a4a181d55e525f8ddfdcf5eb1c078faeb9d1553502821e4b43c",
-    "test_run.py": "812a1ba534e2cc9cdb74da1da95de3191693c8ebab2c2129a2b7e2102907637d",
+    "test_archive_check.py": "3436647d72ebfb68735453cb85f03db6e66c78ea2e3395acbbbfb8233fa96d5c",
+    "test_run.py": "7058304388274ca13ca8c565a4b3ef50c5e4e5f8380597d747247f5419056133",
     "test_sensitivity.py": "28a98aca85339990cdb80c0bbc31e637ac3372e94596498ce6542bcf2b760b7c"
   },
   "configuration": {
@@ -13,6 +15,7 @@
     "new_trades": false,
     "price_rounding": false,
     "python": "3.13.16",
+    "saved_r25_sales_control": 14,
     "scope": "TEST_ONLY",
     "shock_shared_across_attempts": true,
     "stress_bps_integer": [
@@ -35,6 +38,8 @@
     "research/hq_reviews/r25/inputs/sessions.csv": "9a27fff93a8e96697aa8c4dc16625e0b9fb4b32137a0e0b7e8d256ec04ed184b",
     "research/hq_reviews/r25/inputs/universe.csv": "07316f2db0fd99e5665af3087a6ba930dc42e03f62eb1a5936359d5dac99bdf6",
     "research/hq_reviews/r25/inputs/windows.csv": "a5c8444af90bb1e44559f5d6c3e30a7763cd05907ef167ea607e8c8a8a998b28",
+    "research/hq_reviews/r25/pilot/nominal/full/fills.csv": "0eb2b72c9f9d72b345ce0403dbc4ec26dc58afacee5b8ac12013583ea4070fb3",
+    "research/hq_reviews/r25/pilot/nominal/full/orders.csv": "dbf96b73b58e0f718c20748c8437eec77664aa2057845d32fdc868dcd489af50",
     "research/hq_reviews/r25/results/sol_1/output/marks.csv": "5dd1d3919ec2fd43073d17f4f10ed49443ba1f8cd63fbf1e86f893a5569314d0",
     "research/hq_reviews/r25/results/terra_a/closes.csv": "5d125888cf9cb727b0d84f33106d3b5416eae9c406d614465da19479f87c657d",
     "research/hq_reviews/r26/inputs/carry.csv": "90baf273ab0deb76ec79cb3ed82125fe046f9e8b03e21aef71bc41e7017df5de",
@@ -56,6 +61,7 @@
       "no actual execution or order-book evidence"
     ],
     "role": "terra_a",
+    "saved_sales_checked": 14,
     "schedule_authorization": "NOT_GRANTED",
     "schedule_slots": 72,
     "source_event_stop": 14,
@@ -71,17 +77,24 @@
     "output/bounds.csv",
     "output/cases.csv",
     "output/input_hashes.csv",
+    "output/short.csv",
     "output/summary.json"
   ],
-  "protocol_id": "7003d938:research/hq_reviews/r31/results/terra_a/PROTOCOL.md",
+  "protocol_id": "7003d938 + post-review addendum in PROTOCOL.md",
   "question_id": "R31 Terra A",
   "reason_for_run": "Evaluate exact full-exit boundaries and retries before disputed events",
   "review": {
-    "checks": [],
-    "evidence": [],
-    "reviewer": null,
+    "checks": [
+      "initial review FAIL, findings corrected",
+      "25 author tests passed",
+      "repeat review pending"
+    ],
+    "evidence": [
+      "ff124b0e19d56bbfe0ad315ec67d40cc8eb90f70"
+    ],
+    "reviewer": "independent_reviewer",
     "unresolved": [
-      "independent review pending"
+      "independent repeat review pending"
     ]
   },
   "run_id": "r31_terra_a_exit_sensitivity",
