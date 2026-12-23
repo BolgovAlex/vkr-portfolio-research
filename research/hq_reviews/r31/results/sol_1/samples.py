@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 import json
 from math import floor
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, TypedDict
 
 from .own import DENIED, TEST, ZERO_BUDGET
 from .sources import (
@@ -16,6 +16,20 @@ from .sources import (
 
 if TYPE_CHECKING:
     from research.hq_reviews.r26.results.sol_1.decision import DecisionInput
+
+
+class TestInput(TypedDict):
+    slot: dict
+    account: DecisionInput
+    inventory: bytes
+    inventory_sha256: str
+    previous: dict | None
+    targets: bytes
+    decision: bytes
+    decision_sha256: str
+    origin: bytes
+    origin_sha256: str
+    test_only: bool
 
 
 @dataclass(frozen=True)
@@ -105,7 +119,7 @@ class Samples:
         return replace(sample, slot=slot, previous=previous)
 
 
-def toy_step(samples, sample):
+def toy_step(samples, sample) -> TestInput:
     """Имитация доверенного отправителя на одном счете, с нулевым бюджетом"""
     inputs, slot, account = samples.inputs, sample.slot, sample.account
     model, signal = slot["model"], slot["signal"]
@@ -136,5 +150,6 @@ def toy_step(samples, sample):
                targets_sha256=digest(targets))
     origin = encode(dict(scope=TEST, authorization=DENIED, attempt_sha256=digest(encode([TEST, slot])),
                          decision_sha256=digest(decision), previous=prior, begin=begin, end=end))
-    return dict(**sample.params(), targets=targets, decision=decision, decision_sha256=digest(decision),
-                origin=origin, origin_sha256=digest(origin), test_only=True)
+    return TestInput(slot=slot, account=account, inventory=sample.inventory, inventory_sha256=sample.inventory_sha256,
+                     previous=sample.previous, targets=targets, decision=decision, decision_sha256=digest(decision),
+                     origin=origin, origin_sha256=digest(origin), test_only=True)

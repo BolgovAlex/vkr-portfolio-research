@@ -39,7 +39,7 @@ def observe(samples, name, job, expected, message=""):
         require(len(rows) == len(job["account"].holdings) and changed == 1, ("cases", name), "неполный контроль кассы")
         record.update(status="PASS", last_accepted_date=job["slot"]["signal"],
                       bound_sha256=result["bound_sha256"], packet_lock_sha256=result["packet_lock_sha256"],
-                      rows=len(rows), limited_rows=changed,
+                      rows=str(len(rows)), limited_rows=str(changed),
                       before_reserve_usd=result["cash"]["before_reserve_usd"],
                       after_reserve_usd=result["cash"]["after_reserve_usd"])
     else:
@@ -62,8 +62,11 @@ def examples(samples):
     yield accepted
     accepted, adjusted = observe(samples, "own_on_other_path", zero, "PASS")
     yield accepted
+    home_prior, zero_prior = home["previous"], zero["previous"]
+    if home_prior is None or zero_prior is None or original is None or adjusted is None:
+        raise Refusal("STOP", ("cases", "equal_accounts"), "нет двух принятых передач для сверки")
     require(home["inventory"] == zero["inventory"] and
-            home["previous"]["snapshot_sha256"] == zero["previous"]["snapshot_sha256"] and
+            home_prior["snapshot_sha256"] == zero_prior["snapshot_sha256"] and
             original["cash"] == adjusted["cash"], ("cases", "equal_accounts"), "ожидались равные счета")
     yield observe(samples, "swap_equal_accounts", dict(home, previous=zero["previous"]), "STOP",
                   "предыдущий снимок из другого")[0]
