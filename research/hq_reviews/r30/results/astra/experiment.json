@@ -1,0 +1,117 @@
+{
+  "run_id": "R30-US-Astra-01",
+  "status": "PASS_REPLAY_OWN_NOT_GRANTED",
+  "question_id": "R30/Astra",
+  "reason_for_run": "Какие свидетельства соответствуют переданному счету и когда можно передать подтвержденное решение",
+  "stage": "development",
+  "protocol_id": "9f4fa52840f2cd17bb20aa40dcb05a7a618f034d",
+  "code_version_or_hash": "57341fb1c989658492d7e48795b2a336a4d26731",
+  "input_hashes": {
+    "inputs.json": "a3c5be5cb71fad8ce5d696f4fbfebecf1dc3a144ff51bb83e593028407f8783c"
+  },
+  "data_period": [
+    "2019-12-31",
+    "2020-12-30"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "8e20be44892804ba2f83090d94415f5c01f4adf5",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.5",
+    "libraries": "stdlib",
+    "methods": {
+      "H": "history",
+      "B": "boosted_market",
+      "M": "history"
+    },
+    "modes": [
+      "REPLAY",
+      "OWN"
+    ],
+    "authorization": "NOT_GRANTED",
+    "journal": "SYNTHETIC",
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "current": [
+      "exact",
+      "binary64"
+    ],
+    "rows": 60,
+    "columns": 16,
+    "weight": "1/60",
+    "primary_runs": 1,
+    "fit_runs": 0,
+    "optimizer_runs": 0,
+    "trading_runs": 0,
+    "risk_runs": 0,
+    "nominal_signals": [
+      "2019-12-31",
+      "2020-01-31"
+    ],
+    "schedule": "../../../r29/inputs/slots.csv",
+    "command": "python3.13 -I -B research/hq_reviews/r30/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-23",
+  "ended_at": "2026-12-23",
+  "outputs": [
+    "output/decisions/1.json",
+    "output/decisions/2.json",
+    "output/decisions/3.json",
+    "output/decisions/4.json",
+    "output/decisions/5.json",
+    "output/decisions/6.json",
+    "output/diagnostics.csv",
+    "output/journal.csv",
+    "output/receipts.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "annual_paths": 0,
+    "authorization": "NOT_GRANTED",
+    "different_inventories": 4,
+    "new_convergence": "UNKNOWN",
+    "new_targets": 0,
+    "new_trades": 0,
+    "reason": "",
+    "replay": {
+      "cell": 98,
+      "certificates": 24,
+      "hold": 8,
+      "targets": 106
+    },
+    "rows": {
+      "diagnostics": 36,
+      "journal": 21,
+      "receipts": 6
+    },
+    "searches": 0,
+    "status": "PASS"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "R22 exact certificates",
+      "R29 archive binding",
+      "R25 target bytes",
+      "scaled accounts",
+      "synthetic journal prefix"
+    ],
+    "evidence": [
+      "output/receipts.csv",
+      "output/diagnostics.csv",
+      "output/journal.csv"
+    ],
+    "unresolved": [
+      "OWN NOT_GRANTED",
+      "actual run provenance UNKNOWN",
+      "new convergence UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
