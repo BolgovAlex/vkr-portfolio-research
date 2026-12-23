@@ -1,0 +1,80 @@
+{
+  "run_id": "R31-sol_1-author",
+  "status": "PASS",
+  "question_id": "R31-sol_1",
+  "reason_for_run": "Прием собственного счета, проверка происхождения и удвоение целого лота",
+  "stage": "development",
+  "protocol_id": "R31 Sol 1",
+  "code_version_or_hash": "1b1fcd9a12eeff94664f633b6a9b850cb40bfafd",
+  "input_hashes": {
+    "manifest.json": "eff47a8626e5a14b2bd0e236b7ad334ec68802c72db7ec7968b864064150031b"
+  },
+  "data_period": {
+    "saved_signals": [
+      "2019-12-31",
+      "2020-01-31"
+    ]
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "python": "3.13.2",
+    "packages": [],
+    "annual_runs": 0,
+    "searches": 0,
+    "executions": 0,
+    "authorization": "NOT_GRANTED"
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/cases.csv",
+    "output/cash.csv",
+    "output/commitments.sha256",
+    "output/issues.csv",
+    "output/lots.csv",
+    "output/report.json"
+  ],
+  "metrics": {
+    "lots": {
+      "B": {
+        "extra_one": 7,
+        "positions": 18,
+        "unknown": 0
+      },
+      "H": {
+        "extra_one": 2,
+        "positions": 20,
+        "unknown": 0
+      },
+      "M": {
+        "extra_one": 5,
+        "positions": 20,
+        "unknown": 0
+      }
+    },
+    "handoff_cases": 13,
+    "own_submissions": 0,
+    "author_tests": 8
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "test_own.py",
+      "run.py",
+      "побайтный повтор квитанций передачи после уточнения типов"
+    ],
+    "checked_code": "b16e855ab30ee43960e01f9fe6b1d68e5cd87d7a",
+    "evidence": [
+      "tests.log",
+      "output/report.json"
+    ],
+    "unresolved": [
+      "UNKNOWN PFE 2020-11-30 CUSIP.717081103",
+      "NOT_GRANTED OWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
