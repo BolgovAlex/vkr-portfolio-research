@@ -1,6 +1,7 @@
 """Авторские входы и сверка стыка с Terra A до цен"""
 
 import json
+from typing import TypedDict
 
 from .packet import DECISION_HASHES, HOLDINGS_FIELDS, SUBMISSION_FIELDS, build
 from .sources import HQ, PILOT, R29, R30, SOL1, TERRA, digest, encode, require, verify
@@ -15,6 +16,17 @@ RECEIPTS = ("slot", "path", *PACKET_KEY, "previous_slot", "previous_snapshot_sha
             "decision_sha256", "submission_sha256", "order_count", "positions", "zero_positions",
             "orders_sha256", "packets_sha256", "holdings_sha256", "packet_commitment", "holdings_commitment",
             "r29_holdings_bytes", "holdings_rows", "terra_gate", "execution_prices", "status")
+
+
+class ReplayInput(TypedDict):
+    slot: dict[str, str]
+    account: object
+    inventory: bytes
+    inventory_sha256: str
+    targets: bytes
+    decision: bytes
+    decision_sha256: str
+    previous: dict | None
 
 
 def book(row):
@@ -47,7 +59,7 @@ class Fixtures:
                 (prior["path"], *book(prior), slot["signal"]), (name,), "снимок штаба другого окна")
         return dict(slot=prior, snapshot_sha256=receipt["snapshot_sha256"], inventory_sha256=inventory_sha256)
 
-    def replay_input(self, slot_id):
+    def replay_input(self, slot_id) -> ReplayInput:
         slot, receipt = self.slots[slot_id], self.replay[slot_id]
         require((receipt["path"], *book(receipt)) == (slot["path"], *book(slot)) and
                 receipt["mode"] == "REPLAY" and receipt["evidence"] == receipt["r27_match"] == "PASS"
@@ -62,7 +74,7 @@ class Fixtures:
                     decision=decision, decision_sha256=self.inputs.notes["replay_decision_sha256"][slot_id],
                     previous=self.previous(slot, ledger))
 
-    def empty_input(self):
+    def empty_input(self) -> ReplayInput:
         pin = self.inputs.notes["synthetic_empty"]
         example = self.replay_input(pin["slot"])
         empty = self.api.table(
@@ -70,7 +82,8 @@ class Fixtures:
             self.api.TARGETS,
         )
         stamp = dict(json.loads(example["decision"]), targets_sha256=pin["targets_sha256"])
-        return dict(example, targets=empty, decision=encode(stamp), decision_sha256=pin["decision_sha256"])
+        example.update(targets=empty, decision=encode(stamp), decision_sha256=pin["decision_sha256"])
+        return example
 
     def january_cash(self):
         ref, = (r for r in self.rows(EARLY) if r["model"] == "H" and r["change"] == "CASH")
