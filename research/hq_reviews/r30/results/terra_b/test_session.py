@@ -301,6 +301,27 @@ class SessionTests(unittest.TestCase):
                 args[name] += b' '
                 self.assert_rejected(args)
 
+    def test_last_closed_date_survives_invalid_positions_or_phase_only(self):
+        for name in ('positions', 'phase'):
+            with self.subTest(name=name):
+                args = inputs(self.quiet)
+                args[name] += b' '
+                with self.assertRaises(session.SessionStop) as caught:
+                    session.step(**args)
+                self.assertEqual(caught.exception.reason, name + '_sha256_mismatch')
+                self.assertEqual(caught.exception.last_closed_date, '2020-01-02')
+                self.assertEqual(caught.exception.key['date'], '2020-01-03')
+        args = edit_document(inputs(self.quiet), lambda d: d.update(phase_sha256='INVALID'))
+        with self.assertRaises(session.SessionStop) as caught:
+            session.step(**args)
+        self.assertEqual(caught.exception.last_closed_date, '2020-01-02')
+        args = inputs(self.quiet)
+        args['queue'] += b' '
+        with self.assertRaises(session.SessionStop) as caught:
+            session.step(**args)
+        self.assertEqual(caught.exception.reason, 'queue_sha256_mismatch')
+        self.assertEqual(caught.exception.last_closed_date, 'UNKNOWN')
+
     def test_validly_repinned_inputs_still_require_full_inventory_and_phase(self):
         args = inputs(self.quiet)
         self.assertEqual(self.quiet['result']['events'], [])

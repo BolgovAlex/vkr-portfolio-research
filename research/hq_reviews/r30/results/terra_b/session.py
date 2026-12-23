@@ -107,12 +107,10 @@ def step(root, slot, day, day_sha256, queue, positions, phase, *, synthetic=Fals
             raise ValueError('day_schema_canonical_or_slot_mismatch')
         date = document['date']
         key['date'] = date if isinstance(date, str) else 'UNKNOWN'
-        if any(not _hash(document[name]) for name in
-               ('account_sha256', 'queue_sha256', 'positions_sha256', 'phase_sha256')):
+        if any(not _hash(document[name]) for name in ('account_sha256', 'queue_sha256')):
             raise ValueError('invalid_day_hash_field')
-        for field, raw in (('queue_sha256', queue), ('positions_sha256', positions), ('phase_sha256', phase)):
-            if not isinstance(raw, bytes) or sha(raw) != document[field]:
-                raise ValueError(field + '_mismatch')
+        if not isinstance(queue, bytes) or sha(queue) != document['queue_sha256']:
+            raise ValueError('queue_sha256_mismatch')
 
         bundle, w, producer = ctx.bundle, ctx.window, ctx.producer
         for path, digest in ctx.input_versions().items():
@@ -120,18 +118,24 @@ def step(root, slot, day, day_sha256, queue, positions, phase, *, synthetic=Fals
                 raise ValueError('conflicting_input_hash')
         cat = bundle.catalog
         cp = w.restore_checkpoint(cat, slot['model'], queue, document['queue_sha256'])
-        last = cp['asof']
-        if document['previous_date'] != last:
+        previous = cp['asof']
+        if document['previous_date'] != previous:
             raise ValueError('previous_date_or_queue_mismatch')
         days = cat.sessions[slot['signal']]
-        if last == slot['signal']:
+        if previous == slot['signal']:
             next_day = days[0]
-        elif last in days and days.index(last) + 1 < len(days):
-            next_day = days[days.index(last) + 1]
+        elif previous in days and days.index(previous) + 1 < len(days):
+            next_day = days[days.index(previous) + 1]
         else:
             raise ValueError('queue_not_in_slot_or_no_next_session')
+        last = previous
         if date != next_day:
             raise ValueError('not_the_next_session')
+        for field, raw in (('positions_sha256', positions), ('phase_sha256', phase)):
+            if not _hash(document[field]):
+                raise ValueError('invalid_day_hash_field')
+            if not isinstance(raw, bytes) or sha(raw) != document[field]:
+                raise ValueError(field + '_mismatch')
         scope = cp['scope']
         w.position_document(positions, document['positions_sha256'], slot['model'], date, scope,
                             cat.universe[slot['signal']])
