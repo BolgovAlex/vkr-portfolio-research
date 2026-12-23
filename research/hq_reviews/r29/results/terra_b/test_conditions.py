@@ -19,6 +19,7 @@ ROOT = HERE.parents[4]
 sys.path.insert(0, str(HERE))
 
 import conditions
+import barrier_probe
 import fixtures29
 import run as build
 
@@ -234,6 +235,17 @@ class ConditionsTests(unittest.TestCase):
                 self.assertIsNone(blocked['result']['checkpoint'])
                 self.assertEqual(blocked['result']['events'], [])
                 self.assert_denied(blocked, expected_keys(signal, day))
+
+    def test_existing_hq_consumer_keeps_both_source_stops(self):
+        signal, day = '2020-05-29', '2020-06-12'
+        args = self.case(signal, day, quantities={day: {VRSK: 3}})
+        context = conditions.Context(ROOT)
+        report = barrier_probe.probe(context, args, invoke(args))
+        self.assertEqual((report['outcome'], report['reason'], report['blocked_keys']),
+                         ('STOP', 'invalid_event_condition', 2))
+        self.assertEqual((report['ordinary_amount_usd'], report['ordinary_plan'], report['actual_cash']),
+                         ('0.81', '2020-06-30', 'UNKNOWN'))
+        self.assertTrue(all('research/hq_reviews/' + name in context.input_versions() for name in barrier_probe.FILES))
 
     def test_positive_unknown_and_missing_proof_cannot_authorize(self):
         expected = expected_keys('2020-02-28', '2020-03-13')

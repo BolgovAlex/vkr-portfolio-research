@@ -1,0 +1,163 @@
+{
+  "archive": {
+    "actual_credit": "UNKNOWN",
+    "before_sha256": "8ef17df99a447ea8037eb1feb8948297667cddbd62e301363b74f24a3d7b0f60",
+    "cash_available": "UNKNOWN",
+    "event_terms": [
+      {
+        "date": "2020-02-03",
+        "model": "H",
+        "origin": "2020-01-09",
+        "per_share": "0.615",
+        "planned": "2020-02-03",
+        "security_id": "CUSIP.92343V104",
+        "type": "dividend_payment"
+      }
+    ],
+    "events": [
+      {
+        "amount_usd": "78.72",
+        "date": "2020-02-03",
+        "model": "H",
+        "origin": "2020-01-09",
+        "security_id": "CUSIP.92343V104",
+        "type": "dividend_payment"
+      }
+    ],
+    "evidence_sha256": "263c08617ec0111b0ebb3d9a289f29d0a175f88672cff15b9879de02140082a0",
+    "mode": "BASELINE",
+    "modified_result": "REJECTED",
+    "phase": "R27_FIXTURE",
+    "result_sha256": "ca29e7ac8e28df416ed33cb9a0d539f58cebf47266b1d94e383d06eebfe7709c",
+    "right_status": "PAID_CONDITIONAL",
+    "scope": "ARCHIVE",
+    "source_conditions": []
+  },
+  "cross_path": {
+    "evidence_path": "nominal",
+    "forecast_sha256": "26ef483153ed49eb11935751ddf0b183864fa61ecc43e36438b40ecd5ae41b17",
+    "outcome": "REJECTED",
+    "reason": "evidence_slot_scope_or_schema_mismatch",
+    "supplied_slot_path": "zero"
+  },
+  "limits": [
+    "Каждый SYNTHETIC случай - отдельное состояние, годовой путь не построен",
+    "Все 72 строки расписания имеют authorization NOT_GRANTED",
+    "Исходный STOP сохраняется, фактическое зачисление и доступность денег UNKNOWN",
+    "Для T правило заранее задано искусственно, реальные будущие наблюдения не используются",
+    "PFE остается STOP при нулевой денежной записи",
+    "Плановая дата 2021 года - только атрибут разрешенного источника"
+  ],
+  "old_right": {
+    "actual_credit": "UNKNOWN",
+    "after_status": "PAID_CONDITIONAL",
+    "before_status": "OPEN",
+    "cash_available": "UNKNOWN",
+    "event_terms": [
+      {
+        "date": "2020-06-12",
+        "model": "H",
+        "origin": "2020-06-12",
+        "per_share": "0.27",
+        "planned": "2020-06-30",
+        "security_id": "CUSIP.92345Y106",
+        "type": "dividend_entitlement"
+      },
+      {
+        "date": "2020-06-12",
+        "model": "H",
+        "origin": "2020-06-02",
+        "per_share": "0.5",
+        "planned": "2020-06-12",
+        "security_id": "CUSIP.233331107",
+        "type": "dividend_payment"
+      }
+    ],
+    "events": [
+      {
+        "amount_usd": "0.81",
+        "date": "2020-06-12",
+        "model": "H",
+        "origin": "2020-06-12",
+        "security_id": "CUSIP.92345Y106",
+        "type": "dividend_entitlement"
+      },
+      {
+        "amount_usd": "0.5",
+        "date": "2020-06-12",
+        "model": "H",
+        "origin": "2020-06-02",
+        "security_id": "CUSIP.233331107",
+        "type": "dividend_payment"
+      }
+    ],
+    "result_sha256": "a343462533c21f4cfc571e6453d645aca9152b81bba3240ec337a9f298d83e70",
+    "source_status": "STOP"
+  },
+  "original_cash_keys": 13,
+  "original_pfe_keys": 1,
+  "pfe_zero_open_right": {
+    "actual_credit": "UNKNOWN",
+    "amount_usd": "0",
+    "cash_available": "UNKNOWN",
+    "origin": "2020-11-05",
+    "scheduled_date": "2020-12-01",
+    "status": "OPEN"
+  },
+  "python": "3.13.2",
+  "python_implementation": "cpython",
+  "r28_consumer": {
+    "actual_cash": "UNKNOWN",
+    "blocked_keys": 2,
+    "note": "R29 Sol 2 должен отдельно проверить условие",
+    "ordinary_amount_usd": "0.81",
+    "ordinary_event": "VRSK",
+    "ordinary_plan": "2020-06-30",
+    "outcome": "STOP",
+    "reason": "invalid_event_condition",
+    "resolved_action_status": "CONDITIONAL",
+    "scope": "R28_CONSUMER_FORM_ONLY",
+    "source_status": "STOP"
+  },
+  "resolved_rows": 62,
+  "result_status_counts": {
+    "CONDITIONAL": 13,
+    "STOP": 49
+  },
+  "source_revision": "f0e581bc16ef5397973c573795cfd979b8608d1e",
+  "t_rule": [
+    {
+      "evidence_sha256": "abd39e354c8f263b76af1821352993cbf4df68ff36627ed39100f5549d28b1e0",
+      "known_at": "2020-10-07",
+      "possible_dates": [
+        "2020-10-08",
+        "2020-10-09"
+      ],
+      "reason": "synthetic_complete_zero_only",
+      "rule": "KNOWN_RULE",
+      "status": "CONDITIONAL"
+    },
+    {
+      "evidence_sha256": "1f902dc3212bd0d197d254591c9263142425b53219e57242a417993ac5b7751d",
+      "known_at": null,
+      "possible_dates": [
+        "2020-10-08",
+        "2020-10-09"
+      ],
+      "reason": "missing_or_invalid_known_invariance_rule",
+      "rule": "NONE",
+      "status": "STOP"
+    },
+    {
+      "evidence_sha256": "2e7db403567378cb5b4ee3e9585bea5373bd1ecc93620982745c72490b8d4eca",
+      "known_at": "2020-10-09",
+      "possible_dates": [
+        "2020-10-08",
+        "2020-10-09"
+      ],
+      "reason": "missing_or_invalid_known_invariance_rule",
+      "rule": "FUTURE_OBSERVATION",
+      "status": "STOP"
+    }
+  ]
+}

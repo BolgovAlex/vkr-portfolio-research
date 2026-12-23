@@ -13,6 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import conditions
+import barrier_probe
 import example
 import fixtures29
 
@@ -301,14 +302,16 @@ def main(argv):
     t = t_cases(root, groups)
     old, cross = old_right_and_path(root, ctx, groups, args)
     archive = archive_case(root, ctx)
+    legacy_consumer = barrier_probe.probe(ctx, args, conditions.resolve(root, **args))
     versions = ctx.input_versions()
-    for name in ('conditions.py', 'fixtures29.py', 'example.py', 'run.py'):
+    for name in ('conditions.py', 'fixtures29.py', 'barrier_probe.py', 'example.py', 'run.py'):
         path = f'{ROLE}/{name}'
         versions[path] = sha((root / path).read_bytes())
     cases = dict(source_revision=REVISION, python=sys.version.split()[0], python_implementation=sys.implementation.name,
                  original_cash_keys=13, original_pfe_keys=1,
                  resolved_rows=len(report), result_status_counts=dict(sorted(Counter(r['action_status'] for r in report).items())),
                  t_rule=t, pfe_zero_open_right=pfe_zero, old_right=old, cross_path=cross, archive=archive,
+                 r28_consumer=legacy_consumer,
                  limits=['Каждый SYNTHETIC случай - отдельное состояние, годовой путь не построен',
                          'Все 72 строки расписания имеют authorization NOT_GRANTED',
                          'Исходный STOP сохраняется, фактическое зачисление и доступность денег UNKNOWN',
