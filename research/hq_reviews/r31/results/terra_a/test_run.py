@@ -1,0 +1,80 @@
+"""Проверки источников, допуска и сохранения STOP"""
+
+import csv
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[4]
+sys.path.insert(0, str(HERE))
+import run
+
+
+class LockTests(unittest.TestCase):
+    def test_external_hash_and_path_required(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            source = root / "example.csv"
+            source.write_bytes(b"column\nvalue\n")
+            lock = object.__new__(run.Locked)
+            lock.root, lock.used = root, {}
+            lock.expected = {"example.csv": hashlib.sha256(source.read_bytes()).hexdigest()}
+            self.assertEqual(lock.data("example.csv"), [{"column": "value"}])
+            source.write_bytes(b"column\nchanged\n")
+            with self.assertRaisesRegex(run.Stop, "SHA mismatch"):
+                lock.read("example.csv")
+            with self.assertRaisesRegex(run.Stop, "missing independent input SHA"):
+                lock.read("unlisted.csv")
+
+
+class SourceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        inputs = run.Locked(ROOT)
+        cls.data = {path: inputs.data(path) for path in (run.R29 + "inputs/slots.csv",
+                    run.R30 + "results/terra_a/output/prices.csv", run.R31 + "inputs/events.csv")}
+
+    def test_43_unknown_and_14_stop_are_preserved(self):
+        class Fake:
+            def data(self, path):
+                return SourceTests.data[path]
+        source, events = run.verify_sources(Fake())
+        self.assertEqual((len(source), len(events)), (43, 14))
+
+    def test_promoted_price_or_granted_slot_stops(self):
+        class Fake:
+            def __init__(self):
+                self.data_rows = {path: [dict(row) for row in values] for path, values in SourceTests.data.items()}
+            def data(self, path):
+                return self.data_rows[path]
+        changed = Fake()
+        changed.data_rows[run.R30 + "results/terra_a/output/prices.csv"][0]["price_status"] = "OK"
+        with self.assertRaises(run.Stop):
+            run.verify_sources(changed)
+        changed = Fake()
+        changed.data_rows[run.R29 + "inputs/slots.csv"][0]["authorization"] = "GRANTED"
+        with self.assertRaises(run.Stop):
+            run.verify_sources(changed)
+
+
+class StopOutputTests(unittest.TestCase):
+    def test_failed_build_retains_key_reason_and_unknown_last_date(self):
+        error = run.Stop("synthetic failure", key={"signal": "2020-06-30", "security_id": "CUSIP.TEST"}, action="verify_source")
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out"
+            with patch.object(run, "Locked", side_effect=error), self.assertRaises(run.Stop):
+                run.main(ROOT, output)
+            with (output / "issues.csv").open(newline="", encoding="utf-8") as file:
+                issue, = csv.DictReader(file)
+            self.assertEqual((issue["status"], issue["signal"], issue["security_id"], issue["action"], issue["last_accepted_date"]),
+                             ("STOP", "2020-06-30", "CUSIP.TEST", "verify_source", "UNKNOWN"))
+            self.assertEqual(json.loads((output / "summary.json").read_text())["code_status"], "STOP")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
