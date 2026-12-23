@@ -119,6 +119,9 @@ def analyze(policy, root, source, example, scenario, proof_pin, pin_origin, *, u
     elif scenario in ('zero', 't_without_rule', 't_future_observation', 'pfe_positive_old_right'):
         require(baseline['input_status'] == 'VALID' and row['quantity'] == 0
                 and row['dependency_status'] == 'STOP', 'zero_input_not_valid')
+    elif scenario in ('pfe_missing_old_right', 'pfe_changed_old_rate'):
+        require(baseline['input_status'] == 'STOP' and row['quantity'] == 0
+                and row['dependency_status'] == 'STOP', 'pfe_old_right_not_stopped')
     else:
         require(baseline['input_status'] == 'VALID' and row['quantity'] == 1
                 and row['dependency_status'] == 'STOP', 'positive_input_not_valid')
@@ -133,17 +136,27 @@ def analyze(policy, root, source, example, scenario, proof_pin, pin_origin, *, u
         require(isinstance(old, list) and any(r['security_id'] == PFE and r['origin'] == '2020-11-05'
                 and r['quantity_before'] == 2 and r['amount_usd'] == '0.76'
                 and r['scheduled_date'] == '2020-12-01' for r in old), 'positive_old_right_lost')
+    if scenario == 'pfe_missing_old_right':
+        require(row['pfe_prior_right_check'] == 'MISSING_FROM_QUEUE'
+                and baseline['reason'] == 'pfe_prior_right_missing_from_queue', 'missing_old_right_unreported')
+    if scenario == 'pfe_changed_old_rate':
+        require(row['pfe_prior_right_check'] == 'DIFFERS_FROM_PINNED_SOURCE'
+                and baseline['reason'] == 'pfe_prior_right_terms_mismatch'
+                and any(r['security_id'] == PFE and r['amount_usd'] == '0.74' for r in old),
+                'changed_old_right_unreported')
     return dict(scenario=scenario, scope='TEST_ONLY', authorization='NOT_GRANTED', path=slot['path'],
                 model=slot['model'], signal=source['signal'], date=date, security_id=sid,
                 event_type=row['event_type'], origin=row['origin'], source_status=row['source_status'],
                 account_action=baseline['account_action'], input_status=baseline['input_status'],
+                input_scope=baseline['input_scope'],
                 last_closed_date=baseline['last_closed_date'], quantity=row['quantity'],
-                quantity_proof_sha256=row['quantity_proof_sha256'],
+                quantity_scope=row['quantity_scope'], quantity_proof_sha256=row['quantity_proof_sha256'],
                 dependency_status=row['dependency_status'], diagnostic_status=check['diagnostic_status'],
                 diagnostic_reason=check['reason'], diagnostic_assessment=check['assessment'],
                 related_securities_status=row['related_securities_status'],
-                old_rights_status=row['old_rights_status'], old_open_rights=encode(old).decode('utf-8'),
-                missing_data=encode(row['missing_data']).decode('utf-8'), queue_sha256=sha(queue),
+                old_rights_status=row['old_rights_status'], old_rights_scope=row['old_rights_scope'],
+                pfe_prior_right_check=row['pfe_prior_right_check'], old_open_rights=encode(old).decode('utf-8'),
+                closed_missing_data=encode(row['missing_data']).decode('utf-8'), queue_sha256=sha(queue),
                 evidence_pin=proof_pin, evidence_pin_origin=pin_origin, actual_cash='UNKNOWN')
 
 
@@ -195,7 +208,16 @@ def cases(ctx, fixture, policy):
     pin = sha(example['evidence'])
     result.append(analyze(policy, ctx.root, pfe_source, example, 'pfe_positive_old_right', pin,
                           'SYNTHETIC_PIN_BEFORE_CALL'))
-    require(len(result) == 45 and len(pinned) == 14, 'test_case_count')
+    empty, _ = bundle.fixtures.empty_before(bundle.catalog, 'H', pfe_source['signal'], pfe_source['date'])
+    missing = fixture.case(ctx.root, pfe_source['signal'], pfe_source['date'], checkpoint=empty)
+    result.append(analyze(policy, ctx.root, pfe_source, missing, 'pfe_missing_old_right',
+                          sha(missing['evidence']), 'SYNTHETIC_PIN_BEFORE_CALL'))
+    changed = bundle.fixtures.synthetic_right(bundle.catalog, pfe_source['signal'], '2020-11-05', '2020-11-16',
+                                              PFE, '0.37', '2020-12-01', 2)
+    mismatch = fixture.case(ctx.root, pfe_source['signal'], pfe_source['date'], checkpoint=changed['checkpoint'])
+    result.append(analyze(policy, ctx.root, pfe_source, mismatch, 'pfe_changed_old_rate',
+                          sha(mismatch['evidence']), 'SYNTHETIC_PIN_BEFORE_CALL'))
+    require(len(result) == 47 and len(pinned) == 14, 'test_case_count')
     return result, pinned
 
 
@@ -223,7 +245,7 @@ def main(root, output):
     write(out / 'input_versions.csv', [dict(path=path, sha256=value) for path, value in sorted(versions.items())])
     files = sorted(path for path in out.iterdir() if path.is_file() and path.name != 'output.sha256')
     (out / 'output.sha256').write_text(''.join(f'{sha(path.read_bytes())}  {path.name}\n' for path in files), encoding='utf-8')
-    print('PASS: 14 исходных STOP, 45 отдельных TEST_ONLY случаев, 6 сравнений T; фактические деньги UNKNOWN')
+    print('PASS: 14 исходных STOP, 47 отдельных TEST_ONLY случаев, 6 сравнений T; фактические деньги UNKNOWN')
 
 
 if __name__ == '__main__':

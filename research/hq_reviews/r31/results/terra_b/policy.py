@@ -128,7 +128,29 @@ def _missing(row, quantity):
     return need
 
 
-def _rows(slot, sources, *, quantity_doc=None, queue_doc=None, position_sha='', reason=''):
+def _pfe_old_check(catalog, slot, sources, queue_doc):
+    if not any(row['security_id'] == PFE for row, _ in sources):
+        return 'NOT_APPLICABLE', ''
+    if queue_doc is None:
+        return 'UNKNOWN', ''
+    reference = [row for row in catalog.events if (row['signal'], row['date'], row['security_id'], row['event_type'])
+                 == ('2020-10-30', '2020-11-05', PFE, 'dividends')]
+    if len(reference) != 1 or reference[0]['usability'] != 'CONDITIONAL':
+        raise PolicyStop('pfe_old_source_missing_or_ambiguous',
+                         {'model': slot['model'], 'signal': slot['signal'], 'security_id': PFE})
+    old = [right for right in queue_doc['ledger_state']['rights']
+           if (right['model'], right['security_id'], right['origin']) == (slot['model'], PFE, '2020-11-05')]
+    if not old:
+        return 'MISSING_FROM_QUEUE', 'pfe_prior_right_missing_from_queue'
+    if (len(old) != 1 or old[0]['status'] != 'OPEN'
+            or old[0]['scheduled_date'] != reference[0]['scheduled_date']
+            or catalog.ledger.money(old[0]['per_share_usd']) != catalog.ledger.money(reference[0]['cash_per_share_usd'])):
+        return 'DIFFERS_FROM_PINNED_SOURCE', 'pfe_prior_right_terms_mismatch'
+    return 'MATCHES_PINNED_TERMS', ''
+
+
+def _rows(slot, sources, *, quantity_doc=None, queue_doc=None, position_sha='', reason='',
+          pfe_check='UNKNOWN', pfe_reason=''):
     old = 'UNKNOWN'
     if queue_doc is not None:
         old = []
@@ -137,21 +159,30 @@ def _rows(slot, sources, *, quantity_doc=None, queue_doc=None, position_sha='', 
                 old.append({name: right[name] for name in
                             ('model', 'security_id', 'origin', 'scheduled_date', 'quantity_before', 'amount_usd')})
     rows = []
-    for row, reference in sources:
+    for row, _ in sources:
         quantity = 'UNKNOWN' if quantity_doc is None else quantity_doc['positions'][row['security_id']]['quantity']
+        is_pfe = row['security_id'] == PFE
+        missing = _missing(row, quantity)
+        if is_pfe and pfe_reason:
+            missing.append('сверить сохраненную запись PFE 05.11 с закрепленным источником')
+        if reason:
+            missing.append('подтвердить вход дня: ' + reason)
         rows.append(dict(path=slot['path'], model=slot['model'], signal=slot['signal'], date=row['date'],
                          security_id=row['security_id'], event_type=row['event_type'], origin=row['date'],
                          source_status='STOP', dependency_status='UNKNOWN' if quantity == 'UNKNOWN' else 'STOP',
                          quantity=quantity, quantity_date=row['date'],
+                         quantity_scope=quantity_doc['scope'] if quantity_doc is not None else 'UNKNOWN',
                          quantity_proof_sha256=position_sha if quantity_doc is not None else '',
                          quantity_evidence_ref=quantity_doc['evidence_ref'] if quantity_doc is not None else '',
                          old_open_rights=old,
+                         old_rights_scope=queue_doc['scope'] if queue_doc is not None else 'UNKNOWN',
                          old_rights_status='QUEUE_VALIDATED_LINKS_UNKNOWN' if queue_doc is not None else 'UNKNOWN',
+                         pfe_prior_right_check=pfe_check if is_pfe else 'NOT_APPLICABLE',
+                         pfe_source_known_by_session='UNKNOWN' if is_pfe else 'NOT_APPLICABLE',
                          related_securities_status='UNKNOWN',
                          candidate_amount_usd='UNKNOWN', alternative_date='UNKNOWN', planned_date='UNKNOWN',
                          terms_known_by_session='UNKNOWN', actual_cash='UNKNOWN',
-                         missing_data=_missing(row, quantity) + (['подтвердить вход дня: ' + reason] if reason else []),
-                         reason=reason))
+                         missing_data=missing, reason=reason or (pfe_reason if is_pfe else '')))
     return rows
 
 
@@ -183,7 +214,8 @@ def classify(root, slot, date, queue, positions, phase, day, day_sha256):
             failure_key.update(detail)
         raise PolicyStop(getattr(error, 'reason', 'invalid_slot_or_date'), failure_key,
                          getattr(error, 'last_closed_date', 'UNKNOWN')) from error
-    result = dict(mode='CLOSED', authorization='NOT_GRANTED', account_action='STOP',
+    result = dict(mode='CLOSED', authorization='NOT_GRANTED', account_action='STOP', key=dict(failure_key),
+                  input_scope='UNKNOWN',
                   input_status='STOP', last_closed_date='UNKNOWN', conditions=[], reason='')
     document = None
     try:
@@ -205,14 +237,23 @@ def classify(root, slot, date, queue, positions, phase, day, day_sha256):
         queue_doc = w.restore_checkpoint(cat, slot['model'], queue, document['queue_sha256'])
         position_doc = w.position_document(positions, document['positions_sha256'], slot['model'], date,
                                            queue_doc['scope'], cat.universe[slot['signal']])
-        result.update(input_status='VALID', account_action='STOP' if sources else 'NO_DECISION',
-                      last_closed_date=queue_doc['asof'],
+        pfe_check, pfe_reason = _pfe_old_check(cat, slot, sources, queue_doc)
+        result.update(input_status='STOP' if pfe_reason else 'VALID',
+                      account_action='STOP' if sources else 'NO_DECISION', input_scope=queue_doc['scope'],
+                      last_closed_date=queue_doc['asof'], reason=pfe_reason,
                       conditions=_rows(slot, sources, quantity_doc=position_doc, queue_doc=queue_doc,
-                                       position_sha=document['positions_sha256']))
+                                       position_sha=document['positions_sha256'], pfe_check=pfe_check,
+                                       pfe_reason=pfe_reason))
+        if pfe_reason:
+            result['key'].update(security_id=PFE, event_type='splits', origin=date)
     except (ValueError, KeyError, TypeError, OSError) as error:
         result['reason'] = getattr(error, 'reason', str(error))
         last = getattr(error, 'last_closed_date', result['last_closed_date']) or 'UNKNOWN'
         result['last_closed_date'] = last
+        detail = getattr(error, 'key', {})
+        if isinstance(detail, dict):
+            result['key'].update({name: detail[name] for name in
+                                  ('security_id', 'origin', 'event_type', 'scheduled_date') if name in detail})
         queue_doc = position_doc = None
         if document is not None and last != 'UNKNOWN':
             try:
@@ -229,19 +270,23 @@ def classify(root, slot, date, queue, positions, phase, day, day_sha256):
                         pass
             except (ValueError, KeyError, TypeError, IndexError):
                 pass
+        pfe_check, pfe_reason = _pfe_old_check(ctx.prior.bundle.catalog, slot, sources, queue_doc)
+        result['input_scope'] = queue_doc['scope'] if queue_doc is not None else 'UNKNOWN'
         result['conditions'] = _rows(slot, sources, quantity_doc=position_doc, queue_doc=queue_doc,
                                      position_sha=document['positions_sha256'] if position_doc is not None else '',
-                                     reason=result['reason'])
+                                     reason=result['reason'], pfe_check=pfe_check, pfe_reason=pfe_reason)
     return result
 
 
 def illustrate(root, slot, date, queue, positions, phase, day, day_sha256, *, evidence, evidence_sha256):
     """Проверить отдельные искусственные доказательства без передачи снимка"""
     base = classify(root, slot, date, queue, positions, phase, day, day_sha256)
-    out = dict(mode='TEST_ONLY', authorization='NOT_GRANTED', account_action='STOP',
+    out = dict(mode='TEST_ONLY', authorization='NOT_GRANTED', account_action='STOP', key=dict(base['key']),
+               input_scope=base['input_scope'],
                last_closed_date=base['last_closed_date'], test_results=[], reason='')
     checks = [dict(**{name: row[name] for name in ('path', *KEY, 'source_status', 'quantity',
-                                                    'quantity_proof_sha256', 'old_open_rights')},
+                                                    'quantity_scope', 'quantity_proof_sha256', 'old_open_rights',
+                                                    'old_rights_scope', 'pfe_prior_right_check')},
                    diagnostic_status='UNKNOWN' if row['quantity'] == 'UNKNOWN' else 'STOP',
                    reason=base['reason'], assessment='', actual_cash='UNKNOWN')
               for row in base['conditions']]

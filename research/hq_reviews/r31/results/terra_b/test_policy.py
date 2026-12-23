@@ -111,6 +111,11 @@ class PolicyTests(unittest.TestCase):
         old = ctx.bundle.fixtures.synthetic_right(ctx.bundle.catalog, '2020-10-30', '2020-11-05',
                                                    '2020-11-16', PFE, '0.38', '2020-12-01', 2)
         cls.pfe_positive_old = fixtures29.case(ROOT, '2020-10-30', '2020-11-17', checkpoint=old['checkpoint'])
+        empty, _ = ctx.bundle.fixtures.empty_before(ctx.bundle.catalog, 'H', '2020-10-30', '2020-11-17')
+        cls.pfe_missing_old = fixtures29.case(ROOT, '2020-10-30', '2020-11-17', checkpoint=empty)
+        wrong = ctx.bundle.fixtures.synthetic_right(ctx.bundle.catalog, '2020-10-30', '2020-11-05',
+                                                    '2020-11-16', PFE, '0.37', '2020-12-01', 2)
+        cls.pfe_wrong_rate = fixtures29.case(ROOT, '2020-10-30', '2020-11-17', checkpoint=wrong['checkpoint'])
 
     def assert_no_authorization(self, output, mode):
         self.assertEqual(output['mode'], mode)
@@ -262,9 +267,38 @@ class PolicyTests(unittest.TestCase):
                 self.assertEqual(len(old), 1)
                 self.assertEqual((old[0]['quantity_before'], old[0]['amount_usd'], old[0]['scheduled_date']),
                                  (expected_q, expected_amount, '2020-12-01'))
+                self.assertEqual(row['pfe_prior_right_check'], 'MATCHES_PINNED_TERMS')
                 self.assertEqual(row['related_securities_status'], 'UNKNOWN')
                 test = self.illustration(case)
                 self.assertEqual(by_security(test['test_results'])[PFE]['diagnostic_status'], 'STOP')
+
+    def test_pfe_missing_or_changed_old_right_remains_stopped_and_visible(self):
+        for case, status, reason in ((self.pfe_missing_old, 'MISSING_FROM_QUEUE', 'pfe_prior_right_missing_from_queue'),
+                                     (self.pfe_wrong_rate, 'DIFFERS_FROM_PINNED_SOURCE', 'pfe_prior_right_terms_mismatch')):
+            with self.subTest(status=status):
+                out = self.classify(case)
+                row = by_security(out['conditions'])[PFE]
+                self.assertEqual((out['input_status'], out['reason'], out['last_closed_date']),
+                                 ('STOP', reason, '2020-11-16'))
+                self.assertEqual((row['quantity'], row['pfe_prior_right_check'], row['dependency_status']),
+                                 (0, status, 'STOP'))
+                self.assertTrue(any('05.11' in item for item in row['missing_data']))
+                test = self.illustration(case)
+                self.assertEqual(by_security(test['test_results'])[PFE]['diagnostic_status'], 'STOP')
+        row = by_security(self.classify(self.pfe_wrong_rate)['conditions'])[PFE]
+        self.assertTrue(any(right['amount_usd'] == '0.74' for right in row['old_open_rights']))
+
+    def test_closed_api_reports_synthetic_scope_independent_of_reference_text(self):
+        args = edit_input(call_inputs(self.june_zero), 'positions', lambda doc: doc.update(evidence_ref='COMPLETE_SNAPSHOT'))
+        out = policy.classify(**args)
+        self.assertEqual(out['input_scope'], 'SYNTHETIC')
+        for row in out['conditions']:
+            self.assertEqual((row['quantity_scope'], row['old_rights_scope']), ('SYNTHETIC', 'SYNTHETIC'))
+        args['queue'] += b' '
+        rejected = policy.classify(**args)
+        self.assertEqual(rejected['input_scope'], 'UNKNOWN')
+        for row in rejected['conditions']:
+            self.assertEqual((row['quantity_scope'], row['old_rights_scope']), ('UNKNOWN', 'UNKNOWN'))
 
     def test_refused_inputs_do_not_turn_unknown_or_existing_old_rights_into_empty_inventory(self):
         invalid_position = call_inputs(self.pfe_positive_old)
@@ -368,6 +402,12 @@ class PolicyTests(unittest.TestCase):
         invalid['day'] += b' '
         stopped = policy.classify(**invalid)
         self.assertEqual((stopped['input_status'], stopped['account_action']), ('STOP', 'STOP'))
+        self.assertEqual(stopped['key'], dict(path='nominal', model='H', signal='2019-12-31', date='2020-01-03'))
+        invalid = call_inputs(self.quiet)
+        invalid['phase'] += b' '
+        stopped = policy.classify(**invalid)
+        self.assertEqual((stopped['last_closed_date'], stopped['reason']), ('2020-01-02', 'phase_sha256_mismatch'))
+        self.assertEqual(stopped['key'], dict(path='nominal', model='H', signal='2019-12-31', date='2020-01-03'))
 
 
 if __name__ == '__main__':
