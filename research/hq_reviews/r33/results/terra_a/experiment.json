@@ -1,6 +1,6 @@
 {
   "run_id": "r33_terra_a_saved_order_depth",
-  "status": "code_pass_sources_unknown_independent_review_pending",
+  "status": "code_pass_sources_unknown_independent_review_pass",
   "question_id": "R33 Terra A",
   "reason_for_run": "Conditional per-order first-price depth required for a 10 bps worst-case limit",
   "stage": "development",
@@ -59,15 +59,18 @@
   "review": {
     "reviewer": "independent_reviewer",
     "checks": [
-      "initial candidate 25f19721435011089d2a98adb3d66fa02b2375d0 independently reviewed"
+      "64 saved pairs and exact minimal boundaries independently enumerated",
+      "2640 synthetic depth combinations",
+      "23 author tests and byte-identical repeat of 6 outputs",
+      "7 source hashes, 4 code hashes and protocol verified",
+      "equal first price and limit with unknown first block corrected and rechecked"
     ],
     "evidence": [
-      "fail-first test for equal first and limit prices with unknown first block",
-      "23 author tests after correction"
+      "initial candidate 25f19721435011089d2a98adb3d66fa02b2375d0",
+      "corrected candidate 1c144a76b3d914086d46625262143f47bbc2d8b0",
+      "research/hq_reviews/r33/results/terra_a/REVIEW.md"
     ],
-    "unresolved": [
-      "corrected candidate awaiting independent re-review"
-    ]
+    "unresolved": []
   },
   "student_decision": null,
   "supersedes": null
