@@ -1,0 +1,15 @@
+case,path,model,signal,slot,scope,authorization,status,last_accepted_date,key,reason,arithmetic,continuation
+different_account,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,2020-01-31,H/2020-01-31,файлы отличаются от описи учета,NOT_RUN,0
+real_budget_nonzero,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,,nominal/H/2020-01-31/4,реальный лимит должен содержать три целых нуля,NOT_RUN,0
+boolean_limit,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,,nominal/H/2020-01-31/4,реальный лимит должен содержать три целых нуля,NOT_RUN,0
+zero_training_budget_in_earlier_step,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,2020-01-31,nominal/H/2019-12-31/1,неверный учебный остаток BEGIN,NOT_RUN,0
+unfinished_begin,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,2020-01-31,nominal/H/2020-01-31/4,незавершенный BEGIN,NOT_RUN,0
+swapped_steps,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,2020-01-31,nominal/H/2019-12-31/1,нарушен порядок слотов в префиксе,NOT_RUN,0
+foreign_book_end,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,2020-01-31,nominal/H/2020-01-31/4,BEGIN связан с другим предыдущим END книги,NOT_RUN,0
+foreign_book_decision,nominal,H,2019-12-31,1,TEST_ONLY,NOT_GRANTED,STOP,,nominal/H/2019-12-31/1,"документ решения другого счета, слота или целей",NOT_RUN,0
+foreign_targets,nominal,H,2019-12-31,1,TEST_ONLY,NOT_GRANTED,STOP,,nominal/H/2019-12-31/1,SHA-256 отличается для целей решения,NOT_RUN,0
+snapshot_changed_with_origin,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,,nominal/H/2020-01-31/4,SHA-256 отличается для документа предыдущего снимка,NOT_RUN,0
+no_external_prefix_pin,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,UNKNOWN,,nominal/H/2020-01-31/4,нет SHA-256 префикса,NOT_RUN,0
+no_external_snapshot_pin,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,UNKNOWN,,nominal/H/2020-01-31/4,нет SHA-256 документа предыдущего снимка,NOT_RUN,0
+late_prefix,nominal,H,2019-12-31,1,TEST_ONLY,NOT_GRANTED,STOP,,nominal/H/2019-12-31/1,неполный префикс или шаги за текущим слотом,NOT_RUN,0
+prefix_changed_under_fixed_pin,nominal,H,2020-01-31,4,TEST_ONLY,NOT_GRANTED,STOP,,nominal/H/2020-01-31/4,SHA-256 отличается для префикса,NOT_RUN,0
