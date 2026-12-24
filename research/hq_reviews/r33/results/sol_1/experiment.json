@@ -1,0 +1,93 @@
+{
+  "run_id": "R33-sol_1-author",
+  "status": "PASS",
+  "question_id": "R33-sol_1",
+  "reason_for_run": "Проверка точных порогов NAV и приема собственного счета на 28.02",
+  "stage": "development",
+  "protocol_id": "R33 Sol 1",
+  "code_version_or_hash": "8370bb8689a79331a0acf750a2bace76acdceb80",
+  "input_hashes": {
+    "manifest.json": "378d08ddb15bfbb3cfc83cad379f8e8213e978bf0b7c6173c66f7bbd3d07070a"
+  },
+  "data_period": {
+    "first_close": "2020-02-03",
+    "last_close": "2020-02-28"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "python": "3.13.2",
+    "packages": [],
+    "annual_runs": 0,
+    "searches": 0,
+    "executions": 0,
+    "authorization": "NOT_GRANTED"
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/commitments.sha256",
+    "output/intake.csv",
+    "output/issues.csv",
+    "output/limits.csv",
+    "output/report.json"
+  ],
+  "metrics": {
+    "books": 3,
+    "limits_rows": 57,
+    "closing_limits": {
+      "B": {
+        "min_nav_usd": "96578.2",
+        "nav_10_usd": "96578.2",
+        "nav_80_usd": "55675.125",
+        "tightest_security_ids": [
+          "CUSIP.760759100"
+        ]
+      },
+      "H": {
+        "min_nav_usd": "89876.8",
+        "nav_10_usd": "89876.8",
+        "nav_80_usd": "69469.2625",
+        "tightest_security_ids": [
+          "CUSIP.704326107"
+        ]
+      },
+      "M": {
+        "min_nav_usd": "90651.6",
+        "nav_10_usd": "90651.6",
+        "nav_80_usd": "69607.65",
+        "tightest_security_ids": [
+          "CUSIP.704326107"
+        ]
+      }
+    },
+    "intake_scope": "SYNTHETIC_ISOLATED",
+    "intake": {
+      "PASS": 3,
+      "STOP": 5,
+      "UNKNOWN": 1
+    },
+    "new_submissions": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "test_sol_1.py",
+      "run.py",
+      "отдельная сверка конечных порогов по ценам и количествам"
+    ],
+    "author_tests": 12,
+    "evidence": [
+      "tests.log",
+      "output/report.json"
+    ],
+    "unresolved": [
+      "UNKNOWN PFE 2020-11-30 CUSIP.717081103",
+      "NOT_GRANTED",
+      "фактический дневной запас NAV сверяет штаб"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
