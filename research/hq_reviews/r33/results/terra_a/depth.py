@@ -128,11 +128,15 @@ def coverage(side, quantity, first_price, limit_price, first_depth, total_depth)
     status = "UNKNOWN" if covered is None else "CONDITIONAL_SUFFICIENT" if covered == quantity else "NOT_PROVEN"
     part_average = part_bps = full_average = None
     threshold = "UNKNOWN"
-    if covered is not None and covered > 0 and first_depth is not None:
-        _require(first_depth <= covered, "first depth exceeds covered part", action="verify_depth")
-        part_average = (first_depth * first + (covered - first_depth) * limit) / covered
-        part_bps = _bps(covered, first, gap, first_depth)
-        if covered == quantity:
+    if covered is not None and covered > 0:
+        if first_depth is not None:
+            _require(first_depth <= covered, "first depth exceeds covered part", action="verify_depth")
+            part_average = (first_depth * first + (covered - first_depth) * limit) / covered
+            part_bps = _bps(covered, first, gap, first_depth)
+        elif gap == 0:
+            # Все акции до совпадающего лимита имеют одну цену, даже если первый блок неизвестен
+            part_average, part_bps = first, Fraction(0)
+        if covered == quantity and part_average is not None:
             full_average = part_average
             threshold = "WITHIN_10_BPS" if part_bps <= TARGET_BPS else "ABOVE_10_BPS"
     return {"full_coverage_status": status, "modeled_covered_shares": covered, "modeled_uncovered_shares": unfilled,
@@ -225,6 +229,8 @@ def examples():
         ("equality_threshold", "BUY", 10, "100", "101", 9, 10),
         ("one_share", "SELL", 1, "100", "95", 1, 1),
         ("price_at_limit", "BUY", 10, "100", "100", 0, 10),
+        ("equal_price_unknown_first_full", "BUY", 10, "100", "100", None, 10),
+        ("equal_price_unknown_first_partial", "SELL", 10, "100", "100", None, 4),
         ("unknown_depth", "BUY", 10, "100", "101", None, None),
         ("known_first_full_total_unknown", "BUY", 10, "100", "101", 10, None),
         ("insufficient_depth", "SELL", 10, "100", "95", 4, 4),

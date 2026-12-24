@@ -117,6 +117,30 @@ class CoverageTests(unittest.TestCase):
             with self.subTest(first=first, total=total), self.assertRaises(depth.Stop):
                 depth.coverage("BUY", 10, "100", "101", first, total)
 
+    def test_equal_limit_with_unknown_first_depth(self):
+        for side in ("BUY", "SELL"):
+            with self.subTest(side=side, total=10):
+                full = depth.coverage(side, 10, "100", "100", None, 10)
+                self.assertEqual(full["full_coverage_status"], "CONDITIONAL_SUFFICIENT")
+                self.assertEqual((full["partial_worst_average_usd"], full["partial_worst_bps"],
+                                  full["full_worst_average_usd"], full["full_threshold_status"]),
+                                 (100, 0, 100, "WITHIN_10_BPS"))
+                self.assertEqual((full["first_depth_status"], full["observed_depth"],
+                                  full["actual_execution"], full["actual_slippage"]),
+                                 ("UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN"))
+            with self.subTest(side=side, total=4):
+                part = depth.coverage(side, 10, "100", "100", None, 4)
+                self.assertEqual((part["full_coverage_status"], part["modeled_covered_shares"],
+                                  part["modeled_uncovered_shares"]), ("NOT_PROVEN", 4, 6))
+                self.assertEqual((part["partial_worst_average_usd"], part["partial_worst_bps"]), (100, 0))
+                self.assertIsNone(part["full_worst_average_usd"])
+                self.assertEqual((part["full_threshold_status"], part["first_depth_status"]), ("UNKNOWN", "UNKNOWN"))
+            with self.subTest(side=side, total=0):
+                absent = depth.coverage(side, 10, "100", "100", None, 0)
+                self.assertEqual(absent["full_coverage_status"], "NOT_PROVEN")
+                self.assertIsNone(absent["partial_worst_average_usd"])
+                self.assertIsNone(absent["full_worst_average_usd"])
+
 
 class SavedInputsTests(unittest.TestCase):
     @classmethod

@@ -1,6 +1,9 @@
 CPython: Python 3.13.16
 
+Fail-first regression before correction: 4 failed subtests for BUY/SELL and total 10/4 when P=L and first depth UNKNOWN
+
 Command: python3.13 -I -B research/hq_reviews/r33/results/terra_a/test_depth.py
+test_equal_limit_with_unknown_first_depth (__main__.CoverageTests.test_equal_limit_with_unknown_first_depth) ... ok
 test_invalid_depth_is_rejected (__main__.CoverageTests.test_invalid_depth_is_rejected) ... ok
 test_known_first_depth_covers_all_without_known_total_depth (__main__.CoverageTests.test_known_first_depth_covers_all_without_known_total_depth) ... ok
 test_partial_depth_reports_only_partial_price (__main__.CoverageTests.test_partial_depth_reports_only_partial_price) ... ok
@@ -19,7 +22,7 @@ test_commission_does_not_enter_depth_bound (__main__.SavedInputsTests.test_commi
 test_source_hash_missing_and_duplicate_stop (__main__.SavedInputsTests.test_source_hash_missing_and_duplicate_stop) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests
+Ran 17 tests in 0.010s
 
 OK
 
@@ -32,9 +35,9 @@ test_execution_date_is_kept_in_stop (__main__.StopOutputTests.test_execution_dat
 test_missing_source_retains_specific_path_and_action (__main__.StopOutputTests.test_missing_source_retains_specific_path_and_action) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests
+Ran 6 tests in 0.008s
 
 OK
 
 Command: python3.13 -I -B research/hq_reviews/r33/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
-PASS, one saved-order depth build
+PASS, corrected saved-order depth build, five unchanged outputs and two new synthetic cases
