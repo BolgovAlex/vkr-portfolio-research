@@ -59,6 +59,44 @@ class SimulationTests(unittest.TestCase):
         with self.assertRaises(residual.Stop):
             residual.simulate(10, 1, [opportunity("2020-03-02", "10", 900, "UNKNOWN")], 0)
 
+    def test_missing_and_invalid_limits_return_keyed_stop(self):
+        for limit in ("", None, -1, "-1", "1.5", False, " 900", "0900"):
+            item = opportunity("2020-03-02", "10", limit)
+            with self.subTest(limit=limit), self.assertRaises(residual.Stop) as caught:
+                residual.simulate(1, 1, [item], 0)
+            self.assertEqual((caught.exception.action, caught.exception.key),
+                             ("verify_opportunity", {"date": "2020-03-02"}))
+        missing = opportunity("2020-03-02")
+        del missing["limit_cents"]
+        with self.assertRaises(residual.Stop) as caught:
+            residual.simulate(1, 1, [missing], 0)
+        self.assertEqual((caught.exception.action, caught.exception.key),
+                         ("verify_opportunity", {"date": "2020-03-02"}))
+        for limit in (0, "0", 900, "900"):
+            with self.subTest(valid_limit=limit):
+                result = residual.simulate(1, 1, [opportunity("2020-03-02", "10", limit)], 0)
+                self.assertEqual((result["status"], result["integer_residual"]), ("CONDITIONAL", 0))
+        unknown = residual.simulate(1, 1, [opportunity("2020-03-02", "", "", "UNKNOWN")], 0)
+        self.assertEqual((unknown["status"], unknown["integer_residual"]), ("UNKNOWN", None))
+
+    def test_invalid_opportunity_preserves_known_date_in_stop(self):
+        day = "2020-03-02"
+        cases = (
+            ([opportunity(day, "10", 900, "INVALID")], None),
+            ([opportunity(day, "10", 900, "UNKNOWN")], None),
+            ([opportunity(day, "invalid", 900)], None),
+            ([opportunity(day, "", 900)], None),
+            ([opportunity(day, "0", 900)], None),
+            ([opportunity(day, "-1", 900)], None),
+            ([opportunity(day), opportunity(day)], None),
+            ([opportunity(day)], day),
+        )
+        for attempts, event_date in cases:
+            with self.subTest(attempts=attempts, event_date=event_date), self.assertRaises(residual.Stop) as caught:
+                residual.simulate(1, 1, attempts, 0, event_date=event_date)
+            self.assertEqual((caught.exception.action, caught.exception.key),
+                             ("verify_opportunity", {"date": day}))
+
     def test_strict_dates_quantity_and_rational_inputs(self):
         first, later = opportunity("2020-03-02"), opportunity("2020-04-01")
         for attempts in ([first, first], [later, first], [opportunity("2021-01-04")]):

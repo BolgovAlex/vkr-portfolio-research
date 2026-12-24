@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
+from fractions import Fraction
 from pathlib import Path
 from unittest.mock import patch
 
@@ -62,7 +63,17 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(run.Stop):
             run.verify_sources(changed)
 
-
+    def test_fraction_summary_separates_price_and_partial_fill(self):
+        inputs = run.Locked(ROOT)
+        _, events, budgets = run.verify_sources(inputs)
+        values = run.residual.build(inputs.read)["residuals"]
+        _, summaries = run.summaries(values, budgets, events)
+        by_fraction = {Fraction(row["fill_fraction"]): row for row in summaries}
+        for fraction in (Fraction(9, 10), Fraction(1, 2)):
+            self.assertEqual((by_fraction[fraction]["scenarios"], by_fraction[fraction]["no_eligible_price"],
+                              by_fraction[fraction]["positive_integer_with_eligible"]), (270, 108, 162))
+        self.assertEqual((by_fraction[Fraction(1)]["no_eligible_price"],
+                          by_fraction[Fraction(1)]["positive_integer_with_eligible"]), (108, 0))
 class StopOutputTests(unittest.TestCase):
     def test_missing_source_retains_specific_path_and_action(self):
         rel = "research/hq_reviews/r31/results/terra_a/output/bounds.csv"

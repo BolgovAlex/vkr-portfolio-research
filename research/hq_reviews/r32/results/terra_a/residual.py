@@ -130,21 +130,30 @@ def _opportunities(opportunities, bp, event_date=None):
     for item in opportunities:
         _require(isinstance(item, dict), "opportunity must be a dictionary", action="verify_opportunity")
         day = _day(item.get("date"))
-        _require(previous is None or previous < day, "opportunities duplicated or unordered", action="verify_opportunity")
-        _require(event is None or day < event, "opportunity is not before event", action="verify_opportunity")
+        key = {"date": item["date"]}
+        _require(previous is None or previous < day, "opportunities duplicated or unordered", key=key, action="verify_opportunity")
+        _require(event is None or day < event, "opportunity is not before event", key=key, action="verify_opportunity")
         previous = day
         status = item.get("price_status")
-        _require(status in ("CONDITIONAL", "UNKNOWN"), "invalid opportunity status", action="verify_opportunity")
+        _require(status in ("CONDITIONAL", "UNKNOWN"), "invalid opportunity status", key=key, action="verify_opportunity")
         limit = item.get("limit_cents")
-        if limit not in (None, ""):
-            limit = _natural(limit, "limit")
+        if limit is None or limit == "":
+            limit = None
+        else:
+            try:
+                limit = _natural(limit, "limit")
+            except Stop as error:
+                raise Stop(error.reason, key=key, action="verify_opportunity") from error
         price = item.get("price_usd")
         if status == "UNKNOWN":
-            _require(price in (None, ""), "unknown price cannot be admitted", action="verify_opportunity")
+            _require(price in (None, ""), "unknown price cannot be admitted", key=key, action="verify_opportunity")
             result.append((item["date"], None))
             continue
-        _require(limit is not None, "conditional price lacks limit", action="verify_opportunity")
-        price = _fraction(price, "price", positive=True) * Fraction(10000 - bp, 10000)
+        _require(limit is not None, "conditional price lacks limit", key=key, action="verify_opportunity")
+        try:
+            price = _fraction(price, "price", positive=True) * Fraction(10000 - bp, 10000)
+        except Stop as error:
+            raise Stop(error.reason, key=key, action="verify_opportunity") from error
         result.append((item["date"], price > 0 and price >= Fraction(limit, 100)))
     return result
 

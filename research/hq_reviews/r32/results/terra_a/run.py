@@ -25,7 +25,7 @@ KEY = ("signal", "date", "security_id")
 GRID = (0, 125, 303, 521, 765, 786, 792, 872, 905)
 STRESS_FIELDS = ("common_drop_bp", "initial_shares", "fill_fraction", "events", "zero_integer", "positive_integer",
                  "zero_continuous", "no_eligible_price", "lot_effect_positive", "cap_zero_guaranteed", "scope", "authorization")
-FRACTION_FIELDS = ("fill_fraction", "scenarios", "positive_integer", "positive_continuous", "price_effect_positive",
+FRACTION_FIELDS = ("fill_fraction", "scenarios", "positive_integer", "positive_continuous", "no_eligible_price", "positive_integer_with_eligible", "price_effect_positive",
                    "lot_effect_positive", "both_effects_positive", "neither_effect_positive", "cap_zero_not_guaranteed", "scope", "authorization")
 
 
@@ -169,6 +169,8 @@ def summaries(values, budgets, events):
         fraction_summary.append(dict(fill_fraction=str(fraction), scenarios=len(group),
             positive_integer=sum(Fraction(row["integer_residual"]) > 0 for row in group),
             positive_continuous=sum(Fraction(row["continuous_residual"]) > 0 for row in group),
+            no_eligible_price=sum(int(row["eligible_opportunities"]) == 0 for row in group),
+            positive_integer_with_eligible=sum(int(row["eligible_opportunities"]) > 0 and Fraction(row["integer_residual"]) > 0 for row in group),
             price_effect_positive=sum(price), lot_effect_positive=sum(lot), both_effects_positive=sum(a and b for a, b in zip(price, lot)),
             neither_effect_positive=sum(not a and not b for a, b in zip(price, lot)), cap_zero_not_guaranteed=len(group),
             scope="TEST_ONLY", authorization="NOT_GRANTED"))

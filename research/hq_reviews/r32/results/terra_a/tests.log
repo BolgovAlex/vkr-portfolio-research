@@ -9,13 +9,15 @@ test_unknown_attempt_and_future_attempt_do_not_become_no_fill (__main__.Integrat
 test_cap_only_does_not_guarantee_zero_even_at_fraction_one (__main__.SimulationTests.test_cap_only_does_not_guarantee_zero_even_at_fraction_one) ... ok
 test_equality_passes_without_rounding_and_zero_price_fails (__main__.SimulationTests.test_equality_passes_without_rounding_and_zero_price_fails) ... ok
 test_exact_archived_fraction_can_reduce_part_of_position (__main__.SimulationTests.test_exact_archived_fraction_can_reduce_part_of_position) ... ok
+test_invalid_opportunity_preserves_known_date_in_stop (__main__.SimulationTests.test_invalid_opportunity_preserves_known_date_in_stop) ... ok
+test_missing_and_invalid_limits_return_keyed_stop (__main__.SimulationTests.test_missing_and_invalid_limits_return_keyed_stop) ... ok
 test_one_share_never_sells_at_partial_fraction (__main__.SimulationTests.test_one_share_never_sells_at_partial_fraction) ... ok
 test_price_and_lot_effects_are_exact_and_separate (__main__.SimulationTests.test_price_and_lot_effects_are_exact_and_separate) ... ok
 test_strict_dates_quantity_and_rational_inputs (__main__.SimulationTests.test_strict_dates_quantity_and_rational_inputs) ... ok
 test_unknown_is_not_no_price_or_zero_quantity (__main__.SimulationTests.test_unknown_is_not_no_price_or_zero_quantity) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests
+Ran 14 tests
 
 OK
 
@@ -36,15 +38,16 @@ OK
 
 Command: python3.13 -I -B research/hq_reviews/r32/results/terra_a/test_run.py
 test_external_hash_and_path_required (__main__.LockTests.test_external_hash_and_path_required) ... ok
+test_fraction_summary_separates_price_and_partial_fill (__main__.SourceTests.test_fraction_summary_separates_price_and_partial_fill) ... ok
 test_promoted_price_or_granted_slot_stops (__main__.SourceTests.test_promoted_price_or_granted_slot_stops) ... ok
 test_source_unknown_and_scope_are_preserved (__main__.SourceTests.test_source_unknown_and_scope_are_preserved) ... ok
 test_archive_stop_retains_execution_date (__main__.StopOutputTests.test_archive_stop_retains_execution_date) ... ok
 test_missing_source_retains_specific_path_and_action (__main__.StopOutputTests.test_missing_source_retains_specific_path_and_action) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests
+Ran 6 tests
 
 OK
 
 Command: python3.13 -I -B research/hq_reviews/r32/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
-PASS, one saved-input conditional residual build
+PASS, all outputs unchanged after diagnostic correction
