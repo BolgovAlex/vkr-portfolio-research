@@ -1,0 +1,121 @@
+{
+  "code_version_or_hash": {
+    "residual.py": "351cc6e3401d8dbada650e661d8d1f9b60eeb6eacc87f0cf46b146656650baa3",
+    "run.py": "ebe783e5960635fa45c8865b4eb848a8a7dde8abe055675f071891d2b7074867",
+    "short_check.py": "02810ced878daaea4e453fc145ae9451be8f533b09dab9ab6589c4539ba782f8",
+    "test_residual.py": "82ee542cff2502388dd63fd779aedd4c1fbd91b84007d66174b2b7cd42a5b73b",
+    "test_run.py": "451e0940b199cd11e9e50e834405fd2208201816dad04feb2789fc1d075e9eee",
+    "test_short_check.py": "420882ce44217be323bf8c1c673a90ee30aa46b4397f4479679bf361fef3e1fe"
+  },
+  "configuration": {
+    "annual_run": false,
+    "attempts": 42,
+    "authorization": "NOT_GRANTED",
+    "cap_lower": 0,
+    "cash_events": 10,
+    "continuous_control": true,
+    "fill_fractions": [
+      "1",
+      "9/10",
+      "1/2"
+    ],
+    "initial_shares": [
+      1,
+      10,
+      100
+    ],
+    "integer_rule": "floor(fraction * remaining)",
+    "new_optimization": false,
+    "new_trades": false,
+    "python": "3.13.16",
+    "scope": "TEST_ONLY",
+    "stress_bps": [
+      0,
+      125,
+      303,
+      521,
+      765,
+      786,
+      792,
+      872,
+      905
+    ]
+  },
+  "data_period": [
+    "2019-12-31",
+    "2020-12-30"
+  ],
+  "ended_at": null,
+  "errors": [
+    "43 distinct close keys UNKNOWN",
+    "14 source events STOP",
+    "actual position, execution, liquidity and order-book evidence not established"
+  ],
+  "fit_label_cutoff": null,
+  "input_hashes": {
+    "research/hq_reviews/r25/inputs/sessions.csv": "9a27fff93a8e96697aa8c4dc16625e0b9fb4b32137a0e0b7e8d256ec04ed184b",
+    "research/hq_reviews/r25/inputs/windows.csv": "a5c8444af90bb1e44559f5d6c3e30a7763cd05907ef167ea607e8c8a8a998b28",
+    "research/hq_reviews/r25/pilot/nominal/full/fills.csv": "0eb2b72c9f9d72b345ce0403dbc4ec26dc58afacee5b8ac12013583ea4070fb3",
+    "research/hq_reviews/r25/pilot/nominal/full/orders.csv": "dbf96b73b58e0f718c20748c8437eec77664aa2057845d32fdc868dcd489af50",
+    "research/hq_reviews/r25/results/sol_1/output/marks.csv": "5dd1d3919ec2fd43073d17f4f10ed49443ba1f8cd63fbf1e86f893a5569314d0",
+    "research/hq_reviews/r25/results/terra_a/closes.csv": "5d125888cf9cb727b0d84f33106d3b5416eae9c406d614465da19479f87c657d",
+    "research/hq_reviews/r29/inputs/slots.csv": "02b4bb1ce2a4c2d861cbd2fcb30c787b4e1897aa6e83f401de5d4636132d6fd3",
+    "research/hq_reviews/r30/results/terra_a/output/prices.csv": "8667fc47826138850c0294e6e09560de51d2fe9bc2bc04037a049d2061f95454",
+    "research/hq_reviews/r31/results/terra_a/archive_check.py": "cb8d9e033eb4fb0642b32feb6556de1c874a08488fb703f7c96f7c3610af4324",
+    "research/hq_reviews/r31/results/terra_a/output/bounds.csv": "72d78f3b955a5e990272c81ccac6d66029f3a26ceaca8fb93fd0d06e13f11a86",
+    "research/hq_reviews/r31/results/terra_a/sensitivity.py": "2327997b30f78a4a181d55e525f8ddfdcf5eb1c078faeb9d1553502821e4b43c",
+    "research/hq_reviews/r32/inputs.json": "f689a33af1a1cd8a1e1050e16c4bb0499106e9887933e3b79c71369abf318333",
+    "research/hq_reviews/r32/inputs/budgets.csv": "b9271c76d42b1e960fff06b4f3a91671072d94c60deb12b86e06298e7b26d17d",
+    "research/hq_reviews/r32/inputs/events.csv": "5ba23a59241d0d0aaf8d12b9343a996cd49086a2898cbe99c627927172b7aab3",
+    "research/hq_reviews/r32/inputs/handoff.sha256": "c76b569774b2c6a8995ba637cb356e23e16c56075122fdeb6739923a028264b4",
+    "research/hq_reviews/r32/inputs/kit.csv": "cfb4e3194bf2249d162d01f3ca3c20d3e70558552b3ba3d7ab73abeb4c1162f3"
+  },
+  "metrics": {
+    "cash_events": 10,
+    "code_status": "PASS",
+    "excluded_events": 4,
+    "limitations": [
+      "scenario counts are not observed execution frequencies",
+      "share fractions are conditional assumptions",
+      "upper cap permits zero execution",
+      "no new trades, search or annual portfolio",
+      "no order-book or actual execution evidence"
+    ],
+    "role": "terra_a",
+    "saved_sales_checked": 14,
+    "scenarios": 810,
+    "schedule_authorization": "NOT_GRANTED",
+    "schedule_slots": 72,
+    "shock_levels": 9,
+    "source_event_stop": 14,
+    "source_price_status": "UNKNOWN",
+    "source_unknown_prices": 43
+  },
+  "outputs": [
+    "output/excluded.csv",
+    "output/fraction_summary.csv",
+    "output/input_hashes.csv",
+    "output/residuals.csv",
+    "output/short.csv",
+    "output/stress_summary.csv",
+    "output/summary.json"
+  ],
+  "protocol_id": "1ac0f1da:research/hq_reviews/r32/results/terra_a/PROTOCOL.md",
+  "question_id": "R32 Terra A",
+  "reason_for_run": "Evaluate conditional residual shares and upper-cap uncertainty under fixed price shocks",
+  "review": {
+    "checks": [],
+    "evidence": [],
+    "reviewer": null,
+    "unresolved": [
+      "independent review pending"
+    ]
+  },
+  "run_id": "r32_terra_a_partial_residuals",
+  "seed": null,
+  "stage": "development",
+  "started_at": null,
+  "status": "code_pass_sources_unknown_independent_review_pending",
+  "student_decision": null,
+  "supersedes": null
+}
