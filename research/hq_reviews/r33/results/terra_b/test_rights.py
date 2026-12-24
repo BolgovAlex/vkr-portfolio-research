@@ -5,6 +5,7 @@ from fractions import Fraction
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -208,6 +209,52 @@ class RightsTests(unittest.TestCase):
         for row in rows.values():
             self.assertEqual((row['status'], row['new_snapshot']), ('STOP', 'NOT_ISSUED'))
             self.assertEqual(row['queue_sha_before'], row['queue_sha_after'])
+
+    def test_build_stops_on_missing_or_changed_document_at_expected_day(self):
+        cases = (
+            ('skip', '2020-02-03', 'missing_or_out_of_order_day_document', 'UNKNOWN'),
+            ('skip', '2020-02-06', 'missing_or_out_of_order_day_document', '2020-02-05'),
+            ('skip', '2020-02-28', 'missing_day_document', '2020-02-27'),
+            ('source', '2020-02-06', 'document_hash_mismatch', '2020-02-05'),
+            ('prices', '2020-02-06', 'document_hash_mismatch', '2020-02-05'),
+            ('raise', '2020-02-06', 'day_document_unavailable', '2020-02-05'),
+        )
+        original_prepare, original_process = run.prepare, run.process_day
+        for action, failed_day, reason, last in cases:
+            with self.subTest(action=action, date=failed_day):
+                visited = []
+
+                def altered_prepare(pins):
+                    february = original_prepare(pins)
+                    documents = february.documents
+
+                    def altered_documents():
+                        for day, source, prices in documents():
+                            if day == failed_day:
+                                if action == 'skip':
+                                    continue
+                                if action == 'source':
+                                    source += b' '
+                                if action == 'prices':
+                                    prices += b' '
+                                if action == 'raise':
+                                    raise OSError('document unavailable')
+                            yield day, source, prices
+
+                    february.documents = altered_documents
+                    return february
+
+                def observed_process(*args, **kwargs):
+                    visited.append((args[2]['model'], args[3]))
+                    return original_process(*args, **kwargs)
+
+                with patch.object(run, 'prepare', altered_prepare), patch.object(run, 'process_day', observed_process):
+                    with self.assertRaises(run.RightsStop) as caught:
+                        run.calculate(ROOT)
+                error = caught.exception
+                self.assertEqual((error.status, error.reason, error.last_closed_date), ('STOP', reason, last))
+                self.assertEqual(error.key, dict(path='nominal', model='ALL', signal=run.SIGNAL, date=failed_day))
+                self.assertNotIn(failed_day, {day for _, day in visited})
 
     def test_missing_old_right_or_paid_record_fails_pair_verification(self):
         model = 'H'

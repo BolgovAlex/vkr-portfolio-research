@@ -415,7 +415,7 @@ def calculate(root):
     meta = pins.csv(FEBRUARY)
     require(len(meta) == 19 and meta[0]['date'] == OPENING and meta[-1]['date'] == LAST
             and sum(int(r['source_records']) for r in meta) == 7, 'february_manifest_mismatch')
-    meta_by_date = index(meta, ('date',))
+    index(meta, ('date',))
     slot_rows = pins.csv(SLOTS)
     slots = {r['model']: r for r in slot_rows if r['path'] == 'nominal' and r['signal'] == SIGNAL}
     require({m: slots[m]['slot'] for m in 'HBM'} == {'H': '4', 'B': '5', 'M': '6'}, 'wrong_slots')
@@ -440,12 +440,25 @@ def calculate(root):
         books[model] = dict(queue=queue, doc=queue_doc, positions=positions, initial_open=initial_open,
                             account_sha256=sha(account_raw))
     payments, negatives, visited = [], [], []
-    for day, source, prices in february.documents():
-        require((day,) in meta_by_date, 'date_missing_from_manifest')
-        row = meta_by_date[(day,)]
-        require((row['signal'], row['date'], row['authorization']) == (SIGNAL, day, 'NOT_GRANTED')
-                and sha(source) == row['source_sha256'] and sha(prices) == row['prices_sha256'],
-                'document_hash_mismatch:' + day)
+    documents, last_confirmed = iter(february.documents()), 'UNKNOWN'
+    for row in meta:
+        day = row['date']
+        key = dict(path='nominal', model='ALL', signal=SIGNAL, date=day)
+        try:
+            document = next(documents)
+        except StopIteration as error:
+            raise RightsStop('missing_day_document', key, last_confirmed) from error
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            raise RightsStop('day_document_unavailable', key, last_confirmed) from error
+        if not isinstance(document, (tuple, list)) or len(document) != 3:
+            raise RightsStop('invalid_day_document', key, last_confirmed)
+        document_day, source, prices = document
+        if document_day != day:
+            raise RightsStop('missing_or_out_of_order_day_document', key, last_confirmed)
+        if ((row['signal'], row['date'], row['authorization']) != (SIGNAL, day, 'NOT_GRANTED')
+                or not isinstance(source, bytes) or not isinstance(prices, bytes)
+                or sha(source) != row['source_sha256'] or sha(prices) != row['prices_sha256']):
+            raise RightsStop('document_hash_mismatch', key, last_confirmed)
         # Ценовой документ проверен по хешу и не используется в учете прав
         visited.append(day)
         for model in 'HBM':
@@ -478,6 +491,7 @@ def calculate(root):
                 negatives.append(negative_check('repeat_payx_payment_day', bundle, provider, slots[model], day,
                                                 source, row['source_sha256'], next_queue, book['positions'],
                                                 'not_the_next_session', day))
+        last_confirmed = day
     require(visited == [r['date'] for r in meta] and len(visited) == 19 and len(payments) == 57
             and len(negatives) == 3,
             'not_all_days_processed')
