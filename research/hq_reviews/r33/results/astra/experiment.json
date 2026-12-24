@@ -1,0 +1,112 @@
+{
+  "run_id": "R33-US-Astra-01",
+  "status": "PASS_FIXED_HOLDINGS_NOT_GRANTED",
+  "question_id": "R33/Astra",
+  "reason_for_run": "Какие изменения цен и новые права объясняют разность доходностей трех книг при сохранении позиций",
+  "stage": "development",
+  "protocol_id": "e31cedc122270f64c971bed0a50f28e7981d77d6",
+  "code_version_or_hash": "af0a23091c2277e12fe4e3b6031f27a931eed58c",
+  "input_hashes": {
+    "inputs.json": "42e22795ec04752f94521bfa56f3769cb4dae60d51e1de61a5f2798b7aba753a"
+  },
+  "data_period": [
+    "2020-02-03",
+    "2020-02-28"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "3ed205aa48f84e8495ceff3a09f543432a9ae0b5",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.5",
+    "libraries": "stdlib",
+    "scope": "US_DEVELOPMENT_FIXED_HOLDINGS",
+    "models": [
+      "H",
+      "B",
+      "M"
+    ],
+    "path": "nominal",
+    "slots": [
+      4,
+      5,
+      6
+    ],
+    "settlement": "first_open_strictly_after",
+    "budget": {
+      "fit_runs": 0,
+      "optimizer_runs": 0,
+      "trading_runs": 0,
+      "risk_runs": 0
+    },
+    "primary_runs": 1,
+    "money_and_simple_returns": "Fraction",
+    "log_precision": 50,
+    "log_rounding": "ROUND_HALF_EVEN",
+    "log_bp_decimals": 12,
+    "command": "python3.13 -I -B research/hq_reviews/r33/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-24",
+  "ended_at": "2026-12-24",
+  "outputs": [
+    "output/attribution.csv",
+    "output/books.csv",
+    "output/pairs.csv",
+    "output/result.json",
+    "output/timing.csv"
+  ],
+  "metrics": {
+    "actual_credit": "UNKNOWN",
+    "actual_execution": "UNKNOWN",
+    "annual_paths": 0,
+    "authorization": "NOT_GRANTED",
+    "books": 3,
+    "cash_available": "UNKNOWN",
+    "events": 7,
+    "issues": 22,
+    "last_confirmed_date": "2020-02-28",
+    "log_bp_decimals": 12,
+    "new_trades": 0,
+    "opening": "2020-02-03",
+    "pairs": 3,
+    "prices": 418,
+    "scope": "US_DEVELOPMENT_FIXED_HOLDINGS",
+    "searches": 0,
+    "sessions_after_opening": 18,
+    "status": "PASS",
+    "submission": "STOP",
+    "through": "2020-02-28",
+    "log_gap_bp": {
+      "B-H": "167.168795308567",
+      "H-M": "-6.307647373614",
+      "B-M": "160.861147934953"
+    }
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "11 input and arithmetic tests",
+      "2 output tests",
+      "holdings and initial NAV",
+      "19 independent pairs of document hashes",
+      "payment date invariance",
+      "exact return decomposition",
+      "log spread at 50, 80 and 90 digits"
+    ],
+    "evidence": [
+      "test_attribution.py",
+      "test_output.py",
+      "output/result.json"
+    ],
+    "unresolved": [
+      "execution, actual credit and cash availability UNKNOWN",
+      "submission STOP",
+      "physical isolation from later records unproved",
+      "no annual inference"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
