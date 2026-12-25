@@ -57,6 +57,7 @@ class StageTests(unittest.TestCase):
                 run.main(ROOT, target)
             summary = json.loads((target / "summary.json").read_text())
             self.assertEqual((summary["code_status"], summary["path"]), ("STOP", inputs.FROZEN))
+            self.assertEqual(summary["historical_sequence_status"], "FAIL_PRICE_VIEW_BEFORE_FREEZE")
             self.assertFalse((target / "limits.csv").exists())
             self.assertNotIn(inputs.CLOSES, fake.calls)
 

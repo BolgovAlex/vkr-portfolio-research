@@ -1,6 +1,7 @@
 CPython: Python 3.13.16
 
-Initial synthetic integration failed: below-limit relation BELOW differed from expected BELOW_LIMIT; verifier aligned to calculator, targeted test passed
+Initial synthetic integration failed: below-limit relation BELOW differed from expected BELOW_LIMIT; verifier aligned to calculator and retested
+Independent review: historical price viewing preceded limit freeze, FAIL retained explicitly in success and STOP summaries
 
 Command: python3.13 -I -B research/hq_reviews/r34/results/terra_a/test_calc.py -v
 test_equal_limit_unknown_volume_exact_threshold_and_one_share (__main__.CoverageTests.test_equal_limit_unknown_volume_exact_threshold_and_one_share) ... ok
@@ -38,9 +39,9 @@ test_limit_stage_does_not_read_march_price (__main__.StageTests.test_limit_stage
 test_rejects_nonminimal_or_missing_bound (__main__.VerifyTests.test_rejects_nonminimal_or_missing_bound) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.012s
+Ran 3 tests in 0.011s
 
 OK
 
 Command: python3.13 -I -B research/hq_reviews/r34/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
-PASS: one build, 11 positions, 33 conditional scenarios, FE account STOP unchanged
+PASS: corrected build, five numerical outputs unchanged, historical sequence FAIL remains

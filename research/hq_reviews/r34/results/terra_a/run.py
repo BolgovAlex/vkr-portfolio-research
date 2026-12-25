@@ -18,6 +18,7 @@ import inputs
 PLAN = "research/hq_reviews/r25/PLAN.md"
 ISSUE_FIELDS = ("security_id", "status", "action", "reason")
 EXPECTED_R33_COMMIT = "320da4ff83961ef127863d71df8a939de5025b49"
+HISTORICAL_SEQUENCE_STATUS = "FAIL_PRICE_VIEW_BEFORE_FREEZE"
 
 
 def require(condition, reason, *, path="", action="verify_result"):
@@ -155,6 +156,7 @@ def main(root, output):
                    "actual_depth": "UNKNOWN", "actual_execution": "UNKNOWN", "actual_slippage": "UNKNOWN",
                    "scope": "TEST_ONLY", "limits_fixed_before_price_input_in_program": True,
                    "earlier_price_view_before_limit_publication": True,
+                   "historical_sequence_status": HISTORICAL_SEQUENCE_STATUS,
                    "limitations": ["isolated conditional 2020-03-02 example, no account transition",
                                    "no new trades, optimization or annual path", "no joint liquidity across books"]}
         (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -164,6 +166,7 @@ def main(root, output):
         write_csv(output / "issues.csv", [issue], ISSUE_FIELDS)
         summary = {"role": "terra_a", "code_status": "STOP", "reason": issue["reason"],
                    "path": getattr(error, "path", ""), "last_accepted_close": "2020-02-28",
+                   "historical_sequence_status": HISTORICAL_SEQUENCE_STATUS,
                    "account_transition_2020_03_02": "STOP_FE_UNPROVED_DUE_PAYMENT"}
         (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         raise
