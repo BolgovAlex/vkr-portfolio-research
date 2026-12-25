@@ -1,0 +1,71 @@
+{
+  "run_id": "R35-sol_1-author",
+  "status": "PASS",
+  "question_id": "R35-sol_1",
+  "reason_for_run": "Проверить прием закрепленных целых целей и кассовые интервалы январской отсечки",
+  "stage": "development",
+  "protocol_id": "R35 Sol 1",
+  "code_version_or_hash": "e927189135559df12af0f8455aa8cd1e8252b1463102ccddaa6c77eda043d360",
+  "input_hashes": {
+    "manifest.json": "52bd3832a6571f5b12aa5d51f240c0fb9cae9985a0d7f873762bcf3bb7ccf9c9"
+  },
+  "data_period": {
+    "archive_signal": "2020-01-31",
+    "prepared_signal": "2020-02-28"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "python": "3.13.2",
+    "packages": [],
+    "feasibility_sha256": "43fe12f3f2928ee33fda2b69f89936d630a32d3bc07c00e76ebeb0a561320494",
+    "pinned_revision": "53c98518a37af9ea75950c8f74f1b48b94a82fbc",
+    "authorization": "NOT_GRANTED",
+    "new_searches": 0,
+    "new_trades": 0,
+    "annual_runs": 0
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/cash_intervals.csv",
+    "output/refusals.csv",
+    "output/report.json",
+    "attempts/first_stop.json"
+  ],
+  "metrics": {
+    "archive_checks": 3,
+    "prepared_refusals": 3,
+    "negative_archive_controls": 11,
+    "author_tests_pass": 11
+  },
+  "errors": [
+    {
+      "step": "inspect.targets.M",
+      "status": "STOP",
+      "cause": "Порядок целей M отличается от порядка остатков OWN при совпадающем составе",
+      "resolution": "Сопоставление по ключам и проверка порядка через закрепленный SHA-256 целей",
+      "evidence": "attempts/first_stop.json"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Авторские тесты",
+      "Сверка с R32",
+      "Граничный повтор кассовой отсечки R20"
+    ],
+    "evidence": [
+      "tests.log",
+      "output/report.json"
+    ],
+    "unresolved": [
+      "Доказательства на 28.02 UNKNOWN",
+      "Выдача STOP",
+      "Очередь FE STOP",
+      "Выплата FE UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

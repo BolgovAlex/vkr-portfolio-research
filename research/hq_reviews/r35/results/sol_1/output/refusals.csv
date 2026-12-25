@@ -1,0 +1,15 @@
+case,fixture,model,signal,slot,scope,authorization,submission,packet_lock_sha256,status,step,reason,security_id
+unknown_quantity,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,UNKNOWN,targets,целое количество не доказано,CUSIP.018802108
+extra_row,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,targets,"чужой, лишний или повторный ключ цели",TEST.EXTRA
+missing_row,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,UNKNOWN,targets,цели не покрывают полный состав,
+duplicate_row,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,targets,"чужой, лишний или повторный ключ цели",CUSIP.018802108
+wrong_book_row,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,targets,"чужой, лишний или повторный ключ цели",CUSIP.018802108
+wrong_hold,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,targets,"STOP expected_targets.csv ('H', '2020-01-31', 'CUSIP.018802108'): HOLD требует неизменную положительную позицию",
+nonzero_exit,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,targets,ненулевая цель выбывшего выпуска,CUSIP.209115104
+reordered_rows,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,targets,SHA-256 отличается от закрепленного: внешний SHA-256 целей,
+wrong_book_report,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,report,"ответ другой книги, даты, области или допуска",
+wrong_external_lock,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,,STOP,inventory,SHA-256 отличается от закрепленного: внешний SHA-256 lock,
+wrong_external_targets,JANUARY_MUTATION,H,2020-01-31,4,ARCHIVE_TEST_ONLY,NOT_GRANTED,STOP,6a65755519f1a7c12f400257b1ddd0d39a878ebdce217eac51bf845b960ab30c,STOP,targets,SHA-256 отличается от закрепленного: внешний SHA-256 целей,
+missing_february_evidence,PREPARED_INPUT,H,2020-02-28,7,PREPARATION_ONLY,NOT_GRANTED,STOP,491092c06c9b93c46b831a0d04495815c5f34aeaf75027f8c70d16d7b197e62a,UNKNOWN,evidence,закрепленного доказательства для 28.02 нет,
+missing_february_evidence,PREPARED_INPUT,B,2020-02-28,8,PREPARATION_ONLY,NOT_GRANTED,STOP,4878b83f505d50b80e1c60f3f1a7d011cc5e7395d7990d22bed940fd0797c4e3,UNKNOWN,evidence,закрепленного доказательства для 28.02 нет,
+missing_february_evidence,PREPARED_INPUT,M,2020-02-28,9,PREPARATION_ONLY,NOT_GRANTED,STOP,ae8ff950bd4a1f4f8f74eb6e76fb2e529ae860c56d543f8456a0b5f0b4f8c84d,UNKNOWN,evidence,закрепленного доказательства для 28.02 нет,
