@@ -1,6 +1,6 @@
 {
   "run_id": "r34_terra_a_conditional_exit_depth",
-  "status": "code_pass_historical_sequence_fail_independent_rereview_pending",
+  "status": "code_pass_historical_sequence_fail_hq_decision_pending",
   "question_id": "R34 Terra A",
   "reason_for_run": "Price and first-level depth requirements for complete conditional exits",
   "stage": "development",
@@ -69,16 +69,19 @@
   "review": {
     "reviewer": "independent_reviewer",
     "checks": [
-      "initial candidate bb2917084909ead73ce7ec357c2c393484ea9dcf: 11 positions, 4 source prices and all 33 boundaries independently verified",
-      "19 tests and byte-identical repeat of 6 outputs on initial candidate",
-      "correct historical price-view order failed"
+      "11 positions, 4 source prices and all 33 boundaries independently verified",
+      "19 tests and byte-identical repeat of 6 outputs on corrected candidate",
+      "5 numerical outputs unchanged relative to initial candidate",
+      "9 source hashes and 6 code hashes verified",
+      "historical sequence FAIL retained in both success and STOP summaries"
     ],
     "evidence": [
+      "initial candidate bb2917084909ead73ce7ec357c2c393484ea9dcf",
+      "reviewed candidate fcdd8daae7a2c9036e14bad82c58ea57f98b059b",
       "research/hq_reviews/r34/results/terra_a/REVIEW.md"
     ],
     "unresolved": [
-      "historical limit-before-price order was not followed and cannot be restored by rerun; HQ decision required",
-      "updated reporting awaiting independent re-review"
+      "historical limit-before-price order was not followed and cannot be restored by rerun; HQ decision required"
     ]
   },
   "student_decision": null,
