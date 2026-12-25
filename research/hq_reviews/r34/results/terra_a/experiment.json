@@ -1,0 +1,79 @@
+{
+  "run_id": "r34_terra_a_conditional_exit_depth",
+  "status": "code_pass_sources_unknown_independent_review_pending",
+  "question_id": "R34 Terra A",
+  "reason_for_run": "Price and first-level depth requirements for complete conditional exits",
+  "stage": "development",
+  "protocol_id": "961831273fedc0cb902f7127e3a7f5d5c5548239:research/hq_reviews/r34/results/terra_a/PROTOCOL.md",
+  "code_version_or_hash": {
+    "research/hq_reviews/r34/results/terra_a/calc.py": "6405c76f4f5811601cbe7d3398c77242a452fc05ec8c10b3628cf8b5295f3c8a",
+    "research/hq_reviews/r34/results/terra_a/inputs.py": "7f9eefd417a8d02bf6482a674d541aa526d17980404b28e059afb23eb6f4f662",
+    "research/hq_reviews/r34/results/terra_a/run.py": "4a8759a962e3d1b2c69bba576e21d37c0bf9702ebcf9f0ae2790ade957caa1a1",
+    "research/hq_reviews/r34/results/terra_a/test_calc.py": "bf942d70bc0c54502421f5a0a1dad877e15aa77a14af533fcb1d4b07e5dc1b37",
+    "research/hq_reviews/r34/results/terra_a/test_inputs.py": "2199a41358a6ea6d1973cf71c8282ba6b96aec48fb5ff48e6b2fcf67dfc980aa",
+    "research/hq_reviews/r34/results/terra_a/test_run.py": "8c7d1e8d7b1da3a61b97a989a182fe503b968424fb47d2b867836cdb4e01c82d"
+  },
+  "input_hashes": {
+    "research/hq_reviews/r25/PLAN.md": "ea94810d9cc72bc79b4c9d7778ddfdf747c441164c94c467ddcf1046c5ef749b",
+    "research/hq_reviews/r25/results/terra_a/closes.csv": "5d125888cf9cb727b0d84f33106d3b5416eae9c406d614465da19479f87c657d",
+    "research/hq_reviews/r33/results/terra_a/depth.py": "d3dd4beff287836799930b1383700fd2473cbaf9135d267a548bca01d72b5988",
+    "research/hq_reviews/r33/results/terra_a/output/summary.json": "ed4703e10d518deb480a95cc46cffdb0f315f086e39a7ac7dec5acb2b7edab4c",
+    "research/hq_reviews/r34/inputs.json": "8a5246d7dbc94fa713f293c4dc7a080fdd8335d903ddc6348e45bd466f897f6f",
+    "research/hq_reviews/r34/inputs/exits.csv": "212c6e4e2f29a74a2152fc7beffad20193a4ffd9cbe214cc254613bb77d816fb",
+    "research/hq_reviews/r34/inputs/handoff.sha256": "8f64a38a7e7cb37408bd8d3fcc8863b6bd6a7afb5dca50bbf3892084f6fee9fa",
+    "research/hq_reviews/r34/inputs/kit.csv": "e3ff593b8b9045f665f1a03e46164ba2f315c1f1ccbfb60990db68f2761b04e3",
+    "research/hq_reviews/r34/results/terra_a/FROZEN_LIMITS.csv": "8d5507e1d7486bbbfc517ff403f9f5aaa90a81ee486ec4d0e1af3a90f4b20e84"
+  },
+  "data_period": {
+    "signal": "2020-02-28",
+    "isolated_price": "2020-03-02",
+    "allowed_us_development": "2019-12-31..2020-12-30"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "limit": "ceil(95 * signal_mark_usd) cents",
+    "stress": "first_price * (1 - integer_basis_points/10000)",
+    "additional_depth_cap_bps": 10,
+    "scope": "TEST_ONLY",
+    "authorization": "NOT_GRANTED",
+    "new_trades": false,
+    "optimization": false,
+    "annual_run": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "research/hq_reviews/r34/results/terra_a/output/cases.csv",
+    "research/hq_reviews/r34/results/terra_a/output/depth.csv",
+    "research/hq_reviews/r34/results/terra_a/output/input_hashes.csv",
+    "research/hq_reviews/r34/results/terra_a/output/issues.csv",
+    "research/hq_reviews/r34/results/terra_a/output/limits.csv",
+    "research/hq_reviews/r34/results/terra_a/output/summary.json"
+  ],
+  "metrics": {
+    "exit_positions": 11,
+    "securities": 4,
+    "scenario_rows": 33,
+    "baseline_first_shares_equal_quantity": 4,
+    "baseline_first_shares_quantity_minus_one": 7,
+    "last_admissible_first_shares_zero_conditional_on_total_depth": 11
+  },
+  "errors": [
+    "FE unproved off-session payment: STOP before account transition on 2020-03-02",
+    "43 source prices UNKNOWN, 14 source events STOP",
+    "actual depth, execution and slippage UNKNOWN",
+    "four conditional price rows viewed before limit publication; not a blind precommit",
+    "initial synthetic integration relation-label mismatch fixed and retested"
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": [
+      "independent review pending"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
