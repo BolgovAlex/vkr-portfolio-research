@@ -1,0 +1,47 @@
+CPython: Python 3.13.16
+
+Initial synthetic integration failed: below-limit relation BELOW differed from expected BELOW_LIMIT; verifier aligned to calculator and retested
+Independent review: historical price viewing preceded limit freeze, FAIL retained explicitly in success and STOP summaries
+
+Command: python3.13 -I -B research/hq_reviews/r34/results/terra_a/test_calc.py -v
+test_equal_limit_unknown_volume_exact_threshold_and_one_share (__main__.CoverageTests.test_equal_limit_unknown_volume_exact_threshold_and_one_share) ... ok
+test_partial_and_full_depth_are_distinct (__main__.CoverageTests.test_partial_and_full_depth_are_distinct) ... ok
+test_limit_rounds_up_in_cents_and_preserves_input (__main__.FrozenTests.test_limit_rounds_up_in_cents_and_preserves_input) ... ok
+test_only_the_mark_changes_the_limit (__main__.FrozenTests.test_only_the_mark_changes_the_limit) ... ok
+test_rejects_bad_inputs_and_duplicate_identity (__main__.FrozenTests.test_rejects_bad_inputs_and_duplicate_identity) ... ok
+test_rejects_tampered_frozen_limit (__main__.FrozenTests.test_rejects_tampered_frozen_limit) ... ok
+test_books_are_separate_and_last_drop_is_inclusive (__main__.ScenarioTests.test_books_are_separate_and_last_drop_is_inclusive) ... ok
+test_minimum_matches_enumeration_for_small_sell_orders (__main__.ScenarioTests.test_minimum_matches_enumeration_for_small_sell_orders) ... ok
+test_price_below_limit_has_no_invented_boundary (__main__.ScenarioTests.test_price_below_limit_has_no_invented_boundary) ... ok
+test_three_points_exact_touch_and_first_below (__main__.ScenarioTests.test_three_points_exact_touch_and_first_below) ... ok
+test_unknown_or_ineligible_price_never_substitutes_source_close (__main__.ScenarioTests.test_unknown_or_ineligible_price_never_substitutes_source_close) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r34/results/terra_a/test_inputs.py
+test_published_input_chain (__main__.LockedTests.test_published_input_chain) ... ok
+test_tampering_and_missing_input_stop (__main__.LockedTests.test_tampering_and_missing_input_stop) ... ok
+test_bad_header_and_malformed_rows_stop (__main__.SelectionTests.test_bad_header_and_malformed_rows_stop) ... ok
+test_duplicate_and_missing_are_unknown (__main__.SelectionTests.test_duplicate_and_missing_are_unknown) ... ok
+test_selects_only_requested_date_and_security (__main__.SelectionTests.test_selects_only_requested_date_and_security) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r34/results/terra_a/test_run.py
+test_frozen_mismatch_stops_before_reading_prices (__main__.StageTests.test_frozen_mismatch_stops_before_reading_prices) ... ok
+test_limit_stage_does_not_read_march_price (__main__.StageTests.test_limit_stage_does_not_read_march_price) ... ok
+test_rejects_nonminimal_or_missing_bound (__main__.VerifyTests.test_rejects_nonminimal_or_missing_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.011s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r34/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
+PASS: corrected build, five numerical outputs unchanged, historical sequence FAIL remains
