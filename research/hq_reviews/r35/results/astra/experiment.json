@@ -1,0 +1,101 @@
+{
+  "run_id": "R35-US-Astra-01",
+  "status": "PASS_ARCHIVE_TEST_ONLY_NOT_GRANTED",
+  "question_id": "R35/Astra",
+  "reason_for_run": "Можно ли получить целые цели из четырех проверенных свидетельств каждой книги января и исключить выдачу целей на 28.02",
+  "stage": "development",
+  "protocol_id": "3c60a00a73baa91579f3646c2d02248c578279a2",
+  "code_version_or_hash": "54ab266f486fe0199612bbc949d19f9f32b5e233",
+  "input_hashes": {
+    "inputs.json": "22dad899da23e0db03ea8e86786be4d16d7af1b103bbffb8baac6660046974fd"
+  },
+  "data_period": [
+    "2020-01-31",
+    "2020-02-28"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "53c98518a37af9ea75950c8f74f1b48b94a82fbc",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.5",
+    "libraries": "stdlib",
+    "scope": "US_DEVELOPMENT",
+    "models": [
+      "H",
+      "B",
+      "M"
+    ],
+    "path": "nominal",
+    "mode": "OWN",
+    "slots": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "primary_runs": 1,
+    "fit_runs": 0,
+    "optimizer_runs": 0,
+    "trading_runs": 0,
+    "risk_runs": 0,
+    "command": "python3.13 -I -B research/hq_reviews/r35/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-25",
+  "ended_at": "2026-12-25",
+  "outputs": [
+    "output/certificates.csv",
+    "output/readiness.csv",
+    "output/refusals.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "actual_credit": "UNKNOWN",
+    "annual_paths": 0,
+    "authorization": "NOT_GRANTED",
+    "cash_available": "UNKNOWN",
+    "certificates": 12,
+    "expected_stops": 33,
+    "expected_unknown": 9,
+    "fe_progression": "STOP",
+    "february_inputs": 3,
+    "january_tables": 3,
+    "mandatory_exits": 10,
+    "new_decisions": 0,
+    "new_solution": "UNKNOWN",
+    "new_trades": 0,
+    "provenance": "UNKNOWN",
+    "quantities": 58,
+    "searches": 0,
+    "status": "PASS",
+    "strict_holds": 8,
+    "submission": "STOP"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "Хеши 187 входов и описи штаба",
+      "Байты трех таблиц R25 после расчета и внешние хеши R32",
+      "Три задания R34 и четыре представления каждой книги",
+      "42 отказа без выдачи целей и контроль вызванных процессов"
+    ],
+    "evidence": [
+      "test_evidence.py",
+      "output/certificates.csv",
+      "output/readiness.csv",
+      "output/refusals.csv",
+      "output/result.json"
+    ],
+    "unresolved": [
+      "Третье решение и происхождение UNKNOWN, выдача STOP",
+      "FE STOP, зачисление UNKNOWN",
+      "Физическая изоляция всей программы не доказана"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
