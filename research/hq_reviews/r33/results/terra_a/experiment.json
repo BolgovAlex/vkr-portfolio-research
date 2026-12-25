@@ -1,0 +1,77 @@
+{
+  "run_id": "r33_terra_a_saved_order_depth",
+  "status": "code_pass_sources_unknown_independent_review_pass",
+  "question_id": "R33 Terra A",
+  "reason_for_run": "Conditional per-order first-price depth required for a 10 bps worst-case limit",
+  "stage": "development",
+  "protocol_id": "e46ddcc1:research/hq_reviews/r33/results/terra_a/PROTOCOL.md",
+  "code_version_or_hash": {
+    "research/hq_reviews/r33/results/terra_a/depth.py": "d3dd4beff287836799930b1383700fd2473cbaf9135d267a548bca01d72b5988",
+    "research/hq_reviews/r33/results/terra_a/run.py": "0ca9238e7f9dbbe7fc236ae5f437b74ccb09c57aa8ce6222deabfca4226704cd",
+    "research/hq_reviews/r33/results/terra_a/test_depth.py": "dfacd4c00a886f14564d08e98e1a2597dff0e97ec3a2d069871ffda0be338a57",
+    "research/hq_reviews/r33/results/terra_a/test_run.py": "05759c4aba995b0b362be1731249626471c0851fe092fded41dcb2a4cccba447"
+  },
+  "input_hashes": {
+    "research/hq_reviews/r25/pilot/nominal/full/fills.csv": "0eb2b72c9f9d72b345ce0403dbc4ec26dc58afacee5b8ac12013583ea4070fb3",
+    "research/hq_reviews/r25/pilot/nominal/full/orders.csv": "dbf96b73b58e0f718c20748c8437eec77664aa2057845d32fdc868dcd489af50",
+    "research/hq_reviews/r32/results/terra_a/output/summary.json": "995174822113f6b027dc124271619fea0103f89388e1ce359673bbfff067f830",
+    "research/hq_reviews/r32/results/terra_a/residual.py": "09a752fda6958abab40c0459f59dacc81caebdf1f137159acb5151de4f1404da",
+    "research/hq_reviews/r33/inputs.json": "0585a78229d6d1abc0a2e6f424d2bf0c9af29c92f1471e61626ee18d2491fc6d",
+    "research/hq_reviews/r33/inputs/handoff.sha256": "e6c009091715352bb81fa3e74c3220ea08adb58f7c7228aa972456b3cc0a4a2d",
+    "research/hq_reviews/r33/inputs/kit.csv": "ec7dc4e46cfd475c53e375b1c78c736aaf08ec10228536f06d964bd34dce9dc6"
+  },
+  "data_period": {
+    "authorized": "2019-12-31..2020-12-30",
+    "first_saved_signal": "2019-12-31",
+    "last_saved_execution": "2020-02-03"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "cap_bps": 10,
+    "first_price": "saved conditional model fill",
+    "remainder": "sufficient depth through order limit",
+    "scope": "TEST_ONLY",
+    "authorization": "NOT_GRANTED",
+    "new_trades": false,
+    "optimization": false,
+    "annual_run": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "research/hq_reviews/r33/results/terra_a/output/books.csv",
+    "research/hq_reviews/r33/results/terra_a/output/cases.csv",
+    "research/hq_reviews/r33/results/terra_a/output/depth.csv",
+    "research/hq_reviews/r33/results/terra_a/output/input_hashes.csv",
+    "research/hq_reviews/r33/results/terra_a/output/r32_compat.csv",
+    "research/hq_reviews/r33/results/terra_a/output/summary.json"
+  ],
+  "metrics": {
+    "saved_orders": 64,
+    "first_block_equals_order_count": 29
+  },
+  "errors": [
+    "43 source prices UNKNOWN",
+    "14 source events STOP",
+    "actual order-book depth, execution and slippage UNKNOWN"
+  ],
+  "review": {
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "64 saved pairs and exact minimal boundaries independently enumerated",
+      "2640 synthetic depth combinations",
+      "23 author tests and byte-identical repeat of 6 outputs",
+      "7 source hashes, 4 code hashes and protocol verified",
+      "equal first price and limit with unknown first block corrected and rechecked"
+    ],
+    "evidence": [
+      "initial candidate 25f19721435011089d2a98adb3d66fa02b2375d0",
+      "corrected candidate 1c144a76b3d914086d46625262143f47bbc2d8b0",
+      "research/hq_reviews/r33/results/terra_a/REVIEW.md"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
