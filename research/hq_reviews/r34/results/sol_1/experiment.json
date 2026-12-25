@@ -1,0 +1,67 @@
+{
+  "run_id": "R34-sol_1-author",
+  "status": "PASS",
+  "question_id": "R34-sol_1",
+  "reason_for_run": "Определить обязательные объемы продажи и отдельные кассовые границы покупок до выбора весов",
+  "stage": "development",
+  "protocol_id": "R34 Sol 1",
+  "code_version_or_hash": "a3106a8ab9f75bd2a9e7e975d993581fdfca41f7c116960db10524fa2a95e4f9",
+  "input_hashes": {
+    "manifest.json": "b6aaa1974a944d3bcc2e0e53b268fe2d3a0b3fdf148916443b85c12e75405051"
+  },
+  "data_period": {
+    "signal": "2020-02-28",
+    "account_through": "2020-02-28"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "python": "3.13.2",
+    "packages": [],
+    "arithmetic_sha256": "41630996aeb1d9034c3cf83645617aeceee5f644947d7d5d9d55db47a2aa4c6b",
+    "pinned_revision": "0866326196de62412b2595cd2d43b952703192c6",
+    "path": "nominal",
+    "authorization": "NOT_GRANTED",
+    "new_searches": 0,
+    "new_trades": 0,
+    "annual_runs": 0
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/intake.csv",
+    "output/forced.csv",
+    "output/cash_caps.csv",
+    "output/report.json"
+  ],
+  "metrics": {
+    "prepared_books": 3,
+    "forced_rows": 11,
+    "cash_caps_rows": 48,
+    "author_tests_pass": 14
+  },
+  "errors": [
+    {
+      "step": "test_all_buy_caps_against_pinned_cash_and_marks",
+      "cause": "Decimal.ConversionSyntax при чтении рациональной записи кассы",
+      "resolution": "После исправления разбора все 48 денежных проверок прошли на тех же выходах"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Авторские тесты",
+      "Денежная сверка по Decimal",
+      "Сверка с описями штаба"
+    ],
+    "evidence": [
+      "tests.log",
+      "output/report.json"
+    ],
+    "unresolved": [
+      "STOP и UNKNOWN рыночных источников из output/report.json"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
