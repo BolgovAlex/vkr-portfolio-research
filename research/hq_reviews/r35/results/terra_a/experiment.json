@@ -1,6 +1,6 @@
 {
   "run_id": "r35_terra_a_signal_relative_exit_frontier",
-  "status": "code_pass_sources_unknown_independent_review_pending",
+  "status": "code_pass_sources_unknown_independent_review_pass",
   "question_id": "R35 Terra A",
   "reason_for_run": "Price and first-block depth required for a signal-relative loss cap including commission",
   "stage": "development",
@@ -63,12 +63,20 @@
     "initial isolated synthetic test import failed, corrected and retested"
   ],
   "review": {
-    "reviewer": null,
-    "checks": [],
-    "evidence": [],
-    "unresolved": [
-      "independent review pending"
-    ]
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "11 positions, all 1028 exact boundaries and 33 fixed-price k values independently checked",
+      "17 tests and byte-identical repeat of 6 outputs",
+      "one source hash and 6 code hashes verified",
+      "audit hook confirmed only limits.csv was read as data",
+      "missing and tampered input retained STOP without tables",
+      "R34 prior exposure and limits of Git chronology disclosed"
+    ],
+    "evidence": [
+      "reviewed candidate 8e98f2674987e68aad8fb525307db9f398e09d6c",
+      "research/hq_reviews/r35/results/terra_a/REVIEW.md"
+    ],
+    "unresolved": []
   },
   "student_decision": null,
   "supersedes": null
