@@ -1,0 +1,45 @@
+CPython: Python 3.13.16
+
+Initial synthetic test under isolated Python could not import frontier; test path fixed and retested
+Reporting correction: actual first price and actual slippage explicitly UNKNOWN in all outputs; calculation formulas unchanged
+
+Command: python3.13 -I -B research/hq_reviews/r35/results/terra_a/test_frontier.py -v
+test_exact_cap_and_previous_cent_for_one_share (__main__.FrontierTests.test_exact_cap_and_previous_cent_for_one_share) ... ok
+test_fractional_boundary_rounds_up_only_at_cent (__main__.FrontierTests.test_fractional_boundary_rounds_up_only_at_cent) ... ok
+test_independent_cent_and_k_enumeration (__main__.FrontierTests.test_independent_cent_and_k_enumeration) ... ok
+test_invalid_prices_distinguish_zero_and_below_limit (__main__.FrontierTests.test_invalid_prices_distinguish_zero_and_below_limit) ... ok
+test_previous_cent_below_non_cent_limit (__main__.FrontierTests.test_previous_cent_below_non_cent_limit) ... ok
+test_price_and_quantity_validation (__main__.FrontierTests.test_price_and_quantity_validation) ... ok
+test_unknown_insufficient_and_sufficient_depth_are_distinct (__main__.FrontierTests.test_unknown_insufficient_and_sufficient_depth_are_distinct) ... ok
+test_zero_k_at_limit_requires_all_Q_at_same_price (__main__.FrontierTests.test_zero_k_at_limit_requires_all_Q_at_same_price) ... ok
+test_zero_k_impossible_and_at_limit_impossible (__main__.FrontierTests.test_zero_k_impossible_and_at_limit_impossible) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.079s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r35/results/terra_a/test_loader.py
+test_absent_or_tampered_input_stops_with_path (__main__.LimitsTests.test_absent_or_tampered_input_stops_with_path) ... ok
+test_bad_header_stops (__main__.LimitsTests.test_bad_header_stops) ... ok
+test_duplicate_and_invalid_values_stop (__main__.LimitsTests.test_duplicate_and_invalid_values_stop) ... ok
+test_pinned_input_and_key_coverage (__main__.LimitsTests.test_pinned_input_and_key_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r35/results/terra_a/test_run.py
+test_absent_input_stops_with_key_and_fe_unchanged (__main__.BuildTests.test_absent_input_stops_with_key_and_fe_unchanged) ... ok
+test_complete_integer_grid_and_three_signal_prices (__main__.BuildTests.test_complete_integer_grid_and_three_signal_prices) ... ok
+test_independent_witness_rejects_tampering (__main__.BuildTests.test_independent_witness_rejects_tampering) ... ok
+test_insufficient_depth_does_not_claim_full_guarantee (__main__.BuildTests.test_insufficient_depth_does_not_claim_full_guarantee) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r35/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
+PASS: corrected build, single pinned input, 11 positions, 1028 k rows and 33 fixed-price rows
