@@ -1,0 +1,143 @@
+{
+  "run_id": "R34-US-Astra-01",
+  "status": "PASS_PREPARED_NOT_GRANTED",
+  "question_id": "R34/Astra",
+  "reason_for_run": "Можно ли подготовить три задачи OWN с четырьмя представлениями для закрытия 28.02",
+  "stage": "development",
+  "protocol_id": "160b5a4cd64b28dfce47dc2eb1c04fa812a9d031",
+  "code_version_or_hash": "4321b5508fe186dbd65abd43b6fdd03f0e6d6b30",
+  "input_hashes": {
+    "inputs.json": "1651a5596375173c63910ec2028ea73a2f5db3eedbd95b002d1f3f2667721127"
+  },
+  "data_period": [
+    "2020-02-28",
+    "2020-02-28"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "0866326196de62412b2595cd2d43b952703192c6",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.5",
+    "libraries": "stdlib",
+    "scope": "US_DEVELOPMENT",
+    "models": [
+      "H",
+      "B",
+      "M"
+    ],
+    "path": "nominal",
+    "slots": [
+      7,
+      8,
+      9
+    ],
+    "mode": "OWN",
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "current": [
+      "exact",
+      "binary64"
+    ],
+    "scenarios": 60,
+    "weight": "1/60",
+    "required_environment": "research/hq_reviews/r25/environment.json",
+    "local_runtime_check": {
+      "authorization": "NOT_GRANTED",
+      "mismatch": [
+        "python",
+        "numpy",
+        "scipy",
+        "python_binary"
+      ],
+      "observed": {
+        "arch": "arm64",
+        "implementation": "CPython",
+        "numpy": "NOT_FOUND",
+        "os": "26.5.1",
+        "python": "3.13.5",
+        "scipy": "NOT_FOUND"
+      },
+      "python_sha256": "649681490e05e92825f076cfacfb46ce6cd8e2c17dbb4afcd9048f69f4a759f8",
+      "status": "STOP"
+    },
+    "primary_runs": 1,
+    "fit_runs": 0,
+    "optimizer_runs": 0,
+    "trading_runs": 0,
+    "risk_runs": 0,
+    "command": "python3.13 -I -B research/hq_reviews/r34/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-25",
+  "ended_at": "2026-12-25",
+  "outputs": [
+    "output/cases.csv",
+    "output/commands.json",
+    "output/jobs.csv",
+    "output/refusals.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "actual_credit": "UNKNOWN",
+    "annual_paths": 0,
+    "authorization": "NOT_GRANTED",
+    "cases": 12,
+    "cash_available": "UNKNOWN",
+    "certificates": 0,
+    "convergence": "UNKNOWN",
+    "decisions": 0,
+    "execution": "UNKNOWN",
+    "failures": 0,
+    "fe_planned": "2020-03-01",
+    "fe_progression": "STOP",
+    "input_refusals": 29,
+    "issuance": "STOP",
+    "jobs": 3,
+    "mode": "OWN",
+    "new_trades": 0,
+    "scope": "US_DEVELOPMENT",
+    "searches": 0,
+    "signal": "2020-02-28",
+    "solver_environment": "UNKNOWN",
+    "status": "PASS",
+    "step": "PREPARED"
+  },
+  "errors": [
+    {
+      "stage": "author_test_before_build",
+      "model": "M",
+      "status": "RESOLVED",
+      "reason": "При сверке квитанции кортеж M сравнивался со списком",
+      "correction": "Тип последовательности нормализован, порядок проверен, тесты повторены"
+    }
+  ],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "3 preparations",
+      "29 input refusals",
+      "postcheck case order",
+      "inspect and check only",
+      "stage file hashes",
+      "2 independent output checks"
+    ],
+    "evidence": [
+      "test_preflight.py",
+      "test_output.py",
+      "output/refusals.csv",
+      "output/result.json"
+    ],
+    "unresolved": [
+      "solver environment not confirmed, local mismatch",
+      "NOT_GRANTED",
+      "FE 01.03 STOP",
+      "actual credit, cash availability and execution UNKNOWN",
+      "no annual inference"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
