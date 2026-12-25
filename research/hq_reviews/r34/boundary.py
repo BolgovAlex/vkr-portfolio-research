@@ -32,6 +32,7 @@ def prepare(model, folder=HERE/"inputs"):
     document, = [data for date,_,data in february.documents() if date==LAST]
     closes = {key:Q(price) for key,price in json.loads(document)["marks"].items()}
     value = carry.ledger.measure(state,closes)
+    require(value.nav==Q(ref["nav_usd"]) and ref["binding"]=="PASS" and ref["searches"]=="0",model,"NAV")
     handoff = bridge.successor(prior,window,state,value,closes,ref["snapshot_sha256"])
     require(handoff.inventory==read("inventory"),model,"inventory")
     bound = intake.prepare(ROOT,slot,handoff,account_bytes=raw,account_sha256=ref["account_sha256"],
