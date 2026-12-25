@@ -1,8 +1,14 @@
 """Проверка формата передачи искусственного платежа и выходных таблиц"""
 
+import csv
 from fractions import Fraction
+import os
 from pathlib import Path
+import py_compile
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +67,61 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(versions, run.PINS)
         for path, digest in versions.items():
             self.assertEqual(run.sha((ROOT / path).read_bytes()), digest)
+
+    def test_build_uses_source_bytes_even_with_stale_bytecode(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            role = root / 'research/hq_reviews/r35/results/terra_b'
+            role.mkdir(parents=True)
+            for name in ('run.py', 'notice.py'):
+                shutil.copyfile(HERE / name, role / name)
+            for path in run.PINS:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, target)
+            fixture = root / run.FIXTURES
+            original = fixture.read_bytes()
+            altered = original.replace(bytes((92, 110)), bytes((92, 116)), 1)
+            self.assertNotEqual(altered, original)
+            self.assertEqual(len(altered), len(original))
+            timestamp = 1600000000
+            fixture.write_bytes(altered)
+            os.utime(fixture, (timestamp, timestamp))
+            py_compile.compile(str(fixture), doraise=True,
+                               invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+            fixture.write_bytes(original)
+            os.utime(fixture, (timestamp, timestamp))
+            probe = ('import importlib.util,sys; '
+                     's=importlib.util.spec_from_file_location("probe",sys.argv[1]); '
+                     'm=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.encode({})[-1])')
+            stale = subprocess.run([sys.executable, '-I', '-B', '-c', probe, str(fixture)],
+                                   check=True, capture_output=True, text=True)
+            self.assertEqual(stale.stdout.strip(), '9')
+            provider = role / 'notice.py'
+            original_provider = provider.read_bytes()
+            altered_provider = original_provider.replace(b'pinned_synthetic_notice', b'poison_synthetic_notice', 1)
+            self.assertNotEqual(altered_provider, original_provider)
+            self.assertEqual(len(altered_provider), len(original_provider))
+            provider.write_bytes(altered_provider)
+            os.utime(provider, (timestamp, timestamp))
+            py_compile.compile(str(provider), doraise=True,
+                               invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+            provider.write_bytes(original_provider)
+            os.utime(provider, (timestamp, timestamp))
+            probe_provider = ('import importlib.util,sys; '
+                              's=importlib.util.spec_from_file_location("probe",sys.argv[1]); '
+                              'm=importlib.util.module_from_spec(s); s.loader.exec_module(m); '
+                              'print("poison_synthetic_notice" in m.provide.__code__.co_consts)')
+            stale_provider = subprocess.run([sys.executable, '-I', '-B', '-c', probe_provider, str(provider)],
+                                            check=True, capture_output=True, text=True)
+            self.assertEqual(stale_provider.stdout.strip(), 'True')
+            completed = subprocess.run([sys.executable, '-I', '-B', str(role / 'run.py'), str(root),
+                                        str(root / 'out')], cwd=root, capture_output=True, text=True)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertIn('3 искусственных извещения', completed.stdout)
+            with (root / 'out/notices.csv').open(newline='', encoding='utf-8') as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertTrue(all(row['reason'] == 'pinned_synthetic_notice' for row in rows))
 
 
 if __name__ == '__main__':

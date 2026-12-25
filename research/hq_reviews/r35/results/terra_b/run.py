@@ -2,11 +2,10 @@
 
 import csv
 import hashlib
-import importlib
-import importlib.util
 import json
 from pathlib import Path
 import sys
+from types import ModuleType
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -63,9 +62,9 @@ def calculate(root):
         require(path not in handoff, 'duplicate_handoff_path')
         handoff[path] = digest
     require(handoff.get(SYNTHETIC) == PINS[SYNTHETIC], 'synthetic_pin_not_in_handoff')
-    spec = importlib.util.spec_from_file_location('r35_pinned_fixtures', root / FIXTURES)
-    fixtures = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(fixtures)
+    fixtures = ModuleType('r35_pinned_fixtures')
+    fixtures.__file__ = str(root / FIXTURES)
+    exec(compile(raw_inputs[FIXTURES], FIXTURES, 'exec'), fixtures.__dict__)
     document = json.loads(raw_inputs[SYNTHETIC])
     require(fixtures.encode(document) == raw_inputs[SYNTHETIC]
             and document['scope'] == 'SYNTHETIC' and document['authorization'] == 'NOT_GRANTED',
@@ -73,7 +72,9 @@ def calculate(root):
     cases = document['cases']
     require(len(cases) == 3 and [c['right']['model'] for c in cases] == ['H', 'B', 'M'],
             'synthetic_case_coverage_mismatch')
-    provider = importlib.import_module('notice')
+    provider = ModuleType('r35_notice')
+    provider.__file__ = str(HERE / 'notice.py')
+    exec(compile((HERE / 'notice.py').read_bytes(), provider.__file__, 'exec'), provider.__dict__)
     input_versions = dict(PINS)
     for path, digest in provider.INPUT_PINS.items():
         require(path not in input_versions or input_versions[path] == digest, 'conflicting_input_hash:' + path)
