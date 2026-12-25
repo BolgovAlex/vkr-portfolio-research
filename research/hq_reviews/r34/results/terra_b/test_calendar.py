@@ -99,6 +99,35 @@ class CalendarTests(unittest.TestCase):
                                  ('STOP', reason, failed_day, last))
                 self.assertNotIn(failed_day, calls)
 
+    def test_extra_or_broken_tail_is_rejected_without_provider_call(self):
+        from research.hq_reviews.r34 import march
+        for action, reason in (('extra', 'unexpected_extra_day_document'),
+                               ('raise', 'source_tail_unavailable')):
+            with self.subTest(action=action):
+                calls = []
+
+                class Spy:
+                    INPUT_PINS = terms.INPUT_PINS
+
+                    @staticmethod
+                    def provide(slot, date, raw, expected):
+                        calls.append((date, slot['slot']))
+                        return terms.provide(slot, date, raw, expected)
+
+                def documents():
+                    yield from march.sources()
+                    if action == 'raise':
+                        raise OSError('source tail unavailable')
+                    yield '2020-03-02', b'not passed to provider'
+
+                with self.assertRaises(calendar.CalendarStop) as caught:
+                    calendar.generate(ROOT, source_factory=documents, provider=Spy)
+                error = caught.exception
+                self.assertEqual((error.status, error.reason, error.date, error.last_document_date),
+                                 ('STOP', reason, 'AFTER_2020_03_31', '2020-03-31'))
+                self.assertEqual(len(calls), 66)
+                self.assertEqual(calls[-1], ('2020-03-31', '9'))
+
     def test_calendars_never_change_closed_account_or_queue(self):
         paths = [ROOT / f'research/hq_reviews/r34/inputs/{model}.{part}.json'
                  for model in 'HBM' for part in ('account', 'queue')]

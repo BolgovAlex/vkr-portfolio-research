@@ -190,6 +190,14 @@ def generate(root, *, source_factory=None, provider=None):
                                    provider_status=status, per_share_usd=rate, planned_date=planned,
                                    future_quantity='UNKNOWN', future_amount_usd='UNKNOWN', new_right_created='NO'))
             last_document_date = day
+        try:
+            next(documents)
+        except StopIteration:
+            pass
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            raise CalendarStop('source_tail_unavailable', 'AFTER_2020_03_31', last_document_date) from error
+        else:
+            raise CalendarStop('unexpected_extra_day_document', 'AFTER_2020_03_31', last_document_date)
         require(sum(r['row_type'] == 'EVENT' for r in output) == 10
                 and sum(r['row_type'] == 'EMPTY_DAY' for r in output) == 14
                 and sum(r['provider_status'] == 'STOP' for r in output) == 1, 'calendar_coverage_mismatch')
