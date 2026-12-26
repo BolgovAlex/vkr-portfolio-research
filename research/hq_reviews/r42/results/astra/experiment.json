@@ -1,0 +1,86 @@
+{
+  "run_id": "R42_ASTRA_US_20200228_COMMON_DEPTH",
+  "status": "PASS_CONDITIONAL",
+  "question_id": "R42_ASTRA",
+  "reason_for_run": "Проверить знак при потерях в обеих книгах и сравнить с односторонним контролем R41",
+  "stage": "development",
+  "protocol_id": "834d3fce490d722cf19e40a4abaee4742780c69e",
+  "code_version_or_hash": "8e877a0c2c6893d9603e1b0e8a5764d2a4cd8a5e",
+  "input_hashes": {
+    "inputs.json": "b679cc4d071357830bc990f3ca03213e6e4b9910a80f9f9e43ab099f83f497b6"
+  },
+  "data_period": "US 2020-02-28",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "263f830b318ed8c0155169284b3bd0b0b9a09baf",
+    "pairs": [
+      "B-H",
+      "B-M",
+      "H-M"
+    ],
+    "forecasts": [
+      "H",
+      "B"
+    ],
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "probability": "1/60",
+    "depth_points_per_case": 1681,
+    "commission": "included once",
+    "multiplier_error": "1e-36",
+    "assemblies": 1,
+    "searches": 0,
+    "trades": 0,
+    "fit": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/issues.csv",
+    "output/one_sided_runs.csv",
+    "output/sign_runs.csv",
+    "output/summary.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "rows": {
+      "issues": 228,
+      "one_sided_runs": 364,
+      "sign_runs": 314,
+      "summary": 12
+    },
+    "signs": {
+      "NEG": 8184,
+      "POS": 11988,
+      "UNKNOWN": 0,
+      "ZERO": 0
+    },
+    "one_sided_negative": 11196,
+    "persists": 86,
+    "disappears": 50,
+    "no_reversal": 92,
+    "result_sha256": "86fff40dd07510b20dd14bebaa384e67bb83d7ab95a4c42598cecaacd91c77d3"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Astra, авторские тесты",
+    "verification_commit": "921aacd938403d9dbc1ebd4f20987929b91fb5be",
+    "checks": [
+      "8/8 PASS",
+      "20172 common-depth signs PASS",
+      "20172 one-sided signs PASS",
+      "314 maximal runs PASS"
+    ],
+    "evidence": [
+      "test_signs.py",
+      "check_output.py",
+      "output/summary.csv"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
