@@ -58,6 +58,13 @@ class RunTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.audit_witness(positions, {'B': 49}, 'minimum', result)
 
+    def test_submission_trading_and_transition_remain_stopped(self):
+        for key in ('FE', 'submission', 'trading', 'transition_2020_03_02'):
+            self.assertEqual(run.CONTEXT[key], 'STOP')
+        self.assertEqual(run.CONTEXT['actual_depth'], 'UNKNOWN')
+        self.assertEqual(run.CONTEXT['actual_execution'], 'UNKNOWN')
+        self.assertEqual(run.CONTEXT['authorization'], '72_NOT_GRANTED')
+
     def test_missing_input_stop_keeps_all_context(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / 'out'

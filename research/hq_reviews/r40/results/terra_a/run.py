@@ -13,7 +13,8 @@ import source
 
 CONTEXT = {'actual_depth': 'UNKNOWN', 'actual_first_price': 'UNKNOWN', 'actual_execution': 'UNKNOWN',
            'slippage': 'UNKNOWN', 'cash_credit': 'UNKNOWN', 'spendable_cash': 'UNKNOWN',
-           'FE': 'STOP', 'authorization': '72_NOT_GRANTED', 'r34_prior_price_exposure': 'PRESENT',
+           'FE': 'STOP', 'submission': 'STOP', 'trading': 'STOP', 'transition_2020_03_02': 'STOP',
+           'authorization': '72_NOT_GRANTED', 'r34_prior_price_exposure': 'PRESENT',
            'new_optimization': 'NOT_RUN', 'new_trades': 'NOT_RUN', 'march_account': 'NOT_RUN', 'annual_path': 'NOT_RUN'}
 THRESHOLD_FIELDS = ('model', 'signal', 'side', 'status', 'reason', 'minimum_usd', 'max_failure_usd', 'guarantee_usd',
                     'actual_depth', 'turnover_usd', 'necessary_bound_usd', 'sufficient_bound_usd', 'prior_r39_status',
