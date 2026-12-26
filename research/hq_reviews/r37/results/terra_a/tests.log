@@ -1,0 +1,60 @@
+CPython: Python 3.13.16
+
+An incomplete synthetic coverage stub returned the wrong UNKNOWN status and was rejected; the pinned R36 provider passed
+Reporting correction: k sums added for each notional witness; existing fields and six other outputs compared unchanged
+Post-hoc descriptive check: no mixed personal outcome at exactly equal D in the nine fixed cases; synthetic counterexample passes
+
+Command: python3.13 -I -B research/hq_reviews/r37/results/terra_a/test_notional.py -v
+test_aggregate_can_hide_personal_violation (__main__.ExactBoundariesTest.test_aggregate_can_hide_personal_violation) ... ok
+test_all_pass_with_price_equal_limit (__main__.ExactBoundariesTest.test_all_pass_with_price_equal_limit) ... ok
+test_book_pass_with_personal_impossible_at_full_quantity (__main__.ExactBoundariesTest.test_book_pass_with_personal_impossible_at_full_quantity) ... ok
+test_complete_enumeration_varied_synthetic_books (__main__.ExactBoundariesTest.test_complete_enumeration_varied_synthetic_books) ... ok
+test_equal_10_is_pass_and_single_share (__main__.ExactBoundariesTest.test_equal_10_is_pass_and_single_share) ... ok
+test_incomplete_depth_separate_from_conditional_arithmetic (__main__.ExactBoundariesTest.test_incomplete_depth_separate_from_conditional_arithmetic) ... ok
+test_invalid_inputs_and_bad_r35_are_rejected (__main__.ExactBoundariesTest.test_invalid_inputs_and_bad_r35_are_rejected) ... ok
+test_no_pass_and_no_next_when_price_equal_limit (__main__.ExactBoundariesTest.test_no_pass_and_no_next_when_price_equal_limit) ... ok
+test_pass_can_precede_larger_violation (__main__.ExactBoundariesTest.test_pass_can_precede_larger_violation) ... ok
+test_same_notional_different_results_and_discrete_next (__main__.ExactBoundariesTest.test_same_notional_different_results_and_discrete_next) ... ok
+test_tied_vectors_have_deterministic_order (__main__.ExactBoundariesTest.test_tied_vectors_have_deterministic_order) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.095s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r37/results/terra_a/test_loader.py
+test_invalid_csv_header_stops (__main__.LoaderTests.test_invalid_csv_header_stops) ... ok
+test_join_rejects_mismatch_duplicate_or_changed_status (__main__.LoaderTests.test_join_rejects_mismatch_duplicate_or_changed_status) ... ok
+test_missing_tampered_and_unallowed_inputs_stop (__main__.LoaderTests.test_missing_tampered_and_unallowed_inputs_stop) ... ok
+test_only_three_data_files_and_two_pinned_modules_are_read (__main__.LoaderTests.test_only_three_data_files_and_two_pinned_modules_are_read) ... ok
+test_rejects_changed_book_summary_or_witness (__main__.LoaderTests.test_rejects_changed_book_summary_or_witness) ... ok
+test_symlink_is_rejected_before_target_is_read (__main__.LoaderTests.test_symlink_is_rejected_before_target_is_read) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.033s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r37/results/terra_a/test_run.py
+test_absent_input_stops_with_key_and_fe_unchanged (__main__.BuildTests.test_absent_input_stops_with_key_and_fe_unchanged) ... ok
+test_eighteen_boundaries_and_hidden_personal_loss (__main__.BuildTests.test_eighteen_boundaries_and_hidden_personal_loss) ... ok
+test_same_notional_equality_no_pass_and_depth_shortfall (__main__.BuildTests.test_same_notional_equality_no_pass_and_depth_shortfall) ... ok
+test_tampered_witness_is_rejected (__main__.BuildTests.test_tampered_witness_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r37/results/terra_a/test_same_d.py
+test_no_pair_and_no_pass_are_distinct (__main__.SameDTests.test_no_pair_and_no_pass_are_distinct) ... ok
+test_posthoc_nine_fixed_cases_have_no_mixed_personal_status_at_same_d (__main__.SameDTests.test_posthoc_nine_fixed_cases_have_no_mixed_personal_status_at_same_d) ... ok
+test_synthetic_same_d_can_hide_personal_violation (__main__.SameDTests.test_synthetic_same_d_can_hide_personal_violation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.105s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r37/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
+PASS: corrected build, three data inputs, 18 boundary rows, 198 witness rows and 3 hidden-example rows
