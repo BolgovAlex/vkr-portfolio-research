@@ -118,6 +118,58 @@ class ScheduleTests(unittest.TestCase):
         rows.append(copy.deepcopy(next(r for r in rows if (r['security_id'], r['origin']) == s.FE)))
         self.assert_stop()
 
+    def test_duplicate_right_with_closed_status(self):
+        rows = self.inputs[4]['B']['ledger_state']['rights']
+        closed = copy.deepcopy(next(r for r in rows if (r['security_id'], r['origin']) == s.FE))
+        closed.update(status='PAID', paid_date='2020-03-02',
+                      actual_credit='2020-03-02', cash_available='2020-03-03')
+        rows.append(closed)
+        self.assert_stop()
+
+    def test_signature_identity_rate_and_status(self):
+        changes = {
+            'security_id': 'CUSIP.OTHER', 'origin': '2020-02-07', 'event_type': 'split',
+            'unit': 'SHARES', 'scheduled_date': '2020-03-02', 'source_symbol': 'D',
+            'source_status': 'CERTIFIED', 'admission': 'ACTUAL', 'basis_failure': True,
+            'cash_failure': True, 'per_share_usd': '0.40', 'raw_cash_usd': '0.40',
+            'raw_split_ratio': '2', 'v1_security_id': 'US.OTHER',
+            'source_evidence': 'other-evidence', 'source_grade': 'primary-certified',
+        }
+        for field, value in changes.items():
+            with self.subTest(field=field):
+                inputs = copy.deepcopy(self.inputs)
+                rows = inputs[4]['H']['ledger_state']['rights']
+                right = next(r for r in rows if (r['security_id'], r['origin']) == s.FE)
+                next(entry for entry in right['source_signature'] if entry[0] == field)[1] = value
+                with self.assertRaises(s.ScheduleRefusal) as caught:
+                    s.assemble(*inputs)
+                self.assertEqual('STOP', caught.exception.status)
+
+    def test_duplicate_signature_key(self):
+        rows = self.inputs[4]['B']['ledger_state']['rights']
+        right = next(r for r in rows if (r['security_id'], r['origin']) == s.FE)
+        right['source_signature'].append(['event_type', 'split'])
+        self.assert_stop()
+
+    def test_source_actuals_are_unknown(self):
+        fields = ('d20_issuer_paid_date', 'd20_issuer_paid_source', 'd20_account_credit_date_time',
+                  'd20_account_credit_scope', 'd20_account_credit_source', 'd20_available_date_time',
+                  'd20_available_amount', 'd20_available_currency', 'actual_account_credit',
+                  'actual_cash_available')
+        for record_type in ('BETWEEN_EVENT', 'OPEN_RIGHT'):
+            for field in fields:
+                with self.subTest(record_type=record_type, field=field):
+                    inputs = copy.deepcopy(self.inputs)
+                    row = next(r for r in inputs[2] if r['record_type'] == record_type
+                               and (r['security_id'], r['origin']) == s.FE
+                               and (record_type == 'BETWEEN_EVENT' or r['model'] == 'B'))
+                    row[field] = '2020-03-02'
+                    with self.assertRaises(s.ScheduleRefusal) as caught:
+                        s.assemble(*inputs)
+                    self.assertEqual('STOP', caught.exception.status)
+        self.inputs[0][0]['issuer_day'] = '2020-03-02'
+        self.assert_stop()
+
     def test_gap_status_and_amount_mismatch(self):
         row = next(r for r in self.inputs[2] if r['record_type'] == 'OPEN_RIGHT'
                    and (r['security_id'], r['origin']) == s.FE and r['model'] == 'H')

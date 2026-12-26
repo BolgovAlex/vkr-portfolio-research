@@ -118,14 +118,36 @@ def _account_rights(rows, model):
 
 def _queue_rights(rows, model):
     result = {}
+    seen = set()
     for row in rows:
+        key = (row['security_id'], row['origin'])
+        require(key not in seen, 'duplicate_queue_right:' + model)
+        seen.add(key)
         if row['status'] != 'OPEN':
             continue
-        key = (row['security_id'], row['origin'])
-        require(key not in result, 'duplicate_queue_right:' + model)
         require(row['model'] == model, 'queue_right_model:' + model)
         result[key] = row
     return result
+
+
+def _event_signature(entries, model):
+    require(isinstance(entries, list), 'invalid_signature:' + model)
+    result = {}
+    for entry in entries:
+        require(isinstance(entry, list) and len(entry) == 2 and isinstance(entry[0], str),
+                'invalid_signature_entry:' + model)
+        key, value = entry
+        require(key not in result, 'duplicate_signature_key:' + model)
+        result[key] = value
+    return result
+
+
+def _unknown_gap_actuals(row, label):
+    fields = ('d20_issuer_paid_date', 'd20_issuer_paid_source', 'd20_account_credit_date_time',
+              'd20_account_credit_scope', 'd20_account_credit_source', 'd20_available_date_time',
+              'd20_available_amount', 'd20_available_currency', 'actual_account_credit',
+              'actual_cash_available')
+    require(all(row[field] == 'UNKNOWN' for field in fields), 'gap_actual_not_unknown:' + label)
 
 
 def _assemble(between_rows, calendar_rows, gap_rows, accounts, queues):
@@ -146,9 +168,9 @@ def _assemble(between_rows, calendar_rows, gap_rows, accounts, queues):
         require(date.fromisoformat(plan).isoweekday() == int(b['weekday']) and previous < plan < following,
                 'event_session_order:' + key[1])
         require(b['D20'] == g['d20_match'] == d20, 'event_source_match:' + key[1])
-        require((b['account_credit'], b['cash_available'], c['actual_payment'], c['cash_available'],
-                 g['actual_account_credit'], g['actual_cash_available']) == ('UNKNOWN',) * 6,
-                'event_actual_not_unknown:' + key[1])
+        require((b['issuer_day'], b['account_credit'], b['cash_available'], c['actual_payment'],
+                 c['cash_available']) == ('UNKNOWN',) * 5, 'event_actual_not_unknown:' + key[1])
+        _unknown_gap_actuals(g, key[1])
         require((c['event_type'], c['source_status'], c['source_usability'], c['calendar_class']) ==
                 ('dividends', 'cash_amount_and_payable_supported', 'CONDITIONAL', 'BETWEEN_SESSIONS'),
                 'event_source_status:' + key[1])
@@ -172,6 +194,7 @@ def _assemble(between_rows, calendar_rows, gap_rows, accounts, queues):
         gap_by_model[model] = row
     require(set(gap_by_model) == set(MODELS), 'missing_fe_gap')
     output = []
+    first_signature = None
     for model in MODELS:
         account, queue = accounts[model], queues[model]
         ledger = queue['ledger_state']
@@ -188,6 +211,21 @@ def _assemble(between_rows, calendar_rows, gap_rows, accounts, queues):
             q = qr[key]
             require(ar[key] == (q['scheduled_date'], _money(q['amount_usd'])), 'account_queue_mismatch:' + model)
         q, g, b = qr[FE], gap_by_model[model], between[FE]
+        _unknown_gap_actuals(g, model)
+        signature = _event_signature(q['source_signature'], model)
+        if first_signature is None:
+            first_signature = signature
+        else:
+            require(signature == first_signature, 'fe_signature_book_mismatch:' + model)
+        require((signature['security_id'], signature['origin'], signature['event_type'], signature['unit'],
+                 signature['scheduled_date'], signature['source_symbol'], signature['source_status'],
+                 signature['admission'], signature['basis_failure'], signature['cash_failure']) ==
+                (q['security_id'], q['origin'], calendar[FE]['event_type'], 'USD_PER_SHARE',
+                 q['scheduled_date'], calendar[FE]['symbol'], calendar[FE]['source_status'],
+                 'SOURCE_CONDITIONAL', False, False), 'fe_signature_mismatch:' + model)
+        require(_money(signature['per_share_usd']) == _money(signature['raw_cash_usd']) ==
+                _money(q['per_share_usd']) and _money(signature['raw_split_ratio']) == 1,
+                'fe_signature_rate_mismatch:' + model)
         for field in ('signal', 'symbol', 'event_type', 'source_status', 'source_usability',
                       'cash_per_share_usd', 'planned_date', 'calendar_class', 'previous_session', 'next_session'):
             require(g[field] == calendar[FE][field], 'fe_gap_event_mismatch:' + model + ':' + field)
