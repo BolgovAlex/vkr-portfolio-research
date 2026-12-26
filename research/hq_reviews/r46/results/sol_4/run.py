@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from contrasts import CONTRAST_FIELDS, compare, verify_controls
 from groups import G_FIELDS, summarize, usd_text
+from reference import REFERENCE, check
 from source import BASE, CASES, LEVELS, SCOPE, Stop, arrival, read_inputs, require
 from walk import walk
 
@@ -28,6 +29,7 @@ HASH_FIELDS = ('path', 'sha256', 'phase')
 INDEPENDENT_TABLES = ('fills.csv', 'levels.csv', 'orders.csv', 'groups.csv', 'contrasts.csv')
 ASSIGNMENT_STATUS = {
     'scope': SCOPE,
+    'mode': 'STRICT',
     'transition': 'STOP',
     'submission': 'STOP',
     's09_m2': 'STOP',
@@ -109,21 +111,19 @@ def calculate(orders, snapshots):
             rest = metrics['remaining_qty']
             filled = abs(signed) if signed is not None else None
             exact = metrics['status'] == 'OK'
-            costs = {field: usd_text(metrics[field]) for field in COSTS}
-            certified_costs = costs if exact else dict.fromkeys(COSTS, 'UNKNOWN')
+            certified_costs = {field: usd_text(metrics[field]) if exact else 'UNKNOWN' for field in COSTS}
             fills.append({**key, 'signed_qty': optional(signed) if exact else 'UNKNOWN',
                           'remaining_qty': optional(rest), **certified_costs, 'scope': SCOPE})
             levels.extend({**key, **s, 'signed_qty': optional(s['signed_qty']), 'scope': SCOPE} for s in metrics['slices'])
-            undefined = 'UNDEFINED' if exact else 'UNKNOWN'
             order_rows.append({
                 **key, 'trade_side': 'BUY' if order.change > 0 else 'SELL', 'requested_qty': abs(order.change),
                 'visible_filled_qty': optional(filled), 'remaining_qty': optional(rest), 'arrival_ms': arrival(case),
                 'mark_cents': order.mark_cents, 'limit_cents': order.limit_cents,
                 'midpoint_cents': optional(metrics['midpoint_cents']), 'best_cents': optional(metrics['best_cents']),
                 'top_qty': optional(metrics['top_qty']),
-                **{field: optional(metrics[field], undefined) if exact else 'UNKNOWN'
+                **{field: optional(metrics[field], 'UNDEFINED') if exact else 'UNKNOWN'
                    for field in ('last_price_cents', 'vwap_cents', 'slippage_bps', 'depth_bps')},
-                'fill_fraction': Fraction(filled, abs(order.change)) if exact else 'UNKNOWN',
+                'fill_fraction': Fraction(filled, abs(order.change)) if exact and filled is not None else 'UNKNOWN',
                 **certified_costs, 'status': metrics['status'], 'reason': metrics['reason'], 'scope': SCOPE,
             })
     require(len(fills) == 287 and len(levels) == 287 * len(LEVELS), 'unexpected independent output coverage')
@@ -148,18 +148,40 @@ def write_independent(root, out):
     return manifest
 
 
+def write_comparison(root, out):
+    result, manifest = check(root, out, INDEPENDENT_TABLES, LEVEL_FIELDS)
+    write_json(out, 'comparison.json', result)
+    digest = result['reference_sha256']
+    if digest is not None and manifest is not None:
+        write_hashes(out, manifest['input_sha256'], (REFERENCE, digest))
+    details = {'matched_levels': result.get('matched_levels'), 'matched_zero_levels': result.get('matched_zero_levels')}
+    if manifest is not None:
+        details['unknown_orders'] = manifest['unknown_orders']
+    if result['status'] != 'PASS':
+        details.update(first_key=result['first_key'], reason=result['reason'])
+    status(out, result['status'], result['status'], **details)
+    return 0 if result['status'] == 'PASS' else 2
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('repository', type=Path)
     parser.add_argument('out', type=Path)
+    phases = parser.add_mutually_exclusive_group()
+    phases.add_argument('--independent', action='store_true', help='зафиксировать только собственный результат')
+    phases.add_argument('--compare-only', action='store_true', help='сверить уже зафиксированный результат')
     args = parser.parse_args()
+    if args.compare_only:
+        if not args.out.is_dir():
+            parser.error('--compare-only requires an existing output directory')
+        return write_comparison(args.repository, args.out)
     args.out.mkdir(parents=True, exist_ok=False)
     try:
         write_independent(args.repository, args.out)
     except Stop as error:
         status(args.out, 'STOP', 'NOT_READ', first_key=error.key, reason=str(error))
         return 2
-    return 0
+    return 0 if args.independent else write_comparison(args.repository, args.out)
 
 
 if __name__ == '__main__':

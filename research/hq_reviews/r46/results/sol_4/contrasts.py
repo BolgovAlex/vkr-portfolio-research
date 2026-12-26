@@ -1,7 +1,7 @@
 """Сопоставление LAG и THIN с WALK на одинаковых заявках"""
 
 from groups import usd_text
-from source import LEVELS, MODELS, SCOPE, require
+from source import LEVELS, MODELS, SCOPE, Stop, require
 from walk import measure
 
 
@@ -58,10 +58,16 @@ def compare(reports):
     output = []
     for variant in ('LAG', 'THIN'):
         for model in MODELS:
-            pairs = [(r, table.get((variant, model, sid))) for (case, m, sid), r in sorted(table.items())
-                     if case == 'WALK' and m == model]
-            require(pairs and all(right is not None for _, right in pairs), 'incomplete paired scenario results',
-                    {'case': variant, 'model': model})
+            pairs = []
+            for (case, m, sid), baseline in sorted(table.items()):
+                if case != 'WALK' or m != model:
+                    continue
+                candidate = table.get((variant, model, sid))
+                if candidate is None:
+                    key = {'case': variant, 'model': model, 'security_id': sid}
+                    raise Stop('incomplete paired scenario results', key)
+                pairs.append((baseline, candidate))
+            require(pairs, 'missing WALK reference orders', {'case': variant, 'model': model})
             requested = sum(abs(left['change']) for left, _ in pairs)
             known = [(left, right) for left, right in pairs if left['metrics']['status'] == right['metrics']['status'] == 'OK']
             row = {'case': variant, 'baseline': 'WALK', 'model': model, 'scope': SCOPE, 'orders': len(pairs),
