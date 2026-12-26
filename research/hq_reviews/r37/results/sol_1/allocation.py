@@ -37,6 +37,9 @@ def _orders(packet, active_ids, raw_targets):
         )
         targets[sid] = row["rule_status"], row["target_shares"]
     require(targets.keys() == holdings.keys(), key, "цели не покрывают полный состав", "UNKNOWN")
+    # R22 выводит у M все ключи по алфавиту, у H и B сначала порядок матрицы
+    expected = sorted(holdings) if packet.model == "M" else list(active_ids) + sorted(holdings.keys() - set(active_ids))
+    require(list(targets) == expected, key, "порядок целей отличается от порядка доказательств")
 
     orders = []
     for sid, (status, qty) in targets.items():

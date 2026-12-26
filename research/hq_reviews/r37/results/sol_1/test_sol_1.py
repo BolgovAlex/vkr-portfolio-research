@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from research.hq_reviews.r20.results.sol_1.run import ContractError
 from research.hq_reviews.r26.results.astra.intake import Packet
-from research.hq_reviews.r29.results.sol_1.sources import TARGETS, rows, table
+from research.hq_reviews.r29.results.sol_1.sources import Refusal, TARGETS, rows, table
 from research.hq_reviews.r35.results.sol_1 import feasibility as f
 from research.hq_reviews.r35.results.sol_1.test_sol_1 import january_report, make_input
 from research.hq_reviews.r37.results.sol_1 import allocation as a, run
@@ -65,6 +65,7 @@ class AllocationTests(unittest.TestCase):
         outside = dict(original[0], security_id="TEST.OUTSIDE")
         cases = (
             ("missing", original[1:], "UNKNOWN"),
+            ("reordered_and_repinned", [original[1], original[0], original[2]], "STOP"),
             ("duplicate", [*original, original[0]], "STOP"),
             ("outside", [*original, outside], "STOP"),
             ("wrong_hold", [dict(original[0], rule_status="HOLD"), *original[1:]], "STOP"),
@@ -80,11 +81,23 @@ class AllocationTests(unittest.TestCase):
                                    lock_sha256=report["packet_lock_sha256"], targets_sha256=pin)
                 self.assertEqual((result["status"], result["step"], result["submission"]), (status, "targets", "STOP"))
                 self.assertNotIn("rows", result)
-        reordered = table([original[1], original[0], original[2]], TARGETS)
-        pin = run.digest(reordered)
-        result = a.analyze(slot, bound, dict(report, targets=reordered, targets_sha256=pin),
-                           lock_sha256=report["packet_lock_sha256"], targets_sha256=pin)
-        self.assertEqual([row["security_id"] for row in result["rows"]], ["TEST.B", "TEST.A", "TEST.EXIT"])
+
+    def test_exit_order_differs_between_markowitz_and_kelly(self):
+        _, bound = make_input("400")
+        raw = january_report(bound)["targets"]
+        for model in ("H", "B", "M"):
+            def adapt(data):
+                return data.replace(b"TEST.EXIT", b"TEST.0").replace(b"H,", model.encode() + b",")
+            packet = replace(bound.packet, model=model, files={k: adapt(v) for k, v in bound.packet.files.items()})
+            goals = rows(adapt(raw), TARGETS)
+            by_id = sorted(goals, key=lambda row: row["security_id"])
+            good, bad = (by_id, goals) if model == "M" else (goals, by_id)
+            active = ["TEST.A", "TEST.B"]
+            with self.subTest(model=model):
+                result = a.calculate(packet, active, table(good, TARGETS))
+                self.assertEqual([r["security_id"] for r in result["rows"]], [r["security_id"] for r in good])
+                with self.assertRaisesRegex(Refusal, "порядок целей"):
+                    a.calculate(packet, active, table(bad, TARGETS))
 
     def test_existing_short_position_stops_conversion(self):
         _, bound = make_input("400")
