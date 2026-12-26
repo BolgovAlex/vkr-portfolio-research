@@ -43,8 +43,13 @@ class Locked:
 
     def read(self, rel):
         require(rel in PINS, "path is not an allowed input", key={"path": str(rel)})
-        path = (self.root / rel).resolve()
+        path = self.root / rel
         require(path.is_relative_to(self.root), "input path escapes root", key={"path": rel})
+        try:
+            resolved = path.resolve()
+        except (OSError, RuntimeError) as error:
+            raise Stop("input path resolution failed", key={"path": rel}) from error
+        require(resolved == path, "input path follows symlink", key={"path": rel})
         try:
             raw = path.read_bytes()
         except OSError as error:

@@ -1,16 +1,16 @@
 {
   "run_id": "r36_terra_a_aggregate_vs_individual_thresholds",
-  "status": "code_pass_sources_unknown_independent_review_pending",
+  "status": "code_pass_sources_unknown_independent_rereview_pending",
   "question_id": "R36 Terra A",
   "reason_for_run": "Compare minimum first-share counters and individual violations under a book-level signal-relative loss cap",
   "stage": "development",
   "protocol_id": "a7e8f7f973cb6b942517de819de245c2ceeaf2b3:research/hq_reviews/r36/results/terra_a/PROTOCOL.md",
   "code_version_or_hash": {
     "research/hq_reviews/r36/results/terra_a/aggregate.py": "1d584ad05510d35c36e85e12d2b58b8515e143cfe9a6de26cfaa0ee82b45d40c",
-    "research/hq_reviews/r36/results/terra_a/loader.py": "4ce0a44b6e78a477d5969a6ebae258db6387219f0f8174d060673d66ceaeaffb",
+    "research/hq_reviews/r36/results/terra_a/loader.py": "c891e27ef034827d735f65f206b11486c590f8c21eefe178b2d45fa1f161e18e",
     "research/hq_reviews/r36/results/terra_a/run.py": "2fcc7a5dced072a6bf4b18e6fdb41b2c14feff2b9f233363e2aed2e343ce535c",
     "research/hq_reviews/r36/results/terra_a/test_aggregate.py": "6b01e552d76bcc5bccf30290dda3f23021a532697e8c1c4d67a0e7e5d0b6f45b",
-    "research/hq_reviews/r36/results/terra_a/test_loader.py": "15da2c2198c4bde4a6461282ee7d6e130aa9c248dc6aa6aedad4190315fea8c7",
+    "research/hq_reviews/r36/results/terra_a/test_loader.py": "2b0c79fcd4ee8ec7447210a2bfebaf50be62ac037998e8c06f516a9f09164326",
     "research/hq_reviews/r36/results/terra_a/test_run.py": "1505c2e001d6ae1d439c3b8734d5095bb7f208eff4b6023a58199e9b1839cb58"
   },
   "input_hashes": {
@@ -63,14 +63,22 @@
     "FE unproved off-session payment remains STOP",
     "actual first price, depth, execution and slippage UNKNOWN",
     "R34 prior exposure to later prices and historical sequence violation remain",
-    "initial isolated synthetic test import failed, corrected and retested"
+    "initial isolated synthetic test import failed, corrected and retested",
+    "initial independent review found symlink target read before SHA check; fixed and regression-tested"
   ],
   "review": {
-    "reviewer": null,
-    "checks": [],
-    "evidence": [],
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "initial candidate 52f01a717bbdd7acde3d691b0eedf0952a8622d1 independently checked",
+      "11 positions, 9 comparisons and 132 vector rows verified",
+      "symlink target read detected before input hash check and corrected"
+    ],
+    "evidence": [
+      "research/hq_reviews/r36/results/terra_a/REVIEW.md",
+      "17 tests and six byte-identical outputs after correction"
+    ],
     "unresolved": [
-      "independent review pending"
+      "corrected candidate awaiting independent re-review"
     ]
   },
   "student_decision": null,

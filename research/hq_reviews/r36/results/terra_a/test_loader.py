@@ -60,6 +60,36 @@ class LoaderTests(unittest.TestCase):
             with self.assertRaises(loader.Stop):
                 locked.read("../other.csv")
 
+    def test_symlink_is_rejected_before_target_is_read(self):
+        for component in ("file", "directory"):
+            with self.subTest(component=component), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp).resolve()
+                link = root / loader.LIMITS
+                if component == "file":
+                    link.parent.mkdir(parents=True)
+                    canary = root / "canary.txt"
+                    canary.write_bytes(b"not an authorized input")
+                    link.symlink_to(canary)
+                else:
+                    target = root / "other"
+                    canary = target / "hq_reviews/r35/inputs/limits.csv"
+                    canary.parent.mkdir(parents=True)
+                    canary.write_bytes(b"not an authorized input")
+                    (root / "research").symlink_to(target, target_is_directory=True)
+                original = Path.read_bytes
+                seen = []
+
+                def audited(path):
+                    seen.append(path)
+                    return original(path)
+
+                with patch.object(Path, "read_bytes", audited):
+                    with self.assertRaises(loader.Stop) as caught:
+                        loader.Locked(root).read(loader.LIMITS)
+                self.assertEqual((caught.exception.reason, caught.exception.key["path"]),
+                                 ("input path follows symlink", loader.LIMITS))
+                self.assertEqual(seen, [])
+
     def test_join_rejects_mismatch_duplicate_or_changed_status(self):
         _, r35, _ = loader.read_inputs(ROOT)
         limits, depth = synthetic(r35)
