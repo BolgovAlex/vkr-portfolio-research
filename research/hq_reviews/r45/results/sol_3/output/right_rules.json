@@ -1,0 +1,62 @@
+{
+  "current_policy": "STRICT",
+  "current_transition": "STOP",
+  "deadline_gate": "STRICT_SCHEDULE_ONLY_R45_NO_TRADING_OR_POSTING",
+  "free_cash_delta_before_usd": "0",
+  "incoming_evidence": {
+    "CLOSED_KEY": "STOP_NO_SECOND_MOVEMENT",
+    "NEW_ORIGIN_IN_APPROVED_SCOPE": "CHECK_CENSUS_AND_ACCOUNT_ENTITLEMENT_BEFORE_NEW_RIGHT",
+    "OPEN_KEY": "MATCH_EVIDENCE_TO_EXISTING_RIGHT_WITHOUT_CREATING_ANOTHER",
+    "UNRESOLVED_IDENTITY_OR_ORIGIN": "UNKNOWN_STOP"
+  },
+  "paid_or_duplicate_key": "STOP_NO_SECOND_MOVEMENT",
+  "post_trade_and_retry_rules": "PROPOSAL_ONLY_SEPARATE_APPROVAL_REQUIRED",
+  "right_key": [
+    "model",
+    "security_id",
+    "origin"
+  ],
+  "rules": {
+    "NON_TRADING_DAY": {
+      "before_trade": {
+        "AT_BOUNDARY": "STOP_NO_PAY_SESSION",
+        "FUTURE": "PRESERVE_OPEN",
+        "OVERDUE": "STOP_OPEN_OVERDUE"
+      },
+      "blocks_transition": {
+        "AT_BOUNDARY": "YES",
+        "FUTURE": "NO",
+        "OVERDUE": "YES"
+      },
+      "proposed_after_trade": "KEEP_OPEN_OR_CLOSE_UNDER_SEPARATELY_APPROVED_TIMING",
+      "proposed_cash_after": "KEEP_ZERO_OR_APPLY_ONLY_UNDER_APPROVED_TIMING_AND_AVAILABILITY",
+      "proposed_retry_condition": "OPEN_AND_VERIFIED_ACCOUNT_EVIDENCE_OR_APPROVED_ALTERNATIVE"
+    },
+    "TRADING_DAY": {
+      "before_trade": {
+        "AT_BOUNDARY": "PRESERVE_OPEN",
+        "FUTURE": "PRESERVE_OPEN",
+        "OVERDUE": "STOP_OPEN_OVERDUE"
+      },
+      "blocks_transition": {
+        "AT_BOUNDARY": "NO",
+        "FUTURE": "NO",
+        "OVERDUE": "YES"
+      },
+      "proposed_after_trade": "CLOSE_ONCE_IF_SESSION_REACHED_AND_ACCOUNT_CREDIT_CONFIRMED",
+      "proposed_cash_after": "ADMIT_ONLY_WITH_ACCOUNT_AVAILABILITY_AND_APPROVED_PHASE",
+      "proposed_retry_condition": "OPEN_AND_NEW_CREDIT_OR_AVAILABILITY_EVIDENCE"
+    },
+    "UNPROVEN_DUE": {
+      "before_trade": {
+        "UNKNOWN": "PRESERVE_OPEN_STOP_PENDING_DUE_EVIDENCE"
+      },
+      "blocks_transition": {
+        "UNKNOWN": "UNKNOWN"
+      },
+      "proposed_after_trade": "PRESERVE_OPEN_NO_POSTING_UNTIL_DUE_EVIDENCE",
+      "proposed_cash_after": "ZERO_WHILE_DUE_AND_AVAILABILITY_UNCONFIRMED",
+      "proposed_retry_condition": "OPEN_AND_VERIFIED_DUE_DATE_AND_CALENDAR"
+    }
+  }
+}
