@@ -140,7 +140,7 @@ def _outputs(call, directory, result, log):
     if not all(payload.values()):
         raise batch.Refusal("incomplete_payload", "UNKNOWN")
     receipt = dict(job=dict(call.job), status="PASS", scope=log.state["scope"],
-                   files_sha256=batch._hashes({key: payload[key] for key in batch.PROOFS[model]}))
+                   files_sha256=batch._hashes({key: payload[key] for key in sorted(batch.PROOFS[model])}))
     return batch.Book(call.slot, call.bound, receipt, payload, read("targets.csv"))
 
 

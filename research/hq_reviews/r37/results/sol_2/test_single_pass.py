@@ -65,7 +65,7 @@ class SinglePassTests(unittest.TestCase):
                 self.assertIn(f"{folder}/trace.txt", row["files_sha256"])
             if row["phase"] == "RECEIVED":
                 self.assertEqual(set(row["payload_sha256"]), batch.PAYLOAD[model])
-                self.assertEqual(set(row["receipt"]["files_sha256"]), batch.PROOFS[model])
+                self.assertEqual(list(row["receipt"]["files_sha256"]), sorted(batch.PROOFS[model]))
                 self.assertNotIn("targets.csv", row["payload_sha256"])
 
     def test_last_book_refusal_keeps_verified_prefix_without_cash_diagnostic(self):
