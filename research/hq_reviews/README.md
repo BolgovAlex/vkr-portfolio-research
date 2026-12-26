@@ -1,0 +1,119 @@
+# Исследования США по циклам
+
+[Текущая задача и условия продолжения](../../ROADMAP.md#ближайший-цикл)
+
+[Дорожная карта](../../ROADMAP.md)
+
+Здесь собраны принятые работы. Открывай задание, чтобы проверить исходный вопрос, и итог, чтобы увидеть результат, данные и ограничения. Отчет об общем расчете часто лежит в папке следующего цикла. Папка r33 в архиве рукописи относится к выпуску текста, а R33 ниже - к исследовательскому циклу
+
+## Задания и приемка
+
+| Цикл | Вопрос | Проверка |
+| --- | --- | --- |
+| [R41](r41/HQ_REVIEW_R41.md) | Когда дополнительная потеря меняет знак преимущества | [Пороги, сокращение покупок и выплата FE](r42/README.md) |
+| [R40](r40/HQ_REVIEW_R40.md) | Как разделить эффект прогноза и портфеля | [Две оценки, резерв и глубина](r41/README.md) |
+| [R39](r39/HQ_REVIEW_R39.md) | Какие количества можно подтвердить на 28 февраля | [Протокол](r39/PROTOCOL.md), [59 целей](r39/DECISION.md), [ограничения исполнения](r40/README.md) |
+| [R38](r38/HQ_REVIEW_R38.md) | Насколько итог зависит от оценки прав и глубины | [Порядок трех книг на 28 февраля](r39/README.md) |
+| [R37](r37/HQ_REVIEW_R37.md) | Где проходят границы при выходе из позиций | [Денежные права и глубина](r38/README.md) |
+| [R36](r36/HQ_REVIEW_R36.md) | Как меняется результат для пакета целиком | [Округление, цена выхода и даты выплат](r37/README.md) |
+| [R35](r35/HQ_REVIEW_R35.md) | Как количество связано с резервом и выплатой | [Лоты и касса](r36/README.md) |
+| [R34](r34/HQ_REVIEW_R34.md) | Что нужно для третьего решения | [Выбытия и остановка по FE](r35/README.md) |
+| [R33](r33/HQ_REVIEW_R33.md) | С каким счетом три стратегии пришли к 28 февраля | [Состояния без новых сделок](r34/README.md) |
+| [R32](r32/HQ_REVIEW_R32.md) | Как передать решение и известные события между модулями | [Шесть шагов передачи](r33/README.md) |
+| [R31](r31/HQ_REVIEW_R31.md) | Как собственный счет меняет покупки | [Решения и спорные события](r32/README.md) |
+| [R30](r30/HQ_REVIEW_R30.md) | Как провести счет до следующей сессии | [Состояния счета и очереди](r31/README.md) |
+| [R29](r29/HQ_REVIEW_R29.md) | Как подготовить календарный опыт | [Проект условий](r29/ANNUAL_DRAFT.md), [нулевая поправка](r30/README.md) |
+| [R28](r28/HQ_REVIEW_R28.md) | Как передать непустой счет | [Спорные события](r29/README.md) |
+| [R27](r27/HQ_REVIEW_R27.md) | Что мешает сборке годового опыта | [Цели и причины остановки](r28/README.md) |
+| [R26](r26/HQ_REVIEW_R26.md) | Как связать месяцы | [Входы](r26/PLAN.md), [модули](r27/README.md), [проверки денег](r27/inputs/cash_checks.csv) |
+| [R25](r25/HQ_REVIEW_R25.md) | Достаточно ли данных для годового расчета | [Окно](r25/INPUT_PLAN.md), [короткий опыт](r25/SHORT.md), [покрытие](r26/README.md) |
+| [R24](r24/HQ_REVIEW_R24.md) | Как влияет общая глубина | [План](r24/PLAN.md), [интервалы доходностей](r25/README.md) |
+| [R23](r23/HQ_REVIEW_R23.md) | Что показывает стакан Nasdaq | [Протокол](r23/PLAN.md), [одна сессия](r24/README.md) |
+| [R22](r22/HQ_REVIEW_R22.md) | Можно ли подтвердить количество без готовой разметки | [План](r22/PLAN.md), [контроль лотов](r23/README.md) |
+| [R21](r21/HQ_REVIEW_R21.md) | Что известно к январскому сигналу | [Проверка без будущих цен](r22/README.md) |
+| [R20](r20/HQ_REVIEW_R20.md) | Как состыковать пять модулей | [Архив и проверка Python](r21/README.md) |
+| [R19](r19/HQ_REVIEW_R19.md) | Что нужно для завершения США | [Критерии](r19/README.md), [решение штаба](r20/README.md) |
+| [R18](r18/HQ_REVIEW_R18.md) | Сохраняются ли лимиты между решениями | [Дневные оценки](r18_close/README.md) |
+| [R17](r17/HQ_REVIEW_R17.md) | Как исполнение и переоценка меняют доли | [Переходы по пакетам](r18/README.md) |
+| [R16](r16/HQ_REVIEW_R16.md) | Что меняет способ учета лотов | [Проверки пяти работ](r17/README.md) |
+| [R15](r15/HQ_REVIEW_R15.md) | Воспроизводится ли исходный расчет | [Проверки и остановка](r16/CHECKS.md) |
+
+## Материалы ранних опытов
+
+Эти работы относятся к разным календарям и правилам исполнения. Для цитирования используй исходный отчет и указанную в нем версию расчета
+
+### Данные, прогнозы и проверка переноса
+
+**Даты и состав**
+
+- [Ревью плана от 26 ноября](../algorithm_hypotheses/roadmap_review_2026-11-26.md), [Входы 2019](../mop_dynamic_policy/transfer_wide_admission_2019/README.md), [Закрытие двух цен](../mop_dynamic_policy/transfer_sep27_2019/README.md)
+- [Совместный вход](../mop_dynamic_policy/transfer_joint_inputs_2019/README.md), [Счета удержания](../mop_dynamic_policy/transfer_locked_child_2019/README.md), [Объемы продаж](../mop_dynamic_policy/transfer_exit_evidence_2019/README.md)
+- [Условные цены продаж](../mop_dynamic_policy/transfer_exit_quote_sensitivity_2019/README.md), [Датированные признаки](../mop_dynamic_policy/transfer_feature_identity_2019/README.md), [Пилот Келли](../mop_dynamic_policy/joint_rank_pilot/README.md)
+- [Данные 2021](../mop_dynamic_policy/transfer_inputs_2021/README.md)
+
+**Проверки ML и рангов**
+
+- [Замена только прогноза](../mop_dynamic_policy/reachable_guard_forecast_pair/README.md), [Контроль весов](../mop_dynamic_policy/reachable_guard_allocation_control/README.md), [Усреднение прогнозов](../mop_dynamic_policy/reachable_guard_forecast_blend/README.md)
+- [Годовой стресс и префикс](../mop_dynamic_policy/reachable_guard_blend_sell_failure/README.md), [Граница по весам](../mop_dynamic_policy/market_weight_sensitivity/README.md), [Перенос 2019](../mop_dynamic_policy/reachable_guard_forecast_2019/README.md)
+- [Контроль весов 2019](../mop_dynamic_policy/reachable_guard_blend_equal_control_2019/README.md), [Сравнение четырех комбинаций](../mop_dynamic_policy/reachable_guard_forecast_weight_interaction/README.md), [Четыре комбинации 2019](../mop_dynamic_policy/reachable_guard_forecast_weight_interaction_2019/README.md)
+- [Чувствительность к одному месяцу](../mop_dynamic_policy/forecast_weight_month_sensitivity/README.md), [Причинная калибровка q05](../mop_dynamic_policy/quantile_calibration/README.md), [Ранги](../mop_dynamic_policy/monthly_rank_tape/README.md)
+
+**Месячный счет и лимиты**
+
+- [Оценка лимита объема](../mop_dynamic_policy/auction_lag_capacity_2021/README.md), [Денежный эффект участия](../mop_dynamic_policy/auction_lag_policy_2021/README.md), [Порядок отсечек](../mop_dynamic_policy/auction_cap_order_2021/README.md)
+- [Проверка масштаба](../mop_dynamic_policy/auction_capacity_scale_2021/README.md), [Чувствительность цены исполнения](../mop_dynamic_policy/close_fill_price_sensitivity_2021/README.md), [Ценовая поправка за год](../mop_dynamic_policy/annual_fill_cost_projection_2021/README.md)
+- [Проверка весов](../mop_dynamic_policy/annual_replay/mixture_sensitivity/README.md), [Денежный счет](../mop_dynamic_policy/nominal_backtest/README.md), [Издержки 3/13/33 б.п.](../mop_dynamic_policy/nominal_backtest/cost_sensitivity/README.md)
+- [Аукционный объем](../mop_dynamic_policy/nominal_backtest/cross_capacity/README.md), [Годовые сценарии](../mop_dynamic_policy/annual_replay/README.md), [Стресс отказов](../mop_dynamic_policy/annual_replay/execution_stress/README.md)
+- [Границы связи](../mop_dynamic_policy/annual_replay/dependence_bounds/README.md)
+
+**Исполнение на окне 2021**
+
+- [Расчет и команда повтора](../mop_dynamic_policy/sequential_fill_2021/README.md), [Таблица](../mop_dynamic_policy/sequential_fill_2021/metrics.csv), [Сверка с архивом](../mop_dynamic_policy/sequential_fill_2021/validation.json)
+- [Каркас последовательного пересчета](../mop_dynamic_policy/transfer_partial_2021/README.md), [Локальная сверка](../../SETUP.md#локальный-запуск-на-windows-через-wsl)
+
+### Исполнение, лоты и расчетная касса
+
+**Протоколы и денежные контроли**
+
+- [Порядок опытов](../algorithm_hypotheses/portfolio_policy.md#очередность-развития), [P19a](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/README.md), [P22](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_replay/README.md)
+- [P23](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/exact_transfer/README.md), [P27](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/marked_budget_frontier/README.md), [P30](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/common_fill_robustness/README.md)
+- [P31a](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/supported_cash_hold/README.md), [P34](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/limit_conditioned_execution/README.md), [P35](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/held_price_sensitivity/README.md)
+- [P36](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/short_horizon_replay/README.md), [Разложение P37](../algorithm_growth/conditional_execution/holding_allocation_adaptive_replay/realized_purchase_attribution/README.md)
+
+**Первые опыты с лотами**
+
+- [Постановка и критерии перехода](../algorithm_hypotheses/portfolio_policy.md#что-проверяем-первым), [Результат и независимый повтор](../algorithm_growth/conditional_execution/portfolio_policy_pilot/README.md), [Диагностика удержания](../algorithm_growth/conditional_execution/valuation_only_signal/README.md)
+- [Проверка правила](../algorithm_growth/conditional_execution/purchase_scale_comparison/README.md), [Расчет распределения лотов](../algorithm_growth/conditional_execution/holding_allocation_comparison/README.md), [Повтор на втором сигнале](../algorithm_growth/conditional_execution/holding_allocation_transfer/README.md)
+- [Сравнение с ограничением роста](../algorithm_growth/conditional_execution/holding_allocation_growth_floor/README.md), [Уточнение границ](../algorithm_growth/conditional_execution/holding_allocation_growth_precision/README.md), [Денежный тест](../algorithm_growth/conditional_execution/holding_allocation_cash_prefix/README.md)
+
+**Выручка, бюджет и перенос**
+
+- [Набор лотов](../algorithm_growth/conditional_execution/holding_allocation_lot_budget/README.md), [Продажа и расчет](../algorithm_growth/conditional_execution/holding_allocation_sale_settlement/README.md), [Повтор использования выручки](../algorithm_growth/conditional_execution/holding_allocation_sale_reuse/README.md)
+- [Чувствительность к общим пропускам](../algorithm_growth/conditional_execution/holding_allocation_fill_stress/README.md), [Разложение при равных вложениях](../algorithm_growth/conditional_execution/holding_allocation_matched_fills/README.md), [Исполнение набора](../algorithm_growth/conditional_execution/holding_allocation_budget_execution/README.md)
+- [Мартовский групповой опыт](../algorithm_growth/conditional_execution/holding_allocation_group_budget/README.md), [Декабрьский перенос](../algorithm_growth/conditional_execution/holding_allocation_group_budget_transfer/README.md), [Июньский перенос](../algorithm_growth/conditional_execution/holding_allocation_group_budget_jun2020/README.md)
+
+**Повторные решения**
+
+- [Целочисленная допустимость](../algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_feasibility/README.md), [Выбор и условный повтор P5](../algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_trial/README.md), [Одно исполнение](../algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_execution/README.md)
+- [Две заявки по своим состояниям](../algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_second/README.md), [Граница расхождения цен](../algorithm_growth/conditional_execution/holding_allocation_group_budget_cash_price_sensitivity/README.md)
+
+### Риск и выпуск
+
+**Модельные границы риска**
+
+- [Перенос границ на другие календари](../algorithm_growth/annual_joint_caps/transfer/README.md), [Базовый опыт](../algorithm_growth/annual_joint_caps/information_series/RESULTS.md), [Зафиксированном плане этапов](https://github.com/BolgovAlex/vkr-portfolio-research/blob/ff2dec8e862c32131213e77886a7602af9f72871/ROADMAP.md#критический-путь-и-пределы-работ)
+
+**Годовые контроли**
+
+- [16 годовых счетов и 46 окон](../algorithm_growth/round6/README.md), [М05. Многошаговый расчет и серийность ограничений](../algorithm_growth/dynamic_execution_risk/README.md), [М05. Теорема о повторных заявках и бюджете серий отказов](../algorithm_growth/retry_risk_bound/README.md)
+- [М05. Номинальный контрпример и взаимодействие последовательных отказов](../algorithm_growth/nominal_retry_audit/README.md), [М05. Общие годовые цены и отказы, допустимый потолок у Келли и Марковица](../algorithm_growth/annual_joint_caps/README.md)
+
+**Резерв и показ**
+
+- [Допуск 0 из 48](../completion/m06_reserved_release_review/README.md), [Первичные статусы NYSE](../completion/m06_october_admin/README.md), [М07. Разработочное сравнение](../completion/m07_development/README.md)
+- [S01. Первичные цены, статусы и права в резерве](../completion/s01_reserved_recovery/README.md), [Сделки закрытия NYSE и проводка](../completion/s01_close_trade_probe/README.md), [Отдельное сравнение 5-летней цели на SPY](../algorithm_growth/goal_yearly_replay/README.md)
+- [М08. Глубина недобора и цена срыва цели](../algorithm_growth/goal_exit_shortfall/README.md)
+
+[Прежний текст дорожной карты с описаниями опытов](https://github.com/BolgovAlex/vkr-portfolio-research/blob/263f830b318ed8c0155169284b3bd0b0b9a09baf/ROADMAP.md)
+
+[Журнал проверок и ограничений](../journal.jsonl)
