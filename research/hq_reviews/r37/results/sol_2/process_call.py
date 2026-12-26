@@ -45,7 +45,8 @@ def observe_runtime():
     from scipy import __version__ as scipy_version
     from scipy.optimize import _slsqplib
 
-    executable = Path(sys.executable).resolve()
+    # Сохраняем путь внутри venv для дочернего процесса, хеш берется по байтам интерпретатора
+    executable = Path(sys.executable).absolute()
     binaries = {"python": executable, "numpy": Path(_multiarray_umath.__file__), "scipy": Path(_slsqplib.__file__)}
     snapshot = dict(python=platform.python_version(), os=platform.mac_ver()[0], arch=platform.machine(),
                     implementation=platform.python_implementation(), numpy=numpy_version, scipy=scipy_version,
