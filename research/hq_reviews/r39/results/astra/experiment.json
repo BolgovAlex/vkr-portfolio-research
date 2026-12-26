@@ -1,0 +1,113 @@
+{
+  "run_id": "R39-US-Astra-01",
+  "status": "PASS_FORECAST_COMPARISON_ONLY",
+  "question_id": "R39/Astra",
+  "reason_for_run": "Как различаются средние логарифмы полного множителя H и B при одинаковых долях и одинаковом составе",
+  "stage": "development",
+  "protocol_id": "85a8747410d9a7f5264cbedb0148ceadd4f945c4",
+  "code_version_or_hash": "84a623f33f71b987062d009ebe513246c9df1022",
+  "input_hashes": {
+    "inputs.json": "712628ddd6c6edf77664c7942efc8bdf39888ed8aec251372e9031684d19caa1"
+  },
+  "data_period": [
+    "2020-02-28",
+    "2020-02-28"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "33f06841a1f58e664e2125ec1ac8683687558125",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.2",
+    "libraries": "stdlib",
+    "scope": "US_DEVELOPMENT",
+    "models": [
+      "H",
+      "B"
+    ],
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "scenario_weight": "1/60",
+    "starting_cash": 1,
+    "cash_multiplier": 1,
+    "requested_weight": "1/20",
+    "fee": "3/10000",
+    "issue_cap": "1/10",
+    "stock_cap": "4/5",
+    "log_precision": 60,
+    "omit_one": "CASH_WITHOUT_REDISTRIBUTION",
+    "primary_runs": 1,
+    "fit_runs": 0,
+    "optimizer_runs": 0,
+    "trading_runs": 0,
+    "risk_runs": 0,
+    "command": "python3.13 -I -B research/hq_reviews/r39/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-26",
+  "ended_at": "2026-12-26",
+  "outputs": [
+    "output/comparison.csv",
+    "output/leave_one_out.csv",
+    "output/matrices.csv",
+    "output/result.json",
+    "output/scenarios.csv",
+    "output/summary.csv",
+    "output/universe.csv"
+  ],
+  "metrics": {
+    "actual_credit": "UNKNOWN",
+    "annual_paths": 0,
+    "authorization": "NOT_GRANTED",
+    "b_minus_h_bp": {
+      "once": "25.930395357851705890300898",
+      "separate": "25.930395357851707398726582"
+    },
+    "cash_available": "UNKNOWN",
+    "depth": "UNKNOWN",
+    "fe_progression": "STOP",
+    "ml_benefit": "UNKNOWN",
+    "new_decisions": 0,
+    "new_trades": 0,
+    "observed_execution": "UNKNOWN",
+    "rows": {
+      "comparison": 2,
+      "leave_one_out": 32,
+      "matrices": 4,
+      "scenarios": 240,
+      "summary": 4,
+      "universe": 16
+    },
+    "searches": 0,
+    "signal": "2020-02-28",
+    "status": "PASS",
+    "submission": "STOP"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "verification_code": "e8692a29ccca997ed86b85094e86bbbed576e4f3",
+    "checks": [
+      "Проверка описи и восстановления четырех матриц",
+      "8 тестов, включая масштаб, горизонт, перестановки и несовпадение состава",
+      "Отдельный расчет 240 множителей и 32 исключений через fsum и log1p",
+      "Ограничения после комиссии"
+    ],
+    "evidence": [
+      "test_compare.py",
+      "check_output.py",
+      "output/matrices.csv",
+      "output/comparison.csv",
+      "output/leave_one_out.csv"
+    ],
+    "unresolved": [
+      "Фактическая польза ML UNKNOWN",
+      "Переход по FE STOP",
+      "Исполнения, глубина и доступность денег UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
