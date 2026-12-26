@@ -12,3 +12,4 @@ for name in cash.csv jobs.csv depth.csv rights.csv; do
     cmp "$p/inputs/$name" "$work/$name"
 done
 echo "MATCH 4 integration files"
+"$py" -I -B "$p/prepare_short.py"
