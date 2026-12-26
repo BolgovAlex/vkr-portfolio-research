@@ -90,7 +90,8 @@ def check():
                 for step in (0, 1, 5, 10, 25, 50, 100):
                     row = depth[m, rate, str(d), str(step)]
                     loss = excess * step * net
-                    require(int(row["beyond"]) == excess and int(row["loss_micro"]) == loss
+                    require(int(row["beyond"]) == excess and int(row["extra_loss_micro"]) == loss
+                            and int(row["loss_micro"]) == nominal - pending + loss
                             and int(row["proceeds_micro"]) == pending - loss, k, "depth", d, step)
         for pair in ("B-H", "H-M", "B-M"):
             i, j = pair.split("-")
