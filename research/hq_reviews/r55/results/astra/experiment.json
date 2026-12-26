@@ -1,0 +1,46 @@
+{
+  "role": "astra",
+  "cycle": "R55",
+  "scope": "PREFIX_R25_R33",
+  "market": "US",
+  "artifact_date_msk": "2026-12-27",
+  "question": "Сохраняются ли финансирование и средние логарифмические разности на прежних лотах при смене тарифа",
+  "start": "2019-12-31",
+  "end": "2020-02-28",
+  "assignment": "67b2c1b47552c8530e46032b867a209c2a574e22",
+  "plan_commit": "44cc08e9140d83fad39f48930a7939db1be52ba3",
+  "code_commit": "40e517a7a6544060437c25530cdafc2a54de284b",
+  "python": "CPython 3.13.2",
+  "dependencies": "stdlib",
+  "seed": null,
+  "protocol": "METHOD.md",
+  "input_manifest": "inputs.json",
+  "output_manifest": "output/sha256.txt",
+  "command": "python3.13 -I -B \"$a/run.py\" \"$PWD\" \"$work/out\"",
+  "outcome": "output/summary.json",
+  "input_checks": "PASS",
+  "checks": {
+    "author_tests_passed": [
+      "test_continuous_extrema",
+      "test_four_missing_months",
+      "test_growth_logs_and_contributions",
+      "test_hashes_scopes_and_stop",
+      "test_inclusive_funding_and_preparation",
+      "test_levels_and_cash_without_fee_shift",
+      "test_mutated_input_is_rejected",
+      "test_strict_separation",
+      "test_thresholds_and_months"
+    ],
+    "rows": {
+      "growth": 18,
+      "extrema": 18,
+      "thresholds": 54,
+      "missing": 9
+    },
+    "byte_replay": "PASS",
+    "svg_preview": "PASS",
+    "output_files": 14
+  },
+  "status": "AUTHOR_TESTS_PASS",
+  "hq_review": "PENDING"
+}
