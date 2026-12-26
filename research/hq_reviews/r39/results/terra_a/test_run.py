@@ -72,6 +72,26 @@ class RunTests(unittest.TestCase):
         self.assertEqual(opened, [source.POSITIONS, source.R38])
         self.assertEqual(result, saved)
 
+    def test_complete_package_with_double_buy_quantities(self):
+        root = Path(__file__).resolve().parents[5]
+        trial = source.csv_rows(source.Locked(root).read(source.TRIAL), source.TRIAL_FIELDS)
+        changed = copy.deepcopy(trial)
+        for row in changed:
+            if int(row['cash_limited_signed']) > 0:
+                row['cash_limited_signed'] = '2'
+        result = {(row['model'], row['side']): row for row in run.evaluate(root, changed)}
+        expected = {
+            'H': ('27755.02', '27198.54', '27199.77', '27199.78'),
+            'B': ('17657.02', '17303.74', '17303.76', '17303.79'),
+            'M': ('27187.25', '26642.35', '26643.40', '26643.41'),
+        }
+        for model, bounds in expected.items():
+            row = result[(model, 'ALL')]
+            self.assertEqual(row['status'], 'OK')
+            self.assertEqual(tuple(row[k] for k in ('turnover_usd', 'minimum_usd', 'max_failure_usd', 'guarantee_usd')), bounds)
+            self.assertEqual(row['ambiguity_status'], 'FOUND')
+            self.assertEqual(row['actual_depth'], 'UNKNOWN')
+
     def test_empty_groups_and_bad_packages(self):
         rows = copy.deepcopy(self.rows)
         for row in rows:
@@ -86,7 +106,7 @@ class RunTests(unittest.TestCase):
             self.calculate(rows[:-1])
 
     def test_unknown_does_not_assert_bounds(self):
-        with patch.object(depth, 'MAX_HALF_STATES', 0):
+        with patch.object(depth, 'MAX_HALF_STATES', 0), patch.object(depth, 'MAX_COMPLEMENT_NODES', 0):
             summaries, _, witnesses, _ = self.calculate(self.rows)
         self.assertTrue(all(row['status'] == 'UNKNOWN' and row['minimum_usd'] == 'UNKNOWN' and
                             row['guarantee_usd'] == 'UNKNOWN' and row['max_failure_usd'] == 'UNKNOWN' for row in summaries))
@@ -104,6 +124,23 @@ class RunTests(unittest.TestCase):
             run.audit_witness(positions, {'B': 51, 'S': 49}, 'minimum', result, Fraction(9997, 10000))
         with self.assertRaises(ValueError):
             run.audit_witness(positions, {'B': 49}, 'minimum', result, Fraction(9997, 10000))
+
+    def test_ambiguity_unknown_makes_overall_status_partial(self):
+        stream = io.StringIO(newline='')
+        writer = csv.DictWriter(stream, fieldnames=source.TRIAL_FIELDS, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(self.rows)
+        raw = stream.getvalue().encode()
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'out'
+            with patch.object(source.Locked, 'read', return_value=raw), \
+                 patch.object(source, 'load_context', return_value=(self.before, Fraction(9997, 10000))), \
+                 patch.object(depth, '_find_ambiguity', return_value=('UNKNOWN', None, 0)):
+                self.assertEqual(run.main(Path(temp), out), 0)
+            status = json.loads((out / 'status.json').read_text(encoding='utf-8'))
+            self.assertEqual(status['status'], 'PARTIAL')
+            self.assertGreater(status['ambiguity_unknown_groups'], 0)
+            self.assertEqual({key: status[key] for key in run.CONTEXT}, run.CONTEXT)
 
     def test_missing_input_stop_keeps_all_context(self):
         with tempfile.TemporaryDirectory() as temp:

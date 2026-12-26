@@ -13,6 +13,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import source
 
 ROOT = Path(__file__).resolve().parents[5]
+GENERATOR = 'research/hq_reviews/r39/trial.py'
+GENERATOR_SHA = '1b1dae61351e588b05fc034beb105b5489772eef2200a659b780394a13963a75'
+
+
+def checked_trial_generator(root):
+    root = Path(root).resolve()
+    path = root / GENERATOR
+    try:
+        resolved = path.resolve()
+    except (OSError, RuntimeError) as error:
+        raise source.Stop('generator path resolution failed', {'path': GENERATOR}) from error
+    source.require(resolved == path, 'generator path follows symlink', {'path': GENERATOR})
+    try:
+        raw = path.read_bytes()
+    except OSError as error:
+        raise source.Stop('generator unavailable', {'path': GENERATOR}) from error
+    source.require(hashlib.sha256(raw).hexdigest() == GENERATOR_SHA, 'generator SHA mismatch', {'path': GENERATOR})
+    execute = "import sys; p=sys.argv[1]; __file__=p; sys.argv=[p]; exec(compile(sys.stdin.buffer.read(), p, 'exec'))"
+    return subprocess.check_output([sys.executable, '-I', '-B', '-c', execute, str(path)], cwd=root, input=raw)
 
 
 class SourceTests(unittest.TestCase):
@@ -38,8 +57,33 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(sum(r['side'] == 'BUY' for r in rows), 29)
         self.assertEqual(sum(r['side'] == 'SELL' for r in rows), 11)
         self.assertEqual(rows, source.prepare_rows(self.before, list(reversed(self.trial))))
-        generated = subprocess.check_output([sys.executable, '-I', '-B', str(ROOT / 'research/hq_reviews/r39/trial.py')], cwd=ROOT)
+        generated = checked_trial_generator(ROOT)
         self.assertEqual(hashlib.sha256(generated).hexdigest(), source.PINS[source.TRIAL])
+
+    def test_changed_or_linked_generator_refuses_before_execution(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path = root / GENERATOR
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b'changed generator')
+            with patch.object(subprocess, 'check_output', side_effect=AssertionError('unverified code executed')):
+                with self.assertRaisesRegex(source.Stop, 'generator SHA mismatch'):
+                    checked_trial_generator(root)
+                path.unlink()
+                canary = root / 'canary'
+                canary.write_bytes(b'generator target')
+                path.symlink_to(canary)
+                with patch.object(Path, 'read_bytes', side_effect=AssertionError('symlink target opened')):
+                    with self.assertRaisesRegex(source.Stop, 'generator path follows symlink'):
+                        checked_trial_generator(root)
+                path.unlink()
+                path.parent.rmdir()
+                other = root / 'other'
+                other.mkdir()
+                path.parent.symlink_to(other, target_is_directory=True)
+                with patch.object(Path, 'read_bytes', side_effect=AssertionError('symlink parent opened')):
+                    with self.assertRaisesRegex(source.Stop, 'generator path follows symlink'):
+                        checked_trial_generator(root)
 
     def test_alternative_complete_package_does_not_depend_on_trial_values(self):
         changed = copy.deepcopy(self.trial)

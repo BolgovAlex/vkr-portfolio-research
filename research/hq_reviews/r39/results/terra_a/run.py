@@ -22,7 +22,8 @@ SUMMARY_FIELDS = ('model', 'signal', 'side', 'turnover_usd', 'minimum_usd', 'gua
                   'first_price', 'second_price', 'fee_bps', 'loss_cap_bps', 'fee_basis',
                   'execution', 'actual_first_price', 'slippage', 'authorization', 'package',
                   'left_states', 'right_states', 'half_state_budget', 'ambiguity_pair_budget',
-                  'ambiguity_depth_work_budget', 'ambiguity_depth_work_estimate')
+                  'ambiguity_depth_work_budget', 'ambiguity_depth_work_estimate', 'method', 'compl_work',
+                  'compl_budget', 'compl_depth_budget')
 ROW_FIELDS = ('model', 'signal', 'security_id', 'active', 'held_shares', 'cash_limited_signed', 'after_shares',
               'side', 'mark_usd', 'limit_usd', 'authorization', 'package')
 WITNESS_FIELDS = ('model', 'signal', 'side', 'witness', 'security_id', 'trade_side', 'quantity', 'mark_usd',
@@ -138,7 +139,9 @@ def calculate(root, rows, locked=None):
                        'right_states': '' if result['right_states'] is None else result['right_states'],
                        'half_state_budget': result['half_state_budget'], 'ambiguity_pair_budget': result['ambiguity_pair_budget'],
                        'ambiguity_depth_work_budget': result['ambiguity_depth_work_budget'],
-                       'ambiguity_depth_work_estimate': '' if result['ambiguity_depth_work_estimate'] is None else result['ambiguity_depth_work_estimate']}
+                       'ambiguity_depth_work_estimate': '' if result['ambiguity_depth_work_estimate'] is None else result['ambiguity_depth_work_estimate'],
+                       'method': result['method'], 'compl_work': result['compl_work'],
+                       'compl_budget': result['compl_budget'], 'compl_depth_budget': result['compl_depth_budget']}
             if status == 'OK':
                 depths = {}
                 for name, vector in result['vectors'].items():

@@ -11,6 +11,9 @@ MAX_HALF_STATES = 600_000
 MAX_AMBIGUITY_PAIRS = 1_000_000
 # Полный перебор достижимой сетки D ограничен числом проверок половин
 MAX_AMBIGUITY_DEPTH_WORK = 25_000_000
+# Бюджет DFS и массива достижимых стоимостей недостающей глубины
+MAX_COMPLEMENT_NODES = 25_000_000
+MAX_COMPLEMENT_DEPTHS = 64_000_000
 # До этой размерности балансировка половин минимизирует максимальный размер
 MAX_EXACT_PARTITION_POSITIONS = 20
 
@@ -214,6 +217,141 @@ def _find_ambiguity(left_states, right_states, left, right, n, threshold, minimu
     return 'NONE', None, estimated_work
 
 
+class _ComplementLimit(Exception):
+    pass
+
+
+def _complement(rows, turnover):
+    """Точный перебор недостающей глубины и восстановление свидетелей"""
+    work = [0]
+    result = {'status': 'UNKNOWN', 'reason': None, 'method': 'COMPLEMENT_DFS',
+              'compl_work': 0, 'compl_budget': MAX_COMPLEMENT_NODES,
+              'compl_depth_budget': MAX_COMPLEMENT_DEPTHS}
+
+    def tick():
+        if work[0] >= MAX_COMPLEMENT_NODES:
+            raise _ComplementLimit()
+        work[0] += 1
+
+    try:
+        cap = 10 * turnover
+        free_depth = sum(row['Q'] * row['S'] for row in rows if row['weight'] == 0)
+        minimum_ratio = min(Fraction(row['weight'], row['S']) for row in rows if row['weight'] > 0)
+        pass_upper = min(turnover, free_depth + cap * minimum_ratio.denominator // minimum_ratio.numerator)
+        # Жадный вектор не считается оптимумом, он дает только верхнюю границу первого провала
+        ranked = sorted(range(len(rows)), key=lambda i: (-Fraction(rows[i]['weight'], rows[i]['S']), rows[i]['security_id']))
+        loss = failure_upper = 0
+        for i in ranked:
+            row = rows[i]
+            if row['weight']:
+                needed = cap - loss + 1
+                missing = min(row['Q'], (needed + row['weight'] - 1) // row['weight'])
+                loss += missing * row['weight']
+                failure_upper += missing * row['S']
+                if loss > cap:
+                    break
+        if loss <= cap:
+            raise AssertionError('полностью недостающая глубина должна нарушать предел')
+        upper = max(pass_upper, failure_upper)
+        result.update(compl_upper_cents=upper, compl_pass_upper_cents=pass_upper,
+                      compl_failure_upper_cents=failure_upper)
+        if upper + 1 > MAX_COMPLEMENT_DEPTHS:
+            raise _ComplementLimit()
+        # В одном байте храним оба достижимых исхода при одинаковой глубине
+        outcomes = bytearray(upper + 1)
+        order = sorted(range(len(rows)), key=lambda i: (-rows[i]['S'], rows[i]['security_id']))
+        missing = [0] * len(rows)
+        best_pass = [None, None]
+        best_fail = [None, None]
+
+        def visit(at, total, current_loss):
+            tick()
+            if at == len(order):
+                if current_loss <= cap:
+                    outcomes[total] |= 1
+                    if best_pass[0] is None or total > best_pass[0]:
+                        best_pass[:] = [total, tuple(missing)]
+                else:
+                    outcomes[total] |= 2
+                    if best_fail[0] is None or total < best_fail[0]:
+                        best_fail[:] = [total, tuple(missing)]
+                return
+            i = order[at]
+            row = rows[i]
+            max_count = min(row['Q'], (upper - total) // row['S'])
+            for k in range(max_count + 1):
+                missing[i] = k
+                visit(at + 1, total + k * row['S'], current_loss + k * row['weight'])
+            missing[i] = 0
+
+        visit(0, 0, 0)
+        if best_pass[0] is None or best_fail[0] is None:
+            raise AssertionError('верхняя граница не содержит проход и провал')
+        # U меньше первого провала всегда соответствует проходу
+        guarantee_u = outcomes.rfind(b'\x01', 0, best_fail[0])
+        if guarantee_u < 0:
+            raise AssertionError('достижимая гарантия отсутствует')
+        ambiguous_u = outcomes.find(b'\x03')
+        suffix_depth = [0] * (len(order) + 1)
+        suffix_loss = [0] * (len(order) + 1)
+        suffix_gcd = [0] * (len(order) + 1)
+        for at in range(len(order) - 1, -1, -1):
+            row = rows[order[at]]
+            suffix_depth[at] = suffix_depth[at + 1] + row['Q'] * row['S']
+            suffix_loss[at] = suffix_loss[at + 1] + row['Q'] * row['weight']
+            suffix_gcd[at] = gcd(suffix_gcd[at + 1], row['S'])
+
+        def recover(target, want_pass):
+            missing[:] = [0] * len(rows)
+
+            def seek(at, remainder, current_loss):
+                tick()
+                if remainder < 0 or remainder > suffix_depth[at]:
+                    return None
+                if want_pass and current_loss > cap:
+                    return None
+                if not want_pass and current_loss + suffix_loss[at] <= cap:
+                    return None
+                if at == len(order):
+                    if remainder == 0 and (current_loss <= cap) == want_pass:
+                        return tuple(missing)
+                    return None
+                if remainder % suffix_gcd[at]:
+                    return None
+                i = order[at]
+                row = rows[i]
+                for k in range(min(row['Q'], remainder // row['S']) + 1):
+                    missing[i] = k
+                    found = seek(at + 1, remainder - k * row['S'], current_loss + k * row['weight'])
+                    if found is not None:
+                        return found
+                missing[i] = 0
+                return None
+
+            found = seek(0, target, 0)
+            if found is None:
+                raise AssertionError('не удалось восстановить достижимую глубину')
+            return found
+
+        def vector(counts):
+            return {row['security_id']: row['Q'] - count for row, count in zip(rows, counts)}
+
+        vectors = {'minimum': vector(best_pass[1]), 'max_failure': vector(best_fail[1]),
+                   'guarantee': vector(recover(guarantee_u, True))}
+        if ambiguous_u >= 0:
+            vectors.update(ambiguity_pass=vector(recover(ambiguous_u, True)),
+                           ambiguity_fail=vector(recover(ambiguous_u, False)))
+        result.update(status='OK', min_depth_cents=turnover - best_pass[0],
+                      max_failure_cents=turnover - best_fail[0], guarantee_cents=turnover - guarantee_u,
+                      ambiguity_status='FOUND' if ambiguous_u >= 0 else 'NONE', vectors=vectors,
+                      compl_work=work[0])
+        return result
+    except (_ComplementLimit, MemoryError, KeyboardInterrupt) as error:
+        result.update(reason='INTERRUPTED' if isinstance(error, KeyboardInterrupt) else 'RESOURCE_LIMIT',
+                      compl_work=work[0])
+        return result
+
+
 def analyze(positions, net):
     """Найти точные границы для одной книги и одной группы сторон"""
     rows = _normalize(positions, net)
@@ -226,7 +364,9 @@ def analyze(positions, net):
               'ambiguity_status': 'NOT_APPLICABLE' if not rows else 'UNKNOWN',
               'left_states': None, 'right_states': None, 'half_state_budget': MAX_HALF_STATES,
               'ambiguity_pair_budget': MAX_AMBIGUITY_PAIRS,
-              'ambiguity_depth_work_budget': MAX_AMBIGUITY_DEPTH_WORK, 'ambiguity_depth_work_estimate': None}
+              'ambiguity_depth_work_budget': MAX_AMBIGUITY_DEPTH_WORK, 'ambiguity_depth_work_estimate': None,
+              'method': 'NOT_APPLICABLE' if not rows else 'DIRECT', 'compl_work': 0,
+              'compl_budget': MAX_COMPLEMENT_NODES, 'compl_depth_budget': MAX_COMPLEMENT_DEPTHS}
     if not rows:
         result['status'] = 'NOT_APPLICABLE'
         return result
@@ -241,8 +381,9 @@ def analyze(positions, net):
         left, right, size_left, size_right = _partition(rows)
         result.update(left_states=size_left, right_states=size_right)
         if max(size_left, size_right) > MAX_HALF_STATES:
-            result.update(status='UNKNOWN', reason='RESOURCE_LIMIT')
+            result.update(_complement(rows, turnover))
             return result
+        result['method'] = 'MITM'
         left_states = _states(rows, left)
         right_states = _states(rows, right)
         minimum, maximum = _extrema(left_states, right_states, left, right, len(rows), threshold)

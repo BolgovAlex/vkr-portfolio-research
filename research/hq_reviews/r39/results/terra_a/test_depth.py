@@ -154,7 +154,7 @@ class DepthTests(unittest.TestCase):
 
     def test_resource_limit_and_interruption_preserve_unknown(self):
         rows = [pos('X', 'BUY', 3, 100, 150), pos('Y', 'SELL', 3, 100, 50)]
-        with patch.object(depth, 'MAX_HALF_STATES', 1):
+        with patch.object(depth, 'MAX_HALF_STATES', 1), patch.object(depth, 'MAX_COMPLEMENT_NODES', 0):
             result = depth.analyze(rows, NET)
         self.assertEqual((result['status'], result['reason'], result['ambiguity_status']), ('UNKNOWN', 'RESOURCE_LIMIT', 'UNKNOWN'))
         self.assertIsNone(result['min_depth_cents'])
@@ -165,6 +165,50 @@ class DepthTests(unittest.TestCase):
                 result = depth.analyze(rows, NET)
             self.assertEqual((result['status'], result['reason'], result['ambiguity_status']), ('UNKNOWN', reason, 'UNKNOWN'))
             self.assertIsNone(result['guarantee_cents'])
+
+    def test_complement_exact_against_full_enumeration(self):
+        fixtures = [
+            [pos('A', 'BUY', 50, 20, 21), pos('B', 'SELL', 50, 20, 19)],
+            [pos('A', 'SELL', 1, 10000, 9980), pos('B', 'SELL', 3, 100, 80), pos('C', 'BUY', 1, 10000, 10000)],
+            [pos('A', 'BUY', 2, 10000, 10050), pos('B', 'BUY', 4, 100, 100), pos('C', 'SELL', 3, 1000, 950)],
+        ]
+        rng = random.Random(393902)
+        for _ in range(160):
+            rows = []
+            for i in range(rng.randint(1, 5)):
+                side = rng.choice(('BUY', 'SELL'))
+                mark = rng.choice((20, 100, 1000, 9997, 10000))
+                gap = rng.randrange(0, min(mark, 100))
+                limit = mark + gap if side == 'BUY' else mark - gap
+                rows.append(pos(str(i), side, rng.randint(1, 3), mark, limit))
+            fixtures.append(rows)
+        used = found = 0
+        for rows in fixtures:
+            with self.subTest(rows=rows), patch.object(depth, 'MAX_HALF_STATES', 0):
+                result = depth.analyze(rows, NET)
+                self.assertEqual(result['status'], 'OK')
+                if result['method'] == 'COMPLEMENT_DFS':
+                    used += 1
+                    found += result['ambiguity_status'] == 'FOUND'
+                    self.assertGreater(result['compl_work'], 0)
+                    self.assertLessEqual(result['compl_work'], result['compl_budget'])
+                self.compare_brute(rows)
+                self.assertEqual(result, depth.analyze(list(reversed(rows)), NET))
+        self.assertGreater(used, 100)
+        self.assertGreater(found, 0)
+
+    def test_complement_resource_and_memory_limits_preserve_unknown(self):
+        rows = [pos('A', 'BUY', 3, 100, 150), pos('B', 'SELL', 3, 100, 50)]
+        for field in ('MAX_COMPLEMENT_NODES', 'MAX_COMPLEMENT_DEPTHS'):
+            with self.subTest(field=field), patch.object(depth, 'MAX_HALF_STATES', 0), patch.object(depth, field, 0):
+                result = depth.analyze(rows, NET)
+            self.assertEqual(result['method'], 'COMPLEMENT_DFS')
+            self.assertEqual((result['status'], result['reason'], result['ambiguity_status']), ('UNKNOWN', 'RESOURCE_LIMIT', 'UNKNOWN'))
+            self.assertIsNone(result['min_depth_cents'])
+            self.assertIsNone(result['max_failure_cents'])
+            self.assertIsNone(result['guarantee_cents'])
+            self.assertEqual(result['vectors'], {})
+            self.assertLessEqual(result['compl_work'], result['compl_budget'])
 
     def test_reachable_guarantee_not_one_cent_after_failure(self):
         rows = [pos('A', 'SELL', 1, 10000, 9900), pos('B', 'SELL', 1, 20000, 19800)]
