@@ -16,7 +16,10 @@ FILES = {"H":("candidate.json","proof.json","status.json"),
          "M":("certificates.json","candidates.json")}
 
 
-def archive(model):
+ARCHIVE_SHA256 = "35f0ee87fe147ea8270fd707a69b628bd913f85987e5831f48ead7a8498da7c1"
+
+
+def _load(model):
     """Вход проверки 31.01. Без готовой таблицы и без ее контрольной суммы"""
     slot = index(rows(X/"r29/inputs/slots.csv"),("model","path","signal"))[model,"nominal",JAN]
     bound = fixtures.samples.packet(ROOT,slot,"OWN")
@@ -28,11 +31,23 @@ def archive(model):
     return slot,bound,record,payload
 
 
+def archive(model):
+    """Проверить все байты и привязку пакета до передачи исполнителю"""
+    raw = (HERE/"inputs/archive.json").read_bytes()
+    if digest(raw)!=ARCHIVE_SHA256:
+        raise ValueError("archive manifest mismatch")
+    slot,bound,record,payload = _load(model)
+    ref = json.loads(raw)[slot["slot"]]
+    if ref["payload_sha256"]!={k:digest(v) for k,v in payload.items()} or ref["receipt"]!=record:
+        raise ValueError("archive payload or receipt mismatch")
+    return slot,bound,record,payload
+
+
 def generate():
     data = {}
     locked = index(rows(HERE/"inputs/kit.csv"),("path",))
     for model in "HBM":
-        slot,_,record,payload = archive(model)
+        slot,_,record,payload = _load(model)
         hashes = {name:digest(raw) for name,raw in payload.items()}
         for name,value in hashes.items():
             source = PILOT/"decisions"/(model+"_"+JAN)/name

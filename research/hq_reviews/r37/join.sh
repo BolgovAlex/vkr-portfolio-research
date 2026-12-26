@@ -11,4 +11,5 @@ done
 for name in rounding.csv blocked.csv depth.csv between.csv archive.json; do
     cmp "$p/inputs/$name" "$work/$name"
 done
+"$py" -I -B "$p/check_archive.py"
 echo "MATCH 5 integration files"

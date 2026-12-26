@@ -11,6 +11,7 @@ from research.hq_reviews.r36.cash import (
     ROOT, X, Q, JAN, LAST, PILOT, fixtures, prepare, read_table, index, rows, emit, require, digest, text,
 )
 from research.hq_reviews.r36.results.astra.accept import accept
+from research.hq_reviews.r36.results.astra.test_accept import observe
 from research.hq_reviews.r36.results.sol_1.breakdown import breakdown
 from research.hq_reviews.r36.results.sol_2 import attempt, cases
 
@@ -38,7 +39,8 @@ def january(work):
         bound = fixtures.samples.packet(ROOT,slot,"OWN")
         files = fixtures.recorded(ROOT,slot)
         job = dict(model=model,signal=JAN,slot=slot["slot"],packet_lock_sha256=digest(bound.packet.lock))
-        report = accept(ROOT,slot,bound,receipt(job,files,"ARCHIVE_TEST_ONLY"),files,work)
+        with observe():
+            report = accept(ROOT,slot,bound,receipt(job,files,"ARCHIVE_TEST_ONLY"),files,work)
         require(report["status"]=="PASS" and report["authorization"]==AUTH,model,"January")
         saved[model] = slot,bound,files,report
     return saved
@@ -82,6 +84,8 @@ def reconcile(saved):
         remaining = funds-sum(signed[s]*u for s,u in units.items())
         require(remaining==Q(cash[model,]["unused_usd"])==Q(answer["unused_usd"])==
                 Q(answer["discarded_buy_usd"]) and Q(answer["surplus_usd"])==0,model)
+        positive = sum(int(t["target_shares"])>0 for t in targets.values())
+        require(positive=={"H":11,"B":8,"M":11}[model],model,"positive target quantities")
         diagnostics = index(answer["rows"],("security_id",))
         require(targets.keys()==holdings.keys()==diagnostics.keys(),model)
         for (s,),r in diagnostics.items():
@@ -168,14 +172,17 @@ def february(saved,work):
 
 
 def run(out):
-    n = pins()
     with tempfile.TemporaryDirectory() as work:
         saved = january(Path(work))
+        frozen = {m:digest(r["targets"]) for m,(_,_,_,r) in saved.items()}
+        require(list(frozen)==list("HBM"),"three tables before controls")
+        print("FROZEN before archive check",json.dumps(frozen,sort_keys=True),flush=True)
+        n = pins()
         cash = reconcile(saved)
         blocked = february(saved,Path(work))
     emit(out/"rounding.csv",cash)
     emit(out/"blocked.csv",blocked)
-    print("MATCH",n,"pins, 58 January targets, 34 orders, 21 buy components, 39 job files, 12 refusals, 0 real calls")
+    print("MATCH",n,"pins, 58 January targets (30 positive), 34 nonzero orders after cash check, 21 buy components, 39 job files, 12 refusals, 0 real calls")
 
 
 if __name__=="__main__":
