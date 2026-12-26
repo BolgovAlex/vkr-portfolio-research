@@ -10,6 +10,28 @@ CENT = 10_000
 FEE_UNIT = 3
 BUY_UNIT = CENT + FEE_UNIT
 SELL_UNIT = CENT - FEE_UNIT
+# Общие строки трех книг закрепленного пакета R54, включая нулевые позиции
+COMMON_PACKET_ISSUES = (
+    "CUSIP.00206R102",
+    "CUSIP.023608102",
+    "CUSIP.233331107",
+    "CUSIP.26441C204",
+    "CUSIP.29364G103",
+    "CUSIP.478160104",
+    "CUSIP.494368103",
+    "CUSIP.580135101",
+    "CUSIP.61174X109",
+    "CUSIP.65473P105",
+    "CUSIP.704326107",
+    "CUSIP.713448108",
+    "CUSIP.74834L100",
+    "CUSIP.760759100",
+    "CUSIP.871829107",
+    "CUSIP.92343V104",
+    "CUSIP.92345Y106",
+    "CUSIP.931142103",
+    "CUSIP.94106L109",
+)
 
 
 class Packet(NamedTuple):
@@ -63,11 +85,15 @@ def load_book(folder, model):
     if model not in MODELS:
         raise ValueError(f"неподдерживаемая книга {model}")
     rows = fixture_rows(folder, "packets.csv", ("model", "security_id"))
+    expected = {(name, sid) for name in MODELS for sid in COMMON_PACKET_ISSUES}
+    expected.update((name, "CUSIP.337932107") for name in ("H", "M"))
+    if rows.keys() != expected:
+        missing = " ".join(f"{name},{sid}" for name, sid in sorted(expected - rows.keys()))
+        unexpected = " ".join(f"{name},{sid}" for name, sid in sorted(rows.keys() - expected))
+        raise ValueError(f"packets.csv отличается состав ключей, отсутствуют [{missing}], лишние [{unexpected}]")
     balances = fixture_rows(folder, "cash.csv", ("model",))
     if balances.keys() != {(name,) for name in MODELS}:
         raise ValueError("cash.csv другой состав книг")
-    if {name for name, _ in rows} != set(MODELS):
-        raise ValueError("packets.csv другой состав книг")
     try:
         cash = int(balances[model,]["cash_micro"])
         reserve = int(balances[model,]["reserve_micro"])
