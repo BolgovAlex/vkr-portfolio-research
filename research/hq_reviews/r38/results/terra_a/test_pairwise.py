@@ -8,7 +8,7 @@ from fractions import Fraction
 from pathlib import Path
 from unittest.mock import patch
 
-# Режим -I исключает каталог теста из sys.path.
+# Режим -I исключает каталог теста из sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pairwise
 

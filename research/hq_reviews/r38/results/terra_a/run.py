@@ -17,6 +17,10 @@ NET = Fraction(9997, 10000)
 MODELS = (('H', 'B'), ('H', 'M'), ('B', 'M'))
 SCENARIOS = ('AT', 'BELOW', 'ABOVE')
 MODES = ('COMMON', 'INDEPENDENT')
+CONTEXT = {'actual_depth': 'UNKNOWN', 'actual_first_price': 'UNKNOWN', 'actual_execution': 'UNKNOWN',
+           'slippage': 'UNKNOWN', 'FE': 'STOP', 'authorization': '72_NOT_GRANTED',
+           'r34_prior_price_exposure': 'PRESENT', 'new_optimization': 'NOT_RUN',
+           'new_trades': 'NOT_RUN', 'march_account': 'NOT_RUN', 'annual_path': 'NOT_RUN'}
 
 
 def usd_exact(cents):
@@ -199,10 +203,8 @@ def main(root, output):
         books, refs, _, _, hashes = loader.read_inputs(root)
         comparisons, witnesses = evaluate(books, refs)
     except (loader.Stop, ValueError) as error:
-        info = {'status': 'STOP', 'reason': str(error), 'key': getattr(error, 'key', {}),
-                'action': getattr(error, 'action', 'inspect_calculation'), 'actual_depth': 'UNKNOWN',
-                'actual_execution': 'UNKNOWN', 'FE': 'STOP', 'authorization': 'NOT_GRANTED',
-                'new_trades': 'NOT_RUN', 'annual_path': 'NOT_RUN'}
+        info = {**CONTEXT, 'status': 'STOP', 'reason': str(error), 'key': getattr(error, 'key', {}),
+                'action': getattr(error, 'action', 'inspect_calculation')}
         (output / 'status.json').write_text(json.dumps(info, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
         return 2
     write_csv(output / 'comparisons.csv', comparisons, COMPARISON_FIELDS)
@@ -213,17 +215,14 @@ def main(root, output):
     code_hashes = [{'path': 'research/hq_reviews/r38/results/terra_a/' + name,
                     'sha256': hashlib.sha256((code_dir / name).read_bytes()).hexdigest()} for name in code_paths]
     write_csv(output / 'code_hashes.csv', code_hashes, ('path', 'sha256'))
-    summary = {'status': 'OK' if all(row['status'] == 'OK' for row in comparisons) else 'PARTIAL',
+    summary = {**CONTEXT, 'status': 'OK' if all(row['status'] == 'OK' for row in comparisons) else 'PARTIAL',
                'base_commit': '3e5ac754a588a6dd84d378be79d488fc7c577497',
                'protocol_commit': '606dad038672bdb34b4993d597d2514ab3c664d3',
                'resource_budget_commit': '9b7dae3335558def156e03f13aff223dd01e5f47', 'comparison_rows': len(comparisons), 'witness_security_rows': len(witnesses),
                'comparison_status_counts': {status: sum(row['status'] == status for row in comparisons)
                                             for status in ('OK', 'NO_FEASIBLE', 'UNKNOWN')},
                'loss_cap_basis': 'SUM_EXIT_SHARES_TIMES_SIGNAL_MARK', 'loss_cap_bps': 10, 'exit_fee_bps': 3,
-               'r37_reference_rows_checked': len(refs), 'actual_depth': 'UNKNOWN', 'actual_first_price': 'UNKNOWN',
-               'actual_execution': 'UNKNOWN', 'slippage': 'UNKNOWN', 'FE': 'STOP',
-               'authorization': '72_NOT_GRANTED', 'r34_prior_price_exposure': 'PRESENT',
-               'new_optimization': 'NOT_RUN', 'new_trades': 'NOT_RUN', 'march_account': 'NOT_RUN', 'annual_path': 'NOT_RUN'}
+               'r37_reference_rows_checked': len(refs)}
     (output / 'status.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     return 0
 

@@ -1,7 +1,7 @@
-"""Точные условные границы для пары альтернативных книг R38.
+"""Точные условные границы для пары альтернативных книг R38
 
 Суммы и цены выражены в центах, денежные результаты - в Fraction. Функция
-не оценивает действительную глубину и не моделирует совершение сделок.
+не оценивает действительную глубину и не моделирует совершение сделок
 """
 
 from fractions import Fraction
@@ -10,8 +10,8 @@ from fractions import Fraction
 NET = Fraction(9997, 10000)
 LOSS_LIMIT = Fraction(10, 10000)
 
-# Оценка суммарной длины сохраненных битсетов и запаса на их обработку.
-# При превышении расчет прекращается с UNKNOWN, а не с NO_FEASIBLE.
+# Оценка суммарной длины сохраненных битсетов и запаса на их обработку
+# При превышении расчет прекращается с UNKNOWN, а не с NO_FEASIBLE
 MAX_REACHABILITY_BITS = 1_200_000_000
 
 
@@ -63,7 +63,7 @@ def _bounds_plan(positions, base):
         size = 1
         while weight and remaining:
             count = min(size, remaining)
-            # Сохраняется состояние до добавления очередного блока.
+            # Сохраняется состояние до добавления очередного блока
             stored_bits += prefix + 1
             chunks.append((security_id, count, weight))
             prefix += count * weight
@@ -201,8 +201,8 @@ def _analyze(a, b, mode, cap, result):
             raise ValueError(f"несовпадающие цены для {sid}")
 
     # При общей глубине подъем d до min(Qa,Qb) добавляет обеим книгам
-    # одинаковую выручку, сохраняя их разность и улучшая каждый лимит.
-    # Дальше приросты для двух книг принадлежат разным выпускам.
+    # одинаковую выручку, сохраняя их разность и улучшая каждый лимит
+    # Дальше приросты для двух книг принадлежат разным выпускам
     base_a = {}
     base_b = {}
     for sid in ids:
@@ -224,7 +224,7 @@ def _analyze(a, b, mode, cap, result):
 
     chunks_a, max_gain_a, stored_a = _bounds_plan(a["positions"], base_a)
     chunks_b, max_gain_b, stored_b = _bounds_plan(b["positions"], base_b)
-    # Запас на итоговые битсеты, сдвиги, фильтры, пересечение и реконструкцию.
+    # Запас на итоговые битсеты, сдвиги, фильтры, пересечение и реконструкцию
     planned_bits = stored_a + stored_b + 8 * (max_gain_a + max_gain_b + 2)
     result["estimated_reachability_bits"] = planned_bits
     result["reachability_bit_budget"] = MAX_REACHABILITY_BITS
@@ -264,7 +264,7 @@ def _analyze(a, b, mode, cap, result):
     if target.denominator != 1:
         proof["reason"] = "NON_INTEGRAL_TARGET"
     elif not min_a - max_b <= target.numerator <= max_a - min_b:
-        # Не строим потенциально огромный сдвиг за границами достижимого.
+        # Не строим потенциально огромный сдвиг за границами достижимого
         proof["reason"] = "OUTSIDE_REACHABLE_BOUNDS"
     else:
         shift = target.numerator
@@ -282,11 +282,11 @@ def _analyze(a, b, mode, cap, result):
 
 
 def analyze(book_a, book_b, mode, cap):
-    """Вернуть точные границы, достижимые состояния и отдельную проверку нуля.
+    """Вернуть точные границы, достижимые состояния и отдельную проверку нуля
 
     mode - COMMON либо INDEPENDENT, cap - bool. Q, S, L, P положительные
     целые, цены - центы, NAV - точное Fraction или int. Выпуск с Q=0
-    передается отсутствующей позицией. Реальная глубина и исполнение UNKNOWN.
+    передается отсутствующей позицией. Реальная глубина и исполнение UNKNOWN
     """
     if mode not in ("COMMON", "INDEPENDENT"):
         raise ValueError("mode должен быть COMMON или INDEPENDENT")
@@ -299,7 +299,7 @@ def analyze(book_a, book_b, mode, cap):
         return _analyze(a, b, mode, cap, result)
     except (MemoryError, KeyboardInterrupt) as exc:
         # Если расчет прерван уже после нахождения границ, не сдаем частичное
-        # утверждение как доказанное полное исследование.
+        # утверждение как доказанное полное исследование
         for key in ("min_delta_cents", "max_delta_cents", "min_witness", "max_witness", "strict_sign_change", "zero_witness", "zero_proof"):
             result[key] = None
         result.update(status="UNKNOWN", reason="INTERRUPTED" if isinstance(exc, KeyboardInterrupt) else "RESOURCE_LIMIT", zero_status="NOT_DEFINED")

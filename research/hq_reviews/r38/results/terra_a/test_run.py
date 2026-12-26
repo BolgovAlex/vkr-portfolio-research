@@ -103,10 +103,21 @@ class RunTests(unittest.TestCase):
             self.assertEqual(status['status'], 'STOP')
             self.assertEqual(status['actual_depth'], 'UNKNOWN')
             self.assertEqual(status['FE'], 'STOP')
-            self.assertEqual(status['authorization'], 'NOT_GRANTED')
+            self.assertEqual(status['authorization'], '72_NOT_GRANTED')
+            self.assertEqual({key: status[key] for key in run.CONTEXT}, run.CONTEXT)
             self.assertEqual({p.name for p in out.iterdir()}, {'status.json'})
             with self.assertRaises(FileExistsError):
                 run.main(Path(temp), out)
+
+    def test_missing_real_input_preserves_all_restrictions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'out'
+            self.assertEqual(run.main(Path(temp), out), 2)
+            status = json.loads((out / 'status.json').read_text(encoding='utf-8'))
+            self.assertEqual(status['status'], 'STOP')
+            self.assertEqual(status['key']['path'], loader.LIMITS)
+            self.assertEqual({key: status[key] for key in run.CONTEXT}, run.CONTEXT)
+            self.assertEqual({p.name for p in out.iterdir()}, {'status.json'})
 
     def test_rounded_output_does_not_change_exact_fraction(self):
         self.assertEqual(run.usd_exact(Fraction(1, 3)), '1/300')
