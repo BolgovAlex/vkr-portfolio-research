@@ -1,11 +1,13 @@
 """Проверки стыка модуля, открытых выходов и точных границ"""
 
 from copy import deepcopy
+import csv
 from fractions import Fraction
 import inspect
 import json
 from pathlib import Path
 import runpy
+from shutil import copyfile
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -77,6 +79,16 @@ class HandoffTests(unittest.TestCase):
         cls.editions, cls.books, cls.money = load(cls.folder)
         cls.base = {edit.sid: edit.initial for edit in cls.editions}
         cls.tables = calculate(cls.folder, cls.editions, cls.books, cls.money)
+        with (cls.folder / "packets.csv").open(encoding="utf-8", newline="") as stream:
+            cls.packet_rows = list(csv.DictReader(stream))
+
+    def write_packet_fixture(self, folder, rows):
+        for name in ("universe.csv", "cash.csv"):
+            copyfile(self.folder / name, folder / name)
+        with (folder / "packets.csv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=tuple(self.packet_rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
 
     def test_bridge_is_autonomous_and_marks_leave_trades_frozen(self):
         module = runpy.run_path(str(HERE / "bridge.py"))
@@ -107,6 +119,38 @@ class HandoffTests(unittest.TestCase):
         with TemporaryDirectory() as work:
             with self.assertRaisesRegex(ValueError, "universe.csv"):
                 positions(Path(work), "H", self.base, self.base)
+
+    def test_missing_unchanged_holding_is_rejected(self):
+        target = next(row for row in self.packet_rows
+                      if (row["model"], row["security_id"]) == ("H", "CUSIP.478160104"))
+        self.assertEqual((target["held"], target["change"]), ("19", "0"))
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            self.write_packet_fixture(folder, [row for row in self.packet_rows if row != target])
+            with self.assertRaisesRegex(ValueError, r"packets\.csv.*H,CUSIP\.478160104"):
+                positions(folder, "H", self.base, self.base)
+
+    def test_replacing_packet_key_at_same_row_count_is_rejected_for_all_books(self):
+        rows = [dict(row, security_id="CUSIP.025537101", held="0")
+                if (row["model"], row["security_id"]) == ("H", "CUSIP.478160104") else row
+                for row in self.packet_rows]
+        self.assertEqual(len(rows), len(self.packet_rows))
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            self.write_packet_fixture(folder, rows)
+            diagnostic = r"packets\.csv.*H,CUSIP\.478160104.*H,CUSIP\.025537101"
+            for model in MODELS:
+                with self.subTest(model=model), self.assertRaisesRegex(ValueError, diagnostic):
+                    positions(folder, model, self.base, self.base)
+
+    def test_reordering_complete_packet_preserves_positions(self):
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            self.write_packet_fixture(folder, reversed(self.packet_rows))
+            for model in MODELS:
+                with self.subTest(model=model):
+                    self.assertEqual(positions(folder, model, self.base, self.base),
+                                     positions(self.folder, model, self.base, self.base))
 
     def test_counts_cash_and_policy_parity(self):
         all_edits = {edit.sid: edit.corrected for edit in self.editions}
