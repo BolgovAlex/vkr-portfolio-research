@@ -157,21 +157,41 @@ def compare(nav,curves):
                     total[j] += q[j]*s
             require(base+Q(loss[1]-loss[0],MICRO)==amount and
                     (not limited or all(x<=10*t for x,t in zip(loss,total))),key,tag)
-        if common:
-            for scope in ("FE_ONLY","ALL_EVENTS"):
-                lower,upper,slope = curves[pair,scope]
-                # По каждой паре глубина и доли списания выбираются независимо друг от друга
-                floor,ceiling = lo+lower,hi+upper
+        # Для независимых глубин без порога строим точное равенство H и M.
+        # Все продажи по первой цене, кроме части FE в M по лимиту
+        deferred = share = offset = ""
+        if lo<0<hi:
+            require(pair=="H-M" and not common and not limited,key)
+            fe, = {t["security_id"] for t in rows(X/"r35/inputs/limits.csv") if t["symbol"]=="FE"}
+            q,_,p,l = assets[ids.index(fe)]
+            first = base+Q(sum((n[1]-n[0])*(10000*s-9997*price) for n,s,price,_ in assets),MICRO)
+            step = Q(9997*(p-l),MICRO)
+            deferred = (-first)//step+1
+            offset = first+step*deferred
+            diff = -curves[pair,"FE_ONLY"][0]
+            require(0<deferred<=q[1] and 0<offset<=diff and lo<=offset<=hi,key)
+            share = offset/diff
+            require(offset-share*diff==0,key)
+        for scope in ("FE_ONLY","ALL_EVENTS"):
+            lower,upper,slope = curves[pair,scope]
+            # По каждой паре глубина и доли списания выбираются независимо друг от друга
+            floor,ceiling = lo+lower,hi+upper
+            if deferred:
+                require(floor<0<ceiling and 0<share<=1,key)
+                boundary, reversal = 0,"AT_ZERO"
+            else:
                 require(floor>0 or ceiling<0,key)
                 distance = min(abs(floor),abs(ceiling))
-                boundary = distance/slope if distance<=slope else None
-                combined.append(dict(pair=pair,scenario=scenario,cap=cap,scope=scope,
-                                     depth_min_usd=text(lo),depth_max_usd=text(hi),shared_min_usd=text(floor),
-                                     shared_max_usd=text(ceiling),min_usd=text(floor-slope),max_usd=text(ceiling+slope),
-                                     tie_delta=str(boundary) if boundary is not None else "NOT_REACHABLE",
-                                     strict_reversal="ABOVE_TIE" if distance<slope else "NOT_REACHABLE",
-                                     execution="UNKNOWN",credit="UNKNOWN"))
-    require(len(combined)==36,"joint")
+                boundary = distance/slope if distance<=slope and slope else None
+                reversal = "ABOVE_TIE" if distance<slope else "NOT_REACHABLE"
+            combined.append(dict(pair=pair,scenario=scenario,mode=mode,cap=cap,scope=scope,
+                                 depth_min_usd=text(lo),depth_max_usd=text(hi),shared_min_usd=text(floor),
+                                 shared_max_usd=text(ceiling),min_usd=text(floor-slope),max_usd=text(ceiling+slope),
+                                 tie_delta=str(boundary) if boundary is not None else "NOT_REACHABLE",
+                                 strict_reversal=reversal,zero_delta_m_fe_at_limit=deferred,
+                                 zero_delta_before_usd=text(offset),zero_delta_fe_haircut=str(share),
+                                 execution="UNKNOWN",credit="UNKNOWN"))
+    require(len(combined)==72,"joint")
     return combined
 
 
@@ -179,4 +199,4 @@ if __name__=="__main__":
     nav = {r["model"]:Q(r["nav_usd"]) for r in rows(X/"r35/inputs/books.csv")}
     result = compare(nav,rights(nav))
     emit(Path(sys.argv[1])/"combined.csv",result)
-    print("MATCH 6 rights curves, 504 rows, 36 depth ranges, 288 rows, 36 joint ranges")
+    print("MATCH 6 rights curves, 504 rows, 36 depth ranges, 288 rows, 72 joint ranges")
