@@ -1,0 +1,35 @@
+{
+  "role": "astra",
+  "scope": "PREFIX_R25_R33",
+  "artifact_date_msk": "2026-12-27",
+  "assignment": "da81ed8664120de9f526e0b257d3557efb3823b6",
+  "plan_commit": "4604beaa0640de9cd5cb28d1971ed1d7f970a986",
+  "code_commit": "961201eb4aa704ac01d114bcc7dff5f6f0f42be5",
+  "python": "CPython 3.13.2",
+  "dependencies": "stdlib",
+  "seed": null,
+  "input_manifest": "inputs.json",
+  "output_manifest": "output/sha256.txt",
+  "question": "Quantile loss and CRPS on fixed US equities, account returns and all asset weight caps",
+  "checks": {
+    "author_tests_passed": [
+      "test_all_segments_by_dual_bound",
+      "test_artifacts",
+      "test_crps_direct",
+      "test_first_contacts",
+      "test_inputs",
+      "test_one_interval",
+      "test_pinball_and_coverage",
+      "test_weights_and_positions"
+    ],
+    "quantile_rows": 96,
+    "crps_distributions": 80,
+    "ordered_pairs_per_distribution": 3600,
+    "verified_affine_segments": 90,
+    "first_zero_witnesses": 3,
+    "svg_preview": "PASS",
+    "byte_replay": "PASS"
+  },
+  "status": "AUTHOR_TESTS_PASS",
+  "hq_review": "PENDING"
+}
