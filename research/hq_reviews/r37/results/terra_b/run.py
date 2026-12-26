@@ -7,6 +7,9 @@ import sys
 from types import ModuleType
 
 HERE = Path(__file__).resolve().parent
+WITNESS_FIELDS = ('range_id', 'target', 'pair', 'scope', 'coupling', 'security_id', 'origin', 'symbol',
+                  'planned_date', 'coefficient_model', 'coefficient', 'amount_H_usd', 'amount_B_usd',
+                  'amount_M_usd', 'contribution_usd', 'achieved_difference_usd')
 
 
 def sha(raw):
@@ -33,9 +36,10 @@ def calculate(root):
 
 
 def write(path, records):
-    require(records and all(list(row) == list(records[0]) for row in records), 'invalid_output_schema:' + path.name)
+    fields = WITNESS_FIELDS if path.name == 'witnesses.csv' else tuple(records[0]) if records else ()
+    require(fields and all(tuple(row) == fields for row in records), 'invalid_output_schema:' + path.name)
     with path.open('w', encoding='utf-8', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator='\n')
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(records)
 
@@ -50,7 +54,9 @@ def main(root, output):
     files = sorted(path for path in out.iterdir() if path.is_file())
     (out / 'output.sha256').write_text(''.join(f'{sha(path.read_bytes())}  {path.name}\n' for path in files),
                                         encoding='utf-8')
-    print('PASS: 18 открытых прав, 12 условных диапазонов, фактическое погашение UNKNOWN')
+    statuses = [row['identity_status'] for row in result['decomposition']] + [row['status'] for row in result['ranges']]
+    status = 'STOP' if 'STOP' in statuses else 'UNKNOWN' if 'UNKNOWN' in statuses else 'PASS'
+    print(status + ': 18 открытых прав, 12 условных диапазонов, фактическое погашение UNKNOWN')
 
 
 if __name__ == '__main__':

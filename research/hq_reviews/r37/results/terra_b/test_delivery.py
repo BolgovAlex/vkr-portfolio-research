@@ -1,7 +1,11 @@
 """Независимая сверка точных диапазонов и свидетелей"""
 
 from collections import defaultdict
+from contextlib import redirect_stdout
+import csv
 from fractions import Fraction
+import hashlib
+import io
 from pathlib import Path
 import sys
 import tempfile
@@ -133,6 +137,42 @@ class DeliveryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'input_unavailable'):
                     run.main(ROOT, output)
             self.assertFalse(output.exists())
+
+    def test_unknown_amounts_publish_complete_outputs_with_empty_or_partial_witnesses(self):
+        books, initial_amounts, events, original_rights = sensitivity.load_inputs(ROOT)
+        for missing_models in (('H',), ('H', 'B')):
+            with self.subTest(missing_models=missing_models), tempfile.TemporaryDirectory() as folder:
+                amounts = dict(initial_amounts)
+                for model in missing_models:
+                    amounts[model, sensitivity.FE] = None
+                analyzed = sensitivity.analyze(books, amounts, events)
+                rights = [dict(row) for row in original_rights]
+                for row in rights:
+                    if row['model'] in missing_models and (row['security_id'], row['origin']) == sensitivity.FE:
+                        row.update(amount_usd='UNKNOWN', amount_status='UNKNOWN')
+                data = dict(decomposition=analyzed['decomposition'], rights=rights, ranges=analyzed['ranges'],
+                            witnesses=analyzed['witnesses'],
+                            input_versions=[dict(path=p, sha256=v) for p, v in sorted(sensitivity.INPUT_PINS.items())])
+                target = Path(folder) / 'out'
+                stdout = io.StringIO()
+                with patch.object(run, 'calculate', return_value=data), redirect_stdout(stdout):
+                    run.main(ROOT, target)
+                self.assertTrue(stdout.getvalue().startswith('UNKNOWN:'))
+                self.assertEqual({p.name for p in target.iterdir()},
+                                 {'decomposition.csv', 'rights.csv', 'ranges.csv', 'witnesses.csv',
+                                  'input_versions.csv', 'output.sha256'})
+                with (target / 'witnesses.csv').open(newline='', encoding='utf-8') as stream:
+                    reader = csv.DictReader(stream)
+                    self.assertEqual(tuple(reader.fieldnames), run.WITNESS_FIELDS)
+                    witnesses = list(reader)
+                self.assertEqual(bool(witnesses), len(missing_models) == 1)
+                with (target / 'ranges.csv').open(newline='', encoding='utf-8') as stream:
+                    ranges = list(csv.DictReader(stream))
+                unknown = sum(row['status'] == 'UNKNOWN' for row in ranges)
+                self.assertEqual(unknown, 8 if len(missing_models) == 1 else 12)
+                for line in (target / 'output.sha256').read_text(encoding='utf-8').splitlines():
+                    digest, name = line.split('  ', 1)
+                    self.assertEqual(hashlib.sha256((target / name).read_bytes()).hexdigest(), digest)
 
 
 if __name__ == '__main__':
