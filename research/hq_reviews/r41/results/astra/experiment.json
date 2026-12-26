@@ -1,0 +1,81 @@
+{
+  "run_id": "R41_ASTRA_US_20200228_BREAKEVEN",
+  "status": "PASS_CONDITIONAL",
+  "question_id": "R41_ASTRA",
+  "reason_for_run": "Границы исчезновения преимущества по среднему логарифму при потере остатка слева",
+  "stage": "development",
+  "protocol_id": "045275e8fe2295a636d5ecf05effe85d6f2b9055",
+  "code_version_or_hash": "d76d4861fcaf8fe2ef0b2b74348d6691cce2d6ea",
+  "input_hashes": {
+    "inputs.json": "52093bcb2299869fd652e0c3e35dec1e3e0071cb2eaf289b39eb37285d6e1abd"
+  },
+  "data_period": "US 2020-02-28",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "a8926fcf38994a66a32df99507f459d7e969d85c",
+    "pairs": [
+      "B-H",
+      "B-M",
+      "H-M"
+    ],
+    "forecasts": [
+      "H",
+      "B"
+    ],
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "probability": "1/60",
+    "cap_rate": "0.001",
+    "right": "MARK",
+    "left": "MARK minus loss",
+    "commission": "included once",
+    "grid_usd": "0.000001",
+    "multiplier_error": "1e-36",
+    "assemblies": 1,
+    "searches": 0,
+    "trades": 0,
+    "fit": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/baseline.csv",
+    "output/breakeven.csv",
+    "output/losses.csv",
+    "output/proof.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "rows": {
+      "baseline.csv": 12,
+      "breakeven.csv": 12,
+      "losses.csv": 3,
+      "proof.csv": 60
+    },
+    "positive_zero": 12,
+    "positive_cap": 4,
+    "positive_limit": 0,
+    "result_sha256": "c19418d01377efad65a57f662670b9d44ae3b8bd85229575b40e359e39f073db"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Astra, авторские тесты",
+    "verification_commit": "aadea4bef2d00f6fd2ff913bdfc4949dbfbad98f",
+    "checks": [
+      "8/8 PASS",
+      "59 changes and 3 books PASS",
+      "60 interval signs PASS"
+    ],
+    "evidence": [
+      "test_bounds.py",
+      "check_output.py",
+      "output/proof.csv"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
