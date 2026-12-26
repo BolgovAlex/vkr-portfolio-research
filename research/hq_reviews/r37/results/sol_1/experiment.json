@@ -1,0 +1,72 @@
+{
+  "run_id": "R37-sol_1-author",
+  "status": "PASS",
+  "question_id": "R37-sol_1",
+  "reason_for_run": "Отделить кассовый расчет от архивной проверки и найти точную границу числа добавок",
+  "stage": "development",
+  "protocol_id": "R37 Sol 1",
+  "code_version_or_hash": "aa10bd573d211e6dfef56b8dedbd41734c036de456146cd9d9ceca272e382fc8",
+  "input_hashes": {
+    "manifest.json": "386d751df6d992e87f2635a080c8adc16b88342d2f487b0442549bb19aec8f43"
+  },
+  "data_period": {
+    "archive_signal": "2020-01-31",
+    "prepared_signal": "2020-02-28"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "python": "3.13.2",
+    "packages": [],
+    "allocation_sha256": "76af4361cc66f5a840482d83fb62e92e63076f4c60e6b77685ee449644b4752c",
+    "pinned_revision": "21f61fcf5271fe62abe34446c24a3c3bba9763ec",
+    "authorization": "NOT_GRANTED",
+    "new_searches": 0,
+    "new_trades": 0,
+    "annual_runs": 0
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/breakdown.csv",
+    "output/summary.csv",
+    "output/additions.csv",
+    "output/refusals.csv",
+    "output/report.json"
+  ],
+  "metrics": {
+    "archive_books": 3,
+    "archive_keys": 58,
+    "positive_targets": 30,
+    "nonzero_matched": 34,
+    "max_additions": {
+      "H": 4,
+      "B": 4,
+      "M": 4
+    },
+    "prepared_refusals": 6,
+    "author_tests_pass": 10
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Авторские тесты",
+      "Сверка с R36",
+      "Отдельный перебор подмножеств"
+    ],
+    "evidence": [
+      "tests.log",
+      "output/report.json",
+      "output/refusals.csv"
+    ],
+    "unresolved": [
+      "Доказательства на 28.02 UNKNOWN",
+      "Выдача STOP",
+      "Очередь FE STOP",
+      "Выплата FE UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
