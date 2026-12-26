@@ -1,0 +1,134 @@
+{
+  "run_id": "R38-US-Astra-01",
+  "status": "PASS_PREPARATION_ONLY_NOT_GRANTED",
+  "question_id": "R38/Astra",
+  "reason_for_run": "Проверить прием содержимого одной книги и измерить комиссию обязательного выхода относительно размаха портфельных множителей",
+  "stage": "development",
+  "protocol_id": "e0c5007e5e9288f4844dd55441ccec42985ef399",
+  "code_version_or_hash": "925f1711c550845b199ec4722e6ab92c3f4ee8f3",
+  "input_hashes": {
+    "inputs.json": "e612d9e5ca8d1c84410cbf0931ac7f9bfaa850e51d46242c6c379f45abe055b7"
+  },
+  "data_period": [
+    "2020-01-31",
+    "2020-02-28"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "3e5ac754a588a6dd84d378be79d488fc7c577497",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.2",
+    "libraries": "stdlib",
+    "scope": "US_DEVELOPMENT",
+    "models": [
+      "H",
+      "B",
+      "M"
+    ],
+    "path": "nominal",
+    "archive": [
+      4,
+      5,
+      6
+    ],
+    "preparation": [
+      7,
+      8,
+      9
+    ],
+    "fee_analysis": {
+      "models": [
+        "H",
+        "B"
+      ],
+      "interpolation": [
+        "separate",
+        "once"
+      ],
+      "current": [
+        "exact",
+        "binary64"
+      ],
+      "scenario_weight": "1/60",
+      "fee": "3/10000",
+      "voluntary_turnover": 0,
+      "issue_cap": "1/10",
+      "stock_cap": "4/5"
+    },
+    "primary_runs": 1,
+    "fit_runs": 0,
+    "optimizer_runs": 0,
+    "trading_runs": 0,
+    "risk_runs": 0,
+    "archive_commit": "da9e963cb44b2ad2b70ca514631ba0f4d7aba56f",
+    "archive_sha256": "fcc92bc9a8c87ae9f562cb5a0071afe0b13205d72c5caabb13d857fc0294fb03",
+    "command": "python3.13 -I -B research/hq_reviews/r38/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-26",
+  "ended_at": "2026-12-26",
+  "outputs": [
+    "output/archive.csv",
+    "output/feasibility.csv",
+    "output/prepared.csv",
+    "output/refusals.csv",
+    "output/result.json",
+    "output/scenarios.csv",
+    "output/summary.csv"
+  ],
+  "metrics": {
+    "actual_credit": "UNKNOWN",
+    "annual_paths": 0,
+    "authorization": "NOT_GRANTED",
+    "cash_available": "UNKNOWN",
+    "equal_weight_scenarios": 60,
+    "expected_stops": 45,
+    "expected_unknown": 9,
+    "fe_progression": "STOP",
+    "feasible": 8,
+    "february_quantities_issued": 0,
+    "january_control": "BYTE_MATCH",
+    "january_tables": 3,
+    "journal_sha256": "ee196529a434d9f9849c4eac8688eba8f797fae5429a8e0b1fd8f8c7c5d7649d",
+    "new_decisions": 0,
+    "new_solution": "UNKNOWN",
+    "new_trades": 0,
+    "prepared_books": 3,
+    "provenance": "UNKNOWN",
+    "representations": 8,
+    "scenario_rows": 480,
+    "searches": 0,
+    "short_sha256": "0ec68c6deab5f39c409a9be3bcc2d4ab1bbfbac34135f0584684bd6ba62015b6",
+    "status": "PASS",
+    "submission": "STOP"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "Подготовка штаба и привязка чистых папок",
+      "Сверка январских таблиц с R25 после фиксации",
+      "54 ожидаемых отказа",
+      "Проверка всех 480 множителей через исходный модуль сценариев R22",
+      "Искусственные тесты границ"
+    ],
+    "evidence": [
+      "test_proof.py",
+      "test_fee.py",
+      "reference.py",
+      "output/refusals.csv",
+      "output/summary.csv",
+      "output/feasibility.csv",
+      "output/result.json"
+    ],
+    "unresolved": [
+      "Третье решение и происхождение UNKNOWN, выдача STOP",
+      "На 28.02 нет разрешенного положительного входа",
+      "FE STOP, доступность денег UNKNOWN",
+      "Комиссия по модели без подтверждения исполнения"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
