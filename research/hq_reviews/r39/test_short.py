@@ -43,6 +43,42 @@ class ClaimTest(unittest.TestCase):
             execute.assert_not_called()
         self.assertEqual(short.remote(),self.base)
 
+    def release(self,denied=False):
+        note = short.admission(self.base,"test")
+        if denied:
+            note = ("STOP: independent review rejects "+self.base).encode()
+        (self.copy/short.VERDICT).write_bytes(note)
+        short.save(self.copy/short.PERMIT,dict(
+            attempt_id="TEST",decision="ONE_DECISION_ONLY",reviewed=self.base,review="PASS",
+            review_sha256=short.digest(note),lock_sha256="test",submission="STOP",
+            annual="NOT_GRANTED",maximum=short.once.attempt.MAXIMUM))
+        short.git("add","--",str(short.VERDICT),str(short.PERMIT))
+        short.git("commit","-q","-m","test declaration")
+        short.git("push","-q",str(self.remote),"HEAD:refs/heads/main")
+        return short.git("rev-parse","HEAD")
+
+    def test_failure_diagnostics(self):
+        failed = subprocess.CompletedProcess(["TEST"],1,stdout=b"STOP\n",stderr=b"cause\xff")
+        short.preserve(self.temp,"TEST",failed)
+        self.assertEqual((self.temp/"TEST.stdout").read_bytes(),failed.stdout)
+        self.assertEqual((self.temp/"TEST.stderr").read_bytes(),failed.stderr)
+        with self.assertRaises(FileExistsError):
+            short.preserve(self.temp,"TEST",failed)
+
+    def test_denial_despite_matching_digest(self):
+        rev = self.release(denied=True)
+        with self.assertRaisesRegex(ValueError,"review verdict"):
+            short.gate("test")
+        self.assertEqual(short.remote(),rev)
+
+    def test_rollback_between_gate_and_claim(self):
+        rev = self.release()
+        self.assertEqual(short.gate("test"),rev)
+        short.git("--git-dir="+str(self.remote),"update-ref","refs/heads/main",self.base,rev)
+        with self.assertRaises(subprocess.CalledProcessError):
+            short.claim(rev,"test")
+        self.assertEqual(short.remote(),self.base)
+
     def test_exclusive_publication(self):
         start = short.claim(self.base,"test")
         self.assertEqual(start,short.remote())

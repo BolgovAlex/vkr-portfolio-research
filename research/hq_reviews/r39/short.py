@@ -74,6 +74,20 @@ def prepare(work):
     return lock,observed,calls
 
 
+def admission(reviewed,lock):
+    """Фиксированная форма положительного заключения, публикация только после ревью"""
+    return (
+        "# R39. Независимое предварительное ревью\n\n"
+        "Результат - PASS, открытых замечаний по допуску нет\n\n"
+        f"Проверенная ревизия - {reviewed}\n\n"
+        f"SHA-256 описи - {lock}\n\n"
+        f"Опыт {ATTEMPT}, только решение на 28.02.2020. Проверены условия допуска, "
+        "входы, ограничение вызовов, запись начала, остановка при отказе и разделение полномочий. "
+        "Три вызова H, B, M, максимум восемь поисков Келли и четыре Марковица, без повторов. "
+        "Запуск разрешает отдельное решение штаба. Подача, торговля и годовой расчет закрыты\n"
+    ).encode()
+
+
 def gate(lock):
     require((ROOT/PERMIT).is_file() and (ROOT/VERDICT).is_file(),"NOT_GRANTED")
     require(not (ROOT/CLAIM).exists() and not (ROOT/CLAIM).is_symlink(),"already claimed")
@@ -88,7 +102,8 @@ def gate(lock):
                            review="PASS",review_sha256=digest((ROOT/VERDICT).read_bytes()),lock_sha256=lock,
                            submission="STOP",annual="NOT_GRANTED",maximum=once.attempt.MAXIMUM),
             "invalid release")
-    require(reviewed in (ROOT/VERDICT).read_text() and remote()==head,"unpublished or stale release")
+    require((ROOT/VERDICT).read_bytes()==admission(reviewed,lock),"review verdict")
+    require(remote()==head,"unpublished or stale release")
     return head
 
 
@@ -105,12 +120,21 @@ def claim(head,lock):
             git("diff","--name-status","--no-renames",head,start)=="A\t"+str(CLAIM)
             and json.loads(git("show",start+":"+str(CLAIM)))==record,"claim tree")
     # Только обычный fast-forward. При отказе или разрыве соединения продолжения нет
-    result = git("push","--porcelain",REPO,start+":refs/heads/main")
+    # Новый коммит выше проверен как прямой потомок. Сервер должен видеть ровно его родителя
+    result = git("push","--porcelain","--force-with-lease=refs/heads/main:"+head,REPO,start+":refs/heads/main")
     updates = [s for s in result.splitlines() if "\t" in s and ":refs/heads/main\t" in s]
     require(len(updates)==1 and updates[0].startswith(" \t"),"not a new fast-forward")
     require(remote()==start and not git("status","--porcelain","--untracked-files=all")
             and git("rev-parse","HEAD")==start and inventory()==lock,"claim not confirmed")
     return start
+
+
+def preserve(work,model,result):
+    for name,raw in (("stdout",result.stdout),("stderr",result.stderr)):
+        with (work/(model+"."+name)).open("xb") as file:
+            file.write(raw)
+            file.flush()
+            os.fsync(file.fileno())
 
 
 def launch(work):
@@ -135,7 +159,9 @@ def launch(work):
                 and call.directory==cwd and tuple(call.description["command"])==argv
                 and observed.executable==executable and capture_output and not check,"unreserved invocation")
         used.append(model)
-        return subprocess.run(argv,cwd=cwd,executable=executable,env=env,capture_output=True,check=False)
+        result = subprocess.run(argv,cwd=cwd,executable=executable,env=env,capture_output=True,check=False)
+        preserve(work,model,result)
+        return result
 
     answer = once.run_once(calls,observed,work/"run",proof.derive,diagnose,invoke)
     save(work/"result.json",dict(**answer,**receipt,invocations=used))
