@@ -81,6 +81,31 @@ def orders(fills, packets, marks):
     print("MATCH 1148 levels, 287 orders, 413 positions and", len(missed), "incomplete exits")
 
 
+def matched(fills, marks):
+    """Цена одной и той же части заявки в сравнении с WALK"""
+    rows = records("sol_4", "contrasts")
+    check(set(rows) == {(c, m) for c in ("THIN", "LAG") for m in "HBM"}, "contrasts")
+    for (case, model), row in rows.items():
+        qty = depth = all_in = full = 0
+        for (c, m, sid), x in fills.items():
+            if (c, m) != (case, model):
+                continue
+            base = fills["WALK", m, sid]
+            n = abs(x["signed_qty"])
+            check(n <= abs(base["signed_qty"]), "common volume")
+            qty += n
+            for sign, part in ((1, x), (-1, base)):
+                side = 1 if part["signed_qty"] >= 0 else -1
+                prefix = [price for v, price in part["curve"] for _ in range(v)][:n]
+                depth += sign*side*(sum(prefix)-n*part["curve"][0][1])*CENT
+                all_in += sign*((sum(prefix)-n*marks[m, sid])*side*CENT+sum(prefix)*3)
+                full += sign*sum(part[k+"_usd"] for k in ("move", "spread", "depth", "fee"))
+        same(row, dict(matched_qty=qty, matched_qty_depth_delta_usd=depth,
+                       matched_qty_all_in_delta_usd=all_in, all_in_delta_usd=full,
+                       volume_effect_all_in_usd=full-all_in), case, model)
+    print("MATCH 6 common-quantity contrasts")
+
+
 def rights(initial):
     prior = keyed(read(HQ/"r45/results/sol_3/output/rights.csv"), "model", SID, "origin")
     claims = records("sol_3", "rights", *ORDER, "origin")
@@ -201,6 +226,7 @@ def run(dest):
     packets, marks, initial = lines()
     orders(fills, packets, marks)
     rights(initial)
+    matched(fills, marks)
     summary = accounts(fills, expected, bands, initial)
     results = pairs(tables, bounds)
     dest.mkdir(parents=True, exist_ok=False)
