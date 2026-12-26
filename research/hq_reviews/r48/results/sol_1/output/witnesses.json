@@ -1,0 +1,1438 @@
+{
+  "B": {
+    "DELAY_ALL": {
+      "masks": {
+        "largest_return": {
+          "cash_micro": 20072088818,
+          "coefficient": "20072088818/20092275875",
+          "full_reserve_micro": 20092275875,
+          "mask": 256,
+          "model": "B",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "814261359754459/4272180434749500",
+              "quantities": {
+                "CUSIP.233331107": 28,
+                "CUSIP.478160104": 24,
+                "CUSIP.494368103": 25,
+                "CUSIP.871829107": 46,
+                "CUSIP.92343V104": 64,
+                "CUSIP.931142103": 0
+              },
+              "removed_shares": 6,
+              "reserve_micro": 19377251432,
+              "unused_micro": 694837386
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "5068182139/1567197518250",
+              "quantities": {
+                "CUSIP.233331107": 29,
+                "CUSIP.478160104": 25,
+                "CUSIP.494368103": 26,
+                "CUSIP.871829107": 47,
+                "CUSIP.92343V104": 64,
+                "CUSIP.931142103": 1
+              },
+              "removed_shares": 1,
+              "reserve_micro": 20029847152,
+              "unused_micro": 42241666
+            }
+          },
+          "payout": "DELAY_ALL",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "tradeoff": null
+      },
+      "transitions": {
+        "FLOOR": {
+          "leftover_integer_max": {
+            "cash_micro": 20092275874,
+            "quantities": {
+              "CUSIP.233331107": 28,
+              "CUSIP.478160104": 24,
+              "CUSIP.494368103": 25,
+              "CUSIP.871829107": 46,
+              "CUSIP.92343V104": 64,
+              "CUSIP.931142103": 0
+            },
+            "value_micro": 715024442
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "20092275875/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "257181131200/13",
+              "quantities": {
+                "CUSIP.233331107": 28,
+                "CUSIP.478160104": 24,
+                "CUSIP.494368103": 25,
+                "CUSIP.871829107": 46,
+                "CUSIP.92343V104": 64,
+                "CUSIP.931142103": 0
+              },
+              "reserve_micro": 19377251432,
+              "upper_included": "NO",
+              "upper_micro": "20092275875/1"
+            },
+            "value_micro": "715024443/1"
+          },
+          "max_issue_loss": null,
+          "max_reserve_drop": null,
+          "model": "B",
+          "payout": "DELAY_ALL",
+          "rule": "FLOOR",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "REMAINDER": {
+          "leftover_integer_max": {
+            "cash_micro": 16628090379,
+            "quantities": {
+              "CUSIP.233331107": 24,
+              "CUSIP.478160104": 20,
+              "CUSIP.494368103": 21,
+              "CUSIP.871829107": 39,
+              "CUSIP.92343V104": 54,
+              "CUSIP.931142103": 1
+            },
+            "value_micro": 143076358
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "482214621000/29",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "16485014021/1",
+              "quantities": {
+                "CUSIP.233331107": 24,
+                "CUSIP.478160104": 20,
+                "CUSIP.494368103": 21,
+                "CUSIP.871829107": 39,
+                "CUSIP.92343V104": 54,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 16485014021,
+              "upper_included": "NO",
+              "upper_micro": "482214621000/29"
+            },
+            "value_micro": "4149214391/29"
+          },
+          "max_issue_loss": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "16791816034/1",
+              "quantities": {
+                "CUSIP.233331107": 24,
+                "CUSIP.478160104": 21,
+                "CUSIP.494368103": 22,
+                "CUSIP.871829107": 39,
+                "CUSIP.92343V104": 54,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 16791816034,
+              "upper_included": "NO",
+              "upper_micro": "16854244757/1"
+            },
+            "after_sample_micro": "16791816034/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "16790065509/1",
+              "quantities": {
+                "CUSIP.233331107": 24,
+                "CUSIP.478160104": 21,
+                "CUSIP.494368103": 21,
+                "CUSIP.871829107": 40,
+                "CUSIP.92343V104": 55,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 16790065509,
+              "upper_included": "NO",
+              "upper_micro": "16791816034/1"
+            },
+            "before_sample_micro": "33581881543/2",
+            "boundary_micro": "16791816034/1",
+            "changes": {
+              "CUSIP.494368103": 1,
+              "CUSIP.871829107": -1,
+              "CUSIP.92343V104": -1
+            },
+            "reserve_change_micro": 1750525
+          },
+          "max_reserve_drop": {
+            "after": {
+              "lower_included": "NO",
+              "lower_micro": "160738207000/9",
+              "quantities": {
+                "CUSIP.233331107": 25,
+                "CUSIP.478160104": 22,
+                "CUSIP.494368103": 23,
+                "CUSIP.871829107": 42,
+                "CUSIP.92343V104": 58,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 17746412327,
+              "upper_included": "NO",
+              "upper_micro": "17885694099/1"
+            },
+            "after_sample_micro": "321709453891/18",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17823265376/1",
+              "quantities": {
+                "CUSIP.233331107": 26,
+                "CUSIP.478160104": 22,
+                "CUSIP.494368103": 23,
+                "CUSIP.871829107": 42,
+                "CUSIP.92343V104": 57,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 17823265376,
+              "upper_included": "YES",
+              "upper_micro": "160738207000/9"
+            },
+            "before_sample_micro": "160738207000/9",
+            "boundary_micro": "160738207000/9",
+            "changes": {
+              "CUSIP.233331107": -1,
+              "CUSIP.92343V104": 1
+            },
+            "reserve_change_micro": -76853049
+          },
+          "model": "B",
+          "payout": "DELAY_ALL",
+          "rule": "REMAINDER",
+          "scope": "FIXED_R21_SIZE"
+        }
+      }
+    },
+    "PLAN": {
+      "masks": {
+        "largest_return": {
+          "cash_micro": 20023308046,
+          "coefficient": "2860472578/2870325125",
+          "full_reserve_micro": 20092275875,
+          "mask": 512,
+          "model": "B",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "114841314537949/610311490678500",
+              "quantities": {
+                "CUSIP.233331107": 28,
+                "CUSIP.478160104": 24,
+                "CUSIP.494368103": 25,
+                "CUSIP.871829107": 46,
+                "CUSIP.92343V104": 64,
+                "CUSIP.931142103": 0
+              },
+              "removed_shares": 6,
+              "reserve_micro": 19377251432,
+              "unused_micro": 646056614
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "4722603961/809431685250",
+              "quantities": {
+                "CUSIP.233331107": 29,
+                "CUSIP.478160104": 25,
+                "CUSIP.494368103": 26,
+                "CUSIP.871829107": 46,
+                "CUSIP.92343V104": 65,
+                "CUSIP.931142103": 1
+              },
+              "removed_shares": 1,
+              "reserve_micro": 20006010003,
+              "unused_micro": 17298043
+            }
+          },
+          "payout": "PLAN",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "tradeoff": null
+      },
+      "transitions": {
+        "FLOOR": {
+          "leftover_integer_max": {
+            "cash_micro": 20092275874,
+            "quantities": {
+              "CUSIP.233331107": 28,
+              "CUSIP.478160104": 24,
+              "CUSIP.494368103": 25,
+              "CUSIP.871829107": 46,
+              "CUSIP.92343V104": 64,
+              "CUSIP.931142103": 0
+            },
+            "value_micro": 715024442
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "20092275875/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "257181131200/13",
+              "quantities": {
+                "CUSIP.233331107": 28,
+                "CUSIP.478160104": 24,
+                "CUSIP.494368103": 25,
+                "CUSIP.871829107": 46,
+                "CUSIP.92343V104": 64,
+                "CUSIP.931142103": 0
+              },
+              "reserve_micro": 19377251432,
+              "upper_included": "NO",
+              "upper_micro": "20092275875/1"
+            },
+            "value_micro": "715024443/1"
+          },
+          "max_issue_loss": null,
+          "max_reserve_drop": null,
+          "model": "B",
+          "payout": "PLAN",
+          "rule": "FLOOR",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "REMAINDER": {
+          "leftover_integer_max": {
+            "cash_micro": 16628090379,
+            "quantities": {
+              "CUSIP.233331107": 24,
+              "CUSIP.478160104": 20,
+              "CUSIP.494368103": 21,
+              "CUSIP.871829107": 39,
+              "CUSIP.92343V104": 54,
+              "CUSIP.931142103": 1
+            },
+            "value_micro": 143076358
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "482214621000/29",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "16485014021/1",
+              "quantities": {
+                "CUSIP.233331107": 24,
+                "CUSIP.478160104": 20,
+                "CUSIP.494368103": 21,
+                "CUSIP.871829107": 39,
+                "CUSIP.92343V104": 54,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 16485014021,
+              "upper_included": "NO",
+              "upper_micro": "482214621000/29"
+            },
+            "value_micro": "4149214391/29"
+          },
+          "max_issue_loss": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "16791816034/1",
+              "quantities": {
+                "CUSIP.233331107": 24,
+                "CUSIP.478160104": 21,
+                "CUSIP.494368103": 22,
+                "CUSIP.871829107": 39,
+                "CUSIP.92343V104": 54,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 16791816034,
+              "upper_included": "NO",
+              "upper_micro": "16854244757/1"
+            },
+            "after_sample_micro": "16791816034/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "16790065509/1",
+              "quantities": {
+                "CUSIP.233331107": 24,
+                "CUSIP.478160104": 21,
+                "CUSIP.494368103": 21,
+                "CUSIP.871829107": 40,
+                "CUSIP.92343V104": 55,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 16790065509,
+              "upper_included": "NO",
+              "upper_micro": "16791816034/1"
+            },
+            "before_sample_micro": "33581881543/2",
+            "boundary_micro": "16791816034/1",
+            "changes": {
+              "CUSIP.494368103": 1,
+              "CUSIP.871829107": -1,
+              "CUSIP.92343V104": -1
+            },
+            "reserve_change_micro": 1750525
+          },
+          "max_reserve_drop": {
+            "after": {
+              "lower_included": "NO",
+              "lower_micro": "160738207000/9",
+              "quantities": {
+                "CUSIP.233331107": 25,
+                "CUSIP.478160104": 22,
+                "CUSIP.494368103": 23,
+                "CUSIP.871829107": 42,
+                "CUSIP.92343V104": 58,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 17746412327,
+              "upper_included": "NO",
+              "upper_micro": "17885694099/1"
+            },
+            "after_sample_micro": "321709453891/18",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17823265376/1",
+              "quantities": {
+                "CUSIP.233331107": 26,
+                "CUSIP.478160104": 22,
+                "CUSIP.494368103": 23,
+                "CUSIP.871829107": 42,
+                "CUSIP.92343V104": 57,
+                "CUSIP.931142103": 1
+              },
+              "reserve_micro": 17823265376,
+              "upper_included": "YES",
+              "upper_micro": "160738207000/9"
+            },
+            "before_sample_micro": "160738207000/9",
+            "boundary_micro": "160738207000/9",
+            "changes": {
+              "CUSIP.233331107": -1,
+              "CUSIP.92343V104": 1
+            },
+            "reserve_change_micro": -76853049
+          },
+          "model": "B",
+          "payout": "PLAN",
+          "rule": "REMAINDER",
+          "scope": "FIXED_R21_SIZE"
+        }
+      }
+    }
+  },
+  "H": {
+    "DELAY_ALL": {
+      "masks": {
+        "largest_return": {
+          "cash_micro": 20783272109,
+          "coefficient": "20783272109/20879091849",
+          "full_reserve_micro": 20879091849,
+          "mask": 4096,
+          "model": "H",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "472712053429237/11755763874660960",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 31,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 21
+              },
+              "removed_shares": 7,
+              "reserve_micro": 20056925273,
+              "unused_micro": 726346836
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "42917632049/6723067575378",
+              "quantities": {
+                "CUSIP.233331107": 17,
+                "CUSIP.337932107": 27,
+                "CUSIP.478160104": 19,
+                "CUSIP.494368103": 32,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 1,
+              "reserve_micro": 20762856989,
+              "unused_micro": 20415120
+            }
+          },
+          "payout": "DELAY_ALL",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "tradeoff": {
+          "cash_micro": 20107149333,
+          "coefficient": "6702383111/6959697283",
+          "full_reserve_micro": 20879091849,
+          "mask": 8834,
+          "model": "H",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "8228070809911/534352903393680",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 30,
+                "CUSIP.74834L100": 44,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 21
+              },
+              "removed_shares": 9,
+              "reserve_micro": 19790245293,
+              "unused_micro": 316904040
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "11508969430075/609558126834272",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 27,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 31,
+                "CUSIP.74834L100": 44,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 21
+              },
+              "removed_shares": 6,
+              "reserve_micro": 20080292281,
+              "unused_micro": 26857052
+            }
+          },
+          "payout": "DELAY_ALL",
+          "scope": "FIXED_R21_SIZE"
+        }
+      },
+      "transitions": {
+        "FLOOR": {
+          "leftover_integer_max": {
+            "cash_micro": 20879091848,
+            "quantities": {
+              "CUSIP.233331107": 16,
+              "CUSIP.337932107": 26,
+              "CUSIP.478160104": 18,
+              "CUSIP.494368103": 31,
+              "CUSIP.74834L100": 45,
+              "CUSIP.871829107": 14,
+              "CUSIP.931142103": 21
+            },
+            "value_micro": 822166575
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "20879091849/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "939559133205/46",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 31,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 21
+              },
+              "reserve_micro": 20056925273,
+              "upper_included": "NO",
+              "upper_micro": "20879091849/1"
+            },
+            "value_micro": "822166576/1"
+          },
+          "max_issue_loss": null,
+          "max_reserve_drop": null,
+          "model": "H",
+          "payout": "DELAY_ALL",
+          "rule": "FLOOR",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "REMAINDER": {
+          "leftover_integer_max": {
+            "cash_micro": 17679692316,
+            "quantities": {
+              "CUSIP.233331107": 14,
+              "CUSIP.337932107": 23,
+              "CUSIP.478160104": 16,
+              "CUSIP.494368103": 27,
+              "CUSIP.74834L100": 39,
+              "CUSIP.871829107": 13,
+              "CUSIP.931142103": 18
+            },
+            "value_micro": 120246062
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "17679692317/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "17559446254/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 39,
+                "CUSIP.871829107": 13,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17559446254,
+              "upper_included": "NO",
+              "upper_micro": "17679692317/1"
+            },
+            "value_micro": "120246063/1"
+          },
+          "max_issue_loss": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "17153164406/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 22,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 26,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 12,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17153164406,
+              "upper_included": "NO",
+              "upper_micro": "17206500402/1"
+            },
+            "after_sample_micro": "17153164406/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17136409381/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 15,
+                "CUSIP.494368103": 26,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 13,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17136409381,
+              "upper_included": "NO",
+              "upper_micro": "17153164406/1"
+            },
+            "before_sample_micro": "34289573787/2",
+            "boundary_micro": "17153164406/1",
+            "changes": {
+              "CUSIP.337932107": -1,
+              "CUSIP.478160104": 1,
+              "CUSIP.871829107": -1
+            },
+            "reserve_change_micro": 16755025
+          },
+          "max_reserve_drop": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "34798486415/2",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 12,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17356945522,
+              "upper_included": "NO",
+              "upper_micro": "17443211394/1"
+            },
+            "after_sample_micro": "34798486415/2",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17389875398/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 22,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 13,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17389875398,
+              "upper_included": "NO",
+              "upper_micro": "34798486415/2"
+            },
+            "before_sample_micro": "69578237211/4",
+            "boundary_micro": "34798486415/2",
+            "changes": {
+              "CUSIP.337932107": 1,
+              "CUSIP.871829107": -1
+            },
+            "reserve_change_micro": -32929876
+          },
+          "model": "H",
+          "payout": "DELAY_ALL",
+          "rule": "REMAINDER",
+          "scope": "FIXED_R21_SIZE"
+        }
+      }
+    },
+    "PLAN": {
+      "masks": {
+        "largest_return": {
+          "cash_micro": 20778784621,
+          "coefficient": "2968397803/2982727407",
+          "full_reserve_micro": 20879091849,
+          "mask": 8,
+          "model": "H",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "24746600957143/618724414455840",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 31,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 21
+              },
+              "removed_shares": 7,
+              "reserve_micro": 20056925273,
+              "unused_micro": 721859348
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "896933761/137205460722",
+              "quantities": {
+                "CUSIP.233331107": 17,
+                "CUSIP.337932107": 27,
+                "CUSIP.478160104": 19,
+                "CUSIP.494368103": 32,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 1,
+              "reserve_micro": 20762856989,
+              "unused_micro": 15927632
+            }
+          },
+          "payout": "PLAN",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "tradeoff": {
+          "cash_micro": 20107173198,
+          "coefficient": "957484438/994242469",
+          "full_reserve_micro": 20879091849,
+          "mask": 10496,
+          "model": "H",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "90515497383821/5877881937330480",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 30,
+                "CUSIP.74834L100": 44,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 21
+              },
+              "removed_shares": 9,
+              "reserve_micro": 19790245293,
+              "unused_micro": 316927905
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "1644152709005/87079732404896",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 27,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 31,
+                "CUSIP.74834L100": 44,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 21
+              },
+              "removed_shares": 6,
+              "reserve_micro": 20080292281,
+              "unused_micro": 26880917
+            }
+          },
+          "payout": "PLAN",
+          "scope": "FIXED_R21_SIZE"
+        }
+      },
+      "transitions": {
+        "FLOOR": {
+          "leftover_integer_max": {
+            "cash_micro": 20879091848,
+            "quantities": {
+              "CUSIP.233331107": 16,
+              "CUSIP.337932107": 26,
+              "CUSIP.478160104": 18,
+              "CUSIP.494368103": 31,
+              "CUSIP.74834L100": 45,
+              "CUSIP.871829107": 14,
+              "CUSIP.931142103": 21
+            },
+            "value_micro": 822166575
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "20879091849/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "939559133205/46",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 31,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 21
+              },
+              "reserve_micro": 20056925273,
+              "upper_included": "NO",
+              "upper_micro": "20879091849/1"
+            },
+            "value_micro": "822166576/1"
+          },
+          "max_issue_loss": null,
+          "max_reserve_drop": null,
+          "model": "H",
+          "payout": "PLAN",
+          "rule": "FLOOR",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "REMAINDER": {
+          "leftover_integer_max": {
+            "cash_micro": 17679692316,
+            "quantities": {
+              "CUSIP.233331107": 14,
+              "CUSIP.337932107": 23,
+              "CUSIP.478160104": 16,
+              "CUSIP.494368103": 27,
+              "CUSIP.74834L100": 39,
+              "CUSIP.871829107": 13,
+              "CUSIP.931142103": 18
+            },
+            "value_micro": 120246062
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "17679692317/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "17559446254/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 39,
+                "CUSIP.871829107": 13,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17559446254,
+              "upper_included": "NO",
+              "upper_micro": "17679692317/1"
+            },
+            "value_micro": "120246063/1"
+          },
+          "max_issue_loss": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "17153164406/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 22,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 26,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 12,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17153164406,
+              "upper_included": "NO",
+              "upper_micro": "17206500402/1"
+            },
+            "after_sample_micro": "17153164406/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17136409381/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 15,
+                "CUSIP.494368103": 26,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 13,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17136409381,
+              "upper_included": "NO",
+              "upper_micro": "17153164406/1"
+            },
+            "before_sample_micro": "34289573787/2",
+            "boundary_micro": "17153164406/1",
+            "changes": {
+              "CUSIP.337932107": -1,
+              "CUSIP.478160104": 1,
+              "CUSIP.871829107": -1
+            },
+            "reserve_change_micro": 16755025
+          },
+          "max_reserve_drop": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "34798486415/2",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 12,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17356945522,
+              "upper_included": "NO",
+              "upper_micro": "17443211394/1"
+            },
+            "after_sample_micro": "34798486415/2",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17389875398/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 22,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 38,
+                "CUSIP.871829107": 13,
+                "CUSIP.931142103": 18
+              },
+              "reserve_micro": 17389875398,
+              "upper_included": "NO",
+              "upper_micro": "34798486415/2"
+            },
+            "before_sample_micro": "69578237211/4",
+            "boundary_micro": "34798486415/2",
+            "changes": {
+              "CUSIP.337932107": 1,
+              "CUSIP.871829107": -1
+            },
+            "reserve_change_micro": -32929876
+          },
+          "model": "H",
+          "payout": "PLAN",
+          "rule": "REMAINDER",
+          "scope": "FIXED_R21_SIZE"
+        }
+      }
+    }
+  },
+  "M": {
+    "DELAY_ALL": {
+      "masks": {
+        "largest_return": {
+          "cash_micro": 20721773665,
+          "coefficient": "4144354733/4156686632",
+          "full_reserve_micro": 20783433160,
+          "mask": 2,
+          "model": "M",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "22450140451920851/547163162782359032",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 25,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 46,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 7,
+              "reserve_micro": 19961266584,
+              "unused_micro": 760507081
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "7054682897/1367549901928",
+              "quantities": {
+                "CUSIP.233331107": 17,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 19,
+                "CUSIP.494368103": 29,
+                "CUSIP.74834L100": 46,
+                "CUSIP.871829107": 17,
+                "CUSIP.931142103": 23
+              },
+              "removed_shares": 1,
+              "reserve_micro": 20667198300,
+              "unused_micro": 54575365
+            }
+          },
+          "payout": "DELAY_ALL",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "tradeoff": {
+          "cash_micro": 20067127330,
+          "coefficient": "2006712733/2078343316",
+          "full_reserve_micro": 20783433160,
+          "mask": 6272,
+          "model": "M",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "3439224093907521/273581581391179516",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 25,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 8,
+              "reserve_micro": 19845031724,
+              "unused_micro": 222095606
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "2705798139606605/147313159210635124",
+              "quantities": {
+                "CUSIP.233331107": 17,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 6,
+              "reserve_micro": 20037649492,
+              "unused_micro": 29477838
+            }
+          },
+          "payout": "DELAY_ALL",
+          "scope": "FIXED_R21_SIZE"
+        }
+      },
+      "transitions": {
+        "FLOOR": {
+          "leftover_integer_max": {
+            "cash_micro": 20783433159,
+            "quantities": {
+              "CUSIP.233331107": 16,
+              "CUSIP.337932107": 25,
+              "CUSIP.478160104": 18,
+              "CUSIP.494368103": 28,
+              "CUSIP.74834L100": 46,
+              "CUSIP.871829107": 16,
+              "CUSIP.931142103": 22
+            },
+            "value_micro": 822166575
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "20783433160/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "956037925360/47",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 25,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 46,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "reserve_micro": 19961266584,
+              "upper_included": "NO",
+              "upper_micro": "20783433160/1"
+            },
+            "value_micro": "822166576/1"
+          },
+          "max_issue_loss": null,
+          "max_reserve_drop": null,
+          "model": "M",
+          "payout": "DELAY_ALL",
+          "rule": "FLOOR",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "REMAINDER": {
+          "leftover_integer_max": {
+            "cash_micro": 18159566235,
+            "quantities": {
+              "CUSIP.233331107": 15,
+              "CUSIP.337932107": 23,
+              "CUSIP.478160104": 16,
+              "CUSIP.494368103": 25,
+              "CUSIP.74834L100": 41,
+              "CUSIP.871829107": 15,
+              "CUSIP.931142103": 20
+            },
+            "value_micro": 116234859
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "18159566236/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "18043331376/1",
+              "quantities": {
+                "CUSIP.233331107": 15,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 25,
+                "CUSIP.74834L100": 41,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 20
+              },
+              "reserve_micro": 18043331376,
+              "upper_included": "NO",
+              "upper_micro": "18159566236/1"
+            },
+            "value_micro": "116234860/1"
+          },
+          "max_issue_loss": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "17207950837/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 21,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 24,
+                "CUSIP.74834L100": 39,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 19
+              },
+              "reserve_micro": 17207950837,
+              "upper_included": "NO",
+              "upper_micro": "17261286833/1"
+            },
+            "after_sample_micro": "17207950837/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17191195812/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 22,
+                "CUSIP.478160104": 15,
+                "CUSIP.494368103": 24,
+                "CUSIP.74834L100": 39,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 19
+              },
+              "reserve_micro": 17191195812,
+              "upper_included": "NO",
+              "upper_micro": "17207950837/1"
+            },
+            "before_sample_micro": "34399146649/2",
+            "boundary_micro": "17207950837/1",
+            "changes": {
+              "CUSIP.337932107": -1,
+              "CUSIP.478160104": 1,
+              "CUSIP.871829107": -1
+            },
+            "reserve_change_micro": 16755025
+          },
+          "max_reserve_drop": {
+            "after": {
+              "lower_included": "NO",
+              "lower_micro": "19298902220/1",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 24,
+                "CUSIP.478160104": 17,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 44,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 21
+              },
+              "reserve_micro": 19248412792,
+              "upper_included": "NO",
+              "upper_micro": "19301748788/1"
+            },
+            "after_sample_micro": "19300325504/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "19288534825/1",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 24,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 43,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 21
+              },
+              "reserve_micro": 19288534825,
+              "upper_included": "YES",
+              "upper_micro": "19298902220/1"
+            },
+            "before_sample_micro": "19298902220/1",
+            "boundary_micro": "19298902220/1",
+            "changes": {
+              "CUSIP.478160104": -1,
+              "CUSIP.74834L100": 1
+            },
+            "reserve_change_micro": -40122033
+          },
+          "model": "M",
+          "payout": "DELAY_ALL",
+          "rule": "REMAINDER",
+          "scope": "FIXED_R21_SIZE"
+        }
+      }
+    },
+    "PLAN": {
+      "masks": {
+        "largest_return": {
+          "cash_micro": 20742253665,
+          "coefficient": "592635819/593812376",
+          "full_reserve_micro": 20783433160,
+          "mask": 2,
+          "model": "M",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "22989315163216851/547163162782359032",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 25,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 46,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 7,
+              "reserve_micro": 19961266584,
+              "unused_micro": 780987081
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "870303271/195364271704",
+              "quantities": {
+                "CUSIP.233331107": 17,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 19,
+                "CUSIP.494368103": 29,
+                "CUSIP.74834L100": 46,
+                "CUSIP.871829107": 17,
+                "CUSIP.931142103": 23
+              },
+              "removed_shares": 1,
+              "reserve_micro": 20667198300,
+              "unused_micro": 75055365
+            }
+          },
+          "payout": "PLAN",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "tradeoff": {
+          "cash_micro": 20067411273,
+          "coefficient": "2866773039/2969061880",
+          "full_reserve_micro": 20783433160,
+          "mask": 2624,
+          "model": "M",
+          "packets": {
+            "FLOOR": {
+              "mean_absolute_share_error": "34429617619995503/2735815813911795160",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 25,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 8,
+              "reserve_micro": 19845031724,
+              "unused_micro": 222379549
+            },
+            "REMAINDER": {
+              "mean_absolute_share_error": "552379730285117/30063910042986760",
+              "quantities": {
+                "CUSIP.233331107": 17,
+                "CUSIP.337932107": 26,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 45,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "removed_shares": 6,
+              "reserve_micro": 20037649492,
+              "unused_micro": 29761781
+            }
+          },
+          "payout": "PLAN",
+          "scope": "FIXED_R21_SIZE"
+        }
+      },
+      "transitions": {
+        "FLOOR": {
+          "leftover_integer_max": {
+            "cash_micro": 20783433159,
+            "quantities": {
+              "CUSIP.233331107": 16,
+              "CUSIP.337932107": 25,
+              "CUSIP.478160104": 18,
+              "CUSIP.494368103": 28,
+              "CUSIP.74834L100": 46,
+              "CUSIP.871829107": 16,
+              "CUSIP.931142103": 22
+            },
+            "value_micro": 822166575
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "20783433160/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "956037925360/47",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 25,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 28,
+                "CUSIP.74834L100": 46,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 22
+              },
+              "reserve_micro": 19961266584,
+              "upper_included": "NO",
+              "upper_micro": "20783433160/1"
+            },
+            "value_micro": "822166576/1"
+          },
+          "max_issue_loss": null,
+          "max_reserve_drop": null,
+          "model": "M",
+          "payout": "PLAN",
+          "rule": "FLOOR",
+          "scope": "FIXED_R21_SIZE"
+        },
+        "REMAINDER": {
+          "leftover_integer_max": {
+            "cash_micro": 18159566235,
+            "quantities": {
+              "CUSIP.233331107": 15,
+              "CUSIP.337932107": 23,
+              "CUSIP.478160104": 16,
+              "CUSIP.494368103": 25,
+              "CUSIP.74834L100": 41,
+              "CUSIP.871829107": 15,
+              "CUSIP.931142103": 20
+            },
+            "value_micro": 116234859
+          },
+          "leftover_sup": {
+            "attained": false,
+            "cash_micro": "18159566236/1",
+            "interval": {
+              "lower_included": "YES",
+              "lower_micro": "18043331376/1",
+              "quantities": {
+                "CUSIP.233331107": 15,
+                "CUSIP.337932107": 23,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 25,
+                "CUSIP.74834L100": 41,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 20
+              },
+              "reserve_micro": 18043331376,
+              "upper_included": "NO",
+              "upper_micro": "18159566236/1"
+            },
+            "value_micro": "116234860/1"
+          },
+          "max_issue_loss": {
+            "after": {
+              "lower_included": "YES",
+              "lower_micro": "17207950837/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 21,
+                "CUSIP.478160104": 16,
+                "CUSIP.494368103": 24,
+                "CUSIP.74834L100": 39,
+                "CUSIP.871829107": 14,
+                "CUSIP.931142103": 19
+              },
+              "reserve_micro": 17207950837,
+              "upper_included": "NO",
+              "upper_micro": "17261286833/1"
+            },
+            "after_sample_micro": "17207950837/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "17191195812/1",
+              "quantities": {
+                "CUSIP.233331107": 14,
+                "CUSIP.337932107": 22,
+                "CUSIP.478160104": 15,
+                "CUSIP.494368103": 24,
+                "CUSIP.74834L100": 39,
+                "CUSIP.871829107": 15,
+                "CUSIP.931142103": 19
+              },
+              "reserve_micro": 17191195812,
+              "upper_included": "NO",
+              "upper_micro": "17207950837/1"
+            },
+            "before_sample_micro": "34399146649/2",
+            "boundary_micro": "17207950837/1",
+            "changes": {
+              "CUSIP.337932107": -1,
+              "CUSIP.478160104": 1,
+              "CUSIP.871829107": -1
+            },
+            "reserve_change_micro": 16755025
+          },
+          "max_reserve_drop": {
+            "after": {
+              "lower_included": "NO",
+              "lower_micro": "19298902220/1",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 24,
+                "CUSIP.478160104": 17,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 44,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 21
+              },
+              "reserve_micro": 19248412792,
+              "upper_included": "NO",
+              "upper_micro": "19301748788/1"
+            },
+            "after_sample_micro": "19300325504/1",
+            "before": {
+              "lower_included": "YES",
+              "lower_micro": "19288534825/1",
+              "quantities": {
+                "CUSIP.233331107": 16,
+                "CUSIP.337932107": 24,
+                "CUSIP.478160104": 18,
+                "CUSIP.494368103": 27,
+                "CUSIP.74834L100": 43,
+                "CUSIP.871829107": 16,
+                "CUSIP.931142103": 21
+              },
+              "reserve_micro": 19288534825,
+              "upper_included": "YES",
+              "upper_micro": "19298902220/1"
+            },
+            "before_sample_micro": "19298902220/1",
+            "boundary_micro": "19298902220/1",
+            "changes": {
+              "CUSIP.478160104": -1,
+              "CUSIP.74834L100": 1
+            },
+            "reserve_change_micro": -40122033
+          },
+          "model": "M",
+          "payout": "PLAN",
+          "rule": "REMAINDER",
+          "scope": "FIXED_R21_SIZE"
+        }
+      }
+    }
+  }
+}
