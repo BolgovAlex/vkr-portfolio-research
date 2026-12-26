@@ -1,0 +1,121 @@
+{
+  "run_id": "R36-US-Astra-01",
+  "status": "PASS_ARCHIVE_TEST_ONLY_NOT_GRANTED",
+  "question_id": "R36/Astra",
+  "reason_for_run": "Можно ли восстановить целые количества без эталона и отклонить неподтвержденный ответ",
+  "stage": "development",
+  "protocol_id": "738a4fbd446529ea835e0b22210758db7b8780cc",
+  "code_version_or_hash": "2aa662edef7dc3da831cc3fc050b04ee7823d147",
+  "input_hashes": {
+    "inputs.json": "ffb73b4cc16641fb4cdac1526ab4cb4b566ef28f125c97f5c0574fe950030750"
+  },
+  "data_period": [
+    "2020-01-31",
+    "2020-02-28"
+  ],
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "73c5a22383a4743d1356a8691c8ebe6d534909bd",
+    "role": "astra",
+    "country": "US",
+    "runtime": "CPython 3.13.2",
+    "libraries": "stdlib",
+    "scope": "US_DEVELOPMENT",
+    "models": [
+      "H",
+      "B",
+      "M"
+    ],
+    "path": "nominal",
+    "mode": "OWN",
+    "slots": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "primary_runs": 1,
+    "corrected_checks": 1,
+    "fit_runs": 0,
+    "optimizer_runs": 0,
+    "trading_runs": 0,
+    "risk_runs": 0,
+    "commitment": "16820665fbd37160370e58e0655f7a54037a6bff",
+    "blind_sha256": "692255d3699747bb175547ae5aa057995f92c85b9ca94042fe58934300a480a6",
+    "command": "python3.13 -I -B research/hq_reviews/r36/results/astra/run.py \"$PWD\" \"$work/out\""
+  },
+  "seed": null,
+  "started_at": "2026-12-26",
+  "ended_at": "2026-12-26",
+  "outputs": [
+    "output/blind.csv",
+    "output/certificates.csv",
+    "output/readiness.csv",
+    "output/refusals.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "actual_credit": "UNKNOWN",
+    "annual_paths": 0,
+    "attempt_sha256": "ee196529a434d9f9849c4eac8688eba8f797fae5429a8e0b1fd8f8c7c5d7649d",
+    "authorization": "NOT_GRANTED",
+    "cash_available": "UNKNOWN",
+    "certificates": 12,
+    "control_path": "research/hq_reviews/r32/results/astra/output/steps.csv",
+    "control_sha256": "f08337fd0bb1263e278b42d29170659706b4ce09b5ec3d264fad1f16930ebc5b",
+    "expected_stops": 69,
+    "expected_unknown": 12,
+    "fe_progression": "STOP",
+    "february_inputs": 3,
+    "february_quantities_issued": 0,
+    "january_tables": 3,
+    "mandatory_exits": 10,
+    "new_decisions": 0,
+    "new_solution": "UNKNOWN",
+    "new_trades": 0,
+    "provenance": "UNKNOWN",
+    "quantities": 58,
+    "searches": 0,
+    "status": "PASS",
+    "strict_holds": 8,
+    "submission": "STOP"
+  },
+  "errors": [
+    {
+      "version": "21332ec5ad9483bf4a60b70ad39040f9a11ae2f8",
+      "status": "STOP",
+      "step": "control binding",
+      "reason": "Различное окончание JSON в описях R32 и R36",
+      "correction": "Хеши обеих сериализаций проверены отдельно, blind.csv не изменился",
+      "recheck": "PASS"
+    }
+  ],
+  "review": {
+    "reviewer": "author",
+    "checks": [
+      "Хеши 188 входов",
+      "Фиксация трех ответов до открытия эталонов",
+      "Проверка папок расчета на наличие таблиц и их контрольных хешей",
+      "Байты R25 и контроль R32",
+      "Три задания и шесть обязательных отказов февраля",
+      "81 проверка отказа без частичной выдачи"
+    ],
+    "evidence": [
+      "test_accept.py",
+      "output/blind.csv",
+      "output/certificates.csv",
+      "output/readiness.csv",
+      "output/refusals.csv",
+      "output/result.json"
+    ],
+    "unresolved": [
+      "Третье решение и происхождение UNKNOWN, выдача STOP",
+      "FE STOP, зачисление UNKNOWN",
+      "Физическая изоляция всей программы не доказана"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
