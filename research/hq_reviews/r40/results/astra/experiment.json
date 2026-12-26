@@ -1,0 +1,90 @@
+{
+  "run_id": "R40_ASTRA_US_20200228_CROSS",
+  "status": "PASS_CONDITIONAL",
+  "question_id": "R40_ASTRA",
+  "reason_for_run": "Разделить вклад прогноза и портфеля в изменение среднего логарифма от H,H к B,B",
+  "stage": "development",
+  "protocol_id": "4e7690aec0e94c0b4eb92c2241827139abc9ef5f",
+  "code_version_or_hash": "4defb432c1749d1bf8942a56dc0696b7c05eb184",
+  "input_hashes": {
+    "inputs.json": "2206fb9e6a45164f4d8b9a58a890621c72e4c4dbce3f566a8791f7956d1be0eb"
+  },
+  "data_period": "US 2020-02-28",
+  "fit_label_cutoff": "2020-02-03",
+  "configuration": {
+    "forecasts": [
+      "H",
+      "B"
+    ],
+    "portfolios": [
+      "H",
+      "B",
+      "M"
+    ],
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "probability": "1/60",
+    "commission": "3/10000",
+    "residual_return": 0,
+    "weights": "BEFORE + decision.cash_limited_signed at MARK",
+    "scenario_count": 60,
+    "fit": false,
+    "searches": 0,
+    "trades": 0,
+    "assemblies": 1,
+    "log_precision": 60,
+    "scope": "CONDITIONAL",
+    "base": "8e028011d551926e65d170890d4504dc8846674e"
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/books.csv",
+    "output/coverage.csv",
+    "output/cross.csv",
+    "output/decomposition.csv",
+    "output/forecast_changes.csv",
+    "output/matrices.csv",
+    "output/pairs.csv",
+    "output/scenarios.csv",
+    "output/weights.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "counts": {
+      "books": 3,
+      "coverage": 12,
+      "cross": 12,
+      "decomposition": 6,
+      "forecast_changes": 6,
+      "matrices": 4,
+      "pairs": 12,
+      "scenarios": 720,
+      "weights": 59
+    },
+    "decomposition": "output/decomposition.csv",
+    "exact_residual_bp": "0",
+    "output/result.json": "25acae94cd454fab7c59ba7f1623e48fa32134d3160f78fa1ab7fc4df36de00e"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Astra, авторские тесты",
+    "checks": [
+      "8/8 PASS",
+      "59 weights, 720 multipliers, 48 bp checks PASS",
+      "max_error_bp=2.13e-14"
+    ],
+    "evidence": [
+      "test_astra.py",
+      "check_output.py",
+      "output/result.json"
+    ],
+    "verification_commit": "eb87f842187d6e0cca054fc8129b3f05b2979da8",
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
