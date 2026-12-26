@@ -9,7 +9,14 @@ from typing import NamedTuple
 SCOPE = "SYNTHETIC_ONLY"
 SESSION = "S"
 FE = "CUSIP.337932107"
-PACKET_COUNTS = {"H": 20, "B": 19, "M": 20}
+COMMON_PACKET_KEYS = frozenset("""
+CUSIP.00206R102 CUSIP.023608102 CUSIP.233331107 CUSIP.26441C204
+CUSIP.29364G103 CUSIP.478160104 CUSIP.494368103 CUSIP.580135101
+CUSIP.61174X109 CUSIP.65473P105 CUSIP.704326107 CUSIP.713448108
+CUSIP.74834L100 CUSIP.760759100 CUSIP.871829107 CUSIP.92343V104
+CUSIP.92345Y106 CUSIP.931142103 CUSIP.94106L109
+""".split())
+PACKET_KEYS = {"H": COMMON_PACKET_KEYS | {FE}, "B": COMMON_PACKET_KEYS, "M": COMMON_PACKET_KEYS | {FE}}
 CERT_FIELDS = (
     "session", "data_version", "scope", "universe_sha256", "events_sha256", "records",
     "cash_events", "completeness", "market_completeness", "authorization",
@@ -127,22 +134,25 @@ def load_certificate(folder):
 
 
 def held_quantities(folder, universe):
-    counts = dict.fromkeys(PACKET_COUNTS, 0)
     held = {}
     for row in rows(read_bytes(folder, "packets.csv"), "packets.csv", ("model", "security_id", "held", "scope")):
         model, sid = row["model"], row["security_id"]
         key = model, sid
-        require(model in counts and sid in universe and key not in held and row["scope"] == SCOPE, f"ключ позиции {key}")
+        require(model in PACKET_KEYS and sid in universe and key not in held and row["scope"] == SCOPE, f"ключ позиции {key}")
         amount = integer(row["held"], f"held {key}")
         require(amount >= 0, f"held {key}")
         held[key] = amount
-        counts[model] += 1
-    require(counts == PACKET_COUNTS, "состав сохраненных позиций")
+    for model, expected in PACKET_KEYS.items():
+        actual = {sid for m, sid in held if m == model}
+        require(
+            actual == expected,
+            f"состав сохраненных позиций {model}: пропущены {sorted(expected - actual)}, лишние {sorted(actual - expected)}",
+        )
     return held
 
 
 def old_rights(folder, universe):
-    claims = {model: [] for model in PACKET_COUNTS}
+    claims = {model: [] for model in PACKET_KEYS}
     seen = set()
     for row in rows(read_bytes(folder, "old.csv"), "old.csv", OLD_FIELDS):
         model, sid, origin = row["model"], row["security_id"], row["origin"]
@@ -162,7 +172,7 @@ def old_rights(folder, universe):
 def postings(folder, model, policy):
     if policy == "STRICT":
         raise ValueError("STOP: FE_NONSESSION CUSIP.337932107")
-    require(model in PACKET_COUNTS and policy in ("KEEP", "PLAN_CLOSE"), f"книга или режим {model}/{policy}")
+    require(model in PACKET_KEYS and policy in ("KEEP", "PLAN_CLOSE"), f"книга или режим {model}/{policy}")
     witness = load_certificate(folder)
     held = held_quantities(folder, witness.universe)
     old = old_rights(folder, witness.universe)[model]

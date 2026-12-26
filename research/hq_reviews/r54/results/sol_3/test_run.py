@@ -55,6 +55,25 @@ class EntitlementsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "режим"):
                 entitlements(folder, "B", "NEXT_CLOSE")
 
+    def test_exact_packet_keys_allow_reordering_and_reject_same_count_substitution(self):
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            for name in ("certificate.csv", "events.csv", "universe.csv", "old.csv"):
+                (folder / name).write_bytes((FOLDER / name).read_bytes())
+            body = (FOLDER / "packets.csv").read_bytes()
+            records = rows(body, "packets.csv", ("model", "security_id", "held"))
+            fields = list(records[0])
+            (folder / "packets.csv").write_bytes(encode_csv(fields, reversed(records)))
+            for model in ("H", "B", "M"):
+                self.assertEqual(entitlements(folder, model, "KEEP"), entitlements(FOLDER, model, "KEEP"))
+
+            jnj = next(row for row in records if row["model"] == "H" and row["security_id"] == JNJ)
+            self.assertEqual(jnj["held"], "19")
+            jnj.update(security_id="CUSIP.025537101", held="0")
+            (folder / "packets.csv").write_bytes(encode_csv(fields, records))
+            with self.assertRaisesRegex(ValueError, r"состав сохраненных позиций H.*CUSIP\.478160104.*CUSIP\.025537101"):
+                entitlements(folder, "H", "KEEP")
+
     def test_byte_hash_version_scope_and_count_are_validated(self):
         universe = (FOLDER / "universe.csv").read_bytes()
         events = (FOLDER / "events.csv").read_bytes()
