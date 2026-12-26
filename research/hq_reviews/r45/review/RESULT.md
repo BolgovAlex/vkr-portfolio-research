@@ -24,10 +24,10 @@
 
 ## Повтор из корня чистого клона
 
-Нужны CPython 3.13.2, PyArrow 21.0.0 и Git. В полном клоне достаточно второй команды. В частичном клоне получить объекты до отключения сети
+Нужны CPython 3.13.2, PyArrow 21.0.0 и Git. Для повторения R44 используй [отдельный список штаба](../sparse-replay.txt). В полном клоне достаточно второй команды. В частичном клоне заранее извлечь список из Git и получить объекты до отключения сети
 
 ~~~sh
-git sparse-checkout set --no-cone --stdin < research/hq_reviews/r45/sparse.txt
+git sparse-checkout set --no-cone --stdin < research/hq_reviews/r45/sparse-replay.txt
 sh research/hq_reviews/r45/verify.sh python3.13
 ~~~
 
