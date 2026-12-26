@@ -1,0 +1,86 @@
+{
+  "run_id": "r37_terra_a_signal_notional_guarantees",
+  "status": "code_pass_sources_unknown_independent_review_pending",
+  "question_id": "R37 Terra A",
+  "reason_for_run": "Find exact signal-notional existence and all-distribution thresholds for book and personal losses",
+  "stage": "development",
+  "protocol_id": "285ab5d3596f40b45fea9c64f456ce7333848eef:research/hq_reviews/r37/results/terra_a/PROTOCOL.md",
+  "code_version_or_hash": {
+    "research/hq_reviews/r37/results/terra_a/notional.py": "ea999b6f5c7ba8ce9bc88ba1f2932705870ad3759adfa16d27a906ea6e51978c",
+    "research/hq_reviews/r37/results/terra_a/loader.py": "853d9a93484985196f1e03fbcdeb68ef1c7162f9ad4c1879cd7d919bcc6b303a",
+    "research/hq_reviews/r37/results/terra_a/run.py": "2e45345dcc406dada8037d2a3c708338711efeed4f780a110863432c840a4165",
+    "research/hq_reviews/r37/results/terra_a/test_notional.py": "18f47670d22fe104ad25d119992635f73b5bcc772673fc864ef309f605f0a059",
+    "research/hq_reviews/r37/results/terra_a/test_loader.py": "82827ce53ff3d2e6ae6330aeb19b184b8d29260d19ef2811723a483a479f2ecc",
+    "research/hq_reviews/r37/results/terra_a/test_run.py": "33dc0f7cd20ca12081ef859b9028a1ff50e62ede54f872a9152e3bfb7486adf9",
+    "research/hq_reviews/r37/results/terra_a/test_same_d.py": "5b0aad73721e73843b8b53a5bdf195d81c11f50e130f245f4f84a02f27a67cf2"
+  },
+  "input_hashes": {
+    "research/hq_reviews/r35/inputs/limits.csv": "8d5507e1d7486bbbfc517ff403f9f5aaa90a81ee486ec4d0e1af3a90f4b20e84",
+    "research/hq_reviews/r35/results/terra_a/frontier.py": "a125c05df2b7fbbc46f20c7d684822228e1e2a5f06046b4365fb22ef7a14eab4",
+    "research/hq_reviews/r36/inputs/depth.csv": "1d63eb67c57760d3f86d777a032428fc107194262d70be2a5b930efa51f84f2c",
+    "research/hq_reviews/r36/results/terra_a/aggregate.py": "1d584ad05510d35c36e85e12d2b58b8515e143cfe9a6de26cfaa0ee82b45d40c",
+    "research/hq_reviews/r37/inputs/depth.csv": "83d35b7a4209b69c28415e6848a1021d9563465a1c951a803fef10c57b054c69"
+  },
+  "data_period": {
+    "signal": "2020-02-28",
+    "data_files": [
+      "research/hq_reviews/r35/inputs/limits.csv",
+      "research/hq_reviews/r36/inputs/depth.csv",
+      "research/hq_reviews/r37/inputs/depth.csv"
+    ]
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "commission_bps": 3,
+    "signal_loss_cap_bps": 10,
+    "first_price_cases": [
+      "S",
+      "S-0.01",
+      "S+0.01"
+    ],
+    "notional": "sum k*S in exact cents",
+    "scope": "TEST_ONLY",
+    "authorization": "NOT_GRANTED",
+    "new_trades": false,
+    "optimizer_search": false,
+    "annual_run": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "research/hq_reviews/r37/results/terra_a/output/boundaries.csv",
+    "research/hq_reviews/r37/results/terra_a/output/cases.csv",
+    "research/hq_reviews/r37/results/terra_a/output/hidden.csv",
+    "research/hq_reviews/r37/results/terra_a/output/input_hashes.csv",
+    "research/hq_reviews/r37/results/terra_a/output/issues.csv",
+    "research/hq_reviews/r37/results/terra_a/output/summary.json",
+    "research/hq_reviews/r37/results/terra_a/output/vectors.csv"
+  ],
+  "metrics": {
+    "positions": 11,
+    "books": 3,
+    "boundaries": 18,
+    "vector_rows": 198,
+    "hidden_example_rows": 3,
+    "personal_min_pass_below_max_violation": 9,
+    "posthoc_same_d_mixed_personal_status_cases": 0
+  },
+  "errors": [
+    "FE unproved off-session payment remains STOP",
+    "actual first price, depth, execution, slippage and full execution guarantee UNKNOWN",
+    "R34 prior exposure to later prices and historical sequence violation remain",
+    "post-hoc same-D personal-status check is descriptive only",
+    "incomplete synthetic coverage provider was rejected"
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [],
+    "evidence": [],
+    "unresolved": [
+      "independent review pending"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
