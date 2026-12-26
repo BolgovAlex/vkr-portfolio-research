@@ -1,0 +1,82 @@
+{
+  "run_id": "R44_ASTRA_US_SYNTHETIC_NAV",
+  "status": "PASS_SYNTHETIC_ONLY",
+  "question_id": "R44_ASTRA",
+  "reason_for_run": "Границы NAV и разностей при одной искусственной цене выпуска для всех трех книг",
+  "stage": "development",
+  "protocol_id": "f9575546834966be16f086fa62f3f4fa233e03cf",
+  "code_version_or_hash": "c7ab8755b751e59657d3ae75b970c5c24db9af82",
+  "input_hashes": {
+    "inputs.json": "b8b0f978fa5f3e84af41d39395d7ea1dd4fc09858d8606601e09b68fd4f26acb"
+  },
+  "data_period": "US 2020-02-28",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "ed43766a2ea40d474c57bb0844c502b4d90c0eee",
+    "scope": "SYNTHETIC_ONLY",
+    "books": [
+      "H",
+      "B",
+      "M"
+    ],
+    "issues": 19,
+    "cases": [
+      "MARK",
+      "TOUCH",
+      "NONE",
+      "BUY_ONLY",
+      "SELL_ONLY"
+    ],
+    "modes": [
+      "KEEP",
+      "PLAN_CLOSE"
+    ],
+    "commission": "0.0003",
+    "assemblies": 1,
+    "searches": 0,
+    "trades": 0,
+    "fit": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/bounds.csv",
+    "output/checks.csv",
+    "output/contributions.csv",
+    "output/valuations.csv",
+    "output/witnesses.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "rows": {
+      "bounds": 6,
+      "checks": 102,
+      "contributions": 114,
+      "valuations": 102,
+      "witnesses": 228
+    },
+    "nav_identity": "PASS",
+    "fe_invariance": "PASS",
+    "result_sha256": "118ff84344b4f0415adad2831a708f19c74c1d40244a8076a19aed14e7488fea"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Astra, авторские тесты",
+    "verification_commit": "2764a74e4fe26e09e794d9a6f63c7e2d7311683b",
+    "checks": [
+      "8/8 PASS",
+      "9119 issue prices PASS",
+      "12 edges PASS",
+      "102 balances PASS"
+    ],
+    "evidence": [
+      "test_bounds.py",
+      "check_output.py",
+      "output/checks.csv"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
