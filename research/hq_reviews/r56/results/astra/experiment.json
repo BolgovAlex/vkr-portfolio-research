@@ -1,0 +1,48 @@
+{
+  "role": "astra",
+  "cycle": "R56",
+  "scope": "PREFIX_R25_R33",
+  "market": "US",
+  "artifact_date_msk": "2026-12-27",
+  "question": "Как меняют порядок общие цены условного выхода и совместимы ли две границы относительно Марковица",
+  "start": "2019-12-31",
+  "end": "2020-02-28",
+  "assignment": "ef92c6c694ea962311bb32f1edb5d877db5add13",
+  "plan_commit": "8a5bd022bfd24144b7b4f91f901c8c2e34050619",
+  "code_commit": "21c207997cc9c0e14199f8c944d9e5ba1a4194ad",
+  "python": "CPython 3.13.2",
+  "dependencies": "stdlib",
+  "seed": null,
+  "protocol": "METHOD.md",
+  "input_manifest": "inputs.json",
+  "output_manifest": "output/sha256.txt",
+  "command": "python3.13 -I -B \"$a/run.py\" \"$PWD\" \"$work/out\"",
+  "outcome": "output/summary.json",
+  "input_checks": "PASS",
+  "checks": {
+    "author_tests_passed": [
+      "test_changed_input_stops",
+      "test_every_bound_and_supporting_sign",
+      "test_hashes_scopes_status",
+      "test_joint_minimality_and_common_prices",
+      "test_polygon_vertices_and_complete_faces",
+      "test_single_charge_and_growth",
+      "test_thresholds_and_cardinalities",
+      "test_zeros_ties_and_initial_equality"
+    ],
+    "rows": {
+      "limits": 126,
+      "vectors": 252,
+      "thresholds": 108,
+      "counts": 108,
+      "polygon": 80,
+      "supports": 16,
+      "joint": 2
+    },
+    "byte_replay": "PASS",
+    "svg_preview": "PASS",
+    "output_files": 13
+  },
+  "status": "AUTHOR_TESTS_PASS",
+  "hq_review": "PENDING"
+}
