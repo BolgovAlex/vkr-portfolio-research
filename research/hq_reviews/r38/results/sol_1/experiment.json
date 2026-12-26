@@ -1,0 +1,90 @@
+{
+  "run_id": "R38-sol_1-author",
+  "status": "PASS",
+  "question_id": "R38-sol_1",
+  "reason_for_run": "Проверить кассовый интерфейс и пределы 80% и 10% при условном выходе",
+  "stage": "development",
+  "protocol_id": "R38 Sol 1",
+  "code_version_or_hash": "1de9f8938e86b2c6c547ecb50409e5a375edc828a489d7fcd0bd6a3397e9c5c9",
+  "input_hashes": {
+    "manifest.json": "04b9f02e4d761bdb6af2d692866682392d81971ffc3157c3ed40eaf673002aa1"
+  },
+  "data_period": {
+    "archive_signal": "2020-01-31",
+    "conditional_signal": "2020-02-28"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "python": "3.13.2",
+    "packages": [],
+    "funds_sha256": "e2e33bf06a02e7bdcc74036f2ca497c78e9daba12a32f2447f6893224c91df1f",
+    "exit_margins_sha256": "a2aaa1f2f2f6f23312981cd9e6c122d7e2a5bb6a36501dc70be6492a96dcaee9",
+    "pinned_revision": "3e5ac754a588a6dd84d378be79d488fc7c577497",
+    "authorization": "NOT_GRANTED",
+    "new_searches": 0,
+    "new_trades": 0,
+    "annual_runs": 0
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/scenarios.csv",
+    "output/issues.csv",
+    "output/thresholds.csv",
+    "output/january_check.csv",
+    "output/refusals.csv",
+    "output/report.json",
+    "attempts/initial_unknown.json",
+    "attempts/inspection_guard.json"
+  ],
+  "metrics": {
+    "prepared_books": 3,
+    "prepared_files": 39,
+    "prepared_cases": 12,
+    "conditional_scenarios": 9,
+    "issue_rows": 177,
+    "thresholds": 62,
+    "reachable": 0,
+    "february_refusals": 6,
+    "author_tests_pass": 10
+  },
+  "errors": [
+    {
+      "status": "UNKNOWN",
+      "step": "preparation",
+      "cause": "В сокращенной копии отсутствовал закрепленный файл команды",
+      "resolution": "Догружены пути из описи команд R34",
+      "evidence": "attempts/initial_unknown.json"
+    },
+    {
+      "status": "STOP",
+      "step": "author_execution_guard",
+      "cause": "Локальный запрет дочерних процессов остановил inspect",
+      "resolution": "Допущены только inspect и check по закрепленным копиям",
+      "evidence": "attempts/inspection_guard.json"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Авторские тесты",
+      "Сверка с R37",
+      "Равенство NAV и денежных компонентов",
+      "Пороговые проверки"
+    ],
+    "evidence": [
+      "tests.log",
+      "output/report.json",
+      "output/refusals.csv"
+    ],
+    "unresolved": [
+      "Доказательства на 28.02 UNKNOWN",
+      "Выдача STOP",
+      "Очередь FE STOP",
+      "Выплата FE UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
