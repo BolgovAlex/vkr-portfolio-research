@@ -1,0 +1,89 @@
+{
+  "run_id": "R43_ASTRA_US_20200228_COMMON_VECTOR",
+  "status": "PASS_CONDITIONAL",
+  "question_id": "R43_ASTRA",
+  "reason_for_run": "Доказать достижимость или невозможность каждого строгого порядка трех книг при общих глубинах",
+  "stage": "development",
+  "protocol_id": "c86c17d13036feef31aa8ae0bbb7880adc664354",
+  "code_version_or_hash": "66c8681bc83fe16d7f6c6d157221e5636b057308",
+  "input_hashes": {
+    "inputs.json": "0d5806182e49a00553f84dc4c32e5cd374e6872e8ecb910df4da7df544976ec8"
+  },
+  "data_period": "US 2020-02-28",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "8e452612ecafbe9a55ca03ca04ecac525c1d99d6",
+    "books": [
+      "H",
+      "B",
+      "M"
+    ],
+    "forecasts": [
+      "H",
+      "B"
+    ],
+    "interpolation": [
+      "separate",
+      "once"
+    ],
+    "probability": "1/60",
+    "issues": 19,
+    "budget_rate": "0.001",
+    "equity_limit": "0.8",
+    "security_limit": "0.1",
+    "commission": "included once",
+    "multiplier_error": "1e-36",
+    "assemblies": 1,
+    "searches": 0,
+    "trades": 0,
+    "fit": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/balances.csv",
+    "output/checks.csv",
+    "output/exclusions.csv",
+    "output/orders.csv",
+    "output/signs.csv",
+    "output/witnesses.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "rows": {
+      "balances": 48,
+      "checks": 4,
+      "exclusions": 8,
+      "orders": 24,
+      "signs": 48,
+      "witnesses": 304
+    },
+    "orders": {
+      "NO": 8,
+      "UNKNOWN": 0,
+      "YES": 16
+    },
+    "result_sha256": "1df49d5c553a2ca9649408c46e802f3935334afb700fe162b4a7a76dd0efb075"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Astra, авторские тесты",
+    "verification_commit": "f27fcf3ed74c1e53d24278cd36f619a530025b22",
+    "checks": [
+      "8/8 PASS",
+      "304 depths PASS",
+      "48 book constraints PASS",
+      "48 strict signs PASS",
+      "8 exclusions PASS"
+    ],
+    "evidence": [
+      "test_orders.py",
+      "check_output.py",
+      "output/checks.csv"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
