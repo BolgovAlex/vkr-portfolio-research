@@ -1,0 +1,65 @@
+{
+  "run_id": "R45_ASTRA_US_FE_CASH",
+  "status": "PASS_PREPARATION_ONLY",
+  "question_id": "R45_ASTRA",
+  "reason_for_run": "Проверить эквивалентность пакета и состояния при одинаковом NAV",
+  "stage": "development",
+  "protocol_id": "579a4b15bd3f8f75863f6a973d68e23857e9ec02",
+  "code_version_or_hash": "041a94b03c2cf94295ee5c3683a704be6b300cd3",
+  "input_hashes": {
+    "inputs.json": "bd9ec4bdc1619081924eb30ebb2ae39e185968c264cb15474a95a6f4f4baf307"
+  },
+  "data_period": "US 2020-02-28",
+  "fit_label_cutoff": null,
+  "configuration": {
+    "base": "27eb213ca1f456be88cbf62c4e269aa48497818f",
+    "scope": "PREPARATION_ONLY",
+    "books": [
+      "H",
+      "B",
+      "M"
+    ],
+    "kit_files": 11,
+    "synthetic_controls": 3,
+    "fee_rate": "0.0003",
+    "assemblies": 1,
+    "searches": 0,
+    "trades": 0,
+    "fit": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/equivalence.csv",
+    "output/examples.csv",
+    "output/fe_keys.csv",
+    "output/r43_cells.csv",
+    "output/result.json"
+  ],
+  "metrics": {
+    "equal_nav": 15,
+    "equal_cash": 5,
+    "different_state": 15,
+    "next_orders_unknown": 15,
+    "result_sha256": "6894c6b960ce43a866ad960320e374dee618d844a9fb8c7385239960a8969064"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "Astra, авторские тесты",
+    "verification_commit": "024346d816c03e8f3be8f5171d3c4cb929baa861",
+    "checks": [
+      "9/9 PASS",
+      "59 changes and 2708 steps PASS",
+      "15 pairs PASS"
+    ],
+    "evidence": [
+      "test_staircase.py",
+      "check_output.py",
+      "output/equivalence.csv"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
