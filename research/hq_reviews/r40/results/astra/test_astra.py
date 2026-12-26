@@ -67,8 +67,8 @@ class Tests(unittest.TestCase):
         if score is None:
             self.fail("Нет оценки при известных доходностях")
         self.assertAlmostEqual(float(score), 10000*math.log1p(-0.00009), places=13)
-        self.assertEqual(evaluate(book, ("a", "b"), ((Q("0.1"), Q("-0.05")),)*60)[1][0],
-                         Q("1.01491"))
+        self.assertEqual(evaluate(book, ("a", "b"), ((Q("0.1"), Q("-0.05")),)*60)[1],
+                         (Q("1.01491"),)*60)
         with self.assertRaisesRegex(ValueError, "commission"):
             portfolio("H", before, dict(mark, full_settled_usd="44.998", full_unsettled_usd="19.993"),
                       positions, {"a": -2, "b": 2})
