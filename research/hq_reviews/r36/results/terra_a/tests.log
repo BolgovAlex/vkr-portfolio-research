@@ -1,0 +1,44 @@
+CPython: Python 3.13.16
+
+Initial synthetic test under isolated Python could not import aggregate; test path fixed and retested
+Reporting correction: actual first price UNKNOWN and synthetic depth assumptions added; prior fields compared unchanged
+
+Command: python3.13 -I -B research/hq_reviews/r36/results/terra_a/test_aggregate.py -v
+test_coverage_per_security_and_priority (__main__.AggregateTest.test_coverage_per_security_and_priority) ... ok
+test_exact_ten_bps_and_zero_k (__main__.AggregateTest.test_exact_ten_bps_and_zero_k) ... ok
+test_id_tie_break_and_input_order (__main__.AggregateTest.test_id_tie_break_and_input_order) ... ok
+test_impossible_personal_but_possible_book (__main__.AggregateTest.test_impossible_personal_but_possible_book) ... ok
+test_independent_full_enumeration (__main__.AggregateTest.test_independent_full_enumeration) ... ok
+test_no_gain_and_impossible_book (__main__.AggregateTest.test_no_gain_and_impossible_book) ... ok
+test_reject_below_limit_duplicate_and_bad_types (__main__.AggregateTest.test_reject_below_limit_duplicate_and_bad_types) ... ok
+test_two_different_witnesses_at_same_k (__main__.AggregateTest.test_two_different_witnesses_at_same_k) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.337s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r36/results/terra_a/test_loader.py
+test_invalid_csv_header_stops (__main__.LoaderTests.test_invalid_csv_header_stops) ... ok
+test_join_rejects_mismatch_duplicate_or_changed_status (__main__.LoaderTests.test_join_rejects_mismatch_duplicate_or_changed_status) ... ok
+test_missing_tampered_and_unallowed_inputs_stop (__main__.LoaderTests.test_missing_tampered_and_unallowed_inputs_stop) ... ok
+test_only_two_data_files_and_pinned_r35_code_are_read (__main__.LoaderTests.test_only_two_data_files_and_pinned_r35_code_are_read) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r36/results/terra_a/test_run.py
+test_absent_input_stops_with_key_and_fe_unchanged (__main__.BuildTests.test_absent_input_stops_with_key_and_fe_unchanged) ... ok
+test_exact_cap_and_depth_shortfall_are_separate (__main__.BuildTests.test_exact_cap_and_depth_shortfall_are_separate) ... ok
+test_nine_comparisons_and_witness_vectors (__main__.BuildTests.test_nine_comparisons_and_witness_vectors) ... ok
+test_rejects_tampered_witness (__main__.BuildTests.test_rejects_tampered_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+
+Command: python3.13 -I -B research/hq_reviews/r36/results/terra_a/run.py REPO_ROOT NEW_OUTPUT_DIRECTORY
+PASS: corrected build, two data inputs, nine comparisons and 132 witness rows
