@@ -1,0 +1,53 @@
+{
+  "approved_session_timestamp": "NOT_GRANTED",
+  "assembly_sha": "ee19c25d169fccb76fd6989da7ce1309dad9ff4c",
+  "authorization": "NOT_GRANTED",
+  "closed_boundary": "2020-03-02",
+  "market": "US",
+  "missing_or_conflicting_input": "STOP_DEPENDENT_STEP",
+  "missing_value_status": "UNKNOWN",
+  "observation": [
+    "security_id",
+    "approved_session",
+    "price_type",
+    "currency",
+    "unadjusted_per_share_price",
+    "exchange_event_time_with_offset",
+    "available_time_utc",
+    "correction_status"
+  ],
+  "precision": "EXACT_OR_SEPARATELY_APPROVED_CONVERSION",
+  "price_encoding": "POSITIVE_INTEGER_CENTS_PER_SHARE_USD",
+  "price_reads": 0,
+  "purpose": {
+    "LIMIT_CHECK": {
+      "books": "order_books",
+      "price_type": "APPROVED_PRIMARY_CLOSE_PRICE_FOR_LIMIT_CHECK",
+      "use": "PRICE_CONDITION_ONLY"
+    },
+    "RESIDUAL_VALUATION": {
+      "books": "required_books",
+      "price_type": "APPROVED_CLOSE_VALUATION_MARK",
+      "quantity_if_fully_executed": "held + change",
+      "quantity_if_refused": "held"
+    }
+  },
+  "request_sha256": "aeb39bb2a793831b960456a08885f4bc94908911a4830ec16af2c719c4265e74",
+  "reuse_across_purposes": "ONLY_IF_APPROVED_TYPES_TIMES_AND_BASIS_COINCIDE",
+  "reuse_rule": "ONE_APPROVED_OBSERVATION_PER_SECURITY_AND_PURPOSE_FOR_ALL_DEPENDENT_BOOKS",
+  "scope": "PREPARATION_ONLY",
+  "signal": "2020-02-28",
+  "source_provider": "NOT_REQUESTED",
+  "source_status": "NOT_REQUESTED",
+  "source_version": [
+    "approved_provider",
+    "source_dataset_version",
+    "schema_version",
+    "record_id",
+    "payload_sha256",
+    "approved_price_rule_version",
+    "approved_calendar_version"
+  ],
+  "substitution": "FORBIDDEN",
+  "transition": "STOP"
+}
