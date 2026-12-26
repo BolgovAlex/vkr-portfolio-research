@@ -19,10 +19,14 @@ def control(january, answers, manifests, frozen):
         expected = source.read(ROOT, archived)
         saved = source.unique(steps, m, JAN)
         raw = answers[m]["targets"]
+        # В R32 опись доказательств кодировалась без завершающего перевода строки
+        file_pins = {name:digest(data) for name,data in files.items()}
+        prior_pin = digest(tests.prior.encode(file_pins))
         require(row["slot"] == slot["slot"] and row["model"] == m and row["signal"] == JAN
                 and row["packet_lock_sha256"] == digest(bound.packet.lock) == saved["packet_lock_sha256"]
                 and bound.inventory_sha256 == saved["ledger_sha256"]
-                and row["files_sha256"] == saved["evidence_sha256"], "control binding")
+                and row["files_sha256"] == digest(encode(file_pins))
+                and prior_pin == saved["evidence_sha256"], "control binding")
         require(raw == expected and digest(raw) == row["targets_sha256"] == saved["targets_sha256"],
                 "January byte control")
         for payload in manifests.values():
@@ -42,7 +46,7 @@ def control(january, answers, manifests, frozen):
                             candidate_sha256=digest(files["candidate.json"]) if m != "M" else "",
                             proof_sha256=digest(files["proof.json"]) if m != "M" else "",
                             certificates_sha256=digest(files["certificates.json"]) if m == "M" else "",
-                            targets_sha256=digest(raw), reference=str(archived), reference_sha256=digest(expected),
+                            evidence_sha256=prior_pin, targets_sha256=digest(raw), reference=str(archived), reference_sha256=digest(expected),
                             reference_in_calculation=False, control="BYTE_MATCH", submission="STOP"))
     return results
 
