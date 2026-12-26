@@ -1,6 +1,6 @@
 {
   "run_id": "r37_terra_a_signal_notional_guarantees",
-  "status": "code_pass_sources_unknown_independent_review_pending",
+  "status": "code_pass_sources_unknown_independent_review_pass",
   "question_id": "R37 Terra A",
   "reason_for_run": "Find exact signal-notional existence and all-distribution thresholds for book and personal losses",
   "stage": "development",
@@ -74,12 +74,21 @@
     "incomplete synthetic coverage provider was rejected"
   ],
   "review": {
-    "reviewer": null,
-    "checks": [],
-    "evidence": [],
-    "unresolved": [
-      "independent review pending"
-    ]
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "11 positions, 9 R36 references, 18 boundaries and 198 witness rows independently checked",
+      "505 synthetic books independently enumerated including exact 10 bps and same-D cases",
+      "post-hoc same-D personal-status observation checked by independent dynamic programming",
+      "24 tests and byte-identical repeat of 7 outputs",
+      "3 data hashes, 2 prior code hashes and 7 local code hashes verified",
+      "15 missing, tampered and symlink input checks retained STOP without tables",
+      "R34 prior exposure and limits of Git chronology disclosed"
+    ],
+    "evidence": [
+      "reviewed candidate 4916d1f1a6398f4cde739d81bcf10cb0094e6289",
+      "research/hq_reviews/r37/results/terra_a/REVIEW.md"
+    ],
+    "unresolved": []
   },
   "student_decision": null,
   "supersedes": null
