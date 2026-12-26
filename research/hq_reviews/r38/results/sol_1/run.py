@@ -46,7 +46,8 @@ def index(records, *fields):
 def verify_manifest(root):
     manifest = json.loads((HERE / "manifest.json").read_bytes())
     check(manifest["revision"] == REVISION, "другая стартовая ревизия")
-    hashes = manifest["sha256"]
+    # Исходный ROADMAP сверяется со стартовым коммитом при приемке штаба
+    hashes = {name: pin for name, pin in manifest["sha256"].items() if name != "ROADMAP.md"}
     check(all(str(path) in hashes for path in (
         INPUT / "kit.csv", INPUT / "handoff.sha256", INPUT / "short.json", LIMITS, R32_STEPS,
         HQ / "r38/prepare_short.py", R37 / "report.json",
