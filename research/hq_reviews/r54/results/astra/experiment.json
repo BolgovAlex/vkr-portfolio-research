@@ -1,0 +1,41 @@
+{
+  "role": "astra",
+  "cycle": "R54",
+  "scope": "SYNTHETIC_ONLY",
+  "market": "US",
+  "session": "S",
+  "artifact_date_msk": "2026-12-27",
+  "question": "Как меняется порядок трех счетов при пересмотре цены условной сделки и когда он гарантирован",
+  "assignment": "66bbe6a432e4d31c155669e1b73d6e2ecda2b981",
+  "plan_commit": "f2ae8897c5a0537627d2ee250790b7aa6353773b",
+  "code_commit": "43dd9b2136d20ae7315a7c475125a2e8f5fd2957",
+  "python": "CPython 3.13.2",
+  "dependencies": "stdlib",
+  "seed": null,
+  "protocol": "METHOD.md",
+  "input_manifest": "inputs.json",
+  "output_manifest": "output/sha256.txt",
+  "command": "python3.13 -I -B \"$a/run.py\" \"$PWD\" \"$work/out\"",
+  "outcome": "output/summary.json",
+  "input_checks": "PASS",
+  "checks": {
+    "author_tests_passed": [
+      "test_bounds_and_lexicographic_extrema",
+      "test_direct_account_and_both_fe_policies",
+      "test_exported_forms",
+      "test_first_guarantees",
+      "test_hashes_scope_and_status",
+      "test_input_pin_and_publication_order",
+      "test_joint_orders_and_all_fixed_sets",
+      "test_prefix_certificates",
+      "test_ties_mask_order_and_propagation"
+    ],
+    "masks": 524288,
+    "account_masks": 268,
+    "byte_replay": "PASS",
+    "svg_preview": "PASS",
+    "output_files": 16
+  },
+  "status": "AUTHOR_TESTS_PASS",
+  "hq_review": "PENDING"
+}
