@@ -1,0 +1,83 @@
+{
+  "run_id": "r35_terra_a_signal_relative_exit_frontier",
+  "status": "code_pass_sources_unknown_independent_review_pass",
+  "question_id": "R35 Terra A",
+  "reason_for_run": "Price and first-block depth required for a signal-relative loss cap including commission",
+  "stage": "development",
+  "protocol_id": "983169cbd8984388cacde4514a54bbc8e50cac03:research/hq_reviews/r35/results/terra_a/PROTOCOL.md",
+  "code_version_or_hash": {
+    "research/hq_reviews/r35/results/terra_a/frontier.py": "a125c05df2b7fbbc46f20c7d684822228e1e2a5f06046b4365fb22ef7a14eab4",
+    "research/hq_reviews/r35/results/terra_a/loader.py": "e2ea319f1c46c8b054141edd6a4c347d33cd761a8887e15790aa3a2672708d98",
+    "research/hq_reviews/r35/results/terra_a/run.py": "23f362a9190e99d7c00b82a2834c79b08cbdf16da5d65dd617749e91437c528c",
+    "research/hq_reviews/r35/results/terra_a/test_frontier.py": "60d57850bec29bba0069cf38d96f7016bac2a8fe44a8a5ace536a99a1a6b7e4e",
+    "research/hq_reviews/r35/results/terra_a/test_loader.py": "4bb5ef7c0109c5893b951378cd149a6eed5c5bcf1b384e0962ddfe867ba49f61",
+    "research/hq_reviews/r35/results/terra_a/test_run.py": "664153646c469da5df1cf363f5dafe3d1e1c6f9054069c48d17cc2626ca546d0"
+  },
+  "input_hashes": {
+    "research/hq_reviews/r35/inputs/limits.csv": "8d5507e1d7486bbbfc517ff403f9f5aaa90a81ee486ec4d0e1af3a90f4b20e84"
+  },
+  "data_period": {
+    "signal": "2020-02-28",
+    "only_data_file": "research/hq_reviews/r35/inputs/limits.csv"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "commission_bps": 3,
+    "signal_loss_cap_bps": 10,
+    "first_price_cases": [
+      "S",
+      "S+0.01",
+      "S-0.01"
+    ],
+    "scope": "TEST_ONLY",
+    "authorization": "NOT_GRANTED",
+    "new_trades": false,
+    "optimization": false,
+    "annual_run": false
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "research/hq_reviews/r35/results/terra_a/output/cases.csv",
+    "research/hq_reviews/r35/results/terra_a/output/frontier.csv",
+    "research/hq_reviews/r35/results/terra_a/output/input_hashes.csv",
+    "research/hq_reviews/r35/results/terra_a/output/issues.csv",
+    "research/hq_reviews/r35/results/terra_a/output/summary.csv",
+    "research/hq_reviews/r35/results/terra_a/output/summary.json"
+  ],
+  "metrics": {
+    "positions": 11,
+    "frontier_rows": 1028,
+    "k_zero_impossible": 11,
+    "other_boundaries": 1017,
+    "summary_rows": 33,
+    "at_signal_k_equals_q": 4,
+    "at_signal_k_q_minus_1": 5,
+    "at_signal_k_q_minus_2": 2
+  },
+  "errors": [
+    "FE unproved off-session payment remains STOP",
+    "actual first price, depth, execution and slippage UNKNOWN",
+    "R34 prior exposure to later prices and historical sequence violation remain",
+    "initial isolated synthetic test import failed, corrected and retested"
+  ],
+  "review": {
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "11 positions, all 1028 exact boundaries and 33 fixed-price k values independently checked",
+      "17 tests and byte-identical repeat of 6 outputs",
+      "one source hash and 6 code hashes verified",
+      "audit hook confirmed only limits.csv was read as data",
+      "missing and tampered input retained STOP without tables",
+      "R34 prior exposure and limits of Git chronology disclosed"
+    ],
+    "evidence": [
+      "reviewed candidate 8e98f2674987e68aad8fb525307db9f398e09d6c",
+      "research/hq_reviews/r35/results/terra_a/REVIEW.md"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
