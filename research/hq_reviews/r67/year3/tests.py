@@ -176,7 +176,12 @@ class JointTests(unittest.TestCase):
             release=base/"grant"
             marker=base/"local"
             folder=base/"results"
-            g.persist(release,dict(manifest=g.digest(g.HERE/"annual_inputs.json")))
+            g.persist(release,dict(manifest=g.digest(g.HERE/"annual_inputs.json"),trial=g.TRIAL,
+                decision="ONE_PAIRED_PATH",annual_calls=72,application="PLAN_CLOSE_3",
+                independent="PASS",reviewed="a"*40,protocol=g.digest(auth.PROTOCOL),
+                scenario=g.digest(auth.SCENARIO),environment=g.digest(g.probe.ENVFILE),
+                schedule=g.LOCK,commands=g.ENGINE,original=g.digest(annual.OLD/"ANNUAL_PROTOCOL.md"),
+                single_use="f"*64))
             def lost():
                 g.persist(marker,dict(trial=g.TRIAL))
                 raise OSError("OFFLINE")
@@ -189,7 +194,28 @@ class JointTests(unittest.TestCase):
             self.assertEqual((receipt["start"],receipt["commands"],receipt["status"]),(None,0,"STOP"))
             self.assertEqual(receipt["blocked"],dict(kind="OSError",detail="OFFLINE"))
             self.assertEqual(receipt["unconfirmed_start"],dict(local_marker=True,retry=False,
+                             approval=g.digest(release),
                              unused=dict(commands=72,kelly_searches=192,markowitz_searches=96)))
+            with patch.object(auth,"DECISION",release), patch.object(auth,"START",marker):
+                pack=base/"record"
+                evidence.pack(folder,pack)
+                audit.audit(pack)
+                for key,value in (("commands",1),("status","OK"),("last_common",{"nominal":"2019-12-31"})):
+                    (folder/"attempt.json").write_text(json.dumps(dict(receipt,**{key:value})))
+                    evidence.pack(folder,base/key)
+                    with self.assertRaisesRegex(ValueError,"START_STOP"):
+                        audit.audit(base/key)
+                (folder/"attempt.json").write_text(json.dumps(receipt))
+                (folder/"nominal_result.json").write_text("{}")
+                evidence.pack(folder,base/"extra")
+                with self.assertRaisesRegex(ValueError,"START_EXTRA"):
+                    audit.audit(base/"extra")
+                (folder/"nominal_result.json").unlink()
+                marker.unlink()
+                receipt["unconfirmed_start"]["local_marker"]=False
+                (folder/"attempt.json").write_text(json.dumps(receipt))
+                evidence.pack(folder,base/"missing")
+                audit.audit(base/"missing")
 
     def test_prefix(self):
         with TemporaryDirectory() as tmp:

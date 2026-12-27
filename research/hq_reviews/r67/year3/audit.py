@@ -42,9 +42,27 @@ def prefix_status(record, errors):
         require(not bad.get("detail","").startswith("PREFIX/"),"PREFIX_FALSE_STOP")
 
 
+def unconfirmed(root, status):
+    """Проверяется только запись об остановке до подтверждения, без вывода об удаленном START"""
+    require(list(root.iterdir()) == [root/"attempt.json"], "START_EXTRA")
+    grant = verified.read(auth.DECISION)
+    auth.validate(grant,grant["reviewed"])
+    require(grant["manifest"] == g.digest(HERE/"annual_inputs.json"), "START_MANIFEST")
+    failure = status["blocked"]
+    require(set(failure) == {"kind","detail"} and type(failure["kind"]) is str
+            and failure["kind"] and type(failure["detail"]) is str, "START_CAUSE")
+    halted = dict(local_marker=auth.START.is_file(),retry=False,
+                  approval=g.digest(auth.DECISION),
+                  unused=dict(commands=72,kelly_searches=192,markowitz_searches=96))
+    expected = dict(trial=g.TRIAL,start=None,status="STOP",annual_risk="UNKNOWN",
+                    commands=0,last_common={},pilot_boundaries={},blocked=failure,
+                    unconfirmed_start=halted)
+    require(g.probe.encode(status) == g.probe.encode(expected), "START_STOP")
+    print("MATCH STOP before confirmation, no path certified")
+
+
 def audit(pack):
     require(verified.annual is annual and verified.g is g and verified.auth is auth, "VERIFIER")
-    verified.audit(pack)
     with TemporaryDirectory() as tmp:
         root = Path(tmp)/"restored"
         evidence.restore(pack,root)
@@ -52,6 +70,9 @@ def audit(pack):
         pins = verified.read(HERE/"annual_inputs.json")
         for name,value in pins["code"].items():
             require(g.digest(HERE/name)==value,"CODE/"+name)
+        if status["start"] is None:
+            return unconfirmed(root,status)
+        verified.audit(pack)
         errors = []
         paths = {path for path in ("nominal","zero") if (root/(path+"_result.json")).exists()}
         require(set(status["last_common"])==paths,"PATHS")

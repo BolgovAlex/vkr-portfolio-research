@@ -314,6 +314,7 @@ def execute(root):
     except Exception as error:
         if report["start"] is None:
             report["unconfirmed_start"] = dict(local_marker=auth.START.is_file(),retry=False,
+                                               approval=g.digest(auth.DECISION),
                                                unused=dict(commands=72,kelly_searches=192,markowitz_searches=96))
         report["blocked"] = {"kind":type(error).__name__,"detail":str(error)[:640]}
         raise
