@@ -1,0 +1,260 @@
+{
+  "cases": {
+    "delete_order_and_fill": {
+      "failed_date": "2037-01-05",
+      "last_callback": [
+        "session",
+        "2037-01-05"
+      ],
+      "phase": "session",
+      "result": {
+        "account": {
+          "cash_micro": 100000000000,
+          "date": "2037-01-02",
+          "marks_cents": {},
+          "model": "E",
+          "nav_micro": 100000000000,
+          "rights": [],
+          "stock": {},
+          "unsettled": []
+        },
+        "decisions": 1,
+        "issues": [
+          {
+            "key": "E/2037-01-05/session/request",
+            "reason": "Обработчик изменил переданный запрос"
+          }
+        ],
+        "journal_sha256": "4fa0dc2ede21ed7d1e2b229ab1e4c30a66f79974af9a2acc557ada723ef30bbe",
+        "last_common": "2037-01-02",
+        "model": "E",
+        "status": "STOP",
+        "transitions": 0
+      }
+    },
+    "foreign_account": {
+      "failed_date": "2037-01-05",
+      "last_callback": [
+        "session",
+        "2037-01-05"
+      ],
+      "phase": "session",
+      "result": {
+        "account": {
+          "cash_micro": 100000000000,
+          "date": "2037-01-02",
+          "marks_cents": {},
+          "model": "C",
+          "nav_micro": 100000000000,
+          "rights": [],
+          "stock": {},
+          "unsettled": []
+        },
+        "decisions": 1,
+        "issues": [
+          {
+            "key": "C/2037-01-05/session/account",
+            "reason": "Закрытие принадлежит другой книге или сессии"
+          }
+        ],
+        "journal_sha256": "d21aef1d49835997056c45a63e1a50e87a5b2a7832f9e9b84e79362e7a3a42c8",
+        "last_common": "2037-01-02",
+        "model": "C",
+        "status": "STOP",
+        "transitions": 0
+      }
+    },
+    "incomplete": {
+      "failed_date": "2037-01-08",
+      "last_callback": [
+        "session",
+        "2037-01-08"
+      ],
+      "phase": "session",
+      "result": {
+        "account": {
+          "cash_micro": 100000000000,
+          "date": "2037-01-07",
+          "marks_cents": {},
+          "model": "C",
+          "nav_micro": 100000000000,
+          "rights": [],
+          "stock": {},
+          "unsettled": []
+        },
+        "decisions": 2,
+        "issues": [
+          {
+            "key": "C/2037-01-08/income",
+            "reason": "Отсутствует искусственный поток прав"
+          }
+        ],
+        "journal_sha256": "b0db9f97f744ca91a29492d803bbd9488f928072b1b05f2dc3d8828a5a490e8b",
+        "last_common": "2037-01-07",
+        "model": "C",
+        "status": "UNKNOWN",
+        "transitions": 3
+      }
+    },
+    "missing_exit_in_packet": {
+      "failed_date": "2037-01-08",
+      "last_callback": [
+        "decision",
+        "2037-01-08"
+      ],
+      "phase": "decision",
+      "result": {
+        "account": {
+          "cash_micro": 93908167000,
+          "date": "2037-01-08",
+          "marks_cents": {
+            "SYN.A": 10200,
+            "SYN.X": 8000
+          },
+          "model": "E",
+          "nav_micro": 100098167000,
+          "rights": [],
+          "stock": {
+            "SYN.A": 45,
+            "SYN.X": 20
+          },
+          "unsettled": []
+        },
+        "decisions": 2,
+        "issues": [
+          {
+            "key": "E/2037-01-08/decision/SYN.X",
+            "reason": "Продажа отсутствует в пакете"
+          }
+        ],
+        "journal_sha256": "158d25821f48ea9d1b1e5be7a6be1ffd8e8ff165f75e6505b353d6b005353cb4",
+        "last_common": "2037-01-08",
+        "model": "E",
+        "status": "STOP",
+        "transitions": 4
+      }
+    },
+    "price_gap": {
+      "failed_date": "2037-01-08",
+      "last_callback": [
+        "session",
+        "2037-01-08"
+      ],
+      "phase": "session",
+      "result": {
+        "account": {
+          "cash_micro": 93908167000,
+          "date": "2037-01-07",
+          "marks_cents": {
+            "SYN.A": 10200,
+            "SYN.X": 8000
+          },
+          "model": "E",
+          "nav_micro": 100098167000,
+          "rights": [],
+          "stock": {
+            "SYN.A": 45,
+            "SYN.X": 20
+          },
+          "unsettled": []
+        },
+        "decisions": 2,
+        "issues": [
+          {
+            "key": "E/2037-01-08/session/prices_cents/SYN.X",
+            "reason": "Отсутствует необходимая цена"
+          }
+        ],
+        "journal_sha256": "a1af8ce452ca29831e99830ae10aeb24297ff1467d6c393fd87340dbd5a0a030",
+        "last_common": "2037-01-07",
+        "model": "E",
+        "status": "UNKNOWN",
+        "transitions": 3
+      }
+    },
+    "required_exit": {
+      "failed_date": "2037-01-09",
+      "last_callback": [
+        "session",
+        "2037-01-09"
+      ],
+      "phase": "continuation",
+      "result": {
+        "account": {
+          "cash_micro": 92907867000,
+          "date": "2037-01-09",
+          "marks_cents": {
+            "SYN.A": 10200,
+            "SYN.B": 10000,
+            "SYN.X": 7599
+          },
+          "model": "E",
+          "nav_micro": 100017667000,
+          "rights": [],
+          "stock": {
+            "SYN.A": 45,
+            "SYN.B": 10,
+            "SYN.X": 20
+          },
+          "unsettled": []
+        },
+        "decisions": 3,
+        "issues": [
+          {
+            "key": "E/2037-01-09/unfilled_exits/SYN.X",
+            "reason": "Не состоялся обязательный выход"
+          }
+        ],
+        "journal_sha256": "8ddfa704e1082492b5b822551cfa154ff0f1c3c963e011f187acdce848000dff",
+        "last_common": "2037-01-09",
+        "model": "E",
+        "status": "STOP",
+        "transitions": 5
+      }
+    }
+  },
+  "foreign_journal": {
+    "account": {
+      "cash_micro": 100000000000,
+      "date": "2037-01-02",
+      "marks_cents": {},
+      "model": "C",
+      "nav_micro": 100000000000,
+      "rights": [],
+      "stock": {},
+      "unsettled": []
+    },
+    "decisions": 0,
+    "issues": [
+      {
+        "key": "journal/1",
+        "reason": "Запись другого счета, разрыв или строки после остановки"
+      }
+    ],
+    "journal_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "last_common": "2037-01-02",
+    "model": "C",
+    "status": "STOP",
+    "transitions": 0
+  },
+  "future_price": {
+    "final_nav_difference_micro": -400120,
+    "first_execution_change_cents": 1,
+    "first_packet_sha256": "168967525ccc4d452bbb8961114f5c36c2f0928abe3500d77087c17f7ad8cc04",
+    "shifted_first_packet_sha256": "168967525ccc4d452bbb8961114f5c36c2f0928abe3500d77087c17f7ad8cc04"
+  },
+  "pending_at_short_end": {
+    "journal_sha256": "f54e8e040b6126f5d498c19a1dbbed90678c3c0f8e27ab1777b598aee8320738",
+    "last_common": "2037-01-12",
+    "pending": [
+      {
+        "amount_micro": 1559532000,
+        "origin": "2037-01-09",
+        "release": "2037-01-14",
+        "security_id": "SYN.X"
+      }
+    ],
+    "status": "OK"
+  },
+  "scope": "SYNTHETIC_ONLY"
+}
