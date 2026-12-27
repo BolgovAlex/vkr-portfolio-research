@@ -45,7 +45,13 @@ def role(name):
 
 def table(name,keys):
     answer=role(name).analyze(SOURCE/"analysis",FIXED)
-    assert answer["status"]=="OK",(name,answer["status"])
+    if name=="sol_2":
+        assert answer["status"]=="UNKNOWN" and len(answer["issues"])==2
+        assert {(r["key"],r["status"]) for r in answer["issues"]}=={
+            ("events/2020-03-13/CUSIP.233331107","UNKNOWN"),
+            ("fixed/events/2020-04-08/CUSIP.00206R102","UNKNOWN")}
+    else:
+        assert answer["status"]=="OK",(name,answer["status"])
     rows=answer["rows"]
     indexed={tuple(row[k] for k in keys):row for row in rows}
     assert len(indexed)==len(rows),name
@@ -178,7 +184,13 @@ def join_stages(ends,closes,controls,turns,all_flows,rights):
             for k in STAGES:
                 value=account[key][k+"_micro"]
                 if key in issues and k in ("initial","target"):
-                    assert value=="UNKNOWN",(key,k,value)
+                    if tag=="full":
+                        coeff=account[key]["unresolved"][k]
+                        q=next(r["held"] for r in affected if (r["model"],r["signal"])==key)
+                        assert value is None and coeff=={"events/2020-03-13/CUSIP.233331107":q if k=="initial" else -q}
+                        assert not account[key]["net_terms"]
+                    else:
+                        assert value=="UNKNOWN",(key,k,value)
                     row[tag+"_"+k]="UNKNOWN"
                 else:
                     row[tag+"_"+k]=integer(value)
@@ -286,7 +298,26 @@ def build(out):
     examples=role("astra").examples()
     faces=[{k:r[k] for k in ("case","status","rank","dimension")} for r in examples]
     assert faces and len({r["case"] for r in faces})==len(faces)
+    # Удержанные после сделки акции объясняют различие двух разбиений
+    comparison=read(SOURCE/"results/sol_2/output/cumulative.csv")
+    bridge=[]
+    for row in contrasts:
+        if row["signal"]!="ALL":
+            continue
+        v,=[r for r in comparison if r["pair"]==row["pair"] and r["end"]==row["end"]]
+        kept=D(v["old_actual_bp"])-D(row["until_execution_bp"])
+        after=sum(D(row[k+"_bp"]) for k in ("target_after","cash_cut","rejection"))
+        assert abs(kept+D(v["new_actual_bp"])-after)<D("1e-10")
+        assert abs(D(v["observed_net_bp"])-D(row["net_bp"]))<D("1e-10")
+        bridge.append(dict(pair=row["pair"],until_execution_bp=row["until_execution_bp"],
+                           held_after_bp=str(kept),new_buy_bp=v["new_actual_bp"],
+                           fee_effect_bp=row["fee_effect_bp"],net_bp=row["net_bp"]))
+    sys.path.insert(0,str(HERE))
+    from cash_bounds import verify
+    checks=verify(HQ,read)
     out.mkdir()
+    write(out/"ownership.csv",bridge)
+    write(out/"witness_check.csv",checks)
     for name,rows in (("book_stages",joint),("pair_stages",contrasts),("prices",bounds),("geometry",faces),("missing_rates",affected),
                       ("coefficient",rates)):
         write(out/(name+".csv"),rows)
