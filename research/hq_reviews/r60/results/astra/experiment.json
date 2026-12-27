@@ -1,0 +1,59 @@
+{
+  "role": "astra",
+  "cycle": "R60",
+  "scope": "SYNTHETIC_ONLY",
+  "date_msk": "2026-12-27",
+  "assignment": "420c1d52d0cd59f5416fecd43e2ba38f07df8ae9",
+  "plan_commit": "5aeafcebb4e4c81fa4fb89841a9af5f808bcb6ca",
+  "code_commit": "590c650f110d9dbae000316d8e44cc6478946cdb",
+  "question": "Почему строгое удержание сохраняет 30 акций, а близкая к целому покупка дает 29",
+  "protocol": "METHOD.md",
+  "commands": "README.md",
+  "inputs": "output/inputs.sha256",
+  "outputs": "output/sha256.txt",
+  "outcome": "output/summary.json",
+  "versions": [
+    "CPython 3.13.2",
+    "CPython 3.13.16"
+  ],
+  "dependencies": "stdlib",
+  "seed": null,
+  "methods": {
+    "H": "history",
+    "B": "boosted_market"
+  },
+  "interpolation": [
+    "separate",
+    "once"
+  ],
+  "current": [
+    "exact",
+    "binary64"
+  ],
+  "fee": "3/10000",
+  "equity_cap": "4/5",
+  "issue_cap": "1/10",
+  "scenario_weight": "1/60",
+  "annual_slots": "NOT_GRANTED",
+  "solver_command": "NOT_RUN",
+  "searches": 0,
+  "stages": "output/packing.json",
+  "H": "STOP initial balance",
+  "B": "OK",
+  "H_date_control": "OK, packaging only",
+  "witness_without_execution": "STOP",
+  "tests": [
+    "test_analytic_lots_all_modes",
+    "test_hold_margin_and_cell_boundary",
+    "test_margins_and_rank",
+    "test_mutated_packaging",
+    "test_no_solver_or_budget",
+    "test_requests_without_answers",
+    "test_single_share_change_both_directions",
+    "test_stage_and_date_boundary"
+  ],
+  "byte_replay": "PASS",
+  "output_files": 12,
+  "source_hashes": 17,
+  "review": "PENDING_HQ"
+}
