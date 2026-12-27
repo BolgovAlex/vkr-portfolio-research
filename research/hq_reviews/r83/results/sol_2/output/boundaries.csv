@@ -1,0 +1,15 @@
+case,year,model,signal,date,op,key,condition,status,reason,last_confirmed
+missing_close,2019,H,2018-12-31,2019-01-04,day,close/prices_cents/CUSIP.ZZ0000001,required_for_held_issue,UNKNOWN,Отсутствует требуемая цена,2019-01-03
+missing_close,2019,B,2018-12-31,2019-01-04,day,CUSIP.ZZ0000001,outside_positions_and_orders,OK,Ключ отсутствует в позициях и подачах,2019-01-04
+missing_close,2019,M,2018-12-31,2019-01-04,day,CUSIP.ZZ0000001,outside_positions_and_orders,OK,Ключ отсутствует в позициях и подачах,2019-01-04
+missing_close,2021,H,2020-12-31,2021-01-06,day,CUSIP.ZZ0000002,outside_positions_and_orders,OK,Ключ отсутствует в позициях и подачах,2021-01-06
+missing_close,2021,B,2020-12-31,2021-01-06,day,close/prices_cents/CUSIP.ZZ0000002,required_for_held_issue,UNKNOWN,Отсутствует требуемая цена,2021-01-05
+missing_close,2021,M,2020-12-31,2021-01-06,day,CUSIP.ZZ0000002,outside_positions_and_orders,OK,Ключ отсутствует в позициях и подачах,2021-01-06
+mandatory_exit,2019,H,2019-01-31,2019-02-01,day,CUSIP.ZZ0000001,known_close_below_limit,OK,"Позиция сохранена, следующий сигнал блокируется",2019-02-01
+mandatory_exit,2019,H,2019-01-31,2019-02-01,day,close/prices_cents/CUSIP.ZZ0000001,required_close_missing,UNKNOWN,Отсутствует требуемая цена,2019-01-31
+mandatory_exit,2019,H,2019-01-31,2019-02-28,day,CUSIP.ZZ0000001,valued_until_next_signal_without_new_order,OK,"Закрытие подтверждено, подача на новом сигнале блокируется сохраненным отказом",2019-02-28
+unsupported_event,2019,H,2019-01-31,2019-02-01,day,CUSIP.ZZ0000001,zero_opening_position,OK,По нулевой позиции право не возникает,2019-02-01
+unsupported_event,2019,H,2019-01-31,2019-02-01,day,actions/events/CUSIP.ZZ0000001,positive_opening_position,STOP,Неподдержанное событие,2019-01-31
+dividend_access,2019,H,2019-08-30,2019-09-30,day,CUSIP.ZZ0000001,signal_close_payment,OK,Сумма остается требованием для сигнала,2019-09-30
+dividend_access,2019,H,2019-09-30,2019-10-01,day,reserve_micro,reserve_exceeds_signal_cash_despite_payment,STOP,Лимитный резерв покупок превышает кассу сигнала,2019-09-30
+dividend_access,2019,H,2019-09-30,2019-10-01,day,CUSIP.ZZ0000001,available_on_next_open,OK,Выплата доступна на открытии без повторного начисления,2019-10-01
