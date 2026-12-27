@@ -81,9 +81,15 @@ def prepare(dest):
     subset(SHARED / "schedule.csv", dest / "schedule.csv")
     with (dest / "calendar.csv").open(newline="") as f:
         grid = list(csv.DictReader(f))
-    example = json.loads((SHARED / "artificial.json").read_bytes())[1]
+    initial, later = json.loads((SHARED / "artificial.json").read_bytes())
+    example = dict(later, document=initial["document"])
+    doc = example["document"]
+    need(doc["training_dates"] == [doc["intervals"][0][0], doc["intervals"][-1][0]])
+    need(doc["last_train_exit"] == max(t[2] for t in doc["intervals"]) == doc["intervals"][-1][2])
+    need(all(a < b < c < "2018-12-31" for a, b, c in doc["intervals"]))
     for year in YEARS:
         payload = test_calendar(year, [r for r in grid if r["year"] == year], example)
+        need(doc["last_train_exit"] < min(payload["signals"]))
         out = dest / ("synthetic_" + year + ".json")
         out.write_text(json.dumps(payload, allow_nan=False, sort_keys=True, separators=(",", ":"))+"\n")
     print("MATCH two calendar grids, 24 synthetic signals, 504 synthetic daily inputs")
