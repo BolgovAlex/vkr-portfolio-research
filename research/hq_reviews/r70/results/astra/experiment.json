@@ -1,0 +1,83 @@
+{
+  "experiment_id": "r70_astra_archive_growth",
+  "version": "1.0",
+  "date": "2026-12-27",
+  "scope": "US_ARCHIVE_2019_2021_DEVELOPMENT",
+  "question": "Повторяется ли знак парной разности роста при трех отдельных годовых стартах и как влияют края года",
+  "base_sha": "1358088f23896d74c70a446abfb5559f983ca302",
+  "code_sha": "fa6319cff6f175719728815af27834b57413148f",
+  "seed": null,
+  "randomness": false,
+  "protocol": [
+    "../../HQ_REVIEW_R70.md#astra",
+    "../../ARCHIVE_PROTOCOL.md",
+    "../../DATA.md",
+    "METHOD.md"
+  ],
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "19f43fad1dbb8b2e2a5e94fc9735cc0d86c1e704283d95c17549ee34ac05ed7f",
+  "config": {
+    "initial_usd_per_book": 100000,
+    "archive_years": [
+      2019,
+      2020,
+      2021
+    ],
+    "common_end_2020": "2020-12-30",
+    "fee_bp": 3,
+    "main_pair": "B-M",
+    "pairs": [
+      "B-M",
+      "B-H",
+      "H-M"
+    ],
+    "annual_ratio_reference": "201/200",
+    "weights": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "drop_one_weight": "1/2",
+    "solver_calls": 0,
+    "market_runs": 0
+  },
+  "commands": [
+    "python3.13 -I -B research/hq_reviews/r70/results/astra/test_astra.py -v",
+    "python3.13 -I -B research/hq_reviews/r70/results/astra/run.py \"$PWD\" \"$work/out\"",
+    "diff -qr research/hq_reviews/r70/results/astra/output \"$work/out\""
+  ],
+  "results": {
+    "summary": "output/summary.json",
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "2600c0bcb53dcda372787f1fb0fe1d2712ce230b180df2effa86027c878a063c",
+    "years": 9,
+    "segments": 117
+  },
+  "validation": {
+    "runtime": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "dependencies": "stdlib",
+    "tests_passed_per_runtime": 16,
+    "output_bytes": "MATCH",
+    "checks": [
+      "28 role digests",
+      "9 books",
+      "108 boundaries",
+      "product identities",
+      "annual resets",
+      "253 common dates"
+    ],
+    "notes": [
+      "Первый тест с условным номером сессии 0 выявил смешение нуля и пустого ключа. Исправлено, весь набор пройден заново"
+    ],
+    "review": "HQ_PENDING"
+  },
+  "limitations": {
+    "source_status_2020": "ABSENT",
+    "current_2019_2021": "UNKNOWN",
+    "independent_validation": "UNKNOWN",
+    "new_runs": "NOT_GRANTED"
+  }
+}
