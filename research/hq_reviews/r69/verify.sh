@@ -13,4 +13,6 @@ cmp "$work/slices.json" "$p/slices.json"
 "$py" -B -I "$p/replay.py" "$work/roles"
 "$py" -B -I "$p/comparison.py" "$work/new"
 diff -qr "$p/inputs" "$work/new"
+"$py" -B -I "$p/panel.py" "$work/new/comparison.csv" > "$work/summary.svg"
+cmp "$work/summary.svg" "$p/summary.svg"
 echo 'MATCH joint outputs'
