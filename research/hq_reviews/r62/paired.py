@@ -108,7 +108,8 @@ def verify(pair, end):
             raw["usability"]=="STOP" and raw["actual_payment"]==raw["cash_available"]=="UNKNOWN" and
             event["source_status"]=="cash_amount_and_payable_supported" and
             event["usability"]=="CONDITIONAL" and event["cash_failure"]=="False" and
-            event["scheduled_date"]==a["scheduled"] and event["event_evidence"] and
+            event["scheduled_date"]==a["scheduled"] and
+            event["event_evidence"]=="SCENARIO_ONLY/PLAN_CLOSE_3/"+fingerprint(a) and
             Fraction(event["cash_per_share_usd"])==Fraction(event["source_cash_usd"])==
             Fraction(a["historical_share_usd"])>0,key+"/TERMS")
     require(event["pay_after_window"]==str(int(a["scheduled"]>end)) and

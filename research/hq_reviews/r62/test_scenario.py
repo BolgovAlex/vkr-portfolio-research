@@ -16,7 +16,8 @@ SID = "SYNTHETIC.TEST61"
 
 def example(path):
     identity = dict(signal=SIGNAL,date=EX,security_id=SID)
-    event = dict(identity,source_cash_usd="0.0",cash_per_share_usd="",event_type="dividends",
+    event = dict(identity,v1_security_id="SYNTH.TEST61.COMMON",source_symbol="FAKE",
+        split_ratio="",source_split_ratio="1.0",source_cash_usd="0.0",cash_per_share_usd="",event_type="dividends",
         source_status="unresolved_cash_amount_or_payment",cash_failure="True",basis_failure="False",
         scheduled_date="",usability="STOP",event_evidence="",pay_after_year="UNKNOWN",
         pay_after_window="UNKNOWN",actual_payment="UNKNOWN",cash_available="UNKNOWN")
@@ -24,12 +25,6 @@ def example(path):
         source_close_usd="90.3",share_factor_from_anchor="1",cash_failure="true",basis_failure="false",
         unit="USD",unit_evidence="nominal_close_candidate_usd",admissible="UNKNOWN",
         admissible_close_usd="",reason="CASH_FAILURE")
-    changes = {
-        "event":dict(cash_per_share_usd="0.37",source_cash_usd="0.37",scheduled_date=PAY,
-            source_status="cash_amount_and_payable_supported",cash_failure="False",usability="CONDITIONAL",
-            event_evidence="SYNTHETIC.TEST61",pay_after_window="0",pay_after_year="0"),
-        "close":dict(cash_failure="false",admissible="OK",admissible_close_usd="90.3",reason=""),
-    }
     data = b.Data.__new__(b.Data)
     data.path = path
     data.days = [PRIOR,EX,PAY]
@@ -39,20 +34,23 @@ def example(path):
     data.price = b.load("sol_4").process
     data.src = SimpleNamespace(universe={SIGNAL:[dict(signal=SIGNAL,security_id=SID,active="1")]})
     data.events = {(SIGNAL,EX):[event]}
-    data.closes = {(SIGNAL,EX):[close],(SIGNAL,PAY):[dict(close,**changes["close"],date=PAY)]}
+    data.closes = {(SIGNAL,EX):[close],(SIGNAL,PAY):[dict(close,cash_failure="false",admissible="OK",
+        admissible_close_usd="90.3",reason="",date=PAY)]}
     data.settle = {}
     data.execution = {}
     data.coverage = {(SIGNAL,EX):[dict(identity,event_rows="1",source_observation="REPORTED")],
                      (SIGNAL,PAY):[dict(identity,date=PAY,event_rows="0",source_observation="NO_SOURCE_ROW")]}
-    a = dict(identity,**p.SCOPE,scenario=p.SCENARIO,historical_share_usd="0.37",
+    a = dict(identity,**p.SCOPE,scenario=p.SCENARIO,v1_security_id=event["v1_security_id"],
+             symbol="FAKE",historical_share_usd="0.37",
              nominal_close_usd="90.30",scheduled=PAY,currency="USD",security_class="COMMON",
              terms_row_sha256="e"*64,close_sha256=p.fingerprint(close),event_sha256=p.fingerprint(event))
-    def offer(request):
-        item = request["original"]
-        field = "event" if "event_type" in item else "close"
-        return dict(status="OK",**p.SCOPE,key="/".join(p.identity(item)),
-                    original_sha256=p.fingerprint(item),assumption_sha256=p.fingerprint(a),changes=changes[field])
-    pair = p.propose(path,a,p.sources(data,a),dict(event=offer,close=offer))
+    income,price = p.role("sol_3"),p.role("sol_4")
+    # Две роли используют разные префиксы вымышленных ключей
+    def synthetic_event(request):
+        key,item,plan = income.parsed_request(request)
+        assert plan["security_id"]==SID and SID.startswith("SYNTHETIC.")
+        return income.draft(key,item,plan,p.fingerprint(a),PAY)
+    pair = p.propose(path,a,p.sources(data,a),dict(event=synthetic_event,close=price.propose))
     return data,pair
 
 
