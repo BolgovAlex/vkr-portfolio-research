@@ -16,4 +16,9 @@ diff -qr "$p/control/facts" "$work/control"
 "$py" -B -I "$p/replay.py" "$work/roles"
 "$py" -B -I "$p/joint.py" "$work/new"
 diff -qr "$p/inputs" "$work/new"
-echo 'MATCH joint outputs'
+"$py" -B -I -S "$p/scale.py" "$work/factors"
+diff -qr "$p/factors" "$work/factors"
+"$py" -B -I -S "$p/layout.py" "$work/layout"
+diff -qr "$p/layout" "$work/layout"
+shasum -a 256 -c "$p/role.sha256" > "$work/role.log"
+echo 'MATCH joint outputs and data for R71'
