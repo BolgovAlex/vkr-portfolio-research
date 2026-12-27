@@ -37,7 +37,15 @@ def simulate(model, roles, fixture, tamper=None):
     def inputs(signal, day):
         income, market, pair = example.inputs(signal,day)
         if day=="2020-01-08" and isinstance(tamper,str):
-            if tamper=="other_price":
+            if tamper in ("absent","empty","null","unknown","wrong","inconsistent"):
+                quote, = [r for r in market["closes"] if r["security_id"]==pair["security_id"]]
+                need(quote.pop("source_close_usd")=="63.05",quote)
+                changes = {"empty":"","null":None,"unknown":"UNKNOWN","wrong":"83.25"}
+                if tamper in changes:
+                    quote["source_close_usd"] = changes[tamper]
+                if tamper=="inconsistent":
+                    quote["cash_failure"] = "false"
+            elif tamper=="other_price":
                 quote, = [r for r in market["closes"] if r["security_id"]=="SYN.002"]
                 need(quote["source_close_usd"]==quote["admissible_close_usd"]=="66.15",quote)
                 quote.update(source_close_usd="500.00",admissible_close_usd="500.00")
@@ -151,9 +159,11 @@ def control():
          not any(r["kind"]=="session" and r["date"]=="2020-01-08" for r in trace),"joint")
     mutations = {}
     for model in "EC":
-        for case in ("drop_closes","drop_events","duplicate_closes","duplicate_events","other_price"):
+        for case in ("drop_closes","drop_events","duplicate_closes","duplicate_events","other_price",
+                     "absent","empty","null","unknown","wrong","inconsistent"):
             result, journal = simulate(model,roles,fixture,case)
-            wanted = "UNKNOWN" if case.startswith("drop") else "STOP"
+            missing = case.startswith("drop") or case in ("absent","empty","null","unknown")
+            wanted = "UNKNOWN" if missing else "STOP"
             need(result["status"]==wanted and result["last_common"]=="2020-01-07"
                  and journal[:-1]==books["nominal",model][0][:len(journal)-1]
                  and journal[-2]["date"]=="2020-01-07"
