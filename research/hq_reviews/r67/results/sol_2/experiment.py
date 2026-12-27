@@ -11,6 +11,17 @@ SLICE_FAULTS = {
     "event_key_conflict": ("events", "signal"),
     "price_key_conflict": ("closes", "date"),
 }
+SOURCE_PRICE_ABSENCE = {
+    "source_price_missing": {},
+    "source_price_empty": {"source_close_usd": ""},
+    "source_price_none": {"source_close_usd": None},
+    "source_price_unknown": {"source_close_usd": "UNKNOWN"},
+}
+SOURCE_PRICE_FAULTS = {
+    **SOURCE_PRICE_ABSENCE,
+    "source_price_changed": {"source_close_usd": "63.06"},
+    "source_price_missing_other_conflict": {"reason": "измененная строка"},
+}
 
 
 def local_prepare(data, pair, quantity, bucket, source):
@@ -81,6 +92,10 @@ class Fixture:
                     rows.append(deepcopy(rows[i]))
                 else:
                     rows[i][change] = "2020-01-09"
+            if self.fault in SOURCE_PRICE_FAULTS:
+                row = next(r for r in prices["closes"] if r["security_id"] == pair["security_id"])
+                row.pop("source_close_usd")
+                row.update(SOURCE_PRICE_FAULTS[self.fault])
         return actions, prices, pair
 
     def check_account(self, request):
