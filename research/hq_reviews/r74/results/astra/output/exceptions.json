@@ -1,0 +1,47 @@
+[
+  {
+    "request": {
+      "op": "loss_limit",
+      "terminal_micro": [
+        null,
+        null,
+        null
+      ]
+    },
+    "response": {
+      "bad_mass": "0",
+      "es95_micro": null,
+      "missing_mass": "1",
+      "status": "OK",
+      "upper_mass": "1",
+      "var95_micro": null,
+      "verdict": "UNKNOWN"
+    },
+    "source": "SYNTHETIC_ONLY"
+  },
+  {
+    "request": {
+      "op": "loss_limit"
+    },
+    "response": {
+      "reason": "нет поля terminal_micro",
+      "status": "UNKNOWN"
+    },
+    "source": "SYNTHETIC_ONLY"
+  },
+  {
+    "request": {
+      "op": "loss_limit",
+      "terminal_micro": [
+        75000000000,
+        -1,
+        null
+      ]
+    },
+    "response": {
+      "reason": "нужен неотрицательный целый капитал или null",
+      "status": "STOP"
+    },
+    "source": "SYNTHETIC_ONLY"
+  }
+]
