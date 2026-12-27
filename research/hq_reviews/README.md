@@ -10,6 +10,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R74](r74/HQ_REVIEW_R74.md) | Когда недостающие исходы не мешают опровергнуть соблюдение лимита потерь | [Раздел главы](r75/README.md), [границы](r75/inputs/bounds.csv), [остановки](r75/inputs/limits.csv), [приемка](r75/review/RESULT.md) |
 | [R73](r73/HQ_REVIEW_R73.md) | Как комиссия меняет выбор еще до списания денег | [Выводы для главы](r74/README.md), [доли](r74/inputs/targets.csv), [покупки](r74/inputs/purchases.csv), [продажи](r74/inputs/sales.csv), [приемка](r74/review/RESULT.md) |
 | [R72](r72/HQ_REVIEW_R72.md) | Как движение рынка меняет знак доходности, порядок пар и просадки | [Выводы для главы](r73/README.md), [12 окон](r73/inputs/drawdowns.svg), [четыре шкалы](r73/inputs/summary.csv), [приемка](r73/review/RESULT.md) |
 | [R71](r71/HQ_REVIEW_R71.md) | Как различить годовые риски при трех режимах М04 | [Выводы для главы](r72/README.md), [индекс и просадки](r71/results/astra/output/figure.svg), [условные цены](r72/PRICES.md), [приемка](r72/review/RESULT.md) |
