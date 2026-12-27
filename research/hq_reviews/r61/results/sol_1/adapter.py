@@ -102,24 +102,21 @@ class Trades:
 NO_TRADES = Trades(F(0), F(0), F(0), 0, 0, 0, 0)
 
 
-def csv_rows(file, columns, key, date_field, end, *, validate_rows=True):
-    """Читать строки до первой даты за концом среза"""
+def dated_csv_rows(file, columns, key, date_field, end):
+    """Проверить даты во всей таблице, за концом среза оставить только дату"""
     try:
         with file.open(encoding="utf-8", newline="") as stream:
-            reader = csv.DictReader(stream, strict=True)
-            header = reader.fieldnames or []
+            reader = csv.reader(stream, strict=True)
+            header = next(reader, [])
             require(len(header) == len(set(header)) and set(columns) <= set(header),
                     key, "другой заголовок таблицы")
-            previous = ""
-            for row in reader:
-                today = iso_day(row[date_field], key)
-                if today > end:
-                    break
-                if validate_rows:
-                    require(None not in row and None not in row.values() and today >= previous,
-                            f"{key}/{today}", "нарушены состав полей или календарный порядок")
-                previous = today
-                yield row
+            date_column = header.index(date_field)
+            for fields in reader:
+                if not fields:
+                    continue
+                today = iso_day(fields[date_column] if date_column < len(fields) else None, key)
+                row = dict(zip(header, fields, strict=True)) if today <= end and len(fields) == len(header) else None
+                yield today, row
     except FileNotFoundError:
         raise Refusal("UNKNOWN", key, "нет таблицы") from None
     except (UnicodeError, csv.Error):
@@ -139,13 +136,15 @@ def daily_index(file, key, expected, end):
     """Проверить ключи дат до разбора денежных остатков"""
     rows, conflicts, latest = {}, {}, ""
     try:
-        for row in csv_rows(file, DAILY_FIELDS, key, "date", end, validate_rows=False):
-            today = row["date"]
+        for today, row in dated_csv_rows(file, DAILY_FIELDS, key, "date", end):
+            if today > end:
+                latest = max(latest, today)
+                continue
             if today <= latest:
                 reason = "повторное закрытие" if today in rows else "нарушен порядок закрытий"
             elif today not in expected:
                 reason = "закрытие вне календаря среза"
-            elif None in row or None in row.values():
+            elif row is None:
                 reason = "нарушен состав полей закрытия"
             else:
                 rows[today] = row
@@ -201,7 +200,14 @@ def order_index(folder, model, name, executions, end):
     key = f"{model}/{name}"
     table: dict[str, dict[str, dict[str, str]]] = {}
     active = {signal: day for signal, day in executions.items() if day <= end}
-    for row in csv_rows(folder / model / f"{name}.csv", LOG_FIELDS[name], key, id_date, end):
+    latest = ""
+    for today, row in dated_csv_rows(folder / model / f"{name}.csv", LOG_FIELDS[name], key, id_date, end):
+        if today > end:
+            latest = max(latest, today)
+            continue
+        if row is None or today < latest:
+            raise Refusal("STOP", f"{key}/{today}", "нарушены состав полей или календарный порядок")
+        latest = today
         signal, sid = row["signal"], row["security_id"]
         if name == "signals" and signal in executions and executions[signal] > end:
             continue
@@ -305,12 +311,29 @@ def earnings_from_journal(folder, dates, panel):
     try:
         rows = json.loads(path.read_bytes())
         require(isinstance(rows, list), "rights.json", "ожидается список дневных проводок")
-        previous_day = dict(zip(dates[1:], dates, strict=False))
+        end = dates[-1]
+        seen_future = False
+        dated_rows = []
+        first_return = None
         for row in rows:
             require(isinstance(row, dict), "rights.json", "неверная структура проводки")
-            model, today = row.get("model"), iso_day(row.get("date"), "rights.json")
-            if today > dates[-1]:
+            today = iso_day(row.get("date"), "rights.json")
+            if today > end:
+                seen_future = True
+            elif seen_future:
+                if first_return is None or today < first_return[0]:
+                    first_return = today, row.get("model")
+            else:
+                dated_rows.append((today, row))
+        if first_return is not None:
+            today, model = first_return
+            problems.append(Refusal("STOP", f"{model}/rights/{today}", "проводка вернулась к дате среза"))
+
+        previous_day = dict(zip(dates[1:], dates, strict=False))
+        for today, row in dated_rows:
+            if first_return is not None and today >= first_return[0]:
                 continue
+            model = row.get("model")
             key = f"{model}/rights/{today}"
             require(model in BOOKS and today in previous_day and (model, today) not in earned,
                     key, "лишняя или повторная запись книги и сессии")
@@ -321,7 +344,8 @@ def earnings_from_journal(folder, dates, panel):
             require(before is not None and left == after == before + grant - paid, key,
                     "проводки прав не восстанавливают остаток")
             earned[model, today] = grant
-        missing = [(model, day) for day in dates[1:] for model in BOOKS if (model, day) not in earned]
+        missing = [(model, day) for day in dates[1:] if first_return is None or day < first_return[0]
+                   for model in BOOKS if (model, day) not in earned]
         if missing:
             model, today = missing[0]
             diagnostics.append(dict(key=f"{model}/rights/{today}", reason="нет строки проводок за сессию"))

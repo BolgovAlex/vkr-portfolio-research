@@ -80,16 +80,82 @@ class CalendarTests(unittest.TestCase):
         self.assert_prefix_before_conflict(answer, dates, repeated=1)
         self.assertIn(f"H/daily/{dates[1]}", [issue["key"] for issue in answer["issues"]])
 
-    def test_daily_stops_at_first_out_of_scope_date(self):
+    def test_daily_return_after_future_close_cuts_before_the_returned_date(self):
+        for repeated, duplicate in ((1, True), (1, False), (2, True)):
+            with self.subTest(repeated=repeated, duplicate=duplicate), TemporaryDirectory() as temp:
+                root = Path(temp) / "books"
+                dates = fixture(root)
+                self.conflicting_closing(root, later=3, repeated=repeated)
+                if not duplicate:
+                    path = root / "B" / "daily.csv"
+                    with path.open(newline="") as stream:
+                        rows = list(csv.DictReader(stream))
+                    del rows[repeated]
+                    write_rows(path, DAILY_FIELDS, rows)
+                answer = measure(root, dates[2])
+                self.assert_prefix_before_conflict(answer, dates, repeated)
+
+    def test_future_amounts_and_non_date_fields_do_not_affect_metrics(self):
         with TemporaryDirectory() as temp:
             root = Path(temp) / "books"
             dates = fixture(root)
+            end = dates[2]
+            baseline = measure(root, end)
             path = root / "B" / "daily.csv"
             lines = path.read_text().splitlines()
-            path.write_text("\n".join([*lines[:4], f"B,{dates[3]},", lines[2], "broken"]) + "\n", encoding="utf-8")
-            answer = measure(root, dates[2])
-        self.assertEqual((answer["status"], answer["last_common"]), ("OK", dates[2]))
-        self.assertEqual([row["date"] for row in answer["accounts"]["B"]["daily"]], dates[:3])
+            future = ",".join(["B", dates[3], *["not-money"] * (len(DAILY_FIELDS) - 2)])
+            path.write_text("\n".join([*lines[:4], future, f",{dates[4]}"]) + "\n", encoding="utf-8")
+            for table, columns in LOG_FIELDS.items():
+                path = root / "B" / f"{table}.csv"
+                date_field = "signal" if table == "signals" else "execution"
+                with path.open(newline="") as stream:
+                    rows = [row for row in csv.DictReader(stream) if row[date_field] <= end]
+                rows.append(dict.fromkeys(columns, "not-a-value") | {date_field: dates[3]})
+                write_rows(path, columns, rows)
+            path = root / "rights.json"
+            journal = [row for row in json.loads(path.read_bytes()) if row["date"] <= end]
+            journal.append({"date": dates[3], "model": ["not-a-book"], "earned": "not-money"})
+            path.write_text(json.dumps(journal), encoding="utf-8")
+            answer = measure(root, end)
+        self.assertEqual((answer["status"], answer["last_common"]), ("OK", end))
+        self.assertEqual(answer, baseline)
+
+    def test_return_after_future_key_in_signals_submitted_and_fills(self):
+        for table, columns in LOG_FIELDS.items():
+            for duplicate in (True, False):
+                with self.subTest(table=table, duplicate=duplicate), TemporaryDirectory() as temp:
+                    root = Path(temp) / "books"
+                    dates = fixture(root)
+                    end = dates[2]
+                    path = root / "B" / f"{table}.csv"
+                    date_field = "signal" if table == "signals" else "execution"
+                    with path.open(newline="") as stream:
+                        rows = list(csv.DictReader(stream))
+                    before = [row for row in rows if row[date_field] <= end]
+                    future = next(row for row in rows if row[date_field] > end)
+                    returned = before[0]
+                    write_rows(path, columns, [*(before if duplicate else before[1:]), future, returned])
+                    answer = measure(root, end)
+                    self.assertEqual((answer["status"], answer["last_common"]), ("STOP", end))
+                    self.assertIn(f"B/{table}/{returned[date_field]}", [issue["key"] for issue in answer["issues"]])
+                    self.assertIsNone(answer["accounts"]["B"]["gross_turnover_micro"])
+
+    def test_rights_return_after_future_date_does_not_count_the_returned_day(self):
+        for duplicate in (True, False):
+            with self.subTest(duplicate=duplicate), TemporaryDirectory() as temp:
+                root = Path(temp) / "books"
+                dates = fixture(root)
+                end = dates[3]
+                path = root / "rights.json"
+                journal = json.loads(path.read_bytes())
+                returned = next(row for row in journal if row["model"] == "H" and row["date"] == dates[2])
+                before = [row for row in journal if row["date"] <= end and (duplicate or row != returned)]
+                future = next(row for row in journal if row["date"] > end)
+                path.write_text(json.dumps([*before, future, returned]), encoding="utf-8")
+                answer = measure(root, end)
+                self.assertEqual((answer["status"], answer["last_common"]), ("STOP", end))
+                self.assertIn(f"H/rights/{dates[2]}", [issue["key"] for issue in answer["issues"]])
+                self.assertIsNone(answer["accounts"]["H"]["daily"][2]["earned_micro"])
 
     def test_full_artificial_year_and_accounting(self):
         with TemporaryDirectory() as temp:
