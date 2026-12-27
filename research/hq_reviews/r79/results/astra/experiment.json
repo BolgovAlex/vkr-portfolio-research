@@ -1,0 +1,60 @@
+{
+  "name": "US_INPUT_BRIDGE_36",
+  "role": "astra",
+  "group": "forecast",
+  "as_of": "2026-12-28",
+  "input_commit": "667befc6b4d16ecb31bdf8b2c286aa98ed4b2824",
+  "code_commit": "8623a2d01aada2a4d486acd576a5410f34418764",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "e1ac057d93112ce9ae8f288187213361e18795deba15dda90244031452a802c6",
+  "period": {
+    "starts": [
+      2019,
+      2020,
+      2021
+    ],
+    "first_signal": "2018-12-31",
+    "last_signal": "2021-11-30",
+    "signals": 36,
+    "excluded_for_sensitivity": "2021-08-31"
+  },
+  "parameters": {
+    "currency_weight": "1/5",
+    "issue_weight": "1/20",
+    "scenario_weight": "1/60",
+    "modes": [
+      "once",
+      "separate"
+    ],
+    "effect": "boosted_market minus history",
+    "precision": 90,
+    "arithmetic": "binary64 to exact rationals, decimal logarithm",
+    "sign_method": "compare exact product of ratios to one"
+  },
+  "verification": {
+    "cpython": [
+      "3.13.2",
+      "3.13.16"
+    ],
+    "stdlib_only": true,
+    "tests_passed_per_version": 15,
+    "matched_files": 14,
+    "binary64_matrices": 144,
+    "matched_pairs": 4320,
+    "isolated_signals_by_mode": 72
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "d05b03bda8ff0c9e7a3da876f97ae95485f02d6a43550a647721d4383095bda0",
+    "summary": "output/summary.json",
+    "chapter": "output/section.md"
+  },
+  "status": {
+    "static_forecast": "GRANTED",
+    "trading": "STOP",
+    "new_decisions": "NOT_GRANTED",
+    "market_outcome": "UNKNOWN",
+    "historical_availability": "UNKNOWN",
+    "replacement_effect": "UNKNOWN"
+  }
+}
