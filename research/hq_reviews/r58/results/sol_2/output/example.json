@@ -1,0 +1,193 @@
+{
+  "request": {
+    "account": {
+      "cash_micro": 1000000000,
+      "date": "2020-02-05",
+      "marks_cents": {
+        "SYN.EXIT": 5000,
+        "SYN.SELL": 10000
+      },
+      "model": "H",
+      "nav_micro": 1602470000,
+      "rights": [
+        {
+          "amount_micro": 2500000,
+          "origin": "2020-02-03",
+          "planned": "2020-02-06",
+          "security_id": "SYN.EXIT"
+        }
+      ],
+      "stock": {
+        "SYN.EXIT": 2,
+        "SYN.SELL": 4
+      },
+      "unsettled": [
+        {
+          "amount_micro": 99970000,
+          "origin": "2020-02-03",
+          "release": "2020-02-06",
+          "security_id": "SYN.OLD"
+        }
+      ]
+    },
+    "date": "2020-02-06",
+    "days": [
+      "2020-02-03",
+      "2020-02-04",
+      "2020-02-05",
+      "2020-02-06",
+      "2020-02-07",
+      "2020-02-10",
+      "2020-02-11"
+    ],
+    "income": {
+      "earned": [
+        {
+          "amount_micro": 1600000,
+          "origin": "2020-02-06",
+          "planned": "2020-02-11",
+          "security_id": "SYN.SELL"
+        }
+      ],
+      "earned_micro": 1600000,
+      "paid": [
+        {
+          "amount_micro": 2500000,
+          "origin": "2020-02-03",
+          "planned": "2020-02-06",
+          "security_id": "SYN.EXIT"
+        }
+      ],
+      "paid_micro": 2500000,
+      "rights": [
+        {
+          "amount_micro": 1600000,
+          "origin": "2020-02-06",
+          "planned": "2020-02-11",
+          "security_id": "SYN.SELL"
+        }
+      ],
+      "status": "OK"
+    },
+    "market": {
+      "fills": [
+        {
+          "change": 3,
+          "fee_micro": 46800,
+          "filled": 3,
+          "price_cents": 5200,
+          "release": null,
+          "required_exit": false,
+          "security_id": "SYN.BUY"
+        },
+        {
+          "change": -2,
+          "fee_micro": 0,
+          "filled": 0,
+          "price_cents": 4700,
+          "release": null,
+          "required_exit": true,
+          "security_id": "SYN.EXIT"
+        },
+        {
+          "change": -2,
+          "fee_micro": 61200,
+          "filled": -2,
+          "price_cents": 10200,
+          "release": "2020-02-11",
+          "required_exit": false,
+          "security_id": "SYN.SELL"
+        }
+      ],
+      "prices_cents": {
+        "SYN.BUY": 5200,
+        "SYN.EXIT": 4700,
+        "SYN.SELL": 10200
+      },
+      "status": "OK"
+    },
+    "model": "H",
+    "op": "advance",
+    "orders": [
+      {
+        "change": 3,
+        "held": 0,
+        "limit_cents": 5250,
+        "required_exit": false,
+        "security_id": "SYN.BUY"
+      },
+      {
+        "change": -2,
+        "held": 2,
+        "limit_cents": 4750,
+        "required_exit": true,
+        "security_id": "SYN.EXIT"
+      },
+      {
+        "change": -2,
+        "held": 4,
+        "limit_cents": 9500,
+        "required_exit": false,
+        "security_id": "SYN.SELL"
+      }
+    ],
+    "scope": "SYNTHETIC_ONLY",
+    "signal": "2020-02-05"
+  },
+  "response": {
+    "account": {
+      "cash_micro": 946423200,
+      "date": "2020-02-06",
+      "marks_cents": {
+        "SYN.BUY": 5200,
+        "SYN.EXIT": 4700,
+        "SYN.SELL": 10200
+      },
+      "model": "H",
+      "nav_micro": 1605962000,
+      "rights": [
+        {
+          "amount_micro": 1600000,
+          "origin": "2020-02-06",
+          "planned": "2020-02-11",
+          "security_id": "SYN.SELL"
+        }
+      ],
+      "stock": {
+        "SYN.BUY": 3,
+        "SYN.EXIT": 2,
+        "SYN.SELL": 2
+      },
+      "unsettled": [
+        {
+          "amount_micro": 203938800,
+          "origin": "2020-02-06",
+          "release": "2020-02-11",
+          "security_id": "SYN.SELL"
+        }
+      ]
+    },
+    "continuation": {
+      "issues": [
+        {
+          "key": "2020-02-06/SYN.EXIT",
+          "reason": "Не состоялся обязательный выход"
+        }
+      ],
+      "status": "STOP"
+    },
+    "cost_micro": 108000,
+    "earned_micro": 1600000,
+    "issues_over_10": [
+      "SYN.SELL"
+    ],
+    "paid_micro": 2500000,
+    "price_micro": 2000000,
+    "status": "OK",
+    "stock_over_80": false,
+    "turnover_micro": 360000000,
+    "unfilled_exits": [
+      "SYN.EXIT"
+    ]
+  }
+}
