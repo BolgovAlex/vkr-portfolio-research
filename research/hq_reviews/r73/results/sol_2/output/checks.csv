@@ -1,0 +1,95 @@
+case,bp,introduced_bp,check,status,key,reason
+wrong_preparation_rate,3,10,R59_packet,STOP,synthetic/packet/reserve_micro,Объявленный резерв расходится с заявками
+wrong_preparation_rate,3,10,R58_advance_without_declared_reserve,OK,,
+wrong_preparation_rate,3,10,independent_journal,STOP,packet_record,Запись расходится с исходным пакетом или счетом
+wrong_market_rate,3,10,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+wrong_market_rate,3,10,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+wrong_market_rate,3,10,independent_journal,STOP,fee_micro,"Комиссия расходится с количеством, ценой или тарифом"
+wrong_advance_rate,3,10,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+wrong_advance_rate,3,10,R59_session,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+wrong_journal_rate,3,10,R59_packet,STOP,synthetic/packet/reserve_micro,Объявленный резерв расходится с заявками
+wrong_journal_rate,3,10,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+wrong_journal_rate,3,10,independent_journal,OK,,
+omitted_nonzero_fee,3,,R58_advance,STOP,fee_micro,Отсутствует поле контракта
+omitted_nonzero_fee,3,,R59_session,STOP,fee_micro,Отсутствует поле вызываемого проверяющего модуля
+omitted_nonzero_fee,3,,independent_journal,UNKNOWN,fee_micro,Нет обязательного поля проводки
+zero_fee_field_omitted,3,,R58_advance,STOP,fee_micro,Отсутствует поле контракта
+zero_fee_field_omitted,3,,R59_session,STOP,fee_micro,Отсутствует поле вызываемого проверяющего модуля
+zero_fee_field_omitted,3,,independent_journal,UNKNOWN,fee_micro,Нет обязательного поля проводки
+positive_fee_set_to_zero,3,,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+positive_fee_set_to_zero,3,,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+positive_fee_set_to_zero,3,,independent_journal,STOP,fee_micro,"Комиссия расходится с количеством, ценой или тарифом"
+fee_doubled_in_fill,3,,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+fee_doubled_in_fill,3,,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+fee_doubled_in_fill,3,,independent_journal,STOP,fee_micro,"Комиссия расходится с количеством, ценой или тарифом"
+same_day_sale_release,3,,R58_advance,STOP,market.fills/SYNTHETIC.SALE,Освобождение выручки не позже продажи
+same_day_sale_release,3,,R59_session,STOP,synthetic/day/fills/SYNTHETIC.SALE/release,Освобождение возможно только после продажи
+same_day_sale_release,3,,independent_journal,STOP,fill/SYNTHETIC.SALE,Цена или срок продажи расходятся с исходным свидетельством
+fee_debited_twice,3,,R59_session,STOP,synthetic/day/cash_micro,"Касса не сходится с доступной выручкой, покупками и выплатами"
+fee_debited_twice,3,,independent_journal,STOP,account,Закрытие расходится с независимой сверкой проводок
+sale_receipt_moved_to_cash,3,,R59_session,STOP,synthetic/day/cash_micro,"Касса не сходится с доступной выручкой, покупками и выплатами"
+sale_receipt_moved_to_cash,3,,independent_journal,STOP,account,Закрытие расходится с независимой сверкой проводок
+early_future_release,3,,R58_advance,OK,,
+early_future_release,3,,R59_session,OK,,
+early_future_release,3,,independent_journal,STOP,fill/SYNTHETIC.SALE,Цена или срок продажи расходятся с исходным свидетельством
+early_future_release,3,,R58_market_source,STOP,settlement/2030-01-03,T_PLUS_2_CALENDAR_CONFLICT
+missing_release_source,3,,R58_market_source,UNKNOWN,settlement/2030-01-03,SETTLEMENT_SOURCE_MISSING
+missing_release_source,3,,R58_advance,UNKNOWN,settlement/2030-01-03,SETTLEMENT_SOURCE_MISSING
+missing_release_source,3,,independent_journal,UNKNOWN,settlement/2030-01-03,SETTLEMENT_SOURCE_MISSING
+refusal_row_missing,3,,R58_advance,STOP,market.fills/SYNTHETIC.REJECT,Заявка отсутствует в полном журнале исполнений и отказов
+refusal_row_missing,3,,R59_session,STOP,synthetic/day/fills,Журнал должен содержать каждую заявку и отказ
+refusal_row_missing,3,,independent_journal,STOP,fills,"Нет точного сочетания заявок, исполнений и отказов"
+matching_order_and_refusal_missing,3,,R58_advance,OK,,
+matching_order_and_refusal_missing,3,,R59_packet,OK,,
+matching_order_and_refusal_missing,3,,R59_session,OK,,
+matching_order_and_refusal_missing,3,,independent_journal,STOP,packet_record,Запись расходится с исходным пакетом или счетом
+zero_fee_on_refusal,3,,independent_journal,OK,,
+wrong_preparation_rate,10,3,R59_packet,STOP,synthetic/packet/reserve_micro,Объявленный резерв расходится с заявками
+wrong_preparation_rate,10,3,R58_advance_without_declared_reserve,OK,,
+wrong_preparation_rate,10,3,independent_journal,STOP,packet_record,Запись расходится с исходным пакетом или счетом
+wrong_market_rate,10,3,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+wrong_market_rate,10,3,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+wrong_market_rate,10,3,independent_journal,STOP,fee_micro,"Комиссия расходится с количеством, ценой или тарифом"
+wrong_advance_rate,10,3,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+wrong_advance_rate,10,3,R59_session,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+wrong_journal_rate,10,3,R59_packet,STOP,synthetic/packet/reserve_micro,Объявленный резерв расходится с заявками
+wrong_journal_rate,10,3,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+wrong_journal_rate,10,3,independent_journal,OK,,
+omitted_nonzero_fee,10,,R58_advance,STOP,fee_micro,Отсутствует поле контракта
+omitted_nonzero_fee,10,,R59_session,STOP,fee_micro,Отсутствует поле вызываемого проверяющего модуля
+omitted_nonzero_fee,10,,independent_journal,UNKNOWN,fee_micro,Нет обязательного поля проводки
+zero_fee_field_omitted,10,,R58_advance,STOP,fee_micro,Отсутствует поле контракта
+zero_fee_field_omitted,10,,R59_session,STOP,fee_micro,Отсутствует поле вызываемого проверяющего модуля
+zero_fee_field_omitted,10,,independent_journal,UNKNOWN,fee_micro,Нет обязательного поля проводки
+positive_fee_set_to_zero,10,,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+positive_fee_set_to_zero,10,,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+positive_fee_set_to_zero,10,,independent_journal,STOP,fee_micro,"Комиссия расходится с количеством, ценой или тарифом"
+fee_doubled_in_fill,10,,R58_advance,STOP,market.fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия противоречат цене и лимиту"
+fee_doubled_in_fill,10,,R59_session,STOP,synthetic/day/fills/SYNTHETIC.BUY,"Исполнение, отказ или комиссия расходятся с лимитом"
+fee_doubled_in_fill,10,,independent_journal,STOP,fee_micro,"Комиссия расходится с количеством, ценой или тарифом"
+same_day_sale_release,10,,R58_advance,STOP,market.fills/SYNTHETIC.SALE,Освобождение выручки не позже продажи
+same_day_sale_release,10,,R59_session,STOP,synthetic/day/fills/SYNTHETIC.SALE/release,Освобождение возможно только после продажи
+same_day_sale_release,10,,independent_journal,STOP,fill/SYNTHETIC.SALE,Цена или срок продажи расходятся с исходным свидетельством
+fee_debited_twice,10,,R59_session,STOP,synthetic/day/cash_micro,"Касса не сходится с доступной выручкой, покупками и выплатами"
+fee_debited_twice,10,,independent_journal,STOP,account,Закрытие расходится с независимой сверкой проводок
+sale_receipt_moved_to_cash,10,,R59_session,STOP,synthetic/day/cash_micro,"Касса не сходится с доступной выручкой, покупками и выплатами"
+sale_receipt_moved_to_cash,10,,independent_journal,STOP,account,Закрытие расходится с независимой сверкой проводок
+early_future_release,10,,R58_advance,OK,,
+early_future_release,10,,R59_session,OK,,
+early_future_release,10,,independent_journal,STOP,fill/SYNTHETIC.SALE,Цена или срок продажи расходятся с исходным свидетельством
+early_future_release,10,,R58_market_source,STOP,settlement/2030-01-03,T_PLUS_2_CALENDAR_CONFLICT
+missing_release_source,10,,R58_market_source,UNKNOWN,settlement/2030-01-03,SETTLEMENT_SOURCE_MISSING
+missing_release_source,10,,R58_advance,UNKNOWN,settlement/2030-01-03,SETTLEMENT_SOURCE_MISSING
+missing_release_source,10,,independent_journal,UNKNOWN,settlement/2030-01-03,SETTLEMENT_SOURCE_MISSING
+refusal_row_missing,10,,R58_advance,STOP,market.fills/SYNTHETIC.REJECT,Заявка отсутствует в полном журнале исполнений и отказов
+refusal_row_missing,10,,R59_session,STOP,synthetic/day/fills,Журнал должен содержать каждую заявку и отказ
+refusal_row_missing,10,,independent_journal,STOP,fills,"Нет точного сочетания заявок, исполнений и отказов"
+matching_order_and_refusal_missing,10,,R58_advance,OK,,
+matching_order_and_refusal_missing,10,,R59_packet,OK,,
+matching_order_and_refusal_missing,10,,R59_session,OK,,
+matching_order_and_refusal_missing,10,,independent_journal,STOP,packet_record,Запись расходится с исходным пакетом или счетом
+zero_fee_on_refusal,10,,independent_journal,OK,,
+stale_reserve_with_original_cash,10,3,R58_market,STOP,orders/reserve_micro,INSUFFICIENT_SIGNAL_CASH
+stale_reserve_with_original_cash,10,3,R59_packet,STOP,synthetic/packet/reserve_micro,Объявленный резерв расходится с заявками
+stale_reserve_with_original_cash,10,3,R58_advance,STOP,orders/reserve_micro,Лимитный резерв покупок превышает кассу сигнала
+stale_reserve_with_original_cash,10,3,R59_session_alone,OK,,
