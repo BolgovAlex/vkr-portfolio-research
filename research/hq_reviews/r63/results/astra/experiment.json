@@ -1,0 +1,93 @@
+{
+  "id": "R63-astra-1",
+  "date": "2026-12-27",
+  "scope": "US_STATIC_ARCHIVE_AND_ANALYTIC_SYNTHETIC",
+  "question": "Как учитывать продажи до потолка вместе с внутренними покупками и доказать целые количества?",
+  "base_sha": "b39739e74720a76465a966dc9273f1973b9159bd",
+  "method_sha": "fb5f87237b49c78604bd31892370086a9b8b059b",
+  "code_sha": "d5e93cd76de748c22f020128a72ff2af73c8b7fb",
+  "inputs": "inputs.sha256",
+  "program": "program.sha256",
+  "method": "METHOD.md",
+  "examples": "EXAMPLES.md",
+  "config": {
+    "f": "3/10000",
+    "u": "1/10",
+    "v": "4/5",
+    "scenarios": 60,
+    "active": 16,
+    "representations": [
+      "separate/exact",
+      "separate/binary64",
+      "once/exact",
+      "once/binary64"
+    ],
+    "future_only": {
+      "decimal": [
+        64,
+        80
+      ],
+      "rounding": "ROUND_HALF_EVEN",
+      "barrier_powers": [
+        -3,
+        -22
+      ],
+      "checks_per_level": 80,
+      "step_trials": 64,
+      "refinement_checks": 12,
+      "residual_bound": "1e-55",
+      "radius": "1e-24"
+    },
+    "seed": null,
+    "market_calls": 0,
+    "new_searches": 0,
+    "numerical_refinements": 0,
+    "admission": "NOT_GRANTED",
+    "annual": "STOP",
+    "strict": "STOP",
+    "H_2020_04_30": "UNKNOWN"
+  },
+  "runtime": [
+    "CPython 3.13.2",
+    "CPython 3.13.16"
+  ],
+  "dependencies": "stdlib",
+  "commands": [
+    "python3.13 -I -B research/hq_reviews/r63/results/astra/test_astra.py",
+    "python3.13 -I -B research/hq_reviews/r63/results/astra/run.py ROOT OUT"
+  ],
+  "log": {
+    "kit_sha256": {
+      "r59": "OK",
+      "r60": "OK",
+      "r61": "OK",
+      "r62": "OK",
+      "r63": "OK"
+    },
+    "author_tests_both_versions": [
+      "test_corrupted_enclosure_or_rank (__main__.Geometry.test_corrupted_enclosure_or_rank) ... ok",
+      "test_hold_margin_and_cell_crossing (__main__.Geometry.test_hold_margin_and_cell_crossing) ... ok",
+      "test_independent_bases_and_dual_audit (__main__.Geometry.test_independent_bases_and_dual_audit) ... ok",
+      "test_kkt_from_unreduced_equations (__main__.Geometry.test_kkt_from_unreduced_equations) ... ok",
+      "test_reject_unsupported_and_wrong_side (__main__.Geometry.test_reject_unsupported_and_wrong_side) ... ok",
+      "test_signed_turnover_and_all_lots (__main__.Geometry.test_signed_turnover_and_all_lots) ... ok",
+      "test_tangent_and_exact_inverse (__main__.Geometry.test_tangent_and_exact_inverse) ... ok",
+      "test_candidate_budget_and_representation (__main__.Workspace.test_candidate_budget_and_representation) ... ok",
+      "test_fixture_with_and_without_free_coordinates (__main__.Workspace.test_fixture_with_and_without_free_coordinates) ... ok",
+      "test_isolated_stage_and_missing_output (__main__.Workspace.test_isolated_stage_and_missing_output) ... ok",
+      "test_missing_field_or_wrong_account (__main__.Workspace.test_missing_field_or_wrong_account) ... ok",
+      "test_output_hashes (__main__.Workspace.test_output_hashes) ... ok",
+      "test_published_limits_and_no_search_import (__main__.Workspace.test_published_limits_and_no_search_import) ... ok",
+      "test_rehashed_proof_cannot_change_fee (__main__.Workspace.test_rehashed_proof_cannot_change_fee) ... ok",
+      "test_static_signal_counts_and_no_fifth_solution (__main__.Workspace.test_static_signal_counts_and_no_fifth_solution) ... ok",
+      "test_tampered_lot_and_source (__main__.Workspace.test_tampered_lot_and_source) ... ok"
+    ],
+    "verify_format_fixture": "TEST_ONLY_NO_EXECUTION",
+    "byte_comparison": "OK",
+    "files": 11,
+    "review": "HQ_PENDING"
+  },
+  "results": "output/summary.json",
+  "hashes": "output/sha256.txt",
+  "hash_list_sha256": "2eda240f97c8097f5e717cf8b890566dcf6bba3e061fe3c3e76d5eac350d8cde"
+}
