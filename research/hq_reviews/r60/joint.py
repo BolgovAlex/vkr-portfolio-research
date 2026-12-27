@@ -33,6 +33,8 @@ def canonical(rows, fields=()):
     for row in rows:
         rec = dict(row)
         for field in fields:
+            if field == "source_close_usd" and row["admissible"] != "OK":
+                continue
             value = row[field]
             if value not in ("", "UNKNOWN"):
                 price = Decimal(value)
@@ -75,7 +77,7 @@ def slices(data):
                                ("universe", data.src.universe[signal])):
                 context[name] = identical(actions[name], rows, day, name)
             for name, rows in (("closes", quotes), ("execution", orders), ("settlement", data.settle[day])):
-                fields = () if name == "settlement" else ("admissible_close_usd",)
+                fields = () if name == "settlement" else ("admissible_close_usd","source_close_usd")
                 context[name] = identical(prices[name], rows, day, name, fields)
             counts = [len(quotes), len(orders), len(event_rows), gap, blocked]
             total = [a+d for a,d in zip(total, counts)]
@@ -131,7 +133,7 @@ def join(out):
     out.mkdir()
     save(out, "slices", evidence[0][0])
     save(out, "stages", evidence[0][1])
-    save(out, "synthetic", synthetic.test(b.load("sol_2").walk))
+    save(out, "synthetic", synthetic.test(b.load("sol_2")))
     print("MATCH 2 preparations, 252 daily inputs, 9 stages, 4 synthetic checks, 0 searches")
 
 

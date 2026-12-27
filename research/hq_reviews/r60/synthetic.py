@@ -2,6 +2,7 @@
 from copy import deepcopy
 from datetime import date, timedelta
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,7 +23,7 @@ def schedule(path):
             first = j*4
             rows.append(dict(slot=len(rows)+1+(36 if path == "zero" else 0), path=path,
                              model=model, signal=DATES[first-1] if first else FIRST,
-                             days=DATES[first:first+4], authorization="SYNTHETIC"))
+                             days=DATES[first:first+4], authorization="SYNTHETIC_ONLY"))
     return rows
 
 
@@ -39,6 +40,7 @@ def decision(req):
                            limit_cents=10500 if n > 0 else 9500))
     targets = {i:dict(shares=q if i == ID and day == FIRST else 0, rule="CELL") for i in IDS}
     return dict(status="OK", targets=targets, orders=orders, reserve_micro=max(n,0)*10500*10003,
+                marks_cents=dict.fromkeys(IDS, 10000 if day in (FIRST,DATES[3]) else 10100),
                 evidence={"source":"SYNTHETIC"})
 
 
@@ -81,7 +83,7 @@ def session(services, req):
     return dict(status="OK", advance=reply, income=income, market=market)
 
 
-def simulate(walk, path, stop=False):
+def simulate(walk, path, stop, stream):
     services = u.Services()
     log, calls = [], []
     def call(req):
@@ -95,7 +97,13 @@ def simulate(walk, path, stop=False):
             return decision(req)
         c.require(req["op"] == "session", "SYN_OPERATION")
         return session(services,req)
-    ans = walk(path, schedule(path), call, lambda row: log.append(deepcopy(row)))
+    def save(row):
+        log.append(deepcopy(row))
+        if stream is not None:
+            stream(row)
+    ans = walk(path, schedule(path), call, save)
+    if stream is not None:
+        stream.finish(ans)
     if stop:
         c.require(ans["status"] in ("STOP","UNKNOWN") and calls[-1] == "STOP" and
                   ans["last_common"] == DATES[4] and log[-1]["kind"] == "stop", "SYN_STOP", str(ans)[:200])
@@ -106,5 +114,24 @@ def simulate(walk, path, stop=False):
                 last_common=ans["last_common"], calls=len(calls), records=len(log), status=ans["status"])
 
 
-def test(walk):
-    return [simulate(walk, path, stop) for path in ("nominal","zero") for stop in (False,True)]
+def test(adapter):
+    name = "adapter"
+    previous = sys.modules.get(name)
+    sys.modules[name] = adapter
+    try:
+        journal = b.load("sol_2", "journal")
+    finally:
+        if previous is None:
+            del sys.modules[name]
+        else:
+            sys.modules[name] = previous
+    rows = []
+    with TemporaryDirectory() as work:
+        for path in ("nominal", "zero"):
+            stream = journal.Journal(Path(work)/path, path)
+            rows.append(simulate(adapter.walk, path, False, stream))
+            rows.append(simulate(adapter.walk, path, True, None))
+        result = journal.compare_paths(Path(work)/"nominal", Path(work)/"zero")
+        c.require(result["status"] == "OK" and result["equal"] and result["files_compared"] == 12,
+                  "SYN_COMPARE", str(result)[:300])
+    return rows

@@ -12,9 +12,9 @@ import kit
 from kit import u, c
 
 
-def load(role):
-    name = "r59_" + role
-    spec = spec_from_file_location(name, PREV / "results" / role / "adapter.py")
+def load(role, module="adapter"):
+    name = "r59_" + role + "_" + module
+    spec = spec_from_file_location(name, PREV / "results" / role / (module+".py"))
     mod = module_from_spec(spec)
     sys.modules[name] = mod
     spec.loader.exec_module(mod)
