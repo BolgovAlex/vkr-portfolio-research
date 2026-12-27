@@ -185,9 +185,6 @@ def match(data, replace, item):
         else:
             selected = base
         ids = vector(selected)
-        completed = selected["complete_intervals"]
-        if isinstance(completed, list) and len(completed) <= 60:
-            state["selected_complete_intervals"] = len(completed)
         state["changed"] = len(set(initial) - set(ids))
         forecast = data[year, "forecast"][stamp]
         check(ids == vector(forecast), "FORECAST_ORDER")
