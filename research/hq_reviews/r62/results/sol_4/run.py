@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from adapter import DEPTHS, MODELS, analyze, exact, ladder
+from adapter import CALENDAR, CALENDAR_SHA256, DEPTHS, MODELS, analyze, exact, ladder
 from static_book import depth_svg, static_books
 
 
@@ -44,6 +44,8 @@ def pinned_inputs(repo):
         digest = pins[relative]
         data[relative] = verified(repo, relative, digest)
         sources.append({"path": relative, "sha256": digest})
+    verified(repo, CALENDAR, CALENDAR_SHA256)
+    sources.append({"path": CALENDAR, "sha256": CALENDAR_SHA256})
     return sources, list(csv.DictReader(data[LIMITS].decode().splitlines()))
 
 

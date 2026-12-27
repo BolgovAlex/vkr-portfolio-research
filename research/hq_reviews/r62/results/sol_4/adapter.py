@@ -4,6 +4,7 @@ from collections import defaultdict
 import csv
 from datetime import date
 from fractions import Fraction
+from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
@@ -17,7 +18,10 @@ spec.loader.exec_module(ladder)
 MODELS = ("B", "H", "M")
 PAIRS = (("B", "H"), ("H", "M"), ("B", "M"))
 DEPTHS = (5, 25, 100)
+START = "2019-12-31"
 MAX_END = "2020-12-30"
+CALENDAR = "research/hq_reviews/r25/inputs/sessions.csv"
+CALENDAR_SHA256 = "9a27fff93a8e96697aa8c4dc16625e0b9fb4b32137a0e0b7e8d256ec04ed184b"
 DAILY_FIELDS = {"model", "date", "cash", "rights", "pending", "equity", "nav", "price", "earned", "fee", "buy", "sell"}
 ORDER_FIELDS = {"model", "signal", "date", "security_id", "order", "limit_cents", "close_cents", "fill", "fee_micro"}
 TOTAL_FIELDS = (
@@ -62,6 +66,19 @@ def integer(row, name, key):
         return int(raw)
     except ValueError as error:
         raise PanelIssue("STOP", f"{key}/{name}", "EXPECTED_INTEGER") from error
+
+
+def calendar_dates():
+    root = Path(__file__).resolve().parents[5]
+    try:
+        payload = (root / CALENDAR).read_bytes()
+    except FileNotFoundError as error:
+        raise PanelIssue("UNKNOWN", CALENDAR, "MISSING_FILE") from error
+    except OSError as error:
+        raise PanelIssue("STOP", CALENDAR, "UNREADABLE_CSV") from error
+    require(sha256(payload).hexdigest() == CALENDAR_SHA256, CALENDAR, "PINNED_HASH_MISMATCH")
+    sessions = csv.DictReader(payload.decode("utf-8").splitlines())
+    return (START, *(row["date"] for row in sessions))
 
 
 def dated_rows(folder, filename, fields, end):
@@ -245,7 +262,11 @@ def pair_tables(rows, totals):
 
 
 def analyze(folder, end):
-    """Читает только общий префикс переданного комплекта и не получает рыночные данные"""
+    """Проверяет общий непрерывный участок по закрепленному календарю США"""
+    return _analyze_panel(folder, end)
+
+
+def _analyze_panel(folder, end, sessions=None):
     requested = end if isinstance(end, str) else None
     last = None
     status, issues = "OK", []
@@ -253,11 +274,16 @@ def analyze(folder, end):
     session_count = 0
     try:
         end = date_text(end, "end")
+        require(START <= end, "end", "BEFORE_EXPERIMENT_ANCHOR")
         require(end <= MAX_END, "end", "AFTER_EXPERIMENT_HORIZON")
+        expected = {day for day in (calendar_dates() if sessions is None else sessions) if day <= end}
         folder = Path(folder)
         daily = dated_rows(folder, "daily.csv", DAILY_FIELDS, end)
         orders = dated_rows(folder, "orders.csv", ORDER_FIELDS, end)
-        for day in sorted(daily.keys() | orders.keys() | {end}):
+        for day in sorted(expected | daily.keys() | orders.keys()):
+            if day not in expected:
+                source = "daily" if day in daily else "orders"
+                raise PanelIssue("STOP", f"{source}/{day}", "NON_SESSION_DATE")
             submissions.extend(checked_day(daily[day], orders[day], day, last))
             last = day
             session_count += 1
