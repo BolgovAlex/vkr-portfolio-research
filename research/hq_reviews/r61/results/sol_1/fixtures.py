@@ -75,5 +75,6 @@ def fixture(folder, omitted=None, truncated=None):
         write_rows(base / "daily.csv", DAILY_FIELDS, daily)
         for name, rows in zip(LOG_FIELDS, (decisions, sent, fills), strict=True):
             write_rows(base / f"{name}.csv", LOG_FIELDS[name], rows)
+    journal.sort(key=lambda row: row["date"])
     (folder / "rights.json").write_text(json.dumps(serial(journal), ensure_ascii=False) + "\n", encoding="utf-8")
     return dates
