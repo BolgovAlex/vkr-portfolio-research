@@ -34,12 +34,29 @@ def simulate(model, roles, fixture, tamper=None):
     decision, ledger, actions, prices = roles
     trace = []
     example = fixture.Example()
+    def inputs(signal, day):
+        income, market, pair = example.inputs(signal,day)
+        if day=="2020-01-08" and isinstance(tamper,str):
+            if tamper=="other_price":
+                quote, = [r for r in market["closes"] if r["security_id"]=="SYN.002"]
+                need(quote["source_close_usd"]==quote["admissible_close_usd"]=="66.15",quote)
+                quote.update(source_close_usd="500.00",admissible_close_usd="500.00")
+            else:
+                mode, field = tamper.split("_")
+                rows = (income if field=="events" else market)[field]
+                original, = [r for r in rows if r["security_id"]==pair["security_id"]]
+                if mode=="drop":
+                    rows.remove(original)
+                else:
+                    need(mode=="duplicate",mode)
+                    rows.append(dict(original))
+        return income,market,pair
     def prepare(data, pair, quantity):
         answer = prices.prepare(data,pair,quantity)
-        if tamper and answer["status"] == "OK" and quantity:
+        if tamper is True and answer["status"] == "OK" and quantity:
             return dict(answer, quantity=quantity+1)
         return answer
-    result = ledger.drive(model, example.windows, example.at_signal, example.inputs,
+    result = ledger.drive(model, example.windows, example.at_signal, inputs,
                           decision.process, actions.process, prices.process,
                           actions.prepare, prepare, trace.append)
     return result,trace
@@ -132,7 +149,20 @@ def control():
     wrong,trace = simulate("E",roles,fixture,True)
     need(wrong["status"]=="STOP" and wrong["last_common"]=="2020-01-07" and
          not any(r["kind"]=="session" and r["date"]=="2020-01-08" for r in trace),"joint")
-    return dict(scope="SYNTHETIC_ONLY",models=summary,missing=refused["issues"],conflict=wrong["issues"])
+    mutations = {}
+    for model in "EC":
+        for case in ("drop_closes","drop_events","duplicate_closes","duplicate_events","other_price"):
+            result, journal = simulate(model,roles,fixture,case)
+            wanted = "UNKNOWN" if case.startswith("drop") else "STOP"
+            need(result["status"]==wanted and result["last_common"]=="2020-01-07"
+                 and journal[:-1]==books["nominal",model][0][:len(journal)-1]
+                 and journal[-2]["date"]=="2020-01-07"
+                 and journal[-1]["kind"]=="stop" and journal[-1]["date"]=="2020-01-08"
+                 and journal[-1]["status"]==wanted
+                 and journal[-1]["account"]==journal[-2]["response"]["advance"]["account"],(model,case,result["issues"]))
+            mutations[model+"/"+case] = dict(status=wanted,last=result["last_common"],issues=result["issues"])
+    return dict(scope="SYNTHETIC_ONLY",models=summary,missing=refused["issues"],conflict=wrong["issues"],
+                input_checks=mutations)
 
 
 def static():
