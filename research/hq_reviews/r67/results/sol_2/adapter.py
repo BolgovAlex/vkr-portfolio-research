@@ -81,12 +81,13 @@ def wanted_slice(side, source, pair, quantity):
     """Проверяет исходную строку и возвращает точное ожидаемое изменение среза"""
     bucket, name = SLICES[side]
     key = f"joint/{pair['date']}/{pair['security_id']}/{side}/original"
-    target = [i for i, row in enumerate(source[bucket])
-              if (row.get("signal"), row.get("date"), row["security_id"]) ==
-              (pair["signal"], pair["date"], pair["security_id"])]
-    need(len(target) == 1, key, "Нужна ровно одна строка события или цены")
-    i = target[0]
-    need(source[bucket][i] == pair["original"][name], key, "Подменена исходная строка")
+    target = [(i, row) for i, row in enumerate(source[bucket]) if row["security_id"] == pair["security_id"]]
+    need(bool(target), key, "Отсутствует исходная строка события или цены", "UNKNOWN")
+    need(len(target) == 1, key, "Дубликат исходной строки события или цены")
+    i, row = target[0]
+    need((row.get("signal"), row.get("date")) == (pair["signal"], pair["date"]),
+         key, "Исходная строка привязана к другой дате или сигналу")
+    need(row == pair["original"][name], key, "Подменена исходная строка")
     expected = deepcopy(source)
     if quantity > 0:
         expected[bucket][i].update(pair["changes"][name])

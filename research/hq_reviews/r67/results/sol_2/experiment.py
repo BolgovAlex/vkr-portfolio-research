@@ -3,6 +3,16 @@ from copy import deepcopy
 import adapter
 
 
+SLICE_FAULTS = {
+    "missing_event": ("events", "missing"),
+    "missing_price": ("closes", "missing"),
+    "duplicate_event": ("events", "duplicate"),
+    "duplicate_price": ("closes", "duplicate"),
+    "event_key_conflict": ("events", "signal"),
+    "price_key_conflict": ("closes", "date"),
+}
+
+
 def local_prepare(data, pair, quantity, bucket, source):
     """Локальная реализация интерфейса соседнего модуля для вымышленного примера"""
     accepted = deepcopy(data)
@@ -61,6 +71,16 @@ class Fixture:
                 pair["changes"]["event"]["scheduled_date"] = "2020-01-16"
             if self.fault == "change_original":
                 actions["events"][0]["source_status"] = "измененная строка"
+            if self.fault in SLICE_FAULTS:
+                bucket, change = SLICE_FAULTS[self.fault]
+                rows = (actions if bucket == "events" else prices)[bucket]
+                i = next(i for i, row in enumerate(rows) if row["security_id"] == pair["security_id"])
+                if change == "missing":
+                    rows.pop(i)
+                elif change == "duplicate":
+                    rows.append(deepcopy(rows[i]))
+                else:
+                    rows[i][change] = "2020-01-09"
         return actions, prices, pair
 
     def check_account(self, request):
