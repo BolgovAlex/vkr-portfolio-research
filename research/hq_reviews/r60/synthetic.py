@@ -1,0 +1,110 @@
+"""Искусственный календарь и вымышленные выпуски. Ни одной цены с рынка"""
+from copy import deepcopy
+from datetime import date, timedelta
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bridge as b
+from bridge import c, u, kit
+
+IDS = [f"SYN.{i:03d}" for i in range(16)]
+ID = IDS[0]
+QUANTITIES = dict(H=1, B=2, M=3)
+FIRST = "2019-12-31"
+DATES = [(date(2020,1,2)+timedelta(days=i)).isoformat() for i in range(48)]
+
+
+def schedule(path):
+    rows = []
+    for j in range(12):
+        for model in c.MODELS:
+            first = j*4
+            rows.append(dict(slot=len(rows)+1+(36 if path == "zero" else 0), path=path,
+                             model=model, signal=DATES[first-1] if first else FIRST,
+                             days=DATES[first:first+4], authorization="SYNTHETIC"))
+    return rows
+
+
+def decision(req):
+    model, day = req["model"], req["date"]
+    stock = req["account"]["stock"]
+    q = QUANTITIES[model]
+    expected = {ID:q} if day == DATES[3] else {}
+    c.require(expected == stock, model, day, "OWN_ACCOUNT")
+    n = q if day == FIRST else -q if expected else 0
+    orders = []
+    if n:
+        orders.append(dict(security_id=ID, held=stock.get(ID,0), change=n, required_exit=False,
+                           limit_cents=10500 if n > 0 else 9500))
+    targets = {i:dict(shares=q if i == ID and day == FIRST else 0, rule="CELL") for i in IDS}
+    return dict(status="OK", targets=targets, orders=orders, reserve_micro=max(n,0)*10500*10003,
+                evidence={"source":"SYNTHETIC"})
+
+
+def session(services, req):
+    day, signal = req["date"], req["signal"]
+    j = DATES.index(day)
+    c.require(signal == (DATES[j-j%4-1] if j >= 4 else FIRST), "SYN_SIGNAL")
+    account, model = req["account"], req["model"]
+    c.require(account["date"] == (DATES[j-1] if j else FIRST), "SYN_PARENT")
+    orders = req["orders"]
+    c.require(len(orders) == int(j in (0,4)), model, day, "SYN_ORDERS")
+    universe = [dict(signal=signal, security_id=i, ordinal=str(k), active="1") for k,i in enumerate(IDS)]
+    coverage, events, quotes = [], [], []
+    for i in IDS:
+        meta = dict(date=day,signal=signal,security_id=i)
+        grant = i == ID and j == 4
+        coverage.append(dict(**meta, event_rows=str(int(grant)),
+                             source_observation="REPORTED" if grant else "NO_SOURCE_ROW"))
+        if grant:
+            events.append(dict(**meta,event_type="dividends", cash_failure="False", basis_failure="False",
+                               cash_per_share_usd="0.50", scheduled_date=DATES[5], usability="CONDITIONAL",
+                               source_status="cash_amount_and_payable_supported"))
+        p = "100.00" if j < 4 else "101.00"
+        quotes.append(dict(**meta,source_rows="1",source_status="conditional_nominal_vendor_close",
+                           source_close_usd=p,share_factor_from_anchor="1.0",cash_failure="false",
+                           basis_failure="false",unit="USD",unit_evidence="nominal_close_candidate_usd",
+                           admissible="OK",admissible_close_usd=p,reason=""))
+    terms = dict(universe=universe,coverage=coverage,events=events)
+    settle = [] if j%4 else [dict(sale_date=day,settlement_t_plus_2=DATES[j+2],
+                                  first_open_strictly_after=DATES[j+3])]
+    trade = dict(closes=quotes,execution=[] if j%4 else deepcopy(quotes),settlement=settle)
+    start = u.session(model, day, signal, DATES, account)
+    reply, income, market = services.step(start, orders, terms, trade)
+    # На одну акцию покупка 100,03 USD, выручка 100,9697 USD и право 0,50 USD
+    q = QUANTITIES[model]
+    after = reply["account"]
+    cash = 100000000000 + q*(-100030000 + 500000*(j>=5) + 100969700*(j>=7))
+    c.require(after["cash_micro"] == cash and after["nav_micro"] ==
+              100000000000 + q*(-30000 if j < 4 else 1439700), model, day, "SYN_BALANCE")
+    return dict(status="OK", advance=reply, income=income, market=market)
+
+
+def simulate(walk, path, stop=False):
+    services = u.Services()
+    log, calls = [], []
+    def call(req):
+        c.require(req["path"] == path, path, "SYN_PATH")
+        c.require(not calls or calls[-1] != "STOP", "SYN_CONTINUED")
+        if stop and req["date"] == DATES[5] and req["model"] == "B":
+            calls.append("STOP")
+            return dict(status="UNKNOWN", issues=[dict(key="B", reason="SYN_MISSING")])
+        calls.append(req["op"])
+        if req["op"] == "decision":
+            return decision(req)
+        c.require(req["op"] == "session", "SYN_OPERATION")
+        return session(services,req)
+    ans = walk(path, schedule(path), call, lambda row: log.append(deepcopy(row)))
+    if stop:
+        c.require(ans["status"] in ("STOP","UNKNOWN") and calls[-1] == "STOP" and
+                  ans["last_common"] == DATES[4] and log[-1]["kind"] == "stop", "SYN_STOP", str(ans)[:200])
+    else:
+        c.require(ans["status"] == "OK" and ans["last_common"] == DATES[-1] and
+                  len(calls) == 180 and calls.count("decision") == 36, "SYN_END", str(ans)[:200])
+    return dict(scope="SYNTHETIC", path=path, variant="STOP" if stop else "FULL",
+                last_common=ans["last_common"], calls=len(calls), records=len(log), status=ans["status"])
+
+
+def test(walk):
+    return [simulate(walk, path, stop) for path in ("nominal","zero") for stop in (False,True)]
