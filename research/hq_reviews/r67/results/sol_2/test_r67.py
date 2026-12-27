@@ -155,8 +155,31 @@ class FullControls(unittest.TestCase):
                 self.assertEqual(result["last_call"][1], "2020-01-08")
         self.assertEqual(self.diagnostics["decline_actions"]["last_call"], ["prepare_actions", "2020-01-08"])
         self.assertEqual(self.diagnostics["decline_prices"]["status"], "UNKNOWN")
+        self.assertEqual(self.diagnostics["decline_prices"]["issues"],
+                         [{"key": "joint/2020-01-08/close", "reason": "Нет согласованной цены"}])
+        self.assertEqual(self.diagnostics["decline_prices"]["last_call"], ["prepare_prices", "2020-01-08"])
         self.assertEqual(self.diagnostics["confirm_quantity"]["last_call"], ["prepare_prices", "2020-01-08"])
         self.assertEqual(self.diagnostics["save_error"]["last_call"], ["close", "2020-01-08"])
+
+    def test_original_slice_absence_duplicates_and_keys(self):
+        branches = {
+            "missing_event": ("actions", "UNKNOWN", "Отсутствует исходная строка события или цены"),
+            "missing_price": ("prices", "UNKNOWN", "Отсутствует исходная строка события или цены"),
+            "duplicate_event": ("actions", "STOP", "Дубликат исходной строки события или цены"),
+            "duplicate_price": ("prices", "STOP", "Дубликат исходной строки события или цены"),
+            "event_key_conflict": ("actions", "STOP", "Исходная строка привязана к другой дате или сигналу"),
+            "price_key_conflict": ("prices", "STOP", "Исходная строка привязана к другой дате или сигналу"),
+        }
+        for model in run.MODELS:
+            last_good = experiment.session(self.current[model].rows, "2020-01-07")["response"]["advance"]["account"]
+            for fault, (side, status, reason) in branches.items():
+                with self.subTest(model=model, fault=fault):
+                    result, fixture = experiment.execute(model, fault=fault)
+                    self.assertEqual((result["status"], result["last_common"], result["account"], result["dependencies"]),
+                                     (status, "2020-01-07", last_good, []))
+                    self.assertEqual(result["issues"], [{"key": f"joint/2020-01-08/SYN.001/{side}/original", "reason": reason}])
+                    self.assertEqual([call for call in fixture.calls if call[1] >= "2020-01-08"], [["inputs", "2020-01-08"]])
+                    self.assertEqual(fixture.rows[-1]["kind"], "stop")
 
 
 class StageFirstFailure(unittest.TestCase):
