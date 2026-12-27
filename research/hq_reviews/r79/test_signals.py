@@ -73,6 +73,8 @@ class Tests(unittest.TestCase):
                 status, result = self.match()
                 self.assertIsNone(result)
                 self.assertEqual(status["reason"], reason)
+                if reason in ("TRAINING", "CUTOFF", "CHAIN"):
+                    self.assertEqual(status["selected_complete_intervals"], "UNKNOWN")
 
     def test_parser(self):
         for raw in (b'{"x":3,"x":1}', b'[NaN]', b'1e400', b'{}{}', b'Infinity', b'-Infinity'):

@@ -193,7 +193,7 @@ def match(data, replace, item):
         check(ids == vector(forecast), "FORECAST_ORDER")
         signal = date.fromisoformat(stamp)
         spans = history(selected, forecast, signal)
-        state.update(last_train_exit=spans[-1][2],
+        state.update(selected_complete_intervals=len(spans), last_train_exit=spans[-1][2],
                      gap_days=(signal - date.fromisoformat(spans[-1][2])).days)
         indices = ranks(selected["ranks"])
         forecasts = {m: triples(forecast["forecasts"][m]) for m in METHODS}
