@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "role": "astra",
+  "as_of": "2026-12-27",
+  "base_sha": "2e694e492278696b17703e91caca26b151fa272e",
+  "code_sha": "763fcfcdfce6d74a618756b778977092858f00a0",
+  "branch": "research/r64-astra",
+  "inputs_sha256": "c78d3b75037cd6344f9b278ecc5efd1fab7ce69c2a1149f093177132bee714b2",
+  "output_inventory_sha256": "daeade05dbcb5a7d2721248765b1ead90f2f33aaae7871eb613447fae0cabf75",
+  "inputs": "inputs.sha256",
+  "outputs": "output/sha256.txt",
+  "env": [
+    "CPython 3.13.2",
+    "CPython 3.13.16"
+  ],
+  "dependencies": "stdlib",
+  "seed": null,
+  "scope": "US_STATIC_FORECAST_ONLY",
+  "author_tests": 15,
+  "author_verdict": "PASS",
+  "byte_comparison": "PASS",
+  "review": "HQ_PENDING",
+  "annual_path": "STOP",
+  "market_comparison": "UNKNOWN",
+  "forecast_release": "UNKNOWN",
+  "optimization_calls": 0,
+  "run": "python3.13 -I -B research/hq_reviews/r64/results/astra/run.py \"$PWD\" \"$work/out\"",
+  "tests": "python3.13 -I -B research/hq_reviews/r64/results/astra/test_astra.py -v"
+}
