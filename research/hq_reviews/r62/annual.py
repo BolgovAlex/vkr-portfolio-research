@@ -297,12 +297,16 @@ def execute(root):
         report["blocked"] = {"kind":type(error).__name__,"detail":str(error)[:640]}
         raise
     finally:
-        report["commands"] = len(list(root.glob("*_commands/*/before.json")))
-        report["last_common"] = {p.stem:json.loads(p.read_bytes()).get("last_common")
-                                for p in root.glob("*_result.json")}
-        report["pilot_boundaries"] = {f.stem:json.loads(f.read_bytes())["pilot"]["matched_daily_through"]
-                                      for pattern in ("*_early.json","*_pilot.json") for f in root.glob(pattern)}
-        g.persist(root/"attempt.json",report)
+        finish(root,report)
+
+
+def finish(root, report):
+    report["commands"] = len(list(root.glob("*_commands/*/before.json")))
+    report["last_common"] = {p.stem.removesuffix("_result"):json.loads(p.read_bytes()).get("last_common")
+                            for p in root.glob("*_result.json")}
+    report["pilot_boundaries"] = {f.stem:json.loads(f.read_bytes())["pilot"]["matched_daily_through"]
+                                  for pattern in ("*_early.json","*_pilot.json") for f in root.glob(pattern)}
+    g.persist(root/"attempt.json",report)
 
 
 if __name__=="__main__":

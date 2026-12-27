@@ -22,15 +22,24 @@ class TestAnnual(unittest.TestCase):
             root = Path(tmp).resolve()
             work = root/"test"
             work.mkdir()
-            g.persist(work/"attempt.json",{"status":"STOP","scope":"SYNTHETIC_ONLY"})
             for path in ("nominal","zero"):
                 out = work/path
                 s,_,_ = example.simulate(out,path)
                 self.assertEqual(s["status"],"OK")
+                g.persist(work/(path+"_result.json"),s)
+                g.persist(work/(path+"_boundary.json"),{"last_common":s["last_common"]})
                 self.assertEqual(audit.accounts(out,path,example.slots(path),ledger),
                                  {"decision":36,"session":756})
+            annual.finish(work,dict(status="STOP",scope="SYNTHETIC_ONLY"))
             packed = root/"published"
             evidence.pack(work,packed)
+            self.assertEqual(audit.read(work/"attempt.json")["last_common"],
+                             {"nominal":example.END,"zero":example.END})
+            # Изолируем только происхождение, вызовы и рыночные условия вымышленного прохода
+            with patch.object(audit,"ancestry"),patch.object(audit,"commands",return_value=0), \
+                    patch.object(g,"schedule",return_value=example.slots("nominal")+example.slots("zero")), \
+                    patch.object(annual,"dependencies",return_value={"last_common":example.END}):
+                audit.audit(packed)
             evidence.restore(packed,root/"decoded")
             for path in ("nominal","zero"):
                 out = root/"decoded"/path
