@@ -102,7 +102,7 @@ def report(table):
     mean = sum(D(r["equity"])/r["nav"] for r in table[1:])/(len(table)-1)
     return dict(model=model,start=table[0]["date"],end=table[-1]["date"],sessions=len(table)-1,
                 start_micro=initial,end_micro=final,simple_pct=fmt(100*(D(final)/initial-1)),
-                log_bp=fmt(10000*(D(final)/initial).ln()),peak=peak["date"],bottom=trough["date"],
+                log_bp=10000*(D(final)/initial).ln(),peak=peak["date"],bottom=trough["date"],
                 drawdown_pct=fmt(100*D(depth.numerator)/depth.denominator),
                 mean_equity_pct=fmt(100*mean),gross_turnover_pct=fmt(100*D(values["buy"]+values["sell"])/BASE),
                 **{k+"_micro":v for k,v in values.items()})
@@ -117,7 +117,7 @@ def pairs(summary):
         delta = gap-(first["start_micro"]-second["start_micro"])
         c.require(delta == terms["price_micro"]+terms["earned_micro"]-terms["fee_micro"],"PAIR")
         yield dict(pair=l+"-"+r,start=first["start"],end=first["end"],change_gap_micro=delta,
-                   end_gap_micro=gap,log_gap_bp=fmt(D(first["log_bp"])-D(second["log_bp"])),**terms)
+                   end_gap_micro=gap,log_gap_bp=first["log_bp"]-second["log_bp"],**terms)
 
 
 def publish(folder):
@@ -131,12 +131,15 @@ def publish(folder):
     for i,j in [*zip(ends,ends[1:]), (0,ends[-1])]:
         group = [report(t[i:j+1]) for t in daily]
         comp = list(pairs(group))
-        c.require(D(comp[0]["log_gap_bp"])+D(comp[1]["log_gap_bp"]) == D(comp[2]["log_gap_bp"]), "PAIRS")
+        c.require(abs(comp[0]["log_gap_bp"]+comp[1]["log_gap_bp"]-comp[2]["log_gap_bp"]) < D("1e-40"), "PAIRS")
         summaries.extend(group)
         contrasts.extend(comp)
     for k in range(3):
         diff = [D(t["log_gap_bp"]) for t in contrasts[k::3]]
-        c.require(abs(sum(diff[:3])-diff[-1]) < D("0.00000005"),"LOG_SUM")
+        c.require(abs(sum(diff[:3])-diff[-1]) < D("1e-40"),"LOG_SUM")
+    for group, field in ((summaries, "log_bp"), (contrasts, "log_gap_bp")):
+        for row in group:
+            row[field] = fmt(row[field])
     folder.mkdir()
     for name,rows in (("quarter",summaries),("pairs",contrasts),("daily",[r for t in daily for r in t])):
         with (folder/(name+".csv")).open("w",encoding="utf-8",newline="") as stream:
