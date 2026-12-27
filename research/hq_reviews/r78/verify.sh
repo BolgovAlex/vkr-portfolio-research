@@ -9,3 +9,4 @@ shasum -a 256 -c "research/hq_reviews/r77/role.sha256" > "$work/role.log"
 "$py" -B -I "$p/joint.py" "$work/new"
 diff -qr "$p/inputs" "$work/new"
 echo 'MATCH joint outputs and data from R77'
+"$py" -B -I "$p/links.py"
