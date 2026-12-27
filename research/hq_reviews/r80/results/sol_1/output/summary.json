@@ -1,0 +1,882 @@
+{
+  "actual_account": "UNKNOWN",
+  "analysis_status": "OK",
+  "base": "dd6d911ecf85171c9ecf8a95aac421a0e8282c8b",
+  "extended_model_readiness": "STOP",
+  "inputs_sha256": {
+    "research/hq_reviews/r79/decision_dates.csv": "94df8cf18c0efe1145e0a8aa1f7af1549cc9a0fca53d3420ef06d02825cab304",
+    "research/hq_reviews/r79/shared/active.csv": "c40d74d57a15ada9e8b649a84a8f34c4451598649e73fac4f016901004205aa6",
+    "research/hq_reviews/r80/CONTRACT.md": "1becdd18cee72a3f3e132eddae9463908f32fc0208d2ab1ab1bf1146f8fae6a7",
+    "research/hq_reviews/r80/HQ_REVIEW_R80.md": "75e323d996ea974a57767e443d16322116a511c5cb83dd9942c2438cc2124a55",
+    "research/hq_reviews/r80/TRANSFER_ADMISSION.md": "161c2a52e8b1cf8c4f23ec17f8319cd0a76ce43ff67bac04276915bc99e94c4e",
+    "research/hq_reviews/r80/TRANSFER_PROTOCOL.md": "f11f7483eccb34ccf1b5fbc8ca2a823f5d5ba3503adf30f41c1aba475cc5dc84",
+    "research/hq_reviews/r80/panel/calendar.csv": "d4565862d345cf33f7d7cfd9ba390be7ab2d9e943293a93c8ae5bd429e62c87f",
+    "research/hq_reviews/r80/panel/closes_2019.csv": "4cde44ce478b91c85fcc988868a441dc996880310c4a3ad55ca473ae66d9a11d",
+    "research/hq_reviews/r80/panel/closes_2020.csv": "5f6d473abd1f25533a661dfaf987a32d36cfacea64c6569532ea4e9341818304",
+    "research/hq_reviews/r80/panel/closes_2021.csv": "ee5411ff276ce85ff2062caef10310963e24bd3a39ba53e77cdb949916894f2f",
+    "research/hq_reviews/r80/panel/events.csv": "57f2e360b22b5b3834703ecd9db534674eb97c68df940da501b3f8eeb6cadea8",
+    "research/hq_reviews/r80/panel/files.sha256": "eb23595ee18616dd74ecedf2359768f9693e688bd78284e903f93ded54187eaa",
+    "research/hq_reviews/r80/panel/marks.csv": "5b195f8e90e32d7705fa79bca785653f1aee0d725f4d0365e12f9c1566848e63"
+  },
+  "issues": [],
+  "new_optimizer_calls": 0,
+  "new_trade_calls": 0,
+  "units": {
+    "counts": "distinct dated keys or trading sessions",
+    "price": "integer US cents"
+  },
+  "years": [
+    {
+      "all_paths_data_prefix": {
+        "last_close": "2019-02-12",
+        "transitions": 29
+      },
+      "allowed_exit_with_retained_stop": 8,
+      "before_possible_obstacle": {
+        "last_close": "2019-02-12",
+        "transitions": 29
+      },
+      "close_coverage": {
+        "ever_active": 8536,
+        "missing_all": 76,
+        "missing_optional": 65,
+        "missing_required": 11,
+        "optional": 4306,
+        "required": 4230
+      },
+      "departures": 50,
+      "end": "2019-12-31",
+      "entries": 47,
+      "event_stops_on_possible_holding": 11,
+      "event_stops_without_holding": 2,
+      "first_data_dependency": {
+        "date": "2019-02-13",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2019-01-02",
+              "price_status": "ALLOWED",
+              "signal": "2018-12-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.29364G103",
+        "signal": "2019-01-31",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2019"
+      },
+      "first_dependent_event": {
+        "date": "2019-02-13",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2019-01-02",
+              "price_status": "ALLOWED",
+              "signal": "2018-12-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.29364G103",
+        "signal": "2019-01-31",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2019"
+      },
+      "first_ever_active_price_gap": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2019-02-13",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2019-01-02",
+                "price_status": "ALLOWED",
+                "signal": "2018-12-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2019-02-13",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2019-01-31"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.29364G103",
+        "signal": "2019-01-31",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2019"
+      },
+      "first_possible_obstacle": {
+        "date": "2019-02-13",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2019-01-02",
+              "price_status": "ALLOWED",
+              "signal": "2018-12-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.29364G103",
+        "signal": "2019-01-31",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2019"
+      },
+      "first_refused_buy_without_holding": {
+        "active": true,
+        "blocked_after": false,
+        "blocked_before": false,
+        "cents": 16746,
+        "date": "2019-02-01",
+        "first_session": true,
+        "last_proved_exit": null,
+        "limit_cents": 16404,
+        "needed": true,
+        "operation": "BUY_TEST",
+        "phase": "CLOSE",
+        "possible_after": false,
+        "possible_before": false,
+        "price_test": "REFUSED",
+        "proved_exit": false,
+        "reason": "OK",
+        "security_id": "CUSIP.G0408V102",
+        "signal": "2019-01-31",
+        "status": "CONDITIONAL",
+        "supported_after": false,
+        "supported_before": false,
+        "year": "2019"
+      },
+      "first_required_close": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2019-02-13",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2019-01-02",
+                "price_status": "ALLOWED",
+                "signal": "2018-12-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2019-02-13",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2019-01-31"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.29364G103",
+        "signal": "2019-01-31",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2019"
+      },
+      "first_required_exit_refusal": null,
+      "first_required_mark": null,
+      "first_required_price": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2019-02-13",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2019-01-02",
+                "price_status": "ALLOWED",
+                "signal": "2018-12-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2019-02-13",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2019-01-31"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.29364G103",
+        "signal": "2019-01-31",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2019"
+      },
+      "first_unavoidable_active_mark": null,
+      "mark_coverage": {
+        "ever_active": 405,
+        "missing_all": 3,
+        "missing_optional": 3,
+        "missing_required": 0,
+        "optional": 160,
+        "required": 245
+      },
+      "possible_flat_prefix": {
+        "last_close": "2019-12-31",
+        "transitions": 252
+      },
+      "possible_operations": {
+        "BUY_TEST/ALLOWED": 191,
+        "BUY_TEST/REFUSED": 1,
+        "EXIT_REQUIRED/ALLOWED": 53
+      },
+      "proved_exits": 45,
+      "reentries": 19,
+      "required_gaps_witnesses": {
+        "STOP": 11
+      },
+      "signals": 12,
+      "start": "2018-12-31",
+      "terminal_possible_positions": 18,
+      "transitions": 252,
+      "year": "2019",
+      "year_readiness": "STOP"
+    },
+    {
+      "all_paths_data_prefix": {
+        "last_close": "2020-06-11",
+        "transitions": 112
+      },
+      "allowed_exit_with_retained_stop": 3,
+      "before_possible_obstacle": {
+        "last_close": "2020-03-31",
+        "transitions": 62
+      },
+      "close_coverage": {
+        "ever_active": 10319,
+        "missing_all": 43,
+        "missing_optional": 39,
+        "missing_required": 4,
+        "optional": 6261,
+        "required": 4058
+      },
+      "departures": 52,
+      "end": "2020-12-30",
+      "entries": 55,
+      "event_stops_on_possible_holding": 4,
+      "event_stops_without_holding": 10,
+      "first_data_dependency": {
+        "date": "2020-06-12",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2020-04-01",
+              "price_status": "ALLOWED",
+              "signal": "2020-03-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2020-05-29",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2020"
+      },
+      "first_dependent_event": {
+        "date": "2020-06-12",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2020-04-01",
+              "price_status": "ALLOWED",
+              "signal": "2020-03-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2020-05-29",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2020"
+      },
+      "first_ever_active_price_gap": {
+        "active": false,
+        "blocked_after": false,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2020-03-13",
+        "explanation": {
+          "kind": "NO_POSITION_OR_ATTEMPT",
+          "status": "NOT_REQUIRED"
+        },
+        "first_session": false,
+        "last_proved_exit": "2020-03-02",
+        "limit_cents": null,
+        "needed": false,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": false,
+        "possible_before": false,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.233331107",
+        "signal": "2020-02-28",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": false,
+        "year": "2020"
+      },
+      "first_possible_obstacle": {
+        "active": false,
+        "blocked_after": false,
+        "blocked_before": false,
+        "cents": 6773,
+        "date": "2020-04-01",
+        "first_session": true,
+        "last_proved_exit": null,
+        "limit_cents": 6919,
+        "needed": true,
+        "operation": "EXIT_REQUIRED",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "REFUSED",
+        "proved_exit": false,
+        "reason": "OK",
+        "security_id": "CUSIP.023608102",
+        "signal": "2020-03-31",
+        "status": "CONDITIONAL",
+        "supported_after": true,
+        "supported_before": true,
+        "year": "2020"
+      },
+      "first_refused_buy_without_holding": {
+        "active": true,
+        "blocked_after": false,
+        "blocked_before": false,
+        "cents": 3718,
+        "date": "2020-03-02",
+        "first_session": true,
+        "last_proved_exit": null,
+        "limit_cents": 3698,
+        "needed": true,
+        "operation": "BUY_TEST",
+        "phase": "CLOSE",
+        "possible_after": false,
+        "possible_before": false,
+        "price_test": "REFUSED",
+        "proved_exit": false,
+        "reason": "OK",
+        "security_id": "CUSIP.00206R102",
+        "signal": "2020-02-28",
+        "status": "CONDITIONAL",
+        "supported_after": false,
+        "supported_before": false,
+        "year": "2020"
+      },
+      "first_required_close": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2020-06-12",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2020-04-01",
+                "price_status": "ALLOWED",
+                "signal": "2020-03-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2020-06-12",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2020-05-29"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2020-05-29",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2020"
+      },
+      "first_required_exit_refusal": {
+        "active": false,
+        "blocked_after": false,
+        "blocked_before": false,
+        "cents": 6773,
+        "date": "2020-04-01",
+        "first_session": true,
+        "last_proved_exit": null,
+        "limit_cents": 6919,
+        "needed": true,
+        "operation": "EXIT_REQUIRED",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "REFUSED",
+        "proved_exit": false,
+        "reason": "OK",
+        "security_id": "CUSIP.023608102",
+        "signal": "2020-03-31",
+        "status": "CONDITIONAL",
+        "supported_after": true,
+        "supported_before": true,
+        "year": "2020"
+      },
+      "first_required_mark": null,
+      "first_required_price": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2020-06-12",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2020-04-01",
+                "price_status": "ALLOWED",
+                "signal": "2020-03-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2020-06-12",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2020-05-29"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2020-05-29",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2020"
+      },
+      "first_unavoidable_active_mark": null,
+      "mark_coverage": {
+        "ever_active": 490,
+        "missing_all": 1,
+        "missing_optional": 1,
+        "missing_required": 0,
+        "optional": 248,
+        "required": 242
+      },
+      "possible_flat_prefix": {
+        "last_close": "2020-12-30",
+        "transitions": 252
+      },
+      "possible_operations": {
+        "BUY_TEST/ALLOWED": 181,
+        "BUY_TEST/REFUSED": 11,
+        "EXIT_REQUIRED/ALLOWED": 49,
+        "EXIT_REQUIRED/REFUSED": 1
+      },
+      "proved_exits": 46,
+      "reentries": 13,
+      "required_gaps_witnesses": {
+        "STOP": 4
+      },
+      "signals": 12,
+      "start": "2019-12-31",
+      "terminal_possible_positions": 16,
+      "transitions": 252,
+      "year": "2020",
+      "year_readiness": "STOP"
+    },
+    {
+      "all_paths_data_prefix": {
+        "last_close": "2021-03-11",
+        "transitions": 47
+      },
+      "allowed_exit_with_retained_stop": 13,
+      "before_possible_obstacle": {
+        "last_close": "2021-03-11",
+        "transitions": 47
+      },
+      "close_coverage": {
+        "ever_active": 9549,
+        "missing_all": 332,
+        "missing_optional": 137,
+        "missing_required": 195,
+        "optional": 5028,
+        "required": 4521
+      },
+      "departures": 65,
+      "end": "2021-12-31",
+      "entries": 57,
+      "event_stops_on_possible_holding": 18,
+      "event_stops_without_holding": 9,
+      "first_data_dependency": {
+        "date": "2021-03-12",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2021-01-04",
+              "price_status": "ALLOWED",
+              "signal": "2020-12-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2021-02-26",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2021"
+      },
+      "first_dependent_event": {
+        "date": "2021-03-12",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2021-01-04",
+              "price_status": "ALLOWED",
+              "signal": "2020-12-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2021-02-26",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2021"
+      },
+      "first_ever_active_price_gap": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2021-03-12",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2021-01-04",
+                "price_status": "ALLOWED",
+                "signal": "2020-12-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2021-03-12",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2021-02-26"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2021-02-26",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2021"
+      },
+      "first_possible_obstacle": {
+        "date": "2021-03-12",
+        "explanation": {
+          "kind": "EVENT_ON_POSSIBLE_HOLDING",
+          "status": "CONDITIONAL",
+          "trace": {
+            "entry": {
+              "date": "2021-01-04",
+              "price_status": "ALLOWED",
+              "signal": "2020-12-31"
+            },
+            "remaining_after_exits": []
+          }
+        },
+        "kind": "dividends",
+        "needed": true,
+        "phase": "EVENT",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2021-02-26",
+        "source_status": "STOP",
+        "status": "STOP",
+        "supported_before": true,
+        "year": "2021"
+      },
+      "first_refused_buy_without_holding": null,
+      "first_required_close": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2021-03-12",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2021-01-04",
+                "price_status": "ALLOWED",
+                "signal": "2020-12-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2021-03-12",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2021-02-26"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2021-02-26",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2021"
+      },
+      "first_required_exit_refusal": null,
+      "first_required_mark": {
+        "active": false,
+        "blocked_before": true,
+        "cents": null,
+        "composition": "PRIOR",
+        "date": "2021-06-30",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2021-01-04",
+                "price_status": "ALLOWED",
+                "signal": "2020-12-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2021-03-12",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2021-02-26"
+          },
+          "kind": "MARK_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "last_proved_exit": null,
+        "needed": true,
+        "phase": "MARK",
+        "possible_before": true,
+        "reason": "BASIS",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2021-06-30",
+        "status": "UNKNOWN",
+        "supported_before": false,
+        "year": "2021"
+      },
+      "first_required_price": {
+        "active": true,
+        "blocked_after": true,
+        "blocked_before": false,
+        "cents": null,
+        "date": "2021-03-12",
+        "explanation": {
+          "dependency": {
+            "before": {
+              "entry": {
+                "date": "2021-01-04",
+                "price_status": "ALLOWED",
+                "signal": "2020-12-31"
+              },
+              "remaining_after_exits": []
+            },
+            "date": "2021-03-12",
+            "event_kind": "dividends",
+            "event_status": "STOP",
+            "signal": "2021-02-26"
+          },
+          "kind": "CLOSE_FOR_POSSIBLE_HOLDING",
+          "status": "STOP"
+        },
+        "first_session": false,
+        "last_proved_exit": null,
+        "limit_cents": null,
+        "needed": true,
+        "operation": "NONE",
+        "phase": "CLOSE",
+        "possible_after": true,
+        "possible_before": true,
+        "price_test": "NO_ATTEMPT",
+        "proved_exit": false,
+        "reason": "BASIS",
+        "security_id": "CUSIP.58933Y105",
+        "signal": "2021-02-26",
+        "status": "UNKNOWN",
+        "supported_after": false,
+        "supported_before": true,
+        "year": "2021"
+      },
+      "first_unavoidable_active_mark": null,
+      "mark_coverage": {
+        "ever_active": 451,
+        "missing_all": 13,
+        "missing_optional": 6,
+        "missing_required": 7,
+        "optional": 178,
+        "required": 273
+      },
+      "possible_flat_prefix": {
+        "last_close": "2021-12-31",
+        "transitions": 252
+      },
+      "possible_operations": {
+        "BUY_TEST/ALLOWED": 192,
+        "EXIT_REQUIRED/ALLOWED": 74,
+        "EXIT_REQUIRED/UNKNOWN": 7
+      },
+      "proved_exits": 61,
+      "reentries": 24,
+      "required_gaps_witnesses": {
+        "STOP": 202
+      },
+      "signals": 12,
+      "start": "2020-12-31",
+      "terminal_possible_positions": 19,
+      "transitions": 252,
+      "year": "2021",
+      "year_readiness": "STOP"
+    }
+  ]
+}
