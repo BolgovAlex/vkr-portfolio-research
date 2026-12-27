@@ -30,7 +30,7 @@
 <!-- roadmap-summary:start -->
 | Компонент | Что проверено | Что осталось |
 | --- | --- | --- |
-| М01-М04. Данные и прогноз | [Панель на 264 датах](research/mop_dynamic_policy/panel_preflight/README.md), [сравнение ML на 47 датах](research/mop_dynamic_policy/quantile_ml/README.md), [три календаря разработки](research/mop_dynamic_policy/three_calendar_comparison/README.md) | Сопоставить стратегии с собственными повторными решениями. Преимущество ML по чистому росту пока не подтверждено |
+| М01-М04. Данные и прогноз | [Панель на 264 датах](research/mop_dynamic_policy/panel_preflight/README.md), [сравнение ML на 47 датах](research/mop_dynamic_policy/quantile_ml/README.md), [три календаря разработки](research/mop_dynamic_policy/three_calendar_comparison/README.md), [четыре месяца собственных решений](research/hq_reviews/r63/HORIZON.md) | Завершить год и нулевой контроль. Преимущество ML по чистому росту пока не подтверждено |
 | М05. Годовой риск | [Сценарные границы риска](research/submission/M09_POST_R30.md) | Проверить годовой риск каждой адаптивной стратегии. Для рыночного окна нужен отдельный допуск |
 | М06-М07. Итоговое сравнение | [Строгий допуск резерва - 0 из 48](research/completion/s01_nasdaq_cross_volume/README.md) | Выбрать кандидата, зафиксировать его и контроль до просмотра исходов, проверить допуск S10 |
 | М08. Приложение | [Удержание фиксированных позиций](research/completion/m08/app/holding_control/README.md) | Сверить показ с принятой политикой. Риск повторных решений рассчитывается отдельно |

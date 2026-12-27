@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "research/hq_reviews/r63/integration.py", line 147, in <module>
+    joint(Path(sys.argv[1]))
+    ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "research/hq_reviews/r63/integration.py", line 84, in joint
+    forecasts,attribution,risk,money,depth = exercise(out)
+                                             ~~~~~~~~^^^^^
+  File "research/hq_reviews/r63/integration.py", line 63, in exercise
+    require(res["end"]==cutoff and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+            res["status"]==("UNKNOWN" if missing else "OK") and
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            bool(res["issues"])==missing,role+"/"+tag+"/"+str(res["issues"][:1]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "research/hq_reviews/r63/integration.py", line 21, in require
+    raise ValueError(label)
+ValueError: sol_4/gap/[]
