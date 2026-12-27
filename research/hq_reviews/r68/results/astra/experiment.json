@@ -1,0 +1,88 @@
+{
+  "experiment_id": "r68_astra_paired_block_means",
+  "version": "1.0",
+  "date": "2026-12-27",
+  "scope": "US_DEVELOPMENT_PLAN_CLOSE_3",
+  "question": "Можно ли отделить от нуля полезный месячный эффект B относительно M на завершенных периодах 2020 года",
+  "base_sha": "25d76b8e8e760ef5231ff916e05be01f41d5e37e",
+  "annual_version": "fba6f05fbe67b1d51834559d9e3a492edd50eb5a",
+  "code_sha": "94c5b067b684608d67859d117a0a9c7da6f54499",
+  "seed": 1729,
+  "randomness": "HQ_PINNED_STARTS_ONLY",
+  "protocol": [
+    "../../HQ_REVIEW_R68.md#astra",
+    "../../DIAGNOSTICS.md",
+    "../../DATA.md",
+    "METHOD.md"
+  ],
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "7674110ff5b2421c4102721369ce70760d7fa3501372cb855f8932acec9bdc73",
+  "config": {
+    "initial_usd": 100000,
+    "from": "2019-12-31",
+    "through": "2020-12-30",
+    "fee_bp": 3,
+    "main_pair": "B-M",
+    "pairs": [
+      "B-M",
+      "B-H",
+      "H-M"
+    ],
+    "primary": {
+      "n": 11,
+      "block": 6,
+      "draws": 10000,
+      "method": "linear",
+      "delta": "10000 ln(201/200)/12",
+      "confidence": "19/20"
+    },
+    "available_blocks": {
+      "execution_11": [
+        6,
+        3
+      ],
+      "calendar_12": [
+        6,
+        3,
+        12
+      ]
+    },
+    "solver_calls": 0,
+    "market_runs": 0
+  },
+  "commands": [
+    "python3.13 -I -B research/hq_reviews/r68/results/astra/test_astra.py -v",
+    "python3.13 -I -B research/hq_reviews/r68/results/astra/run.py \"$PWD\" \"$work/out\"",
+    "diff -qr research/hq_reviews/r68/results/astra/output \"$work/out\""
+  ],
+  "results": {
+    "summary": "output/summary.json",
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "cb266ec5f73ec5590d7e97044dbec4c6dbfc9045d7937a1a58a2c7afe91d32d0",
+    "primary_growth": "UNRESOLVED"
+  },
+  "validation": {
+    "runtime": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "dependencies": "stdlib",
+    "tests_passed_per_runtime": 16,
+    "output_bytes": "MATCH",
+    "checks": [
+      "19 kit digests",
+      "all pair identities",
+      "R67 accumulation",
+      "circular balance",
+      "two-block reflection",
+      "degeneracy"
+    ],
+    "review": "HQ_PENDING"
+  },
+  "limitations": {
+    "strict_FE": "STOP",
+    "policy_at_10bp": "UNKNOWN",
+    "annual_risk": "UNKNOWN",
+    "other_years": "UNKNOWN"
+  }
+}
