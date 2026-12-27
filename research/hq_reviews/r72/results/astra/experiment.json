@@ -1,0 +1,55 @@
+{
+  "role": "astra",
+  "stage": "R72",
+  "protocol": "US_2020_M04_PRICES_01",
+  "date": "2026-12-27",
+  "input_commit": "c2162facf06821a7fe9de02d1195776b2c275dd9",
+  "code_commit": "0af8fbf24057e78e21fa705147791db444aa9d4f",
+  "question": "Меняет ли единая рыночная шкала парный порядок ценовых доходностей и какую часть изменения объясняет округление до цента",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "5a0ddccfa85d655b8267bdcb13daebda88ff15cc979755f1303802b23614a95f",
+  "constraints": {
+    "scope": "PRICE_ARITHMETIC_ONLY",
+    "accounts": "NOT_GRANTED",
+    "solver_runs": 0,
+    "trades": 0,
+    "conditional_close_used": false,
+    "as_of_availability": "UNKNOWN",
+    "market_run": "STOP"
+  },
+  "parameters": {
+    "period": [
+      "2019-12-31",
+      "2020-12-30"
+    ],
+    "windows": 12,
+    "transitions": 252,
+    "active_per_signal": 16,
+    "scales": [
+      "source",
+      "m0",
+      "m1",
+      "m2"
+    ],
+    "comparison": "signal to final close of same window",
+    "units": "10000 ln((x1/x0)/(y1/y0))",
+    "rounding": "nearest cent ties to even",
+    "seed": null
+  },
+  "verification": {
+    "cpython": [
+      "3.13.2",
+      "3.13.16"
+    ],
+    "standard_library_only": true,
+    "tests_passed_each": 15,
+    "prefixes": 24,
+    "matched_files": 13,
+    "byte_identical": true,
+    "command_file": "README.md"
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "8b81e8a3ec79d31df66a2fe75b01611ca615c4f15ea298b52bfd1444c42cb20d"
+  }
+}
