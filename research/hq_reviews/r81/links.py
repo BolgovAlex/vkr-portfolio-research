@@ -57,6 +57,89 @@ def dates_and_prices(folder):
     print("MATCH 756 dated clocks, 1346 opening pairs, 2692 sides")
 
 
+def positions(folder):
+    """Проверка расширенного множества по первому закрытию, событиям и дневным запросам"""
+    first = j.read(folder / "orders_grid.csv", *j.SIGNAL)
+    marks = read("sol_1", "signals", *j.SIGNAL)
+    quotes = by_year("sol_1", "daily", *j.SESSION)
+    calls = by_year("sol_2", "requests", "year", "phase", "date")
+    stops = read("sol_1", "event_stops", *j.SESSION, "kind")
+    events = j.read(j.PANEL / "events.csv", *j.SESSION, "kind")
+    need(marks.keys() == first.keys(), "marks")
+    need(stops.keys() == {k for k, v in events.items() if v["status"] == "STOP"}, "events")
+    blocked = {k[:3] for k in stops}
+    held, unresolved = set(), set()
+    gaps, groups, stats = {}, defaultdict(Counter), defaultdict(Counter)
+    earliest = {}
+    for year in j.YEARS:
+        day_table = j.read(j.PANEL / f"closes_{year}.csv", *j.SESSION)
+        totals = stats[year]
+        for (y, d, i), src in sorted(day_table.items()):
+            key = y, d, i
+            s = src["signal"]
+            mark = marks[y, s, i]
+            limit = first[y, s, i]
+            trade = limit["date"] == d
+            active = bool(src["ordinal"])
+            before = i in held
+            line = quotes.pop(key)
+            need(y == year and line["signal"] == s, key)
+            need(line["possible_before"] == str(before) and line["active"] == str(active), key)
+            need(line["first_session"] == str(trade) and line["status"] == src["status"], key)
+            if trade:
+                need(mark["possible_before"] == str(before), key, "mark holding")
+                need(mark["needed"] == str(active or before), key, "mark use")
+                need((mark["status"] == "UNKNOWN") == (not limit["mark_cents"]), key)
+                groups[y, "signal", s]["size"] += 1
+                if not limit["mark_cents"]:
+                    gaps[y, "MARK", s, i] = active or before
+                    groups[y, "signal", s]["missing"] += 1
+            g = groups[y, "daily", d]
+            g["size"] += 1
+            g["missing"] += not src["cents"]
+            g["event_stop"] += key in blocked
+            if key in blocked and before:
+                unresolved.add(i)
+                totals["stop"] += 1
+            attempt = trade and (active or before)
+            if attempt:
+                side = "buy" if active else "sell"
+                verdict = limit[side+"_ok"]
+                op = "BUY_TEST" if active else "EXIT_REQUIRED"
+                need(line["operation"] == op and line["limit_cents"] == limit[side+"_limit"], key)
+                need(line["price_test"] == {"1":"ALLOWED", "0":"REFUSED", "UNKNOWN":"UNKNOWN"}[verdict], key)
+                totals[side] += 1
+                if active and verdict != "0":
+                    held.add(i)
+                if not active and verdict == "1" and i not in unresolved:
+                    held.remove(i)
+            else:
+                need(line["operation"] == "NONE", key)
+            use = attempt or i in held
+            need(line["possible_after"] == str(i in held) and line["needed"] == str(use), key)
+            if not src["cents"]:
+                gaps[y, "CLOSE", d, i] = use
+                if use:
+                    earliest.setdefault(y, (d, i))
+        held.clear()
+        unresolved.clear()
+    need(not quotes and calls.keys() == groups.keys(), "full clock")
+    for k, c in calls.items():
+        g = groups[k]
+        need((g["size"], g["missing"], g["event_stop"]) ==
+             tuple(int(c[f]) for f in ("requested", "unknown_prices", "event_stop_keys")), k)
+    for value, name in ((True, "required_missing"), (False, "optional_missing")):
+        rows = read("sol_1", name, "year", "phase", "date", "security_id")
+        need(rows.keys() == {k for k, v in gaps.items() if v == value}, name)
+    rows = []
+    for y, t in sorted(stats.items()):
+        gap = [v for k, v in gaps.items() if k[0] == y]
+        rows.append((y, t["buy"], t["sell"], t["stop"], len(gap), sum(gap), gap.count(False),
+                     *earliest[y]))
+    j.write(folder, "coverage.csv", "year active exits stopped missing required optional first_close id", rows)
+    print("MATCH price needs, events and requests", len(gaps), sum(gaps.values()))
+
+
 def payments(folder):
     dates = j.read(folder / "rights.csv", *j.SIGNAL)
     rights = read("sol_3", "intervals", *j.SIGNAL)
@@ -139,5 +222,6 @@ def scores(folder):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     dates_and_prices(folder)
+    positions(folder)
     payments(folder)
     scores(folder)
