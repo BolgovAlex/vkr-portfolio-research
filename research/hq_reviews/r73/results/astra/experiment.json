@@ -1,0 +1,61 @@
+{
+  "role": "astra",
+  "stage": "R73",
+  "date": "2026-12-27",
+  "input_commit": "2e37827873a9844e8678d87b75c321373ab1b54d",
+  "code_commit": "f0d365774cfc8b2dbee2afed7fe642d25637a237",
+  "program_base": "c2162facf06821a7fe9de02d1195776b2c275dd9",
+  "question": "При каких условиях смена ставки с 3 до 10 б.п. меняет непрерывную цель Келли, целое количество или решение об удержании",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "5f4a0c97f64166145fd7bef61e20377cf5501cf3c0de3fa6c6650df0e555bc3e",
+  "constraints": {
+    "scope": "SYNTHETIC_ONLY",
+    "annual_run": "STOP",
+    "s01_remaining": "UNKNOWN",
+    "solver_calls": 0,
+    "numerical_searches": 0,
+    "trading_runs": 0,
+    "market_data": false,
+    "full_certificate": false
+  },
+  "parameters": {
+    "rates_bp": [
+      3,
+      10
+    ],
+    "masses": [
+      "1/2",
+      "1/2"
+    ],
+    "common": {
+      "up_bp": 606,
+      "down_bp": -594,
+      "capital_micro": 100000000000,
+      "price_cents": 10000
+    },
+    "limits_after_fee": {
+      "single": "1/10",
+      "total": "4/5"
+    },
+    "rounding": "floor",
+    "seed": null
+  },
+  "verification": {
+    "cpython": [
+      "3.13.2",
+      "3.13.16"
+    ],
+    "standard_library_only": true,
+    "tests_passed_each": 15,
+    "assemblies": 2,
+    "files_each": 28,
+    "geometry_conflicts_expected": 2,
+    "matched_files": 14,
+    "byte_identical": true,
+    "command_file": "README.md"
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "da7cdc7ff0b12203bf7d6d28680fe74c1a3f73911400e334e689a203faea053f"
+  }
+}
