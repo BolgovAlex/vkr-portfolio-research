@@ -69,4 +69,19 @@
 
 [Ревизии пяти работ](inputs.json)
 
-[Порядок воспроизведения](verify.sh)
+## Как повторить расчет
+
+На ревизии сдачи в новой копии Git задайте переменную sha полным идентификатором коммита. До переключения на него укажите [состав файлов R73](sparse-replay.txt). Для повтора нужен CPython 3.13 со стандартной библиотекой, для сверки хешей - shasum
+
+~~~sh
+git clone --filter=blob:none --no-checkout --no-tags https://github.com/BolgovAlex/vkr-portfolio-research.git fees
+cd fees
+p=research/hq_reviews/r74
+git show "$sha:$p/sparse-replay.txt" | git sparse-checkout set --no-cone --stdin
+git checkout --detach "$sha"
+sh "$p/verify.sh" python3.13
+~~~
+
+[Проверка R73 без прежних книг](verify.sh)
+
+[Календарь следующего задания](check_calendar.sh) проверяется отдельно на составе из role-paths.txt с добавлением самого скрипта check_calendar.sh. Ценовые проекции для него не входят в расчет комиссии
