@@ -1,0 +1,88 @@
+"""Проверки меток без старта и расчета на данных рынка"""
+from pathlib import Path
+import tempfile
+from unittest import TestCase,main
+from unittest.mock import patch
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import gate as g
+import control
+import report
+
+
+class Authorization(TestCase):
+    def test_limit(self):
+        with patch.object(g,"now",return_value=g.CUTOFF):
+            with self.assertRaisesRegex(ValueError,"TIME_LIMIT"):
+                g.enabled()
+
+    def test_manifest(self):
+        self.assertEqual(g.MANIFEST.read_bytes(),g.canonical(g.program()))
+        self.assertEqual(len(g.sources()),len(set(g.sources())))
+        self.assertEqual(g.ANNUAL,(("nominal","C"), ("nominal","E"), ("zero","C"), ("zero","E")))
+        self.assertEqual(g.program()["decisions"],12*len(g.ANNUAL))
+        self.assertEqual(g.program()["transitions"],252*len(g.ANNUAL))
+
+    def test_exclusive(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder)/"start"
+            g.save(file,{"trial":"A"})
+            with self.assertRaises(FileExistsError):
+                g.save(file,{"trial":"B"})
+            self.assertEqual(g.read(file),{"trial":"A"})
+
+    def test_remote_and_grant(self):
+        with tempfile.TemporaryDirectory() as folder:
+            parent,head = "e"*40,"f"*40
+            label = Path(folder)/"approval"
+            allowed = g.admission(parent)
+            def remote(*args):
+                return {
+                    ("symbolic-ref","HEAD"):g.REF, ("status","--porcelain"):"",
+                    ("rev-parse","--is-shallow-repository"):"false",
+                    ("log","-1","--format=%H","--full-history","HEAD","--","START.json"):"",
+                    ("rev-parse","HEAD"):head, ("show","-s","--format=%P",head):parent,
+                    ("diff","--name-only",parent,head):"approval",
+                    ("ls-remote",g.REMOTE,g.REF):parent+" "+g.REF,
+                }[args]
+            with (patch.object(g,"git",side_effect=remote),patch.object(g,"APPROVAL",label),
+                  patch.object(g,"rel",side_effect=lambda p:p.name),patch.object(g,"validate"),
+                  patch.object(g,"RECORD",Path(folder)/"record"),patch.object(g,"START",Path(folder)/"START.json"),
+                  patch.object(g,"now",return_value=g.CUTOFF-g.datetime.resolution)):
+                for key,value in (("reviewed","a"*40),("attempts",2),("decisions",49),
+                                  ("status","NOT_GRANTED"),("protocol","wrong")):
+                    label.write_bytes(g.canonical({**allowed,key:value}))
+                    with self.assertRaisesRegex(ValueError,"APPROVAL"):
+                        g.check()
+                label.write_bytes(g.canonical(allowed))
+                with self.assertRaisesRegex(ValueError,"REMOTE"):
+                    g.check()
+                g.START.touch()
+                with self.assertRaisesRegex(ValueError,"CONSUMED"):
+                    g.check()
+
+
+class Arithmetic(TestCase):
+    def test_zero_and_positive_synthetic(self):
+        # Опубликованные вымышленные строки без вызовов решения
+        import json
+        for model in "CE":
+            source = g.HQ/f"r69/results/sol_2/output/journal_{model}.jsonl"
+            rows = [json.loads(r) for r in source.read_bytes().splitlines()]
+            self.assertTrue(all(k.startswith("SYN.") for k in rows[0]["packet"]["targets"]))
+            days,batches,links = report.accounts(model,rows)
+            calendar = [d["date"] for d in days]
+            result = report.summarize(model,days,calendar)
+            self.assertEqual(len(batches),12)
+            self.assertEqual(len(links),3)
+            self.assertEqual(result["end_nav_micro"],report.CAPITAL if model=="C" else 100301133984)
+            self.assertEqual(result["turnover_micro"]==0,model=="C")
+            with self.assertRaises(ValueError):
+                report.summarize(model,days[:7]+days[8:],calendar)
+            days[10]["cash_micro"] -= 1
+            with self.assertRaises(ValueError):
+                report.summarize(model,days,calendar)
+
+
+if __name__=="__main__":
+    main()
