@@ -1,0 +1,72 @@
+{
+  "id": "R76_ASTRA_LOG_ATTRIBUTION",
+  "date": "2026-12-27",
+  "scope": "SYNTHETIC_ONLY",
+  "purpose": "Вклад режимов в логарифмический рост, совместная область лидерства и ближайшие ничьи",
+  "input_commit": "ceceda5ab2e20e6132dc6ae6d36cf548f5961aba",
+  "code_commit": "7eadc2886c7a2aeb2c4975131f6d819e9a40dbf0",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "2378fa3833cae870e880859bec3e622d2d8a2fc4a75f3342611454cb3739be8d",
+  "configuration": {
+    "terminal_only": true,
+    "liquidation": false,
+    "start_micro": 100000000000,
+    "weights": [
+      "1/9",
+      "4/9",
+      "4/9"
+    ],
+    "log_precision": 96,
+    "rounding": "ROUND_HALF_EVEN",
+    "seed": null,
+    "random_draws": 0,
+    "pairs": [
+      "B-M",
+      "H-M",
+      "B-H"
+    ],
+    "examples": "output/cases.json",
+    "power_base": "5/4",
+    "grid_exponents": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ]
+  },
+  "verification": {
+    "matched_files": 11,
+    "interpreters": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "tests_passed_per_interpreter": 16,
+    "test_module": "test_astra.py",
+    "distance_checks": 125,
+    "log_identities": 24,
+    "reference": "annual_risk R75",
+    "total_r75_comparisons_per_run": 30,
+    "r75_mismatches": 0,
+    "byte_comparison": "PASS",
+    "commands": "README.md",
+    "test_corrections": [
+      "В тесте порога учтены режимы 1 и 2 с равными весами при перераспределении остатка",
+      "В тесте SVG проверено вложение линий в группу"
+    ]
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "6fb2f1f897e0d9c3e3c4dbb885300277b84a268643214b581375eef4013dc080",
+    "summary": "output/summary.json",
+    "manuscript": "output/section.md",
+    "status": "OK",
+    "invalid_input": "STOP",
+    "market_result": "UNKNOWN"
+  },
+  "market_budget": {
+    "admission": "NOT_GRANTED",
+    "solver_calls": 0,
+    "market_runs": 0
+  }
+}
