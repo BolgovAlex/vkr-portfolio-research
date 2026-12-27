@@ -85,7 +85,7 @@ def compare_pair(row,y,h,b,individual,bounds,timing):
         tight_low,tight_high = limits(f,h+b,aligned+known/p1)
     else:
         low = high = tight_low = tight_high = s.loss_gap(y,h,b)
-    need(bounds,status=row["status"],known_usd=known,lo_bp=low,hi_bp=high,
+    need(bounds,status=row["status"],known_usd=p3+known,known_rights_usd=known,lo_bp=low,hi_bp=high,
          tight_lo_bp=tight_low,tight_hi_bp=tight_high)
 
 
