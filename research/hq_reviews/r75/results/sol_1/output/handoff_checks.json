@@ -1,0 +1,259 @@
+{
+  "exit": {
+    "active_ids": [
+      "SYNTHETIC_01",
+      "SYNTHETIC_02",
+      "SYNTHETIC_03",
+      "SYNTHETIC_04",
+      "SYNTHETIC_05",
+      "SYNTHETIC_06",
+      "SYNTHETIC_07",
+      "SYNTHETIC_08",
+      "SYNTHETIC_09",
+      "SYNTHETIC_10",
+      "SYNTHETIC_11",
+      "SYNTHETIC_12",
+      "SYNTHETIC_13",
+      "SYNTHETIC_14",
+      "SYNTHETIC_15",
+      "SYNTHETIC_16"
+    ],
+    "equity_micro": 1450000000,
+    "exits": [
+      "SYNTHETIC_17"
+    ],
+    "rows": [
+      {
+        "active": true,
+        "held": 10,
+        "mark_cents": 12500,
+        "prior_cents": 12500,
+        "security_id": "SYNTHETIC_01"
+      },
+      {
+        "active": true,
+        "held": 0,
+        "mark_cents": 10000,
+        "prior_cents": null,
+        "security_id": "SYNTHETIC_02"
+      },
+      {
+        "active": false,
+        "held": 4,
+        "mark_cents": 5000,
+        "prior_cents": 5000,
+        "security_id": "SYNTHETIC_17"
+      },
+      {
+        "active": false,
+        "held": 0,
+        "mark_cents": null,
+        "prior_cents": null,
+        "security_id": "SYNTHETIC_18"
+      }
+    ],
+    "source_diagnostics": [
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      }
+    ],
+    "state": {
+      "model": "H",
+      "nav_usd": "10200",
+      "rights_usd": "25",
+      "settled_usd": "8600",
+      "signal": "2020-01-31",
+      "unsettled_usd": "125"
+    },
+    "statuses": {
+      "handoff": "OK",
+      "r58": "OK",
+      "r74": "OK",
+      "source": "OK"
+    },
+    "unused": [
+      {
+        "key": "H/2020-01-31/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP"
+      }
+    ],
+    "zero_rights": 1
+  },
+  "held_conflict": {
+    "reason": "Отметка того же закрытия расходится со счетом SYNTHETIC_01",
+    "source_diagnostics": [
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      }
+    ],
+    "statuses": {
+      "handoff": "STOP",
+      "r58": null,
+      "r74": null,
+      "source": "OK"
+    }
+  },
+  "missing_active": {
+    "reason": "Недоступна обязательная отметка SYNTHETIC_02",
+    "source_diagnostics": [
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_02",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      },
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      }
+    ],
+    "statuses": {
+      "handoff": "UNKNOWN",
+      "r58": null,
+      "r74": null,
+      "source": "OK"
+    }
+  },
+  "missing_exit": {
+    "reason": "Недоступна обязательная отметка SYNTHETIC_17",
+    "source_diagnostics": [
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_17",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      },
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      }
+    ],
+    "statuses": {
+      "handoff": "UNKNOWN",
+      "r58": null,
+      "r74": null,
+      "source": "OK"
+    }
+  },
+  "nav_conflict_with_gap": {
+    "reason": "NAV расходится с кассой, требованиями и акциями счета",
+    "source_diagnostics": [
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_02",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      },
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      }
+    ],
+    "statuses": {
+      "handoff": "STOP",
+      "r58": null,
+      "r74": null,
+      "source": "OK"
+    }
+  },
+  "nominal_conflict": {
+    "reason": "Расхождение номинальной цены SYNTHETIC_02",
+    "source_diagnostics": [
+      {
+        "key": "marks/2020-01-31/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      }
+    ],
+    "statuses": {
+      "handoff": "STOP",
+      "r58": null,
+      "r74": null,
+      "source": "OK"
+    }
+  },
+  "reentry": {
+    "active_ids": [
+      "SYNTHETIC_01",
+      "SYNTHETIC_02",
+      "SYNTHETIC_03",
+      "SYNTHETIC_04",
+      "SYNTHETIC_05",
+      "SYNTHETIC_06",
+      "SYNTHETIC_07",
+      "SYNTHETIC_08",
+      "SYNTHETIC_09",
+      "SYNTHETIC_10",
+      "SYNTHETIC_11",
+      "SYNTHETIC_12",
+      "SYNTHETIC_13",
+      "SYNTHETIC_14",
+      "SYNTHETIC_15",
+      "SYNTHETIC_17"
+    ],
+    "equity_micro": 1450000000,
+    "exits": [],
+    "rows": [
+      {
+        "active": true,
+        "held": 10,
+        "mark_cents": 12500,
+        "prior_cents": 12500,
+        "security_id": "SYNTHETIC_01"
+      },
+      {
+        "active": true,
+        "held": 0,
+        "mark_cents": 10000,
+        "prior_cents": null,
+        "security_id": "SYNTHETIC_02"
+      },
+      {
+        "active": true,
+        "held": 4,
+        "mark_cents": 5000,
+        "prior_cents": 5000,
+        "security_id": "SYNTHETIC_17"
+      },
+      {
+        "active": false,
+        "held": 0,
+        "mark_cents": null,
+        "prior_cents": null,
+        "security_id": "SYNTHETIC_18"
+      }
+    ],
+    "source_diagnostics": [
+      {
+        "key": "marks/2020-02-28/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP",
+        "status": "UNKNOWN"
+      }
+    ],
+    "state": {
+      "model": "H",
+      "nav_usd": "10200",
+      "rights_usd": "25",
+      "settled_usd": "8600",
+      "signal": "2020-02-28",
+      "unsettled_usd": "125"
+    },
+    "statuses": {
+      "handoff": "OK",
+      "r58": "OK",
+      "r74": "OK",
+      "source": "OK"
+    },
+    "unused": [
+      {
+        "key": "H/2020-02-28/SYNTHETIC_18",
+        "reason": "SYNTHETIC_GAP"
+      }
+    ],
+    "zero_rights": 1
+  }
+}
