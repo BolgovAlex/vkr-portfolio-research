@@ -1,0 +1,86 @@
+{
+  "role": "astra",
+  "cycle": "R59",
+  "scope": "US_STATIC_AND_SYNTHETIC",
+  "date_msk": "2026-12-27",
+  "assignment": "1d7e8fca4d1c0ed89f12509e296e943ff67c216e",
+  "plan_commit": "35570af53a1fc22e08c7bd9565c1c40fd92c152b",
+  "code_commit": "f89e2e61012a6fb84af306a2b6e78aacbbfc5bdc",
+  "question": "Как подготовить одну задачу Келли и подтвердить четыре представления без нового поиска при проверке",
+  "protocol": "METHOD.md",
+  "commands": "README.md",
+  "inputs": "output/inputs.sha256",
+  "outputs": "output/sha256.txt",
+  "outcome": "output/status.json",
+  "versions": [
+    "CPython 3.13.2",
+    "CPython 3.13.16"
+  ],
+  "dependencies": "stdlib",
+  "seed": null,
+  "methods": {
+    "H": "history",
+    "B": "boosted_market"
+  },
+  "interpolation": [
+    "separate",
+    "once"
+  ],
+  "current": [
+    "exact",
+    "binary64"
+  ],
+  "fee": "3/10000",
+  "equity_cap": "4/5",
+  "issue_cap": "1/10",
+  "scenario_weight": "1/60",
+  "annual_slots": "NOT_GRANTED",
+  "solver_command": "NOT_RUN",
+  "searches": 0,
+  "real_witness_check": "STOP/NO_EXECUTION",
+  "history": [
+    {
+      "stage": "initial_tests",
+      "result": "16/17",
+      "finding": "Повторное наследование тестов создало лишний тестовый каталог"
+    },
+    {
+      "stage": "fix",
+      "result": "13/13",
+      "change": "Разделены базовый класс и независимые группы тестов"
+    },
+    {
+      "stage": "final",
+      "result": "15/15",
+      "tests": [
+        "test_contraction_and_positive_gross",
+        "test_strict_hold",
+        "test_upper_cell_edge",
+        "test_changed_proof_even_after_rehash",
+        "test_exit_row_and_integer_change",
+        "test_given_synthetic_certificate",
+        "test_missing_or_duplicate_mode_and_budget",
+        "test_substitute_account",
+        "test_unknown_stays_unknown",
+        "test_untrusted_files",
+        "test_no_search_on_verification_path",
+        "test_preflight_pins",
+        "test_reject_bad_inputs_before_write",
+        "test_six_kit_tasks",
+        "test_static_funding_limits"
+      ],
+      "additional_checks": [
+        "contraction",
+        "funding"
+      ],
+      "byte_replay": "PASS",
+      "output_files": 14,
+      "source_hashes": 50,
+      "forecast_inputs": 24,
+      "staged_cases": 6
+    }
+  ],
+  "static_analysis": "Для исходных proof.py и search.py сохранен текст R22 с относительными импортами, замечания анализатора по выводу типов в них остаются",
+  "status": "AUTHOR_TESTS_PASS",
+  "hq_review": "PENDING"
+}
