@@ -20,7 +20,8 @@ CALENDAR = "94df8cf18c0efe1145e0a8aa1f7af1549cc9a0fca53d3420ef06d02825cab304"
 GRID = {(k - 0.5) / 60: k for k in range(1, 61)}
 METHODS = ("history", "boosted_market")
 FIELDS = ("year", "signal", "status", "reason", "replaced", "base_matched", "changed",
-          "basket_set", "basket_order", "last_train_exit", "gap_days", "published")
+          "basket_set", "basket_order", "last_train_exit", "gap_days", "published",
+          "valuation_inputs", "original_training", "trading_calendar", "events")
 
 
 class Gap(Exception):
@@ -222,7 +223,23 @@ def write(folder, dates, data, replace):
                                            separators=(",", ":")) + "\n", encoding="ascii")
 
 
+def admission():
+    """Проверить отдельную запись штаба и привязку к прошедшей ревью версии"""
+    prefix = "research/hq_reviews/r79/"
+    receipt = parse(git("show", "HEAD:" + prefix + "LINK_GRANT.json"))
+    revision = receipt["reviewed"]
+    check(isinstance(revision, str) and re.fullmatch("[0-9a-f]{40}", revision), "REVIEW")
+    check(receipt == {"name": "US_SIGNAL_LINK_36", "reviewed": revision, "review": "PASS",
+                      "decision": "GRANTED", "attempts": 1, "trades": 0}, "GRANT")
+    git("merge-base", "--is-ancestor", revision, "HEAD")
+    for name in ("LINK_PROTOCOL.md", "read_signals.py", "test_signals.py", "link_sources.csv",
+                 "decision_dates.csv"):
+        verified = git("show", revision + ":" + prefix + name)
+        check((HERE / name).read_bytes() == verified, "UNREVIEWED")
+
+
 def build(dest):
+    admission()
     check(not dest.exists() and not dest.is_symlink(), "DESTINATION")
     dates = fixed_table("decision_dates.csv", CALENDAR)
     rows = fixed_table("link_sources.csv", INDEX)

@@ -42,6 +42,8 @@ class Tests(unittest.TestCase):
         self.assertEqual((status["changed"], status["basket_order"], status["published"]),
                          (1, 0, "UNKNOWN"))
         self.assertEqual(out["ranks"][-1], [60] * 16)
+        for k in ("published", "valuation_inputs", "original_training", "trading_calendar", "events"):
+            self.assertEqual(status[k], "UNKNOWN")
 
     def test_ordinary(self):
         for key in ("forecast", "ranks"):
@@ -82,6 +84,16 @@ class Tests(unittest.TestCase):
         for bad in (code + b"\n" + code, b'REPLACED = "2030-01-01"', b'REPLACED = call()'):
             with self.assertRaises(link.Gap):
                 link.replacement(bad, {self.stamp})
+
+    def test_missing_grant(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as name:
+            dest = Path(name) / "missing"
+            with patch.object(link, "git", return_value=b'{"reviewed":"bad"}'), \
+                 patch.object(link, "load_sources") as loader, self.assertRaises(link.Gap):
+                link.build(dest)
+            loader.assert_not_called()
+            self.assertFalse(dest.exists())
 
     def test_separation(self):
         self.f["outcome"] = "SECRETVALUE"
