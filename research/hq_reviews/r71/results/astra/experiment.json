@@ -1,0 +1,54 @@
+{
+  "role": "astra",
+  "stage": "R71",
+  "protocol": "US_2020_M04_PREP_01",
+  "date": "2026-12-27",
+  "input_commit": "bd144384d1506ffce6287478e3f6e1db682e765a",
+  "code_commit": "db8c244434824704eb60feeb09970b35bed4a690",
+  "question": "Какие годовые сравнения идентифицируются на трех режимах М04 при неизвестных исходах и как итог индекса скрывает просадку",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "76f943dcdf193d59710571cb37f10896454d3f67907bf898a883aa4aed4acfdb",
+  "constraints": {
+    "annual_accounts": "NOT_GRANTED",
+    "solver_runs": 0,
+    "trades": 0,
+    "account_outcomes": "SYNTHETIC_ONLY",
+    "as_of_availability": "UNKNOWN",
+    "scenario_risk_of_strategies": "UNKNOWN",
+    "market_run": "STOP"
+  },
+  "parameters": {
+    "masses": [
+      "1/9",
+      "4/9",
+      "4/9"
+    ],
+    "left_quantile": "19/20",
+    "es_tail": "1/20",
+    "start_micro": 100000000000,
+    "loss_thresholds_micro": [
+      10000000000,
+      25000000000
+    ],
+    "strict": true,
+    "regime_horizon": "2019-12-31..2020-12-30",
+    "index": "donor_level",
+    "seed": null
+  },
+  "verification": {
+    "cpython": [
+      "3.13.2",
+      "3.13.16"
+    ],
+    "standard_library_only": true,
+    "tests_passed_each": 17,
+    "mask_combinations": 512,
+    "matched_files": 12,
+    "byte_identical": true,
+    "command_file": "README.md"
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "e7a7c5c3d0c6cb6d1bebedc67ae4b788ea9c1acbc68b7b082da656dba4898ce8"
+  }
+}
