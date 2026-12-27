@@ -70,24 +70,36 @@ def days(a, b):
         d += timedelta(days=1)
 
 
+def project(data, fields, allowed_days=None):
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.csv as ac
+
+    columns = fields.split()
+    opts = ac.ConvertOptions(include_columns=columns, column_types={k: pa.string() for k in columns})
+    tab = ac.read_csv(pa.BufferReader(data), convert_options=opts, read_options=ac.ReadOptions(use_threads=False))
+    if allowed_days is not None:
+        tab = tab.filter(pc.is_in(tab["date"], value_set=pa.array(sorted(allowed_days))))
+    return tab.to_pylist()
+
+
 def grid(files):
     all_days = set().union(*(set(days(a, b)) for a, b in YEARS.values()))
     cal, sessions, names = {}, {}, defaultdict(dict)
-    for r in records(files["calendar"]):
+    cols = "date xnys_trading_session candidate_standard_equity_settlement_day"
+    for r in project(files["calendar"], cols, all_days):
         d = r["date"]
-        if d not in all_days:
-            continue
         flags = r["xnys_trading_session"], r["candidate_standard_equity_settlement_day"]
         require(d not in cal and all(x in ("0", "1") for x in flags))
         cal[d] = flags
     require(set(cal) == all_days)
-    for r in records(files["sessions"]):
+    for r in project(files["sessions"], "year date model signal"):
         key = r["year"], r["date"], r["model"]
         require(key not in sessions and r["signal"] in ("0", "1"))
         sessions[key] = r["signal"]
     for m in "HBM":
         require(sessions.pop(("2020", "2020-12-31", m)) == "0")
-    for r in records(files["active"]):
+    for r in project(files["active"], "year signal security_id ordinal"):
         bank = names[r["year"], r["signal"]]
         i, n = r["security_id"], int(r["ordinal"])
         require(i not in bank and re.fullmatch(r"CUSIP\.[0-9A-Z]{9}", i))
@@ -152,6 +164,13 @@ def good(row):
 
 
 def price(rows, signal=None, first=None):
+    try:
+        return _price(rows, signal, first)
+    except (ValueError, ArithmeticError, TypeError, AttributeError):
+        return "STOP", "INVALID_FIELD", ""
+
+
+def _price(rows, signal, first):
     if len(rows) != 1:
         return ("STOP", "REPEAT", "") if rows else ("UNKNOWN", "ABSENT", "")
     r = rows[0]
@@ -188,6 +207,13 @@ def price(rows, signal=None, first=None):
 
 
 def event(rows, d, end):
+    try:
+        return _event(rows, d, end)
+    except (ValueError, ArithmeticError, TypeError, AttributeError):
+        return "STOP", "", "", ""
+
+
+def _event(rows, d, end):
     bad = ("STOP", "", "", "")
     if len(rows) != 1 or not good(rows[0]):
         return bad
@@ -247,7 +273,17 @@ def release():
         require(digest((HERE / name).read_bytes()) == g["sha256"][name])
     target.mkdir()
     (target / "attempt.txt").write_text(git("rev-parse", "HEAD") + "\n")
-    tables = panel(collect())
+    try:
+        tables = panel(collect())
+        publish(target, ROOT, tables)
+    except Exception:
+        (target / "STOP.txt").write_text("STOP - no release, discard partial files\n")
+        raise
+    (target / "status.txt").write_text("EXTRACTED\n")
+    print("US_S04_PANEL_36 EXTRACTED", {k: len(v) for k, v in tables.items()})
+
+
+def publish(target, root, tables):
     hashes = []
     for name, lines in tables.items():
         dest = target / (name + ".csv")
@@ -255,9 +291,8 @@ def release():
             out = csv.writer(stream, lineterminator="\n")
             out.writerow(HEADER[name.split("_")[0]].split(","))
             out.writerows(lines)
-        hashes.append(digest(dest.read_bytes()) + "  " + dest.relative_to(ROOT).as_posix())
+        hashes.append(digest(dest.read_bytes()) + "  " + dest.relative_to(root).as_posix())
     (target / "files.sha256").write_text("\n".join(sorted(hashes)) + "\n")
-    print("US_S04_PANEL_36 EXTRACTED", {k: len(v) for k, v in tables.items()})
 
 
 if __name__ == "__main__":
