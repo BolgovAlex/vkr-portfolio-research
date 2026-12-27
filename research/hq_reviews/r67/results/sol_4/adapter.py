@@ -23,7 +23,10 @@ previous = load("r67_sol4_r64_close", HQ / "r64/results/sol_4/adapter.py")
 _EXAMPLE = control.Example()
 _SESSIONS = {row["signal"]: tuple(row["days"]) for row in _EXAMPLE.windows}
 _CASES = deepcopy(_EXAMPLE.cases)
-_SYNTHETIC_ISSUES = frozenset(control.practice.IDS)
+_ORIGINAL_CLOSES = {
+    day: {row["security_id"]: row for row in _EXAMPLE.inputs(case["signal"], day)[1]["closes"]}
+    for day, case in _CASES.items()
+}
 
 
 def failure(status, key, reason):
@@ -77,15 +80,26 @@ def prepare(prices, pair, quantity):
     data = price_slice(signal, date, prices["closes"], prices["execution"], prices["settlement"])
     if "status" in data:
         return data
-    if any(row["security_id"] not in _SYNTHETIC_ISSUES for row in data["closes"]):
-        return failure("STOP", key, "NON_SYNTHETIC_CLOSE_KEY")
-    row = next((row for row in data["closes"] if row["security_id"] == issue), None)
-    if row is None:
-        return failure("UNKNOWN", key, "ORIGINAL_CLOSE_MISSING")
-    if row != trusted["original"]["close"]:
-        return failure("STOP", key, "ORIGINAL_CLOSE_CONFLICT")
+    expected = _ORIGINAL_CLOSES[date]
+    received = {row["security_id"]: row for row in data["closes"]}
+    missing = expected.keys() - received.keys()
+    for security, row in received.items():
+        row_key = f"{signal}/{date}/{security}"
+        original = expected.get(security)
+        if original is None:
+            return failure("STOP", row_key, "NON_SYNTHETIC_CLOSE_KEY")
+        if row == original:
+            continue
+        if (security == issue and row.get("source_close_usd") in (None, "", "UNKNOWN")
+                and {**row, "source_close_usd": original["source_close_usd"]} == original):
+            missing.add(security)
+            continue
+        return failure("STOP", row_key, "ORIGINAL_CLOSE_CONFLICT")
+    if missing:
+        missing_security = issue if issue in missing else min(missing)
+        return failure("UNKNOWN", f"{signal}/{date}/{missing_security}", "ORIGINAL_CLOSE_MISSING")
     if quantity > 0:
-        row.update(trusted["changes"]["close"])
+        received[issue].update(trusted["changes"]["close"])
     return {"status": "OK", "data": data, "date": date, "security_id": issue,
             "quantity": quantity, "applied": quantity > 0}
 
