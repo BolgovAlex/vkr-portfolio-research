@@ -13,6 +13,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R79](r79/HQ_REVIEW_R79.md) | Как смена прогноза меняет рост и разброс и что можно определить из трех счетов | [Раздел главы](r80/CHAPTER.md), [потребность в ценах](r80/inputs/identification.csv), [исходы](r80/outcomes.csv), [приемка](r80/review/RESULT.md) |
 | [R78](r78/HQ_REVIEW_R78.md) | Почему большинство положительных интервалов не гарантирует преимущества по среднему | [Раздел главы](r79/README.md), [рост](r79/inputs/comparisons.csv), [годовые границы](r79/inputs/annual.csv), [перенос](r79/LINK_RESULT.md), [приемка](r79/review/RESULT.md) |
 | [R77](r77/HQ_REVIEW_R77.md) | Почему две акции могли прервать сравнение и какие годовые выводы сохранились | [Раздел главы](r78/README.md), [общие даты](r78/COMPARISON.md), [остановки](r78/inputs/stops.csv), [приемка](r78/review/RESULT.md) |
 | [R76](r76/HQ_REVIEW_R76.md) | Из чего состоит годовое изменение капитала и какие исходы М04 удалось наблюдать | [Раздел главы](r77/README.md), [годовые исходы](r77/m04/paths.csv), [обязательные продажи](r77/m04/exits.csv), [приемка](r77/review/RESULT.md) |
@@ -185,6 +186,10 @@
 
 [Описание ранних опытов в архиве дорожной карты](https://github.com/BolgovAlex/vkr-portfolio-research/blob/263f830b318ed8c0155169284b3bd0b0b9a09baf/ROADMAP.md)
 
+[План этапов на 26 ноября 2026](https://github.com/BolgovAlex/vkr-portfolio-research/blob/ff2dec8e862c32131213e77886a7602af9f72871/ROADMAP.md#критический-путь-и-пределы-работ)
+
 [Сводки R57-R78 на дату выдачи R79](https://github.com/BolgovAlex/vkr-portfolio-research/blob/667befc6b4d16ecb31bdf8b2c286aa98ed4b2824/ROADMAP.md#ближайший-цикл)
+
+[Действующая дорожная карта](../../ROADMAP.md)
 
 [Журнал проверок и ограничений](../journal.jsonl)
