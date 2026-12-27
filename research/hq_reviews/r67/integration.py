@@ -107,6 +107,38 @@ def compare_basket(data,matrices,row):
         need(row,lo_bp=lo,hi_bp=hi)
 
 
+def entry_test(table, known):
+    # Деление на единую цену входа меняет все исходы, включая дивиденды
+    s.require(table.keys()=={(d,) for d in known} | {("ALL",)}, "entry dates")
+    for (date,),out in table.items():
+        groups = list(known.values()) if date == "ALL" else [known[date]]
+        def delta(scale):
+            return s.mean(s.mean(s.loss_gap((1+y)*scale-1,h,b) for y,h,b in group) for group in groups)
+        lower = F(100,101)
+        xs = {F(1),lower}
+        for group in groups:
+            for y,h,b in group:
+                xs.update((1+q)/(1+y) for q in h+b if lower < (1+q)/(1+y) < 1)
+        nodes = [(x,delta(x)) for x in sorted(xs,reverse=True)]
+        values = [v for _,v in nodes]
+        need(out,n_dates=len(groups),n_known=sum(map(len,groups)),delta_0_bp=values[0],
+             delta_100_bp=values[-1],min_delta_bp=min(values),max_delta_bp=max(values))
+        # В текущей сетке ни один узел не совпал с нулем
+        s.require(all(values),("zero at knot",date))
+        change = next(((x,a,z,b) for (x,a),(z,b) in zip(nodes,nodes[1:]) if a*b<0),None)
+        if change is None:
+            need(out,zero_status="NO",strict_status="NO")
+            continue
+        x,a,z,b = change
+        root = x+(z-x)*a/(a-b)
+        shock = 10000*(1/root-1)
+        need(out,zero_status="ZERO",strict_status="CROSS",first_zero_shock_bp=shock,
+             strict_boundary_shock_bp=shock)
+        witness = F(out["strict_witness_shock_bp"])
+        result = delta(1/(1+witness/10000))
+        need(out,strict_witness_delta_bp=result)
+        s.require(shock<witness<=100 and result*values[0]<0,("strict sign",date))
+
 def combine(folder):
     panel = check_observations()
     gross = role("sol_1","losses.csv",*PAIR)
@@ -118,6 +150,7 @@ def combine(folder):
     s.require(len(basket)==12 and len(closed)==176, "horizon")
     monthly = s.matched(folder)
     figure(folder,monthly)
+    known = {}
     combined = []
     for date,data,matrices in s.sample():
         for r,y,h,b in data:
@@ -128,6 +161,7 @@ def combine(folder):
         if book["status"] == "INCOMPLETE":
             continue
         observed = [(r,y,h,b) for r,y,h,b in data if y is not None]
+        known[date] = [(y,h,b) for _,y,h,b in observed]
         quantile = s.mean(s.loss_gap(y,h,b) for _,y,h,b in observed)
         no_rights = s.mean(F(timing[date,r["security_id"]]["aligned_loss_bp"]) for r,*_ in observed)
         previous = s.mean(F(timing[date,r["security_id"]]["calendar_loss_bp"]) for r,*_ in observed)
@@ -139,6 +173,7 @@ def combine(folder):
                              change_dates_bp=no_rights-previous,aligned_price_bp=no_rights,
                              change_rights_bp=quantile-no_rights,aligned_total_bp=quantile,
                              basket_crps_bp=book["delta_bp"]))
+    entry_test(role("sol_4","entry_stress.csv","signal"),known)
     s.write(folder,"stages.csv",combined)
     print("MATCH 192 keys, 174 observed, 2 with gaps, 16 incomplete, 9 matched baskets")
 
