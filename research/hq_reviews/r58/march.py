@@ -173,7 +173,17 @@ def compute(output, state, dates, ids):
         output["coverage"].append((day, len(ids), len(terms), len(prices), sha))
         output["last_complete"] = day
     c.require(len(output["fills"]) == 41 and len(output["daily"]) == 66, "COMPLETE")
-    return state
+
+
+def checkpoint(state, out):
+    out["open_rights"] = {m: [[i, ex, plan, value] for (i, ex), (plan, value) in sorted(a["dues"].items())]
+                          for m, a in state.items()}
+    out["unfilled_exits"] = {
+        m: {i: a["stock"][i] for i in sorted(a["required"]) if a["stock"].get(i, 0) > 0}
+        for m, a in state.items()
+    }
+    out["balances"] = {m: {k: a.get(k, 0) for k in ("cash", "unsettled", "nav", "stock")}
+                       for m, a in state.items()}
 
 
 def write(folder):
@@ -182,17 +192,24 @@ def write(folder):
     out.update(trial=TRIAL, last_complete=c.SIGNAL, attempted=None, result="STOP",
                real_execution="UNKNOWN", actual_cash="UNKNOWN", strict="STOP",
                annual_calls=0, policy="PLAN_CLOSE", event_scope="R25_REGISTER_ONLY")
+    state = {}
     try:
         c.pins("calendar", "feb")
         dates, ids = c.calendar()[c.SIGNAL]
         c.require(dates[0] == c.OPEN and dates[-1] == c.END and len(dates) == 22 and len(ids) == 29,
                   "SCOPE")
-        end = compute(out, c.initial(), dates, ids)
-        out["open_rights"] = {m: [[i, ex, plan, value] for (i, ex), (plan, value) in sorted(a["dues"].items())]
-                              for m, a in end.items()}
+        state = c.initial()
+        for a in state.values():
+            a["required"] = [i for i, (_, _, required) in a["orders"].items() if required]
+        c.require(sum(len(a["required"]) for a in state.values()) == 11, "EXITS")
+        compute(out, state, dates, ids)
         out["result"] = "COMPLETE_CONDITIONAL"
     except Exception as err:
         out["reason"] = type(err).__name__ + " " + str(err)
+    if state:
+        checkpoint(state, out)
+    else:
+        out["initial_state"] = "UNVERIFIED"
     for name, fields in COLS.items():
         with (folder / (name + ".csv")).open("w", newline="", encoding="utf-8") as dst:
             csv.writer(dst, lineterminator="\n").writerows([fields.split(), *out.pop(name)])
@@ -204,13 +221,18 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=c.ROOT, text=True).strip()
 
 
-def launch():
+def consent_file():
     consent = c.HERE / "ADMISSION.json"
     seal = json.loads(consent.read_text())
     c.require(seal["trial"] == TRIAL and seal["decision"] == "ONE_FIXED_PATH" and
               seal["manifest"] == c.MANIFEST and seal["annual_calls"] == 0, "NO_APPROVAL")
     c.require(set(seal["code"]) == {"march.py", "common.py", "PROTOCOL.md"} and
               all(c.digest(c.HERE / name) == sha for name, sha in seal["code"].items()), "VERSION")
+    return consent
+
+
+def launch():
+    consent = consent_file()
     c.require(not git("status", "--porcelain") and not (c.HERE / "record").exists(), "WORKTREE")
     parent = git("rev-parse", "HEAD")
     c.require(git("symbolic-ref", "HEAD") == REF and
@@ -226,6 +248,31 @@ def launch():
     write(c.HERE / "record")
 
 
+def replayable(status):
+    c.require(status["trial"] == TRIAL and status["result"] == "COMPLETE_CONDITIONAL"
+              and status["last_complete"] == c.END, "NO_RESUME_AFTER_STOP")
+
+
+def replay(dest):
+    saved = c.HERE / "record"
+    c.require((saved / "status.json").is_file() and (c.HERE / "START.json").is_file(), "NO_RUN")
+    replayable(json.loads((saved / "status.json").read_text()))
+    receipt = json.loads((c.HERE / "RELEASE.json").read_text())
+    commit = receipt["record_commit"]
+    c.require(len(commit) == 40 and all(h in "0123456789abcdef" for h in commit), "PUBLICATION")
+    c.require(json.loads((c.HERE / "START.json").read_text())["approval"] == c.digest(consent_file()),
+              "START_APPROVAL")
+    files = [k + ".csv" for k in COLS] + ["status.json"]
+    base = "research/hq_reviews/r58/"
+    for name in ["START.json", "ADMISSION.json"] + ["record/" + f for f in files]:
+        c.require(git("rev-parse", commit + ":" + base + name) == git("hash-object", base + name),
+                  "RELEASE_MISMATCH", name)
+    write(dest)
+    for name in files:
+        c.require(c.digest(saved / name) == c.digest(dest / name), "MISMATCH", name)
+    print("MATCH")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     args = parser.add_mutually_exclusive_group(required=True)
@@ -235,9 +282,4 @@ if __name__ == "__main__":
     if options.launch:
         launch()
     else:
-        saved = c.HERE / "record"
-        c.require((saved / "status.json").is_file() and (c.HERE / "START.json").is_file(), "NO_RUN")
-        write(options.replay)
-        for name in [k + ".csv" for k in COLS] + ["status.json"]:
-            c.require(c.digest(saved / name) == c.digest(options.replay / name), "MISMATCH", name)
-        print("MATCH")
+        replay(options.replay)

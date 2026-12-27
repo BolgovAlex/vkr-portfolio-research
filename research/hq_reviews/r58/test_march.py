@@ -82,6 +82,23 @@ class Tests(unittest.TestCase):
             with self.assertRaises(c.Stop):
                 m.quote(dict(price(), **{k:v}))
 
+    def test_closed_attempt(self):
+        for day in (c.SIGNAL, c.OPEN, c.END):
+            with self.assertRaisesRegex(c.Stop, "NO_RESUME"):
+                m.replayable(dict(trial=m.TRIAL, result="STOP", last_complete=day))
+
+    def test_checkpoint(self):
+        a = start()
+        a["required"] = ["X"]
+        out = {}
+        m.checkpoint({"H":a}, out)
+        self.assertEqual(out["unfilled_exits"]["H"], {"X":1})
+        self.assertEqual(len(out["open_rights"]["H"]), 1)
+        b = self.execute(a)[0]
+        m.checkpoint({"H":b}, out)
+        self.assertEqual(out["unfilled_exits"]["H"], {})
+        self.assertEqual(out["open_rights"]["H"], [])
+
     def test_census(self):
         grid = dict(signal=c.SIGNAL, security_id="X", date=c.OPEN)
         days = [c.OPEN,"2020-03-03","2020-03-04","2020-03-05"]
