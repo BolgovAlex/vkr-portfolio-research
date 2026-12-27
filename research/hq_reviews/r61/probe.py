@@ -50,7 +50,7 @@ def write(path, obj):
 
 
 def git(*args):
-    return sp.check_output(["git",*args],cwd=ROOT,text=True).strip()
+    return sp.check_output(["git","--no-replace-objects",*args],cwd=ROOT,text=True).strip()
 
 
 def inventory(folder):
@@ -139,14 +139,20 @@ def environment():
     return observed
 
 
+def lineage(parents, reviewed, previous):
+    require(parents == [reviewed] and not previous, "TRIAL_HISTORY")
+
+
 def permission(sealed, revision):
     approval = json.loads(DECISION.read_bytes())
     require(approval["trial"] == TRIAL and approval["independent"] == "PASS"
             and approval["decision"] == "ONCE_SYNTHETIC_ONLY" and approval["annual_calls"] == 0
             and approval["manifest"] == digest(MANIFEST), "NO_PERMISSION")
     require(MANIFEST.read_text() == encode(sealed), "MANIFEST")
-    require(git("rev-parse",revision+"^") == approval["reviewed"] and
-            git("diff","--name-only",revision+"^",revision) == DECISION.relative_to(ROOT).as_posix(), "REVIEW")
+    require(git("rev-parse","--is-shallow-repository") == "false", "SHALLOW_HISTORY")
+    lineage(git("show","-s","--format=%P",revision).split(),approval["reviewed"],
+            git("log","--full-history","-1","--format=%H",revision,"--",START.relative_to(ROOT).as_posix()))
+    require(git("diff","--name-only",revision+"^",revision) == DECISION.relative_to(ROOT).as_posix(), "REVIEW")
     for path in (MANIFEST,DECISION):
         require(git("rev-parse",revision+":"+path.relative_to(ROOT).as_posix()) ==
                 git("hash-object",str(path)), "INPUT_LOCK")
@@ -169,7 +175,9 @@ def reserve(sealed):
     git("add",str(START.relative_to(ROOT)))
     git("commit","-qm","R60: занять единственную попытку на трех искусственных входах")
     head = git("rev-parse","HEAD")
-    git("push","-q",REMOTE,"HEAD:"+REF)
+    require(git("show","-s","--format=%P",head)==current and
+            git("diff","--name-only",current,head)==START.relative_to(ROOT).as_posix(), "START_COMMIT")
+    git("push","-q",REMOTE,head+":"+REF)
     require(git("ls-remote",REMOTE,REF).split()[0] == head and not git("status","--porcelain"), "RECEIPT")
     RECORD.mkdir()
     return head
@@ -296,7 +304,15 @@ def test():
         require(str(err) == "PROOFS","WRONG_STOP")
     else:
         raise AssertionError
-    print("PASS comparison only, searches 0")
+    lineage(["input"],"input","")
+    for parents,old in ((["input","first_start"],""),(["input"],"first_start"),(["other"],"")):
+        try:
+            lineage(parents,"input",old)
+        except ValueError as err:
+            require(str(err)=="TRIAL_HISTORY","WRONG_HISTORY_STOP")
+        else:
+            raise AssertionError
+    print("PASS comparison and history, searches 0")
 
 
 if __name__ == "__main__":
