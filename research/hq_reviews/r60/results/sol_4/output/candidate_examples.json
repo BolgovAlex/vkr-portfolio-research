@@ -1,0 +1,278 @@
+{
+  "adjusted_basis": {
+    "request": {
+      "date": "2020-05-04",
+      "evidence": {
+        "cash_event": {
+          "amount_per_share_usd": "0.375",
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "event_type": "dividends",
+          "scheduled_date": "2020-05-11",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "source_ref": "fixture/cash-event"
+        },
+        "quote": {
+          "basis": "ADJUSTED",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "field": "Close",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "share_factor": "1",
+          "source_ref": "fixture/nominal-close",
+          "value_usd": "42.50"
+        },
+        "scope": "SYNTHETIC_ONLY"
+      },
+      "op": "close",
+      "original": {
+        "admissible": "UNKNOWN",
+        "admissible_close_usd": "",
+        "basis_failure": "false",
+        "cash_failure": "true",
+        "date": "2020-05-04",
+        "reason": "CASH_FAILURE",
+        "security_id": "SYNTHETIC.CLOSE_A",
+        "share_factor_from_anchor": "1.0",
+        "signal": "2020-04-30",
+        "source_close_usd": "42.50",
+        "source_rows": "1",
+        "source_status": "conditional_nominal_vendor_close",
+        "unit": "USD",
+        "unit_evidence": "nominal_close_candidate_usd"
+      },
+      "security_id": "SYNTHETIC.CLOSE_A"
+    },
+    "response": {
+      "issues": [
+        {
+          "key": "2020-04-30/2020-05-04/SYNTHETIC.CLOSE_A/quote",
+          "reason": "QUOTE_BASIS_NOT_NOMINAL"
+        }
+      ],
+      "status": "STOP"
+    }
+  },
+  "changed_price_without_cash_proof": {
+    "request": {
+      "date": "2020-05-04",
+      "evidence": {
+        "quote": {
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "field": "Close",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "share_factor": "1",
+          "source_ref": "fixture/nominal-close",
+          "value_usd": "42.55"
+        },
+        "scope": "SYNTHETIC_ONLY"
+      },
+      "op": "close",
+      "original": {
+        "admissible": "UNKNOWN",
+        "admissible_close_usd": "",
+        "basis_failure": "false",
+        "cash_failure": "true",
+        "date": "2020-05-04",
+        "reason": "CASH_FAILURE",
+        "security_id": "SYNTHETIC.CLOSE_A",
+        "share_factor_from_anchor": "1.0",
+        "signal": "2020-04-30",
+        "source_close_usd": "42.50",
+        "source_rows": "1",
+        "source_status": "conditional_nominal_vendor_close",
+        "unit": "USD",
+        "unit_evidence": "nominal_close_candidate_usd"
+      },
+      "security_id": "SYNTHETIC.CLOSE_A"
+    },
+    "response": {
+      "issues": [
+        {
+          "key": "2020-04-30/2020-05-04/SYNTHETIC.CLOSE_A/cash_event",
+          "reason": "PRICE_CHANGE_WITHOUT_CASH_EVENT"
+        }
+      ],
+      "status": "STOP"
+    }
+  },
+  "missing_original_price": {
+    "request": {
+      "date": "2020-05-04",
+      "evidence": {
+        "cash_event": {
+          "amount_per_share_usd": "0.375",
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "event_type": "dividends",
+          "scheduled_date": "2020-05-11",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "source_ref": "fixture/cash-event"
+        },
+        "quote": {
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "field": "Close",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "share_factor": "1",
+          "source_ref": "fixture/nominal-close",
+          "value_usd": "42.50"
+        },
+        "scope": "SYNTHETIC_ONLY"
+      },
+      "op": "close",
+      "original": {
+        "admissible": "UNKNOWN",
+        "admissible_close_usd": "",
+        "basis_failure": "false",
+        "cash_failure": "true",
+        "date": "2020-05-04",
+        "reason": "CASH_FAILURE",
+        "security_id": "SYNTHETIC.CLOSE_A",
+        "share_factor_from_anchor": "1.0",
+        "signal": "2020-04-30",
+        "source_close_usd": "",
+        "source_rows": "0",
+        "source_status": "conditional_nominal_vendor_close",
+        "unit": "USD",
+        "unit_evidence": "nominal_close_candidate_usd"
+      },
+      "security_id": "SYNTHETIC.CLOSE_A"
+    },
+    "response": {
+      "issues": [
+        {
+          "key": "2020-04-30/2020-05-04/SYNTHETIC.CLOSE_A/original",
+          "reason": "ORIGINAL_CLOSE_MISSING"
+        }
+      ],
+      "status": "UNKNOWN"
+    }
+  },
+  "same_nominal_close_and_cash_proof": {
+    "request": {
+      "date": "2020-05-04",
+      "evidence": {
+        "cash_event": {
+          "amount_per_share_usd": "0.375",
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "event_type": "dividends",
+          "scheduled_date": "2020-05-11",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "source_ref": "fixture/cash-event"
+        },
+        "quote": {
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "field": "Close",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "share_factor": "1",
+          "source_ref": "fixture/nominal-close",
+          "value_usd": "42.50"
+        },
+        "scope": "SYNTHETIC_ONLY"
+      },
+      "op": "close",
+      "original": {
+        "admissible": "UNKNOWN",
+        "admissible_close_usd": "",
+        "basis_failure": "false",
+        "cash_failure": "true",
+        "date": "2020-05-04",
+        "reason": "CASH_FAILURE",
+        "security_id": "SYNTHETIC.CLOSE_A",
+        "share_factor_from_anchor": "1.0",
+        "signal": "2020-04-30",
+        "source_close_usd": "42.50",
+        "source_rows": "1",
+        "source_status": "conditional_nominal_vendor_close",
+        "unit": "USD",
+        "unit_evidence": "nominal_close_candidate_usd"
+      },
+      "security_id": "SYNTHETIC.CLOSE_A"
+    },
+    "response": {
+      "candidate": {
+        "admissible": "OK",
+        "admissible_close_usd": "42.50",
+        "basis_failure": "false",
+        "cash_failure": "false",
+        "date": "2020-05-04",
+        "reason": "",
+        "security_id": "SYNTHETIC.CLOSE_A",
+        "share_factor_from_anchor": "1.0",
+        "signal": "2020-04-30",
+        "source_close_usd": "42.50",
+        "source_rows": "1",
+        "source_status": "conditional_nominal_vendor_close",
+        "unit": "USD",
+        "unit_evidence": "nominal_close_candidate_usd"
+      },
+      "scope": "SYNTHETIC_ONLY",
+      "status": "OK"
+    }
+  },
+  "wrong_quote_class": {
+    "request": {
+      "date": "2020-05-04",
+      "evidence": {
+        "cash_event": {
+          "amount_per_share_usd": "0.375",
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "event_type": "dividends",
+          "scheduled_date": "2020-05-11",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "source_ref": "fixture/cash-event"
+        },
+        "quote": {
+          "basis": "NOMINAL_HISTORICAL_SHARE",
+          "currency": "USD",
+          "date": "2020-05-04",
+          "field": "Open",
+          "security_id": "SYNTHETIC.CLOSE_A",
+          "share_factor": "1",
+          "source_ref": "fixture/nominal-close",
+          "value_usd": "42.50"
+        },
+        "scope": "SYNTHETIC_ONLY"
+      },
+      "op": "close",
+      "original": {
+        "admissible": "UNKNOWN",
+        "admissible_close_usd": "",
+        "basis_failure": "false",
+        "cash_failure": "true",
+        "date": "2020-05-04",
+        "reason": "CASH_FAILURE",
+        "security_id": "SYNTHETIC.CLOSE_A",
+        "share_factor_from_anchor": "1.0",
+        "signal": "2020-04-30",
+        "source_close_usd": "42.50",
+        "source_rows": "1",
+        "source_status": "conditional_nominal_vendor_close",
+        "unit": "USD",
+        "unit_evidence": "nominal_close_candidate_usd"
+      },
+      "security_id": "SYNTHETIC.CLOSE_A"
+    },
+    "response": {
+      "issues": [
+        {
+          "key": "2020-04-30/2020-05-04/SYNTHETIC.CLOSE_A/quote",
+          "reason": "QUOTE_FIELD_NOT_CLOSE"
+        }
+      ],
+      "status": "STOP"
+    }
+  }
+}
