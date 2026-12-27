@@ -47,9 +47,22 @@ def compare(folder, last):
         return date < check or (date == check and kind == "session")
     given = [r for r in accepted if included(r)]
     observed = [r for r in actual if included(r)]
-    for left,right in zip(given,observed,strict=True):
+    return summarize(given,observed,check)
+
+
+def summarize(given, observed, check):
+    from itertools import zip_longest
+    for i,(left,right) in enumerate(zip_longest(given,observed),1):
         if left!=right:
-            raise ValueError("PREFIX/"+left[0]+"/"+right[0])
-    return dict(last=check, decisions=sum("/decision/" in r[0] for r in given),
+            return dict(status="STOP",last=check,index=i,expected=left,actual=right)
+    return dict(status="OK",last=check, decisions=sum("/decision/" in r[0] for r in given),
                 sessions=sum("/session/" in r[0] for r in given),
                 sha256=sha256(json.dumps(given,separators=(",",":")).encode()).hexdigest())
+
+
+def failure(path, check):
+    if check["status"]=="OK":
+        return None
+    def key(row):
+        return row[0] if row else "END"
+    return "/".join(("PREFIX",path,str(check["index"]),key(check["expected"]),key(check["actual"])))

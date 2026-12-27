@@ -12,6 +12,7 @@ from annual_tests import TestAnnual
 import test_gate
 from test_scenario import TestScenario
 import evidence
+import audit
 
 
 class GateV2(test_gate.TestGate):
@@ -71,8 +72,40 @@ class MixedTests(unittest.TestCase):
             damaged["packet"]["reserve_micro"]+=1
             lines[i]=json.dumps(damaged)
             journal.write_text("\n".join(lines)+"\n")
-            with self.assertRaisesRegex(ValueError,"PREFIX/"):
-                prefix_check.compare(folder,"2020-04-30")
+            bad=prefix_check.compare(folder,"2020-04-30")
+            self.assertEqual((bad["status"],bad["index"]),("STOP",1))
+            self.assertNotEqual(bad["expected"],bad["actual"])
+
+    def test_prefix_stop(self):
+        item=["2020-01-02/session/M","abc"]
+        for left,right in (([item],[]),([],[item]),([item],[[item[0],"def"]])):
+            fail=prefix_check.summarize(left,right,"2020-01-02")
+            code=prefix_check.failure("nominal",fail)
+            self.assertTrue(code.startswith("PREFIX/nominal/1/"))
+            result=dict(status="STOP",blocked=dict(kind="ValueError",detail=code),
+                        last_common={"nominal":"2020-01-02"})
+            errors=[("nominal",code)]
+            audit.prefix_status(result,errors)
+            for record,reason in ((dict(result,status="OK"),errors),(result,[]),
+                                  (result,[("nominal",code+"X")]),
+                                  (dict(result,last_common={"nominal":"2020-01-02","zero":None}),errors)):
+                with self.assertRaisesRegex(ValueError,"PREFIX"):
+                    audit.prefix_status(record,reason)
+
+    def test_journal_exports(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)/"prior"
+            evidence.restore(annual.OLD/"annual_record",root)
+            folder=root/"nominal"
+            result=json.loads((root/"nominal_result.json").read_bytes())
+            audit.exports(folder,"nominal",result)
+            for name in ("settlement.json","packets.json","rights.json","M/daily.csv"):
+                file=folder/name
+                old=file.read_bytes()
+                file.write_bytes(b"[]")
+                with self.assertRaisesRegex(ValueError,"EXPORT/"):
+                    audit.exports(folder,"nominal",result)
+                file.write_bytes(old)
 
 
 if __name__=="__main__":

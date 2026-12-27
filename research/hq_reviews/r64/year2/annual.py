@@ -256,6 +256,9 @@ def movement(root, path, attempt, ledger):
         g.persist(root/(path+"_boundary.json"),dependencies(root,path,ledger,result["last_common"]))
         prior = prefix_check.compare(folder,result["last_common"])
         g.persist(root/(path+"_prefix.json"),prior)
+        error = prefix_check.failure(path,prior)
+        if error:
+            raise ValueError(error)
     require(result["status"]=="OK",path+"/INCOMPLETE")
     controls_path = controls(folder,ledger,publish=True)
     require(json.loads((root/(path+"_early.json")).read_bytes())==
