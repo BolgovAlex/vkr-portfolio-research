@@ -1,0 +1,468 @@
+{
+  "cases": {
+    "exit_already_filled": {
+      "request": {
+        "held": {
+          "TEST_B": 2
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_UNUSED": null,
+          "TEST_X": 50
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 0,
+        "scale": "3/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-02-01"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200
+        },
+        "status": "OK",
+        "stock_micro": 4000000
+      }
+    },
+    "exit_refused": {
+      "request": {
+        "held": {
+          "TEST_B": 2,
+          "TEST_X": 1
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_UNUSED": null,
+          "TEST_X": 50
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 0,
+        "scale": "3/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-02-01"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [
+          "TEST_X"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_X": 50
+        },
+        "status": "OK",
+        "stock_micro": 4500000
+      }
+    },
+    "falling_1": {
+      "request": {
+        "held": {
+          "TEST_B": 3,
+          "TEST_X": 1
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_X": 50
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 2,
+        "scale": "1",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-01-01"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [
+          "TEST_X"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_X": 50
+        },
+        "status": "OK",
+        "stock_micro": 6500000
+      }
+    },
+    "falling_2": {
+      "request": {
+        "held": {
+          "TEST_A": 2
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 80,
+          "TEST_B": 160,
+          "TEST_X": 40
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 2,
+        "scale": "4/5",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-01-02"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [],
+        "marks_cents": {
+          "TEST_A": 80,
+          "TEST_B": 160
+        },
+        "status": "OK",
+        "stock_micro": 1600000
+      }
+    },
+    "falling_3": {
+      "request": {
+        "held": {},
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 50,
+          "TEST_B": 100,
+          "TEST_X": 25
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 2,
+        "scale": "1/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-01-03"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [],
+        "marks_cents": {
+          "TEST_A": 50,
+          "TEST_B": 100
+        },
+        "status": "OK",
+        "stock_micro": 0
+      }
+    },
+    "future_high": {
+      "request": {
+        "future_marks_cents": {
+          "TEST_B": 900,
+          "TEST_X": 999
+        },
+        "held": {
+          "TEST_B": 2,
+          "TEST_X": 1
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_UNUSED": null,
+          "TEST_X": 50
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 0,
+        "scale": "3/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-02-01"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [
+          "TEST_X"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_X": 50
+        },
+        "status": "OK",
+        "stock_micro": 4500000
+      }
+    },
+    "future_low": {
+      "request": {
+        "future_marks_cents": {
+          "TEST_B": 1,
+          "TEST_X": 1
+        },
+        "held": {
+          "TEST_B": 2,
+          "TEST_X": 1
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_UNUSED": null,
+          "TEST_X": 50
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 0,
+        "scale": "3/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-02-01"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [
+          "TEST_X"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_X": 50
+        },
+        "status": "OK",
+        "stock_micro": 4500000
+      }
+    },
+    "missing_active_mark": {
+      "request": {
+        "held": {},
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_B": 200
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 0,
+        "scale": "1",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-02-01"
+      },
+      "response": {
+        "missing_ids": [
+          "TEST_A"
+        ],
+        "reason": "нет требуемых отметок сигнала",
+        "status": "UNKNOWN"
+      }
+    },
+    "missing_exit_mark": {
+      "request": {
+        "held": {
+          "TEST_B": 2,
+          "TEST_X": 1
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_UNUSED": null,
+          "TEST_X": null
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 0,
+        "scale": "3/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-02-01"
+      },
+      "response": {
+        "missing_ids": [
+          "TEST_X"
+        ],
+        "reason": "нет требуемых отметок сигнала",
+        "status": "UNKNOWN"
+      }
+    },
+    "rising_1": {
+      "request": {
+        "held": {
+          "TEST_B": 4
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200,
+          "TEST_X": 50
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 1,
+        "scale": "1",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-01-01"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [],
+        "marks_cents": {
+          "TEST_A": 100,
+          "TEST_B": 200
+        },
+        "status": "OK",
+        "stock_micro": 8000000
+      }
+    },
+    "rising_2": {
+      "request": {
+        "held": {
+          "TEST_A": 3,
+          "TEST_X": 2
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 120,
+          "TEST_B": 240,
+          "TEST_X": 60
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 1,
+        "scale": "6/5",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-01-02"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [
+          "TEST_X"
+        ],
+        "marks_cents": {
+          "TEST_A": 120,
+          "TEST_B": 240,
+          "TEST_X": 60
+        },
+        "status": "OK",
+        "stock_micro": 4800000
+      }
+    },
+    "rising_3": {
+      "request": {
+        "held": {
+          "TEST_B": 2,
+          "TEST_X": 2
+        },
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 150,
+          "TEST_B": 300,
+          "TEST_X": 75
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 1,
+        "scale": "3/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-01-03"
+      },
+      "response": {
+        "active": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "exits": [
+          "TEST_X"
+        ],
+        "marks_cents": {
+          "TEST_A": 150,
+          "TEST_B": 300,
+          "TEST_X": 75
+        },
+        "status": "OK",
+        "stock_micro": 7500000
+      }
+    },
+    "rounded_to_zero": {
+      "request": {
+        "held": {},
+        "ids": [
+          "TEST_B",
+          "TEST_A"
+        ],
+        "marks_cents": {
+          "TEST_A": 0,
+          "TEST_B": 200
+        },
+        "model": "B",
+        "op": "signal",
+        "regime": 0,
+        "scale": "1/2",
+        "scope": "SYNTHETIC_ONLY",
+        "signal": "2030-02-01"
+      },
+      "response": {
+        "reason": "отметка TEST_A должна быть положительным целым числом центов",
+        "status": "STOP"
+      }
+    }
+  },
+  "scope": "SYNTHETIC_ONLY"
+}
