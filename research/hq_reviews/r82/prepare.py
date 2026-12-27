@@ -78,6 +78,7 @@ def prepare(dest):
     dest.mkdir()
     for name in ("marks", "events", "calendar"):
         subset(PANEL / (name + ".csv"), dest / (name + ".csv"))
+    subset(SHARED / "schedule.csv", dest / "schedule.csv")
     with (dest / "calendar.csv").open(newline="") as f:
         grid = list(csv.DictReader(f))
     example = json.loads((SHARED / "artificial.json").read_bytes())[1]

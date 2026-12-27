@@ -40,7 +40,7 @@ def child():
     spec.loader.exec_module(adapter)
     if op == "stage":
         with tempfile.TemporaryDirectory() as work:
-            folder = Path(work)
+            folder = Path(work) / "task"
             response = adapter.process(request, folder)
             if response["status"] == "OK":
                 need(response["files"] and response["argv"], role, "empty task")
