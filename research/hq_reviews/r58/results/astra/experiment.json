@@ -1,0 +1,76 @@
+{
+  "cycle": "R58",
+  "role": "astra",
+  "scope": "US_STATIC_FORECAST_R58.1",
+  "date_msk": "2026-12-27",
+  "assignment": "a244ab27e77a31bbaf8646dca5916e8eb1e9ed59",
+  "plan_commit": "1380ed639cea0c7dfbc63b9ec11521b781bd7842",
+  "code_commit": "fd50b3a00d84eace0ce8d5590d8f60793ae86200",
+  "purpose": "Проверить сборку прогнозов, положительность валового множителя и ранг без новых решений",
+  "protocol": "METHOD.md",
+  "commands": "README.md",
+  "versions": [
+    "CPython 3.13.2",
+    "CPython 3.13.16"
+  ],
+  "dependencies": "stdlib",
+  "seed": null,
+  "signals": 12,
+  "methods": [
+    "history",
+    "boosted_market"
+  ],
+  "interpolation": [
+    "separate",
+    "once"
+  ],
+  "current": [
+    "exact",
+    "binary64"
+  ],
+  "fee": "3/10000",
+  "equity_cap": "4/5",
+  "issue_cap": "1/10",
+  "scenario_weight": "1/60",
+  "annual_slots": "NOT_GRANTED",
+  "inputs": "output/inputs.sha256",
+  "outputs": "output/sha256.txt",
+  "outcome": "output/status.json",
+  "history": [
+    {
+      "stage": "initial_tests",
+      "result": "10/11",
+      "finding": "При active=2 и пустом ordinal возвращался UNKNOWN вместо STOP"
+    },
+    {
+      "stage": "fix",
+      "result": "STOP",
+      "change": "Некорректный признак активности проверяется до требования номера"
+    },
+    {
+      "stage": "final",
+      "result": "11/11",
+      "tests": [
+        "test_isolated_interface",
+        "test_lookahead_and_bad_rows",
+        "test_missing_and_duplicate",
+        "test_ordinal_not_lexical",
+        "test_r22_and_markowitz_readers",
+        "test_synthetic_quantiles",
+        "test_all_certificates",
+        "test_control_and_interpolation",
+        "test_degenerate_and_near_singular",
+        "test_fee_equality_and_overlap",
+        "test_hashes_and_limits"
+      ],
+      "byte_replay": "PASS",
+      "files": 80,
+      "kelly_reader_matrices": 48,
+      "markowitz_reader_matrices": 24,
+      "exact_minors": 48,
+      "scenario_rows": 2880
+    }
+  ],
+  "status": "AUTHOR_TESTS_PASS",
+  "hq_review": "PENDING"
+}
