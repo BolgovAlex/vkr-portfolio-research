@@ -134,7 +134,7 @@ def join(out):
     save(out, "slices", evidence[0][0])
     save(out, "stages", evidence[0][1])
     save(out, "synthetic", synthetic.test(b.load("sol_2")))
-    print("MATCH 2 preparations, 252 daily inputs, 9 stages, 4 synthetic checks, 0 searches")
+    print("MATCH 2 preparations, 252 daily inputs, 9 stages, 6 synthetic checks, 0 searches")
 
 
 if __name__ == "__main__":

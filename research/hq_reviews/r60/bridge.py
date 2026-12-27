@@ -21,10 +21,26 @@ def load(role, module="adapter"):
     return mod
 
 
+class Refusal(c.Stop):
+    def __init__(self, answer):
+        self.answer = deepcopy(answer)
+        super().__init__(str(answer["issues"])[:400])
+
+
+class Services(u.Services):
+    def _invoke(self, request, success):
+        if not success:
+            return super()._invoke(request, False)
+        fn = self.parts[self.owners[request["op"]]]
+        return checked(fn, deepcopy(request))
+
+
 def checked(fn, req, *args):
     original = deepcopy(req)
     ans = fn(req, *args)
     c.require(req == original, req["op"], "INPUT_CHANGED")
+    if isinstance(ans, dict) and ans.get("status") in ("STOP","UNKNOWN") and ans.get("issues"):
+        raise Refusal(ans)
     c.require(isinstance(ans, dict) and ans.get("status") == "OK", req["op"],
               req.get("model", ""), req.get("date", ""), str(ans.get("issues"))[:400]
               if isinstance(ans, dict) else "TYPE")
@@ -46,7 +62,7 @@ class Data:
         self.src = u.Inputs()
         self.days = self.src.days
         self.grid = self.src.grid
-        self.services = u.Services()
+        self.services = Services()
         self.action = load("sol_3").process
         self.price = load("sol_4").process
         a = Path("results/terra_a")
@@ -78,14 +94,17 @@ class Data:
     def slices(self, signal, day):
         c.require(day in self.grid[signal][0], "SESSION", signal, day)
         key = (signal, day)
-        income = self.query("actions", signal, day, coverage=self.coverage[key],
+        income = self.query("actions", signal, day, coverage=self.coverage.get(key, []),
                             events=self.events.get(key, []))
-        market = self.query("prices", signal, day, closes=self.closes[key],
-                            execution=self.execution.get(key, []), settlement=self.settle[day])
+        market = self.query("prices", signal, day, closes=self.closes.get(key, []),
+                            execution=self.execution.get(key, []), settlement=self.settle.get(day, []))
         return checked(self.action, income)["actions"], checked(self.price, market)["prices"]
 
     def session(self, signal, day, account, orders):
-        actions, prices = self.slices(signal, day)
-        start = u.session(account["model"], day, signal, self.days, account)
-        advance, income, market = self.services.step(start, orders, actions, prices)
+        try:
+            actions, prices = self.slices(signal, day)
+            start = u.session(account["model"], day, signal, self.days, account)
+            advance, income, market = self.services.step(start, orders, actions, prices)
+        except Refusal as fault:
+            return fault.answer
         return dict(status="OK", advance=advance, income=income, market=market)

@@ -3,6 +3,7 @@ from copy import deepcopy
 from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,7 +45,28 @@ def decision(req):
                 evidence={"source":"SYNTHETIC"})
 
 
-def session(services, req):
+class ToyData(b.Data):
+    """Те же операции, что в сборке, с единственным искусственным срезом"""
+    def __init__(self, path):
+        self.path = path
+        self.days = DATES
+        self.services = b.Services()
+        self.action = b.load("sol_3").process
+        self.price = b.load("sol_4").process
+
+    def install(self, signal, day, universe, coverage, events, quotes, settlement):
+        k = signal, day
+        base = (DATES.index(day)//4)*4
+        self.src = SimpleNamespace(universe={signal:universe})
+        self.grid = {signal:(DATES[base:base+4], IDS)}
+        self.closes = {k:quotes}
+        self.execution = {k:deepcopy(quotes)} if day == DATES[base] else {}
+        self.settle = {day:settlement}
+        self.coverage = {k:coverage}
+        self.events = {k:events}
+
+
+def session(data, req, fault):
     day, signal = req["date"], req["signal"]
     j = DATES.index(day)
     c.require(signal == (DATES[j-j%4-1] if j >= 4 else FIRST), "SYN_SIGNAL")
@@ -68,35 +90,48 @@ def session(services, req):
                            source_close_usd=p,share_factor_from_anchor="1.0",cash_failure="false",
                            basis_failure="false",unit="USD",unit_evidence="nominal_close_candidate_usd",
                            admissible="OK",admissible_close_usd=p,reason=""))
-    terms = dict(universe=universe,coverage=coverage,events=events)
     settle = [] if j%4 else [dict(sale_date=day,settlement_t_plus_2=DATES[j+2],
                                   first_open_strictly_after=DATES[j+3])]
-    trade = dict(closes=quotes,execution=[] if j%4 else deepcopy(quotes),settlement=settle)
-    start = u.session(model, day, signal, DATES, account)
-    reply, income, market = services.step(start, orders, terms, trade)
+    if fault == "COVERAGE":
+        coverage.pop(0)
+    if fault == "PRICE":
+        quotes[0].update(admissible="UNKNOWN", admissible_close_usd="", cash_failure="true", reason="CASH_FAILURE")
+    data.install(signal, day, universe, coverage, events, quotes, settle)
+    response = data.session(signal, day, account, orders)
+    if fault:
+        expected = [failure(fault)]
+        c.require(response["status"] == "UNKNOWN" and response["issues"] == expected, "SYN_KEY", response)
+        return response
+    c.require(response["status"] == "OK", "SYN_SESSION", str(response)[:320])
+    reply = response["advance"]
     # На одну акцию покупка 100,03 USD, выручка 100,9697 USD и право 0,50 USD
     q = QUANTITIES[model]
     after = reply["account"]
     cash = 100000000000 + q*(-100030000 + 500000*(j>=5) + 100969700*(j>=7))
     c.require(after["cash_micro"] == cash and after["nav_micro"] ==
               100000000000 + q*(-30000 if j < 4 else 1439700), model, day, "SYN_BALANCE")
-    return dict(status="OK", advance=reply, income=income, market=market)
+    return response
+
+
+def failure(kind):
+    if kind == "PRICE":
+        return dict(key=f"closes/{FIRST}/{DATES[1]}/{ID}", reason="CASH_FAILURE")
+    return dict(key=f"{DATES[3]}/{DATES[5]}/{ID}", reason="MISSING_COVERAGE")
 
 
 def simulate(walk, path, stop, stream):
-    services = u.Services()
+    when = 1 if stop == "PRICE" else 5
+    data = ToyData(path)
     log, calls = [], []
     def call(req):
         c.require(req["path"] == path, path, "SYN_PATH")
         c.require(not calls or calls[-1] != "STOP", "SYN_CONTINUED")
-        if stop and req["date"] == DATES[5] and req["model"] == "B":
-            calls.append("STOP")
-            return dict(status="UNKNOWN", issues=[dict(key="B", reason="SYN_MISSING")])
-        calls.append(req["op"])
+        fault = stop if req["date"] == DATES[when] and req["model"] == "B" else None
+        calls.append("STOP" if fault else req["op"])
         if req["op"] == "decision":
             return decision(req)
         c.require(req["op"] == "session", "SYN_OPERATION")
-        return session(services,req)
+        return session(data, req, fault)
     def save(row):
         log.append(deepcopy(row))
         if stream is not None:
@@ -105,12 +140,15 @@ def simulate(walk, path, stop, stream):
     if stream is not None:
         stream.finish(ans)
     if stop:
-        c.require(ans["status"] in ("STOP","UNKNOWN") and calls[-1] == "STOP" and
-                  ans["last_common"] == DATES[4] and log[-1]["kind"] == "stop", "SYN_STOP", str(ans)[:200])
+        issue = failure(stop)
+        c.require(ans["status"] == "UNKNOWN" and calls[-1] == "STOP" and
+                  ans["issues"] == [issue] and log[-1]["response"]["issues"] == [issue] and
+                  ans["last_common"] == DATES[when-1] and log[-1]["kind"] == "stop", "SYN_STOP", str(ans)[:200])
     else:
         c.require(ans["status"] == "OK" and ans["last_common"] == DATES[-1] and
                   len(calls) == 180 and calls.count("decision") == 36, "SYN_END", str(ans)[:200])
-    return dict(scope="SYNTHETIC", path=path, variant="STOP" if stop else "FULL",
+    return dict(scope="SYNTHETIC", path=path, variant=stop or "FULL",
+                issue_key=issue["key"] if stop else "", reason=issue["reason"] if stop else "",
                 last_common=ans["last_common"], calls=len(calls), records=len(log), status=ans["status"])
 
 
@@ -130,7 +168,8 @@ def test(adapter):
         for path in ("nominal", "zero"):
             stream = journal.Journal(Path(work)/path, path)
             rows.append(simulate(adapter.walk, path, False, stream))
-            rows.append(simulate(adapter.walk, path, True, None))
+            for kind in ("COVERAGE", "PRICE"):
+                rows.append(simulate(adapter.walk, path, kind, None))
         result = journal.compare_paths(Path(work)/"nominal", Path(work)/"zero")
         c.require(result["status"] == "OK" and result["equal"] and result["files_compared"] == 12,
                   "SYN_COMPARE", str(result)[:300])
