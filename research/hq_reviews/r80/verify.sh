@@ -9,6 +9,7 @@ for group in forecast ledger; do
 done
 "$py" -B -I "$p/replay.py" "$work/roles"
 "$py" -B -I "$p/joint.py" "$work/new"
+"$py" -B -I "$p/links.py" "$work/new"
 diff -qr "$p/inputs" "$work/new"
 shasum -a 256 -c "$p/panel/files.sha256" > "$work/panel.log"
 "$py" -B -I "$p/test_realized.py"
