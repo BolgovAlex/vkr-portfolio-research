@@ -49,14 +49,18 @@ def exercise(out):
         f = altered/"daily.csv"
         lines = f.read_text().splitlines()
         f.write_text("\n".join(s for s in lines if not s.startswith("M,2020-04-30,"))+"\n")
+        gap = Path(tmp)/"gap"
+        shutil.copytree(FIXED,gap)
+        (gap/"daily.csv").write_text("\n".join(s for s in lines if s.split(",")[1]!="2020-04-15")+"\n")
         for role in ROLES:
             call = use(role)
             for tag,folder,day in (("quarter",FIXED,"2020-03-31"),("partial",FIXED,"2020-04-17"),
-                                   ("missing",altered,END),("observed",FIXED,END)):
+                                   ("missing",altered,END),("gap",gap,END),("observed",FIXED,END)):
                 res = call(folder,day)
                 json.dumps(res,allow_nan=False)
-                missing = tag=="missing"
-                require(res["end"]==("2020-04-29" if missing else day) and
+                cutoff = {"missing":"2020-04-29","gap":"2020-04-14"}.get(tag,day)
+                missing = cutoff!=day
+                require(res["end"]==cutoff and
                         res["status"]==("UNKNOWN" if missing else "OK") and
                         bool(res["issues"])==missing,role+"/"+tag+"/"+str(res["issues"][:1]))
                 if tag=="quarter":
