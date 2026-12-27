@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 
 from adapter import process
 from analysis_m04 import K, USD, check_r74, examples, joint, regimes, request, signs
-from report import figure
+from report import figure, sign_counts
 from run import reference, rejected
 
 
@@ -164,6 +164,12 @@ class Contract(unittest.TestCase):
             p = process(self.cases[case])["pairs"]["B-M"]
             self.assertEqual(p["var_diff_micro"], delta*1000*USD)
             self.assertEqual(p["paired_var_micro"], paired*1000*USD)
+
+    def test_sign_counts_include_zero(self):
+        counts = sign_counts()
+        self.assertEqual(counts, {(-1, -1): 27, (-1, 0): 78, (-1, 1): 54,
+                                  (0, 0): 111, (0, 1): 300, (1, 1): 159})
+        self.assertEqual(sum(n for (a, b), n in counts.items() if a != b), 432)
 
     def test_majority(self):
         a = process(self.cases["majority"])

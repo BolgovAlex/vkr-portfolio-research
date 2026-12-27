@@ -1,10 +1,12 @@
 """Раздел главы и рисунок по одним и тем же свидетельствам"""
 
+from collections import Counter
 from decimal import Decimal
 from fractions import Fraction as Q
 from html import escape
+from itertools import product
 
-from analysis_m04 import K, USD, regimes
+from analysis_m04 import GRIDS, K, USD, regimes
 
 
 def number(value):
@@ -80,9 +82,31 @@ def figure(cases):
     return "\n".join(svg+["</g>", "</svg>"])
 
 
+def sign_counts():
+    """Независимый подсчет по левым квантилям девяти равновероятных копий"""
+    def quantile(losses):
+        sample = sorted(v for v, n in zip(losses, (1, 4, 4)) for _ in range(n))
+        return sample[(95*len(sample)+99)//100 - 1]
+
+    def sign(v):
+        return (v > 0) - (v < 0)
+
+    counts = Counter()
+    losses = list(product([K-v for v in GRIDS["positive"]], repeat=3))
+    for x, y in product(losses, repeat=2):
+        delta = quantile(x) - quantile(y)
+        paired = quantile([a-b for a, b in zip(x, y)])
+        counts[sign(delta), sign(paired)] += 1
+    return counts
+
+
 def section(cases, summary):
     risks, delta, paired, data = contrast(cases)
     positive, partial = summary["grid"]
+    counts = sign_counts()
+    different = sum(n for (a, b), n in counts.items() if a != b)
+    if counts.total() != positive["unique_pairs"] or counts[-1, 1] != positive["opposite"]:
+        raise AssertionError(counts)
     majority = cases["majority"]["response"]
     log = majority["pairs"]["B-M"]["expected_log_diff_bp"].replace(".", ",")
     gain = Q(majority["books"]["B"]["expected_gain_micro"])/USD
@@ -146,7 +170,9 @@ def section(cases, summary):
 
 ### Проверка и предел вывода
 
-Для каждой из двух сеток перебраны все {number(positive['tables'])} таблицы из трех политик и трех режимов. На сетке из 50, 100 и 107 тыс. USD среди {positive['unique_pairs']} различных упорядоченных пар верхняя граница достигалась в {positive['upper_equal']} случаях, нижняя в {positive['lower_equal']}. В {positive['opposite']} случаях знаки двух мер расходились, в {positive['majority_log_loss']} случаях выигрыш с массой больше половины сопровождался отрицательной средней логарифмической разностью
+Для каждой из двух сеток перебраны все {number(positive['tables'])} таблицы из трех политик и трех режимов. На сетке из 50, 100 и 107 тыс. USD среди {positive['unique_pairs']} различных упорядоченных пар верхняя граница достигалась в {positive['upper_equal']} случаях, нижняя в {positive['lower_equal']}. В {positive['majority_log_loss']} случаях выигрыш с массой больше половины сопровождался отрицательной средней логарифмической разностью
+
+В {counts[-1, 1]} из {counts.total()} пар знаки строго противоположны (−, +). Первым указан знак разности рисков Δ, вторым знак VaR95 парной потери. Еще в {counts[0, 1]} парах разность рисков равна нулю при положительном риске отставания (0, +), а в {counts[-1, 0]} парах отрицательная разность сочетается с нулевым риском отставания (−, 0). Если считать ноль отдельным значением знаковой функции, ее значения различаются в {different} из {counts.total()} пар
 
 На сетке из нуля, 75 тыс. USD и пропуска общий нижний угол был недостижим в {number(partial['lower_impossible'])} таблицах, верхний в {number(partial['upper_impossible'])}, оба в {partial['both_impossible']}. Для каждой таблицы проекции совместного множества совпали с парными границами
 
