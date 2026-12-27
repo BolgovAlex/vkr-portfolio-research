@@ -1,0 +1,76 @@
+{
+  "experiment_id": "r69_astra_source_attribution",
+  "version": "1.0",
+  "date": "2026-12-27",
+  "scope": "US_DEVELOPMENT_PLAN_CLOSE_3",
+  "question": "На каких выпусках и датах возникло различие логарифмического роста и сколько вкладов определяют его знак",
+  "base_sha": "126d30812db1de4948be44498aca8fe1b5fd90ee",
+  "annual_version": "fba6f05fbe67b1d51834559d9e3a492edd50eb5a",
+  "code_sha": "a42810fc59d877635a1e342ef930d33ff28eac88",
+  "seed": null,
+  "randomness": false,
+  "protocol": [
+    "../../HQ_REVIEW_R69.md#astra",
+    "../../SCOPE.md",
+    "../../../r68/DATA.md",
+    "METHOD.md"
+  ],
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "8f05000d5c9e1e87b2500fc832370828da1affefc9f8ac027b1900d57172828a",
+  "config": {
+    "initial_usd": 100000,
+    "from": "2019-12-31",
+    "through": "2020-12-30",
+    "fee_bp": 3,
+    "main_pair": "B-M",
+    "pairs": [
+      "B-M",
+      "B-H",
+      "H-M"
+    ],
+    "unit": "micro_USD",
+    "tick_bp": "1e-50",
+    "terms": 32,
+    "solver_calls": 0,
+    "market_runs": 0
+  },
+  "commands": [
+    "python3.13 -I -B research/hq_reviews/r69/results/astra/test_astra.py -v",
+    "python3.13 -I -B research/hq_reviews/r69/results/astra/run.py \"$PWD\" \"$work/out\"",
+    "diff -qr research/hq_reviews/r69/results/astra/output \"$work/out\""
+  ],
+  "results": {
+    "summary": "output/summary.json",
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "c0613bce633f1e4bc8275d23fdd7bfad774ab170b6b1da43340db8e6b78975ac",
+    "money_residual_micro": 0,
+    "minimum_sets": 8993,
+    "unresolved_sets": 0
+  },
+  "validation": {
+    "runtime": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "dependencies": "stdlib",
+    "tests_passed_per_runtime": 15,
+    "output_bytes": "MATCH",
+    "checks": [
+      "118 + 19 pinned digests",
+      "756 transitions",
+      "component balances",
+      "log enclosures",
+      "period partitions",
+      "pair identities",
+      "minimum sizes and residual intervals"
+    ],
+    "review": "HQ_PENDING"
+  },
+  "limitations": {
+    "strict_FE": "STOP",
+    "policy_at_10bp": "UNKNOWN",
+    "causal_effect": "UNKNOWN",
+    "other_years": "UNKNOWN",
+    "E_C_permission": "NOT_GRANTED"
+  }
+}
