@@ -37,6 +37,18 @@ def grid(dest):
         idx = int(r["ordinal"])
         need(idx not in codes[key])
         codes[key][idx] = r["security_id"]
+    marks = set()
+    for r in rows(PANEL / "marks.csv"):
+        if not r["ordinal"]:
+            continue
+        key = r["year"], r["signal"]
+        idx = int(r["ordinal"])
+        need(codes[key][idx] == r["security_id"] and (key, idx) not in marks)
+        need(r["status"] == "CONDITIONAL" and r["reason"] == "OK"
+             and r["rows"] == "1" and int(r["cents"]) > 0)
+        marks.add((key, idx))
+    need(marks == {(k, i) for k in codes for i in range(1, 17)} and len(marks) == 576)
+    print("MATCH 576 dated active marks to forecast keys")
     times = defaultdict(list)
     for r in rows(PANEL / "calendar.csv"):
         if r["trading"] == "1":
