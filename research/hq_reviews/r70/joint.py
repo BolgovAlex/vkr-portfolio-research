@@ -300,6 +300,27 @@ def artificial():
             rows,tip = experiment.reseal(changed)
             audit = compare(fault,rows,tip,status,(deepcopy(rows),tip))
             need(audit["common_records"]==5 and audit["account"]==before,(fault,model))
+
+        if model=="C":
+            # Обе копии C объявлены E. Во второй пробе цели E есть, все покупки удалены
+            first_e = json.loads((ROLES/"sol_2/output/journal_E.jsonl").read_bytes().splitlines()[0])
+            need(len(first_e["packet"]["orders"])==16 and first_e["date"]==saved[0]["date"],"first E")
+            for fault in ("C_as_E","E_without_orders"):
+                fake = json.loads(json.dumps(left.rows).replace('"model": "C"','"model": "E"'))
+                if fault=="E_without_orders":
+                    for name in ("packet","response"):
+                        for field in ("evidence","targets"):
+                            fake[0][name][field] = deepcopy(first_e[name][field])
+                    fake[0]["packet_sha256"] = experiment.adapter.bridge().walker().digest(fake[0]["packet"])
+                fake,wrong_tip = experiment.reseal(fake)
+                audit = journal._verify_two_bound(left.pins,"E",left.source.windows,
+                                                  fake,wrong_tip,deepcopy(fake),wrong_tip)
+                need(audit["status"]=="STOP" and audit["common_records"]==0 and
+                     audit["last_common"]=="2019-12-31" and audit["account"]["model"]=="E" and
+                     audit["account"]["cash_micro"]==100000000000 and not audit["account"]["stock"],
+                     (fault,audit["status"],audit["common_records"],audit["last_common"]))
+                summary.append(dict(model="E",test=fault,status=audit["status"],accepted=0,
+                                    last_date=audit["last_common"],source="SYNTHETIC_ONLY"))
     return summary
 
 def main(dest):
@@ -318,7 +339,7 @@ def main(dest):
     write(margins,dest/"reserves.csv")
     write(slices,dest/"slices.csv")
     write(tests,dest/"artificial.csv")
-    print("MATCH 6 contrasts, 36 reserves, 9108 delays, 12 validations, 10 synthetic checks. E/C NOT_GRANTED")
+    print("MATCH 6 contrasts, 36 reserves, 9108 delays, 12 validations, 12 synthetic checks. E/C NOT_GRANTED")
 
 
 if __name__=="__main__":
