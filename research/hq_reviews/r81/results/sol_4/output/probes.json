@@ -1,0 +1,421 @@
+{
+  "absent_price_of_held_without_own_order": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "prices_cents/CUSIP.ZZ0000017",
+          "reason": "CLOSE_PRICE_MISSING"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "absent_price_with_orders": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "prices_cents/CUSIP.ZZ0000017",
+          "reason": "CLOSE_PRICE_MISSING"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "bad_2021_initial_account": {
+    "date": "2021-01-04",
+    "response": {
+      "issues": [
+        {
+          "key": "account",
+          "reason": "INVALID_INITIAL_ACCOUNT"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2020-12-31",
+    "year": "2021"
+  },
+  "buy_next_tick": {
+    "date": "2019-02-01",
+    "response": {
+      "fills": [
+        {
+          "change": 9,
+          "fee_micro": 0,
+          "filled": 0,
+          "price_cents": 1051,
+          "release": null,
+          "required_exit": false,
+          "security_id": "CUSIP.ZZ0000001"
+        },
+        {
+          "change": -10,
+          "fee_micro": 28530,
+          "filled": -10,
+          "price_cents": 951,
+          "release": "2019-02-06",
+          "required_exit": true,
+          "security_id": "CUSIP.ZZ0000017"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000001": 1051,
+        "CUSIP.ZZ0000017": 951
+      },
+      "status": "OK"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "current_proceeds_cannot_fund_buy": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "orders/reserve_micro",
+          "reason": "INSUFFICIENT_SIGNAL_CASH"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "duplicate_order": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "orders/CUSIP.ZZ0000001",
+          "reason": "DUPLICATE_ORDER"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "future_quote_payload": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "future_prices_cents",
+          "reason": "UNEXPECTED_REQUEST_FIELD"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "future_signal": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "signal",
+          "reason": "STALE_OR_FUTURE_SIGNAL"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-02-01",
+    "year": "2019"
+  },
+  "invalid_nav": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "account/nav_micro",
+          "reason": "ACCOUNT_BALANCE_MISMATCH"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "known_calendar_without_future_quotes": {
+    "case": 1,
+    "model": "H",
+    "response": {
+      "fills": [
+        {
+          "change": 30,
+          "fee_micro": 90000,
+          "filled": 30,
+          "price_cents": 1000,
+          "release": null,
+          "required_exit": false,
+          "security_id": "CUSIP.ZZ0000001"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000001": 1000
+      },
+      "status": "OK"
+    }
+  },
+  "late_sale_T2_inside_release_outside": {
+    "date": "2020-12-28",
+    "response": {
+      "fills": [
+        {
+          "change": -10,
+          "fee_micro": 28500,
+          "filled": -10,
+          "price_cents": 950,
+          "release": "OUTSIDE",
+          "required_exit": true,
+          "security_id": "CUSIP.ZZ0000017"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000017": 950
+      },
+      "status": "OK"
+    },
+    "signal": "2020-12-24",
+    "synthetic_signal_added": true,
+    "timeline": {
+      "elapsed_days": null,
+      "elapsed_sessions": null,
+      "lower_bound_days": 3,
+      "lower_bound_sessions": 3,
+      "release": "OUTSIDE",
+      "settlement_date": "2020-12-30"
+    },
+    "year": "2020"
+  },
+  "late_sale_T2_outside": {
+    "date": "2020-12-30",
+    "response": {
+      "fills": [
+        {
+          "change": -10,
+          "fee_micro": 28500,
+          "filled": -10,
+          "price_cents": 950,
+          "release": "OUTSIDE",
+          "required_exit": true,
+          "security_id": "CUSIP.ZZ0000017"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000017": 950
+      },
+      "status": "OK"
+    },
+    "signal": "2020-12-29",
+    "synthetic_signal_added": true,
+    "timeline": {
+      "elapsed_days": null,
+      "elapsed_sessions": null,
+      "lower_bound_days": 3,
+      "lower_bound_sessions": 1,
+      "release": "OUTSIDE",
+      "settlement_date": "OUTSIDE"
+    },
+    "year": "2020"
+  },
+  "later_session_orders": {
+    "date": "2019-02-04",
+    "response": {
+      "issues": [
+        {
+          "key": "orders",
+          "reason": "ORDERS_OUTSIDE_FIRST_SESSION"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "mandatory_exit_refusal": {
+    "date": "2019-02-01",
+    "response": {
+      "fills": [
+        {
+          "change": 9,
+          "fee_micro": 28350,
+          "filled": 9,
+          "price_cents": 1050,
+          "release": null,
+          "required_exit": false,
+          "security_id": "CUSIP.ZZ0000001"
+        },
+        {
+          "change": -10,
+          "fee_micro": 0,
+          "filled": 0,
+          "price_cents": 949,
+          "release": null,
+          "required_exit": true,
+          "security_id": "CUSIP.ZZ0000017"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000001": 1050,
+        "CUSIP.ZZ0000017": 949
+      },
+      "status": "OK"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "mixed_calendar": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "calendar",
+          "reason": "Неверная схема или год календарной строки"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "no_account_transfer_over_new_year": {
+    "date": "2021-01-04",
+    "response": {
+      "issues": [
+        {
+          "key": "account",
+          "reason": "EXPECTED_PREVIOUS_CLOSE_OF_OWN_BOOK"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2020-12-31",
+    "year": "2021"
+  },
+  "sell_above_holdings": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "orders/CUSIP.ZZ0000017",
+          "reason": "ZERO_ORDER_OR_SELL_ABOVE_HOLDING"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "sell_at_limit": {
+    "date": "2019-02-01",
+    "response": {
+      "fills": [
+        {
+          "change": 9,
+          "fee_micro": 28350,
+          "filled": 9,
+          "price_cents": 1050,
+          "release": null,
+          "required_exit": false,
+          "security_id": "CUSIP.ZZ0000001"
+        },
+        {
+          "change": -10,
+          "fee_micro": 28500,
+          "filled": -10,
+          "price_cents": 950,
+          "release": "2019-02-06",
+          "required_exit": true,
+          "security_id": "CUSIP.ZZ0000017"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000001": 1050,
+        "CUSIP.ZZ0000017": 950
+      },
+      "status": "OK"
+    },
+    "signal": "2019-01-31",
+    "year": "2019"
+  },
+  "separate_2020_initial_account": {
+    "date": "2020-01-02",
+    "response": {
+      "fills": [
+        {
+          "change": 30,
+          "fee_micro": 90000,
+          "filled": 30,
+          "price_cents": 1000,
+          "release": null,
+          "required_exit": false,
+          "security_id": "CUSIP.ZZ0000001"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000001": 1000
+      },
+      "status": "OK"
+    },
+    "signal": "2019-12-31",
+    "year": "2020"
+  },
+  "separate_2021_initial_account": {
+    "date": "2021-01-04",
+    "response": {
+      "fills": [
+        {
+          "change": 30,
+          "fee_micro": 90000,
+          "filled": 30,
+          "price_cents": 1000,
+          "release": null,
+          "required_exit": false,
+          "security_id": "CUSIP.ZZ0000001"
+        }
+      ],
+      "prices_cents": {
+        "CUSIP.ZZ0000001": 1000
+      },
+      "status": "OK"
+    },
+    "signal": "2020-12-31",
+    "year": "2021"
+  },
+  "stale_signal": {
+    "date": "2019-02-01",
+    "response": {
+      "issues": [
+        {
+          "key": "signal",
+          "reason": "STALE_OR_FUTURE_SIGNAL"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2018-12-31",
+    "year": "2019"
+  },
+  "synthetic_guard": {
+    "date": "2019-01-02",
+    "response": {
+      "issues": [
+        {
+          "key": "synthetic",
+          "reason": "SYNTHETIC_INPUT_REQUIRED"
+        }
+      ],
+      "status": "STOP"
+    },
+    "signal": "2018-12-31",
+    "year": "2019"
+  }
+}
