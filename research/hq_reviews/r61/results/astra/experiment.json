@@ -1,0 +1,64 @@
+{
+  "id": "R61-astra-1",
+  "date": "2026-12-27",
+  "scope": "US_STATIC_DEVELOPMENT",
+  "question": "Устойчив ли знак разности потерь на общей сетке прогнозов к пропускам и исключению месяца или выпуска?",
+  "base_sha": "8edb55807aa2eab9f58d904fee6d134ae29f5af6",
+  "method_sha": "d2dc91546d79c83c180021e969fbbc301b14dac0",
+  "code_sha": "284ae98d4b47606373fd5be6b2aa35a792c31926",
+  "inputs": "inputs.sha256",
+  "method": "METHOD.md",
+  "config": {
+    "levels": [
+      "0.05",
+      "0.50",
+      "0.95"
+    ],
+    "direction": "boosted_market - history",
+    "domain": "y >= -1",
+    "calendar_first_entry": "2020-01-02",
+    "calendar_last_exit": "2020-12-01",
+    "data_cutoff": "2020-12-30",
+    "weight": "equal keys and equal levels",
+    "seed": null,
+    "market_calls": 0,
+    "slots": "NOT_GRANTED",
+    "strict": "STOP",
+    "unknown": "Неизвестны 18 меток из 192, время публикации и полнота реестра"
+  },
+  "runtime": [
+    "CPython 3.13.2",
+    "CPython 3.13.16"
+  ],
+  "dependencies": "stdlib",
+  "commands": [
+    "python3.13 -I -B research/hq_reviews/r61/results/astra/test.py",
+    "python3.13 -I -B research/hq_reviews/r61/results/astra/run.py ROOT OUT"
+  ],
+  "log": {
+    "kit_sha256": {
+      "r59": "OK",
+      "r60": "OK",
+      "r61": "OK"
+    },
+    "author_tests_both_versions": [
+      "test_contributions_and_quantile_counts (__main__.Development.test_contributions_and_quantile_counts) ... ok",
+      "test_exclusion_by_subtraction (__main__.Development.test_exclusion_by_subtraction) ... ok",
+      "test_full_frame (__main__.Development.test_full_frame) ... ok",
+      "test_joint_sharp_bounds (__main__.Development.test_joint_sharp_bounds) ... ok",
+      "test_labels_by_direct_date_filter (__main__.Development.test_labels_by_direct_date_filter) ... ok",
+      "test_written_result (__main__.Development.test_written_result) ... ok",
+      "test_duplicates_and_hash_stop (__main__.Synthetic.test_duplicates_and_hash_stop) ... ok",
+      "test_extrema_with_coincidences_and_domain_clipping (__main__.Synthetic.test_extrema_with_coincidences_and_domain_clipping) ... ok",
+      "test_loss_sign_and_ties (__main__.Synthetic.test_loss_sign_and_ties) ... ok",
+      "test_price (__main__.Synthetic.test_price) ... ok",
+      "test_rights_boundary_and_zero (__main__.Synthetic.test_rights_boundary_and_zero) ... ok"
+    ],
+    "byte_comparison": "OK",
+    "files": 13,
+    "review": "HQ_PENDING"
+  },
+  "results": "output/summary.json",
+  "hashes": "output/sha256.txt",
+  "hash_list_sha256": "48e90f9c9568e3bed75f8462957b56def95635d37f6cbb9b20feb19f843db074"
+}
