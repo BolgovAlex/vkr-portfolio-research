@@ -1,0 +1,114 @@
+{
+  "counterexample": {
+    "cash_micro": 1050500000,
+    "correct_sent_10": 9,
+    "hypothetical_fee_at_mark_10_micro": 1000000,
+    "hypothetical_fee_at_mark_3_micro": 300000,
+    "hypothetical_fee_difference_over_initial": "7/1000000",
+    "hypothetical_total_at_mark_micro": 1001000000,
+    "initial_micro": 100000000000,
+    "new_reserve_if_kept_micro": 1051050000,
+    "old_reserve_micro": 1050315000,
+    "old_sent": 10,
+    "reserve_shortfall_micro": 550000,
+    "right_micro": 550000,
+    "scope": "SYNTHETIC_ONLY",
+    "shortfall_over_initial": "11/2000000"
+  },
+  "invalid_packet": {
+    "reason": "числовые поля должны быть целыми",
+    "status": "STOP"
+  },
+  "mean_continuous_lower_bp": 3,
+  "mean_continuous_upper_bp": 10,
+  "mean_lot_lower_bp": "777/250",
+  "mean_lot_upper_bp": "2527/250",
+  "mixed_reserve": {
+    "changed_file": "r58/results/sol_1/adapter.py",
+    "reservation_bp": 10,
+    "scope": "SYNTHETIC_ONLY",
+    "target_bp": 3,
+    "verification": {
+      "10": "STOP",
+      "3": "STOP"
+    }
+  },
+  "one_lot_step": "1/1000",
+  "packet_example": {
+    "request": {
+      "bp": 10,
+      "cash_micro": 1050500000,
+      "desired": 10,
+      "mark_cents": 10000,
+      "op": "packet",
+      "scope": "SYNTHETIC_ONLY"
+    },
+    "response": {
+      "limit_cents": 10500,
+      "reserve_micro": 945945000,
+      "sent": 9,
+      "status": "OK"
+    }
+  },
+  "scope": "SYNTHETIC_ONLY",
+  "unchanged_action_controls": [
+    {
+      "bp": 3,
+      "capped_both": {
+        "boundary": "CAP",
+        "shares": 99,
+        "status": "OK",
+        "x": "10000/100003"
+      },
+      "packet_exactly_at_right": {
+        "limit_cents": 10500,
+        "reserve_micro": 1050315000,
+        "sent": 10,
+        "status": "OK"
+      },
+      "packet_zero": {
+        "limit_cents": 10500,
+        "reserve_micro": 0,
+        "sent": 0,
+        "status": "OK"
+      },
+      "zero_both": {
+        "boundary": "ZERO",
+        "shares": 0,
+        "status": "OK",
+        "x": "0"
+      }
+    },
+    {
+      "bp": 10,
+      "capped_both": {
+        "boundary": "CAP",
+        "shares": 99,
+        "status": "OK",
+        "x": "1000/10001"
+      },
+      "packet_exactly_at_right": {
+        "limit_cents": 10500,
+        "reserve_micro": 1051050000,
+        "sent": 10,
+        "status": "OK"
+      },
+      "packet_zero": {
+        "limit_cents": 10500,
+        "reserve_micro": 0,
+        "sent": 0,
+        "status": "OK"
+      },
+      "zero_both": {
+        "boundary": "ZERO",
+        "shares": 0,
+        "status": "OK",
+        "x": "0"
+      }
+    }
+  ],
+  "unknown_target": {
+    "reason": "отсутствует обязательное числовое поле",
+    "status": "UNKNOWN"
+  }
+}
