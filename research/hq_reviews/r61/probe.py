@@ -62,6 +62,18 @@ def inventory(folder):
     return pins
 
 
+def control_h(request):
+    from copy import deepcopy
+    changed = deepcopy(request)
+    when = "2020-01-31"
+    changed["date"] = changed["forecast"]["signal"] = changed["state"]["signal"] = when
+    for row in changed["holdings"] + changed["quotes"]:
+        row["signal"] = when
+    for row in changed["quotes"]:
+        row.update(signal_at_utc=when+"T23:00:00+00:00",next_session="2020-02-03")
+    return changed
+
+
 def case(model):
     folder = HQ/"r60/results"/ROLES[model]/"output"
     job = folder/(model+".json")
@@ -77,7 +89,13 @@ def case(model):
     for item in expected.values():
         require(set(item) == {"shares","rule"} and type(item["shares"]) is int and item["shares"] >= 0
                 and item["rule"] in ("CELL","HOLD"), "ORACLE")
-    return request, expected, {"request":digest(job),"oracle":digest(oracle)}
+    pins = {"request":digest(job),"oracle":digest(oracle)}
+    if model == "H":
+        request = control_h(request)
+        new_pin = sha256(bridge.load("astra").kernel.common.encode(request)).hexdigest()
+        require(new_pin == "6b66593d41706d2112b06db7f15b5a8b51cdabd18eb6f5f5bfb3fe99f0e374b1", "DATE_CONTROL")
+        pins.update(original=pins["request"],request=new_pin)
+    return request, expected, pins
 
 
 def prepare(model, work):
@@ -85,6 +103,10 @@ def prepare(model, work):
     client = bridge.load(ROLES[model]).process
     stage = client(request, work)
     require(stage["status"] == "OK" and stage["cwd"] == ".", "STAGE")
+    if model in ("H","B"):
+        index = HQ/"r60/results/astra/output/packing.json"
+        declared = json.loads(index.read_bytes())["H_date_control" if model == "H" else "B"]
+        require(stage == declared["stage"] and declared["date"] == request["date"], "PACKING")
     files = inventory(work)
     listed = dict(stage["files"])
     listed.setdefault("plan.json",files["plan.json"])
