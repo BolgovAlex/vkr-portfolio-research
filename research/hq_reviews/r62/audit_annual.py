@@ -123,11 +123,29 @@ def audit(pack):
             folder = root/path
             if (folder/"status.json").exists():
                 counts[path] = accounts(folder,path,grid,ledger)
+                state = read(folder/"status.json")
+                raw = read(root/(path+"_result.json"))
+                require(all(k in state and state[k]==v for k,v in raw.items()) and
+                        set(raw)|{"path","canonical_status","canonical_issues","files_sha256"}==set(state) and
+                        state["path"]==path and record["last_common"][path]==state["last_common"],"RESULT")
+                if state["last_common"]:
+                    boundary = annual.dependencies(root,path,ledger,state["last_common"])
+                    require(boundary==read(root/(path+"_boundary.json")),"DEPENDENCY")
+                early = root/(path+"_early.json")
+                final = root/(path+"_pilot.json")
+                if early.exists() or record["status"]=="OK":
+                    require(annual.early_pilot(folder,ledger)==read(early),"EARLY_REPORT")
+                if final.exists() or record["status"]=="OK":
+                    require(annual.pilot_report(folder,ledger)==read(final),"PILOT_REPORT")
+                if record["status"]=="OK":
+                    require(state["status"]=="OK" and read(early)==read(final),"PATH_STATUS")
         if record["status"]=="OK":
             require(proofs==72 and len(counts)==2,"COMPLETE")
             for path in counts:
                 require(annual.controls(root/path,ledger)==read(root/(path+"_control.json")),"PREFIX")
-            require(read(root/"checks.json")==ledger.compare_paths(root/"nominal",root/"zero"),"CHECKS")
+            matched = ledger.compare_paths(root/"nominal",root/"zero")
+            require(matched==read(root/"checks.json"),"CHECKS")
+            annual.paired_checks(root,matched)
             measures = p.role("sol_1").measure(root/"nominal",annual.END)
             require(measures["status"]=="OK" and measures==read(root/"measures.json"),"METRICS")
         else:
