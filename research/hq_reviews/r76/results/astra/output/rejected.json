@@ -1,0 +1,87 @@
+{
+  "absent": {
+    "request": {
+      "op": "log_attribution"
+    },
+    "response": {
+      "reason": "нет terminal_micro",
+      "status": "UNKNOWN"
+    }
+  },
+  "bad_shape": {
+    "request": {
+      "op": "log_attribution",
+      "terminal_micro": {
+        "B": [
+          1
+        ],
+        "H": [
+          1,
+          1,
+          1
+        ],
+        "M": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "response": {
+      "reason": "terminal_micro.B требует список из трех записей",
+      "status": "STOP"
+    }
+  },
+  "boolean": {
+    "request": {
+      "op": "log_attribution",
+      "terminal_micro": {
+        "B": [
+          true,
+          1,
+          1
+        ],
+        "H": [
+          1,
+          1,
+          1
+        ],
+        "M": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "response": {
+      "reason": "terminal_micro.B[0] требует целое >= 0 или null",
+      "status": "STOP"
+    }
+  },
+  "negative": {
+    "request": {
+      "op": "log_attribution",
+      "terminal_micro": {
+        "B": [
+          1,
+          1,
+          1
+        ],
+        "H": [
+          1,
+          1,
+          1
+        ],
+        "M": [
+          1,
+          -1,
+          1
+        ]
+      }
+    },
+    "response": {
+      "reason": "terminal_micro.M[1] требует целое >= 0 или null",
+      "status": "STOP"
+    }
+  }
+}
