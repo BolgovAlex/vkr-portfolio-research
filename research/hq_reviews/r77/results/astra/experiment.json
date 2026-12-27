@@ -1,0 +1,74 @@
+{
+  "id": "R77_ASTRA_PARTIAL_IDENTIFICATION",
+  "date": "2026-12-27",
+  "scope": "US_2020_M04_JOINT_01",
+  "purpose": "Установить совместимые вероятности отставания и точные границы VaR95 и ES95 по наблюдавшейся части меры",
+  "input_commit": "b212f4b1cd87c72b07c805b5fd9db9b253133f83",
+  "code_commit": "264966398f7f01f21dcd18b584251110dcf2f6e6",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "7f7284afa20df9db35044988134b37922d16a3c04b43ba8f62164a2ec4eac1bd",
+  "configuration": {
+    "source": "m04/record",
+    "stage": "year",
+    "start_micro": 100000000000,
+    "period": [
+      "2019-12-31",
+      "2020-12-30"
+    ],
+    "weights": [
+      "1/9",
+      "4/9",
+      "4/9"
+    ],
+    "left_quantile": "19/20",
+    "loss_thresholds_usd": [
+      0,
+      10000,
+      25000
+    ],
+    "terminal_domain": "nonnegative",
+    "log_precision": 90,
+    "rounding": "ROUND_HALF_EVEN",
+    "seed": null,
+    "random_draws": 0,
+    "pairs": [
+      "B-M",
+      "H-M",
+      "B-H"
+    ],
+    "imputation": false
+  },
+  "verification": {
+    "matched_files": 7,
+    "interpreters": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "tests_passed_per_interpreter": 13,
+    "test_module": "test_astra.py",
+    "compressed_year_files": 9,
+    "complete_paths": 2,
+    "stopped_paths": 7,
+    "order_profiles": 845,
+    "joint_probability_vectors": 78,
+    "independent_indicator_check": "PASS",
+    "risk_json_check": "MATCH",
+    "byte_comparison": "PASS",
+    "commands": "README.md"
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "ea4f144e251dac752a423ba35aa71e8434d73c598bc07649bb9d17ec868d61f5",
+    "summary": "output/summary.json",
+    "manuscript": "output/section.md",
+    "status": "OK",
+    "blocked_continuation": "STOP",
+    "annual_risk": "UNKNOWN"
+  },
+  "market_budget": {
+    "attempt": "CLOSED",
+    "commands_already_used": 97,
+    "new_commands": 0,
+    "new_runs": 0
+  }
+}
