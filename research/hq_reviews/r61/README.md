@@ -42,3 +42,5 @@ sh "$p/verify.sh" python3.13
 [Журнал чистой проверки](review/replay.log)
 
 [Программа совместной проверки](joint.py)
+
+[Итоговое независимое ревью](review/RESULT.md)
