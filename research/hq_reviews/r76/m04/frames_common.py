@@ -41,6 +41,51 @@ def whole(value, factor):
     return price.numerator
 
 
+def decision_prices(req):
+    """Только рабочая копия после проверки ключей, статуса и цены источником R59"""
+    signal, model = req["signal"],req["model"]
+    stock = req["account"]["stock"]
+    account,prices = req["account"],req["projected"]
+    require((model,signal)==(account["model"],account["date"]),"MARKS_ACCOUNT")
+    require(stock.keys()==account["marks_cents"].keys() and stock.keys()<=prices.keys(),
+            "HOLDINGS_SCOPE")
+    rows, ordinals, seen = [], set(), set()
+    working = deepcopy(req["marks"])
+    unknown = []
+    for r in working:
+        sid = r["security_id"]
+        require(r["signal"]==signal and sid not in seen and sid in prices, "MARKS_SCOPE")
+        seen.add(sid)
+        active = r["active"]=="1"
+        require(r["active"] in ("0","1"),"MEMBERSHIP")
+        if active:
+            require(r["ordinal"] not in ordinals,"ORDINAL")
+            ordinals.add(r["ordinal"])
+        else:
+            require(r["ordinal"]=="","INACTIVE")
+        held = stock.get(sid,0)
+        value = prices[sid]
+        if value is None:
+            require(r["nominal_mark_admitted"]=="0" and r["admission"]=="UNKNOWN","UNKNOWN_MARK")
+            cents = None
+            if active or held:
+                unknown.append(sid)
+        else:
+            require(r["nominal_mark_admitted"]=="1" and r["admission"]=="CONDITIONAL" and
+                    whole(r["mark_usd"],100)==value["nominal_cents"], "MARK_BASIS")
+            cents = value["cents"]
+            require(type(cents) is int and cents>0,"SCALED_MARK")
+            r["mark_usd"] = f"{cents//100}.{cents%100:02d}"
+        rows.append(dict(security_id=sid,active=active,held=held,mark_cents=cents,
+                         prior_cents=account["marks_cents"].get(sid)))
+    require(ordinals==set(map(str,range(1,17))) and seen==prices.keys(),"ACTIVE_SCOPE")
+    check = dict(op="decision_marks",model=model,signal=signal,rows=rows,
+                 cash_micro=account["cash_micro"],nav_micro=account["nav_micro"],
+                 rights_micro=sum(r["amount_micro"] for r in account["rights"]),
+                 pending_micro=sum(r["amount_micro"] for r in account["unsettled"]))
+    return working,check,unknown
+
+
 class Missing(Exception):
     """Только подтвержденная зависимость от пропуска в целой общей описи"""
 
@@ -48,7 +93,7 @@ class Missing(Exception):
 class Layer:
     def __init__(self):
         self.fx = {(r, m):service(r,m) for r in ("r74","r75")
-                   for m in ("astra","sol_1","sol_2","sol_3","sol_4")}
+                   for m in ("astra","sol_1","sol_2","sol_3","sol_4") if (r,m)!=("r75","sol_1")}
         self.proposers = {k:pair.role(m).propose for k,m in (("event","sol_3"),("close","sol_4"))}
         self.account = b.load("sol_2")
         self.price_source = b.load("sol_4")
@@ -102,12 +147,12 @@ class Layer:
         prices,absent = self.convert((day,day),raw,"signal",scale,projections,needed,None,save)
         req = dict(op="handoff", model=account["model"], signal=day, account=account,
                    marks=raw, projected=prices)
-        result = checked(self.fx["r75","sol_1"],req,"UNKNOWN" if absent else "OK")
+        working,request,unknown = decision_prices(req)
+        require(unknown==[k[3] for k in absent],"MARK_DEPENDENCY")
+        marks = checked(self.fx["r74","sol_1"],request,"UNKNOWN" if absent else "OK")
         if absent:
             raise Missing(absent)
-        marks = checked(self.fx["r74","sol_1"], result["check_request"])
         require(marks["marks_cents"] == {i:prices[i]["cents"] for i in needed},"HANDOFF")
-        working = result["working_marks"]
         require([r["security_id"] for r in working]==[r["security_id"] for r in raw],"SIGNAL_ORDER")
         for r,q in zip(raw,working,strict=True):
             i = r["security_id"]
