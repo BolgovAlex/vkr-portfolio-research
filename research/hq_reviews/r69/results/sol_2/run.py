@@ -79,6 +79,40 @@ def write_journal(path, rows):
             file.write(canonical(row) + "\n")
 
 
+def initial_decision_checks(current, repeated):
+    baseline = current["E"]
+    original = baseline.rows[0]["packet"]
+    assert len(original["orders"]) == 16 and original["evidence"]["buy_cash_factor"] == "1"
+    relabeled = tuple(experiment.reseal(experiment.relabel_cash_as_e(fixture.rows))
+                      for fixture in (current["C"], repeated["C"]))
+    empty_orders = []
+    for _ in range(2):
+        answer, fixture = experiment.execute("E", "missing_initial_buys")
+        packet = fixture.rows[0]["packet"]
+        assert answer["status"] == "OK" and not packet["orders"] and packet["reserve_micro"] == 0
+        assert packet["targets"] == original["targets"] and packet["evidence"] == original["evidence"]
+        empty_orders.append(experiment.reseal(fixture.rows))
+    cases = (("relabeled_cash_as_e", relabeled), ("same_missing_initial_orders", empty_orders))
+    walker = adapter.bridge().walker()
+    initial = baseline.rows[0]["request"]["account"]
+    results = {}
+    for name, (left, right) in cases:
+        for rows, tip in (left, right):
+            structural = walker.verify_journal("E", baseline.source.windows, rows, tip)
+            assert structural["status"] == structural["walk_status"] == "OK"
+            assert structural["decisions"] + structural["transitions"] == 264
+        audit = journal._verify_two_bound(baseline.pins, "E", baseline.source.windows, *left, *right)
+        assert audit["status"] == "STOP" and audit["common_records"] == 0 and audit["account"] == initial
+        assert all(path["accepted"] == 0 for path in audit["paths"].values())
+        left_rows, left_tip = left
+        first_packet = left_rows[0]["packet"]
+        results[name] = {**audit, "matching_resealed_tips": left_tip == right[1],
+                         "initial_orders": len(first_packet["orders"]),
+                         "positive_initial_targets": sum(target["shares"] > 0 for target in first_packet["targets"].values()),
+                         "structural_records_per_copy": 264}
+    return results
+
+
 def negative_checks(current, repeated):
     results = {}
     for f, status in (("future_price", "STOP"), ("changed_mark", "STOP"), ("extra_pair", "STOP"), ("changed_confirmation", "STOP"),
@@ -121,6 +155,7 @@ def negative_checks(current, repeated):
         audit = journal._verify_two_bound(declined.pins, "E", declined.source.windows, rows, tip, deepcopy(rows), tip)
         assert audit["status"] == status and audit["last_common"] == "2020-01-07"
         results[name] = {**audit, "matching_resealed_tips": True}
+    results.update(initial_decision_checks(current, repeated))
     return results
 
 

@@ -89,7 +89,10 @@ class Fixture:
         if self.saved_account is not None:
             assert request["account"] == self.saved_account
         self.calls.append([name, request.get("date", request["signal"])])
-        return self.handlers[name](request)
+        answer = self.handlers[name](request)
+        if self.fault == "missing_initial_buys" and name == "decision" and request["signal"] == self.source.windows[0]["signal"]:
+            return {**answer, "orders": [], "reserve_micro": 0}
+        return answer
 
     def prepare_actions(self, data, pair, quantity):
         self.calls.append(["prepare_actions", pair["date"]])
@@ -117,6 +120,15 @@ def execute(model, fault=None):
 
 def session(rows, day):
     return next(row for row in rows if row["kind"] == "session" and row["date"] == day)
+
+
+def relabel_cash_as_e(value):
+    if isinstance(value, dict):
+        return {key: "E" if key == "model" and item == "C" else relabel_cash_as_e(item)
+                for key, item in value.items()}
+    if isinstance(value, list):
+        return [relabel_cash_as_e(item) for item in value]
+    return value
 
 
 def reseal(rows):
