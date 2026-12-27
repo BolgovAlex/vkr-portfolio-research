@@ -1,0 +1,179 @@
+{
+  "status": "OK",
+  "source_commit": "3ef03c929f25bba6b6d9b71f33d5ae7b8db5fbd5",
+  "scope": "US_STATIC_AND_SYNTHETIC_2019_2021",
+  "market_account_transitions": 0,
+  "market_annual_outcomes": "UNKNOWN",
+  "static": {
+    "slices": 504,
+    "keys_by_year": {
+      "2019": 8536,
+      "2021": 9549
+    },
+    "reordered_matches": 504,
+    "physical_prefix_matches": 48,
+    "boundaries": 22,
+    "changed_membership": 22,
+    "changed_ordered_roster": 22,
+    "changed_cumulative_ids": 22,
+    "august_2021_boundary": {
+      "year": "2021",
+      "old_signal": "2021-07-30",
+      "closing_date": "2021-08-31",
+      "new_signal": "2021-08-31",
+      "first_new_day": "2021-09-01",
+      "replaced": "1",
+      "ordered_active_changed": true,
+      "membership_changed": true,
+      "removed_count": 7,
+      "added_count": 7,
+      "old_cumulative_keys": 42,
+      "new_cumulative_keys": 46,
+      "premature_cumulative_additions": 4,
+      "old_active_sha256": "9e2d2729dbb38d77511a79b0f566cda78e94e2351859cc999d42abaa0f7e6a66",
+      "new_active_sha256": "845c43305e5fe3af66622e5d083850ce68334990bdda7fd9d8759f73711043b2",
+      "new_active_on_old_close": "STOP",
+      "stale_window_on_new_day": "STOP"
+    }
+  },
+  "synthetic": {
+    "years": {
+      "2019": {
+        "common_nav_micro": {
+          "H": 100119700000,
+          "B": 100049700000,
+          "M": 100029700000
+        },
+        "last_own": {
+          "H": {
+            "date": "2019-01-03",
+            "nav_micro": 100119700000,
+            "status": "OK"
+          },
+          "B": {
+            "date": "2019-01-08",
+            "nav_micro": 100289700000,
+            "status": "OK"
+          },
+          "M": {
+            "date": "2019-01-08",
+            "nav_micro": 100159700000,
+            "status": "OK"
+          }
+        },
+        "common_order": [
+          "H",
+          "B",
+          "M"
+        ],
+        "naive_incomparable_order": [
+          "B",
+          "M",
+          "H"
+        ],
+        "naive_mismatched_H_B_bp": "-16.965276157165",
+        "first_break": "2019-01-04 H UNKNOWN close/prices_cents/CUSIP.ZZ0000001",
+        "last_date": "2019-01-03",
+        "transitions": 2
+      },
+      "2021": {
+        "common_nav_micro": {
+          "H": 100039700000,
+          "B": 100109700000,
+          "M": 100009700000
+        },
+        "last_own": {
+          "H": {
+            "date": "2021-01-08",
+            "nav_micro": 100279700000,
+            "status": "OK"
+          },
+          "B": {
+            "date": "2021-01-05",
+            "nav_micro": 100109700000,
+            "status": "OK"
+          },
+          "M": {
+            "date": "2021-01-08",
+            "nav_micro": 100139700000,
+            "status": "OK"
+          }
+        },
+        "common_order": [
+          "B",
+          "H",
+          "M"
+        ],
+        "naive_incomparable_order": [
+          "H",
+          "M",
+          "B"
+        ],
+        "naive_mismatched_H_B_bp": "16.966969388872",
+        "first_break": "2021-01-06 B UNKNOWN close/prices_cents/CUSIP.ZZ0000002",
+        "last_date": "2021-01-05",
+        "transitions": 2
+      }
+    },
+    "checked_dependency_variants": 14,
+    "dividend_access_example": {
+      "payment_date": "2019-09-30",
+      "available_open": "2019-10-01",
+      "cash_for_decision_micro": 100000000,
+      "cash_at_close_micro": 120000000,
+      "paid_micro": 20000000
+    },
+    "mandatory_exit_gate_example": {
+      "failed_exit_date": "2019-02-01",
+      "next_signal": "2019-02-28",
+      "confirmed_close": "2019-02-28",
+      "additional_confirmed_sessions": 18,
+      "unresolved": [
+        "CUSIP.ZZ0000001"
+      ],
+      "next_decision": "STOP"
+    },
+    "trajectory_operation_calls": 26,
+    "zero_transition_comparison": [
+      {
+        "year": "2019",
+        "pair": "H-B",
+        "last_date": "2018-12-31",
+        "transitions": 0,
+        "log_diff_bp": null,
+        "status": "UNKNOWN",
+        "first_break": ""
+      },
+      {
+        "year": "2019",
+        "pair": "H-M",
+        "last_date": "2018-12-31",
+        "transitions": 0,
+        "log_diff_bp": null,
+        "status": "UNKNOWN",
+        "first_break": ""
+      },
+      {
+        "year": "2019",
+        "pair": "B-M",
+        "last_date": "2018-12-31",
+        "transitions": 0,
+        "log_diff_bp": null,
+        "status": "UNKNOWN",
+        "first_break": ""
+      }
+    ]
+  },
+  "main_log_diff_bp": {
+    "2019": {
+      "H-B": "6.994076302721",
+      "H-M": "8.993282624473",
+      "B-M": "1.999206321752"
+    },
+    "2021": {
+      "H-B": "-6.994775188341",
+      "H-M": "2.999259205465",
+      "B-M": "9.994034393806"
+    }
+  }
+}
