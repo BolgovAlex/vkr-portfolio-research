@@ -42,6 +42,7 @@ class Tests(unittest.TestCase):
         self.assertEqual((status["changed"], status["basket_order"], status["published"]),
                          (1, 0, "UNKNOWN"))
         self.assertEqual(out["ranks"][-1], [60] * 16)
+        self.assertEqual((status["base_matched"], status["selected_complete_intervals"]), (59, 60))
         for k in ("published", "valuation_inputs", "original_training", "trading_calendar", "events"):
             self.assertEqual(status[k], "UNKNOWN")
 

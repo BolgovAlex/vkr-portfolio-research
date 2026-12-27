@@ -19,7 +19,7 @@ INDEX = "b19cfccc64f0455d0411cf3ec69fb60c0034f8e05abc8fb118c031d825420f3f"
 CALENDAR = "94df8cf18c0efe1145e0a8aa1f7af1549cc9a0fca53d3420ef06d02825cab304"
 GRID = {(k - 0.5) / 60: k for k in range(1, 61)}
 METHODS = ("history", "boosted_market")
-FIELDS = ("year", "signal", "status", "reason", "replaced", "base_matched", "changed",
+FIELDS = ("year", "signal", "status", "reason", "replaced", "base_matched", "selected_complete_intervals", "changed",
           "basket_set", "basket_order", "last_train_exit", "gap_days", "published",
           "valuation_inputs", "original_training", "trading_calendar", "events")
 
@@ -185,6 +185,9 @@ def match(data, replace, item):
         else:
             selected = base
         ids = vector(selected)
+        completed = selected["complete_intervals"]
+        if isinstance(completed, list) and len(completed) <= 60:
+            state["selected_complete_intervals"] = len(completed)
         state["changed"] = len(set(initial) - set(ids))
         forecast = data[year, "forecast"][stamp]
         check(ids == vector(forecast), "FORECAST_ORDER")
