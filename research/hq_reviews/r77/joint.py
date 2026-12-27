@@ -111,6 +111,7 @@ def combine(api,days,model,j,records):
     need(s["cost_micro"]==x["fee_micro"] and s["cost_micro"]*10000==3*x["gross_micro"],"fee")
     need(s["earned_micro"]==c["earned_micro"]==c["paid_micro"]+c["terminal_rights_micro"],"rights")
     need(s["terminal_micro"]==START+s["price_micro"]+s["earned_micro"]-s["cost_micro"],"nav")
+    need(F(x["drift_bp"]) == F(x["drift_micro"]*10000,x["base_micro"]),"relative drift")
     need(F(x["cost_bp"])==F((x["drift_micro"]+x["fee_micro"])*10000,START),"signal cost")
     need(x["submitted"]==x["fills"]+x["rejected"]==len(orders),"orders")
     need(F(c["omission_bp"])==F(c["terminal_rights_micro"]*10000,START),"omit")
@@ -127,6 +128,12 @@ def combine(api,days,model,j,records):
     lot_weight = {r["date"]:F(10000*r["equity_micro"],r["nav_micro"]) for r in exp}
     need(s["terminal_micro"]==points[-1][1] and F(e["mean_equity_bp"])==sum(lot_weight.values())/252,
          "calendar")
+    signals = list(dict.fromkeys(signal for signal,day in days))
+    signal_weight = {BEGIN:F(0)} | {d:lot_weight[d] for d in signals[1:]}
+    need(len(signal_weight)==e["signal_closes"]["observations"]==12 and
+         sum(v>1000 for v in signal_weight.values())==e["signal_closes"]["issue_days"],"signals")
+    need(e["by_signal"][0]["nav_before_micro"]==START and
+         e["by_signal"][-1]["nav_before_micro"]==dict(points)[signals[-1]],"signal capital")
     return dict(model=model,regime=j,terminal_micro=s["terminal_micro"],price_micro=s["price_micro"],
                 cost_micro=s["cost_micro"],gross_micro=x["gross_micro"],drift_micro=x["drift_micro"],
                 rejected=x["rejected"],earned_micro=c["earned_micro"],paid_micro=c["paid_micro"],
@@ -135,9 +142,43 @@ def combine(api,days,model,j,records):
                 weight_at_last_signal_bp=str(lot_weight[days[-1][0]]),mean_equity_bp=e["mean_equity_bp"])
 
 
-def logs(api,prior,vectors):
+def check_books(vectors, books, case):
+    need(set(books) == set(vectors), "books")
+    rows = []
+    for model,values in vectors.items():
+        book = books[model]
+        units = [v for v,w in zip(values,MASSES,strict=True) for _ in range(w)]
+        n = units.count(None)
+        losses = sorted(START-v for v in units if v is not None)
+        row = dict(sample=case,model=model,missing_mass=str(F(n,9)))
+        need(book["missing_mass"] == row["missing_mass"], model,"mass")
+        for field,cut in (("p10",10_000*U),("p25",25_000*U)):
+            hits = sum(loss>cut for loss in losses)
+            low,high = str(F(hits,9)),str(F(hits+n,9))
+            need(book[field] == [low,high], model,field)
+            row[field+"_low"],row[field+"_high"] = low,high
+        # При весах в девятых один исход уже тяжелее всей хвостовой массы
+        tail = gain = growth = None
+        if not n:
+            tail = losses[-1]
+            gain = str(F(-sum(losses),9))
+            with localcontext() as ctx:
+                ctx.prec = 65
+                growth = str(round(sum((D(v)/START).ln() for v in units)*10000/9,6))
+        verdict = "FAIL" if F(row["p25_low"]) else "UNKNOWN" if n else "PASS"
+        expected = dict(var95_micro=tail,es95_micro=tail,expected_gain_micro=gain,
+                        expected_log_bp=growth,verdict=verdict)
+        for key,value in expected.items():
+            need(book[key] == value,case,model,key)
+        rows.append(row | expected)
+    return rows
+
+
+def logs(api,prior,vectors,case):
     current = call(api,"astra","log_attribution",terminal_micro=vectors)["pairs"]
-    previous = call(prior,"astra","annual_risk",terminal_micro=vectors,valid_common=True)["pairs"]
+    risk = call(prior,"astra","annual_risk",terminal_micro=vectors,valid_common=True)
+    books = check_books(vectors,risk["books"],case)
+    previous = risk["pairs"]
     data=[]
     for name,p in current.items():
         x,y = [vectors[k] for k in name.split("-")]
@@ -168,7 +209,7 @@ def logs(api,prior,vectors):
             data.append(dict(pair=name,regime=j,diff_micro=p["diff_micro"][j],log_bp=p["log_bp"][j],
                              contribution_bp=p["contribution_bp"][j],critical=p["critical_mass"][j],
                              expected_log_diff_bp=p["expected_log_diff_bp"],missing_mass=p["missing_mass"]))
-    return data
+    return data,books
 
 
 def main(out):
@@ -184,18 +225,19 @@ def main(out):
             row = combine(api,dates,m,j,inputs(dates,m,j))
             states.append(row)
             values[m].append(row["terminal_micro"])
-    comparisons = logs(api,prior,values)
+    comparisons,full_books = logs(api,prior,values,"complete")
     for k in ("log_bp","contribution_bp","expected_log_diff_bp"):
         for j in range(3):
             group = {r["pair"]:D(r[k]) for r in comparisons if r["regime"]==j}
             need(abs(group["B-M"]-group["B-H"]-group["H-M"])<=D("0.000001"),k)
     partial = deepcopy(values)
     partial["M"][1] = None
-    limited = logs(api,prior,partial)
+    limited,partial_books = logs(api,prior,partial,"M1_missing")
     need(all(r["expected_log_diff_bp"] is None and F(r["missing_mass"])==F(4,9)
              for r in limited if r["pair"]!="B-H"),"missing")
     out.mkdir()
-    for name,rows in (("states",states),("comparisons",comparisons),("limited",limited)):
+    for name,rows in (("states",states),("comparisons",comparisons),("limited",limited),
+                      ("books",full_books+partial_books)):
         save(out,name,rows)
         print("MATCH",name,len(rows))
     print("SYNTHETIC. 0 granted commands and 0 portfolio runs")

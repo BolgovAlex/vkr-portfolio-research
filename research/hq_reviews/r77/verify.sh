@@ -11,3 +11,6 @@ diff -qr "$p/inputs" "$work/new"
 echo 'MATCH joint outputs and data from R76'
 
 "$py" -B -I "$p/m04/check_record.py"
+"$py" -B -I "$p/annual.py" "$work/annual"
+diff -qr "$p/annual" "$work/annual"
+echo 'MATCH annual outcomes and paired results'
