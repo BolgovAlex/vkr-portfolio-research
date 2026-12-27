@@ -1,0 +1,79 @@
+{
+  "id": "R78_ASTRA_BLOCK_STABILITY",
+  "date": "2026-12-28",
+  "scope": "US_THREE_STARTS_COMPONENTS",
+  "purpose": "Устойчивость среднего и достижения порога S01 при исключении непрерывных блоков полных интервалов",
+  "input_commit": "a8f9e38b6b6ebd6d7553b0bf5209d1171d1f83b0",
+  "code_commit": "94035614f2bf8867085e6274babba5070da3b7b4",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "9a026d136599dfab5afb60ffbe60c475c0aec656ef28d79345ebd3db9b483689",
+  "configuration": {
+    "source": "R70_ARCHIVE",
+    "years": [
+      2019,
+      2020,
+      2021
+    ],
+    "weights": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "periods": "R78 shared/periods.csv, kind=complete",
+    "block_lengths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "synchronous_numbers": true,
+    "fee_bp": 3,
+    "threshold_bp": "10000 ln(201/200)/12",
+    "log_precision": 90,
+    "rounding": "ROUND_HALF_EVEN",
+    "seed": null,
+    "random_draws": 0,
+    "pairs": [
+      "B-M",
+      "B-H",
+      "H-M"
+    ],
+    "imputation": false
+  },
+  "verification": {
+    "matched_files": 9,
+    "interpreters": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "tests_passed_per_interpreter": 12,
+    "test_module": "test_astra.py",
+    "daily_records": 2280,
+    "interval_pair_records": 99,
+    "means_after_deletion": 780,
+    "length_bounds": 120,
+    "paired_decompositions": 260,
+    "independent_sum_check": "PASS",
+    "byte_comparison": "PASS",
+    "commands": "README.md"
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "99580bc733bc02a0d15c13aa92b5cd89715c15b3e384610d53fe4c9b7c5939c5",
+    "summary": "output/summary.json",
+    "manuscript": "output/section.md",
+    "status": "OK",
+    "winner": "UNKNOWN",
+    "primary_tariff_result": "UNKNOWN"
+  },
+  "market_budget": {
+    "new_commands": 0,
+    "new_runs": 0
+  }
+}
