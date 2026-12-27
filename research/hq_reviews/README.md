@@ -13,6 +13,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R81](r81/HQ_REVIEW_R81.md) | Что меняется при переносе годовых программ на соседние годы | [Раздел главы](r82/CHAPTER.md), [36 сигналов](r82/inputs/signals.csv), [календарь](r82/inputs/access.csv), [приемка](r82/review/RESULT.md) |
 | [R80](r80/HQ_REVIEW_R80.md) | Устойчивость сравнения прогнозов B и H по выпускам и корзине к пропускам на трех стартах | [Раздел главы](r81/CHAPTER.md), [границы](r81/inputs/comparison.csv), [покрытие](r81/inputs/coverage.csv), [приемка](r81/review/RESULT.md) |
 | [R79](r79/HQ_REVIEW_R79.md) | Как смена прогноза меняет рост и разброс и что можно определить из трех счетов | [Раздел главы](r80/CHAPTER.md), [потребность в ценах](r80/inputs/identification.csv), [исходы](r80/outcomes.csv), [приемка](r80/review/RESULT.md) |
 | [R78](r78/HQ_REVIEW_R78.md) | Почему большинство положительных интервалов не гарантирует преимущества по среднему | [Раздел главы](r79/README.md), [рост](r79/inputs/comparisons.csv), [годовые границы](r79/inputs/annual.csv), [перенос](r79/LINK_RESULT.md), [приемка](r79/review/RESULT.md) |
