@@ -10,6 +10,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R72](r72/HQ_REVIEW_R72.md) | Как движение рынка меняет знак доходности, порядок пар и просадки | [Выводы для главы](r73/README.md), [12 окон](r73/inputs/drawdowns.svg), [четыре шкалы](r73/inputs/summary.csv), [приемка](r73/review/RESULT.md) |
 | [R71](r71/HQ_REVIEW_R71.md) | Как различить годовые риски при трех режимах М04 | [Выводы для главы](r72/README.md), [индекс и просадки](r71/results/astra/output/figure.svg), [условные цены](r72/PRICES.md), [приемка](r72/review/RESULT.md) |
 | [R70](r70/HQ_REVIEW_R70.md) | Сохраняется ли преимущество B при смене года | [Глава о трех стартах](r71/README.md), [общие даты 2020](r71/inputs/bridge.csv), [остановка E](r71/control/RESULT.md), [приемка](r71/review/RESULT.md) |
 | [R69](r69/HQ_REVIEW_R69.md) | Что объясняет разность роста и когда перестает хватать денег | [Вывод для главы](r70/README.md), [рост и оборот](r70/inputs/comparison.csv), [две отдельные границы кассы](r70/inputs/reserves.csv), [приемка](r70/review/RESULT.md) |
