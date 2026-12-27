@@ -1,0 +1,93 @@
+{
+  "boolean": {
+    "request": {
+      "op": "annual_risk",
+      "terminal_micro": {
+        "B": [
+          70000000000,
+          110000000000,
+          110000000000
+        ],
+        "H": [
+          100000000000,
+          100000000000,
+          100000000000
+        ],
+        "M": [
+          80000000000,
+          100000000000,
+          100000000000
+        ]
+      },
+      "valid_common": 1
+    },
+    "response": {
+      "reason": "valid_common должен быть логическим true",
+      "status": "STOP"
+    }
+  },
+  "common_error": {
+    "request": {
+      "op": "annual_risk",
+      "terminal_micro": {
+        "B": [
+          80000000000,
+          105000000000,
+          110000000000
+        ],
+        "H": [
+          100000000000,
+          100000000000,
+          100000000000
+        ],
+        "M": [
+          100000000000,
+          70000000000,
+          105000000000
+        ]
+      },
+      "valid_common": false
+    },
+    "response": {
+      "reason": "valid_common должен быть логическим true",
+      "status": "STOP"
+    }
+  },
+  "negative": {
+    "request": {
+      "op": "annual_risk",
+      "terminal_micro": {
+        "B": [
+          100000000000,
+          100000000000,
+          100000000000
+        ],
+        "H": [
+          -1,
+          100000000000,
+          100000000000
+        ],
+        "M": [
+          100000000000,
+          100000000000,
+          100000000000
+        ]
+      },
+      "valid_common": true
+    },
+    "response": {
+      "reason": "terminal_micro.H[0] требует целое >= 0 или null",
+      "status": "STOP"
+    }
+  },
+  "no_observations": {
+    "request": {
+      "op": "annual_risk",
+      "valid_common": true
+    },
+    "response": {
+      "reason": "нет terminal_micro",
+      "status": "UNKNOWN"
+    }
+  }
+}

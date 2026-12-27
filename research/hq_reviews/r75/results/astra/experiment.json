@@ -1,0 +1,80 @@
+{
+  "id": "R75_ASTRA_ANNUAL_RISK",
+  "date": "2026-12-27",
+  "scope": "SYNTHETIC_ONLY",
+  "purpose": "Условия совпадения разности VaR95 с VaR95 отставания и совместимость парных границ при пропусках",
+  "input_commit": "c775398b8cc80eb66cf5989ccf9cc7e0fdd14615",
+  "code_commit": "17c058420dfe4c2798e9deff93320fb1482bd739",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "26acda19b5b91e5b03b6f49048ed1f0bba9bc26d9f11c5780c1fea33e71c14ea",
+  "plan": "GRID.md",
+  "configuration": {
+    "terminal_only": true,
+    "liquidation": false,
+    "start_micro": 100000000000,
+    "weights": [
+      "1/9",
+      "4/9",
+      "4/9"
+    ],
+    "left_quantile": "19/20",
+    "thresholds_micro": [
+      10000000000,
+      25000000000
+    ],
+    "log_precision": 90,
+    "rounding": "ROUND_HALF_EVEN",
+    "seed": null,
+    "random_draws": 0,
+    "policy_order": [
+      "H",
+      "B",
+      "M"
+    ],
+    "pairs": [
+      "B-M",
+      "H-M",
+      "B-H"
+    ],
+    "grid_levels_micro": [
+      [
+        50000000000,
+        100000000000,
+        107000000000
+      ],
+      [
+        0,
+        75000000000,
+        null
+      ]
+    ]
+  },
+  "verification": {
+    "matched_files": 10,
+    "interpreters": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "tests_passed_per_interpreter": 17,
+    "test_module": "test_astra.py",
+    "grid_tables": 39366,
+    "total_r74_checks_per_run": 118134,
+    "r74_mismatches": 0,
+    "byte_comparison": "PASS",
+    "commands": "README.md"
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "2a4983ceab75d16dac49978b1aae5390cd8402bb669137b19650351f3b83513e",
+    "summary": "output/summary.json",
+    "manuscript": "output/section.md",
+    "status": "OK",
+    "invalid_common": "STOP",
+    "market_risk": "UNKNOWN"
+  },
+  "market_budget": {
+    "admission": "NOT_GRANTED",
+    "solver_calls": 0,
+    "market_runs": 0
+  }
+}

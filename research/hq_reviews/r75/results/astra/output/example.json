@@ -1,0 +1,108 @@
+{
+  "request": {
+    "op": "annual_risk",
+    "terminal_micro": {
+      "B": [
+        80000000000,
+        105000000000,
+        110000000000
+      ],
+      "H": [
+        100000000000,
+        100000000000,
+        100000000000
+      ],
+      "M": [
+        100000000000,
+        70000000000,
+        105000000000
+      ]
+    },
+    "valid_common": true
+  },
+  "response": {
+    "books": {
+      "B": {
+        "es95_micro": 20000000000,
+        "expected_gain_micro": "40000000000/9",
+        "expected_log_bp": "392.508694",
+        "missing_mass": "0",
+        "p10": [
+          "1/9",
+          "1/9"
+        ],
+        "p25": [
+          "0",
+          "0"
+        ],
+        "var95_micro": 20000000000,
+        "verdict": "PASS"
+      },
+      "H": {
+        "es95_micro": 0,
+        "expected_gain_micro": "0",
+        "expected_log_bp": "0.000000",
+        "missing_mass": "0",
+        "p10": [
+          "0",
+          "0"
+        ],
+        "p25": [
+          "0",
+          "0"
+        ],
+        "var95_micro": 0,
+        "verdict": "PASS"
+      },
+      "M": {
+        "es95_micro": 30000000000,
+        "expected_gain_micro": "-100000000000/9",
+        "expected_log_bp": "-1368.376799",
+        "missing_mass": "0",
+        "p10": [
+          "4/9",
+          "4/9"
+        ],
+        "p25": [
+          "4/9",
+          "4/9"
+        ],
+        "var95_micro": 30000000000,
+        "verdict": "FAIL"
+      }
+    },
+    "pairs": {
+      "B-H": {
+        "expected_log_diff_bp": "392.508694",
+        "missing_mass": "0",
+        "p_x_lower": [
+          "1/9",
+          "1/9"
+        ],
+        "paired_var_micro": 20000000000,
+        "var_diff_micro": 20000000000
+      },
+      "B-M": {
+        "expected_log_diff_bp": "1760.885493",
+        "missing_mass": "0",
+        "p_x_lower": [
+          "1/9",
+          "1/9"
+        ],
+        "paired_var_micro": 20000000000,
+        "var_diff_micro": -10000000000
+      },
+      "H-M": {
+        "expected_log_diff_bp": "1368.376799",
+        "missing_mass": "0",
+        "p_x_lower": [
+          "4/9",
+          "4/9"
+        ],
+        "paired_var_micro": 5000000000,
+        "var_diff_micro": -30000000000
+      }
+    },
+    "status": "OK"
+  }
+}
