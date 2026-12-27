@@ -12,6 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 BASE = "420c1d52d0cd59f5416fecd43e2ba38f07df8ae9"
+REGISTRY = "1d7e8fca4d1c0ed89f12509e296e943ff67c216e"
 BLOB = "70017d81822e59a62beaf735258c56909e36fc68"
 LOCK = "b39651d5ed3c9e3ce39250eed7df00c62cdc9784042cad6d9d1c14a2e24a78a3"
 STEPS = (22, 37, 49)
@@ -34,12 +35,24 @@ def lock():
     return spec
 
 
-def label(value):
+LABELS = {
+    "class":{"COMMON","COMMON_STOCK","COMMON_SHARES","ORDINARY","COMMON_SHARE","COMMON_STOCK_US"},
+    "identity_status":{"MATCH","MATCHED","VERIFIED","PARTIAL","CONFIRMED","CUSIP_MATCH",
+                       "EXACT","CUSIP_AND_CLASS","SAME_SECURITY","CUSIP_CLASS_MATCH"},
+    "currency":{"USD"},
+    "scheduled_pay_qualifier":{"EXACT","ON","ON_OR_BEFORE","BY","NO_LATER_THAN","SCHEDULED","DATE","EXACT_DATE"},
+    "terms_status":{"CONFIRMED","ISSUER","ISSUER_CONFIRMED","PRIMARY","SECONDARY","SCHEDULED",
+                    "PRIMARY_CONFIRMED","ISSUER_ANNOUNCEMENT","ANNOUNCED","ISSUER_RELEASE","VERIFIED"},
+    "ex_scope":{"OTHER_VENUE","OTHER_EXCHANGE","US_PRIMARY","US_PRIMARY_EXCHANGE","PRIMARY",
+                "PRIMARY_EXCHANGE","SAME_ISIN","OTHER_VENUE_SAME_ISIN","SECONDARY","ISSUER"},
+}
+
+
+def label(field, value):
     if not value:
         return None
-    if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_ -]{0,88}", value) or re.search(r"\d{4}", value):
-        return "UNPARSED"
-    return value
+    token = value.upper().replace(" ","_")
+    return token if token in LABELS[field] or token == "UNKNOWN" else "UNPARSED"
 
 
 def amount(value):
@@ -67,7 +80,7 @@ def project(row, q):
                   document_publication_date=publication(row["document_publication_date"]),
                   status="CANDIDATE_ONLY", admission="NOT_GRANTED")
     for field in ("class","identity_status","currency","scheduled_pay_qualifier","terms_status","ex_scope"):
-        record[field] = label(row[field])
+        record[field] = label(field,row[field])
     for field in ("gross_per_historical_share","provider_raw_usd","provider_legacy_nominal_usd"):
         record[field] = amount(row[field])
     for field in ("terms_source","terms_locator","ex_source"):
@@ -94,7 +107,7 @@ def select(buf, spec):
 
 def read_once(dest):
     decision = json.loads((HERE/"TERMS_DECISION.json").read_bytes())
-    check(decision["base"] == BASE and decision["blob"] == BLOB and decision["pointers"] == LOCK)
+    check(decision["registry"] == REGISTRY and decision["base"] == BASE and decision["blob"] == BLOB and decision["pointers"] == LOCK)
     check(decision["independent"] == "PASS" and decision["mode"] == "THREE_TERMS_ONLY")
     check(decision["script"] == digest(Path(__file__).read_bytes()))
     check(decision["protocol"] == digest((HERE/"TERMS_PROTOCOL.md").read_bytes()))
@@ -133,7 +146,9 @@ def test():
     out, = select(buf,spec)
     check(out["gross_per_historical_share"] == "0.35" and out["provider_raw_usd"] is None)
     check(out["provider_legacy_nominal_usd"] == "0" and "PRIVATE" not in repr(out))
-    check(publication("2024-01-01") == label("signal_2024") == amount("0.3 USD") == "UNPARSED")
+    check(publication("2024-01-01") == label("ex_scope","signal_2024") == amount("0.3 USD") == "UNPARSED")
+    check(label("class","private account A42") == label("terms_status","actual payment confirmed") == "UNPARSED")
+    check(label("class","common stock") == "COMMON_STOCK" and label("currency","USD") == "USD")
     for change in (dict(source_sha256="wrong"),dict(columns=[]),dict(locators=[dict(q,row_number=2)]),
                    dict(locators=[dict(q,expected_id="X")]),dict(locators=[dict(q,row_sha256="wrong")]),
                    dict(locators=[dict(q,candidates=dict(scheduled_pay_date="2020-04-28"))])):
