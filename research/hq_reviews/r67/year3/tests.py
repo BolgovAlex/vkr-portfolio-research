@@ -133,6 +133,64 @@ class JointTests(unittest.TestCase):
             missing=prefix_check.compare(folder,"2020-05-01")
             self.assertEqual((missing["status"],missing["actual"]),("STOP",None))
 
+    def test_partial_day(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)/"prior"
+            evidence.restore(g.HQ/"r64/year2/record",root)
+            folder=root/"nominal"
+            journal=folder/"journal.jsonl"
+            lines=journal.read_text().splitlines()
+            day="2020-03-31"
+            def through(date,kind,model):
+                for i,line in enumerate(lines):
+                    item=json.loads(line)
+                    if (item["date"],item["kind"],item["model"])==(date,kind,model):
+                        return lines[:i+1]
+                raise AssertionError("event not found")
+            def report(part):
+                journal.write_text("\n".join(part)+"\n")
+                return prefix_check.compare(folder,day)
+            for i,model in enumerate("HBM",10):
+                part=through(day,"decision",model)
+                correct=report(part)
+                self.assertEqual((correct["decisions"],correct["matched_close"]),(i,day))
+                row=json.loads(part[-1])
+                row["packet"]["reserve_micro"]+=1
+                changed=report(part[:-1]+[json.dumps(row)])
+                self.assertEqual((changed["status"],changed["first_mismatch"],changed["matched_close"]),
+                                 ("STOP",day,day))
+                self.assertEqual(report(part[:-1])["status"],"STOP")
+            partial=through("2020-04-01","session","H")
+            self.assertEqual(report(partial)["status"],"OK")
+            row=json.loads(partial[-1])
+            row["response"]["advance"]["account"]["cash_micro"]+=1
+            changed=report(partial[:-1]+[json.dumps(row)])
+            self.assertEqual((changed["first_mismatch"],changed["matched_close"]),("2020-04-01",day))
+            same=through(day,"session","B")
+            self.assertEqual(report(same)["matched_close"],"2020-03-30")
+
+    def test_unconfirmed_start(self):
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            base=Path(tmp).resolve()
+            release=base/"grant"
+            marker=base/"local"
+            folder=base/"results"
+            g.persist(release,dict(manifest=g.digest(g.HERE/"annual_inputs.json")))
+            def lost():
+                g.persist(marker,dict(trial=g.TRIAL))
+                raise OSError("OFFLINE")
+            with patch.object(auth,"DECISION",release), patch.object(auth,"START",marker), \
+                    patch.object(auth,"reserve",side_effect=lost), patch.object(annual,"movement") as run:
+                with self.assertRaisesRegex(OSError,"OFFLINE"):
+                    annual.execute(folder)
+                run.assert_not_called()
+            receipt=json.loads((folder/"attempt.json").read_bytes())
+            self.assertEqual((receipt["start"],receipt["commands"],receipt["status"]),(None,0,"STOP"))
+            self.assertEqual(receipt["blocked"],dict(kind="OSError",detail="OFFLINE"))
+            self.assertEqual(receipt["unconfirmed_start"],dict(local_marker=True,retry=False,
+                             unused=dict(commands=72,kelly_searches=192,markowitz_searches=96)))
+
     def test_prefix(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)/"prior"

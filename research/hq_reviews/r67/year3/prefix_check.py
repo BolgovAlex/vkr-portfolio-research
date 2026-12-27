@@ -45,24 +45,39 @@ def compare(folder, last):
         raise ValueError("PREFIX_SOURCE")
     actual = list(rows(folder))
     check = min(last,CUT)
-    # Обе старые траектории читаются после фиксации собственного журнала
-    # Если оборвался сам расчет H на границе, новое решение еще не заявлено
-    has_h = last>CUT or any(r[0]==CUT+"/decision/H" for r in actual)
-    def included(item):
-        date,kind,_ = item[0].split("/")
-        return (date < check or (date == check and kind == "session")
-                or (check == CUT and has_h and item[0]==CUT+"/decision/H"))
-    given = [r for r in confirmed if included(r)]
-    observed = [r for r in actual if included(r)]
-    return summarize(given,observed,check)
+    # На неполном дне уже принятое решение или закрытие тоже нужно сверить
+    index = {key:i for i,(key,_) in enumerate(confirmed,1)}
+    required = sum(key[:10]<last or (key[:10]==last and "/session/" in key)
+                   for key in index)
+    with (folder/"journal.jsonl").open(encoding="utf-8") as lines:
+        for line in lines:
+            entry = json.loads(line)
+            day, kind = entry["date"], entry["kind"]
+            if day > CUT:
+                required = len(confirmed)
+                break
+            if kind == "decision_packet":
+                required = max(required,index.get(day+"/decision/"+entry["model"],0))
+            elif kind == "decision_ticket":
+                required = max(required,index.get(day+"/decision/"+entry["model"],len(confirmed)+1)-1)
+            elif kind == "stop":
+                for model in entry["partial_accounts"]:
+                    required = max(required,index.get(day+"/session/"+model,0))
+    given = confirmed[:max(required,len(actual))]
+    return summarize(given,actual,check)
 
 
 def summarize(given, observed, check):
     from itertools import zip_longest
+    matched_close = "2019-12-31"
     for i,(left,right) in enumerate(zip_longest(given,observed),1):
         if left!=right:
-            return dict(status="STOP",last=check,index=i,expected=left,actual=right)
-    return dict(status="OK",last=check, decisions=sum("/decision/" in r[0] for r in given),
+            return dict(status="STOP",last=check,matched_close=matched_close,index=i,
+                        first_mismatch=min(r[0][:10] for r in (left,right) if r),
+                        expected=left,actual=right)
+        if left[0].endswith("/session/M") and left[0][:10]<=check:
+            matched_close=left[0][:10]
+    return dict(status="OK",last=check,matched_close=matched_close,decisions=sum("/decision/" in r[0] for r in given),
                 sessions=sum("/session/" in r[0] for r in given),
                 sha256=sha256(json.dumps(given,separators=(",",":")).encode()).hexdigest())
 

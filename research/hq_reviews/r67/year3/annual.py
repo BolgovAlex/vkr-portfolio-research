@@ -303,14 +303,18 @@ def execute(root):
     require(grant.get("manifest")==g.digest(g.HERE/"annual_inputs.json"),"INPUT_RECEIPT")
     ledger = p.role("sol_2")
     root.mkdir()
-    attempt = auth.Attempt()
-    report = dict(trial=g.TRIAL,start=attempt.start,status="STOP",annual_risk="UNKNOWN")
+    report = dict(trial=g.TRIAL,start=None,status="STOP",annual_risk="UNKNOWN")
     try:
+        attempt = auth.Attempt()
+        report["start"] = attempt.start
         for path in ("nominal","zero"):
             movement(root,path,attempt,ledger)
         final_measures(root,ledger)
         report["status"] = "OK"
     except Exception as error:
+        if report["start"] is None:
+            report["unconfirmed_start"] = dict(local_marker=auth.START.is_file(),retry=False,
+                                               unused=dict(commands=72,kelly_searches=192,markowitz_searches=96))
         report["blocked"] = {"kind":type(error).__name__,"detail":str(error)[:640]}
         raise
     finally:
