@@ -127,7 +127,7 @@ def test_exit(case, today, request, prices, probes):
     decision = next_decision(failures)
     need(account["date"] == "2019-02-28" and decision["status"] == "STOP", old, "next signal")
     issue, = decision["issues"]
-    probes.append((today["year"], today["model"], today["signal"], today["date"],
+    probes.append((today["year"], today["model"], account["date"], account["date"],
                    "next_decision", old, decision["status"], issue["key"], issue["reason"],
                    account["date"], "next_decision_only"))
     return (today["year"], today["model"], today["signal"], today["date"], old, 950, 949,
