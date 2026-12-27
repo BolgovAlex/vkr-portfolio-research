@@ -1,0 +1,4019 @@
+{
+  "mid_day": {
+    "journal": [
+      {
+        "date": "2032-02-02",
+        "kind": "decision_ticket",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "H",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 1
+        },
+        "slot": 1,
+        "stage": {
+          "date": "2032-02-02",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "0",
+              "mark_usd": "100",
+              "model": "H",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "H",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "100",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "state": {
+            "model": "H",
+            "nav_usd": "100000",
+            "rights_usd": "0",
+            "settled_usd": "100000",
+            "signal": "2032-02-02",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "mid_day/1-H-2032-02-02",
+          "date": "2032-02-02",
+          "decision_sha256": "16d409191f24740002153eb5e3bff5736498ede6c642843d0523c3ebfb434cd1",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "117e01a7046280c3f78d49c7cf68a985a9c3b036fbde3b1f8c916ef7e8c1b4f1"
+          },
+          "manifest_sha256": "494bf8229e44dc6fcb31c3b31765501eef62723419d3a64b47eadcdfbc115cab",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "117e01a7046280c3f78d49c7cf68a985a9c3b036fbde3b1f8c916ef7e8c1b4f1",
+          "schema": "R60.1",
+          "slot": 1,
+          "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_receipt",
+        "model": "H",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "mid_day/1-H-2032-02-02",
+          "date": "2032-02-02",
+          "manifest_sha256": "494bf8229e44dc6fcb31c3b31765501eef62723419d3a64b47eadcdfbc115cab",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "117e01a7046280c3f78d49c7cf68a985a9c3b036fbde3b1f8c916ef7e8c1b4f1",
+          "slot": 1,
+          "status": "OK",
+          "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+        },
+        "slot": 1,
+        "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_verified",
+        "model": "H",
+        "path": "nominal",
+        "slot": 1,
+        "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "30cab396181a28f7b85867895d8076c0e9ffa5076ee52a3db758d4e33dcce6d5"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_packet",
+        "model": "H",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "30cab396181a28f7b85867895d8076c0e9ffa5076ee52a3db758d4e33dcce6d5"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 21006300000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 1,
+        "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision",
+        "model": "H",
+        "next_session": "2032-02-03",
+        "packet": {
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 21006300000,
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        },
+        "packet_sha256": "e93f877434d4dac05f686e7e8ab3e1e4c16fa50f5a64d800221ee2c4122765ba",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "H",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 1
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "30cab396181a28f7b85867895d8076c0e9ffa5076ee52a3db758d4e33dcce6d5"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 21006300000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 1
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_ticket",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "B",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 2
+        },
+        "slot": 2,
+        "stage": {
+          "date": "2032-02-02",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "0",
+              "mark_usd": "100",
+              "model": "B",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "B",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "100",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "state": {
+            "model": "B",
+            "nav_usd": "100000",
+            "rights_usd": "0",
+            "settled_usd": "100000",
+            "signal": "2032-02-02",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "mid_day/2-B-2032-02-02",
+          "date": "2032-02-02",
+          "decision_sha256": "8de04d342d483d5d6d242e5ac71e99296957d4bd30ae645e8f321e6859c586ea",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "9a2bd686fe2df554413ba168f6ee952f3e0e094d56a8601c80ee9a0e3ed68b9f"
+          },
+          "manifest_sha256": "93bcb02ce830af9ad54392bfa286e2ebce3dffff2770428711cf37c9992c6ce0",
+          "model": "B",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "9a2bd686fe2df554413ba168f6ee952f3e0e094d56a8601c80ee9a0e3ed68b9f",
+          "schema": "R60.1",
+          "slot": 2,
+          "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_receipt",
+        "model": "B",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "mid_day/2-B-2032-02-02",
+          "date": "2032-02-02",
+          "manifest_sha256": "93bcb02ce830af9ad54392bfa286e2ebce3dffff2770428711cf37c9992c6ce0",
+          "model": "B",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "9a2bd686fe2df554413ba168f6ee952f3e0e094d56a8601c80ee9a0e3ed68b9f",
+          "slot": 2,
+          "status": "OK",
+          "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+        },
+        "slot": 2,
+        "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_verified",
+        "model": "B",
+        "path": "nominal",
+        "slot": 2,
+        "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "6bbf403426e615d8466a2e473efae392fb6a22e2ea533280068fbff883e56d38"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_packet",
+        "model": "B",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "6bbf403426e615d8466a2e473efae392fb6a22e2ea533280068fbff883e56d38"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 10503150000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 2,
+        "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision",
+        "model": "B",
+        "next_session": "2032-02-03",
+        "packet": {
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 10503150000,
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        },
+        "packet_sha256": "52e7558b16fea508d3ae2ec1c179f65ead68ff9329080c7533ee47a113b694be",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "B",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 2
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "6bbf403426e615d8466a2e473efae392fb6a22e2ea533280068fbff883e56d38"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 10503150000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 2
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_ticket",
+        "model": "M",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "M",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "M",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 3
+        },
+        "slot": 3,
+        "stage": {
+          "date": "2032-02-02",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "0",
+              "mark_usd": "100",
+              "model": "M",
+              "security_id": "SYN.C",
+              "signal": "2032-02-02"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "M",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "100",
+              "security_id": "SYN.C",
+              "signal": "2032-02-02"
+            }
+          ],
+          "state": {
+            "model": "M",
+            "nav_usd": "100000",
+            "rights_usd": "0",
+            "settled_usd": "100000",
+            "signal": "2032-02-02",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "mid_day/3-M-2032-02-02",
+          "date": "2032-02-02",
+          "decision_sha256": "878fc4cf653c628524ea67c60f8799bbc9978af58e7f77dfd6c5b2e4167a0940",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "be2ff84e20701a3f37a8ef720a94f713f86c5f909a6c41249fec3e4680e7cbaf"
+          },
+          "manifest_sha256": "8107e67ca8cde933eae304919fa34692f28ff7ac486ae283266d2a1db21fa014",
+          "model": "M",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "be2ff84e20701a3f37a8ef720a94f713f86c5f909a6c41249fec3e4680e7cbaf",
+          "schema": "R60.1",
+          "slot": 3,
+          "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_receipt",
+        "model": "M",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "mid_day/3-M-2032-02-02",
+          "date": "2032-02-02",
+          "manifest_sha256": "8107e67ca8cde933eae304919fa34692f28ff7ac486ae283266d2a1db21fa014",
+          "model": "M",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "be2ff84e20701a3f37a8ef720a94f713f86c5f909a6c41249fec3e4680e7cbaf",
+          "slot": 3,
+          "status": "OK",
+          "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+        },
+        "slot": 3,
+        "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_verified",
+        "model": "M",
+        "path": "nominal",
+        "slot": 3,
+        "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "9ab0ef34674b6171538c73e344d4229b31c768a6214f542a22464924d9f9a528"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_packet",
+        "model": "M",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "9ab0ef34674b6171538c73e344d4229b31c768a6214f542a22464924d9f9a528"
+          },
+          "marks_cents": {
+            "SYN.C": 10000
+          },
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 12603780000,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 3,
+        "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision",
+        "model": "M",
+        "next_session": "2032-02-03",
+        "packet": {
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 12603780000,
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        },
+        "packet_sha256": "3b6b320b704194b20f71aaec83ab236fc152e47731aeac9be50556fd3c12b827",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "M",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "M",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 3
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "9ab0ef34674b6171538c73e344d4229b31c768a6214f542a22464924d9f9a528"
+          },
+          "marks_cents": {
+            "SYN.C": 10000
+          },
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 12603780000,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 3
+      },
+      {
+        "date": "2032-02-03",
+        "kind": "session",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "H",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-03",
+          "model": "H",
+          "op": "session",
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 1
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 79994000000,
+              "date": "2032-02-03",
+              "marks_cents": {
+                "SYN.A": 10000
+              },
+              "model": "H",
+              "nav_micro": 99994000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 200
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 6000000,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 0,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 20000000000,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [
+              {
+                "change": 200,
+                "fee_micro": 6000000,
+                "filled": 200,
+                "price_cents": 10000,
+                "release": null,
+                "required_exit": false,
+                "security_id": "SYN.A"
+              }
+            ],
+            "prices_cents": {
+              "SYN.A": 10000
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 1
+      },
+      {
+        "date": "2032-02-03",
+        "kind": "session",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "B",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-03",
+          "model": "B",
+          "op": "session",
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 2
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 89997000000,
+              "date": "2032-02-03",
+              "marks_cents": {
+                "SYN.A": 10000
+              },
+              "model": "B",
+              "nav_micro": 99997000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 100
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 3000000,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 0,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 10000000000,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [
+              {
+                "change": 100,
+                "fee_micro": 3000000,
+                "filled": 100,
+                "price_cents": 10000,
+                "release": null,
+                "required_exit": false,
+                "security_id": "SYN.A"
+              }
+            ],
+            "prices_cents": {
+              "SYN.A": 10000
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 2
+      },
+      {
+        "date": "2032-02-03",
+        "kind": "session",
+        "model": "M",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "M",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-03",
+          "model": "M",
+          "op": "session",
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 3
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 88116436000,
+              "date": "2032-02-03",
+              "marks_cents": {
+                "SYN.C": 9900
+              },
+              "model": "M",
+              "nav_micro": 99996436000,
+              "rights": [],
+              "stock": {
+                "SYN.C": 120
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 3564000,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.C"
+            ],
+            "paid_micro": 0,
+            "price_micro": 0,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 11880000000,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [
+              {
+                "change": 120,
+                "fee_micro": 3564000,
+                "filled": 120,
+                "price_cents": 9900,
+                "release": null,
+                "required_exit": false,
+                "security_id": "SYN.C"
+              }
+            ],
+            "prices_cents": {
+              "SYN.C": 9900
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 3
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "session",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-03",
+            "marks_cents": {
+              "SYN.A": 10000
+            },
+            "model": "H",
+            "nav_micro": 99994000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 200
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "H",
+          "op": "session",
+          "orders": [],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 1
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 79994000000,
+              "date": "2032-02-04",
+              "marks_cents": {
+                "SYN.A": 12500
+              },
+              "model": "H",
+              "nav_micro": 104994000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 200
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 0,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 5000000000,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 0,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [],
+            "prices_cents": {
+              "SYN.A": 12500
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 1
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "session",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 89997000000,
+            "date": "2032-02-03",
+            "marks_cents": {
+              "SYN.A": 10000
+            },
+            "model": "B",
+            "nav_micro": 99997000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 100
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "B",
+          "op": "session",
+          "orders": [],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 2
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 89997000000,
+              "date": "2032-02-04",
+              "marks_cents": {
+                "SYN.A": 12500
+              },
+              "model": "B",
+              "nav_micro": 102497000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 100
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 0,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 2500000000,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 0,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [],
+            "prices_cents": {
+              "SYN.A": 12500
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 2
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "session",
+        "model": "M",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 88116436000,
+            "date": "2032-02-03",
+            "marks_cents": {
+              "SYN.C": 9900
+            },
+            "model": "M",
+            "nav_micro": 99996436000,
+            "rights": [],
+            "stock": {
+              "SYN.C": 120
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "M",
+          "op": "session",
+          "orders": [],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 3
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 88116436000,
+              "date": "2032-02-04",
+              "marks_cents": {
+                "SYN.C": 10100
+              },
+              "model": "M",
+              "nav_micro": 100236436000,
+              "rights": [],
+              "stock": {
+                "SYN.C": 120
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 0,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.C"
+            ],
+            "paid_micro": 0,
+            "price_micro": 240000000,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 0,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [],
+            "prices_cents": {
+              "SYN.C": 10100
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 3
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_ticket",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "H",
+            "nav_micro": 104994000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 200
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 4
+        },
+        "slot": 4,
+        "stage": {
+          "date": "2032-02-04",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "200",
+              "mark_usd": "125",
+              "model": "H",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "H",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "125",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "state": {
+            "model": "H",
+            "nav_usd": "104994",
+            "rights_usd": "0",
+            "settled_usd": "79994",
+            "signal": "2032-02-04",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "mid_day/4-H-2032-02-04",
+          "date": "2032-02-04",
+          "decision_sha256": "23aa0e089a771741145db4a3680d97823bbf9ae04e2d1232b5e92f889d8adc89",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "f1a14f1c33be0eed27924536c5af6855d150b5a0c3193ff87da583e185c6d29a"
+          },
+          "manifest_sha256": "060b0f970043fa8d0114f5fe7bb4b37a8cf282827e99e0ed2db1e3230e268de9",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "f1a14f1c33be0eed27924536c5af6855d150b5a0c3193ff87da583e185c6d29a",
+          "schema": "R60.1",
+          "slot": 4,
+          "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_receipt",
+        "model": "H",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "mid_day/4-H-2032-02-04",
+          "date": "2032-02-04",
+          "manifest_sha256": "060b0f970043fa8d0114f5fe7bb4b37a8cf282827e99e0ed2db1e3230e268de9",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "f1a14f1c33be0eed27924536c5af6855d150b5a0c3193ff87da583e185c6d29a",
+          "slot": 4,
+          "status": "OK",
+          "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+        },
+        "slot": 4,
+        "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_verified",
+        "model": "H",
+        "path": "nominal",
+        "slot": 4,
+        "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "8b66bf8c603084aa0d8c6e053d3b8e483ae5c6bd40f5cf275b07e134424ae176"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_packet",
+        "model": "H",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "8b66bf8c603084aa0d8c6e053d3b8e483ae5c6bd40f5cf275b07e134424ae176"
+          },
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "orders": [
+            {
+              "change": -66,
+              "held": 200,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 4,
+        "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision",
+        "model": "H",
+        "next_session": "2032-02-05",
+        "packet": {
+          "orders": [
+            {
+              "change": -66,
+              "held": 200,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        },
+        "packet_sha256": "f473332064570e50f774c7fe917899ed3c099800ee726496a46f9d2ad6c28c3c",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "H",
+            "nav_micro": 104994000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 200
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 4
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "8b66bf8c603084aa0d8c6e053d3b8e483ae5c6bd40f5cf275b07e134424ae176"
+          },
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "orders": [
+            {
+              "change": -66,
+              "held": 200,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 4
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_ticket",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 89997000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "B",
+            "nav_micro": 102497000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 100
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 5
+        },
+        "slot": 5,
+        "stage": {
+          "date": "2032-02-04",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "100",
+              "mark_usd": "125",
+              "model": "B",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "B",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "125",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "state": {
+            "model": "B",
+            "nav_usd": "102497",
+            "rights_usd": "0",
+            "settled_usd": "89997",
+            "signal": "2032-02-04",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "mid_day/5-B-2032-02-04",
+          "date": "2032-02-04",
+          "decision_sha256": "87488115d876062ccc126902653a0f65feafb15f8b74849ef44aef63ac1465ae",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "fdb5ebbd5066a342474553b2b6c09bec00cdd4676707f4a0a7f341c29728f685"
+          },
+          "manifest_sha256": "456d9dcde20ba7cd960a491c28297ed52e03f47b03e748a6e269b4f7fc0fd4dd",
+          "model": "B",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "fdb5ebbd5066a342474553b2b6c09bec00cdd4676707f4a0a7f341c29728f685",
+          "schema": "R60.1",
+          "slot": 5,
+          "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6"
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_receipt",
+        "model": "B",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "mid_day/5-B-2032-02-04",
+          "date": "2032-02-04",
+          "manifest_sha256": "456d9dcde20ba7cd960a491c28297ed52e03f47b03e748a6e269b4f7fc0fd4dd",
+          "model": "B",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "fdb5ebbd5066a342474553b2b6c09bec00cdd4676707f4a0a7f341c29728f685",
+          "slot": 5,
+          "status": "OK",
+          "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6"
+        },
+        "slot": 5,
+        "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_verified",
+        "model": "B",
+        "path": "nominal",
+        "slot": 5,
+        "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "88f85ec7ee220df40ab8da44c85dff804ae196e5a38c5de05c8776c4cbfae7ce"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 81
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_packet",
+        "model": "B",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "88f85ec7ee220df40ab8da44c85dff804ae196e5a38c5de05c8776c4cbfae7ce"
+          },
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "orders": [
+            {
+              "change": -19,
+              "held": 100,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 81
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 5,
+        "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision",
+        "model": "B",
+        "next_session": "2032-02-05",
+        "packet": {
+          "orders": [
+            {
+              "change": -19,
+              "held": 100,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 81
+            }
+          }
+        },
+        "packet_sha256": "9f6cb6110704762cf09b38ee3c9785cc051265fcd42ea65bbe2396b24c7716ea",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 89997000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "B",
+            "nav_micro": 102497000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 100
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 5
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "88f85ec7ee220df40ab8da44c85dff804ae196e5a38c5de05c8776c4cbfae7ce"
+          },
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "orders": [
+            {
+              "change": -19,
+              "held": 100,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 81
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 5
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_ticket",
+        "model": "M",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 88116436000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.C": 10100
+            },
+            "model": "M",
+            "nav_micro": 100236436000,
+            "rights": [],
+            "stock": {
+              "SYN.C": 120
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "M",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 6
+        },
+        "slot": 6,
+        "stage": {
+          "date": "2032-02-04",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "120",
+              "mark_usd": "101",
+              "model": "M",
+              "security_id": "SYN.C",
+              "signal": "2032-02-04"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "M",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "101",
+              "security_id": "SYN.C",
+              "signal": "2032-02-04"
+            }
+          ],
+          "state": {
+            "model": "M",
+            "nav_usd": "25059109/250",
+            "rights_usd": "0",
+            "settled_usd": "22029109/250",
+            "signal": "2032-02-04",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "mid_day/6-M-2032-02-04",
+          "date": "2032-02-04",
+          "decision_sha256": "4bee5866adc8ef6f29d09cb4216ac55fa41bf6f328a2d58ee64a0bc6471000fa",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "c57b8bef610b4797658243d614bc07562a081d7f826cb325a5f23d066d866284"
+          },
+          "manifest_sha256": "6ab66cbd3136b9bc8dc2cd709ecb5a6febd36d4cfdecbb94640b93b39b021194",
+          "model": "M",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "c57b8bef610b4797658243d614bc07562a081d7f826cb325a5f23d066d866284",
+          "schema": "R60.1",
+          "slot": 6,
+          "task_id": "9a115ecde4d4e8e3d2dc16ef64588df0f56d8af3d92a1c451310faf41c8a539c"
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_receipt",
+        "model": "M",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "mid_day/6-M-2032-02-04",
+          "date": "2032-02-04",
+          "manifest_sha256": "6ab66cbd3136b9bc8dc2cd709ecb5a6febd36d4cfdecbb94640b93b39b021194",
+          "model": "M",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "c57b8bef610b4797658243d614bc07562a081d7f826cb325a5f23d066d866284",
+          "slot": 6,
+          "status": "OK",
+          "task_id": "9a115ecde4d4e8e3d2dc16ef64588df0f56d8af3d92a1c451310faf41c8a539c"
+        },
+        "slot": 6,
+        "task_id": "9a115ecde4d4e8e3d2dc16ef64588df0f56d8af3d92a1c451310faf41c8a539c"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_verified",
+        "model": "M",
+        "path": "nominal",
+        "slot": 6,
+        "task_id": "9a115ecde4d4e8e3d2dc16ef64588df0f56d8af3d92a1c451310faf41c8a539c",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "c60cc020b825f4c1c616dd05b2165432ac75a01b643f94745c6429d5131c6d49"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 119
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_packet",
+        "model": "M",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "c60cc020b825f4c1c616dd05b2165432ac75a01b643f94745c6429d5131c6d49"
+          },
+          "marks_cents": {
+            "SYN.C": 10100
+          },
+          "orders": [
+            {
+              "change": -1,
+              "held": 120,
+              "limit_cents": 9595,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 119
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 6,
+        "task_id": "9a115ecde4d4e8e3d2dc16ef64588df0f56d8af3d92a1c451310faf41c8a539c"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision",
+        "model": "M",
+        "next_session": "2032-02-05",
+        "packet": {
+          "orders": [
+            {
+              "change": -1,
+              "held": 120,
+              "limit_cents": 9595,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 0,
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 119
+            }
+          }
+        },
+        "packet_sha256": "013733e833eb4e1212ee2c11bf14d2e3fcd9e6230976485849108391232bfbc8",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 88116436000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.C": 10100
+            },
+            "model": "M",
+            "nav_micro": 100236436000,
+            "rights": [],
+            "stock": {
+              "SYN.C": 120
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "M",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 6
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "c60cc020b825f4c1c616dd05b2165432ac75a01b643f94745c6429d5131c6d49"
+          },
+          "marks_cents": {
+            "SYN.C": 10100
+          },
+          "orders": [
+            {
+              "change": -1,
+              "held": 120,
+              "limit_cents": 9595,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 119
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 6
+      },
+      {
+        "date": "2032-02-05",
+        "kind": "session",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "H",
+            "nav_micro": 104994000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 200
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-05",
+          "model": "H",
+          "op": "session",
+          "orders": [
+            {
+              "change": -66,
+              "held": 200,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-04",
+          "slot": 4
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 79994000000,
+              "date": "2032-02-05",
+              "marks_cents": {
+                "SYN.A": 12400
+              },
+              "model": "H",
+              "nav_micro": 104791544800,
+              "rights": [],
+              "stock": {
+                "SYN.A": 134
+              },
+              "unsettled": [
+                {
+                  "amount_micro": 8181544800,
+                  "origin": "2032-02-05",
+                  "release": "2032-02-10",
+                  "security_id": "SYN.A"
+                }
+              ]
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 2455200,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": -200000000,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 8184000000,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [
+              {
+                "change": -66,
+                "fee_micro": 2455200,
+                "filled": -66,
+                "price_cents": 12400,
+                "release": "2032-02-10",
+                "required_exit": false,
+                "security_id": "SYN.A"
+              }
+            ],
+            "prices_cents": {
+              "SYN.A": 12400
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 4
+      },
+      {
+        "date": "2032-02-05",
+        "issues": [
+          {
+            "key": "nominal/B/2032-02-05/market/SYN.A",
+            "reason": "Синтетическая цена отсутствует"
+          }
+        ],
+        "kind": "stop",
+        "last_common": "2032-02-04",
+        "model": "B",
+        "partial_accounts": {
+          "H": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-05",
+            "marks_cents": {
+              "SYN.A": 12400
+            },
+            "model": "H",
+            "nav_micro": 104791544800,
+            "rights": [],
+            "stock": {
+              "SYN.A": 134
+            },
+            "unsettled": [
+              {
+                "amount_micro": 8181544800,
+                "origin": "2032-02-05",
+                "release": "2032-02-10",
+                "security_id": "SYN.A"
+              }
+            ]
+          }
+        },
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 89997000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "B",
+            "nav_micro": 102497000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 100
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-05",
+          "model": "B",
+          "op": "session",
+          "orders": [
+            {
+              "change": -19,
+              "held": 100,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-04",
+          "slot": 5
+        },
+        "response": {
+          "issues": [
+            {
+              "key": "nominal/B/2032-02-05/market/SYN.A",
+              "reason": "Синтетическая цена отсутствует"
+            }
+          ],
+          "status": "UNKNOWN"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 5,
+        "status": "UNKNOWN"
+      }
+    ],
+    "result": {
+      "accounts": {
+        "B": {
+          "cash_micro": 89997000000,
+          "date": "2032-02-04",
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "model": "B",
+          "nav_micro": 102497000000,
+          "rights": [],
+          "stock": {
+            "SYN.A": 100
+          },
+          "unsettled": []
+        },
+        "H": {
+          "cash_micro": 79994000000,
+          "date": "2032-02-04",
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "model": "H",
+          "nav_micro": 104994000000,
+          "rights": [],
+          "stock": {
+            "SYN.A": 200
+          },
+          "unsettled": []
+        },
+        "M": {
+          "cash_micro": 88116436000,
+          "date": "2032-02-04",
+          "marks_cents": {
+            "SYN.C": 10100
+          },
+          "model": "M",
+          "nav_micro": 100236436000,
+          "rights": [],
+          "stock": {
+            "SYN.C": 120
+          },
+          "unsettled": []
+        }
+      },
+      "first_signal": "2032-02-02",
+      "issues": [
+        {
+          "key": "nominal/B/2032-02-05/market/SYN.A",
+          "reason": "Синтетическая цена отсутствует"
+        }
+      ],
+      "last_common": "2032-02-04",
+      "partial_accounts": {
+        "H": {
+          "cash_micro": 79994000000,
+          "date": "2032-02-05",
+          "marks_cents": {
+            "SYN.A": 12400
+          },
+          "model": "H",
+          "nav_micro": 104791544800,
+          "rights": [],
+          "stock": {
+            "SYN.A": 134
+          },
+          "unsettled": [
+            {
+              "amount_micro": 8181544800,
+              "origin": "2032-02-05",
+              "release": "2032-02-10",
+              "security_id": "SYN.A"
+            }
+          ]
+        }
+      },
+      "scope": "SYNTHETIC_ONLY",
+      "status": "UNKNOWN"
+    },
+    "session_calls": [
+      [
+        "H",
+        "2032-02-03"
+      ],
+      [
+        "B",
+        "2032-02-03"
+      ],
+      [
+        "M",
+        "2032-02-03"
+      ],
+      [
+        "H",
+        "2032-02-04"
+      ],
+      [
+        "B",
+        "2032-02-04"
+      ],
+      [
+        "M",
+        "2032-02-04"
+      ],
+      [
+        "H",
+        "2032-02-05"
+      ],
+      [
+        "B",
+        "2032-02-05"
+      ]
+    ]
+  },
+  "second_decision_stop": {
+    "journal": [
+      {
+        "date": "2032-02-02",
+        "kind": "decision_ticket",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "H",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 1
+        },
+        "slot": 1,
+        "stage": {
+          "date": "2032-02-02",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "0",
+              "mark_usd": "100",
+              "model": "H",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "H",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "100",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "state": {
+            "model": "H",
+            "nav_usd": "100000",
+            "rights_usd": "0",
+            "settled_usd": "100000",
+            "signal": "2032-02-02",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "second_decision_stop/1-H-2032-02-02",
+          "date": "2032-02-02",
+          "decision_sha256": "16d409191f24740002153eb5e3bff5736498ede6c642843d0523c3ebfb434cd1",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "117e01a7046280c3f78d49c7cf68a985a9c3b036fbde3b1f8c916ef7e8c1b4f1"
+          },
+          "manifest_sha256": "494bf8229e44dc6fcb31c3b31765501eef62723419d3a64b47eadcdfbc115cab",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "117e01a7046280c3f78d49c7cf68a985a9c3b036fbde3b1f8c916ef7e8c1b4f1",
+          "schema": "R60.1",
+          "slot": 1,
+          "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_receipt",
+        "model": "H",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "second_decision_stop/1-H-2032-02-02",
+          "date": "2032-02-02",
+          "manifest_sha256": "494bf8229e44dc6fcb31c3b31765501eef62723419d3a64b47eadcdfbc115cab",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "117e01a7046280c3f78d49c7cf68a985a9c3b036fbde3b1f8c916ef7e8c1b4f1",
+          "slot": 1,
+          "status": "OK",
+          "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+        },
+        "slot": 1,
+        "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_verified",
+        "model": "H",
+        "path": "nominal",
+        "slot": 1,
+        "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "30cab396181a28f7b85867895d8076c0e9ffa5076ee52a3db758d4e33dcce6d5"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_packet",
+        "model": "H",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "30cab396181a28f7b85867895d8076c0e9ffa5076ee52a3db758d4e33dcce6d5"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 21006300000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 1,
+        "task_id": "f13b79c5825bf7f3673bcc1823dbf812f23e30d14da3d2bd7521aab40ee80e64"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision",
+        "model": "H",
+        "next_session": "2032-02-03",
+        "packet": {
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 21006300000,
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        },
+        "packet_sha256": "e93f877434d4dac05f686e7e8ab3e1e4c16fa50f5a64d800221ee2c4122765ba",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "H",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 1
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "30cab396181a28f7b85867895d8076c0e9ffa5076ee52a3db758d4e33dcce6d5"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 21006300000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 200
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 1
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_ticket",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "B",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 2
+        },
+        "slot": 2,
+        "stage": {
+          "date": "2032-02-02",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "0",
+              "mark_usd": "100",
+              "model": "B",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "B",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "100",
+              "security_id": "SYN.A",
+              "signal": "2032-02-02"
+            }
+          ],
+          "state": {
+            "model": "B",
+            "nav_usd": "100000",
+            "rights_usd": "0",
+            "settled_usd": "100000",
+            "signal": "2032-02-02",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "second_decision_stop/2-B-2032-02-02",
+          "date": "2032-02-02",
+          "decision_sha256": "8de04d342d483d5d6d242e5ac71e99296957d4bd30ae645e8f321e6859c586ea",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "9a2bd686fe2df554413ba168f6ee952f3e0e094d56a8601c80ee9a0e3ed68b9f"
+          },
+          "manifest_sha256": "93bcb02ce830af9ad54392bfa286e2ebce3dffff2770428711cf37c9992c6ce0",
+          "model": "B",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "9a2bd686fe2df554413ba168f6ee952f3e0e094d56a8601c80ee9a0e3ed68b9f",
+          "schema": "R60.1",
+          "slot": 2,
+          "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_receipt",
+        "model": "B",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "second_decision_stop/2-B-2032-02-02",
+          "date": "2032-02-02",
+          "manifest_sha256": "93bcb02ce830af9ad54392bfa286e2ebce3dffff2770428711cf37c9992c6ce0",
+          "model": "B",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "9a2bd686fe2df554413ba168f6ee952f3e0e094d56a8601c80ee9a0e3ed68b9f",
+          "slot": 2,
+          "status": "OK",
+          "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+        },
+        "slot": 2,
+        "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_verified",
+        "model": "B",
+        "path": "nominal",
+        "slot": 2,
+        "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "6bbf403426e615d8466a2e473efae392fb6a22e2ea533280068fbff883e56d38"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_packet",
+        "model": "B",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "6bbf403426e615d8466a2e473efae392fb6a22e2ea533280068fbff883e56d38"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 10503150000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 2,
+        "task_id": "af8671b1bcbf5a8e1d2129a0b20aa9275fde0ac2cd4f292ac79f207782bb3ed2"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision",
+        "model": "B",
+        "next_session": "2032-02-03",
+        "packet": {
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 10503150000,
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        },
+        "packet_sha256": "52e7558b16fea508d3ae2ec1c179f65ead68ff9329080c7533ee47a113b694be",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "B",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 2
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "6bbf403426e615d8466a2e473efae392fb6a22e2ea533280068fbff883e56d38"
+          },
+          "marks_cents": {
+            "SYN.A": 10000
+          },
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 10503150000,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 100
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 2
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_ticket",
+        "model": "M",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "M",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "M",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 3
+        },
+        "slot": 3,
+        "stage": {
+          "date": "2032-02-02",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "0",
+              "mark_usd": "100",
+              "model": "M",
+              "security_id": "SYN.C",
+              "signal": "2032-02-02"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "M",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "100",
+              "security_id": "SYN.C",
+              "signal": "2032-02-02"
+            }
+          ],
+          "state": {
+            "model": "M",
+            "nav_usd": "100000",
+            "rights_usd": "0",
+            "settled_usd": "100000",
+            "signal": "2032-02-02",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "second_decision_stop/3-M-2032-02-02",
+          "date": "2032-02-02",
+          "decision_sha256": "878fc4cf653c628524ea67c60f8799bbc9978af58e7f77dfd6c5b2e4167a0940",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "be2ff84e20701a3f37a8ef720a94f713f86c5f909a6c41249fec3e4680e7cbaf"
+          },
+          "manifest_sha256": "8107e67ca8cde933eae304919fa34692f28ff7ac486ae283266d2a1db21fa014",
+          "model": "M",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "be2ff84e20701a3f37a8ef720a94f713f86c5f909a6c41249fec3e4680e7cbaf",
+          "schema": "R60.1",
+          "slot": 3,
+          "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_receipt",
+        "model": "M",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "second_decision_stop/3-M-2032-02-02",
+          "date": "2032-02-02",
+          "manifest_sha256": "8107e67ca8cde933eae304919fa34692f28ff7ac486ae283266d2a1db21fa014",
+          "model": "M",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "be2ff84e20701a3f37a8ef720a94f713f86c5f909a6c41249fec3e4680e7cbaf",
+          "slot": 3,
+          "status": "OK",
+          "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+        },
+        "slot": 3,
+        "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_verified",
+        "model": "M",
+        "path": "nominal",
+        "slot": 3,
+        "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "9ab0ef34674b6171538c73e344d4229b31c768a6214f542a22464924d9f9a528"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision_packet",
+        "model": "M",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "9ab0ef34674b6171538c73e344d4229b31c768a6214f542a22464924d9f9a528"
+          },
+          "marks_cents": {
+            "SYN.C": 10000
+          },
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 12603780000,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 3,
+        "task_id": "91ad77c5bc63c877b55809dd63acae0c96147d663b4c06e63ce3bb376c35b784"
+      },
+      {
+        "date": "2032-02-02",
+        "kind": "decision",
+        "model": "M",
+        "next_session": "2032-02-03",
+        "packet": {
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 12603780000,
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        },
+        "packet_sha256": "3b6b320b704194b20f71aaec83ab236fc152e47731aeac9be50556fd3c12b827",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "M",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-02",
+          "model": "M",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 3
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "9ab0ef34674b6171538c73e344d4229b31c768a6214f542a22464924d9f9a528"
+          },
+          "marks_cents": {
+            "SYN.C": 10000
+          },
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "reserve_micro": 12603780000,
+          "status": "OK",
+          "targets": {
+            "SYN.C": {
+              "rule": "CELL",
+              "shares": 120
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 3
+      },
+      {
+        "date": "2032-02-03",
+        "kind": "session",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "H",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-03",
+          "model": "H",
+          "op": "session",
+          "orders": [
+            {
+              "change": 200,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 1
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 79994000000,
+              "date": "2032-02-03",
+              "marks_cents": {
+                "SYN.A": 10000
+              },
+              "model": "H",
+              "nav_micro": 99994000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 200
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 6000000,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 0,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 20000000000,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [
+              {
+                "change": 200,
+                "fee_micro": 6000000,
+                "filled": 200,
+                "price_cents": 10000,
+                "release": null,
+                "required_exit": false,
+                "security_id": "SYN.A"
+              }
+            ],
+            "prices_cents": {
+              "SYN.A": 10000
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 1
+      },
+      {
+        "date": "2032-02-03",
+        "kind": "session",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "B",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-03",
+          "model": "B",
+          "op": "session",
+          "orders": [
+            {
+              "change": 100,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 2
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 89997000000,
+              "date": "2032-02-03",
+              "marks_cents": {
+                "SYN.A": 10000
+              },
+              "model": "B",
+              "nav_micro": 99997000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 100
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 3000000,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 0,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 10000000000,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [
+              {
+                "change": 100,
+                "fee_micro": 3000000,
+                "filled": 100,
+                "price_cents": 10000,
+                "release": null,
+                "required_exit": false,
+                "security_id": "SYN.A"
+              }
+            ],
+            "prices_cents": {
+              "SYN.A": 10000
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 2
+      },
+      {
+        "date": "2032-02-03",
+        "kind": "session",
+        "model": "M",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 100000000000,
+            "date": "2032-02-02",
+            "marks_cents": {},
+            "model": "M",
+            "nav_micro": 100000000000,
+            "rights": [],
+            "stock": {},
+            "unsettled": []
+          },
+          "date": "2032-02-03",
+          "model": "M",
+          "op": "session",
+          "orders": [
+            {
+              "change": 120,
+              "held": 0,
+              "limit_cents": 10500,
+              "required_exit": false,
+              "security_id": "SYN.C"
+            }
+          ],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 3
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 88116436000,
+              "date": "2032-02-03",
+              "marks_cents": {
+                "SYN.C": 9900
+              },
+              "model": "M",
+              "nav_micro": 99996436000,
+              "rights": [],
+              "stock": {
+                "SYN.C": 120
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 3564000,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.C"
+            ],
+            "paid_micro": 0,
+            "price_micro": 0,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 11880000000,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [
+              {
+                "change": 120,
+                "fee_micro": 3564000,
+                "filled": 120,
+                "price_cents": 9900,
+                "release": null,
+                "required_exit": false,
+                "security_id": "SYN.C"
+              }
+            ],
+            "prices_cents": {
+              "SYN.C": 9900
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 3
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "session",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-03",
+            "marks_cents": {
+              "SYN.A": 10000
+            },
+            "model": "H",
+            "nav_micro": 99994000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 200
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "H",
+          "op": "session",
+          "orders": [],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 1
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 79994000000,
+              "date": "2032-02-04",
+              "marks_cents": {
+                "SYN.A": 12500
+              },
+              "model": "H",
+              "nav_micro": 104994000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 200
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 0,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 5000000000,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 0,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [],
+            "prices_cents": {
+              "SYN.A": 12500
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 1
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "session",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 89997000000,
+            "date": "2032-02-03",
+            "marks_cents": {
+              "SYN.A": 10000
+            },
+            "model": "B",
+            "nav_micro": 99997000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 100
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "B",
+          "op": "session",
+          "orders": [],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 2
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 89997000000,
+              "date": "2032-02-04",
+              "marks_cents": {
+                "SYN.A": 12500
+              },
+              "model": "B",
+              "nav_micro": 102497000000,
+              "rights": [],
+              "stock": {
+                "SYN.A": 100
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 0,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.A"
+            ],
+            "paid_micro": 0,
+            "price_micro": 2500000000,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 0,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [],
+            "prices_cents": {
+              "SYN.A": 12500
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 2
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "session",
+        "model": "M",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 88116436000,
+            "date": "2032-02-03",
+            "marks_cents": {
+              "SYN.C": 9900
+            },
+            "model": "M",
+            "nav_micro": 99996436000,
+            "rights": [],
+            "stock": {
+              "SYN.C": 120
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "M",
+          "op": "session",
+          "orders": [],
+          "path": "nominal",
+          "signal": "2032-02-02",
+          "slot": 3
+        },
+        "response": {
+          "advance": {
+            "account": {
+              "cash_micro": 88116436000,
+              "date": "2032-02-04",
+              "marks_cents": {
+                "SYN.C": 10100
+              },
+              "model": "M",
+              "nav_micro": 100236436000,
+              "rights": [],
+              "stock": {
+                "SYN.C": 120
+              },
+              "unsettled": []
+            },
+            "continuation": {
+              "issues": [],
+              "status": "OK"
+            },
+            "cost_micro": 0,
+            "earned_micro": 0,
+            "issues_over_10": [
+              "SYN.C"
+            ],
+            "paid_micro": 0,
+            "price_micro": 240000000,
+            "status": "OK",
+            "stock_over_80": false,
+            "turnover_micro": 0,
+            "unfilled_exits": []
+          },
+          "income": {
+            "earned": [],
+            "earned_micro": 0,
+            "paid": [],
+            "paid_micro": 0,
+            "rights": [],
+            "status": "OK"
+          },
+          "market": {
+            "fills": [],
+            "prices_cents": {
+              "SYN.C": 10100
+            },
+            "status": "OK"
+          },
+          "status": "OK"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 3
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_ticket",
+        "model": "H",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "H",
+            "nav_micro": 104994000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 200
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 4
+        },
+        "slot": 4,
+        "stage": {
+          "date": "2032-02-04",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "200",
+              "mark_usd": "125",
+              "model": "H",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "H",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "125",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "state": {
+            "model": "H",
+            "nav_usd": "104994",
+            "rights_usd": "0",
+            "settled_usd": "79994",
+            "signal": "2032-02-04",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "second_decision_stop/4-H-2032-02-04",
+          "date": "2032-02-04",
+          "decision_sha256": "23aa0e089a771741145db4a3680d97823bbf9ae04e2d1232b5e92f889d8adc89",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "f1a14f1c33be0eed27924536c5af6855d150b5a0c3193ff87da583e185c6d29a"
+          },
+          "manifest_sha256": "060b0f970043fa8d0114f5fe7bb4b37a8cf282827e99e0ed2db1e3230e268de9",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "f1a14f1c33be0eed27924536c5af6855d150b5a0c3193ff87da583e185c6d29a",
+          "schema": "R60.1",
+          "slot": 4,
+          "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_receipt",
+        "model": "H",
+        "path": "nominal",
+        "receipt": {
+          "cwd": "second_decision_stop/4-H-2032-02-04",
+          "date": "2032-02-04",
+          "manifest_sha256": "060b0f970043fa8d0114f5fe7bb4b37a8cf282827e99e0ed2db1e3230e268de9",
+          "model": "H",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "f1a14f1c33be0eed27924536c5af6855d150b5a0c3193ff87da583e185c6d29a",
+          "slot": 4,
+          "status": "OK",
+          "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+        },
+        "slot": 4,
+        "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_verified",
+        "model": "H",
+        "path": "nominal",
+        "slot": 4,
+        "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3",
+        "verification": {
+          "evidence": {
+            "synthetic_witness.json": "8b66bf8c603084aa0d8c6e053d3b8e483ae5c6bd40f5cf275b07e134424ae176"
+          },
+          "searches": 4,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_packet",
+        "model": "H",
+        "packet": {
+          "evidence": {
+            "synthetic_witness.json": "8b66bf8c603084aa0d8c6e053d3b8e483ae5c6bd40f5cf275b07e134424ae176"
+          },
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "orders": [
+            {
+              "change": -66,
+              "held": 200,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        },
+        "path": "nominal",
+        "slot": 4,
+        "task_id": "24157ece0876c78d82a27bbe06bdef877553e2951e68698066eb40e1551d8de3"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision",
+        "model": "H",
+        "next_session": "2032-02-05",
+        "packet": {
+          "orders": [
+            {
+              "change": -66,
+              "held": 200,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        },
+        "packet_sha256": "f473332064570e50f774c7fe917899ed3c099800ee726496a46f9d2ad6c28c3c",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 79994000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "H",
+            "nav_micro": 104994000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 200
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "H",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 4
+        },
+        "response": {
+          "evidence": {
+            "synthetic_witness.json": "8b66bf8c603084aa0d8c6e053d3b8e483ae5c6bd40f5cf275b07e134424ae176"
+          },
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "orders": [
+            {
+              "change": -66,
+              "held": 200,
+              "limit_cents": 11875,
+              "required_exit": false,
+              "security_id": "SYN.A"
+            }
+          ],
+          "reserve_micro": 0,
+          "status": "OK",
+          "targets": {
+            "SYN.A": {
+              "rule": "CELL",
+              "shares": 134
+            }
+          }
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 4
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_ticket",
+        "model": "B",
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 89997000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "B",
+            "nav_micro": 102497000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 100
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 5
+        },
+        "slot": 5,
+        "stage": {
+          "date": "2032-02-04",
+          "forecast": {
+            "scope": "SYNTHETIC_ONLY"
+          },
+          "holdings": [
+            {
+              "held_shares": "100",
+              "mark_usd": "125",
+              "model": "B",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "matrix_sha256": {
+            "once": "synthetic",
+            "separate": "synthetic"
+          },
+          "model": "B",
+          "op": "stage",
+          "quotes": [
+            {
+              "active": "1",
+              "mark_usd": "125",
+              "security_id": "SYN.A",
+              "signal": "2032-02-04"
+            }
+          ],
+          "state": {
+            "model": "B",
+            "nav_usd": "102497",
+            "rights_usd": "0",
+            "settled_usd": "89997",
+            "signal": "2032-02-04",
+            "unsettled_usd": "0"
+          }
+        },
+        "ticket": {
+          "argv": [
+            "-I",
+            "synthetic_command.txt"
+          ],
+          "cwd": "second_decision_stop/5-B-2032-02-04",
+          "date": "2032-02-04",
+          "decision_sha256": "87488115d876062ccc126902653a0f65feafb15f8b74849ef44aef63ac1465ae",
+          "files": {
+            "plan.json": "9f06e8e890b132616108323d89a9a1d3a1adebdc1d16ffd9a9f5031e384da518",
+            "synthetic_command.txt": "ade8cbe31e19b7080792b6c0f5732f506a3ca39640a3af08f86314bdfba62567",
+            "synthetic_request.json": "fdb5ebbd5066a342474553b2b6c09bec00cdd4676707f4a0a7f341c29728f685"
+          },
+          "manifest_sha256": "456d9dcde20ba7cd960a491c28297ed52e03f47b03e748a6e269b4f7fc0fd4dd",
+          "model": "B",
+          "path": "nominal",
+          "representations": [
+            "separate/exact",
+            "separate/binary64",
+            "once/exact",
+            "once/binary64"
+          ],
+          "request_sha256": "fdb5ebbd5066a342474553b2b6c09bec00cdd4676707f4a0a7f341c29728f685",
+          "schema": "R60.1",
+          "slot": 5,
+          "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6"
+        }
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_receipt",
+        "model": "B",
+        "path": "nominal",
+        "receipt": {
+          "issues": [
+            {
+              "key": "SYNTHETIC/receipt/budget",
+              "reason": "Синтетический отказ исполнителя"
+            }
+          ],
+          "status": "STOP"
+        },
+        "slot": 5,
+        "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6"
+      },
+      {
+        "date": "2032-02-04",
+        "kind": "decision_stop",
+        "model": "B",
+        "path": "nominal",
+        "phase": "execute",
+        "result": {
+          "issues": [
+            {
+              "key": "SYNTHETIC/receipt/budget",
+              "reason": "Синтетический отказ исполнителя"
+            }
+          ],
+          "status": "STOP"
+        },
+        "slot": 5,
+        "source": {
+          "issues": [
+            {
+              "key": "SYNTHETIC/receipt/budget",
+              "reason": "Синтетический отказ исполнителя"
+            }
+          ],
+          "status": "STOP"
+        },
+        "task_id": "4f9b8c3e2c103e21b2e21bea93e0d7e10c04ebb1c6149abd7c085e1572df46e6"
+      },
+      {
+        "date": "2032-02-04",
+        "issues": [
+          {
+            "key": "SYNTHETIC/receipt/budget",
+            "reason": "Синтетический отказ исполнителя"
+          }
+        ],
+        "kind": "stop",
+        "last_common": "2032-02-04",
+        "model": "B",
+        "partial_accounts": {},
+        "path": "nominal",
+        "request": {
+          "account": {
+            "cash_micro": 89997000000,
+            "date": "2032-02-04",
+            "marks_cents": {
+              "SYN.A": 12500
+            },
+            "model": "B",
+            "nav_micro": 102497000000,
+            "rights": [],
+            "stock": {
+              "SYN.A": 100
+            },
+            "unsettled": []
+          },
+          "date": "2032-02-04",
+          "model": "B",
+          "op": "decision",
+          "path": "nominal",
+          "slot": 5
+        },
+        "response": {
+          "issues": [
+            {
+              "key": "SYNTHETIC/receipt/budget",
+              "reason": "Синтетический отказ исполнителя"
+            }
+          ],
+          "status": "STOP"
+        },
+        "scope": "SYNTHETIC_ONLY",
+        "slot": 5,
+        "status": "STOP"
+      }
+    ],
+    "result": {
+      "accounts": {
+        "B": {
+          "cash_micro": 89997000000,
+          "date": "2032-02-04",
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "model": "B",
+          "nav_micro": 102497000000,
+          "rights": [],
+          "stock": {
+            "SYN.A": 100
+          },
+          "unsettled": []
+        },
+        "H": {
+          "cash_micro": 79994000000,
+          "date": "2032-02-04",
+          "marks_cents": {
+            "SYN.A": 12500
+          },
+          "model": "H",
+          "nav_micro": 104994000000,
+          "rights": [],
+          "stock": {
+            "SYN.A": 200
+          },
+          "unsettled": []
+        },
+        "M": {
+          "cash_micro": 88116436000,
+          "date": "2032-02-04",
+          "marks_cents": {
+            "SYN.C": 10100
+          },
+          "model": "M",
+          "nav_micro": 100236436000,
+          "rights": [],
+          "stock": {
+            "SYN.C": 120
+          },
+          "unsettled": []
+        }
+      },
+      "first_signal": "2032-02-02",
+      "issues": [
+        {
+          "key": "SYNTHETIC/receipt/budget",
+          "reason": "Синтетический отказ исполнителя"
+        }
+      ],
+      "last_common": "2032-02-04",
+      "partial_accounts": {},
+      "scope": "SYNTHETIC_ONLY",
+      "status": "STOP"
+    },
+    "session_calls": [
+      [
+        "H",
+        "2032-02-03"
+      ],
+      [
+        "B",
+        "2032-02-03"
+      ],
+      [
+        "M",
+        "2032-02-03"
+      ],
+      [
+        "H",
+        "2032-02-04"
+      ],
+      [
+        "B",
+        "2032-02-04"
+      ],
+      [
+        "M",
+        "2032-02-04"
+      ]
+    ]
+  }
+}
