@@ -8,11 +8,7 @@
 
 [Задания и приемка по циклам](research/hq_reviews/README.md)
 
-Результаты разработки зависят от того, как моделировать исполнение. Например, при обычном условном исполнении смесь прогнозов 50/50 дала наименьшее худшее отставание среди пяти стратегий - 9,22 б.п. При отказе всех продаж и двух способах оценки права Organon смесь не прошла исходный стресс-критерий. Итоговый кандидат пока не выбран
-
-[Сравнение при обычном исполнении](research/mop_dynamic_policy/joint_policy_regret_ordinary/README.md)
-
-[Стресс с отказами продаж](research/mop_dynamic_policy/organon_fraction_stress_2021/README.md)
+В [сравнении за 2019-2021 годы](research/hq_reviews/r79/README.md) каждый год начинали с нового счета. При комиссии 3 б.п. за сторону B опередила M по годовому росту только в 2020 году. Это результат прежней программы на данных разработки. [Годовой риск и перенос на соседние годы](ROADMAP.md#критический-путь) проверяем отдельно для общей реализации
 
 ## С чего начать
 
@@ -20,12 +16,12 @@
 | --- | --- |
 | Прочитать ВКР | [Рукопись](research/submission/M09_MOP_MANUSCRIPT.md), [карта расчетов по главам](research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Проверить метод | [Исследовательские вопросы](research/algorithm_hypotheses/README.md), [главное сравнение S01](research/stage_close/s01/README.md), [план опытов](research/mop_dynamic_policy/EXPERIMENT_PLAN.md) |
-| Повторить расчеты | [Настройка среды](SETUP.md), [порядок повтора](research/mop_dynamic_policy/REPRODUCE.md), [допуск данных](research/acceptance_criteria.md#research-data) |
+| Проверить расчет | [Выбор версии и настройка среды](SETUP.md), [допуск данных](research/acceptance_criteria.md#research-data), [повтор ранних опытов](research/mop_dynamic_policy/REPRODUCE.md) |
 | Подготовить показ | [Приложение М08](research/completion/m08/app/README.md), [комплекты для проверки](research/submission/README.md), [календарь выпуска](ROADMAP.md#календарь-выпуска) |
 
 ## Готовность работы
 
-Сначала завершаем [исследование США](ROADMAP.md#критический-путь). План [Московской биржи](ROADMAP.md#moex) отложен до его приемки и отдельного решения о старте
+[Исследование Московской биржи](ROADMAP.md#moex) на паузе до приемки США и отдельного решения о старте
 
 <!-- roadmap-summary:start -->
 | Компонент | Что проверено | Что осталось |
