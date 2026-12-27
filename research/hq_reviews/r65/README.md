@@ -65,3 +65,5 @@
 ~~~sh
 sh research/hq_reviews/r65/verify.sh python3.13
 ~~~
+
+[Заключение по общей проверке](review/RESULT.md)
