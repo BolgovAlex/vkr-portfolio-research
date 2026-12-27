@@ -10,6 +10,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R75](r75/HQ_REVIEW_R75.md) | Когда меньшая худшая потеря совместима с отставанием в одном из общих режимов | [Раздел главы](r76/README.md), [пары](r76/inputs/risks.csv), [права и цена](r76/inputs/handoff.csv), [приемка](r76/review/RESULT.md) |
 | [R74](r74/HQ_REVIEW_R74.md) | Когда недостающие исходы не мешают опровергнуть соблюдение лимита потерь | [Раздел главы](r75/README.md), [границы](r75/inputs/bounds.csv), [остановки](r75/inputs/limits.csv), [приемка](r75/review/RESULT.md) |
 | [R73](r73/HQ_REVIEW_R73.md) | Как комиссия меняет выбор еще до списания денег | [Выводы для главы](r74/README.md), [доли](r74/inputs/targets.csv), [покупки](r74/inputs/purchases.csv), [продажи](r74/inputs/sales.csv), [приемка](r74/review/RESULT.md) |
 | [R72](r72/HQ_REVIEW_R72.md) | Как движение рынка меняет знак доходности, порядок пар и просадки | [Выводы для главы](r73/README.md), [12 окон](r73/inputs/drawdowns.svg), [четыре шкалы](r73/inputs/summary.csv), [приемка](r73/review/RESULT.md) |
