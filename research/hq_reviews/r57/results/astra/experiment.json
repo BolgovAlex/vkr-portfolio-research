@@ -1,0 +1,46 @@
+{
+  "role": "astra",
+  "cycle": "R57",
+  "scope": "PREFIX_R25_R33",
+  "market": "US",
+  "artifact_date_msk": "2026-12-27",
+  "question": "Какая часть расхождения наблюдается при смене правила и прогноза и что зависит от отсутствующей комбинации",
+  "start": "2019-12-31",
+  "end": "2020-02-28",
+  "assignment": "2338ce3ca50ca328f7c1d4752f4cd1a4fbb9d1f1",
+  "plan_commit": "5fde2aa705d3674cd37bceef7e9ae9d23437a690",
+  "code_commit": "660f66c2173a11863635b3a71826c0cb587e55a8",
+  "python": "CPython 3.13.2",
+  "dependencies": "stdlib",
+  "seed": null,
+  "protocol": "METHOD.md",
+  "input_manifest": "inputs.json",
+  "output_manifest": "output/sha256.txt",
+  "command": "python3.13 -I -B \"$a/run.py\" \"$PWD\" \"$work/out\"",
+  "outcome": "output/summary.json",
+  "input_checks": "PASS",
+  "checks": {
+    "author_tests_passed": [
+      "test_chapter_contract",
+      "test_every_boundary_and_region",
+      "test_hashes_scopes_and_unknown",
+      "test_invalid_input_rejected",
+      "test_path_cash_and_logs",
+      "test_tariff_and_closing_interaction",
+      "test_two_month_conditions"
+    ],
+    "rows": {
+      "effects": 12,
+      "sensitivity": 9,
+      "conditions": 12,
+      "boundaries": 204,
+      "regions": 420,
+      "months": 4
+    },
+    "byte_replay": "PASS",
+    "svg_preview": "PASS",
+    "output_files": 12
+  },
+  "status": "AUTHOR_TESTS_PASS",
+  "hq_review": "PENDING"
+}
