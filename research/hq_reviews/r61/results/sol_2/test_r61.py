@@ -1,4 +1,5 @@
 from copy import deepcopy
+import csv
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ ROOT = HERE.parents[4]
 sys.path.insert(0, str(HERE))
 
 import adapter
-from run import GateData, PILOT, pilot_checks, read_json, real_gates, rewrite, run
+from run import GateData, PILOT, pilot_checks, read_csv, read_json, real_gates, rewrite, run
 from synthetic_test import (
     DAYS, END, PAYMENT, RELEASE, SALE, SECOND, SCOPE, START, T2, FixtureData, FixtureSolver,
     cash_control, full_control, simulate, slots, stops_control,
@@ -238,12 +239,51 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(result["status"], "STOP")
         self.assertEqual(result["issues"][0]["key"], "path/H/fills.csv/header")
 
+    def append_tail(self, file, name, dates, *, return_to_prefix=False):
+        header, rows = read_csv(file)
+        date_index = header.index("date" if name == "daily" else "signal")
+        money = "archive_nav_usd" if name == "daily" else next(k for k in header if k.endswith("_usd"))
+        money_index = header.index(money)
+        with file.open("a", encoding="utf-8", newline="") as out:
+            writer = csv.writer(out, lineterminator="\n")
+            for when in dates:
+                row = rows[-1].copy()
+                row[date_index] = when
+                row[money_index] = "неизвестная сумма"
+                writer.writerow(row)
+            if return_to_prefix:
+                row = rows[-1].copy()
+                row[money_index] = "1"
+                writer.writerow(row)
+        return len(rows) + len(dates) + int(return_to_prefix)
+
     def test_rows_after_prefix_are_outside_comparison(self):
         home = self.copy()
-        with (home / "H/daily.csv").open("a", encoding="utf-8") as file:
-            file.write("H,2020-02-04,1,2,3,4,10\n")
+        for name in adapter.KEY_FIELDS:
+            self.append_tail(home / f"H/{name}.csv", name, ("2020-02-04", "2020-03-02"))
         result = adapter.compare_pilot(home, self.source)
         self.assertEqual((result["status"], result["matched_rows"]), ("OK", 303))
+
+    def test_return_inside_window_after_later_date_stops_all_four_tables(self):
+        home = self.copy()
+        for name in adapter.KEY_FIELDS:
+            relative = f"H/{name}.csv"
+            dates = ("2020-02-04",) if name == "daily" else ("2020-02-04", "2020-03-02")
+            row = self.append_tail(home / relative, name, dates, return_to_prefix=True)
+            for side, folders in (("path", (home, self.source)), ("pilot", (self.source, home))):
+                with self.subTest(table=name, side=side):
+                    result = adapter.compare_pilot(*folders)
+                    self.assertEqual(result["status"], "STOP")
+                    self.assertEqual(result["issues"][0]["key"], f"{side}/{relative}/row/{row}")
+            copyfile(self.source / relative, home / relative)
+
+    def test_invalid_date_after_cutoff_is_rejected(self):
+        home = self.copy()
+        relative = "H/daily.csv"
+        row = self.append_tail(home / relative, "daily", ("2020-02-04", "2020-02-30"))
+        result = adapter.compare_pilot(home, self.source)
+        self.assertEqual(result["status"], "STOP")
+        self.assertEqual(result["issues"][0]["key"], f"path/{relative}/row/{row}")
 
 
 class ReproductionTests(unittest.TestCase):

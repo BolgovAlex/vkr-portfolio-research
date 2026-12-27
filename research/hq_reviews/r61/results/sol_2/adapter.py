@@ -175,12 +175,15 @@ def read_prefix(root, relative, columns, name, model, input_name):
             if tuple(next(reader, ())) != columns:
                 raise PilotFault(key + "/header", "Колонки расходятся с форматом R25")
             header = "".join(pieces)
+            number = 0
+            first_later = None
             while True:
                 pieces.clear()
                 cells = next(reader, None)
                 if cells is None:
                     break
-                where = f"{key}/row/{len(records) + 1}"
+                number += 1
+                where = f"{key}/row/{number}"
                 if len(cells) <= index:
                     raise PilotFault(where, "В строке отсутствует дата")
                 stamp = cells[index]
@@ -191,7 +194,10 @@ def read_prefix(root, relative, columns, name, model, input_name):
                 if not valid_date:
                     raise PilotFault(where, "Неверная дата CSV")
                 if stamp > cutoff:
-                    break
+                    first_later = first_later or stamp
+                    continue
+                if first_later is not None:
+                    raise PilotFault(where, f"Дата {stamp} вернулась в сверяемое окно после {first_later}")
                 if len(cells) != len(columns):
                     raise PilotFault(where, "Число полей расходится с заголовком")
                 values = dict(zip(columns, cells, strict=True))
