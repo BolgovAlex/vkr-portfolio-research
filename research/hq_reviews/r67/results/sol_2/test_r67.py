@@ -181,6 +181,24 @@ class FullControls(unittest.TestCase):
                     self.assertEqual([call for call in fixture.calls if call[1] >= "2020-01-08"], [["inputs", "2020-01-08"]])
                     self.assertEqual(fixture.rows[-1]["kind"], "stop")
 
+    def test_missing_source_price_and_other_conflicts(self):
+        unknown = ("source_price_missing", "source_price_empty", "source_price_none", "source_price_unknown")
+        conflict = ("source_price_changed", "source_price_missing_other_conflict")
+        key = "joint/2020-01-08/SYN.001/prices/original"
+        for model in run.MODELS:
+            last_good = experiment.session(self.current[model].rows, "2020-01-07")["response"]["advance"]["account"]
+            for fault in (*unknown, *conflict):
+                with self.subTest(model=model, fault=fault):
+                    result, fixture = experiment.execute(model, fault=fault)
+                    status = "UNKNOWN" if fault in unknown else "STOP"
+                    issue = {"key": key + "/source_close_usd", "reason": "Отсутствует исходная цена"} if fault in unknown else {
+                        "key": key, "reason": "Подменена исходная строка"}
+                    self.assertEqual((result["status"], result["last_common"], result["account"], result["dependencies"]),
+                                     (status, "2020-01-07", last_good, []))
+                    self.assertEqual(result["issues"], [issue])
+                    self.assertEqual([call for call in fixture.calls if call[1] >= "2020-01-08"], [["inputs", "2020-01-08"]])
+                    self.assertEqual(fixture.rows[-1]["kind"], "stop")
+
 
 class StageFirstFailure(unittest.TestCase):
     def test_declined_decision_save_never_reads_prices(self):

@@ -19,7 +19,10 @@ BASE = "55c46ddf45a8c58dd33cad91bcb1a2587fcdd8b1"
 HERE = Path(__file__).resolve().parent
 MODELS = ("C", "E")
 FAULTS = ("drop_pair", "change_pair", "change_original", "confirm_quantity", "decline_actions",
-          "decline_prices", "extra_change", "mutate_preparation", "save_error", *experiment.SLICE_FAULTS)
+          "decline_prices", "extra_change", "mutate_preparation", "save_error", *experiment.SLICE_FAULTS,
+          *experiment.SOURCE_PRICE_FAULTS)
+UNKNOWN_FAULTS = {"decline_actions", "decline_prices", "missing_event", "missing_price",
+                  *experiment.SOURCE_PRICE_ABSENCE}
 
 
 def digest(path):
@@ -61,7 +64,7 @@ def audit_rejections(control, compared):
     outcomes = {}
     for fault in FAULTS:
         result, fixture = experiment.execute("E", fault=fault)
-        expected = "UNKNOWN" if fault in ("decline_actions", "decline_prices", "missing_event", "missing_price") else "STOP"
+        expected = "UNKNOWN" if fault in UNKNOWN_FAULTS else "STOP"
         assert result["status"] == expected and not result["dependencies"] and result["last_common"] == "2020-01-07"
         outcomes[fault] = {**result, "last_call": fixture.calls[-1], "last_saved_kind": fixture.rows[-1]["kind"]}
     walker = adapter.base().walker()

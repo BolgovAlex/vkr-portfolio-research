@@ -87,7 +87,13 @@ def wanted_slice(side, source, pair, quantity):
     i, row = target[0]
     need((row.get("signal"), row.get("date")) == (pair["signal"], pair["date"]),
          key, "Исходная строка привязана к другой дате или сигналу")
-    need(row == pair["original"][name], key, "Подменена исходная строка")
+    original = pair["original"][name]
+    if side == "prices" and row.get("source_close_usd") in (None, "", "UNKNOWN"):
+        remaining = {k: v for k, v in row.items() if k != "source_close_usd"}
+        expected_fields = {k: v for k, v in original.items() if k != "source_close_usd"}
+        need(remaining == expected_fields, key, "Подменена исходная строка")
+        raise Rejected("UNKNOWN", key + "/source_close_usd", "Отсутствует исходная цена")
+    need(row == original, key, "Подменена исходная строка")
     expected = deepcopy(source)
     if quantity > 0:
         expected[bucket][i].update(pair["changes"][name])
