@@ -1,0 +1,82 @@
+{
+  "source_commit": "ceceda5ab2e20e6132dc6ae6d36cf548f5961aba",
+  "provenance": "SYNTHETIC_ONLY",
+  "market_budget": "NOT_GRANTED",
+  "prefix_end": "2020-02-03",
+  "prefix_transitions": 22,
+  "incomplete": {
+    "status": "UNKNOWN",
+    "reason": "complete: annual series incomplete"
+  },
+  "missing_date": {
+    "status": "UNKNOWN",
+    "reason": "2020-12-30: missing date"
+  },
+  "missing_amount": {
+    "status": "UNKNOWN",
+    "reason": "2020-01-02/earned_micro: missing observation"
+  },
+  "duplicate_date": {
+    "status": "STOP",
+    "reason": "2020-01-02: duplicate date"
+  },
+  "nav_conflict": {
+    "status": "STOP",
+    "reason": "2020-01-02: NAV does not match previous NAV + price + earned - cost"
+  },
+  "zero_then_positive": {
+    "status": "OK",
+    "terminal_micro": 95000000000,
+    "price_micro": -5000000000,
+    "earned_micro": 0,
+    "cost_micro": 0,
+    "return_bp": "-500",
+    "first_zero_nav_date": "2020-03-13",
+    "log_bp": null,
+    "log_contribution_bp": null,
+    "log_identity_residual_exact_bp": null,
+    "max_drawdown_bp": "10000",
+    "peak_date": "2020-03-12",
+    "trough_date": "2020-03-13",
+    "recovery_date": null,
+    "episode": {
+      "peak_nav_micro": 100000000000,
+      "trough_nav_micro": 0,
+      "fall": {
+        "from_date": "2020-03-12",
+        "to_date": "2020-03-13",
+        "transitions": 1,
+        "signed_micro": {
+          "price_micro": -100000000000,
+          "earned_micro": 0,
+          "fee_effect_micro": 0,
+          "net_micro": -100000000000
+        },
+        "fraction_of_peak": {
+          "price": "-1",
+          "earned": "0",
+          "fee_effect": "0",
+          "net": "-1"
+        }
+      },
+      "rebound_observed": {
+        "from_date": "2020-03-13",
+        "to_date": "2020-12-30",
+        "transitions": 202,
+        "signed_micro": {
+          "price_micro": 95000000000,
+          "earned_micro": 0,
+          "fee_effect_micro": 0,
+          "net_micro": 95000000000
+        },
+        "fraction_of_peak": {
+          "price": "19/20",
+          "earned": "0",
+          "fee_effect": "0",
+          "net": "19/20"
+        }
+      },
+      "recovery_right_censored": true
+    }
+  }
+}
