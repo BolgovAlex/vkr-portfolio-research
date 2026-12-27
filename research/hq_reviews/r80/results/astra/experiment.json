@@ -1,0 +1,68 @@
+{
+  "name": "US_TRANSFER_36",
+  "role": "astra",
+  "group": "score",
+  "as_of": "2026-12-28",
+  "input_commit": "dd6d911ecf85171c9ecf8a95aac421a0e8282c8b",
+  "code_commit": "f40b6fc64eccb818203c1caa1bf45ac37b58050c",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "fe65cf7e32b7140e579ffd133d66774147092780461a10dd63ced1ff80a18302",
+  "forecast_version": "667befc6b4d16ecb31bdf8b2c286aa98ed4b2824",
+  "period": {
+    "starts": [
+      2019,
+      2020,
+      2021
+    ],
+    "signals": 36,
+    "forecast_dates": 33,
+    "complete_dates": 21,
+    "known": 514,
+    "unknown": 14,
+    "no_horizon": 48
+  },
+  "parameters": {
+    "mode": "separate",
+    "basket_cash": "1/5",
+    "basket_issue": "1/20",
+    "mean_issue": "1/16",
+    "scenario_weight": "1/60",
+    "date_weight": "equal",
+    "contrast": "CRPS(boosted_market) minus CRPS(history)",
+    "unit": "basis points per forecast interval",
+    "domain": "one shared outcome in [-1,+inf) per missing key",
+    "arithmetic": "exact rational from binary64 and fractional outcomes",
+    "tie_rule": "earliest omission / smallest witness"
+  },
+  "verification": {
+    "cpython": [
+      "3.13.2",
+      "3.13.16"
+    ],
+    "stdlib_only": true,
+    "tests_passed_per_version": 17,
+    "matched_files": 21,
+    "binary64_matrices": 144,
+    "evaluated_matrices": 72,
+    "observed_conditional_scores": 1070,
+    "direct_vs_ordered_residual_bp": 0,
+    "independent_check": "empirical CDF integral",
+    "node_checks": 2918,
+    "fillings": 4
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "eb05a454f33d9bcb13f4554d2834cb2e365ed28883e41964f533e0002de7fb9e",
+    "summary": "output/summary.json",
+    "chapter": "output/section.md"
+  },
+  "status": {
+    "static_score": "GRANTED",
+    "trading": "STOP",
+    "historical_availability": "UNKNOWN",
+    "basket_order_33": "UNKNOWN",
+    "realized_trading_result": "UNKNOWN",
+    "new_decisions": 0,
+    "orders": 0
+  }
+}
