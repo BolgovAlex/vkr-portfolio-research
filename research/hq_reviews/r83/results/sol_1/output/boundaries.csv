@@ -1,0 +1,69 @@
+case,year,model,signal,date,op,key,condition,status,reason,last_confirmed,cash_micro,buy_a,buy_b,sale,reserve_micro
+active_zero_prepare,2019,M,2019-01-31,2019-01-31,prepare,CUSIP.ZZ0000002,mark_present,OK,,,150000000,,,,
+active_zero_prepare,2019,M,2019-01-31,2019-01-31,prepare,M/2019/2019-01-31/marks_cents/CUSIP.ZZ0000002,mark_missing,UNKNOWN,нет значения,2019-01-31,150000000,,,,
+active_zero_buy,2019,M,2019-01-31,2019-01-31,packet,CUSIP.ZZ0000002,mark_present,OK,,,150000000,4,6,-2,119775922
+active_zero_buy,2019,M,2019-01-31,2019-01-31,packet,M/2019/2019-01-31/marks_cents/CUSIP.ZZ0000002,mark_missing,UNKNOWN,нет значения,2019-01-31,150000000,,,,
+active_zero_no_change,2019,M,2019-01-31,2019-01-31,packet,CUSIP.ZZ0000002,mark_present,OK,,,150000000,0,6,-2,77723310
+active_zero_no_change,2019,M,2019-01-31,2019-01-31,packet,CUSIP.ZZ0000002,mark_missing,OK,,,150000000,0,6,-2,77723310
+outside_held_prepare,2019,M,2019-01-31,2019-01-31,prepare,CUSIP.ZZ0000001,mark_present,OK,,,150000000,,,,
+outside_held_prepare,2019,M,2019-01-31,2019-01-31,prepare,M/2019/2019-01-31/marks_cents/CUSIP.ZZ0000001,mark_missing,UNKNOWN,нет значения,2019-01-31,150000000,,,,
+outside_held_exit,2019,M,2019-01-31,2019-01-31,packet,CUSIP.ZZ0000001,mark_present,OK,,,150000000,4,6,-2,119775922
+outside_held_exit,2019,M,2019-01-31,2019-01-31,packet,M/2019/2019-01-31/marks_cents/CUSIP.ZZ0000001,mark_missing,UNKNOWN,нет значения,2019-01-31,150000000,,,,
+outside_unheld_prepare,2019,M,2019-01-31,2019-01-31,prepare,CUSIP.ZZ0000001,mark_present,OK,,,150000000,,,,
+outside_unheld_prepare,2019,M,2019-01-31,2019-01-31,prepare,CUSIP.ZZ0000001,mark_missing,OK,,,150000000,,,,
+outside_unheld_packet,2019,M,2019-01-31,2019-01-31,packet,CUSIP.ZZ0000001,mark_present,OK,,,150000000,4,6,0,119775922
+outside_unheld_packet,2019,M,2019-01-31,2019-01-31,packet,CUSIP.ZZ0000001,mark_missing,OK,,,150000000,4,6,0,119775922
+previous_exit,2019,M,2019-02-28,2019-02-28,prepare,2019/2019-02-28/previous_required_exit/CUSIP.ZZ0000001,missing_confirmation,UNKNOWN,нет подтверждения обязательного выхода,2019-02-28,150000000,,,,
+previous_exit,2019,M,2019-02-28,2019-02-28,prepare,2019/2019-02-28/previous_required_exit/CUSIP.ZZ0000001,known_refusal,STOP,известный отказ обязательного выхода,2019-02-28,150000000,,,,
+previous_exit,2019,M,2019-02-28,2019-02-28,prepare,CUSIP.ZZ0000001,full_sale_confirmed,OK,,,150000000,,,,
+markowitz_evidence,2019,M,2019-01-31,2019-01-31,stage,plan.json,staged,OK,,,,,,,
+markowitz_evidence,2019,M,2019-01-31,2019-01-31,verify,M/2019-01-31/evidence/certificates.json,missing_certificate,UNKNOWN,отсутствует файл,2019-01-31,,,,,
+cash_break_0,2021,M,2021-01-29,2021-01-29,packet,M/2021/2021-01-29/account/cash_micro,minus_1_micro,STOP,ожидается целое число от 0,2021-01-29,-1,,,,
+cash_break_0,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,0,0,0,-2,0
+cash_break_0,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,1,0,0,-2,0
+cash_break_1,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,19962653,0,0,-2,0
+cash_break_1,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,19962654,0,1,-2,12953885
+cash_break_1,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,19962655,0,1,-2,12953885
+cash_break_2,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,29943980,0,1,-2,12953885
+cash_break_2,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,29943981,1,1,-2,23467038
+cash_break_2,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,29943982,1,1,-2,23467038
+cash_break_3,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,39925307,1,1,-2,23467038
+cash_break_3,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,39925308,1,2,-2,36420923
+cash_break_3,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,39925309,1,2,-2,36420923
+cash_break_4,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,59887960,1,2,-2,36420923
+cash_break_4,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,59887961,2,3,-2,59887961
+cash_break_4,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,59887962,2,3,-2,59887961
+cash_break_5,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,79850614,2,3,-2,59887961
+cash_break_5,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,79850615,2,4,-2,72841846
+cash_break_5,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,79850616,2,4,-2,72841846
+cash_break_6,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,89831941,2,4,-2,72841846
+cash_break_6,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,89831942,3,4,-2,83354999
+cash_break_6,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,89831943,3,4,-2,83354999
+cash_break_7,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,99813268,3,4,-2,83354999
+cash_break_7,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,99813269,3,5,-2,96308884
+cash_break_7,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,99813270,3,5,-2,96308884
+cash_break_8,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,minus_1_micro,OK,,,119775921,3,5,-2,96308884
+cash_break_8,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,at_boundary,OK,,,119775922,4,6,-2,119775922
+cash_break_8,2021,M,2021-01-29,2021-01-29,packet,reserve_micro,plus_1_micro,OK,,,119775923,4,6,-2,119775922
+cash_vs_target,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000002,close_payment_excluded,OK,,,59887960,1,2,-2,36420923
+cash_vs_target,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000002,close_payment_wrongly_spendable,OK,,,59887961,2,3,-2,59887961
+cash_vs_target,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000002,target_a_plus_one,OK,,,59887960,2,2,-2,46934076
+active_zero_prepare,2021,M,2021-01-29,2021-01-29,prepare,CUSIP.ZZ0000002,mark_present,OK,,,150000000,,,,
+active_zero_prepare,2021,M,2021-01-29,2021-01-29,prepare,M/2021/2021-01-29/marks_cents/CUSIP.ZZ0000002,mark_missing,UNKNOWN,нет значения,2021-01-29,150000000,,,,
+active_zero_buy,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000002,mark_present,OK,,,150000000,4,6,-2,119775922
+active_zero_buy,2021,M,2021-01-29,2021-01-29,packet,M/2021/2021-01-29/marks_cents/CUSIP.ZZ0000002,mark_missing,UNKNOWN,нет значения,2021-01-29,150000000,,,,
+active_zero_no_change,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000002,mark_present,OK,,,150000000,0,6,-2,77723310
+active_zero_no_change,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000002,mark_missing,OK,,,150000000,0,6,-2,77723310
+outside_held_prepare,2021,M,2021-01-29,2021-01-29,prepare,CUSIP.ZZ0000001,mark_present,OK,,,150000000,,,,
+outside_held_prepare,2021,M,2021-01-29,2021-01-29,prepare,M/2021/2021-01-29/marks_cents/CUSIP.ZZ0000001,mark_missing,UNKNOWN,нет значения,2021-01-29,150000000,,,,
+outside_held_exit,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000001,mark_present,OK,,,150000000,4,6,-2,119775922
+outside_held_exit,2021,M,2021-01-29,2021-01-29,packet,M/2021/2021-01-29/marks_cents/CUSIP.ZZ0000001,mark_missing,UNKNOWN,нет значения,2021-01-29,150000000,,,,
+outside_unheld_prepare,2021,M,2021-01-29,2021-01-29,prepare,CUSIP.ZZ0000001,mark_present,OK,,,150000000,,,,
+outside_unheld_prepare,2021,M,2021-01-29,2021-01-29,prepare,CUSIP.ZZ0000001,mark_missing,OK,,,150000000,,,,
+outside_unheld_packet,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000001,mark_present,OK,,,150000000,4,6,0,119775922
+outside_unheld_packet,2021,M,2021-01-29,2021-01-29,packet,CUSIP.ZZ0000001,mark_missing,OK,,,150000000,4,6,0,119775922
+previous_exit,2021,M,2021-02-26,2021-02-26,prepare,2021/2021-02-26/previous_required_exit/CUSIP.ZZ0000001,missing_confirmation,UNKNOWN,нет подтверждения обязательного выхода,2021-02-26,150000000,,,,
+previous_exit,2021,M,2021-02-26,2021-02-26,prepare,2021/2021-02-26/previous_required_exit/CUSIP.ZZ0000001,known_refusal,STOP,известный отказ обязательного выхода,2021-02-26,150000000,,,,
+previous_exit,2021,M,2021-02-26,2021-02-26,prepare,CUSIP.ZZ0000001,full_sale_confirmed,OK,,,150000000,,,,
+markowitz_evidence,2021,M,2021-01-29,2021-01-29,stage,plan.json,staged,OK,,,,,,,
+markowitz_evidence,2021,M,2021-01-29,2021-01-29,verify,M/2021-01-29/evidence/certificates.json,missing_certificate,UNKNOWN,отсутствует файл,2021-01-29,,,,,
