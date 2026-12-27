@@ -1,0 +1,67 @@
+{
+  "duplicate": {
+    "edits": {
+      "date": "2020-01-03",
+      "replace_date": "2020-01-02"
+    },
+    "expected": "STOP",
+    "response": {
+      "reason": "Повтор или перестановка даты 2020-01-02",
+      "status": "STOP"
+    }
+  },
+  "incomplete": {
+    "edits": {
+      "complete": false,
+      "keep_first": 22
+    },
+    "expected": "UNKNOWN",
+    "response": {
+      "reason": "Полнота годовых закрытий не подтверждена",
+      "status": "UNKNOWN"
+    }
+  },
+  "invalid_concentration": {
+    "edits": {
+      "date": "2020-01-03",
+      "largest_micro": 0
+    },
+    "expected": "STOP",
+    "response": {
+      "reason": "Акции и крупнейшая позиция расходятся с NAV, 2020-01-03",
+      "status": "STOP"
+    }
+  },
+  "missing_close": {
+    "edits": {
+      "drop_date": "2020-01-03"
+    },
+    "expected": "UNKNOWN",
+    "response": {
+      "reason": "Пропущено закрытие 2020-01-03",
+      "status": "UNKNOWN"
+    }
+  },
+  "missing_nav": {
+    "edits": {
+      "date": "2020-01-03",
+      "nav_micro": null
+    },
+    "expected": "UNKNOWN",
+    "response": {
+      "reason": "Неизвестно nav_micro на закрытии 2020-01-03",
+      "status": "UNKNOWN"
+    }
+  },
+  "off_window": {
+    "edits": {
+      "buy_micro": 1,
+      "date": "2020-01-03"
+    },
+    "expected": "STOP",
+    "response": {
+      "reason": "Исполнение вне первой сессии сигнального окна 2020-01-03",
+      "status": "STOP"
+    }
+  }
+}
