@@ -141,10 +141,29 @@ def prefix(api):
                           (22,"verification",dict(flag=1)),(23,"market",dict(cents=1001))):
         q = deepcopy(request)
         q["year_start"]["rows"][pos]["payload"][key] = value
-        diff = call(api,"sol_2","compare_prefix","STOP",**q)
-        answer.append(dict(index=pos,date=rows[pos]["date"],key=key,
-                           nav_micro=START,reason=diff["reason"]))
+        def first_change(query):
+            diff = call(api,"sol_2","compare_prefix","STOP",**query)
+            left,right = query["prefix"]["rows"],query["year_start"]["rows"]
+            i = next(i for i,(l,r) in enumerate(zip(left,right,strict=True))
+                     if fingerprint(l)!=fingerprint(r))
+            need(diff["row_index"]==i and diff["key"]==f"rows/{i}","wrong boundary",i)
+            old,new = left[i]["payload"],right[i]["payload"]
+            field, = [k for k in old if fingerprint(old[k])!=fingerprint(new[k])]
+            need((i,field)==(pos,key),"unexpected change",i,field)
+            return dict(index=i,date=left[i]["date"],key=field,first_path=f"rows/{i}/payload/{field}",
+                        nav_micro=START,reason=diff["reason"])
+        observed = first_change(q)
+        if pos<23:
+            q["year_start"]["rows"][23]["payload"]["income"]["amount_micro"] += 2
+            need(observed==first_change(q),"later difference")
+        answer.append(observed)
     return answer
+
+
+def at_signal(api, original, snapshot):
+    if fingerprint(snapshot["account"]["rights"])!=fingerprint(original):
+        return dict(status="STOP",reason="CLAIM_MISMATCH")
+    return call(api,"sol_1","handoff",**snapshot)
 
 
 def linked(api, previous):
@@ -188,7 +207,7 @@ def linked(api, previous):
             if q:
                 call(api,"sol_3","pair_result","STOP",**{**obs,"earned":[dict(claims[0],planned=day)]})
             account = dict(model="H",date=day,stock={sid:q} if q else {},marks_cents=close,
-                           rights=claims,unsettled=[],cash_micro=90000000000,
+                           rights=deepcopy(claims),unsettled=[],cash_micro=90000000000,
                            nav_micro=90000000000+claim+equity)
             marks, projected_all = [], {}
             for i in range(1,17):
@@ -198,7 +217,24 @@ def linked(api, previous):
                                   mark_status="conditional_nominal_close",mark_usd="100.01"))
                 projected_all[issue] = deepcopy(projected[sid])
             before = dict(model="H",signal=day,account=account,marks=marks,projected=projected_all)
-            result = call(api,"sol_1","handoff",**before)
+            original = deepcopy(obs["earned"])
+            need(confirmed["planned"]==(pay if q else None),"plan")
+            result = at_signal(api,original,before)
+            need(result["status"]=="OK","claim handoff")
+            changed_due = None
+            if q:
+                for k,v in (("planned","2020-12-30"),("origin","2020-01-30"),
+                            ("security_id","SYNTHETIC_02"),("amount_micro",claim+1)):
+                    trial = deepcopy(before)
+                    trial["account"]["rights"][0][k] = v
+                    if k=="amount_micro":
+                        trial["account"]["cash_micro"] -= 1
+                    need(trial["account"]["nav_micro"]==account["nav_micro"],"nav kept")
+                    outcome = at_signal(api,original,trial)
+                    need(outcome==dict(status="STOP",reason="CLAIM_MISMATCH"),"claim",k)
+                    if k=="planned":
+                        need(call(api,"sol_1","handoff",**trial)==result,"sum alone")
+                        changed_due = outcome["status"]
             checked = call(previous,"sol_1",**result["check_request"])
             need(checked["equity_micro"]==equity and checked["marks_cents"][sid]==price,"nav")
             if q:
@@ -213,6 +249,7 @@ def linked(api, previous):
                              change_bp_from_quote=str(F(10000*(price-nominal),nominal)),
                              rounding_micro=str((price-nominal*factor)*q*10000),
                              base_micro=initial,claim_micro=claim,equity_micro=equity,
+                             planned=confirmed["planned"],changed_due=changed_due,
                              nav_micro=account["nav_micro"],change_micro=change,
                              change_bp_from_base=str(F(10000*change,initial))))
     return rows
