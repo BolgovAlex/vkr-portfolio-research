@@ -253,6 +253,17 @@ def replayable(status):
               and status["last_complete"] == c.END, "NO_RESUME_AFTER_STOP")
 
 
+def published(commit):
+    refs = git("ls-remote", REMOTE, REF, "refs/heads/main").splitlines()
+    for ref in refs:
+        sha, name = ref.split()
+        if name in (REF, "refs/heads/main") and (commit == sha or subprocess.run(
+                ["git", "merge-base", "--is-ancestor", commit, sha], cwd=c.ROOT,
+                env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, capture_output=True).returncode == 0):
+            return
+    raise c.Stop("NO_PUBLISHED_RECORD")
+
+
 def replay(dest):
     saved = c.HERE / "record"
     c.require((saved / "status.json").is_file() and (c.HERE / "START.json").is_file(), "NO_RUN")
@@ -267,6 +278,7 @@ def replay(dest):
     for name in ["START.json", "ADMISSION.json"] + ["record/" + f for f in files]:
         c.require(git("rev-parse", commit + ":" + base + name) == git("hash-object", base + name),
                   "RELEASE_MISMATCH", name)
+    published(commit)
     write(dest)
     for name in files:
         c.require(c.digest(saved / name) == c.digest(dest / name), "MISMATCH", name)

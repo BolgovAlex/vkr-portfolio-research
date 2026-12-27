@@ -87,6 +87,15 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(c.Stop, "NO_RESUME"):
                 m.replayable(dict(trial=m.TRIAL, result="STOP", last_complete=day))
 
+    def test_published(self):
+        with patch.object(m, "git", return_value="b"*40 + "\t" + m.REF), patch.object(m.subprocess, "run") as call:
+            call.return_value.returncode = 1
+            with self.assertRaisesRegex(c.Stop, "NO_PUBLISHED_RECORD"):
+                m.published("a"*40)
+            call.return_value.returncode = 0
+            m.published("a"*40)
+            m.published("b"*40)
+
     def test_checkpoint(self):
         a = start()
         a["required"] = ["X"]
