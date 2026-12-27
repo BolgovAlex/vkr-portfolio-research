@@ -1,0 +1,74 @@
+{
+  "name": "US_PORTABLE_ADAPTERS_36",
+  "role": "astra",
+  "as_of": "2026-12-28",
+  "input_commit": "d887d4f0f6c96e9dda334298c8bf450bb206435c",
+  "code_commit": "44ea1ca98a9764a8ac79b44eef39f8bc2ce11426",
+  "input_manifest": "inputs.sha256",
+  "input_manifest_sha256": "429b768742addccfce750bcede1f68828f466a993a7e54811c1b97ade3ddc3e1",
+  "boundary_manifest": "program.sha256",
+  "boundary_manifest_sha256": "42dea0569bb138b5b5ca65b692c4fba5da91d77d88560bdde29c0a88164fc4d5",
+  "r66_program_manifest_sha256": "6535cfd105912f0c1371615ec3f7df1c2e90aac36c2f80dd643d4e6882f37558",
+  "period": {
+    "starts": [
+      2019,
+      2020,
+      2021
+    ],
+    "signals": 36,
+    "sessions_per_start": 252
+  },
+  "parameters": {
+    "fixed_cash": "1/5",
+    "fixed_issue": "1/20",
+    "scenario_weight": "1/60",
+    "arithmetic": [
+      "separate",
+      "once"
+    ],
+    "current": [
+      "exact",
+      "binary64"
+    ],
+    "forecast": "history for H, boosted_market for B",
+    "stage": "SYNTHETIC_ONLY",
+    "initial_cash_usd": "100000",
+    "random_seed": null
+  },
+  "verification": {
+    "cpython": [
+      "3.13.2",
+      "3.13.16"
+    ],
+    "stdlib_only": true,
+    "tests_passed_per_version": 15,
+    "matched_files": 12,
+    "binary64_matrices": 144,
+    "scenario_pairs": 4320,
+    "isolated_signals_by_model": 72,
+    "stage_examples_reloaded": 4,
+    "negative_probes": {
+      "STOP": 78,
+      "UNKNOWN": 4
+    }
+  },
+  "results": {
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "4c94cbda1a038c8e44e4de409767124caae086bccdd1deb6f94db6cc778ad142",
+    "summary": "output/summary.json",
+    "examples": "output/examples.json",
+    "chapter": "output/section.md"
+  },
+  "status": {
+    "static_input": "GRANTED",
+    "synthetic_stage": "OK",
+    "verify_without_evidence": "STOP",
+    "historical_availability": "UNKNOWN",
+    "realized_results": "UNKNOWN",
+    "market_stage": 0,
+    "search_imports": 0,
+    "optimizer_calls": 0,
+    "orders": 0,
+    "annual_trading": "NOT_GRANTED"
+  }
+}
