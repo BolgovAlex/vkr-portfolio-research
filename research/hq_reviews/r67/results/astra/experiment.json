@@ -1,0 +1,70 @@
+{
+  "experiment_id": "r67_astra_discrete_risk",
+  "version": "1.0",
+  "date": "2026-12-27",
+  "scope": "US_SYNTHETIC_ONLY",
+  "question": "Когда VaR и ES различаются и какие границы сохраняются при неизвестных потерях двух политик",
+  "base_sha": "55c46ddf45a8c58dd33cad91bcb1a2587fcdd8b1",
+  "code_sha": "89132549174a3913df2e5c45d636396a1dde4523",
+  "seed": null,
+  "randomness": false,
+  "protocol": [
+    "../../HQ_REVIEW_R67.md#astra",
+    "../../CONTRACT.md",
+    "METHOD.md"
+  ],
+  "inputs": {
+    "inputs.sha256": "799a4160ce9f4c9cf1c1bcb521f42bffa3cebed1268c5297a714a561aeba4247",
+    "output/inputs.json": "a869951b4101f1fce643c1c1c2b9f75f2577c5d800541a61b7fbe51f5ab6cb2e"
+  },
+  "config": {
+    "capital_usd": 100000,
+    "thresholds_usd": [
+      10000,
+      25000
+    ],
+    "strict_exceedance": true,
+    "main_alpha": "19/20",
+    "main_weights": [
+      "1/9",
+      "4/9",
+      "4/9"
+    ],
+    "all_cases": "output/inputs.json",
+    "missing_nav": "(0,+INF)",
+    "market_calls": 0,
+    "solver_calls": 0
+  },
+  "commands": [
+    "python3.13 -I -B research/hq_reviews/r67/results/astra/test_astra.py -v",
+    "python3.13 -I -B research/hq_reviews/r67/results/astra/run.py \"$PWD\" \"$work/out\"",
+    "diff -qr research/hq_reviews/r67/results/astra/output \"$work/out\""
+  ],
+  "results": {
+    "summary": "output/summary.json",
+    "manifest": "output/sha256.txt",
+    "manifest_sha256": "128ea49dd6632118165eed35bd08c0a7976d22a7836097038f93aec1d3998ed3",
+    "bounds_ok": 456,
+    "exact_unknown": 167,
+    "contract_stop": 5
+  },
+  "validation": {
+    "runtime": [
+      "CPython 3.13.2",
+      "CPython 3.13.16"
+    ],
+    "dependencies": "stdlib",
+    "tests_passed_per_runtime": 14,
+    "output_bytes": "MATCH",
+    "notes": [
+      "При первом тесте повтора ключа ожидалась строка 0, исправлена проверка первой повторной строки 1",
+      "Проверены 48 заполнений, 13 порядков и 31 участок уровней"
+    ],
+    "review": "HQ_PENDING"
+  },
+  "limitations": {
+    "M04": "STOP",
+    "market": "NOT_GRANTED",
+    "annual_strategy_risk": "UNKNOWN"
+  }
+}
