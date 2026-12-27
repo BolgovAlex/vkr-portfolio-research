@@ -90,6 +90,41 @@ class Missing(Exception):
     """Только подтвержденная зависимость от пропуска в целой общей описи"""
 
 
+def missing_cash(answer,period,stock,orders,actions,prices,execution):
+    """Только датированная зависимость, установленная после успешного приема R59"""
+    if answer.get("status")!="UNKNOWN" or len(answer.get("issues",[]))!=1:
+        return None
+    issue = answer["issues"][0]
+    key,reason = issue["key"],issue["reason"]
+    signal,day = period
+    if reason=="MISSING_DIVIDEND_TERMS":
+        for row in actions["events"]:
+            sid = row["security_id"]
+            if (row["signal"],row["date"],key)!=(signal,day,day+"/"+sid):
+                continue
+            terms = b.load("sol_3").assess_event(row,key)
+            if terms.status=="UNKNOWN" and terms.reason==reason and stock.get(sid,0)>0:
+                return dict(issue=issue,row=row,quantity=stock[sid])
+    if key!="settlement/"+day or reason not in ("T_PLUS_2_RELEASE_UNKNOWN","SETTLEMENT_SOURCE_MISSING"):
+        return None
+    rows = prices["settlement"]
+    if reason=="SETTLEMENT_SOURCE_MISSING":
+        if rows:
+            return None
+    else:
+        if len(rows)!=1 or rows[0]["sale_date"]!=day:
+            return None
+        if all(rows[0].get(k) not in (None,"","UNKNOWN") for k in
+               ("settlement_t_plus_2","first_open_strictly_after")):
+            return None
+    for order in orders:
+        sid = order["security_id"]
+        if -stock.get(sid,0)<=order["change"]<0 and execution[sid]["cents"]>=order["limit_cents"]:
+            return dict(issue=issue,rows=rows,signal=signal,date=day,order=order,
+                        execution_cents=execution[sid]["cents"],quantity=stock[sid])
+    return None
+
+
 class Layer:
     def __init__(self):
         self.fx = {(r, m):service(r,m) for r in ("r74","r75")
@@ -230,7 +265,13 @@ class Layer:
         market.close_cents = value
         data.services.parts["sol_4"] = market.process
         start = b.u.session(account["model"],day,signal,data.days,account)
-        advance,income,result = data.services.step(start,orders,actions,prices)
+        try:
+            advance,income,result = data.services.step(start,orders,actions,prices)
+        except b.Refusal as error:
+            evidence = missing_cash(error.answer,period,pre,orders,actions,prices,mapped["execution"])
+            if evidence is None:
+                raise
+            raise Missing(evidence) from error
         reply = dict(status="OK",advance=advance,income=income,market=result)
         request = dict(**start,orders=orders)
         end,checked_prices = self.account.checked_session(request,reply,{},set(data.days),

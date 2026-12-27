@@ -41,6 +41,16 @@ class Owner:
         self.deadline()
 
     def command(self,row,ticket,home,number):
+        try:
+            return self._command(row,ticket,home,number)
+        except Expired:
+            # R60 сохраняет исключения обратного вызова как отказ. Причину сохраняем до возврата
+            self.stop = "TIME_STOP"
+            g.persist(home/"exit.json",dict(code="CLOCK",phase="before_command",launched=False,
+                                            reserved=self.ledger.pending==row))
+            raise
+
+    def _command(self,row,ticket,home,number):
         require(not self.stop and self.unchecked and self.start and not self.ledger.closed,"NO_PERMISSION")
         expected = dict(path="nominal",slot=number,model=row["model"],signal=row["signal"])
         work = g.check_ticket(ticket,expected,home)
