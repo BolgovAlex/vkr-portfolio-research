@@ -39,7 +39,7 @@ class TestGate(unittest.TestCase):
     def test_denial(self):
         import authorization as a
         reviewed = "a"*40
-        grant = dict(trial=g.TRIAL,decision="ONE_PAIRED_PATH",annual_calls=72,
+        grant = dict(trial=g.TRIAL,decision="ONE_PAIRED_PATH",annual_calls=72,application="PLAN_CLOSE_3",
                      independent="PASS",reviewed=reviewed,protocol=g.digest(a.PROTOCOL),
                      scenario=g.digest(a.SCENARIO),environment=g.digest(g.probe.ENVFILE),
                      schedule=g.LOCK,commands=g.ENGINE)

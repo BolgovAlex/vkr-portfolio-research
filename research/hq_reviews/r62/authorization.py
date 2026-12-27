@@ -24,7 +24,8 @@ def rel(file):
 
 def validate(grant, reviewed):
     require(grant["trial"]==g.TRIAL and grant["decision"]=="ONE_PAIRED_PATH"
-        and grant["annual_calls"]==72 and grant["independent"]=="PASS", "NOT_GRANTED")
+        and grant["annual_calls"]==72 and grant["independent"]=="PASS"
+        and grant["application"]=="PLAN_CLOSE_3", "NOT_GRANTED")
     require(re.fullmatch("[0-9a-f]{40}",reviewed) and grant["reviewed"]==reviewed,"SCOPE")
     require(grant["protocol"]==digest(PROTOCOL) and grant["scenario"]==digest(SCENARIO)
         and grant["environment"]==digest(g.probe.ENVFILE) and grant["schedule"]==g.LOCK
