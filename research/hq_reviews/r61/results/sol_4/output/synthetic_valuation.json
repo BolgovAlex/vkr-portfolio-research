@@ -1,0 +1,235 @@
+{
+  "proposal": {
+    "request": {
+      "assumption": {
+        "authorization": "NOT_GRANTED",
+        "close_sha256": "5fee2172f690d5cbab22b3c63a77a3c7690286162789eea9ce1be8f0c363601f",
+        "currency": "USD",
+        "date": "2020-05-04",
+        "event_sha256": "17595a2be6d14d0ba0a030d1297ae7ba5245df8300a755378cffa743d255c96a",
+        "historical_share_usd": "0.375",
+        "nominal_close_usd": "42.50",
+        "scenario": "PLAN_CLOSE_3",
+        "scheduled": "2020-05-11",
+        "scope": "SCENARIO_ONLY",
+        "security_class": "COMMON",
+        "security_id": "SYNTHETIC.R61_CLOSE",
+        "signal": "2020-04-30",
+        "symbol": "SYN",
+        "terms_row_sha256": "64835b0ec4de47f47b55d11952876964cbd44f18ff4059834871489479a41b5f",
+        "v1_security_id": "SYNTHETIC.R61_CLOSE"
+      },
+      "date": "2020-05-04",
+      "original": {
+        "admissible": "UNKNOWN",
+        "admissible_close_usd": "",
+        "basis_failure": "false",
+        "cash_failure": "true",
+        "date": "2020-05-04",
+        "reason": "CASH_FAILURE",
+        "security_id": "SYNTHETIC.R61_CLOSE",
+        "share_factor_from_anchor": "1.0",
+        "signal": "2020-04-30",
+        "source_close_usd": "42.50",
+        "source_rows": "1",
+        "source_status": "conditional_nominal_vendor_close",
+        "unit": "USD",
+        "unit_evidence": "nominal_close_candidate_usd"
+      },
+      "path": "zero",
+      "scenario": "PLAN_CLOSE_3",
+      "security_id": "SYNTHETIC.R61_CLOSE",
+      "signal": "2020-04-30"
+    },
+    "response": {
+      "assumption_sha256": "90e3f0d1b354415f91776361b6643060342ae8ba5cd51fcf720b2b6faa07a0fd",
+      "authorization": "NOT_GRANTED",
+      "changes": {
+        "admissible": "OK",
+        "admissible_close_usd": "42.50",
+        "cash_failure": "false",
+        "reason": ""
+      },
+      "key": "2020-04-30/2020-05-04/SYNTHETIC.R61_CLOSE",
+      "original_sha256": "5fee2172f690d5cbab22b3c63a77a3c7690286162789eea9ce1be8f0c363601f",
+      "scope": "SCENARIO_ONLY",
+      "status": "OK"
+    }
+  },
+  "scope": "SYNTHETIC_ONLY",
+  "valuation": {
+    "conditional_copy": {
+      "request": {
+        "account": {
+          "cash_micro": 25000000,
+          "date": "2020-05-01",
+          "marks_cents": {
+            "SYNTHETIC.R61_CLOSE": 4100
+          },
+          "model": "H",
+          "nav_micro": 148000000,
+          "rights": [],
+          "stock": {
+            "SYNTHETIC.R61_CLOSE": 3
+          },
+          "unsettled": []
+        },
+        "closes": [
+          {
+            "admissible": "OK",
+            "admissible_close_usd": "42.50",
+            "basis_failure": "false",
+            "cash_failure": "false",
+            "date": "2020-05-04",
+            "reason": "",
+            "security_id": "SYNTHETIC.R61_CLOSE",
+            "share_factor_from_anchor": "1.0",
+            "signal": "2020-04-30",
+            "source_close_usd": "42.50",
+            "source_rows": "1",
+            "source_status": "conditional_nominal_vendor_close",
+            "unit": "USD",
+            "unit_evidence": "nominal_close_candidate_usd"
+          }
+        ],
+        "date": "2020-05-04",
+        "days": [
+          "2020-05-01",
+          "2020-05-04",
+          "2020-05-05"
+        ],
+        "execution": [],
+        "model": "H",
+        "op": "close",
+        "orders": [],
+        "settlement": [],
+        "signal": "2020-04-30"
+      },
+      "response": {
+        "actual_cash_available": "UNKNOWN",
+        "diagnostics": [],
+        "fills": [],
+        "observed_slippage": "UNKNOWN",
+        "prices_cents": {
+          "SYNTHETIC.R61_CLOSE": 4250
+        },
+        "real_execution": "UNKNOWN",
+        "status": "OK"
+      }
+    },
+    "damaged_basis": {
+      "request": {
+        "account": {
+          "cash_micro": 25000000,
+          "date": "2020-05-01",
+          "marks_cents": {
+            "SYNTHETIC.R61_CLOSE": 4100
+          },
+          "model": "H",
+          "nav_micro": 148000000,
+          "rights": [],
+          "stock": {
+            "SYNTHETIC.R61_CLOSE": 3
+          },
+          "unsettled": []
+        },
+        "closes": [
+          {
+            "admissible": "OK",
+            "admissible_close_usd": "42.50",
+            "basis_failure": "false",
+            "cash_failure": "false",
+            "date": "2020-05-04",
+            "reason": "",
+            "security_id": "SYNTHETIC.R61_CLOSE",
+            "share_factor_from_anchor": "2.0",
+            "signal": "2020-04-30",
+            "source_close_usd": "42.50",
+            "source_rows": "1",
+            "source_status": "conditional_nominal_vendor_close",
+            "unit": "USD",
+            "unit_evidence": "nominal_close_candidate_usd"
+          }
+        ],
+        "date": "2020-05-04",
+        "days": [
+          "2020-05-01",
+          "2020-05-04",
+          "2020-05-05"
+        ],
+        "execution": [],
+        "model": "H",
+        "op": "close",
+        "orders": [],
+        "settlement": [],
+        "signal": "2020-04-30"
+      },
+      "response": {
+        "issues": [
+          {
+            "key": "closes/2020-04-30/2020-05-04/SYNTHETIC.R61_CLOSE",
+            "reason": "NONUNIT_SHARE_FACTOR"
+          }
+        ],
+        "status": "STOP"
+      }
+    },
+    "original": {
+      "request": {
+        "account": {
+          "cash_micro": 25000000,
+          "date": "2020-05-01",
+          "marks_cents": {
+            "SYNTHETIC.R61_CLOSE": 4100
+          },
+          "model": "H",
+          "nav_micro": 148000000,
+          "rights": [],
+          "stock": {
+            "SYNTHETIC.R61_CLOSE": 3
+          },
+          "unsettled": []
+        },
+        "closes": [
+          {
+            "admissible": "UNKNOWN",
+            "admissible_close_usd": "",
+            "basis_failure": "false",
+            "cash_failure": "true",
+            "date": "2020-05-04",
+            "reason": "CASH_FAILURE",
+            "security_id": "SYNTHETIC.R61_CLOSE",
+            "share_factor_from_anchor": "1.0",
+            "signal": "2020-04-30",
+            "source_close_usd": "42.50",
+            "source_rows": "1",
+            "source_status": "conditional_nominal_vendor_close",
+            "unit": "USD",
+            "unit_evidence": "nominal_close_candidate_usd"
+          }
+        ],
+        "date": "2020-05-04",
+        "days": [
+          "2020-05-01",
+          "2020-05-04",
+          "2020-05-05"
+        ],
+        "execution": [],
+        "model": "H",
+        "op": "close",
+        "orders": [],
+        "settlement": [],
+        "signal": "2020-04-30"
+      },
+      "response": {
+        "issues": [
+          {
+            "key": "closes/2020-04-30/2020-05-04/SYNTHETIC.R61_CLOSE",
+            "reason": "CASH_FAILURE"
+          }
+        ],
+        "status": "UNKNOWN"
+      }
+    }
+  }
+}
