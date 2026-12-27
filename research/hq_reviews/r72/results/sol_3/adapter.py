@@ -28,8 +28,13 @@ def process(request):
 
     event, proposal = (request[name] for name in ("event", "proposal"))
     for label, row in (("EVENT", event), ("PROPOSAL", proposal)):
-        if row is not None and (not isinstance(row, dict) or tuple(row.get(k) for k in KEY) != (signal, day, sid)):
+        if row is None:
+            continue
+        if not isinstance(row, dict) or tuple(row.get(k) for k in KEY) != (signal, day, sid):
             return dict(status="STOP", reason=f"{label}_KEY_MISMATCH")
+        for field, value in row.items():
+            if not isinstance(value, str):
+                return dict(status="STOP", reason=f"{label}_FIELD_NOT_STRING", field=field)
     if proposal is not None:
         if base != "UNKNOWN":
             return dict(status="STOP", reason="PROPOSAL_REQUIRES_UNKNOWN_BASE")
