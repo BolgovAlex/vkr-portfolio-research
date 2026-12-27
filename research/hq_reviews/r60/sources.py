@@ -35,11 +35,11 @@ def raw(name):
 
 
 def selection():
-    from bridge import c,u
-    c.pins("actions")
-    queue = [r for r in c.read(u.R25/"results/terra_b/final/events.csv")
+    events = (HERE.parent/"r25/results/terra_b/final/events.csv").read_bytes()
+    require(sha256(events).hexdigest() == "1c4354a5dc756bc3ffd093c1dd03cf67be4d31745a3ac142cc2f4fad3ea1e592")
+    queue = [r for r in csv.DictReader(io.StringIO(events.decode("utf-8"),newline=""))
              if r["event_type"] == "dividends" and r["source_status"] == "unresolved_cash_amount_or_payment"]
-    require(len(c.index(queue, "date","security_id")) == 13)
+    require(len(queue) == len({(r["date"],r["security_id"]) for r in queue}) == 13)
     require({r["source_symbol"] for r in queue} == {"DTE","ETR","MRK","T"})
     return queue
 
@@ -56,21 +56,23 @@ def find(raw_bytes, size, queue, group):
         count += 1
         for item in queue:
             symbol, ex, sid = (item[k] for k in ("source_symbol","date","security_id"))
-            ids = {sid,sid.split(".")[-1],item["v1_security_id"]}
-            dates = [k for k,v in row.items() if v == ex and
-                     re.search(r"(^|_)ex(_|$)|exdate",k.lower())]
-            matches = [k for k,v in row.items() if (v == symbol and
-                       re.search(r"ticker|symbol",k.lower())) or (v in ids and
-                       re.search(r"cusip|security_id|class_id|v1_security_id",k.lower()))]
-            if not (dates and matches):
+            dates = [k for k in ("ex","ex_date","exdate","ex_date_2020","ex_date_candidate")
+                     if row.get(k) == ex]
+            if not dates:
+                continue
+            ids = {"ticker":{symbol},"symbol":{symbol},"security_id":{sid},
+                   "cusip":{sid.split(".")[-1],sid},"v1_security_id":{item["v1_security_id"]}}
+            relevant = [k for k in ids if row.get(k) not in (None,"","UNKNOWN")]
+            matches = [k for k in relevant if row[k] in ids[k]]
+            if not matches or len(matches) != len(relevant):
                 continue
             fields = {}
             for k,v in row.items():
-                if re.fullmatch(r"202[01]-[0-9]{2}-[0-9]{2}",v) and re.search(r"pay|scheduled",k.lower()):
+                if k in ("pay_date","payment_date","scheduled_pay_date","scheduled_payment_date","pay_date_candidate") and re.fullmatch(r"202[01]-[0-9]{2}-[0-9]{2}",v):
                     fields[k] = v
-                if re.fullmatch(r"[0-9]{1,4}(?:[.][0-9]{1,12})?",v) and re.search(r"amount|per_share|cash_usd|dividend_usd",k.lower()):
+                if k in ("amount","per_share","amount_usd","amount_per_share","cash_per_share","cash_usd","dividend_usd","cash_usd_per_share","amount_per_share_usd") and re.fullmatch(r"[0-9]{1,4}(?:[.][0-9]{1,12})?",v):
                     fields[k] = v
-            exact = any(row[h] in ids for h in matches)
+            exact = any(h not in ("ticker","symbol") for h in matches)
             output.append(dict(source=group,row_number=pos,ex=ex,symbol=symbol,expected_id=sid,
                                match="ID_DATE" if exact else "SYMBOL_DATE",date_fields=dates,id_fields=matches,
                                candidates=fields,row_sha256=sha256(json.dumps(row,sort_keys=True).encode()).hexdigest(),
@@ -94,10 +96,13 @@ def run(dest):
     gate = json.loads((HERE/"SOURCE_ADMISSION.json").read_bytes())
     require(gate["mode"] == "LOCATORS_AND_ENV_ONLY" and gate["base"] == BASE
             and gate["script"] == sha256(Path(__file__).read_bytes()).hexdigest())
+    require(gate["independent"] == "PASS" and gate["annual"] == "NOT_GRANTED")
+    dest.mkdir()
+    gd = sp.check_output(["git","rev-parse","--path-format=absolute","--git-common-dir"],cwd=HERE).decode().strip()
+    (Path(gd)/"r60-hq-source-once").touch(exist_ok=False)
     queue = selection()
     results = {k:find(raw(k),FILES[k][2],queue,k) for k in ("D20","D21")}
     results["ENV"] = env()
-    dest.mkdir()
     for name,obj in results.items():
         (dest/(name+".json")).write_text(json.dumps(obj,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print("LOCATOR COUNTS",len(results["D20"]["locators"]),len(results["D21"]["locators"]),
@@ -115,6 +120,9 @@ def test():
     require([q["match"] for q in x] == ["ID_DATE","SYMBOL_DATE"])
     require(x[0]["candidates"] == {"amount":"0.12","pay_date":"2020-07-07"} and not x[1]["candidates"])
     require("untrusted" not in repr(x))
+    for sample in ("not_ex_date,previous_symbol,actual_pay_date,total_amount\n2020-06-12,FAKE,2020-07-07,100\n",
+                   "ex_date,ticker,cusip\n2020-06-12,FAKE,OTHER\n"):
+        require(not find(sample.encode(),1,[item],"TEST")["locators"])
     for sample in (header+body, "ex,ex\n", "ex\n1,2\n"):
         try:
             find(sample.encode(),1,[item],"TEST")
