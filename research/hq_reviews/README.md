@@ -13,6 +13,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R82](r82/HQ_REVIEW_R82.md) | Когда деньги можно использовать в следующем решении | [Раздел главы](r83/CHAPTER.md), [125 событий](r83/inputs/events.csv), [504 сессии](r83/inputs/dates.csv), [приемка](r83/review/RESULT.md) |
 | [R81](r81/HQ_REVIEW_R81.md) | Что меняется при переносе годовых программ на соседние годы | [Раздел главы](r82/CHAPTER.md), [36 сигналов](r82/inputs/signals.csv), [календарь](r82/inputs/access.csv), [приемка](r82/review/RESULT.md) |
 | [R80](r80/HQ_REVIEW_R80.md) | Устойчивость сравнения прогнозов B и H по выпускам и корзине к пропускам на трех стартах | [Раздел главы](r81/CHAPTER.md), [границы](r81/inputs/comparison.csv), [покрытие](r81/inputs/coverage.csv), [приемка](r81/review/RESULT.md) |
 | [R79](r79/HQ_REVIEW_R79.md) | Как смена прогноза меняет рост и разброс и что можно определить из трех счетов | [Раздел главы](r80/CHAPTER.md), [потребность в ценах](r80/inputs/identification.csv), [исходы](r80/outcomes.csv), [приемка](r80/review/RESULT.md) |
