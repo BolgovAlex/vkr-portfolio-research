@@ -44,7 +44,8 @@ def process(request: dict) -> dict:
     active, exits, seen = [], [], set()
     checked_marks: dict[str, int] = {}
     missing_mark, missing_prior = [], []
-    equity_micro = 0
+    equity_lower_micro = 0
+    unpriced_holding = False
     for row in rows:
         if not isinstance(row, dict):
             return refuse("STOP", "строка среза должна быть словарем")
@@ -71,17 +72,24 @@ def process(request: dict) -> dict:
         if held:
             if prior is None:
                 missing_prior.append(sid)
+            elif mark is not None and mark != prior:
+                return refuse("STOP", f"отметка {sid} расходится с собственной оценкой того же закрытия")
+            # Одна известная отметка ограничивает NAV, но не закрывает пропуск второй
+            known_price = prior if prior is not None else mark
+            if known_price is None:
+                unpriced_holding = True
+                equity_lower_micro += held * CENT_MICRO
             else:
-                if mark is not None and mark != prior:
-                    return refuse("STOP", f"отметка {sid} расходится с собственной оценкой того же закрытия")
-                equity_micro += held * prior * CENT_MICRO
+                equity_lower_micro += held * known_price * CENT_MICRO
 
     if len(active) > 16:
         return refuse("STOP", "ожидаются ровно 16 разных активных выпусков")
-    if all(key in money for key in MONEY):
-        total = equity_micro + sum(money[key] for key in MONEY[:-1])
-        complete_equity = len(active) == 16 and not missing_prior
-        if total > money["nav_micro"] or (complete_equity and total != money["nav_micro"]):
+    nav = money.get("nav_micro")
+    if nav is not None:
+        known_money = sum(money[key] for key in MONEY[:-1] if key in money)
+        nav_lower = equity_lower_micro + known_money
+        nav_determined = len(active) == 16 and len(money) == len(MONEY) and not unpriced_holding
+        if nav < nav_lower or (nav_determined and nav != nav_lower):
             return refuse("STOP", "NAV расходится с акциями, кассой и двумя видами требований")
     if len(active) < 16:
         missing_input.append("active_rows")
@@ -90,5 +98,5 @@ def process(request: dict) -> dict:
                       missing_mark_ids=missing_mark, missing_prior_ids=missing_prior)
 
     ordered_exits = sorted(exits)
-    return dict(status="OK", active_ids=active, exits=ordered_exits, equity_micro=equity_micro,
+    return dict(status="OK", active_ids=active, exits=ordered_exits, equity_micro=equity_lower_micro,
                 marks_cents={sid: checked_marks[sid] for sid in (*active, *ordered_exits)})

@@ -20,6 +20,23 @@ from run import CALENDAR, R71, calculate, read_csv, write
 ROOT = ROLE.parents[4]
 
 
+def partial_nav_state():
+    return {
+        "op": "decision_marks",
+        "model": "H",
+        "signal": "2019-12-31",
+        "cash_micro": 100_000_000,
+        "pending_micro": 0,
+        "rights_micro": 0,
+        "nav_micro": 101_000_000,
+        "rows": [
+            {"security_id": sid, "active": True, "held": int(i == 0),
+             "mark_cents": 100, "prior_cents": None}
+            for i, sid in enumerate(ACTIVE)
+        ],
+    }
+
+
 class DecisionTests(unittest.TestCase):
     def test_exact_book_order_and_only_required_marks(self):
         state = new_state()
@@ -90,6 +107,55 @@ class DecisionTests(unittest.TestCase):
         q = copy.deepcopy(probes["missing_held_prior"])
         q["cash_micro"] = q["nav_micro"] + 1
         self.assertEqual(process(q)["status"], "STOP")
+
+    def test_nav_with_one_known_same_close_quote(self):
+        for missing in ("prior", "mark"):
+            q = partial_nav_state()
+            q["rows"][0].update(mark_cents=100, prior_cents=100)
+            q["rows"][0][f"{missing}_cents"] = None
+            for nav, expected in ((100_000_000, "STOP"), (101_000_000, "UNKNOWN"), (101_000_001, "STOP")):
+                with self.subTest(missing=missing, nav=nav):
+                    q["nav_micro"] = nav
+                    result = process(q)
+                    self.assertEqual(result["status"], expected)
+                    if expected == "UNKNOWN":
+                        self.assertEqual(result[f"missing_{missing}_ids"], [ACTIVE[0]])
+                        self.assertNotIn("marks_cents", result)
+
+    def test_nav_floor_with_two_missing_quotes(self):
+        q = partial_nav_state()
+        for held in (1, 3):
+            q["rows"][0].update(held=held, mark_cents=None)
+            floor = q["cash_micro"] + held * CENT_MICRO
+            for nav, expected in ((q["cash_micro"], "STOP"), (floor - 1, "STOP"),
+                                  (floor, "UNKNOWN"), (floor + held * CENT_MICRO, "UNKNOWN")):
+                with self.subTest(held=held, nav=nav):
+                    q["nav_micro"] = nav
+                    result = process(q)
+                    self.assertEqual(result["status"], expected)
+                    if expected == "UNKNOWN":
+                        self.assertEqual(result["missing_prior_ids"], [ACTIVE[0]])
+                        self.assertEqual(result["missing_mark_ids"], [ACTIVE[0]])
+                        self.assertNotIn("equity_micro", result)
+
+    def test_nav_floor_when_a_money_component_is_missing(self):
+        components = {"cash_micro": 100_000_000, "pending_micro": 500_000, "rights_micro": 250_000}
+        for missing in components:
+            for mark in (100, None):
+                q = partial_nav_state()
+                q.update(components)
+                q[missing] = None
+                q["rows"][0]["mark_cents"] = mark
+                floor = sum(value for key, value in components.items() if key != missing)
+                floor += (mark if mark is not None else 1) * CENT_MICRO
+                for nav, expected in ((floor - 1, "STOP"), (floor, "UNKNOWN"), (floor + 1, "UNKNOWN")):
+                    with self.subTest(missing=missing, mark=mark, nav=nav):
+                        q["nav_micro"] = nav
+                        result = process(q)
+                        self.assertEqual(result["status"], expected)
+                        if expected == "UNKNOWN":
+                            self.assertEqual(result["missing_fields"], [missing])
+                            self.assertNotIn("equity_micro", result)
 
     def test_rejects_bad_types_duplicate_and_excess_active(self):
         for key, value in (("held", True), ("active", 1), ("mark_cents", 0), ("prior_cents", False), ("held", -1)):
