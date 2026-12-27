@@ -49,6 +49,29 @@ def content(role, file):
     return text.translate(str.maketrans({"\u0451":"е", "\u0401":"Е", "\u2014":"-", "\u00b7":","}))
 
 
+# В главе условия сравнения вводятся один раз перед всеми разделами
+LEADS = {
+    "sol_2": "В таблице расходы приведены положительными суммами. Чтобы получить стоимость портфеля, к начальному капиталу прибавляем переоценку акций и начисленные дивиденды, затем вычитаем расходы",
+    "sol_1": "Откуда взялись 2 372,81 USD ценового преимущества? Первая сделка состоялась в модели 2 января, вторая - 3 февраля. Поэтому сначала сравним позиции между сделками, затем рассмотрим остаток февраля. Эти интервалы отличаются от календарных месяцев",
+    "sol_4": "Те же 2 372,81 USD можно разделить по времени изменения цены. Если за ориентир взять отметки на сигналах, на движение до условного исполнения приходится 311,26 USD, или 13,12% ценовой разницы. Эта сумма уже входит в разложение по масштабу вложений и составу бумаг",
+    "sol_3": "Учет только состоявшихся в модели выплат увеличивает разницу между Келли с бустингом и календарным Марковицем на 58,65 USD за два месяца. На четырех январских закрытиях меняется и лидер",
+}
+
+
+def chapter_text(role, section):
+    title, lead, body = section.split("\n\n", 2)
+    if role in LEADS:
+        lead = LEADS[role]
+    if role == "sol_2":
+        body = body.replace("Фактическая январская разность", "Январская разность с учетом всех трех статей")
+    if role == "astra":
+        marker = "Разберем разницу в два шага."
+        if body.count(marker) != 1:
+            raise ValueError(("STOP", role, "comparison"))
+        body = marker + body.split(marker)[1]
+    return "\n\n".join((title, lead, body))
+
+
 def assemble(folder):
     chapter, answers = [INTRO], [SPEECH]
     for role in ROLES:
@@ -56,11 +79,15 @@ def assemble(folder):
         ref = "../r57/results/" + role + "/output/"
         if not section.startswith("## ") or section.count("](figure.svg)") != 1:
             raise ValueError(("STOP", role, "section"))
-        chapter.append(section.replace("](figure.svg)", "](" + ref + "figure.svg)"))
+        chapter.append(chapter_text(role, section).replace("](figure.svg)", "](" + ref + "figure.svg)"))
         defense = content(role, "defense.md")
         title = section.splitlines()[0]
         if defense.startswith("#"):
             defense = re.sub(r"^#+ [^\n]+\n+", "", defense, count=1)
+        defense = re.sub(r"^(?:## |\*\*)Тезис для выступления(?:\*\*)?\n+", "", defense)
+        defense = re.sub(r"^(?:## |\*\*)(.+?\?)(?:\*\*)?$", r"### \1", defense, flags=re.M)
+        if defense.count("### ") != 2:
+            raise ValueError(("STOP", role, "questions"))
         answers.append(title + "\n\n" + defense)
     chapter.append(END)
     folder.mkdir()
