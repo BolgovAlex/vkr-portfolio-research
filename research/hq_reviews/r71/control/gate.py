@@ -144,13 +144,18 @@ def occupy():
     local = Path(git("rev-parse","--path-format=absolute","--git-common-dir"))/TRIAL
     entry = dict(trial=TRIAL,approval=digest(APPROVAL),parent=head,utc=now().isoformat(),
                  nonce=os.urandom(16).hex())
+    enabled()
     save(local,entry)
+    enabled()
     save(START,entry)
+    enabled()
     git("add",rel(START))
+    enabled()
     git("commit","-qm","Занять единственную парную попытку E и C")
     mark = git("rev-parse","HEAD")
     need(git("show","-s","--format=%P",mark)==head and
          git("diff","--name-only",head,mark)==rel(START),"START")
+    enabled()
     git("push","-q",REMOTE,mark+":"+REF)
     need(git("ls-remote",REMOTE,REF).split()==[mark,REF] and
          not git("status","--porcelain"),"UNCONFIRMED_START")

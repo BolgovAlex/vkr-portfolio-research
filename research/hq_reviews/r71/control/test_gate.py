@@ -16,6 +16,24 @@ class Authorization(TestCase):
             with self.assertRaisesRegex(ValueError,"TIME_LIMIT"):
                 g.enabled()
 
+    def test_overrun(self):
+        before = g.CUTOFF-g.datetime.resolution
+        called = []
+        with patch.object(g,"now",side_effect=[before,g.CUTOFF]):
+            with self.assertRaisesRegex(ValueError,"TIME_LIMIT"):
+                control.timed(called.append)("inputs")
+        with patch.object(g,"now",return_value=g.CUTOFF):
+            with self.assertRaisesRegex(ValueError,"TIME_LIMIT"):
+                control.timed(called.append)("rights")
+            with tempfile.TemporaryFile() as f:
+                for kind in ("decision","session"):
+                    with self.assertRaisesRegex(ValueError,"TIME_LIMIT"):
+                        control.persist(f,{"kind":kind})
+                control.persist(f,{"kind":"stop"})
+                f.seek(0)
+                self.assertEqual(f.read(),g.canonical({"kind":"stop"}))
+        self.assertEqual(called,["inputs"])
+
     def test_manifest(self):
         self.assertEqual(g.MANIFEST.read_bytes(),g.canonical(g.program()))
         self.assertEqual(len(g.sources()),len(set(g.sources())))
@@ -30,6 +48,25 @@ class Authorization(TestCase):
             with self.assertRaises(FileExistsError):
                 g.save(file,{"trial":"B"})
             self.assertEqual(g.read(file),{"trial":"A"})
+
+    def test_journal_bytes(self):
+        import gzip
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder)/"trial.jsonl"
+            sample = [{"model":"C","n":1}]
+            raw = g.canonical(sample[0])
+            file.write_bytes(raw)
+            self.assertEqual(control.unpack(file),sample)
+            packed = file.with_suffix(".jsonl.gz")
+            packed.write_bytes(gzip.compress(raw))
+            with self.assertRaisesRegex(ValueError,"COPY_"):
+                control.unpack(file)
+            file.unlink()
+            self.assertEqual(control.unpack(file),sample)
+            for changed in (b" "+raw, raw.rstrip(), b'{"model":"E","model":"C","n":1}\n'):
+                packed.write_bytes(gzip.compress(changed))
+                with self.assertRaisesRegex(ValueError,"BYTES_"):
+                    control.unpack(file)
 
     def test_remote_and_grant(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -77,6 +114,8 @@ class Arithmetic(TestCase):
             self.assertEqual(len(links),3)
             self.assertEqual(result["end_nav_micro"],report.CAPITAL if model=="C" else 100301133984)
             self.assertEqual(result["turnover_micro"]==0,model=="C")
+            self.assertEqual(result["end_nav_usd"],"100000.000000" if model=="C" else "100301.133984")
+            self.assertEqual(result["cost_usd"],report.usd(result["cost_micro"]))
             with self.assertRaises(ValueError):
                 report.summarize(model,days[:7]+days[8:],calendar)
             days[10]["cash_micro"] -= 1

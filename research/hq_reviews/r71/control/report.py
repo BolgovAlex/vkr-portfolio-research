@@ -17,6 +17,10 @@ def fmt(n):
     return format(n,".12f")
 
 
+def usd(micro):
+    return format(D(micro)/1000000,".6f")
+
+
 def save_csv(file,rows):
     with file.open("x",encoding="utf-8",newline="") as out:
         writer = DictWriter(out,fieldnames=list(rows[0]),lineterminator="\n")
@@ -84,7 +88,8 @@ def summarize(model,days,calendar):
         high = max(nav,high)
         maximum = max(maximum,D(high-nav)/high)
         prev = nav
-    return dict(model=model,end_nav_micro=prev,growth_log_bp=fmt(10000*(D(prev)/CAPITAL).ln()),
+    return dict(model=model,end_nav_micro=prev,end_nav_usd=usd(prev),cost_usd=usd(totals["cost"]),
+                turnover_usd=usd(totals["turnover"]),growth_log_bp=fmt(10000*(D(prev)/CAPITAL).ln()),
                 drawdown_pct=fmt(100*maximum),stock_min_pct=fmt(min(exposures)*100),
                 stock_mean_pct=fmt(100*sum(exposures)/len(exposures)),stock_max_pct=fmt(max(exposures)*100),
                 closes_over_80=sum(x>D("0.8") for x in exposures),
@@ -99,6 +104,8 @@ def contrasts(annual):
     for pair in PAIRS:
         a,b = (lookup[m] for m in pair.split("-"))
         row = dict(pair=pair,gap_micro=a["end_nav_micro"]-b["end_nav_micro"])
+        row["gap_usd"] = usd(row["gap_micro"])
+        row["cost_usd"] = usd(a["cost_micro"]-b["cost_micro"])
         row["log_bp"] = fmt(10000*(D(a["end_nav_micro"])/b["end_nav_micro"]).ln())
         for field in ("drawdown_pct","turnover_pct_initial","cost_bp_initial"):
             key = field.replace("pct","pp")

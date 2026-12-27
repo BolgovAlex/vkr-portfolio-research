@@ -19,19 +19,24 @@ def audit(rows,model,windows,proof):
     return answer
 
 
-def replay(folder,model):
+def unpack(file):
     import json
+    compressed = file.with_suffix(".jsonl.gz")
+    g.need(file.is_file()!=compressed.is_file(),"COPY_"+file.name)
+    raw = file.read_bytes() if file.is_file() else gzip.decompress(compressed.read_bytes())
+    rows = [json.loads(s) for s in raw.splitlines()]
+    g.need(raw==b"".join(g.canonical(row) for row in rows),"BYTES_"+file.name)
+    return rows
+
+
+def replay(folder,model):
     api = g.via("r69/results/sol_2/adapter")
     windows = api.calendar(api.pinned_manifest())
     arguments = []
     summaries = []
     for path in ("nominal","zero"):
         file,source = paths(path,model)
-        data = folder/file.name
-        compressed = data.with_suffix(".jsonl.gz")
-        g.need(data.is_file()!=compressed.is_file(),"COPY_"+file.name)
-        raw = data.read_bytes() if data.is_file() else gzip.decompress(compressed.read_bytes())
-        rows = [json.loads(s) for s in raw.splitlines()]
+        rows = unpack(folder/file.name)
         summary = g.read(folder/source.name)
         g.need(summary["status"]=="OK" and len(rows)==264 and summary["decisions"]==12 and
                summary["transitions"]==252 and summary["model"]==model,"INCOMPLETE_"+file.name)
@@ -44,6 +49,21 @@ def replay(folder,model):
     answer = audit(arguments,model,windows,summaries[0])
     g.need(arguments[0]==arguments[2] and summaries[0]==summaries[1],"ZERO")
     return arguments[0],answer
+
+
+def timed(operation):
+    def checked(*args):
+        g.enabled()
+        value = operation(*args)
+        g.enabled()
+        return value
+    return checked
+
+
+def persist(file,row):
+    if row["kind"]!="stop":
+        g.enabled()
+    g.append(file,row)
 
 
 def execute():
@@ -82,28 +102,29 @@ def execute():
                     return feed.inputs(signal,day)
 
                 def save(row):
-                    g.append(file,row)
+                    persist(file,row)
                     if row["kind"]=="decision":
                         item["saved"] = row["signal"]
                     elif row["kind"]=="session":
                         item["accepted"] += 1
                         item["last_close"] = row["date"]
 
-                result = s2.drive(model,feed.windows,feed.at_signal,inputs,decision,
-                                  s3.process,s4.process,s3.prepare,s4.prepare,save)
+                g.enabled()
+                result = s2.drive(model,feed.windows,timed(feed.at_signal),timed(inputs),timed(decision),
+                                  timed(s3.process),timed(s4.process),timed(s3.prepare),timed(s4.prepare),save)
             g.save(receipt,result)
             item["status"] = result["status"]
             g.need(item["status"]=="OK" and (item["decisions"],item["accepted"])==(12,252),
                    (model,path,result.get("issues")))
             # На одном пути проверяем каждую копию до перехода к следующему счету
-            import json
-            rows = [json.loads(line) for line in journal.read_bytes().splitlines()]
+            rows = unpack(journal)
             tip = result["journal_sha256"]
-            audit((rows,tip,rows,tip),model,feed.windows,result)
+            timed(audit)((rows,tip,rows,tip),model,feed.windows,result)
             if path=="zero":
-                verified = replay(g.RECORD,model)[1]
+                verified = timed(replay)(g.RECORD,model)[1]
                 g.save(g.RECORD/("audit_"+model+".json"),verified)
         g.need(status["decisions"]==48 and status["transitions"]==1008,"BUDGET")
+        g.enabled()
         status["status"] = "COMPLETE"
     except Exception as exc:
         status["cause"] = [type(exc).__name__,str(exc)[:240]]
