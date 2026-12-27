@@ -1,0 +1,72 @@
+{
+  "id": "R62-astra-1",
+  "date": "2026-12-27",
+  "scope": "US_STATIC_DEVELOPMENT",
+  "question": "Какие ошибки вызвали апрельский эффект и как портфельные веса меняют сравнение на общих полных интервалах?",
+  "base_sha": "a078041f809e97ed50f547a9735e13ae5aefe3a3",
+  "method_sha": "b80b40639b0bc7c12778464be6b28d0f0c849443",
+  "code_sha": "4823f88ea178e99133fb0079975b717d007878c5",
+  "inputs": "inputs.sha256",
+  "method": "METHOD.md",
+  "config": {
+    "levels": [
+      "0.05",
+      "0.50",
+      "0.95"
+    ],
+    "direction": "boosted_market - history",
+    "domain": "one common y >= -1 per dated missing label",
+    "calendar_first_entry": "2020-01-02",
+    "calendar_last_exit": "2020-12-01",
+    "cutoff": "2020-12-30",
+    "weight_cutoff": "2020-03-31",
+    "last_weighted_exit": "2020-03-02",
+    "weight": "shares x cents x 10000 / nav, equal complete intervals",
+    "seed": null,
+    "post_hoc": "Разделение изменения весов на долю акций и состав поясняет уже измеренную разность",
+    "market_calls": 0,
+    "slots": "NOT_GRANTED",
+    "annual_market_path": "STOP",
+    "unknown": "Две метки из 176, выход для декабря, время публикации и полнота событий"
+  },
+  "runtime": [
+    "CPython 3.13.2",
+    "CPython 3.13.16"
+  ],
+  "dependencies": "stdlib",
+  "commands": [
+    "python3.13 -I -B research/hq_reviews/r62/results/astra/test.py",
+    "python3.13 -I -B research/hq_reviews/r62/results/astra/run.py ROOT OUT"
+  ],
+  "log": {
+    "kit_sha256": {
+      "r59": "OK",
+      "r60": "OK",
+      "r61": "OK",
+      "r62": "OK"
+    },
+    "author_tests_both_versions": [
+      "test_artifacts (__main__.Development.test_artifacts) ... ok",
+      "test_calendar_boundaries (__main__.Development.test_calendar_boundaries) ... ok",
+      "test_independent_weights_prices_and_signed_effects (__main__.Development.test_independent_weights_prices_and_signed_effects) ... ok",
+      "test_joint_nodes_grid_and_signed_coefficients (__main__.Mathematics.test_joint_nodes_grid_and_signed_coefficients) ... ok",
+      "test_mechanism_and_bounds (__main__.Mathematics.test_mechanism_and_bounds) ... ok",
+      "test_partition_both_directions_and_ties (__main__.Mathematics.test_partition_both_directions_and_ties) ... ok",
+      "test_annual_common_outcomes_and_inactive (__main__.Slices.test_annual_common_outcomes_and_inactive) ... ok",
+      "test_common_prefix_stops_before_missing_book (__main__.Slices.test_common_prefix_stops_before_missing_book) ... ok",
+      "test_duplicate_day_and_holding (__main__.Slices.test_duplicate_day_and_holding) ... ok",
+      "test_invalid_date_and_no_fallback (__main__.Slices.test_invalid_date_and_no_fallback) ... ok",
+      "test_omitted_held_row (__main__.Slices.test_omitted_held_row) ... ok",
+      "test_price_gap_and_nav_conflict (__main__.Slices.test_price_gap_and_nav_conflict) ... ok",
+      "test_short_prefix_uses_no_future_values (__main__.Slices.test_short_prefix_uses_no_future_values) ... ok",
+      "test_zero_weight_does_not_block (__main__.Slices.test_zero_weight_does_not_block) ... ok"
+    ],
+    "byte_comparison": "OK",
+    "files": 14,
+    "review": "HQ_PENDING"
+  },
+  "results": "output/summary.json",
+  "synthetic": "output/synthetic.json",
+  "hashes": "output/sha256.txt",
+  "hash_list_sha256": "ccf4a1b5b188d29681013916fec41743371a9d34e3d974b2a1324767dfafad9f"
+}
