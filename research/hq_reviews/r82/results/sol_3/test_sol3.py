@@ -42,6 +42,94 @@ class RightsTransfer(unittest.TestCase):
             cls.probes[year] = {case["name"]: case["response"] for case in result}
             cls.fixtures[year] = fixture
 
+    def assert_rejects_security(self, request, field, invalid):
+        result = adapter.process(request)
+        self.assertEqual(result["status"], "STOP")
+        self.assertEqual(set(result), {"status", "issues"})
+        self.assertEqual(result["issues"][0]["reason"], "INVALID_SYNTHETIC_SECURITY")
+        self.assertIn(f"/{field}/", f"/{result['issues'][0]['key']}")
+        self.assertTrue(result["issues"][0]["key"].endswith(f"/{invalid}"))
+
+    def test_rejects_non_namespace_ids_coverage_events_stock_and_marks(self):
+        invalid = "CUSIP.XX0000001"
+        for name in ("ids", "coverage", "events", "stock", "marks_cents"):
+            with self.subTest(field=name):
+                req = deepcopy(self.snapshots["2021"]["second"])
+                if name == "ids":
+                    req[name][0] = invalid
+                elif name == "coverage":
+                    key = next(iter(req[name]))
+                    req[name][invalid] = req[name].pop(key)
+                elif name == "events":
+                    req[name][0]["security_id"] = invalid
+                else:
+                    values = req["account"][name]
+                    key = next(iter(values))
+                    values[invalid] = values.pop(key)
+                self.assert_rejects_security(req, name, invalid)
+
+    def test_rejects_consistent_substitution_even_with_empty_stock(self):
+        req = deepcopy(self.snapshots["2021"]["first"])
+        old = req["events"][0]["security_id"]
+        for invalid in ("CUSIP.XX0000001", "CUSIP.ZZ000000١", "CUSIP.ZZ000001", "CUSIP.ZZ00000001", "CUSIP.ZZ0000001\n"):
+            with self.subTest(invalid=invalid):
+                changed = deepcopy(req)
+                changed["ids"][changed["ids"].index(old)] = invalid
+                changed["coverage"][invalid] = changed["coverage"].pop(old)
+                changed["events"][0]["security_id"] = invalid
+                self.assert_rejects_security(changed, "ids", invalid)
+
+    def test_rejects_non_namespace_security_in_history_queues(self):
+        ok = "CUSIP.ZZ0000099"
+        invalid = "CUSIP.XX0000001"
+        base = self.snapshots["2021"]["departed_payment_request"]
+        for name in ("rights", "unsettled", "paid_at_close", "request_paid_at_close"):
+            with self.subTest(field=name):
+                req = deepcopy(base)
+                account = req["account"]
+                if name == "rights":
+                    item = account[name][0]
+                elif name == "unsettled":
+                    item = {"security_id": ok, "origin": account["date"], "release": req["date"], "amount_micro": 1}
+                    account[name] = [item]
+                    account["nav_micro"] += 1
+                else:
+                    item = {"security_id": ok, "origin": account["date"], "planned": account["date"], "amount_micro": 0}
+                    container = account if name == "paid_at_close" else req
+                    container["paid_at_close"] = [item]
+                self.assertEqual(adapter.process(req)["status"], "OK")
+                item["security_id"] = invalid
+                self.assert_rejects_security(req, name.removeprefix("request_"), invalid)
+
+    def test_dividend_and_split_share_coverage_but_are_not_duplicates(self):
+        base = deepcopy(self.snapshots["2019"]["first"])
+        dividend = base["events"][0]
+        sid = dividend["security_id"]
+        split = {**dividend, "kind": "splits", "status": "STOP", "cash_usd": "", "ratio": "2/1", "scheduled": "", "rows": "2"}
+        base["events"].append(split)
+        base["coverage"][sid] = 3
+        result = adapter.process(base)
+        self.assertEqual(result["status"], "OK")
+        self.assertEqual(result["registered_events"], 2)
+        self.assertEqual((result["earned"], result["paid"], result["rights"]), ([], [], []))
+        self.assertEqual([row["reason"] for row in result["diagnostics"]], ["NO_INCOMING_POSITION", "UNRESOLVED_BASIS"])
+
+        wrong_count = {**base, "coverage": {**base["coverage"], sid: 2}}
+        self.assertEqual(adapter.process(wrong_count)["issues"][0]["reason"], "COVERAGE_EVENT_MISMATCH")
+        duplicate = {**base, "events": [dividend, split, dividend], "coverage": {**base["coverage"], sid: 4}}
+        self.assertEqual(adapter.process(duplicate)["issues"][0]["reason"], "DUPLICATE_EVENT")
+
+        held = deepcopy(self.snapshots["2019"]["second"])
+        sid_held = held["events"][0]["security_id"]
+        self.assertGreater(held["account"]["stock"][sid_held], 0)
+        another = {**split, "security_id": sid_held, "date": held["date"], "signal": held["signal"]}
+        held["events"].append(another)
+        held["coverage"][sid_held] += 2
+        stopped = adapter.process(held)
+        self.assertEqual(stopped["status"], "STOP")
+        self.assertEqual(stopped["issues"][0]["reason"], "UNRESOLVED_BASIS")
+        self.assertNotIn("earned", stopped)
+
     def test_calendar_and_event_row_totals(self):
         self.assertEqual(self.static["sessions_checked"], 504)
         self.assertEqual(self.static["event_keys"], 286)

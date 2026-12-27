@@ -5,6 +5,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
+import re
 
 
 MODELS = ("H", "B", "M")
@@ -12,6 +13,7 @@ END = {"2019": "2019-12-31", "2021": "2021-12-31"}
 MICRO = 1_000_000
 OUTSIDE = "OUTSIDE"
 UNKNOWN = "UNKNOWN"
+SYNTHETIC_SECURITY = re.compile(r"CUSIP\.ZZ[0-9]{7}")
 EVENT_FIELDS = (
     "year", "signal", "date", "security_id", "trading", "kind", "rows", "status", "cash_usd", "ratio", "scheduled",
 )
@@ -51,6 +53,17 @@ def field(record, name, key, status="STOP"):
 def rows(value, key):
     require(isinstance(value, list) and all(isinstance(row, dict) for row in value), key, "EXPECTED_ROW_LIST")
     return value
+
+
+def require_synthetic_security(sid, key):
+    require(isinstance(sid, str) and SYNTHETIC_SECURITY.fullmatch(sid) is not None,
+            f"{key}/{sid}", "INVALID_SYNTHETIC_SECURITY")
+
+
+def validate_paid_at_close(record, key):
+    if "paid_at_close" in record:
+        for item in rows(record["paid_at_close"], key):
+            require_synthetic_security(item.get("security_id"), key)
 
 
 def plan_close(trading, planned):
@@ -110,12 +123,16 @@ def prior_amounts(account, model, prior, start, year, trading):
     marks = field(account, "marks_cents", "account")
     cash = nonnegative(field(account, "cash_micro", "account"), "account/cash_micro")
     nav = nonnegative(field(account, "nav_micro", "account"), "account/nav_micro")
-    require(isinstance(stock, dict) and isinstance(marks, dict) and stock.keys() == marks.keys(),
-            "account/stock", "STOCK_AND_MARKS_MISMATCH")
+    require(isinstance(stock, dict) and isinstance(marks, dict), "account/stock", "STOCK_AND_MARKS_MISMATCH")
+    for name, mapping in (("stock", stock), ("marks_cents", marks)):
+        for sid in mapping:
+            require_synthetic_security(sid, f"account/{name}")
+    require(stock.keys() == marks.keys(), "account/stock", "STOCK_AND_MARKS_MISMATCH")
+    validate_paid_at_close(account, "account/paid_at_close")
     equity = 0
     for sid, held in stock.items():
         key = f"account/{sid}"
-        require(isinstance(sid, str) and sid and nonnegative(held, key) > 0 and nonnegative(marks[sid], key) > 0,
+        require(nonnegative(held, key) > 0 and nonnegative(marks[sid], key) > 0,
                 key, "EXPECTED_POSITIVE_STOCK_AND_PRICE")
         equity += held * marks[sid] * 10_000
 
@@ -128,7 +145,7 @@ def prior_amounts(account, model, prior, start, year, trading):
         for row in rows(values, group):
             sid, origin = row.get("security_id"), row.get("origin")
             key = f"{year}/{group}/{origin}/{sid}"
-            require(isinstance(sid, str) and sid, key, "INVALID_SECURITY")
+            require_synthetic_security(sid, f"{year}/{group}/{origin}")
             iso(origin, key)
             require(start < origin <= prior and origin in sessions, key, "ORIGIN_OUTSIDE_VERIFIED_START")
             require((sid, origin) not in seen, key, "DUPLICATE_PRIOR_KEY")
@@ -154,9 +171,13 @@ def tape(year, signal, day, ids, coverage, events):
     prefix = f"{year}/{day}"
     require(isinstance(ids, list) and bool(ids) and all(isinstance(sid, str) and sid for sid in ids),
             prefix, "EXPECTED_NONEMPTY_ID_LIST")
+    for sid in ids:
+        require_synthetic_security(sid, f"{prefix}/ids")
     securities = set(ids)
     require(len(securities) == len(ids), prefix, "DUPLICATE_ID")
     require(isinstance(coverage, dict), prefix, "EXPECTED_COVERAGE_MAP")
+    for sid in coverage:
+        require_synthetic_security(sid, f"{prefix}/coverage")
     require(coverage.keys() <= securities, prefix, "COVERAGE_OUTSIDE_IDS")
     source = {}
     counts = {}
@@ -165,22 +186,24 @@ def tape(year, signal, day, ids, coverage, events):
         key = f"{prefix}/{sid}"
         require(event.keys() == set(EVENT_FIELDS) and all(isinstance(value, str) for value in event.values()),
                 key, "INVALID_EVENT_ROW")
+        require_synthetic_security(sid, f"{prefix}/events")
         require(event["year"] == year and event["signal"] == signal and event["date"] == day
                 and event["trading"] == "1" and sid in securities, key, "EVENT_OUTSIDE_DATED_SLICE")
-        require(sid not in source, key, "DUPLICATE_EVENT")
+        event_key = (sid, event["kind"])
+        require(event_key not in source, key, "DUPLICATE_EVENT")
         require(event["rows"].isascii() and event["rows"].isdigit(), key, "INVALID_EVENT_COUNT")
         try:
             count = int(event["rows"])
         except ValueError:
             raise ContractError("STOP", key, "INVALID_EVENT_COUNT") from None
         require(count > 0, key, "INVALID_EVENT_COUNT")
-        source[sid] = event
-        counts[sid] = count
+        source[event_key] = event
+        counts[sid] = counts.get(sid, 0) + count
     for sid in sorted(securities):
         key = f"{prefix}/{sid}"
         require(sid in coverage, key, "MISSING_COVERAGE", UNKNOWN)
         require(nonnegative(coverage[sid], key) == counts.get(sid, 0), key, "COVERAGE_EVENT_MISMATCH")
-    ordered = [source[sid] for sid in sorted(source)]
+    ordered = [source[key] for key in sorted(source)]
     signed = {"universe": sorted(securities), "date": day, "events": ordered}
     digest = hashlib.sha256(json.dumps(signed, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
     return securities, ordered, {
@@ -220,6 +243,7 @@ def _rights(request):
     day, signal = iso(request.get("date"), "date"), iso(request.get("signal"), "signal")
     key = f"{year}/{day}"
     require(signal < day and day[:4] == year and day <= END[year], key, "INVALID_RIGHTS_DATE")
+    validate_paid_at_close(request, f"{key}/paid_at_close")
     trading, prior, start = read_calendar(field(request, "calendar", key, UNKNOWN), year, signal, day)
     stock, old_rights = prior_amounts(field(request, "account", key, UNKNOWN), model, prior, start, year, trading)
     ids, events, metadata = tape(
