@@ -1,0 +1,227 @@
+{
+  "status": "OK",
+  "source_commit": "d887d4f0f6c96e9dda334298c8bf450bb206435c",
+  "scope": "US_DEVELOPMENT_STATIC_AND_SYNTHETIC",
+  "real_account_transitions": 0,
+  "market_execution_availability": "UNKNOWN",
+  "static": {
+    "all": {
+      "sessions": 756,
+      "prices_ok": 737,
+      "events_ok": 737,
+      "release_ok": 747,
+      "all_ok": 729,
+      "incomplete": 27,
+      "prices_missing": 19,
+      "event_conditions_missing": 19,
+      "release_outside": 9,
+      "prices_and_events_missing": 19,
+      "prices_and_release_missing": 1,
+      "events_and_release_missing": 1,
+      "all_three_missing": 1,
+      "exact_reason_sets": {
+        "complete": 729,
+        "price+events": 18,
+        "price+events+release": 1,
+        "release": 8
+      }
+    },
+    "years": {
+      "2019": {
+        "sessions": 252,
+        "prices_ok": 244,
+        "events_ok": 244,
+        "release_ok": 249,
+        "all_ok": 241,
+        "incomplete": 11,
+        "prices_missing": 8,
+        "event_conditions_missing": 8,
+        "release_outside": 3,
+        "prices_and_events_missing": 8,
+        "prices_and_release_missing": 0,
+        "events_and_release_missing": 0,
+        "all_three_missing": 0,
+        "exact_reason_sets": {
+          "complete": 241,
+          "price+events": 8,
+          "release": 3
+        }
+      },
+      "2020": {
+        "sessions": 252,
+        "prices_ok": 249,
+        "events_ok": 249,
+        "release_ok": 249,
+        "all_ok": 246,
+        "incomplete": 6,
+        "prices_missing": 3,
+        "event_conditions_missing": 3,
+        "release_outside": 3,
+        "prices_and_events_missing": 3,
+        "prices_and_release_missing": 0,
+        "events_and_release_missing": 0,
+        "all_three_missing": 0,
+        "exact_reason_sets": {
+          "complete": 246,
+          "price+events": 3,
+          "release": 3
+        }
+      },
+      "2021": {
+        "sessions": 252,
+        "prices_ok": 244,
+        "events_ok": 244,
+        "release_ok": 249,
+        "all_ok": 242,
+        "incomplete": 10,
+        "prices_missing": 8,
+        "event_conditions_missing": 8,
+        "release_outside": 3,
+        "prices_and_events_missing": 8,
+        "prices_and_release_missing": 1,
+        "events_and_release_missing": 1,
+        "all_three_missing": 1,
+        "exact_reason_sets": {
+          "complete": 242,
+          "price+events": 7,
+          "price+events+release": 1,
+          "release": 2
+        }
+      }
+    },
+    "failure_tallies": {
+      "events": 20,
+      "price": 20,
+      "release": 9
+    },
+    "settlement_outside": 6,
+    "known_settlement_but_release_outside": 3,
+    "first_overlapping_issue": {
+      "year": "2019",
+      "signal": "2019-01-31",
+      "date": "2019-02-13",
+      "slot": 2,
+      "active_keys": 16,
+      "prices_ok": false,
+      "events_ok": false,
+      "release_ok": true,
+      "static_ready": false,
+      "unknown_price_keys": 1,
+      "unsupported_event_keys": 1,
+      "settlement": "2019-02-15",
+      "release_open": "2019-02-19"
+    },
+    "year_end_examples": [
+      {
+        "year": "2019",
+        "signal": "2019-11-29",
+        "date": "2019-12-27",
+        "slot": 12,
+        "active_keys": 16,
+        "prices_ok": true,
+        "events_ok": true,
+        "release_ok": false,
+        "static_ready": false,
+        "unknown_price_keys": 0,
+        "unsupported_event_keys": 0,
+        "settlement": "2019-12-31",
+        "release_open": "OUTSIDE"
+      },
+      {
+        "year": "2020",
+        "signal": "2020-11-30",
+        "date": "2020-12-28",
+        "slot": 12,
+        "active_keys": 16,
+        "prices_ok": true,
+        "events_ok": true,
+        "release_ok": false,
+        "static_ready": false,
+        "unknown_price_keys": 0,
+        "unsupported_event_keys": 0,
+        "settlement": "2020-12-30",
+        "release_open": "OUTSIDE"
+      },
+      {
+        "year": "2021",
+        "signal": "2021-11-30",
+        "date": "2021-12-29",
+        "slot": 12,
+        "active_keys": 16,
+        "prices_ok": true,
+        "events_ok": true,
+        "release_ok": false,
+        "static_ready": false,
+        "unknown_price_keys": 0,
+        "unsupported_event_keys": 0,
+        "settlement": "2021-12-31",
+        "release_open": "OUTSIDE"
+      }
+    ]
+  },
+  "synthetic_cases": [
+    {
+      "case": 1,
+      "date": "2019-01-02",
+      "incoming_cash_micro": 100000000000,
+      "reserve_micro": 315094500,
+      "close_cash_micro": 99699910000,
+      "fees_micro": 90000,
+      "nav_micro": 99999910000,
+      "earned_micro": 0,
+      "paid_micro": 0,
+      "unsettled": []
+    },
+    {
+      "case": 2,
+      "date": "2019-02-01",
+      "incoming_cash_micro": 100000000,
+      "reserve_micro": 94528350,
+      "close_cash_micro": 8721650,
+      "fees_micro": 56880,
+      "nav_micro": 219293120,
+      "earned_micro": 1250000,
+      "paid_micro": 3250000,
+      "unsettled": [
+        {
+          "security_id": "CUSIP.ZZ0000017",
+          "origin": "2019-02-01",
+          "release": "2019-02-06",
+          "amount_micro": 95071470
+        }
+      ]
+    }
+  ],
+  "release_trace": [
+    {
+      "date": "2019-02-04",
+      "previous_cash_micro": 8721650,
+      "released_micro": 0,
+      "close_cash_micro": 8721650,
+      "pending_micro": 95071470,
+      "nav_micro": 219293120
+    },
+    {
+      "date": "2019-02-05",
+      "previous_cash_micro": 8721650,
+      "released_micro": 0,
+      "close_cash_micro": 8721650,
+      "pending_micro": 95071470,
+      "nav_micro": 219293120
+    },
+    {
+      "date": "2019-02-06",
+      "previous_cash_micro": 8721650,
+      "released_micro": 95071470,
+      "close_cash_micro": 103793120,
+      "pending_micro": 0,
+      "nav_micro": 219293120
+    }
+  ],
+  "case_2_mark_change_micro": -3900000,
+  "example_responses": 6,
+  "negative_probes": 13,
+  "rejected_required_sale": [
+    "CUSIP.ZZ0000017"
+  ]
+}

@@ -1,0 +1,14 @@
+case,status,key,reason
+omitted_executable_fill_and_fee,STOP,close/fills/CUSIP.ZZ0000001/filled,Исполнение или отказ противоречит цене и лимиту
+submission_missing_in_fill_list,STOP,close/fills/CUSIP.ZZ0000001,Заявка отсутствует среди исполнений и отказов
+wrong_fee,STOP,close/fills/CUSIP.ZZ0000001/fee_micro,Комиссия расходится с исполнением
+unknown_required_close,UNKNOWN,close/prices_cents/CUSIP.ZZ0000001,Отсутствует требуемая цена
+price_outside_current_keys,STOP,close/prices_cents/SYNTHETIC_FUTURE,Цена вне позиций и подач
+wrong_incoming_nav,STOP,account/nav_micro,Входящий NAV не сходится по четырем компонентам
+duplicate_grant,STOP,actions/earned/CUSIP.ZZ0000017/2019-02-01,Повтор денежной записи
+missing_zero_payment,STOP,actions/paid/CUSIP.ZZ0000001/2019-02-01,Поток выплат расходится с PLAN_CLOSE
+release_on_settlement_close,STOP,close/fills/CUSIP.ZZ0000017/release,Срок выручки расходится с календарем T+2
+current_sale_and_payment_cannot_fund_buy_reserve,STOP,reserve_micro,Лимитный резерв покупок превышает кассу сигнала
+stale_signal,STOP,signal,День относится к другому сигнальному окну
+nonsynthetic_account,STOP,synthetic,Дневной счет разрешен только на искусственном входе
+solver_verification_outside_day,STOP,op,Ожидается day
