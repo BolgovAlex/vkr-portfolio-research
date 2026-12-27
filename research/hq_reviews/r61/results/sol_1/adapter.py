@@ -102,8 +102,8 @@ class Trades:
 NO_TRADES = Trades(F(0), F(0), F(0), 0, 0, 0, 0)
 
 
-def csv_rows(file, columns, key, date_field, end):
-    """Читать только строки среза в хронологическом порядке"""
+def csv_rows(file, columns, key, date_field, end, *, validate_rows=True):
+    """Читать строки до первой даты за концом среза"""
     try:
         with file.open(encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream, strict=True)
@@ -115,8 +115,9 @@ def csv_rows(file, columns, key, date_field, end):
                 today = iso_day(row[date_field], key)
                 if today > end:
                     break
-                require(None not in row and None not in row.values() and today >= previous,
-                        f"{key}/{today}", "нарушены состав полей или календарный порядок")
+                if validate_rows:
+                    require(None not in row and None not in row.values() and today >= previous,
+                            f"{key}/{today}", "нарушены состав полей или календарный порядок")
                 previous = today
                 yield row
     except FileNotFoundError:
@@ -134,40 +135,65 @@ def read_balance(row, model, today):
     return Day(nav, equity, rights)
 
 
-def common_panel(folder, expected):
-    """Получить общий непрерывный префикс до первого пропуска или конфликта"""
-    panel: dict[str, dict[str, Day]] = {model: {} for model in BOOKS}
-    streams = {model: csv_rows(folder / model / "daily.csv", DAILY_FIELDS, f"{model}/daily", "date", expected[-1])
-               for model in BOOKS}
-    dates, row = [], {}
+def daily_index(file, key, expected, end):
+    """Проверить ключи дат до разбора денежных остатков"""
+    rows, conflicts, latest = {}, {}, ""
     try:
-        for today in expected:
-            for model in BOOKS:
-                row[model] = next(streams[model], None)
-            for model, record in row.items():
-                if record is not None and record["date"] < today:
-                    raise Refusal("STOP", f"{model}/daily/{record['date']}", "лишнее или повторное закрытие")
-            missing = [model for model, record in row.items() if record is None or record["date"] != today]
-            if missing:
-                return dates, panel, [Refusal("UNKNOWN", f"{model}/daily/{today}", "нет ожидаемого закрытия")
-                                      for model in missing]
-            day = {model: read_balance(row[model], model, today) for model in BOOKS}
-            for model in BOOKS:
-                panel[model][today] = day[model]
-            dates.append(today)
-        for model in BOOKS:
-            remainder = next(streams[model], None)
-            if remainder is not None:
-                # Последнее закрытие двусмысленно при повторе той же даты
-                if remainder["date"] == dates[-1]:
-                    del dates[-1]
-                raise Refusal("STOP", f"{model}/daily/{remainder['date']}", "лишнее или повторное закрытие")
+        for row in csv_rows(file, DAILY_FIELDS, key, "date", end, validate_rows=False):
+            today = row["date"]
+            if today <= latest:
+                reason = "повторное закрытие" if today in rows else "нарушен порядок закрытий"
+            elif today not in expected:
+                reason = "закрытие вне календаря среза"
+            elif None in row or None in row.values():
+                reason = "нарушен состав полей закрытия"
+            else:
+                rows[today] = row
+                latest = today
+                continue
+            conflicts.setdefault(today, Refusal("STOP", f"{key}/{today}", reason))
+            latest = max(latest, today)
     except Refusal as error:
-        return dates, panel, [error]
-    finally:
-        for reader in streams.values():
-            reader.close()
-    return dates, panel, []
+        return rows, conflicts, error
+    return rows, conflicts, None
+
+
+def common_panel(folder, expected):
+    """Принять общий префикс строго до первого пропуска или спорной даты"""
+    expected_dates = set(expected)
+    indexed, conflicts, unreadable = {}, [], {}
+    for model in BOOKS:
+        rows, dated, error = daily_index(folder / model / "daily.csv", f"{model}/daily", expected_dates, expected[-1])
+        indexed[model] = rows
+        conflicts.extend(dated.items())
+        if error is not None:
+            unreadable[model] = error
+
+    conflicts.sort(key=lambda item: item[0])
+    cutoff = conflicts[0][0] if conflicts else None
+    issues = [error for _, error in conflicts] + list(unreadable.values())
+    problem_keys = {item.issue["key"] for item in issues}
+    panel: dict[str, dict[str, Day]] = {model: {} for model in BOOKS}
+    dates = []
+    for today in expected:
+        if cutoff is not None and today > cutoff:
+            break
+        missing = [model for model in BOOKS if today not in indexed[model]]
+        for model in missing:
+            key = f"{model}/daily/{today}"
+            if model not in unreadable and key not in problem_keys:
+                issues.append(Refusal("UNKNOWN", key, "нет ожидаемого закрытия"))
+        if missing or today == cutoff:
+            break
+        try:
+            day = {model: read_balance(indexed[model][today], model, today) for model in BOOKS}
+        except Refusal as error:
+            issues.append(error)
+            break
+        for model in BOOKS:
+            panel[model][today] = day[model]
+        dates.append(today)
+    return dates, panel, issues
 
 
 def order_index(folder, model, name, executions, end):
@@ -472,7 +498,8 @@ def measure(folder: Path, end: str) -> dict[str, Any]:
         require(iso_day(end, "end") in planned, "end", "дата вне календаря 2020")
         dates, panel, issues = common_panel(folder, [day for day in planned if day <= end])
         if not dates:
-            return dict(status=issues[0].status, issues=[item.issue for item in issues], last_common=None, requested_end=end)
+            status = "STOP" if any(item.status == "STOP" for item in issues) else "UNKNOWN"
+            return dict(status=status, issues=[item.issue for item in issues], last_common=None, requested_end=end)
         trades = {}
         for model in BOOKS:
             trades[model], errors = trades_for_book(folder, model, dates, executions)

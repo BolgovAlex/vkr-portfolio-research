@@ -15,7 +15,7 @@ ROOT = HERE.parents[4]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from research.hq_reviews.r61.results.sol_1.adapter import BOOKS, LOG_FIELDS, break_even, calendar, measure
+from research.hq_reviews.r61.results.sol_1.adapter import BOOKS, DAILY_FIELDS, LOG_FIELDS, break_even, calendar, measure
 from research.hq_reviews.r61.results.sol_1.fixtures import fixture, write_rows
 from research.hq_reviews.r61.results.sol_1.run import PILOT, PILOT_END, main, quarter_from_published, validate_quarter
 
@@ -24,6 +24,73 @@ OUT = HERE / "output"
 
 
 class CalendarTests(unittest.TestCase):
+    def conflicting_closing(self, folder, later, repeated):
+        path = folder / "B" / "daily.csv"
+        with path.open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        original = rows[repeated]
+        original["archive_settled_usd"] = str(F(original["archive_settled_usd"]) + 99000 - F(original["archive_nav_usd"]))
+        original["archive_nav_usd"] = "99000"
+        duplicate = {**original, "archive_nav_usd": "81000",
+                     "archive_settled_usd": str(F(original["archive_settled_usd"]) - 18000)}
+        rows.insert(later + 1, duplicate)
+        write_rows(path, DAILY_FIELDS, rows)
+
+    def assert_prefix_before_conflict(self, answer, dates, repeated):
+        self.assertEqual(answer["status"], "STOP")
+        self.assertIn(f"B/daily/{dates[repeated]}", [issue["key"] for issue in answer["issues"]])
+        if repeated == 0:
+            self.assertIsNone(answer["last_common"])
+            self.assertNotIn("accounts", answer)
+            return
+        self.assertEqual(answer["last_common"], dates[repeated - 1])
+        for book in answer["accounts"].values():
+            self.assertEqual([row["date"] for row in book["daily"]], dates[:repeated])
+            self.assertEqual(book["end"], dates[repeated - 1])
+        self.assertNotIn(99_000_000_000, [row["nav_micro"] for row in answer["accounts"]["B"]["daily"]])
+        self.assertNotIn(81_000_000_000, [row["nav_micro"] for row in answer["accounts"]["B"]["daily"]])
+
+    def test_duplicates_at_start_middle_and_end_cut_before_ambiguous_nav(self):
+        for repeated in (0, 1, 2):
+            with self.subTest(repeated=repeated), TemporaryDirectory() as temp:
+                root = Path(temp) / "books"
+                dates = fixture(root)
+                self.conflicting_closing(root, repeated, repeated)
+                answer = measure(root, dates[2])
+                self.assert_prefix_before_conflict(answer, dates, repeated)
+
+    def test_backdated_closing_invalidates_an_earlier_accepted_day(self):
+        for duplicate_before_return in (False, True):
+            with self.subTest(duplicate_before_return=duplicate_before_return), TemporaryDirectory() as temp:
+                root = Path(temp) / "books"
+                dates = fixture(root)
+                self.conflicting_closing(root, later=4, repeated=1)
+                if duplicate_before_return:
+                    self.conflicting_closing(root, later=3, repeated=3)
+                answer = measure(root, dates[5])
+                self.assert_prefix_before_conflict(answer, dates, repeated=1)
+
+    def test_duplicate_is_reported_when_another_book_misses_that_close(self):
+        dates, _ = calendar()
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "books"
+            fixture(root, omitted=("H", dates[1]))
+            self.conflicting_closing(root, later=1, repeated=1)
+            answer = measure(root, dates[2])
+        self.assert_prefix_before_conflict(answer, dates, repeated=1)
+        self.assertIn(f"H/daily/{dates[1]}", [issue["key"] for issue in answer["issues"]])
+
+    def test_daily_stops_at_first_out_of_scope_date(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "books"
+            dates = fixture(root)
+            path = root / "B" / "daily.csv"
+            lines = path.read_text().splitlines()
+            path.write_text("\n".join([*lines[:4], f"B,{dates[3]},", lines[2], "broken"]) + "\n", encoding="utf-8")
+            answer = measure(root, dates[2])
+        self.assertEqual((answer["status"], answer["last_common"]), ("OK", dates[2]))
+        self.assertEqual([row["date"] for row in answer["accounts"]["B"]["daily"]], dates[:3])
+
     def test_full_artificial_year_and_accounting(self):
         with TemporaryDirectory() as temp:
             path = Path(temp) / "books"
