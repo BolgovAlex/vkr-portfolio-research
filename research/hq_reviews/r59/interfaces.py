@@ -30,7 +30,21 @@ class Services:
     def __init__(self):
         self.parts = {k: load(k) for k in sorted(set(self.owners.values()))}
 
+    def step(self, start, orders, actions, prices):
+        """Собрать один день на одном счете, не принимая чужие ответы"""
+        c.require(set(start) == {"model","date","signal","days","account"}, "START_FIELDS")
+        c.require(set(actions) == {"universe","coverage","events"}, "ACTION_FIELDS")
+        c.require(set(prices) == {"closes","execution","settlement"}, "PRICE_FIELDS")
+        income = self.call(dict(**start, op="rights", **actions))
+        market = self.call(dict(**start, op="close", orders=orders, **prices))
+        req = dict(**start, op="advance", orders=orders, market=market, income=income)
+        return self._invoke(req, True), income, market
+
     def call(self, request, success=True):
+        c.require(request["op"] != "advance", "USE_STEP")
+        return self._invoke(request, success)
+
+    def _invoke(self, request, success):
         args = deepcopy(request)
         name = request["op"]
         response = self.parts[self.owners[name]](args)
@@ -49,7 +63,7 @@ class Services:
             obj = json.loads((RESULTS / role / "output/example.json").read_text())
             req, expected = obj["request"], obj["response"]
             c.require(self.owners[req["op"]] == role, role, "ROUTING")
-            observed = self.call(req)
+            observed = self._invoke(req, True)
             c.require(observed == expected, role, "EXAMPLE")
 
 

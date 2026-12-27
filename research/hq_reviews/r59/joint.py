@@ -56,6 +56,15 @@ def transfer(modules, src, model):
                 authorization="NOT_GRANTED")
 
 
+def rejects(reason, fn, *args):
+    try:
+        fn(*args)
+    except c.Stop as exc:
+        c.require(str(exc) == reason, "REJECTION", str(exc))
+    else:
+        raise c.Stop("ACCEPTED_FOREIGN_RESPONSE " + reason)
+
+
 def synthetic(modules, src, model):
     a = u.march_start(model)
     targets = {r["security_id"]: dict(shares=int(r["target_shares"]), rule=r["rule_status"])
@@ -76,10 +85,7 @@ def synthetic(modules, src, model):
     universe = src.universe[c.SIGNAL]
     coverage = [dict(signal=c.SIGNAL, date=c.OPEN, security_id=r["security_id"], event_rows="0",
                      source_observation="NO_SOURCE_ROW") for r in universe]
-    terms = dict(**start, op="rights", universe=universe, coverage=coverage, events=[])
-    income = modules.call(terms)
-    c.require(income["paid_micro"] == prior["dues"][c.FE,"2020-02-06"][1] and
-              len(income["rights"]) == 5 and not income["earned_micro"], model, "FE")
+    actions = dict(universe=universe, coverage=coverage, events=[])
     marks = {r["security_id"]:r["mark_usd"] for r in src.marks[c.SIGNAL]}
     quotes = [dict(signal=c.SIGNAL, date=c.OPEN, security_id=i, source_rows="1",
                    source_status="conditional_nominal_vendor_close", source_close_usd=p,
@@ -87,13 +93,13 @@ def synthetic(modules, src, model):
                    unit="USD", unit_evidence="nominal_close_candidate_usd", admissible="OK",
                    admissible_close_usd=p, reason="") for i,p in marks.items()]
     settles = [r for r in c.read(u.R25 / "results/terra_b/final/settlements.csv") if r["sale_date"] == c.OPEN]
-    request = dict(**start, op="close", orders=orders, closes=quotes, execution=deepcopy(quotes),
-                   settlement=settles)
-    market = modules.call(request)
+    prices = dict(closes=quotes, execution=deepcopy(quotes), settlement=settles)
+    response, income, market = modules.step(start, orders, actions, prices)
+    c.require(income["paid_micro"] == prior["dues"][c.FE,"2020-02-06"][1] and
+              len(income["rights"]) == 5 and not income["earned_micro"], model, "FE")
     c.require(len(market["fills"]) == len(orders) and all(f["filled"] == f["change"] for f in market["fills"]),
               model, "AT_MARK")
     daily = dict(**start, op="advance", orders=orders, market=market, income=income)
-    response = modules.call(daily)
     after = response["account"]
     fee = sum(abs(q)*c.units(marks[i],100)*c.FEE for i,(q,_,_) in known.items())
     spending = sum(max(q,0)*c.units(marks[i],100)*(10000+c.FEE) for i,(q,_,_) in known.items())
@@ -105,7 +111,10 @@ def synthetic(modules, src, model):
               model, "ACCOUNT")
     incomplete = deepcopy(daily)
     incomplete["market"]["fills"].pop()
-    modules.call(incomplete, False)
+    modules._invoke(incomplete, False)
+    rejects("USE_STEP", modules.call, daily)
+    rejects("ACTION_FIELDS", modules.step, start, orders, dict(actions, income=income), prices)
+    rejects("PRICE_FIELDS", modules.step, start, orders, actions, dict(prices, market=market))
     return dict(model=model, scope="SYNTHETIC_AT_SIGNAL_MARK", rows=len(targets), orders=len(orders),
                 reserve_micro=reserved, paid_micro=income["paid_micro"], pending_micro=receivable, fee_micro=fee,
                 missing_fill="BLOCKED")
@@ -121,7 +130,7 @@ def join(out):
     save(out, "forecasts", forecasts(modules, src))
     save(out, "handoff", [transfer(modules, src, m) for m in c.MODELS])
     save(out, "synthetic", [synthetic(modules, src, m) for m in c.MODELS])
-    print("MATCH 5 examples, 36 dated inputs, 3 accounts, 3 isolated synthetic sessions, 0 searches")
+    print("MATCH 5 examples, 36 dated inputs, 3 accounts, 3 isolated synthetic sessions, 9 blocked transfers, 0 searches")
 
 
 if __name__ == "__main__":
