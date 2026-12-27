@@ -1,0 +1,288 @@
+{
+  "duplicate_key": {
+    "request": {
+      "complete": true,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": [
+        {
+          "change": 10,
+          "date": "2020-01-02",
+          "fee_micro": 6240,
+          "filled": 10,
+          "limit_cents": 210,
+          "mark_cents": 200,
+          "price_cents": 208,
+          "security_id": "SYNTHETIC_01",
+          "signal": "2019-12-31"
+        },
+        {
+          "change": 10,
+          "date": "2020-01-02",
+          "fee_micro": 6240,
+          "filled": 10,
+          "limit_cents": 210,
+          "mark_cents": 200,
+          "price_cents": 208,
+          "security_id": "SYNTHETIC_01",
+          "signal": "2019-12-31"
+        }
+      ]
+    },
+    "response": {
+      "key": "2019-12-31/SYNTHETIC_01",
+      "reason": "DUPLICATE_SIGNAL_SECURITY",
+      "status": "STOP"
+    }
+  },
+  "empty_complete": {
+    "request": {
+      "complete": true,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": []
+    },
+    "response": {
+      "base_micro": 0,
+      "by_side": {
+        "buy": {
+          "base_micro": 0,
+          "cost_bp": "0",
+          "drift_bp": null,
+          "drift_micro": 0,
+          "fee_micro": 0,
+          "fills": 0,
+          "gross_micro": 0,
+          "rejected": 0,
+          "rejected_signal_micro": 0,
+          "submitted": 0
+        },
+        "sell": {
+          "base_micro": 0,
+          "cost_bp": "0",
+          "drift_bp": null,
+          "drift_micro": 0,
+          "fee_micro": 0,
+          "fills": 0,
+          "gross_micro": 0,
+          "rejected": 0,
+          "rejected_signal_micro": 0,
+          "submitted": 0
+        }
+      },
+      "cost_bp": "0",
+      "drift_bp": null,
+      "drift_micro": 0,
+      "fee_micro": 0,
+      "fills": 0,
+      "gross_micro": 0,
+      "rejected": 0,
+      "rejected_signal_micro": 0,
+      "status": "OK",
+      "submitted": 0
+    }
+  },
+  "fee_on_refusal": {
+    "request": {
+      "complete": true,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": [
+        {
+          "change": 2,
+          "date": "2020-12-01",
+          "fee_micro": 1,
+          "filled": 0,
+          "limit_cents": 1050,
+          "mark_cents": 1000,
+          "price_cents": 1051,
+          "security_id": "SYNTHETIC_05",
+          "signal": "2020-11-30"
+        }
+      ]
+    },
+    "response": {
+      "key": "2020-11-30/SYNTHETIC_05",
+      "reason": "FEE_CONTRADICTS_3_BP",
+      "status": "STOP"
+    }
+  },
+  "missing_price": {
+    "request": {
+      "complete": true,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": [
+        {
+          "change": 10,
+          "date": "2020-01-02",
+          "fee_micro": 6240,
+          "filled": 10,
+          "limit_cents": 210,
+          "mark_cents": 200,
+          "price_cents": null,
+          "security_id": "SYNTHETIC_01",
+          "signal": "2019-12-31"
+        }
+      ]
+    },
+    "response": {
+      "key": "2019-12-31/SYNTHETIC_01",
+      "reason": "MISSING_PRICE_CENTS",
+      "status": "UNKNOWN"
+    }
+  },
+  "only_refusals": {
+    "request": {
+      "complete": true,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": [
+        {
+          "change": -4,
+          "date": "2020-07-01",
+          "fee_micro": 0,
+          "filled": 0,
+          "limit_cents": 475,
+          "mark_cents": 500,
+          "price_cents": 474,
+          "security_id": "SYNTHETIC_04",
+          "signal": "2020-06-30"
+        },
+        {
+          "change": 2,
+          "date": "2020-12-01",
+          "fee_micro": 0,
+          "filled": 0,
+          "limit_cents": 1050,
+          "mark_cents": 1000,
+          "price_cents": 1051,
+          "security_id": "SYNTHETIC_05",
+          "signal": "2020-11-30"
+        }
+      ]
+    },
+    "response": {
+      "base_micro": 0,
+      "by_side": {
+        "buy": {
+          "base_micro": 0,
+          "cost_bp": "0",
+          "drift_bp": null,
+          "drift_micro": 0,
+          "fee_micro": 0,
+          "fills": 0,
+          "gross_micro": 0,
+          "rejected": 1,
+          "rejected_signal_micro": 20000000,
+          "submitted": 1
+        },
+        "sell": {
+          "base_micro": 0,
+          "cost_bp": "0",
+          "drift_bp": null,
+          "drift_micro": 0,
+          "fee_micro": 0,
+          "fills": 0,
+          "gross_micro": 0,
+          "rejected": 1,
+          "rejected_signal_micro": 20000000,
+          "submitted": 1
+        }
+      },
+      "cost_bp": "0",
+      "drift_bp": null,
+      "drift_micro": 0,
+      "fee_micro": 0,
+      "fills": 0,
+      "gross_micro": 0,
+      "rejected": 2,
+      "rejected_signal_micro": 40000000,
+      "status": "OK",
+      "submitted": 2
+    }
+  },
+  "refusal_at_sell_limit": {
+    "request": {
+      "complete": true,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": [
+        {
+          "change": -15,
+          "date": "2020-07-01",
+          "fee_micro": 0,
+          "filled": 0,
+          "limit_cents": 193,
+          "mark_cents": 203,
+          "price_cents": 193,
+          "security_id": "SYNTHETIC_03",
+          "signal": "2020-06-30"
+        }
+      ]
+    },
+    "response": {
+      "key": "2020-06-30/SYNTHETIC_03",
+      "reason": "FILL_CONTRADICTS_LIMIT_TEST",
+      "status": "STOP"
+    }
+  },
+  "second_session": {
+    "request": {
+      "complete": true,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": [
+        {
+          "change": 10,
+          "date": "2020-01-03",
+          "fee_micro": 6240,
+          "filled": 10,
+          "limit_cents": 210,
+          "mark_cents": 200,
+          "price_cents": 208,
+          "security_id": "SYNTHETIC_01",
+          "signal": "2019-12-31"
+        }
+      ]
+    },
+    "response": {
+      "key": "rows/0",
+      "reason": "NOT_FIRST_SESSION_OF_SIGNAL",
+      "status": "STOP"
+    }
+  },
+  "unattested": {
+    "request": {
+      "complete": false,
+      "model": "H",
+      "op": "execution_cost",
+      "regime": "0",
+      "rows": [
+        {
+          "change": 10,
+          "date": "2020-01-02",
+          "fee_micro": 6240,
+          "filled": 10,
+          "limit_cents": 210,
+          "mark_cents": 200,
+          "price_cents": 208,
+          "security_id": "SYNTHETIC_01",
+          "signal": "2019-12-31"
+        }
+      ]
+    },
+    "response": {
+      "key": "complete",
+      "reason": "ORDER_LOG_NOT_ATTESTED_COMPLETE",
+      "status": "UNKNOWN"
+    }
+  }
+}
