@@ -123,12 +123,44 @@ def admission(revision):
                 decisions=48,transitions=1008,optimizer=0,attempts=1)
 
 
+# Доступ к старту только у проверенной рабочей копии. Для проверки кода эта привязка не нужна
+WORKSPACE = "5d9a3e74e1e9be1c5244e3439ce4ce42e6a366aa7c60295d75fd25a4822eb075"
+
+
+def identity(common,shared):
+    return sha256(f"{common}\n{common.stat().st_ino}\n{shared.stat().st_ino}".encode()).hexdigest()
+
+
+def marker(root,common):
+    shared = root.parents[1]/"hq_us_poll"
+    need(common==root/".git" and common.resolve()==common and shared.resolve()==shared and
+         common.is_dir() and shared.is_dir() and identity(common,shared)==WORKSPACE,"WRONG_WORKSPACE")
+    local = shared/TRIAL
+    need(not os.path.lexists(local),"CONSUMED_LOCAL")
+    return local
+
+
+def place():
+    common = Path(git("rev-parse","--path-format=absolute","--git-common-dir"))
+    return marker(ROOT,common)
+
+
+def consume(local,entry):
+    save(local,entry)
+    directory = os.open(local.parent,os.O_RDONLY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
 def check():
     enabled()
     need(git("symbolic-ref","HEAD")==REF and not git("status","--porcelain"),"BRANCH")
     need(git("rev-parse","--is-shallow-repository")=="false","HISTORY")
     need(not START.exists() and not RECORD.exists() and not git(
         "log","-1","--format=%H","--full-history","HEAD","--",rel(START)),"CONSUMED")
+    place()
     head = git("rev-parse","HEAD")
     parent = git("show","-s","--format=%P",head)
     need(len(parent)==40 and git("diff","--name-only",parent,head)==rel(APPROVAL),"REVISION")
@@ -141,11 +173,11 @@ def check():
 
 def occupy():
     head = check()
-    local = Path(git("rev-parse","--path-format=absolute","--git-common-dir"))/TRIAL
+    local = place()
     entry = dict(trial=TRIAL,approval=digest(APPROVAL),parent=head,utc=now().isoformat(),
                  nonce=os.urandom(16).hex())
     enabled()
-    save(local,entry)
+    consume(local,entry)
     enabled()
     save(START,entry)
     enabled()

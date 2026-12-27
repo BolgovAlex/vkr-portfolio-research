@@ -49,6 +49,26 @@ class Authorization(TestCase):
                 g.save(file,{"trial":"B"})
             self.assertEqual(g.read(file),{"trial":"A"})
 
+    def test_failed_publication(self):
+        # Две копии с одинаковым содержимым. Метка старта за пределами обеих
+        with tempfile.TemporaryDirectory() as folder:
+            shared = Path(folder).resolve()/"hq_us_poll"
+            shared.mkdir()
+            first,other = (shared.parent/tag/"repo" for tag in ("first","next"))
+            for root in (first,other):
+                (root/".git").mkdir(parents=True)
+            with patch.object(g,"WORKSPACE",g.identity(first/".git",shared)):
+                local = g.marker(first,first/".git")
+                self.assertEqual(local,shared/g.TRIAL)
+                g.consume(local,{"trial":"SYNTHETIC"})
+                with self.assertRaisesRegex(ValueError,"CONSUMED_LOCAL"):
+                    g.marker(first,first/".git")
+                with self.assertRaisesRegex(ValueError,"WRONG_WORKSPACE"):
+                    g.marker(other,other/".git")
+                with self.assertRaises(FileExistsError):
+                    g.consume(local,{"trial":"AGAIN"})
+                self.assertEqual(g.read(local),{"trial":"SYNTHETIC"})
+
     def test_journal_bytes(self):
         import gzip
         with tempfile.TemporaryDirectory() as folder:
@@ -83,7 +103,7 @@ class Authorization(TestCase):
                     ("ls-remote",g.REMOTE,g.REF):parent+" "+g.REF,
                 }[args]
             with (patch.object(g,"git",side_effect=remote),patch.object(g,"APPROVAL",label),
-                  patch.object(g,"rel",side_effect=lambda p:p.name),patch.object(g,"validate"),
+                  patch.object(g,"rel",side_effect=lambda p:p.name),patch.object(g,"validate"),patch.object(g,"place"),
                   patch.object(g,"RECORD",Path(folder)/"record"),patch.object(g,"START",Path(folder)/"START.json"),
                   patch.object(g,"now",return_value=g.CUTOFF-g.datetime.resolution)):
                 for key,value in (("reviewed","a"*40),("attempts",2),("decisions",49),
