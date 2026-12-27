@@ -2,6 +2,7 @@
 from pathlib import Path
 import csv
 import json
+import io
 import re
 import subprocess as sp
 import sys
@@ -23,6 +24,14 @@ def unique(pairs):
     if len(x)!=len(pairs):
         raise ValueError
     return x
+
+
+def invalid(_):
+    raise ValueError
+
+
+def parse(data):
+    return json.loads(data,object_pairs_hook=unique,parse_constant=invalid)
 
 
 def classify(data,domain):
@@ -48,11 +57,11 @@ def git(*args):
 
 
 def extract():
-    with (HERE/"transfer_sources.csv").open(newline="",encoding="utf-8") as f:
-        rows=list(csv.DictReader(f))
-    if len(rows)!=13 or len({r["path"] for r in rows})!=13:
+    manifest = (HERE/"transfer_sources.csv").read_bytes()
+    if git("show",BASE_VERSION+":research/hq_reviews/r78/transfer_sources.csv")!=manifest:
         raise ValueError
-    if git("show",BASE_VERSION+":research/hq_reviews/r78/transfer_sources.csv")!=(HERE/"transfer_sources.csv").read_bytes():
+    rows=list(csv.DictReader(io.StringIO(manifest.decode("utf-8"),newline="")))
+    if len(rows)!=13 or len({r["path"] for r in rows})!=13:
         raise ValueError
     for row in rows:
         path,blob=row["path"],row["blob"]
@@ -62,7 +71,7 @@ def extract():
             raise ValueError
     output=[]
     for row in rows:
-        data=json.loads(git("cat-file","blob",row["blob"]),object_pairs_hook=unique)
+        data=parse(git("cat-file","blob",row["blob"]))
         for key,kind in classify(data,row['domain']):
             output.append((row["path"],key,kind))
     return output
