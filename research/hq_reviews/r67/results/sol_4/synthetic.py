@@ -107,6 +107,17 @@ def event_examples(example, rights, ledger):
                 "pair": altered, "response": prepare(quotes, altered, 10)},
             "held_mark_missing": missing_mark,
         }
+        if day == "2020-01-08":
+            bystander = "SYN.002"
+            altered_quotes = deepcopy(quotes)
+            row = next(row for row in altered_quotes["closes"] if row["security_id"] == bystander)
+            before = row["admissible_close_usd"]
+            changes = {"source_close_usd": "500.00", "admissible_close_usd": "500.00"}
+            row.update(changes)
+            fixtures[day]["tampered_other_quote"] = {
+                "security_id": bystander, "original_close_usd": before, "changes": changes,
+                "responses_by_quantity": {str(quantity): prepare(altered_quotes, pair, quantity) for quantity in (0, 10)},
+            }
     return table, fixtures, example_close
 
 

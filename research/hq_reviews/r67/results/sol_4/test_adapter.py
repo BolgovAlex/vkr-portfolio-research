@@ -82,6 +82,65 @@ class PriceContractTest(unittest.TestCase):
         answer = prepare(missing, pair, 1)
         self.assertEqual((answer["status"], answer["issues"][0]["reason"]), ("UNKNOWN", "ORIGINAL_CLOSE_MISSING"))
 
+    def test_tampered_bystander_prices_stop_on_all_three_special_dates(self):
+        for day, expected in self.example.cases.items():
+            signal = expected["signal"]
+            _, prices, pair = self.example.inputs(signal, day)
+            altered = deepcopy(prices)
+            bystander = "SYN.002"
+            row = next(row for row in altered["closes"] if row["security_id"] == bystander)
+            if day == "2020-01-08":
+                self.assertEqual(row["source_close_usd"], "66.15")
+                self.assertEqual(row["admissible_close_usd"], "66.15")
+            row.update(source_close_usd="500.00", admissible_close_usd="500.00")
+            for quantity in (0, 10):
+                with self.subTest(day=day, quantity=quantity):
+                    self.assertEqual(prepare(altered, pair, quantity), {"status": "STOP", "issues": [{
+                        "key": f"{signal}/{day}/{bystander}", "reason": "ORIGINAL_CLOSE_CONFLICT",
+                    }]})
+
+    def test_complete_reordered_slice_keeps_received_order_for_zero_and_positive_quantity(self):
+        for day, expected in self.example.cases.items():
+            _, prices, pair = self.example.inputs(expected["signal"], day)
+            prices["closes"].reverse()
+            for quantity in (0, 10):
+                with self.subTest(day=day, quantity=quantity):
+                    original = deepcopy(prices)
+                    prepared = prepare(prices, pair, quantity)
+                    self.assertEqual(prices, original)
+                    self.assertEqual((prepared["status"], prepared["applied"]), ("OK", quantity > 0))
+                    expected_data = deepcopy(original)
+                    if quantity > 0:
+                        issue = pair["security_id"]
+                        row = next(row for row in expected_data["closes"] if row["security_id"] == issue)
+                        row.update(pair["changes"]["close"])
+                    self.assertEqual(prepared["data"], expected_data)
+
+    def test_missing_and_duplicate_source_keys_keep_distinct_statuses_for_both_quantities(self):
+        prices, pair = self.sample()
+        source = pair["security_id"]
+        other = "SYN.002"
+        for quantity in (0, 10):
+            for issue in (source, other):
+                with self.subTest(issue=issue, quantity=quantity):
+                    missing = {**prices, "closes": [row for row in prices["closes"] if row["security_id"] != issue]}
+                    result = prepare(missing, pair, quantity)
+                    self.assertEqual(result, {"status": "UNKNOWN", "issues": [{
+                        "key": f"2019-12-31/2020-01-08/{issue}", "reason": "ORIGINAL_CLOSE_MISSING",
+                    }]})
+                    row = next(row for row in prices["closes"] if row["security_id"] == issue)
+                    duplicate = {**prices, "closes": [*prices["closes"], row]}
+                    result = prepare(duplicate, pair, quantity)
+                    self.assertEqual(result, {"status": "STOP", "issues": [{
+                        "key": f"closes/2019-12-31/2020-01-08/{issue}", "reason": "DUPLICATE_PRICE_KEY",
+                    }]})
+            empty_quote = deepcopy(prices)
+            row = next(row for row in empty_quote["closes"] if row["security_id"] == source)
+            row["source_close_usd"] = ""
+            self.assertEqual(prepare(empty_quote, pair, quantity), {"status": "UNKNOWN", "issues": [{
+                "key": f"2019-12-31/2020-01-08/{source}", "reason": "ORIGINAL_CLOSE_MISSING",
+            }]})
+
     def test_required_mark_and_joint_rights_are_separate(self):
         groups = self.results["fixtures"]["events"]
         for date, cents, earn, pay_date in [
