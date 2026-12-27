@@ -49,18 +49,38 @@ class BindingTests(unittest.TestCase):
                 with self.subTest(field=field, key=key):
                     result = process(dict(self.request, **{field: dict(self.request[field], **{key: changed})}))
                     self.assertEqual((result["status"], result["reason"]), ("STOP", f"{field.upper()}_KEY_MISMATCH"))
-        for planned in (None, "20200312", "2020-03-05"):
+        for planned in ("20200312", "2020-03-05"):
             result = process(dict(self.request, proposal=dict(self.proposal, scheduled=planned)))
             self.assertEqual(result["reason"], "INVALID_PROPOSAL_SCHEDULE")
 
     def test_only_the_linked_dividend_cash_failure_is_a_candidate(self):
-        changed = (dict(self.event, event_type="splits"), dict(self.event, cash_failure=False),
-                   dict(self.event, cash_failure="False"))
+        changed = (dict(self.event, event_type="splits"), dict(self.event, cash_failure="False"))
         for event in changed:
             self.assertEqual(process(dict(self.request, event=event))["reason"], "PROPOSAL_REQUIRES_CASH_FAILURE")
         self.assertEqual(process(dict(self.request, base_status="OK"))["reason"], "PROPOSAL_REQUIRES_UNKNOWN_BASE")
         self.assertEqual(process(dict(self.request, proposal=dict(self.proposal, scenario="NEW")))["reason"],
                          "UNSUPPORTED_PROPOSAL_SCENARIO")
+
+    def test_published_example_rejects_non_string_event_values(self):
+        sample = json.loads((HERE / "output/example.json").read_bytes())
+        self.assertEqual(process(sample["request"]), sample["response"])
+        for field, value in (("basis_failure", True), ("usability", [])):
+            with self.subTest(field=field):
+                changed = dict(sample["request"], event=dict(sample["request"]["event"], **{field: value}))
+                self.assertEqual(process(changed), dict(status="STOP", reason="EVENT_FIELD_NOT_STRING", field=field))
+
+    def test_all_present_nested_csv_values_must_be_strings(self):
+        for record, field, value in (("event", "cash_failure", False), ("event", "scheduled_date", None),
+                                     ("proposal", "scheduled", None), ("proposal", "scheduled", 20200312),
+                                     ("proposal", "source_note", {})):
+            with self.subTest(record=record, field=field):
+                row = dict(self.request[record], **{field: value})
+                self.assertEqual(process(dict(self.request, **{record: row})),
+                                 dict(status="STOP", reason=f"{record.upper()}_FIELD_NOT_STRING", field=field))
+        self.assertEqual(process(dict(self.request, proposal=None, event=dict(self.event, scheduled_date=""))),
+                         dict(status="OK", base_status="UNKNOWN", candidate=False))
+        self.assertEqual(process(dict(self.request, proposal=None, event=dict(self.event, scheduled_date=None))),
+                         dict(status="STOP", reason="EVENT_FIELD_NOT_STRING", field="scheduled_date"))
 
     def test_both_quote_and_right_are_required_and_admit_no_overwrite(self):
         cases = (
