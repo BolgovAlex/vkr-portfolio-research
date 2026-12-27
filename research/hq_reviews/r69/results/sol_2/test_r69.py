@@ -95,11 +95,15 @@ class FullControls(unittest.TestCase):
     def test_journal_verifier_calls_no_trade_processors_or_feed(self):
         f = self.current["E"]
         tip = self.answers["E"]["journal_sha256"]
+        decision = journal.api.load("decision_contract", "r64/results/sol_1/adapter.py")
         with ExitStack() as patches:
-            for module in (journal.api.legacy(), journal.api.bridge(),
+            for module in (journal.api.legacy(), journal.api.bridge(), decision,
                            journal.api.load("right_terms", "r58/results/sol_3/adapter.py"),
                            journal.api.load("close_terms", "r58/results/sol_4/adapter.py")):
                 patches.enter_context(patch.object(module, "process", side_effect=AssertionError("trade processor called")))
+            for method in ("decide", "capital_ratio", "share_targets", "package"):
+                patches.enter_context(patch.object(decision.policy, method,
+                                                   side_effect=AssertionError("decision recomputed by verifier")))
             for method in ("inputs", "at_signal"):
                 patches.enter_context(patch.object(journal.api.feed_module().Feed, method,
                                                    side_effect=AssertionError("feed requested by verifier")))
@@ -188,6 +192,57 @@ class FullControls(unittest.TestCase):
                              (status, "2020-01-07", 5))
             self.assertTrue(result["matching_resealed_tips"])
             self.assertFalse(any(value["complete"] for value in result["paths"].values()))
+
+    def test_resealed_invalid_decisions_fail_on_initial_signal(self):
+        baseline = self.current["E"].rows[0]["request"]["account"]
+        for name, field, positive_targets in (
+            ("relabeled_cash_as_e", "evidence/target_weight_from_nav", 0),
+            ("same_missing_initial_orders", "orders/SYN.000", 16),
+        ):
+            with self.subTest(case=name):
+                result = self.diagnostics[name]
+                self.assertEqual((result["status"], result["common_records"], result["last_common"]),
+                                 ("STOP", 0, "2019-12-31"))
+                self.assertEqual(result["account"], baseline)
+                self.assertEqual(result["issues"][0]["key"], f"journal/E/2019-12-31/{field}")
+                self.assertEqual(result["paths"], dict.fromkeys(("nominal", "zero"),
+                                                               {"status": "STOP", "accepted": 0, "complete": False}))
+                self.assertTrue(result["matching_resealed_tips"])
+                self.assertEqual((result["structural_records_per_copy"], result["initial_orders"],
+                                  result["positive_initial_targets"]), (264, 0, positive_targets))
+
+    def test_missing_zero_target_is_not_equivalent_to_zero(self):
+        trial = self.current["C"]
+        rows = deepcopy(trial.rows)
+        row = rows[0]
+        sid = min(row["packet"]["targets"])
+        self.assertEqual(row["packet"]["targets"][sid]["shares"], 0)
+        row["packet"] = deepcopy(row["packet"])
+        for name in ("response", "packet"):
+            del row[name]["targets"][sid]
+        walker = adapter.bridge().walker()
+        row["packet_sha256"] = walker.digest(row["packet"])
+        rows, tip = experiment.reseal(rows)
+        self.assertEqual(walker.verify_journal("C", trial.source.windows, rows, tip)["status"], "OK")
+        proof = journal._verify_two_bound(trial.pins, "C", trial.source.windows, rows, tip, deepcopy(rows), tip)
+        self.assertEqual((proof["status"], proof["common_records"], proof["issues"][0]["key"]),
+                         ("UNKNOWN", 0, f"journal/C/2019-12-31/targets/{sid}"))
+
+    def test_exit_flag_must_match_the_signed_universe(self):
+        trial = self.current["E"]
+        rows = deepcopy(trial.rows)
+        index = next(i for i, row in enumerate(rows) if row["kind"] == "decision" and row["date"] == "2020-01-31")
+        row = rows[index]
+        sid = next(order["security_id"] for order in row["packet"]["orders"] if order["required_exit"])
+        self.assertEqual(row["packet"]["targets"][sid]["shares"], 0)
+        for name in ("response", "packet"):
+            next(order for order in row[name]["orders"] if order["security_id"] == sid)["required_exit"] = False
+        row["packet_sha256"] = adapter.bridge().walker().digest(row["packet"])
+        rows, tip = experiment.reseal(rows)
+        proof = journal._verify_two_bound(trial.pins, "E", trial.source.windows, rows, tip, deepcopy(rows), tip)
+        self.assertEqual((proof["status"], proof["common_records"], proof["last_common"], proof["issues"][0]["key"]),
+                         ("STOP", index, "2020-01-31", f"journal/E/2020-01-31/orders/{sid}"))
+        self.assertEqual(proof["account"], row["request"]["account"])
 
     def test_continuing_after_refusal_is_detected(self):
         result = self.diagnostics["continued_after_refusal"]
