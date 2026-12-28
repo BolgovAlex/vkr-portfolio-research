@@ -11,7 +11,7 @@ import pandas as pd
 from tools.stage_close.s03 import EXACT, ROOT, file_info, latest_exact, load_json, save_json
 
 
-OUT = ROOT / 'research/s03_bridge'
+OUT = ROOT / 'research/stages/s03/bridge'
 S02 = ROOT / 'research/stage_close/s02'
 S03 = ROOT / 'research/stage_close/s03'
 FACTS = ROOT / 'data/long_history/fundamentals/companyfacts_cfo_versions.parquet'

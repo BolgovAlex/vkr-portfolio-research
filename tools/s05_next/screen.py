@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/model_v1"))
 from common import KEYS, date_weights, dump, finish_run, load_context, make_fold, read, sha, utc_now
 
-REPORT = ROOT / "research/s05_next"
+REPORT = ROOT / "research/stages/s05/next"
 PROTOCOL = REPORT / "protocol.json"
 PREFIT = REPORT / "prefit.json"
 RUNS = ROOT / "runs/s05_next"
@@ -28,7 +28,7 @@ CODE = [
     "tools/s05_next/screen.py",
     "tools/s05_next/verify.py",
     "tools/model_v1/common.py",
-    "research/model_v1/protocol.json",
+    "research/studies/model_v1/protocol.json",
 ]
 
 
@@ -113,7 +113,7 @@ def new_run(cfg, source, folds):
             continue
     else:
         raise RuntimeError("Attempt numbering exhausted")
-    record = read(ROOT / "research/experiment_template.json")
+    record = read(ROOT / "research/contracts/experiment_template.json")
     record.update(
         run_id=out.name,
         status="started",

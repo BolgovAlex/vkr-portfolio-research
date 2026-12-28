@@ -20,7 +20,7 @@ from tools.s09 import wide_2020_risk_gate as gate
 from tools.stage_close.s03 import ROOT, file_info, load_json
 
 
-OUT = ROOT / "research/s09_multiinput_ledger_prefix"
+OUT = ROOT / "research/stages/s09/multiinput_ledger_prefix"
 PROTOCOL = OUT / "protocol.json"
 D = Decimal
 

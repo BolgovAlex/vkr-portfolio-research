@@ -6,7 +6,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "research/s04_cash_continuity/issuer"
+OUT = ROOT / "research/stages/s04/cash_continuity/issuer"
 S04 = ROOT / "research/data_foundation/s04/development_path_events.parquet"
 SESSIONS = ROOT / "research/data_foundation/s02_daily/development_warmup_closes.parquet"
 SYMBOLS = "BDX ETR DTE IP NEE VFC BWA FMC DOV".split()

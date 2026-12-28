@@ -12,7 +12,7 @@ from scipy.stats import spearmanr
 from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parents[2]
-RESEARCH = ROOT / 'research/model_v1'
+RESEARCH = ROOT / 'research/studies/model_v1'
 KEYS = ['security_id', 'source_symbol', 'signal_date']
 LANES = {
     'base': ['historical', 'momentum', 'ridge_raw', 'ridge_market', 'hgb_raw'],

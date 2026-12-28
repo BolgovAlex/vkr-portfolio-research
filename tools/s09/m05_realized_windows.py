@@ -14,7 +14,7 @@ from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 OUT = ROOT / 'research/completion/m05_feedback_pilot/realized_windows.json'
 LONG = long.OUT / 'holding_edition.json.gz'
 YEAR = technical.OUT / 'year_end.json.gz'
-SETTINGS = ROOT / 'research/path_allocation/protocol.json'
+SETTINGS = ROOT / 'research/studies/path_allocation/protocol.json'
 ANCHORS = ('2017-03-31', '2018-03-29', '2019-12-31')
 PVH = '2020-03-03'
 

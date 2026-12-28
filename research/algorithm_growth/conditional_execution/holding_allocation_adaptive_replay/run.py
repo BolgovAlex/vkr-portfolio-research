@@ -66,7 +66,7 @@ def load_protocol():
         (group, "group_runner_sha256", "run.py"),
     ):
         settlement.checked_bytes(module.HERE / name, protocol[key])
-    path = ROOT / "research/s04_next/month_end_application.csv"
+    path = ROOT / "research/stages/s04/next/month_end_application.csv"
     settlement.checked_bytes(path, protocol["calendar_sha256"])
     with path.open(newline="") as stream:
         calendar = list(csv.DictReader(stream))

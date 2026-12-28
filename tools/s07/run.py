@@ -18,12 +18,12 @@ from tools.s07.execution import current_weights, decide_gate, executable_batch, 
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-REPORT = ROOT / 'research/s07'
+REPORT = ROOT / 'research/stages/s07/base'
 PROTOCOL = REPORT / 'protocol.json'
 PREFIT = REPORT / 'preflight.json'
 OUTPUTS = ROOT / 'runs/s07'
-IDENTITY = ROOT / 'research/s02_final/identity_adjudications.csv'
-ACTIONS = ROOT / 'research/s02_final/corporate_action_adjudications.csv'
+IDENTITY = ROOT / 'research/stages/s02/final/identity_adjudications.csv'
+ACTIONS = ROOT / 'research/stages/s02/final/corporate_action_adjudications.csv'
 
 
 def frozen_materials():
@@ -219,7 +219,7 @@ def simulate(case, path_index, rule_name, method, fee_bps, config):
 def run(out, config, cases, source_files):
     assert config['cash_return_per_step'] == 0.0 and len(set(grid(config))) == 23
     out.mkdir(parents=True)
-    receipt = load_json(ROOT / 'research/experiment_template.json')
+    receipt = load_json(ROOT / 'research/contracts/experiment_template.json')
     receipt.update(run_id=out.name, status='started', question_id='S07', stage='synthetic_control',
                    protocol_id=config['id'], reason_for_run=config['scope'], seed=config['path_seed'],
                    configuration=config, data_period=[min(case['history_starts'] for case in cases),

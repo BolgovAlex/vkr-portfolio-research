@@ -13,8 +13,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from research.completion.s01_nasdaq_cross_volume.audit import reports_from_raw
-from research.s02_2026_public_window.november_observation.audit import verify_file
-from research.s02_2026_public_window.november_preflight.price_probe import CTA_ALIASES
+from research.stages.s02.public_window_2026.november_observation.audit import verify_file
+from research.stages.s02.public_window_2026.november_preflight.price_probe import CTA_ALIASES
 from tools.data_foundation.sources_cta_summary import parse_summary
 
 
@@ -37,7 +37,7 @@ def cohorts(raw, manifest):
     schedule = [day for day in holdout['scheduled_exec'] if day <= AS_OF_SESSION]
     if len(schedule) != 11 or schedule != sorted(set(schedule)) or schedule[-2:] != ['2026-10-01', '2026-11-02']:
         raise ValueError('Изменились роли проверяемых сессий')
-    snapshot = ROOT / 'research/s02_2026_public_window/audit.json.gz'
+    snapshot = ROOT / 'research/stages/s02/public_window_2026/audit.json.gz'
     verify_file(snapshot, manifest['s02_october_release'])
     with gzip_open(snapshot, 'rt') as stream:
         signals = json.load(stream)['signals']

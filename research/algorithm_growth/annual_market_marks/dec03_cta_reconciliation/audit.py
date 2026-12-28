@@ -30,14 +30,14 @@ def sha256(data):
 
 def load_cta_module(parse_summary):
     """Загрузить функцию day_marks из cta.py без тяжелых зависимостей всего проекта."""
-    aliases_path = ROOT / "research/s02_2026_public_window/november_preflight/price_probe.py"
+    aliases_path = ROOT / "research/stages/s02/public_window_2026/november_preflight/price_probe.py"
     tree = ast.parse(aliases_path.read_text(encoding="utf-8"))
     aliases = next(ast.literal_eval(node.value) for node in tree.body
                    if isinstance(node, ast.Assign)
                    and any(isinstance(target, ast.Name) and target.id == "CTA_ALIASES"
                            for target in node.targets))
     names = {
-        "research.s02_2026_public_window.november_preflight.price_probe": {"CTA_ALIASES": aliases},
+        "research.stages.s02.public_window_2026.november_preflight.price_probe": {"CTA_ALIASES": aliases},
         "tools.data_foundation.sources_cta_summary": {"parse_summary": parse_summary},
         "research.algorithm_growth.annual_market_marks.nocp": {
             "expected_sessions": lambda _: [], "reference_universe": lambda _: []},

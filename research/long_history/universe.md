@@ -6,8 +6,8 @@
 
 | Файл | Назначение |
 | --- | --- |
-| [`monthly_membership.csv.gz`](../../data/long_history/universe/monthly_membership.csv.gz) | Локальный датированный реестр. Ключ `ticker, date`, где `ticker` сохранен в написании источника |
-| [`membership_intervals.csv`](../../data/long_history/universe/membership_intervals.csv) | Локальная таблица 1 113 интервалов по 1 084 обозначениям, пересекающим целевой период |
+| `monthly_membership.csv.gz` | Локальный датированный реестр. Ключ `ticker, date`, где `ticker` сохранен в написании источника |
+| `membership_intervals.csv` | Локальная таблица 1 113 интервалов по 1 084 обозначениям, пересекающим целевой период |
 | [`universe_monthly_coverage.csv`](universe_monthly_coverage.csv) | Сверка численности и расхождений по 312 датам |
 | [`universe_daily_coverage.csv`](universe_daily_coverage.csv) | Число активных интервалов на каждой из 6 539 сессий |
 | [`universe_manifest.json`](universe_manifest.json) | URL, версии, размеры, контрольные суммы, правила хранения и итоги проверок |

@@ -15,10 +15,10 @@ from tools.repro.audit_s03_sec_bridge import EXPECTED, KEYS, REPO
 from tools.repro.audit_s03_sec_mirror import SUB_FIELDS, csv_rows
 
 
-BRIDGE = "research/s03_bridge/provenance_development.parquet"
+BRIDGE = "research/stages/s03/bridge/provenance_development.parquet"
 CALENDAR = "data/long_history/market/sessions.csv"
-MIRROR_SUB = "research/s03_sec_quarter_audit/public_mirror/sub.csv.gz"
-PRIMARY = REPO / "research/s03_sec_quarter_audit/filing_time/primary_accepted.json"
+MIRROR_SUB = "research/stages/s03/sec_quarter_audit/public_mirror/sub.csv.gz"
+PRIMARY = REPO / "research/stages/s03/sec_quarter_audit/filing_time/primary_accepted.json"
 INPUT_SHA = {
     BRIDGE: sec.REPO_HASHES[BRIDGE],
     CALENDAR: "d3e827134a0ea25309a5406c259a0d95a63160e7384d037ecaaa77659da8d838",

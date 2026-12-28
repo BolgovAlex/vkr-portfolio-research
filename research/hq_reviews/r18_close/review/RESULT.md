@@ -16,15 +16,15 @@
 
 [Аукционные объемы A26](../../../mop_dynamic_policy/a26_r18/REVIEW.md)
 
-[Дивидендные права D23](../../../individual_d23/independent/REVIEW.md)
+[Дивидендные права D23](../../../dividends/d23/independent/REVIEW.md)
 
 [Границы покупок N5](../../../mop_dynamic_policy/robust_repricing_n5/review/RESULT.md)
 
 [Ежедневные позиции A27](../../../mop_dynamic_policy/daily_exposure_a27/review/REVIEW.md)
 
-[Нижние оценки M5](../../../../S09_M5/LOWER_REVIEW.md)
+[Нижние оценки M5](../../../../archive/s09/S09_M5/LOWER_REVIEW.md)
 
-[Верхние оценки M5](../../../../S09_M5/UPPER_REVIEW.md)
+[Верхние оценки M5](../../../../archive/s09/S09_M5/UPPER_REVIEW.md)
 
 Второй независимый ревьюер проверил [сводку штаба](https://github.com/BolgovAlex/vkr-portfolio-research/commit/5d3f71478e8d9ffb023852f4c0b9723e34395b35), журналы и соответствие заданий следующему этапу
 

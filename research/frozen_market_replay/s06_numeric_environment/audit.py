@@ -15,8 +15,8 @@ from tools.repro.audit_s06_npz_packaging import HISTORICAL_SIZES, packed
 
 HERE = Path(__file__).resolve().parent
 ORIGINAL = HERE.parent / 'example_npz_availability.json'
-RECEIPTS = ('research/s06_scenarios/verification.json', 'research/s06_paths/verification.json')
-SCORES = 'research/s06_scenarios/development_scores.csv'
+RECEIPTS = ('research/stages/s06/scenarios/verification.json', 'research/stages/s06/paths/verification.json')
+SCORES = 'research/stages/s06/scenarios/development_scores.csv'
 RUNS = ('arm_accelerate', 'x86_accelerate', 'x86_openblas')
 PAIRS = tuple(combinations(RUNS, 2))
 

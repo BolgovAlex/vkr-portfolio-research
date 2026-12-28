@@ -100,7 +100,7 @@ def main():
     aliases = pd.concat([observations(source) for source in receipts], ignore_index=True)
     aliases['ticker_key'] = aliases.ticker.map(frozen.symbol_key)
     aliases['issuer_key'] = aliases.issuer_name.map(issue_key)
-    sources = ROOT / 'research/s02_followup/source_manifest.json'
+    sources = ROOT / 'research/stages/s02/followup/source_manifest.json'
     reports, fund, _, fund_hashes = read_reports(read_json(sources), '2004-12-31')
     for frame in (reports, fund):
         frame['issuer_key'] = frame.issuer_name.map(issue_key)

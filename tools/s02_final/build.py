@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.s02_outcomes import build as history
 
-OUT = ROOT / 'research/s02_final'
+OUT = ROOT / 'research/stages/s02/final'
 LOCAL = OUT / 'local'
 RECENT = ROOT / 'research/stage_close/s02_recent'
 OBSERVED = 'observed_saved_snapshot_proxy'
@@ -126,7 +126,7 @@ def read_prior_inputs(config):
     assert not terminal.duplicated(KEY).any()
     prior_outputs = {**history.read_json(run_path)['outputs'], **history.read_json(recent_manifest)['outputs']}
     for path in (comparison_path, run_path, terminal_path, terminal_additions, recent_path, recent_eligibility_path,
-                 recent_manifest, ROOT / 'research/experiment_template.json', OUT / 'protocol.json',
+                 recent_manifest, ROOT / 'research/contracts/experiment_template.json', OUT / 'protocol.json',
                  ROOT / 'tools/s02_outcomes/build.py'):
         key = path.relative_to(ROOT).as_posix()
         actual = history.digest(path)
@@ -276,7 +276,7 @@ def save(config, start, audited, grid, admissions, dispositions, terminal, hashe
                                                               audited.assumed_available_at_utc).sum()),
         terminal_cases_separately_evidenced=int(terminal_rows.document_accession.notna().sum()),
         models_fit=0, final_period_outcomes_computed=0)
-    manifest = history.read_json(ROOT / 'research/experiment_template.json')
+    manifest = history.read_json(ROOT / 'research/contracts/experiment_template.json')
     manifest.update(run_id=config['id'], status='executed', question_id='S02.1-S02.3', stage='development',
                     protocol_id=config['id'], code_version_or_hash=history.digest(Path(__file__)), configuration=config,
                     reason_for_run='Reconcile the full admission grid and quantify analytical label availability under an explicit archive-snapshot assumption',

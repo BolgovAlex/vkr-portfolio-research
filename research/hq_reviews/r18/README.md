@@ -16,11 +16,11 @@
 
 | Работа | Проверенный результат | Авторская ветка на момент сдачи | Материалы в выпуске |
 | --- | --- | --- | --- |
-| M4 | 24 состояния Келли, 96 сертификатов, 440 количеств | [40fb8a33](https://github.com/BolgovAlex/vkr-portfolio-research/commit/40fb8a33fb466534d1e7fc5e4aee2fda2c5c9668) | [Метод и сертификаты](../../../S09_M4/) |
+| M4 | 24 состояния Келли, 96 сертификатов, 440 количеств | [40fb8a33](https://github.com/BolgovAlex/vkr-portfolio-research/commit/40fb8a33fb466534d1e7fc5e4aee2fda2c5c9668) | [Метод и сертификаты](../../../archive/s09/S09_M4/) |
 | N4 | 33 из 96 сочетаний допускают пакет, при неизменной оценке бумаг | [5908485e](https://github.com/BolgovAlex/vkr-portfolio-research/commit/5908485e3628fc480cad8fbc21241286a2c2b0d8) | [Границы и свидетели](../../mop_dynamic_policy/robust_buy_reduction_n4/) |
 | A25 | 465 подач и 36 сверенных первых закрытий | [f2fd8f35](https://github.com/BolgovAlex/vkr-portfolio-research/commit/f2fd8f356232ad8e11c2c24f633b09332aa9f12a) | [Декомпозиция и позиции](../../mop_dynamic_policy/observed_revaluation_a25/) |
 | A24 | 576 сравнений с общим объемом, строгий знак в 12 | [332a3689](https://github.com/BolgovAlex/vkr-portfolio-research/commit/332a3689a41790e5ff27dccfc7b9bcf7b3a12c0f) | [Границы и проверки](../../mop_dynamic_policy/a24_r17/) |
-| D22 | 30 календарных сравнений, 120 окон и 840 сценариев | [aa4b40bd](https://github.com/BolgovAlex/vkr-portfolio-research/commit/aa4b40bdf0048cfc2c98cca6ab2018238a56bc85) | [Условные права и календарь](../../individual_d22/) |
+| D22 | 30 календарных сравнений, 120 окон и 840 сценариев | [aa4b40bd](https://github.com/BolgovAlex/vkr-portfolio-research/commit/aa4b40bdf0048cfc2c98cca6ab2018238a56bc85) | [Условные права и календарь](../../dividends/d22/) |
 
 Все пять исходных деревьев перенесены в выпуск без изменений. Итоги ограничены данными разработки. Фактические исполнения, доступность ранних объемов, первичные даты ex, денежные проводки и расходуемость не подтверждены. Независимый рыночный тест, новый торговый путь и годовой риск M в работе не открывались
 

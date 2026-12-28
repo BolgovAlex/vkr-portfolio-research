@@ -13,7 +13,7 @@ from tools.data_foundation import s04_replay_continuity as r2
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_evidence_r3'
+OUT = ROOT / 'research/stages/s04/evidence_r3'
 BASE_CASH = r2.OUT / 'cash_overlay.csv'
 NEW_MARKS = OUT / 'market/xel_mark_overlay.csv'
 STOP_CASH = OUT / 'cash/stop_terms.csv'

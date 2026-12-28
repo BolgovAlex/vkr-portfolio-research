@@ -236,7 +236,7 @@ def main():
         plot_common_candles(common_chart)
         outputs.append(PLOT)
     inputs = [PRICES, MEMBERS, NO_TRADE, EXIT_GAPS, MARKET, CMU, CMU_CATALOG]
-    template = json.loads((ROOT / 'research/experiment_template.json').read_text(encoding='utf-8'))
+    template = json.loads((ROOT / 'research/contracts/experiment_template.json').read_text(encoding='utf-8'))
     template.update(run_id='candle_qa_1990_1999_v1', status='completed_local_qa', stage='development',
                     reason_for_run='Measure eligible OHLCV and causal descriptive windows; fit no models.',
                     protocol_id='candle_pilot_1990', configuration={'windows': WINDOWS, 'quantiles': QUANTILES,

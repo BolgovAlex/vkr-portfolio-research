@@ -15,7 +15,7 @@ from tools.data_foundation.wind_session import digest
 from tools.stage_close.s03 import file_info, load_json, save_json
 
 
-AUDIT = ROOT / "research/s02_extension_1990"
+AUDIT = ROOT / "research/stages/s02/extension_1990"
 sys.path.insert(0, str(AUDIT))
 from audit_dated_candles import END, START, read_cmu, read_compressed_csv
 from audit_daily_prices import BAR, ordered_bars

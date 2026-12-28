@@ -12,7 +12,7 @@ from tools.s07 import kelly_uncertainty as trial
 base = trial.base
 model = trial.model
 OUT = trial.OUT
-NOTE = trial.ROOT / 'research/s04_evidence_r3/market/sial_20140922.md'
+NOTE = trial.ROOT / 'research/stages/s04/evidence_r3/market/sial_20140922.md'
 
 
 def main():

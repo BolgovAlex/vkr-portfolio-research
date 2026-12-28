@@ -14,7 +14,7 @@ from tools.s05_final.run import paired_bootstrap, ranks
 from tools.s05_early_refresh.inputs import build_panel
 
 
-REPORT = ROOT / 'research/s05_early_refresh'
+REPORT = ROOT / 'research/stages/s05/early_refresh'
 PROTOCOL = REPORT / 'protocol.json'
 PREFIT_COMMIT = 'fae388e0c99564fa989cf5dd1288e2a02df1c7c3'
 KEY = ['signal_date', 'archive_ticker']

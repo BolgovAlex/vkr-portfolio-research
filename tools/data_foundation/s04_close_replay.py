@@ -13,11 +13,11 @@ from tools.data_foundation.s04_close_paths import KEY, MARKS, SESSIONS
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_close_acceptance'
+OUT = ROOT / 'research/stages/s04/close_acceptance'
 S04 = ROOT / 'research/data_foundation/s04'
 PRICE_FEATURES = ROOT / 'research/data_foundation/s02/price_features.parquet'
 CTA = ROOT / 'research/data_foundation/sources/cta_summary_all_rows.csv.gz'
-RELEASES = ROOT / 'research/s04_next/trade_dates.csv'
+RELEASES = ROOT / 'research/stages/s04/next/trade_dates.csv'
 PROTOCOL = OUT / 'protocol.json'
 STATUS = OUT / 'status/known_execution_halts.csv'
 VOLUME = OUT / 'status/daily_volume_matches.csv.gz'

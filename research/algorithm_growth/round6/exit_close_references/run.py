@@ -16,7 +16,7 @@ from tools.data_foundation import sources_cta_summary as cta
 
 HERE = Path(__file__).resolve().parent
 ROOT = apa.ROOT
-EXITS = ROOT / 'research/s04_cash_continuity/exits/exit_execution.csv'
+EXITS = ROOT / 'research/stages/s04/cash_continuity/exits/exit_execution.csv'
 FINRA = EXITS.with_name('exit_finra_evidence.csv')
 INDEX = ROOT / 'research/data_foundation/sources/cta_index_development.csv'
 PROOF = HERE / 'cta_extracts.json'

@@ -16,9 +16,9 @@ from tools.data_foundation.s04_r4_funds_fetch import (
 )
 
 
-OUT = ROOT / 'research/s04_evidence_r4/funds'
+OUT = ROOT / 'research/stages/s04/evidence_r4/funds'
 IDS = {'SHY': 'CUSIP.464287457', 'IEF': 'CUSIP.464287440'}
-ISSUER_INPUTS = ROOT / 'research/drawdown_control/inputs'
+ISSUER_INPUTS = ROOT / 'research/studies/drawdown_control/inputs'
 USD_CENT = Decimal('.01')
 NASDAQ_OFFSET = 1477
 RELEASED = ['cta_filtered.jsonl', 'cta_2020_tape_ab_control.json', 'distributions.csv', 'issuer_excerpt.json',

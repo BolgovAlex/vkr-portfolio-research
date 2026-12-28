@@ -12,7 +12,7 @@ import requests
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s02_secondpass'
+OUT = ROOT / 'research/stages/s02/secondpass'
 LOCAL = ROOT / '.research_work/long_history/s02_secondpass'
 RAW = LOCAL / 'raw'
 sys.path.append(str(ROOT / 'tools/s02_followup'))

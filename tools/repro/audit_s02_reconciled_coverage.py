@@ -13,11 +13,11 @@ from tools.data_foundation.s02_panel import issuer, symbol
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "research"
 BASE = RESEARCH / "data_foundation/s02"
-ROUND3 = RESEARCH / "s02_identity_round3/coverage_by_month.csv"
-OUT = RESEARCH / "s02_reconciled_coverage"
+ROUND3 = RESEARCH / "stages/s02/identity_round3/coverage_by_month.csv"
+OUT = RESEARCH / "stages/s02/reconciled_coverage"
 ARCHIVE_MONTHS = RESEARCH / "data_coverage_1990/monthly_source_coverage.csv"
 ARCHIVE_MANIFEST = RESEARCH / "data_coverage_1990/manifest.json"
-EARLY_CANDLES = RESEARCH / "s02_extension_1990/monthly_dated_candles.csv"
+EARLY_CANDLES = RESEARCH / "stages/s02/extension_1990/monthly_dated_candles.csv"
 EARLY_RELEASES = tuple(
     EARLY_CANDLES.parent / name / "result.json"
     for name in ("yahoo_1996_expansion", "kibot_daily_expansion", "yahoo_historical_symbols",
@@ -28,18 +28,18 @@ KEY = ["signal_date", "security_id"]
 IDENTITY = ["membership_accession", "issuer_name", "ticker", "provider_ticker"]
 OUTCOMES = ["observed_archive_proxy", "unknown", "right_censored"]
 ADMISSION_QUARANTINES = (
-    RESEARCH / "s02_mdt_identity/quarantine_keys.csv",
-    RESEARCH / "s02_identity_round2/admission_quarantine_keys.csv",
-    RESEARCH / "s02_identity_round3/admission_quarantine_keys.csv",
+    RESEARCH / "stages/s02/mdt_identity/quarantine_keys.csv",
+    RESEARCH / "stages/s02/identity_round2/admission_quarantine_keys.csv",
+    RESEARCH / "stages/s02/identity_round3/admission_quarantine_keys.csv",
 )
 LABEL_QUARANTINES = tuple(
     RESEARCH / f"s02_identity_round{n}/label_quarantine_keys.csv" for n in (2, 3)
 )
 ADDITIONS = (
-    RESEARCH / "s02_early_coverage_round2/additional_admissions.csv",
-    RESEARCH / "s02_early_coverage_round3/additional_analytical_rows.csv",
+    RESEARCH / "stages/s02/early_coverage_round2/additional_admissions.csv",
+    RESEARCH / "stages/s02/early_coverage_round3/additional_analytical_rows.csv",
 )
-AON = RESEARCH / "s02_aon_overlay/development_outcomes_overlay.parquet"
+AON = RESEARCH / "stages/s02/aon_overlay/development_outcomes_overlay.parquet"
 
 
 def keyed_input(path, fields=()):

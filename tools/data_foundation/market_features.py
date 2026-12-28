@@ -12,11 +12,11 @@ from tools.long_history.data_gap_register import EXITS, FLAGS, MEMBERS, PRICES, 
 from tools.stage_close.s03 import file_info, load_json, save_json
 
 
-OUT = ROOT / "research/s03_market_features"
+OUT = ROOT / "research/stages/s03/market_features"
 FOUNDATION = ROOT / "research/data_foundation"
 S02 = FOUNDATION / "s02"
 S02_DAILY = FOUNDATION / "s02_daily"
-AON = ROOT / "research/s02_aon_overlay"
+AON = ROOT / "research/stages/s02/aon_overlay"
 BLOCKS = ROOT / "research/data_coverage_1990/inactive_keys.csv"
 BASE_COLUMNS = ["signal_date", "security_id"]
 PRICE = "adjusted_close_archive"
@@ -335,7 +335,7 @@ def run(check):
               S02 / "admissions.parquet", S02 / "price_features.parquet",
               S02_DAILY / "development_signal_windows.parquet", S02_DAILY / "development_warmup_closes.parquet",
               AON / "price_features_overlay.parquet", AON / "manifest.json", OUT / "protocol.json",
-              ROOT / "requirements-long-history.txt", code]
+              ROOT / "requirements/long-history.txt", code]
     report = {"id": "s03-market-features-r1", "development_end": str(END.date()), "checks": checks,
               "broad": {"rows": len(broad), "months": broad.signal_date.nunique(),
                         "coverage": broad[FIELDS].count().to_dict()},

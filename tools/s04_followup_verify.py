@@ -14,7 +14,7 @@ import requests
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'research/s04_followup'
+OUT = ROOT / 'research/stages/s04/followup'
 ARCHIVES = {
     'nyse_daily_taq': 'https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/',
     'nyse_alerts': 'https://ftp.nyse.com/Historical%20Data%20Samples/TAQ%20NYSE%20ALERTS/',

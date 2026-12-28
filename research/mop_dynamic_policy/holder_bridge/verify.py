@@ -10,7 +10,7 @@ import duckdb
 
 HERE = Path(__file__).resolve().parent
 RESEARCH = HERE.parents[1]
-FEATURES = RESEARCH / 's03_feature_release/development_features.parquet'
+FEATURES = RESEARCH / 'stages/s03/feature_release/development_features.parquet'
 HOLDERS = RESEARCH / 'data_foundation/s04/development_holder_labels.parquet'
 PILOT_SIGNALS = ('2019-12-31', '2020-01-31', '2021-04-30', '2021-05-28')
 

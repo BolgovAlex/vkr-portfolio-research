@@ -57,7 +57,7 @@ def main() -> int:
             check(HANDOFF / rel, entry["bytes"], entry["sha256"], "handoff/" + rel.as_posix())
 
     external_absent = []
-    for entry in read_json(ROOT / "research/external_assets.json")["assets"]:
+    for entry in read_json(ROOT / "research/contracts/external_assets.json")["assets"]:
         path = ROOT / entry["local_path"]
         if not path.is_file() and not args.external_required:
             external_absent.append(entry["name"])
@@ -65,17 +65,17 @@ def main() -> int:
             check(path, entry["bytes"], entry["sha256"], "external/" + entry["name"])
 
     if args.snapshot:
-        for entry in read_json(ROOT / "research/github_snapshot_manifest.json")["files"]:
+        for entry in read_json(ROOT / "archive/history/github_snapshot_manifest.json")["files"]:
             path = ROOT / entry["path"]
             if (not path.exists() and path.parent == ROOT
                     and path.name.startswith("VKR_") and path.suffix == ".html"):
-                path = ROOT / "research/archive/html_20261112_13" / path.name
+                path = ROOT / "archive/origins/html_20261112_13" / path.name
             check(path, entry["bytes"], entry["sha256"], "snapshot/" + entry["path"])
 
     components = []
     if args.components:
         for label in ("A", "B"):
-            source = ROOT / ".research_work/round2_replay" / label
+            source = ROOT / "archive/components" / label
             with tempfile.TemporaryDirectory(prefix="vkr-component-") as temp:
                 work = Path(temp) / label
                 shutil.copytree(source, work, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))

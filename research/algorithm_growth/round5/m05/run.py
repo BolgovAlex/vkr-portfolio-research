@@ -70,8 +70,8 @@ def references(args):
     replay = folders['replay']
     book_path = args.year_end or git_file(args.root, 'research/completion/m03_wide_development/year_end.json.gz',
                                           historical.ARCHIVE)
-    settings_path = git_file(args.repository, 'research/s04_joint_2020_r5/protocol.json', historical.JOINT)
-    settlement = args.trade_dates or git_file(args.root, 'research/s04_next/trade_dates.csv', historical.RELEASES)
+    settings_path = git_file(args.repository, 'research/stages/s04/joint_2020_r5/protocol.json', historical.JOINT)
+    settlement = args.trade_dates or git_file(args.root, 'research/stages/s04/next/trade_dates.csv', historical.RELEASES)
     market_files = args.market_inputs or folders['market'] / 'inputs'
     raw = args.root / '.research_work/long_history/prices/johnbrick_prices.parquet'
     halt_flags = args.root / '.research_work/long_history/universe/source/johnbrick_no_trade_days.csv'

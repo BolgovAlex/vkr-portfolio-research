@@ -18,7 +18,7 @@ from tools.data_release.fundamentals.build import SOURCES
 from tools.stage_close.s03 import EXACT
 
 
-DEST = ROOT / 'research/s03_fundamental_expansion'
+DEST = ROOT / 'research/stages/s03/fundamental_expansion'
 BASE = OUT / 'provenance_development.parquet'
 INDEX = LOCAL / 'edgar_annual_index.parquet'
 REGISTER = ROOT / 'research/data_release_v1/fundamentals/issuer_layer_v5/source_register.json'
@@ -370,7 +370,7 @@ def main():
     cli.add_argument('--with-originals', action='store_true')
     args = cli.parse_args()
     if args.with_originals:
-        DEST = ROOT / 'research/s03_fundamental_expansion_early'
+        DEST = ROOT / 'research/stages/s03/fundamental_expansion_early'
     DEST.mkdir(parents=True, exist_ok=True)
     identity = pd.read_parquet(BASE, columns=IDENTITY)
     assert identity.signal_date.max() <= CUTOFF

@@ -75,7 +75,7 @@ def verify_calibration(out, predictions):
 
 def create_handoff(run_id):
     out = ROOT / 'runs/s05_final' / run_id
-    report = ROOT / 'research/s05_final'
+    report = ROOT / 'research/stages/s05/final'
     frozen = read(report / 'prefit.json')
     run = read(out / 'run.json')
     verification = read(out / 'verification.json')

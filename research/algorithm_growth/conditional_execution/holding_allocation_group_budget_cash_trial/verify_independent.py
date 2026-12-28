@@ -129,7 +129,7 @@ assert (
     == F(base["money"]["starting_nav_usd"])
     == 100000
 )
-rule = read(Path("research/s06_scenarios/protocol.json"))
+rule = read(Path("research/stages/s06/scenarios/protocol.json"))
 day = date.fromisoformat(p["signal"])
 _, windows, _, _ = annual.native_inputs(day, date(2021, 12, 31), rule)
 roster, history = windows[day]

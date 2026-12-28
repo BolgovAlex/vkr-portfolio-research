@@ -18,7 +18,7 @@ OUT = ROOT / 'research/data_foundation/s02_diagnostics'
 def run():
     start_time = datetime.now(timezone.utc).isoformat()
     start, end, path_end = '2000-01-01', '2000-09-30', '2000-10-31'
-    sources = ROOT / 'research/s02_followup/source_manifest.json'
+    sources = ROOT / 'research/stages/s02/followup/source_manifest.json'
     reports, fund, _, fund_hashes = read_reports(read_json(sources), end)
     anchor, evidence = reconcile_anchor()
     fund = pd.concat([fund, anchor], ignore_index=True)

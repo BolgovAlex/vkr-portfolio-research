@@ -12,7 +12,7 @@ from tools.data_foundation import s04_close_replay as previous
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_cash_continuity'
+OUT = ROOT / 'research/stages/s04/cash_continuity'
 SPLITS = OUT / 'split_terms.csv'
 CASES = OUT / 'cases/cash_terms_round2.csv'
 ISSUER = OUT / 'issuer/dividend_terms.csv'

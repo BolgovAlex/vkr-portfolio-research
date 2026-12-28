@@ -16,14 +16,14 @@ from tools.data_foundation.sources_cta_summary import OUT as CTA_DIR, audit_day
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_cash_continuity/exits'
-BASE = ROOT / 'research/s04_close_acceptance'
+OUT = ROOT / 'research/stages/s04/cash_continuity/exits'
+BASE = ROOT / 'research/stages/s04/close_acceptance'
 BASE_PATHS = paths.OUT / 'development_daily_paths.parquet'
 VOLUME = BASE / 'status/daily_volume_matches.csv.gz'
 VOLUME_RECEIPTS = BASE / 'status/volume_luld_run.json'
 RSS = BASE / 'status/nasdaq_rss_observations.csv.gz'
 TERMINAL = BASE / 'terminal/verified_claims.csv'
-FINAL_CASES = ROOT / 'research/s04_final/case_terms.json'
+FINAL_CASES = ROOT / 'research/stages/s04/final/case_terms.json'
 EXTRA_TERMS = BASE / 'dividend_terms.csv'
 CTA_INDEX = CTA_DIR / 'cta_index_development.csv'
 FOCUSED = {

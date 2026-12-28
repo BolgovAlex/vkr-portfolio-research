@@ -13,7 +13,7 @@ from tools.repro.m04_forecast_uncertainty import quantile
 
 ROOT = Path(__file__).resolve().parents[2]
 PAIR = ROOT / 'research/completion/m04_historical_forecast_pair'
-S05 = ROOT / 'research/s05_final'
+S05 = ROOT / 'research/stages/s05/final'
 OUTPUT = PAIR / 'uncertainty.json'
 
 

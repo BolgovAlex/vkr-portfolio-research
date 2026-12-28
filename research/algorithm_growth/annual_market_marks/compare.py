@@ -9,7 +9,7 @@ from io import StringIO
 import json
 from pathlib import Path
 
-from research.s02_2026_public_window.november_preflight.price_probe import CTA_ALIASES
+from research.stages.s02.public_window_2026.november_preflight.price_probe import CTA_ALIASES
 
 
 NOCP_SHA256 = '3877b65ca3c8d251525bc02a21da3791c807e9ac0be81b29112d72dda4fbb00f'

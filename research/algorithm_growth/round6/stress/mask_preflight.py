@@ -12,8 +12,8 @@ from pathlib import Path
 import pandas as pd
 
 
-TRADING_STATUS = Path('research/s04_close_acceptance/status')
-EXIT_STATUS = Path('research/s04_cash_continuity/exits/exit_execution.csv')
+TRADING_STATUS = Path('research/stages/s04/close_acceptance/status')
+EXIT_STATUS = Path('research/stages/s04/cash_continuity/exits/exit_execution.csv')
 NOMINAL = Path('research/stage_close/s04_causal/nominal_signal_marks.parquet')
 TRUE = {'true', '1', 'yes'}
 

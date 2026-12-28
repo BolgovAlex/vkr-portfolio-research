@@ -15,12 +15,12 @@ from tools.data_foundation import s04_replay_continuity as r2
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / "research/s04_evidence_r3/cash"
+OUT = ROOT / "research/stages/s04/evidence_r3/cash"
 PUBLISHER = OUT / "publisher_tables.csv"
 Q4 = OUT / "publisher_feeds.csv"
 TARGETED = OUT / "stop_terms.csv"
 OUTPUT = OUT / "cash_overlay.csv"
-CALENDAR = ROOT / "research/s04_next/daily_calendar.csv"
+CALENDAR = ROOT / "research/stages/s04/next/daily_calendar.csv"
 R2_OVERLAY = r2.OUT / "cash_overlay.csv"
 R2_REPLAY = r2.OUT / "replay.json"
 FIRST_DATE = "2010-07-01"

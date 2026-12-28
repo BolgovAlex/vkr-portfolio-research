@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-RESEARCH = ROOT / 'research/model_v1'
+RESEARCH = ROOT / 'research/studies/model_v1'
 KEYS = ['security_id', 'source_symbol', 'signal_date']
 PROTOCOL = RESEARCH / 'protocol.json'
 

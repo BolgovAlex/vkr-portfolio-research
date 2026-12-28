@@ -15,7 +15,7 @@ from tools.data_foundation import s04_replay_r3 as r3
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_evidence_r4'
+OUT = ROOT / 'research/stages/s04/evidence_r4'
 PROTOCOL = OUT / 'protocol.json'
 BASELINE = r3.OUT / 'replay.json'
 

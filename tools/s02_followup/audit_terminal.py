@@ -61,7 +61,7 @@ def main():
     manifest_path = OUT / 'terminal_source_receipts.json'
     terms_path = OUT / 'terminal_terms.csv'
     prices_path = OUT / 'terminal_prices.csv'
-    screen_path = ROOT / 'research/s02_final/terminal_screen.csv'
+    screen_path = ROOT / 'research/stages/s02/final/terminal_screen.csv'
     calendar_path = ROOT / 'data/long_history/market/sessions.csv'
     terms, prices, screen = map(read_csv, (terms_path, prices_path, screen_path))
     session_dates = sorted(row['date'] for row in read_csv(calendar_path) if row['date'] <= '2006-02-28')

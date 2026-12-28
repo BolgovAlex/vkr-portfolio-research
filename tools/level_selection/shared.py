@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools/model_v1'))
 from common import KEYS, Fold, date_weights, dump, key_hash, load_context, read, sha, training_prefix, utc_now
 
-REPORT = ROOT/'research/level_selection'
+REPORT = ROOT/'research/studies/level_selection'
 RUNS = ROOT/'runs/level_selection'
 PROTOCOL = REPORT/'protocol.json'
 CFO = 'operating_cashflow_total_to_assets_end'
@@ -54,7 +54,7 @@ def context():
     config=read(PROTOCOL)
     years=config['calendar']
     schedule=[entry for entry in previous.schedule if years['start']<=entry['year']<=years['end']]
-    metadata=['tools/model_v1/common.py','research/model_v1/protocol.json']
+    metadata=['tools/model_v1/common.py','research/studies/model_v1/protocol.json']
     inputs={**previous.hashes,**{k:sha(ROOT/k) for k in metadata}}
     return Context(config,add_features(previous.panel),schedule,previous.predictors,inputs)
 

@@ -17,7 +17,7 @@ from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 OUT = ROOT / 'research/algorithm_growth/partial_fills'
 CONFIG = OUT / 'protocol.json'
-GATE_CONFIG = ROOT / 'research/path_allocation/protocol.json'
+GATE_CONFIG = ROOT / 'research/studies/path_allocation/protocol.json'
 
 
 def loss(base, increment, nav, costs, fractions):

@@ -19,7 +19,7 @@ Kelly с H43 получил на 1 251,99 USD больше исходной кн
 
 ## Воспроизведение
 
-Из корня полного репозитория выполните команды ниже. В `$data_root` должна находиться нативная папка `.research_work/long_history` оригинального архива. Папка `$risk_inputs` содержит исходные `nominal_signal_marks.parquet`, `development_path_events.parquet`, `sessions.csv`, `admissions.parquet`, `development_signal_windows.parquet` и архив `year_end.json.gz`. Папка `$market_inputs` содержит `daily_volume_matches.csv.gz`, `known_execution_halts.csv`, `dividend_corrections.parquet` и `s04_nonterminal_bar_gaps.csv`. В `$trade_dates` передается исходный календарь `research/s04_next/trade_dates.csv`.
+Из корня полного репозитория выполните команды ниже. В `$data_root` должна находиться нативная папка `.research_work/long_history` оригинального архива. Папка `$risk_inputs` содержит исходные `nominal_signal_marks.parquet`, `development_path_events.parquet`, `sessions.csv`, `admissions.parquet`, `development_signal_windows.parquet` и архив `year_end.json.gz`. Папка `$market_inputs` содержит `daily_volume_matches.csv.gz`, `known_execution_halts.csv`, `dividend_corrections.parquet` и `s04_nonterminal_bar_gaps.csv`. В `$trade_dates` передается исходный календарь `research/stages/s04/next/trade_dates.csv`.
 
 ```bash
 experiment=research/algorithm_growth/round4/replay

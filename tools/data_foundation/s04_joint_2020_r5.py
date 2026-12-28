@@ -19,7 +19,7 @@ from tools.data_foundation import s04_replay_r4 as stock
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_joint_2020_r5'
+OUT = ROOT / 'research/stages/s04/joint_2020_r5'
 PROTOCOL = OUT / 'protocol.json'
 D = engine.D
 MARK = 'nominal_close_candidate_usd'

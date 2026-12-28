@@ -18,18 +18,18 @@ SESSION_DOCS = REPO / "research" / "wind_sessions"
 ADMISSIONS = REPO / "research" / "data_foundation" / "s02" / "admissions.parquet"
 OUTCOMES = ADMISSIONS.with_name("development_outcomes.parquet")
 FUNDAMENTALS = REPO / "research" / "data_foundation" / "s03" / "provenance_development.parquet"
-EXECUTION_CALENDAR = REPO / "research" / "s04_close_acceptance" / "status" / "coverage_by_session.csv"
+EXECUTION_CALENDAR = REPO / "research" / "stages/s04/close_acceptance" / "status" / "coverage_by_session.csv"
 EXECUTION_KEYS = EXECUTION_CALENDAR.with_name("daily_volume_matches.csv.gz")
 TERMINAL_KEYS = EXECUTION_CALENDAR.parents[1] / "terminal" / "s02_screen_2010_2021.csv"
-CHILD_QUOTE_COVERAGE = REPO / "research" / "s04_evidence_r5" / "quote_coverage.json"
+CHILD_QUOTE_COVERAGE = REPO / "research" / "stages/s04/evidence_r5" / "quote_coverage.json"
 ADMISSION_QUARANTINES = (
-    REPO / "research" / "s02_mdt_identity" / "quarantine_keys.csv",
-    REPO / "research" / "s02_identity_round2" / "admission_quarantine_keys.csv",
-    REPO / "research" / "s02_identity_round3" / "admission_quarantine_keys.csv",
+    REPO / "research" / "stages/s02/mdt_identity" / "quarantine_keys.csv",
+    REPO / "research" / "stages/s02/identity_round2" / "admission_quarantine_keys.csv",
+    REPO / "research" / "stages/s02/identity_round3" / "admission_quarantine_keys.csv",
 )
 LABEL_QUARANTINES = (
-    REPO / "research" / "s02_identity_round2" / "label_quarantine_keys.csv",
-    REPO / "research" / "s02_identity_round3" / "label_quarantine_keys.csv",
+    REPO / "research" / "stages/s02/identity_round2" / "label_quarantine_keys.csv",
+    REPO / "research" / "stages/s02/identity_round3" / "label_quarantine_keys.csv",
 )
 DRAFT_END = date(2021, 12, 31)
 MISSING = {

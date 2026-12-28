@@ -13,11 +13,11 @@
 | `risk_inputs/sessions.csv` | `data/release_v1/market_inputs/sessions.csv` |
 | `risk_inputs/nominal_signal_marks.parquet` | `research/stage_close/s04_causal/nominal_signal_marks.parquet` |
 | `risk_inputs/development_path_events.parquet` | `research/data_foundation/s04/development_path_events.parquet` |
-| `market_inputs/dividend_corrections.parquet` | `research/s04_close_acceptance/dividend_corrections.parquet` |
-| `market_inputs/daily_volume_matches.csv.gz` | `research/s04_close_acceptance/status/daily_volume_matches.csv.gz` |
-| `market_inputs/s04_nonterminal_bar_gaps.csv` | `research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv` |
-| `market_inputs/known_execution_halts.csv` | `research/s04_close_acceptance/status/known_execution_halts.csv` |
-| `trade_dates` | `research/s04_next/trade_dates.csv` |
+| `market_inputs/dividend_corrections.parquet` | `research/stages/s04/close_acceptance/dividend_corrections.parquet` |
+| `market_inputs/daily_volume_matches.csv.gz` | `research/stages/s04/close_acceptance/status/daily_volume_matches.csv.gz` |
+| `market_inputs/s04_nonterminal_bar_gaps.csv` | `research/stages/s04/close_acceptance/terminal/s04_nonterminal_bar_gaps.csv` |
+| `market_inputs/known_execution_halts.csv` | `research/stages/s04/close_acceptance/status/known_execution_halts.csv` |
+| `trade_dates` | `research/stages/s04/next/trade_dates.csv` |
 | `overlay` | Проверенные события ветки PVH и запись `ftv_evidence` в `research/completion/m03_wide_development/year_end.json.gz` |
 
 Это восстановленный вход для фиксированного набора целевых весов за первые шесть месяцев. Для запуска нативного оптимизатора на полном годе сохраняются отдельные зависимости на точные панели, корпоративные права и верификацию S04.

@@ -14,7 +14,7 @@ from scipy.stats import rankdata
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data/release_v1'
-RESEARCH = ROOT / 'research/level_selection'
+RESEARCH = ROOT / 'research/studies/level_selection'
 RUNS = ROOT / 'runs/level_selection'
 KEYS = ['security_id', 'source_symbol', 'signal_date']
 CFO = 'operating_cashflow_total_to_assets_end'

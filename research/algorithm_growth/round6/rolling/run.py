@@ -24,7 +24,7 @@ INPUTS = {
                  "sessions.csv", "0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655"),
     "baseline": ("research/completion/m05_rolling_realized_audit/summary.json",
                  "reference.json", "03335649480d36ab9095091f3e3520ebdaf73e8b0f71012b409e074303175ca6"),
-    "profiles": ("research/path_allocation/protocol.json",
+    "profiles": ("research/studies/path_allocation/protocol.json",
                  "profiles.json", "cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91"),
 }
 METRICS = ("terminal_loss", "starting_floor_loss", "maximum_drawdown")

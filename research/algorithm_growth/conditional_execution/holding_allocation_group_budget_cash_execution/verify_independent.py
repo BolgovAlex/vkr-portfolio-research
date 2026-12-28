@@ -135,7 +135,7 @@ def main(stage):
     sig, exe = date.fromisoformat(datestr), date.fromisoformat(execstr)
     fee = D(case["fee_bps"]) / 10000
     start = D(case["starting_nav_and_settled_cash_usd"])
-    spec = load(Path("research/s06_scenarios/protocol.json"))
+    spec = load(Path("research/stages/s06/scenarios/protocol.json"))
     tape, *_ = annual.native_inputs(sig, date(2021, 12, 31), spec)
     marks, events, signals, clock, _, _, halts, active, _, _ = tape
     benchmark = (

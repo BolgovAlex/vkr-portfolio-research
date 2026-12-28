@@ -53,7 +53,7 @@ def main():
     for q, expected_hash in audit.ZIP_HASHES.items():
         if q in zip_hashes and zip_hashes[q] != expected_hash:
             raise RuntimeError(f'archive hash mismatch: {q}')
-    bridge = pd.read_parquet(repo / 'research/s03_bridge/provenance_development.parquet')
+    bridge = pd.read_parquet(repo / 'research/stages/s03/bridge/provenance_development.parquet')
     versions = pd.read_parquet(repo / 'data/long_history/fundamentals/companyfacts_cfo_versions.parquet')
     bridge = bridge[bridge.accession.notna()].copy().rename(columns={'issuer_cik': 'cik'})
     if bridge[KEYS + ['source_filed']].isna().any().any():

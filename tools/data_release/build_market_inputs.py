@@ -45,7 +45,7 @@ def main():
     monthly=schedule.assign(month=schedule.session_date.str[:7]).groupby('month',as_index=False).last()
     monthly.to_csv(OUT/'monthly_signals.csv',index=False)
 
-    source=ROOT/'.research_work/data_audit/yahoo_SPY.json'
+    source=ROOT/'data/snapshot/data_audit/yahoo_SPY.json'
     raw=json.loads(source.read_text(encoding='utf8'))['chart']['result'][0]
     quote=raw['indicators']['quote'][0];adjusted=raw['indicators']['adjclose'][0]['adjclose']
     all_dates=pd.to_datetime(raw['timestamp'],unit='s',utc=True).strftime('%Y-%m-%d')
@@ -115,7 +115,7 @@ def main():
     dump(REPORT/'contract.json',contract)
     summary={'status':'passed','session_rows':len(schedule),'months':len(monthly),'benchmark_rows':len(spy),'rf_rows':len(rf),'calendar_spy_rf_dates_identical':True,'irregular_closure_checks':5,'valid_monthly_benchmark_labels':int(keep.sum()),'right_censored_months':int((~keep).sum()),'max_RF_rounding_gap_fraction':float(comparison.difference_daily_minus_monthly.abs().max()),'models_fitted':0}
     dump(REPORT/'checks.json',summary)
-    inputs=[source,rfsource,rfm_source,ROOT/'.research_work/data_audit/french_factors_daily.zip',ROOT/'.research_work/data_audit/french_factors_monthly.zip']
+    inputs=[source,rfsource,rfm_source,ROOT/'data/snapshot/data_audit/french_factors_daily.zip',ROOT/'data/snapshot/data_audit/french_factors_monthly.zip']
     files=[p for p in OUT.iterdir() if p.is_file()]+[p for p in REPORT.iterdir() if p.is_file()]
     dump(OUT/'manifest.json',{'scope':'Data-only market reference/calendar release','created_at':datetime.now(timezone.utc).isoformat(),'code_sha256':sha(Path(__file__)),
         'environment':{'python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__,'exchange_calendars':xcals.__version__},

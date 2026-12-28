@@ -7,7 +7,7 @@ import pandas as pd
 from tools.stage_close.s03 import ROOT, file_info, save_json
 
 
-OUT = ROOT / 'research/s02_mdt_identity'
+OUT = ROOT / 'research/stages/s02/mdt_identity'
 ADMISSIONS = ROOT / 'research/data_foundation/s02/admissions.parquet'
 WINDOWS = ROOT / 'research/data_foundation/s02_daily/development_signal_windows.parquet'
 OLD = 'CUSIP.585055106'

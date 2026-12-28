@@ -28,7 +28,7 @@ def main(draft=False):
     signals=pd.read_csv(MARKET/'monthly_signals.csv').rename(columns={'session_date':'signal_date','monthly_signal_at_utc':'signal_at_utc'})
     assert len(signals)==180 and signals['signal_date'].is_unique
     assert sessions.groupby(sessions.session_date.str[:7]).session_date.max().tolist()==signals['signal_date'].tolist()
-    source_registry=ROOT/'.research_work/sp500_intervals_received.csv'
+    source_registry=ROOT/'data/snapshot/sp500_intervals_received.csv'
     portable_registry=DATA/'historical_universe_source.csv'
     if source_registry.exists():
         if portable_registry.exists():assert digest(source_registry)==digest(portable_registry),'historical universe version changed'

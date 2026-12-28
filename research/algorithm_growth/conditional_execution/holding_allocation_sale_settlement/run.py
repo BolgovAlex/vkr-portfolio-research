@@ -130,7 +130,7 @@ def run():
     p4 = json.loads(checked_bytes(prefix.HERE / 'protocol.json', protocol['p4_protocol_sha256']))
     checked_bytes(Path(prefix.__file__), protocol['p4_runner_sha256'])
     gate = prefix.GATE
-    trade_dates = Path.cwd() / 'research/s04_next/trade_dates.csv'
+    trade_dates = Path.cwd() / 'research/stages/s04/next/trade_dates.csv'
     assert trade_dates.resolve() == gate.replay.ENGINE.RELEASES.resolve()
     calendar = csv.DictReader(StringIO(checked_bytes(trade_dates, protocol['calendar_sha256']).decode()))
     sale_row, = [row for row in calendar if row['trade_date'] == str(sale)]

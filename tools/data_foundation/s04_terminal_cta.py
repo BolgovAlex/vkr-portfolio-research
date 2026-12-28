@@ -7,7 +7,7 @@ from datetime import date
 from tools.data_foundation.sources_cta_summary import OUT, ROOT, audit_day
 
 
-OUTPUT = ROOT / 'research/s04_close_acceptance/terminal'
+OUTPUT = ROOT / 'research/stages/s04/close_acceptance/terminal'
 TARGETS = {
     '2019-07-08': {'RHT'},
     '2019-07-09': {'RHT'},

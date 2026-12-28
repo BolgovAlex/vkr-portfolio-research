@@ -12,7 +12,7 @@ from tools.data_foundation import s04_r4_extended_exits as prior
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_long_3bp'
+OUT = ROOT / 'research/stages/s04/long_3bp'
 PROTOCOL = OUT / 'protocol.json'
 by_start = prior.replay
 

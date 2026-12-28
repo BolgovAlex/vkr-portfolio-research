@@ -41,7 +41,7 @@ def main():
             distances.append((actual_gap, threshold))
         assert rule['band'] == (min(distances)[1] if len(past) >= 6 else None)
 
-    trades = [x for x in read_csv('research/rebalance_uncertainty/trades.csv')
+    trades = [x for x in read_csv('research/studies/rebalance_uncertainty/trades.csv')
               if x['arm'] == 'fee' and x['period'] != 'full']
     signal_keys = {x['signal'] for x in proposals if x['reason'] == 'observed'}
     price_keys = {x[day] for x in proposals if x['reason'] == 'observed' for day in ('fill', 'terminal')}
@@ -51,11 +51,11 @@ def main():
                           filters=[('provider_ticker', 'in', sorted(tickers - {'IEF'}))])
     marks = {(x['session_date'].date().isoformat(), x['provider_ticker']): D(str(x['adjusted_close_archive']))
              for x in prices.to_pylist() if x['session_date'].date().isoformat() in price_keys}
-    for row in read_csv('research/drawdown_control/inputs/defensive_funds.csv'):
+    for row in read_csv('research/studies/drawdown_control/inputs/defensive_funds.csv'):
         if row['ticker'] == 'IEF' and row['date'] in price_keys:
             marks[row['date'], 'IEF'] = D(row['nav_total_return_index'])
 
-    ledger = {(x['period'], x['day']): D(x['nav']) for x in read_csv('research/rebalance_uncertainty/daily.csv')
+    ledger = {(x['period'], x['day']): D(x['nav']) for x in read_csv('research/studies/rebalance_uncertainty/daily.csv')
               if x['arm'] == 'fee' and x['period'] != 'full'}
     rates = [(x['date'], D(x['rf_fraction'])) for x in read_csv('data/long_history/market/sessions.csv')
              if min(price_keys) <= x['date'] <= max(price_keys)]

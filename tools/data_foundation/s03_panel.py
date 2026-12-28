@@ -21,8 +21,8 @@ from tools.data_foundation.s03_parse_annual import parse_report
 from tools.stage_close.s03 import EXACT
 
 
-BASELINE = ROOT / 'research/s03_bridge/features_development.parquet'
-RESERVED = ROOT / 'research/s03_extension/reserved_provenance.parquet'
+BASELINE = ROOT / 'research/stages/s03/bridge/features_development.parquet'
+RESERVED = ROOT / 'research/stages/s03/extension/reserved_provenance.parquet'
 SOURCE_FIELDS = ['cik', 'accession', 'period_start', 'period_end', 'source_filed', 'available_date',
                  'numerator', 'denominator', 'cfo_to_assets', 'source_sha256', 'source_path',
                  'source_kind', 'name_key', 'source_url', 'version_id']

@@ -16,7 +16,7 @@ from tools.s08 import verify, verify_grid
 from tools.stage_close.s03 import ROOT, file_info, load_json
 
 
-REPORT = ROOT / "research/s08/independent_ledgers"
+REPORT = ROOT / "research/stages/s08/base/independent_ledgers"
 PROTOCOL = REPORT / "protocol.json"
 D = Decimal
 

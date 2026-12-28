@@ -43,7 +43,7 @@ def prepare():
         tag: ["group" if method == "exact" else method for method in rules]
         for tag, rules in protocol["branches"].items()
     }
-    path = p19.ROOT / "research/s04_next/month_end_application.csv"
+    path = p19.ROOT / "research/stages/s04/next/month_end_application.csv"
     p19.settlement.checked_bytes(path, protocol["calendar_sha256"])
     with path.open(newline="") as stream:
         calendar = list(csv.DictReader(stream))

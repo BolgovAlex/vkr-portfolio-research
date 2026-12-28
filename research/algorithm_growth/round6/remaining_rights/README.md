@@ -14,7 +14,7 @@
 
 ## Повтор
 
-Из корня репозитория с [входами S09](../coverage/README.md#воспроизведение), на Python 3.12 с зависимостями из [requirements-first-research.txt](../../../../requirements-first-research.txt)
+Из корня репозитория с [входами S09](../coverage/README.md#воспроизведение), на Python 3.12 с зависимостями из [requirements/first-research.txt](../../../../requirements/first-research.txt)
 
 ```sh
 python -B -m research.algorithm_growth.round6.remaining_rights.run --check

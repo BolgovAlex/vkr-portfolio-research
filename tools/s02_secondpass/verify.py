@@ -30,9 +30,9 @@ def main():
         path = ROOT / source['file']
         assert digest(path) == source['sha256']
         original_lines[ref] = path.read_text(encoding='latin1').splitlines()
-    cusip_metadata = ROOT / 'research/s02_followup/local/13f_stock_rows.parquet'
+    cusip_metadata = ROOT / 'research/stages/s02/followup/local/13f_stock_rows.parquet'
     cusips = pd.read_parquet(cusip_metadata).set_index(['accession', 'line_no'])
-    filing_13f = read_json(ROOT / 'research/s02_followup/source_manifest.json')['filings']
+    filing_13f = read_json(ROOT / 'research/stages/s02/followup/source_manifest.json')['filings']
     raw_13f = {}
     for ref in set(admission.cusip_accession):
         source = next(item for item in filing_13f if item['accession'] == ref)
@@ -101,8 +101,8 @@ def main():
                          '13f_accession': row.cusip_accession, '13f_line': int(row.cusip_line),
                          'valuation_anchor_dates': row.anchor_dates, 'valuation_anchor_prices_usd': row.anchor_nominal_prices,
                          'endpoint_status': outcome.status})
-    baseline = pd.read_csv(ROOT / 'research/s02_final/coverage_2000_2025.csv', usecols=['signal_date', 'admitted']).set_index('signal_date')
-    followup = pd.read_csv(ROOT / 'research/s02_followup/coverage_by_signal.csv').set_index('signal_date')
+    baseline = pd.read_csv(ROOT / 'research/stages/s02/final/coverage_2000_2025.csv', usecols=['signal_date', 'admitted']).set_index('signal_date')
+    followup = pd.read_csv(ROOT / 'research/stages/s02/followup/coverage_by_signal.csv').set_index('signal_date')
     supplement = pd.read_csv(OUT / 'pass2/coverage.csv').set_index('signal_date')
     baseline['13f_additions'] = followup.added_on_zero_baseline_dates.reindex(baseline.index, fill_value=0)
     baseline['prospectus_additions'] = (supplement.added_admissions + supplement.pass2_admissions).reindex(baseline.index, fill_value=0)
@@ -117,9 +117,9 @@ def main():
               'wide_dates_minimum_200': int(baseline.combined_admissions.ge(200).sum()),
               'empty_dates_remaining': empty, 'last_endpoint_checked': str(month_ends[-1].date()), 'model_fits': 0,
               'inputs': {name: digest(ROOT / name) for name in (
-                  'research/s02_final/coverage_2000_2025.csv', 'research/s02_followup/coverage_by_signal.csv',
-                  'research/s02_followup/local/13f_stock_rows.parquet',
-                  'research/s02_secondpass/pass1/run.json', 'research/s02_secondpass/pass2/run.json',
+                  'research/stages/s02/final/coverage_2000_2025.csv', 'research/stages/s02/followup/coverage_by_signal.csv',
+                  'research/stages/s02/followup/local/13f_stock_rows.parquet',
+                  'research/stages/s02/secondpass/pass1/run.json', 'research/stages/s02/secondpass/pass2/run.json',
                   'tools/s02_secondpass/verify.py')},
               'outputs': {name: digest(OUT / name) for name in ('coverage_312.csv', 'examples_jan_feb_2000.csv')}}
     json_file(OUT / 'verification.json', result)

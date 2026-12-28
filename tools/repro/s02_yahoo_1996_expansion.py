@@ -14,7 +14,7 @@ from tools.repro.s02_finnhub_window_screen import (
 from tools.repro.s02_yahoo_nominal_probe import checked, nominal_quote, read_cmu, ordered_bars
 
 
-S02 = ROOT / 'research/s02_extension_1990'
+S02 = ROOT / 'research/stages/s02/extension_1990'
 OUT = S02 / 'yahoo_1996_expansion'
 SIGNALS = pd.DatetimeIndex(['1996-01-31', '1996-02-29'])
 MIN_NAMES = 200

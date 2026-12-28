@@ -11,11 +11,11 @@ from tools.s06_scenarios import PROTOCOL as ONE_STEP, joint_blocks, load_frozen_
 from tools.stage_close.s03 import MAX_REPORT_AGE, ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s06_paths'
+OUT = ROOT / 'research/stages/s06/paths'
 CONFIG = OUT / 'protocol.json'
-S03_RECEIPT = ROOT / 'research/s03_bridge/verification.json'
-S03_PROVENANCE = ROOT / 'research/s03_bridge/provenance_development.parquet'
-ADJUDICATIONS = ROOT / 'research/s02_final'
+S03_RECEIPT = ROOT / 'research/stages/s03/bridge/verification.json'
+S03_PROVENANCE = ROOT / 'research/stages/s03/bridge/provenance_development.parquet'
+ADJUDICATIONS = ROOT / 'research/stages/s02/final'
 
 
 def market_features(prices):

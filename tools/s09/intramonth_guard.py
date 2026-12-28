@@ -23,7 +23,7 @@ from tools.s09 import conditional_path_2020 as baseline
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s09_intramonth_guard'
+OUT = ROOT / 'research/stages/s09/intramonth_guard'
 PROTOCOL = OUT / 'protocol.json'
 ENGINE = baseline.ENGINE
 VERIFIER = baseline.VERIFIER

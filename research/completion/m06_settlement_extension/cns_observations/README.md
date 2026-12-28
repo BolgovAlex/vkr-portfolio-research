@@ -22,4 +22,4 @@ python3.12 -B -m tools.repro.audit_m06_cns_observations \
   --output /path/to/report
 ```
 
-[Квитанция](download.json) · [Предыдущая проверка S04](../../../s04_calendar_addendum/cns_observations/README.md)
+[Квитанция](download.json) · [Предыдущая проверка S04](../../../stages/s04/calendar_addendum/cns_observations/README.md)

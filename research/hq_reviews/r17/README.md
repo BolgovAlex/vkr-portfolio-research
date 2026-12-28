@@ -14,11 +14,11 @@
 
 | Сдача | Что подтверждено | SHA исполнителя | Файлы в выпуске |
 | --- | --- | --- | --- |
-| M3 | Два состояния Келли, 8 сертификатов | [256c7cc7](https://github.com/BolgovAlex/vkr-portfolio-research/commit/256c7cc76ab17a820889438f32334d4a81114dd6) | [Доказательство и ревью](../../../S09_M3/) |
+| M3 | Два состояния Келли, 8 сертификатов | [256c7cc7](https://github.com/BolgovAlex/vkr-portfolio-research/commit/256c7cc76ab17a820889438f32334d4a81114dd6) | [Доказательство и ревью](../../../archive/s09/S09_M3/) |
 | N3 | 12 состояний Марковица, 48 сертификатов | [64d4de50](https://github.com/BolgovAlex/vkr-portfolio-research/commit/64d4de50e8cc9f800890eb4d42949679e1c86708) | [Код и 904 строки](../../mop_dynamic_policy/markowitz_kkt_n3/) |
 | A22 | 1 181 исходная подача, четыре режима | [db706c43](https://github.com/BolgovAlex/vkr-portfolio-research/commit/db706c434db54163dd304ee6010fa12e82be3365) | [Цепочки и проверки](../../mop_dynamic_policy/auction_position_a22/) |
 | A23 | STOP, строгий допуск 0 из 108 | [8801388d](https://github.com/BolgovAlex/vkr-portfolio-research/commit/8801388de31779b9104e23326a3b6394424fa02d) | [Условия и статусы](../../mop_dynamic_policy/a23_r16/) |
-| D21 | STOP_PARTIAL, проверено состояние 30 ключей | [1ab1e73d](https://github.com/BolgovAlex/vkr-portfolio-research/commit/1ab1e73dc9205ee5c2f333bc7f977074cac1ac73) | [Реестр и остановка](../../individual_d21/) |
+| D21 | STOP_PARTIAL, проверено состояние 30 ключей | [1ab1e73d](https://github.com/BolgovAlex/vkr-portfolio-research/commit/1ab1e73dc9205ee5c2f333bc7f977074cac1ac73) | [Реестр и остановка](../../dividends/d21/) |
 
 В main вошли оригинальные деревья M3, N3, A22 и D21. В A23 сохранены все 63 файла, включая неудачные попытки. В шести вспомогательных скриптах убраны личные абсолютные пути. Для трех исторических извлечений источник задается явно через --source, два архивных сборщика требуют переменную A23_FILINGS_DIR, в раннем обработчике удалена неиспользуемая константа. Все таблицы и протоколы A23 идентичны исходной ревизии. Исходная опубликованная ветка не переписывалась. Внешние сборщики в R17 не запускать
 

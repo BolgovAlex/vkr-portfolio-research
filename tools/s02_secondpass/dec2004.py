@@ -69,7 +69,7 @@ def run():
     started = datetime.now(timezone.utc).isoformat()
     config = read_json(OUT / 'dec2004_protocol.json')
     report, evidence = parse_fund(originals())
-    sources = ROOT / 'research/s02_followup/source_manifest.json'
+    sources = ROOT / 'research/stages/s02/followup/source_manifest.json'
     reports, fund, _, fund_hashes = read_reports(read_json(sources), config['path_end'])
     # No later holdings can replace the alternate cohort. Earlier SPY holdings supply only price anchors.
     fund = pd.concat([fund.loc[fund.report_date.lt(report.report_date.iat[0])], report], ignore_index=True)
@@ -130,7 +130,7 @@ def run():
     sources_to_hash = [sources, frozen.ARCHIVE, frozen.SESSIONS, frozen.NONTRADE, OUT / 'dec2004_protocol.json',
                        frozen.OUT / 'historical_source_manifest.json', frozen.OUT / 'protocol.json',
                        ROOT / 'tools/s02_secondpass/replay.py', ROOT / 'tools/s02_followup/audit_13f.py']
-    template = read_json(ROOT / 'research/experiment_template.json')
+    template = read_json(ROOT / 'research/contracts/experiment_template.json')
     template.update(run_id='s02-etrade-alternate-dec2004-run1', status='completed_analytical_sensitivity',
                     question_id='S02', protocol_id=config['id'], reason_for_run=config['purpose'], stage='development',
                     started_at=started, ended_at=datetime.now(timezone.utc).isoformat(), configuration=config,

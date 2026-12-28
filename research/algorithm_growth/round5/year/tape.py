@@ -129,7 +129,7 @@ def build(*, archive, halts, risk_inputs, market_inputs, trade_dates, overlay, i
     return (marks, action_tape(path, overlay), decisions, clocks, proceeds, {}, blocked, tradeable, universe, ()), metrics
 
 
-CONTINUITY = 'research/s04_cash_continuity/exits'
+CONTINUITY = 'research/stages/s04/cash_continuity/exits'
 CONTINUITY_SHA = {
     'continuation_marks.csv': 'a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2',
     'continuation_events.csv': '0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e',

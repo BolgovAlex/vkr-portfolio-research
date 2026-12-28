@@ -19,7 +19,7 @@ import requests
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'research/s04_followup'
+OUT = ROOT / 'research/stages/s04/followup'
 CAUSAL = ROOT / 'research/stage_close/s04_causal'
 OPENINGS = CAUSAL / 'next_open_diagnostics.parquet'
 MARKS = CAUSAL / 'nominal_signal_marks.parquet'

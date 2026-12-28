@@ -17,7 +17,7 @@ RESULT = HERE / 'result.json'
 ROOT = baseline.aon.ROOT
 HISTORICAL_SESSIONS = ROOT / 'data/long_history/market/sessions.csv'
 SETTLEMENT_DATES = ROOT / 'research/completion/m06_settlement_extension/trade_dates.csv'
-CNS = ROOT / 'research/s04_calendar_addendum/cns_observations/daily.csv'
+CNS = ROOT / 'research/stages/s04/calendar_addendum/cns_observations/daily.csv'
 DTC_NOTICE = 'https://www.dtcc.com/-/media/Files/pdf/2021/12/20/16271-21.pdf'
 
 

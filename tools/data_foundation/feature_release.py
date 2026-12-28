@@ -13,17 +13,17 @@ from tools.stage_close.s03 import ROOT, file_info, save_json
 
 RESEARCH = ROOT / 'research'
 BASE = RESEARCH / 'data_foundation'
-OUT = RESEARCH / 's03_feature_release'
+OUT = RESEARCH / 'stages/s03/feature_release'
 KEY = ['signal_date', 'security_id']
 END = pd.Timestamp('2021-12-31')
-MARKET = RESEARCH / 's03_market_features' / 'development_features.parquet'
-FUNDAMENTAL = RESEARCH / 's03_fundamental_expansion_early' / 'features_development.parquet'
+MARKET = RESEARCH / 'stages/s03/market_features' / 'development_features.parquet'
+FUNDAMENTAL = RESEARCH / 'stages/s03/fundamental_expansion_early' / 'features_development.parquet'
 BASE_MARKET = BASE / 's02/price_features.parquet'
 BASE_FUNDAMENTAL = BASE / 's03/features_development.parquet'
 BASE_LABELS = BASE / 's02/development_outcomes.parquet'
 HOLDER = BASE / 's04/development_holder_labels.parquet'
-FEATURE_OVERLAY = RESEARCH / 's02_aon_overlay/price_features_overlay.parquet'
-LABEL_OVERLAY = RESEARCH / 's02_aon_overlay/development_outcomes_overlay.parquet'
+FEATURE_OVERLAY = RESEARCH / 'stages/s02/aon_overlay/price_features_overlay.parquet'
+LABEL_OVERLAY = RESEARCH / 'stages/s02/aon_overlay/development_outcomes_overlay.parquet'
 CFO = 'reported_operating_cashflow_total_to_assets_end'
 MARKET_FIELDS = [
     'sma_gap_20', 'sma_gap_50', 'sma_gap_200', 'rsi_14', 'macd_12_26_pct',
@@ -36,9 +36,9 @@ FUND_FIELDS = [
     'free_cash_flow_to_assets', 'asset_growth_same_filing',
 ]
 ADMISSION_QUARANTINES = (
-    RESEARCH / 's02_mdt_identity/quarantine_keys.csv',
-    RESEARCH / 's02_identity_round2/admission_quarantine_keys.csv',
-    RESEARCH / 's02_identity_round3/admission_quarantine_keys.csv',
+    RESEARCH / 'stages/s02/mdt_identity/quarantine_keys.csv',
+    RESEARCH / 'stages/s02/identity_round2/admission_quarantine_keys.csv',
+    RESEARCH / 'stages/s02/identity_round3/admission_quarantine_keys.csv',
 )
 OUTCOME_QUARANTINES = tuple(
     RESEARCH / f's02_identity_round{round_}/label_quarantine_keys.csv' for round_ in (2, 3))

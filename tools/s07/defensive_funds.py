@@ -17,7 +17,7 @@ from lxml import etree
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "research/drawdown_control/inputs"
+OUTPUT = ROOT / "research/studies/drawdown_control/inputs"
 CALENDAR = ROOT / "data/long_history/market/sessions.csv"
 ANCHOR = date(2009, 12, 31)
 END = date(2021, 12, 31)

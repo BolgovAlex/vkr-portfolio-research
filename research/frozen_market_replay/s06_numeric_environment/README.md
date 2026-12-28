@@ -14,7 +14,7 @@
 
 ## Повтор
 
-Подготовить три отдельные копии с замороженными входами и средами из requirements-data.txt. Для macOS использован архив CPython 3.13.2 сборки 20250212 в вариантах aarch64 и x86_64. В обоих контролях Accelerate взяты NumPy wheel для macOS 14, для OpenBLAS 0.3.30 взят x86 wheel numpy-2.3.5-cp313-cp313-macosx_10_13_x86_64.whl с SHA-256 d0f23b44f57077c1ede8c5f26b30f706498b4862d3ff0a7298b8411dd2f043ff. [Выпуск Python](https://github.com/astral-sh/python-build-standalone/releases/tag/20250212) · [Сборки NumPy](https://pypi.org/project/numpy/2.3.5/#files) · [Версии зависимостей](../../../requirements-data.txt)
+Подготовить три отдельные копии с замороженными входами и средами из requirements-data.txt. Для macOS использован архив CPython 3.13.2 сборки 20250212 в вариантах aarch64 и x86_64. В обоих контролях Accelerate взяты NumPy wheel для macOS 14, для OpenBLAS 0.3.30 взят x86 wheel numpy-2.3.5-cp313-cp313-macosx_10_13_x86_64.whl с SHA-256 d0f23b44f57077c1ede8c5f26b30f706498b4862d3ff0a7298b8411dd2f043ff. [Выпуск Python](https://github.com/astral-sh/python-build-standalone/releases/tag/20250212) · [Сборки NumPy](https://pypi.org/project/numpy/2.3.5/#files) · [Версии зависимостей](../../../requirements/data.txt)
 
 В каждой копии своим Python, на x86 под Rosetta, последовательно выполнены
 

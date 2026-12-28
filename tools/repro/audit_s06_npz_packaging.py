@@ -16,8 +16,8 @@ import zlib
 ROOT = Path(__file__).resolve().parents[2]
 HISTORICAL = "a3bd1ec4bee7ec287fdae4e4d67590d4c9fd5c11"
 HISTORICAL_SIZES = {
-    "research/s06_scenarios/example_joint_scenarios.npz": 2666403,
-    "research/s06_paths/example_paths.npz": 13258736,
+    "research/stages/s06/scenarios/example_joint_scenarios.npz": 2666403,
+    "research/stages/s06/paths/example_paths.npz": 13258736,
 }
 
 

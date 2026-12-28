@@ -64,7 +64,7 @@
 
 ## Повтор
 
-Для повтора нужен [архив авторов](https://www.dropbox.com/s/q6cccdk5vbbqg2a/auction_data.zip?dl=1) с SHA-256 eef83d35706d175e98498d0b3bdc17f84f068768bb0cbfc73515b563a7428fd3. Снимок WRDS и исходные входы описаны в [повторе ранней панели](../../../s02_extension_1990/REPRODUCTION_2026_11_27.md) и [протоколе S09](../coverage/README.md)
+Для повтора нужен [архив авторов](https://www.dropbox.com/s/q6cccdk5vbbqg2a/auction_data.zip?dl=1) с SHA-256 eef83d35706d175e98498d0b3bdc17f84f068768bb0cbfc73515b563a7428fd3. Снимок WRDS и исходные входы описаны в [повторе ранней панели](../../../stages/s02/extension_1990/REPRODUCTION_2026_11_27.md) и [протоколе S09](../coverage/README.md)
 
 ```sh
 python -B -m research.algorithm_growth.round6.published_exit_auction.run \
@@ -78,7 +78,7 @@ python -B -m research.algorithm_growth.round6.published_exit_auction.nyse_prices
   --raw /path/to/cta-files --check
 ```
 
-Для повтора HON нужны шесть исходных CTA из hon_identity.json, [зафиксированный CSV CRSP в ZIP](../../../s02_extension_1990/dated_candle_audit.md) и архив авторов. Файлы CTA сохранены в VKR_S09_CTA_HON_2018_2026-11-29.zip
+Для повтора HON нужны шесть исходных CTA из hon_identity.json, [зафиксированный CSV CRSP в ZIP](../../../stages/s02/extension_1990/dated_candle_audit.md) и архив авторов. Файлы CTA сохранены в VKR_S09_CTA_HON_2018_2026-11-29.zip
 
 ```sh
 python -B -m research.algorithm_growth.round6.published_exit_auction.hon_identity \

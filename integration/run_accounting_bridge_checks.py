@@ -23,7 +23,7 @@ def sha(path):
 def main():
     out=ROOT/'runs/accounting_risk_bridge';out.mkdir(parents=True,exist_ok=True)
     started=datetime.now(timezone.utc).isoformat()
-    original=ROOT/'.research_work/round2_replay/B'
+    original=ROOT/'archive/components/B'
     old_hashes={p.relative_to(original).as_posix():sha(p) for p in original.rglob('*') if p.is_file() and '__pycache__' not in str(p)}
     results=[]
     with tempfile.TemporaryDirectory(prefix='vkr-i1-regressions-') as temporary:

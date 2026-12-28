@@ -23,13 +23,13 @@ from tools.s05_final.run import ranks
 from tools.s05_expanded.metrics import evaluate
 
 
-REPORT = ROOT / 'research/s05_expanded'
+REPORT = ROOT / 'research/stages/s05/expanded'
 RUNS = ROOT / 'runs/s05_expanded'
-RELEASE = 'research/s03_feature_release'
+RELEASE = 'research/stages/s03/feature_release'
 DAILY = 'research/data_foundation/s02_daily'
 PROVENANCE = 'research/data_foundation/s03/provenance_development.parquet'
 FUND_RECEIPT = 'research/data_foundation/s03/verification.json'
-AON_MANIFEST = 'research/s02_aon_overlay/manifest.json'
+AON_MANIFEST = 'research/stages/s02/aon_overlay/manifest.json'
 SESSIONS = 'data/long_history/market/sessions.csv'
 KEYS = ['signal_date', 'security_id']
 INPUTS = [
@@ -309,7 +309,7 @@ class FitLog:
 
 
 def run(out, cfg, frozen):
-    known_run = ROOT / 'research/experiment_template.json'
+    known_run = ROOT / 'research/contracts/experiment_template.json'
     metadata = {
         **read(known_run), 'run_id': out.name, 'status': 'started', 'question_id': 'S05-H01-H05-H08',
         'reason_for_run': cfg['reason'], 'stage': 'development', 'protocol_id': cfg['id'],

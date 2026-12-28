@@ -168,11 +168,11 @@ def check_metrics(out, forecasts, cfg):
 def verify(run_id):
     out = ROOT / 'runs/s05_final' / run_id
     run = read(out / 'run.json')
-    frozen = read(ROOT / 'research/s05_final/prefit.json')
-    config = read(ROOT / 'research/s05_final/protocol.json')
+    frozen = read(ROOT / 'research/stages/s05/final/prefit.json')
+    config = read(ROOT / 'research/stages/s05/final/protocol.json')
     expect('completed_run', run['status'] == 'complete')
     expect('prefit_before_execution', frozen['fits_before_freeze'] == 0 and frozen['frozen_at_utc'] < run['started_at'])
-    expect('protocol_hash', frozen['protocol_sha256'] == sha(ROOT / 'research/s05_final/protocol.json'))
+    expect('protocol_hash', frozen['protocol_sha256'] == sha(ROOT / 'research/stages/s05/final/protocol.json'))
     for file, digest in {**frozen['input_hashes'], **frozen['code_hashes']}.items():
         expect('frozen_input_or_code_hash', sha(ROOT / file) == digest)
     for output in run['outputs']:

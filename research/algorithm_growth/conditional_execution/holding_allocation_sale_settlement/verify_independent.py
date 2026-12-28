@@ -45,7 +45,7 @@ first, sale, day1, day2, end = map(
         called["last_mark"],
     ],
 )
-cal = raw / "research/s04_next/trade_dates.csv"
+cal = raw / "research/stages/s04/next/trade_dates.csv"
 assert sha(cal) == p["calendar_sha256"]
 ledger_cal = {dt(r["trade_date"]): r for r in csv.DictReader(cal.open())}
 row = ledger_cal[day2]
@@ -53,7 +53,7 @@ contract, available = dt(row["candidate_settlement_date"]), dt(row["candidate_fi
 assert contract == dt(called["candidate_settlement"]) and available == dt(
     called["first_open_with_proceeds"]
 )
-rule = read(raw / "research/s06_scenarios/protocol.json")
+rule = read(raw / "research/stages/s06/scenarios/protocol.json")
 tape, _, _rights_module, _ = annual.native_inputs(first, date(2021, 12, 31), rule)
 marks, events, signals, clocks, release, _, halts, traded, _, _ = tape
 days = [d for d in clocks if d <= end]

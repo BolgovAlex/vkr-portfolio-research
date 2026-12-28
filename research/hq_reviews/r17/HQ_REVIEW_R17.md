@@ -86,7 +86,7 @@
 
 **S09-M4. Полная проверка удержаний Келли**
 
-[Доказательство M3](../../../S09_M3/PROOF.md)
+[Доказательство M3](../../../archive/s09/S09_M3/PROOF.md)
 
 [Условия перебора исходных состояний](../../mop_dynamic_policy/lot_boundary_n2/package/decisions.csv)
 

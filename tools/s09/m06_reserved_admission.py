@@ -32,8 +32,8 @@ S04_LAYERS = (
     (BASE / 's04/development_holder_labels.parquet', 'signal_date', 'end'),
     (ROOT / 'data/release_v1/execution_bridge/eligible_monthly_keys.parquet',
      'signal_date', 'next_actual_execution_session'),
-    (ROOT / 'research/s04_close_acceptance/status/daily_volume_matches.csv.gz', 'signal_date', 'day'),
-    (ROOT / 'research/s04_close_acceptance/status/known_execution_halts.csv', 'date', 'date'),
+    (ROOT / 'research/stages/s04/close_acceptance/status/daily_volume_matches.csv.gz', 'signal_date', 'day'),
+    (ROOT / 'research/stages/s04/close_acceptance/status/known_execution_halts.csv', 'date', 'date'),
     (ROOT / 'research/stage_close/s04_causal/nominal_signal_marks.parquet', 'signal_date', 'signal_date'),
 )
 

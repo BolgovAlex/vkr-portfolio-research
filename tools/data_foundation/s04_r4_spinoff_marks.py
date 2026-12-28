@@ -16,7 +16,7 @@ from tools.stage_close.s03 import file_info, load_json, save_json
 
 ledger = rights.ledger
 ROOT = rights.ROOT
-OUT = ROOT / 'research/s04_evidence_r4/spinoff_marks'
+OUT = ROOT / 'research/stages/s04/evidence_r4/spinoff_marks'
 PROTOCOL = OUT / 'protocol.json'
 BASE = OUT.parent / 'replay.json'
 CASH_SERIES = OUT.parent / 'cash_series/replay.json'

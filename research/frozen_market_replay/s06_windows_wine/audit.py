@@ -12,7 +12,7 @@ from research.frozen_market_replay.s06_numeric_environment.audit import compare_
 
 
 HERE = Path(__file__).resolve().parent
-RECEIPTS = ("research/s06_scenarios/verification.json", "research/s06_paths/verification.json")
+RECEIPTS = ("research/stages/s06/scenarios/verification.json", "research/stages/s06/paths/verification.json")
 EXPECTED_RECEIPTS = (
     "1f1bce33253884caab6ed3bd1252dec2476d15891e713ea27afff70832b35c13",
     "e325ffd02810c69d4193ada49dc40eb7707051fc51985b1a19ad403028b743e0",

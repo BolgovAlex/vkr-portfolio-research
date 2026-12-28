@@ -44,7 +44,7 @@ def main():
             if not p.is_file() or excluded.intersection(p.relative_to(folder).parts):continue
             if p==DATA/'manifest.json' or p.suffix in {'.pyc','.pyo'}:continue
             files.append(p)
-    files.extend(ROOT/p for p in ['requirements-data.txt','README.md','ROADMAP.md','SETUP.md','AGENTS.md','research/protocol_draft.json','research/data_catalog.json','research/acceptance_criteria.md'])
+    files.extend(ROOT/p for p in ['requirements/data.txt','README.md','ROADMAP.md','SETUP.md','AGENTS.md','research/contracts/protocol_draft.json','research/contracts/data_catalog.json','research/acceptance_criteria.md'])
     manifest={'id':'data-release-v1-20261117','status':'PASS_restricted_research_scope','created_at':datetime.now(timezone.utc).isoformat(),
       'components':components,'analytical_counts':integration['counts'],'price_counts':price['counts'],
       'models_fitted_in_this_task':0,'historical_first_vintage_proven':False,'complete_survivorship_free_market':False,

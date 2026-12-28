@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'research/data_foundation/s02'
 WORK = ROOT / '.research_work/long_history/data_foundation_s02'
 KEY = ['signal_date', 'security_id']
-BASE = 'research/s02_final'
-FOLLOW = 'research/s02_followup'
-SECOND = 'research/s02_secondpass'
+BASE = 'research/stages/s02/final'
+FOLLOW = 'research/stages/s02/followup'
+SECOND = 'research/stages/s02/secondpass'
 FROZEN = 'research/stage_close/s02'
 LOCAL_SECOND = '.research_work/long_history/s02_secondpass'
 SESSION_FILE = 'data/long_history/market/sessions.csv'
@@ -369,7 +369,7 @@ def run():
         path = OUT / f'{name}.csv'
         frame.to_csv(path, index=False)
         outputs[path.relative_to(ROOT).as_posix()] = checksum(path)
-    receipt = read_json(source.read('research/experiment_template.json'))
+    receipt = read_json(source.read('research/contracts/experiment_template.json'))
     receipt.update(run_id=config['id'], status='analytical_only', question_id='S02.1-S02.3', protocol_id=config['id'],
                    reason_for_run='Materialize the greatest dated coverage across retained samples and new primary archive evidence',
                    stage='development', configuration=config, seed=None, started_at=started,

@@ -14,7 +14,7 @@ from tools.repro import audit_s03_sec_quarters as sec
 from tools.repro.audit_s03_sec_bridge import REPO
 
 
-TIMING = REPO / "research/s03_sec_quarter_audit/filing_time/filing_time_rows.json.gz"
+TIMING = REPO / "research/stages/s03/sec_quarter_audit/filing_time/filing_time_rows.json.gz"
 TIMING_SHA = "f7854ee3b89eea96338e8e5676dddf50cd78e5f4979de630844191b408368bc3"
 OLD_SHA = "b8b2227051abef19bf9e611540c87f7df3a3e9294111b58e92b07dc7f7799cca"
 NEW_SHA = "62b9e3e4fe188b22da99168af6e0e82c5267655740ac40c92de1cef299a6340d"

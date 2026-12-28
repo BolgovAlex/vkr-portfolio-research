@@ -12,7 +12,7 @@ from tools.data_foundation.s04_close_paths import KEY, OUT as BASE, mark_paths, 
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_close_acceptance'
+OUT = ROOT / 'research/stages/s04/close_acceptance'
 TERMS = OUT / 'dividend_terms.csv'
 SOURCES = OUT / 'dividend_source_receipts.json'
 OUTPUT = OUT / 'dividend_corrections.parquet'

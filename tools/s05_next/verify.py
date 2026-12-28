@@ -10,7 +10,7 @@ import pandas as pd
 from scipy.stats import rankdata, spearmanr
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT / "research/s05_next"
+REPORT = ROOT / "research/stages/s05/next"
 KEYS = ["security_id", "source_symbol", "signal_date"]
 
 

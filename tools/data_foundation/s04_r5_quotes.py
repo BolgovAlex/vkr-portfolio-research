@@ -19,7 +19,7 @@ from tools.data_foundation import s04_close_replay as replay
 from tools.data_foundation.sources_cta_summary import INDEX, archive_index, get
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
-OUT = ROOT / 'research/s04_evidence_r5'
+OUT = ROOT / 'research/stages/s04/evidence_r5'
 CACHE = ROOT / '.research_work/funds_r4/s04_r5_cta'
 RAW = OUT / 'cta_receipts.jsonl.gz'
 QUOTES = OUT / 'cta_quotes.csv'

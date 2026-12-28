@@ -12,7 +12,7 @@ from tools.s08.simulation import origin_inputs
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/delayed_drawdown_guard'
+OUT = ROOT / 'research/studies/delayed_drawdown_guard'
 TOL = 1e-10
 
 

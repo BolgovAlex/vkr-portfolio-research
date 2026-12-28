@@ -12,9 +12,9 @@ from tools.s06_scenarios import (load_frozen_inputs, recenter_returns, severe_jo
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s06_scenarios/dependence_score'
+OUT = ROOT / 'research/stages/s06/scenarios/dependence_score'
 PROTOCOL = OUT / 'protocol.json'
-RISK = ROOT / 'research/scenario_risk_comparison/protocol.json'
+RISK = ROOT / 'research/studies/scenario_risk_comparison/protocol.json'
 BASE_SCORES = RISK.with_name('scores.csv')
 BENCHMARK = ROOT / 'data/release_v1/market_inputs/benchmark_daily.csv'
 

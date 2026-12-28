@@ -14,7 +14,7 @@ from tools.data_foundation import sources_cta_summary as cta
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_evidence_r4/aph'
+OUT = ROOT / 'research/stages/s04/evidence_r4/aph'
 OVERLAY = OUT / 'carried_marks.csv'
 CASES = r2.CASES.with_name('share_actions_round2.json')
 CTA_INDEX = cta.OUT / 'cta_index_development.csv'

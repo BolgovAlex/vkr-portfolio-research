@@ -11,7 +11,7 @@ import requests
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s02_followup'
+OUT = ROOT / 'research/stages/s02/followup'
 RAW = OUT / 'raw'
 CIK = '0000922127'
 AGENT = os.environ.get('VKR_SEC_USER_AGENT', 'VKR Research public-data review research@example.org')

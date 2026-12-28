@@ -36,7 +36,7 @@ def check_hash(path, expected):
 
 
 def calendar(protocol):
-    path = ROOT / "research/s04_next/trade_dates.csv"
+    path = ROOT / "research/stages/s04/next/trade_dates.csv"
     data = check_hash(path, protocol["calendar_sha256"])
     matches = [
         row

@@ -12,10 +12,10 @@ from tools.stage_close.s03 import save_json
 
 
 ROOT = base.ROOT
-OUT = ROOT / 'research/s02_aon_overlay'
+OUT = ROOT / 'research/stages/s02/aon_overlay'
 DAILY = base.OUT.parent / 's02_daily'
-TERMS = ROOT / 'research/s04_evidence_r3/cash/aon_2018_dividend_correction.json'
-DIAGNOSTIC = ROOT / 'research/s04_evidence_r4/aon/analytical_check.json'
+TERMS = ROOT / 'research/stages/s04/evidence_r3/cash/aon_2018_dividend_correction.json'
+DIAGNOSTIC = ROOT / 'research/stages/s04/evidence_r4/aon/analytical_check.json'
 CALENDAR = ROOT / base.SESSION_FILE
 ARCHIVE = ROOT / base.ARCHIVE
 RETURN = 'provider_adjusted_return_proxy'

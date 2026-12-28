@@ -19,7 +19,7 @@ from scipy.stats import rankdata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 S02 = ROOT / 'research/stage_close/s02'
-BASKETS = ROOT / 'research/s09_conditional_path_2020/weights.csv'
+BASKETS = ROOT / 'research/stages/s09/conditional_path_2020/weights.csv'
 CALENDAR = 'data/long_history/market/sessions.csv'
 ROSTER = 'research/stage_close/s02/local/eligibility.parquet'
 PRICES = '.research_work/long_history/prices/johnbrick_prices.parquet'

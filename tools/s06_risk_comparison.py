@@ -10,7 +10,7 @@ from tools.s06_scenarios import (load_frozen_inputs, recenter_returns, severe_jo
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/scenario_risk_comparison'
+OUT = ROOT / 'research/studies/scenario_risk_comparison'
 
 
 def joint_forecasts(history, rule):

@@ -95,7 +95,7 @@ def run(args):
     metadata = args.risk_inputs
     market_files = args.market_inputs or args.market_dir / 'inputs'
     book_path = args.book or first([data_root / 'research/completion/m03_wide_development/year_end.json.gz', historical.ARCHIVE])
-    settings_path = args.settings or first([data_root / 'research/s04_joint_2020_r5/protocol.json', historical.JOINT])
+    settings_path = args.settings or first([data_root / 'research/stages/s04/joint_2020_r5/protocol.json', historical.JOINT])
     settlement = args.settlement_dates or first([data_root / 'research/completion/m06_settlement_extension/trade_dates.csv', historical.RELEASES])
     raw = args.raw_archive or data_root / '.research_work/long_history/prices/johnbrick_prices.parquet'
     flags = args.halt_flags or data_root / '.research_work/long_history/universe/source/johnbrick_no_trade_days.csv'

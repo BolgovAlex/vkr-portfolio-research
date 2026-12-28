@@ -14,7 +14,7 @@ from tools.s07 import partial_rebalance as core
 
 
 ROOT = core.ROOT
-OUT = ROOT / 'research/drawdown_control'
+OUT = ROOT / 'research/studies/drawdown_control'
 RESULT = OUT / 'trial'
 INPUT = OUT / 'inputs/defensive_funds.csv'
 

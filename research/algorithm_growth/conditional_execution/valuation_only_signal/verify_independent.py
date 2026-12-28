@@ -45,7 +45,7 @@ def confirm(snapshot, marks, holdings, nav, cash, fee_bps, band):
     return value, fees
 
 
-# Пороги conservative по research/path_allocation/protocol.json снимка a9fb83d
+# Пороги conservative по research/studies/path_allocation/protocol.json снимка a9fb83d
 CONFIG_SHA = 'cbabe60e51d5c0c3e212ff793c414b45d5aa1e92e3e562f806ae982a22987c91'
 GATE_SHA = 'fab41fedf2106b30d49992c5786a907cee016f8ab0e30e121d772a2afdb8a198'
 FROZEN_PROTOCOL_SHA = 'b90db1ff938d784d9948e52a08b391b9466f0be61a63c2aef66484ef2c038a7c'

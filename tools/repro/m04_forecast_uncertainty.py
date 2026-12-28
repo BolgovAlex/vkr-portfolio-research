@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 M04 = ROOT / 'research/completion/m04_forecast_pair'
-S05_PROTOCOL = ROOT / 'research/s05_final/protocol.json'
+S05_PROTOCOL = ROOT / 'research/stages/s05/final/protocol.json'
 BLOCK_SIZE = 6
 
 

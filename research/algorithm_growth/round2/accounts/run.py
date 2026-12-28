@@ -20,7 +20,7 @@ ISRG = 'CUSIP.46120E602'
 R2 = Path('research/completion/m03_s01_monthly_replay_r2')
 REPOSITORY_FILES = {
     'year_end.json.gz': Path('research/completion/m03_wide_development/year_end.json.gz'),
-    'trade_dates.csv': Path('research/s04_next/trade_dates.csv'),
+    'trade_dates.csv': Path('research/stages/s04/next/trade_dates.csv'),
     **{name: R2 / name for name in ('gamma_3.json.gz', 'gamma_10.json.gz', 'isrg_basis.json', 'nasdaq_isrg_frozen.csv.gz')},
 }
 

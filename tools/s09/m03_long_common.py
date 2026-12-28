@@ -152,7 +152,7 @@ def run(overlay=None, *, precision=40):
     stage_inputs, stage_code = gate.replay.joint.stage_receipts(tape[-1])
     receipts = [file_info(path) for path in (PROTOCOL, entry.OUT, gate.PROTOCOL, Path(entry.__file__),
                                              Path(development.__file__), Path(gate.__file__), Path(__file__),
-                                             gate.released.MANIFEST, ROOT / 'research/s04_long_3bp/result.json')]
+                                             gate.released.MANIFEST, ROOT / 'research/stages/s04/long_3bp/result.json')]
     return {'protocol': protocol['id'], 'planned_completed_months': protocol['target_completed_months'],
             'completed_common_months': len(months), 'completed_months_schedule': months,
             'first_common_mark': str(common[0]), 'last_common_mark': str(common[-1]), 'common_marks': len(common),

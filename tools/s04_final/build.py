@@ -21,11 +21,11 @@ from tools.stage_close.s04_execution import Session
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s04_final'
-S02 = ROOT / 'research/s02_outcomes/terminal_cases.csv'
+OUT = ROOT / 'research/stages/s04/final'
+S02 = ROOT / 'research/stages/s02/outcomes/terminal_cases.csv'
 CAUSAL = ROOT / 'research/stage_close/s04_causal'
 CANDIDATES = CAUSAL / 'next_open_diagnostics.parquet'
-TRADE_DAYS = ROOT / 'research/s04_next/trade_dates.csv'
+TRADE_DAYS = ROOT / 'research/stages/s04/next/trade_dates.csv'
 EARLY_SESSIONS = ROOT / 'data/long_history/market/sessions.csv'
 V1_SESSIONS = ROOT / 'data/release_v1/market_inputs/sessions.csv'
 CONTROL = 'FIXTURE.A'
@@ -357,7 +357,7 @@ def main():
     write_rows(OUT / 'case_reconciliation.csv', accounts)
     write_rows(OUT / 'opening_coverage.csv', population)
     write_json(OUT / 'ledger_checks.json', {'terminal': traces, 'opening_gate': gate, 'receipt_fixture': receipt})
-    run = read_json(ROOT / 'research/experiment_template.json')
+    run = read_json(ROOT / 'research/contracts/experiment_template.json')
     run.update(run_id='s04_terminal_rights_v1', status='passed_restricted_control_checks',
         question_id='S04.1/S04.2/S04.3', protocol_id='s04_terminal_rights_and_venue_gate_v1', stage='development',
         reason_for_run='Reconcile published merger rights and test whether opening and cash evidence gate accounting',
@@ -378,7 +378,7 @@ def main():
             'unresolved': ['broad venue and first opening prices', 'historical broker confirmations',
                            'full terminal outcomes and independent primary cash calendar']})
     inputs = [S02, CANDIDATES, CAUSAL / 'build_result.json', TRADE_DAYS, EARLY_SESSIONS, V1_SESSIONS,
-              OUT / 'case_terms.json', OUT / 'protocol.json', ROOT / 'research/experiment_template.json']
+              OUT / 'case_terms.json', OUT / 'protocol.json', ROOT / 'research/contracts/experiment_template.json']
     code = [Path(__file__), Path(__file__).with_name('terminal.py'), Path(__file__).with_name('execution.py'),
             ROOT / 'tools/s04_next/calendar.py', ROOT / 'tools/stage_close/s04_check.py',
             ROOT / 'tools/stage_close/s04_execution.py', ROOT / 'integration/corporate_events_i1.py']

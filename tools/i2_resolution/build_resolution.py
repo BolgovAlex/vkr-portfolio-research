@@ -15,7 +15,7 @@ def main():
     OUT.mkdir(exist_ok=True,parents=True)
     source_factor_checks=[]
     for symbol,effective,ratio in [('PFE','2020-11-17',D('1.054')),('AAPL','2020-08-31',D('4'))]:
-        source=ROOT/f'.research_work/stock_data_audit/yahoo_pilot_{symbol}.json'
+        source=ROOT/f'data/snapshot/stock_data_audit/yahoo_pilot_{symbol}.json'
         api=json.loads(source.read_text(encoding='utf8'))['chart']['result'][0]
         in2020=[x for x in api['events']['splits'].values() if datetime.fromtimestamp(x['date'],timezone.utc).year==2020]
         assert len(in2020)==1

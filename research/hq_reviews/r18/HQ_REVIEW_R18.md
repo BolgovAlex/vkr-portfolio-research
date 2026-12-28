@@ -48,11 +48,11 @@
 
 [Календарь](../r17/calendar.csv)
 
-[840 сценариев прав](../../individual_d22/scenarios.csv)
+[840 сценариев прав](../../dividends/d22/scenarios.csv)
 
-[Даты платежей](../../individual_d22/payment_calendar.csv)
+[Даты платежей](../../dividends/d22/payment_calendar.csv)
 
-[Попарные границы D22](../../individual_d22/pair_bounds.csv)
+[Попарные границы D22](../../dividends/d22/pair_bounds.csv)
 
 [36 запасов кассы после резерва](cash.csv)
 
@@ -100,9 +100,9 @@
 
 **S09-M5. Сколько точности критерия требуется для сохранения лота**
 
-[Метод и сертификаты M4](../../../S09_M4/METHOD.md)
+[Метод и сертификаты M4](../../../archive/s09/S09_M4/METHOD.md)
 
-[440 ключей M4](../../../S09_M4/lots.csv)
+[440 ключей M4](../../../archive/s09/S09_M4/lots.csv)
 
 [Контроль FE и CHRW](KELLY.md)
 

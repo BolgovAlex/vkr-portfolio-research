@@ -86,7 +86,7 @@ def verify(stage):
     result = json.loads((stage/"result.json").read_bytes())
     assert digest(stage/"protocol.json") == result["protocol_sha256"] == "140e4cabd34db9516a903e926ed8edc099436e36b402a931bf414a2b822b325a"
     assert digest(stage/"result.json") == "dc9b6b3eb31540e5c3ad0eb9bc059e84a01c8c78ab1799a34c85836f343b3e40"
-    calendar = stage.parents[3]/"research/s04_next/trade_dates.csv"
+    calendar = stage.parents[3]/"research/stages/s04/next/trade_dates.csv"
     assert digest(calendar) == setup["calendar_sha256"]
     with calendar.open() as f:
         rows = [r for r in csv.DictReader(f) if setup["start"]<=r["trade_date"]<=setup["end"]]

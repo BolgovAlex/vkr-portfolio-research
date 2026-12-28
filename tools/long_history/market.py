@@ -13,7 +13,7 @@ OUT = ROOT / 'data/long_history/market'
 FIRST = '1999-01-01'
 START = '2000-01-01'
 END = '2025-12-31'
-FRENCH = ROOT / '.research_work/data_audit'
+FRENCH = ROOT / 'data/snapshot/data_audit'
 SPY = OUT / 'raw/SPY.json'
 
 

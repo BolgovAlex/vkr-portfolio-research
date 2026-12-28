@@ -13,7 +13,7 @@ from tools.long_history.data_gap_register import END, EXITS, FLAGS, MEMBERS, OUT
 from tools.stage_close.s03 import file_info
 
 
-OUT_RUN = ROOT / 'research/s09_wide_1990'
+OUT_RUN = ROOT / 'research/stages/s09/wide_1990'
 PROTOCOL = OUT_RUN / 'protocol.json'
 EVENTS = OUT_RUN / 'events.csv'
 VERIFIED_ROUND3 = OUT_RUN / 'verified_exit_round3.csv'

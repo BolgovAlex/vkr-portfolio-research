@@ -15,7 +15,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 S02 = Path('research/data_foundation/s02')
 DAILY = Path('research/data_foundation/s02_daily')
-CON = Path('research/s04_cash_continuity')
+CON = Path('research/stages/s04/cash_continuity')
 
 
 def digest(path: Path) -> str:

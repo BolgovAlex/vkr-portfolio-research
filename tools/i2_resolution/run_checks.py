@@ -14,7 +14,7 @@ def main():
             'event_tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'OHLC_anchor_checks':len(anchors['checks']),
             'scope':'Continuous-share research event cases only, actual quantities and nominal anchor prices; no reconstructed broker cash-in-lieu and no global price-panel admission',
             'code_hashes':{p:sha(ROOT/p) for p in ['integration/event_research_i2.py','integration/corporate_events_i1.py','tests/test_event_research_i2.py','tools/i2_resolution/build_resolution.py','tools/i2_resolution/run_checks.py']},
-            'input_hashes':{p:sha(ROOT/p) for p in ['data/pilot_us_stocks/prices_daily.csv','.research_work/stock_data_audit/yahoo_pilot_PFE.json','.research_work/stock_data_audit/yahoo_pilot_AAPL.json','data/iterations/i2_resolution_20261117/nominal_2020_cases.csv']}}
+            'input_hashes':{p:sha(ROOT/p) for p in ['data/pilot_us_stocks/prices_daily.csv','data/snapshot/stock_data_audit/yahoo_pilot_PFE.json','data/snapshot/stock_data_audit/yahoo_pilot_AAPL.json','data/iterations/i2_resolution_20261117/nominal_2020_cases.csv']}}
     (OUT/'test_report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print(json.dumps({'status':report['status'],'tests':result.testsRun,'OHLC_checks':len(anchors['checks'])}))
     return 0 if report['status']=='passed' else 1

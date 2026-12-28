@@ -21,7 +21,7 @@ from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 OUT = ROOT / 'research/completion/m01_s01_control_bridge'
 PROTOCOL = OUT / 'protocol.json'
-LABELS = ROOT / 'research/s03_feature_release/development_labels.parquet'
+LABELS = ROOT / 'research/stages/s03/feature_release/development_labels.parquet'
 ARCHIVE = development.OUT / 'holding_edition_summary.json'
 RESEARCH_QUESTION = ROOT / 'research/stage_close/s01/README.md'
 

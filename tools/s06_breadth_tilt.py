@@ -10,7 +10,7 @@ from tools.s06_scenarios import weighted_crps
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s06_breadth_tilt'
+OUT = ROOT / 'research/stages/s06/breadth_tilt'
 KEY = ['signal_date', 'security_id']
 
 

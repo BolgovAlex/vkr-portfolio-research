@@ -11,13 +11,13 @@ from tools.s03_bridge import BRIDGE, FACTS, S02, S03, check_frozen
 from tools.stage_close.s03 import EXACT, ROOT, file_info, latest_exact, load_json, save_json
 
 
-OUT = ROOT / 'research/s03_extension'
+OUT = ROOT / 'research/stages/s03/extension'
 RECENT = ROOT / 'research/stage_close/s02_recent'
 HOLDINGS = S02 / 'local/primary_schedule_holdings.parquet'
 ELIGIBILITY = S02 / 'local/eligibility.parquet'
 LATE_ELIGIBILITY = RECENT / 'local/eligibility.parquet'
-IDENTITY_ADJUDICATIONS = ROOT / 'research/s02_final/identity_adjudications.csv'
-DEVELOPMENT_PROVENANCE = ROOT / 'research/s03_bridge/provenance_development.parquet'
+IDENTITY_ADJUDICATIONS = ROOT / 'research/stages/s02/final/identity_adjudications.csv'
+DEVELOPMENT_PROVENANCE = ROOT / 'research/stages/s03/bridge/provenance_development.parquet'
 ANCHOR_END = '2021-12-31'
 END = '2025-12-31'
 

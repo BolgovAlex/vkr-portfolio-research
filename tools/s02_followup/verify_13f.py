@@ -100,14 +100,14 @@ def main():
         last_price_checks += 1
 
     comparison = pd.read_csv(OUT / 'coverage_by_signal.csv', parse_dates=['signal_date']).set_index('signal_date')
-    baseline = pd.read_csv(ROOT / 'research/s02_final/coverage_2000_2025.csv', usecols=['signal_date', 'admitted'],
+    baseline = pd.read_csv(ROOT / 'research/stages/s02/final/coverage_2000_2025.csv', usecols=['signal_date', 'admitted'],
                            parse_dates=['signal_date']).set_index('signal_date')
     additions = comparison.added_on_zero_baseline_dates.gt(0)
     floor = comparison.passes_200_standalone & additions
     combined = floor & comparison.observed_proxies.div(comparison.eligible_in_13f_audit).ge(.95)
     total = baseline.admitted.copy()
     total.loc[comparison.index[additions]] += comparison.loc[additions, 'added_on_zero_baseline_dates']
-    overlap_path = ROOT / 'research/s02_final/local/admission_keys.parquet'
+    overlap_path = ROOT / 'research/stages/s02/final/local/admission_keys.parquet'
     identity_fields = ['signal_date', 'security_id', 'membership_accession', 'ticker', 'provider_ticker']
     interval = [('signal_date', '>=', pd.Timestamp('2004-09-01')), ('signal_date', '<=', pd.Timestamp('2004-11-30'))]
     previous = pd.read_parquet(overlap_path, columns=identity_fields, filters=interval)

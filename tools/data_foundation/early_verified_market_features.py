@@ -17,7 +17,7 @@ from tools.repro.s02_finnhub_window_screen import (
 from tools.repro.s02_yahoo_nominal_probe import local_days, nominal_quote
 
 
-S02 = ROOT / 'research/s02_extension_1990'
+S02 = ROOT / 'research/stages/s02/extension_1990'
 KIBOT = S02 / 'kibot_daily_expansion'
 YAHOO = S02 / 'yahoo_1996_expansion'
 DEST = OUT / 'verified_early'

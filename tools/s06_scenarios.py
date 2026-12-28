@@ -8,7 +8,7 @@ import pandas as pd
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s06_scenarios'
+OUT = ROOT / 'research/stages/s06/scenarios'
 PROTOCOL = OUT / 'protocol.json'
 S02 = ROOT / 'research/stage_close/s02'
 ARCHIVE = ROOT / '.research_work/long_history/prices/johnbrick_prices.parquet'

@@ -15,7 +15,7 @@ from tools.stage_close.s04_settlement import T_PLUS_TWO_START
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s04_next'
+OUT = ROOT / 'research/stages/s04/next'
 SOURCES = OUT / 'primary_sources.json'
 CASES = OUT / 'settlement_cases.csv'
 FROZEN_MARKET = ROOT / 'data/release_v1/market_inputs/sessions.csv'
@@ -208,7 +208,7 @@ def main():
         write_rows(OUT / name, content)
     journal = OUT / 'ledger_checks.json'
     journal.write_text(json.dumps(controls, default=str, indent=2) + '\n', encoding='utf-8')
-    inputs = [SOURCES, CASES, FROZEN_MARKET, EXTENSION_MARKET, SIGNALS, ROOT / 'research/experiment_template.json']
+    inputs = [SOURCES, CASES, FROZEN_MARKET, EXTENSION_MARKET, SIGNALS, ROOT / 'research/contracts/experiment_template.json']
     code = [Path(__file__), ROOT / 'tools/s04_next/calendar.py', ROOT / 'tools/stage_close/s04_settlement.py',
             ROOT / 'tools/stage_close/s04_execution.py', ROOT / 'tools/stage_close/s04_check.py',
             ROOT / 'integration/corporate_events_i1.py']
@@ -232,7 +232,7 @@ def main():
             if row['candidate_minus_xnys_open_days']),
         'ledger_independent_field_checks': sum(case['independent_state_field_checks'] for case in controls),
     }
-    result = json.loads((ROOT / 'research/experiment_template.json').read_text(encoding='utf-8'))
+    result = json.loads((ROOT / 'research/contracts/experiment_template.json').read_text(encoding='utf-8'))
     result.update(run_id='s04_20261118_dtc_settlement_v1', status='passed_calendar_research_checks',
                   question_id='S04.1/S04.3', reason_for_run='Separate trade, clearing and purchasing-power dates',
                   stage='development', protocol_id='s04_next_candidate_clearing_v1',

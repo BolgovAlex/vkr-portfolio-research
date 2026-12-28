@@ -10,8 +10,8 @@ from tools.data_foundation import s02_panel as s02
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-SOURCE = ROOT / 'research/s04_evidence_r3/cash/aon_2018_dividend_correction.json'
-OUT = ROOT / 'research/s04_evidence_r4/aon'
+SOURCE = ROOT / 'research/stages/s04/evidence_r3/cash/aon_2018_dividend_correction.json'
+OUT = ROOT / 'research/stages/s04/evidence_r4/aon'
 VENDOR = ROOT / s02.ARCHIVE
 D = control.D
 

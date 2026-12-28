@@ -21,7 +21,7 @@ CASES = [
     ('2017-02-27', 'SE', 'CUSIP.847560109', 'first_inactive_session_for_original_issue'),
     ('2017-02-27', 'ENB', 'CUSIP.29250N105', 'successor_session_first_inactive_for_original_issue'),
 ]
-TERMS = ROOT / 'research/s04_final/case_terms.json'
+TERMS = ROOT / 'research/stages/s04/final/case_terms.json'
 
 
 def nyse_participant(output, day, symbol):

@@ -10,12 +10,12 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-S07 = 'research/rebalance_uncertainty'
+S07 = 'research/studies/rebalance_uncertainty'
 OUT = 'research/algorithm_growth/rebalance'
 BARS = 'research/data_foundation/s02_daily/development_warmup_closes.parquet'
-LABELS = 'research/s03_feature_release/development_labels.parquet'
+LABELS = 'research/stages/s03/feature_release/development_labels.parquet'
 SESSIONS = 'data/long_history/market/sessions.csv'
-FUNDS = 'research/drawdown_control/inputs/defensive_funds.csv'
+FUNDS = 'research/studies/drawdown_control/inputs/defensive_funds.csv'
 GRID = (0., .4, .8, 1.2, 1.6)
 FEE = .0003
 LAST = pd.Timestamp('2021-12-31')
@@ -41,10 +41,10 @@ def quarantine(inputs):
     def keys(name):
         frame = pd.read_csv(inputs.read(name), parse_dates=['signal_date'])
         return set(zip(frame.signal_date, frame.security_id, strict=True))
-    directories = ['research/s02_identity_round2', 'research/s02_identity_round3']
+    directories = ['research/stages/s02/identity_round2', 'research/stages/s02/identity_round3']
     admission = set.union(*(keys(f'{x}/admission_quarantine_keys.csv') for x in directories))
     labels = set.union(*(keys(f'{x}/label_quarantine_keys.csv') for x in directories))
-    mdt = keys('research/s02_mdt_identity/quarantine_keys.csv')
+    mdt = keys('research/stages/s02/mdt_identity/quarantine_keys.csv')
     return admission | mdt, labels
 
 

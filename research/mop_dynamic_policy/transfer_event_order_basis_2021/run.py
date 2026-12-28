@@ -17,7 +17,7 @@ from tools.stage_close.s03 import ROOT, file_info, load_json
 HERE = Path(__file__).resolve().parent
 MARKET = HERE.parent / 'transfer_event_market_2021/result.json'
 RECEIPT = HERE / 'prior_cta.json'
-SETTINGS = ROOT / 'research/s04_joint_2020_r5/protocol.json'
+SETTINGS = ROOT / 'research/stages/s04/joint_2020_r5/protocol.json'
 CENTS = D('0.01')
 CHILD_CTA = {
     'DTE': ROOT / 'research/algorithm_growth/round6/dte_continuity/cta_extract.json',

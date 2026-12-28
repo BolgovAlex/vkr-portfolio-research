@@ -11,7 +11,7 @@ import pyarrow
 from tools.model_v1.common import KEYS, ROOT, date_weights, dump, key_hash, load_context, read, sha, utc_now
 
 
-REPORT = ROOT / 'research/s05_final'
+REPORT = ROOT / 'research/stages/s05/final'
 PROTOCOL = REPORT / 'protocol.json'
 FREEZE = REPORT / 'prefit.json'
 RUNS = ROOT / 'runs/s05_final'
@@ -24,7 +24,7 @@ DESIGN = {
     'ml_joint': (['reversal', 'cfo'], 1),
 }
 MODELS = ['historical', 'level', *DESIGN, 'equal_ensemble']
-CODE = ['tools/model_v1/common.py', 'research/model_v1/protocol.json',
+CODE = ['tools/model_v1/common.py', 'research/studies/model_v1/protocol.json',
         'tools/s05_final/run.py', 'tools/s05_final/verify.py']
 
 
@@ -261,7 +261,7 @@ def run():
     RUNS.mkdir(parents=True, exist_ok=True)
     out = RUNS / f'run{1 + len(tuple(RUNS.glob("run[0-9][0-9]"))):02d}'
     out.mkdir()
-    record = read(ROOT / 'research/experiment_template.json')
+    record = read(ROOT / 'research/contracts/experiment_template.json')
     record.update(run_id=out.name, status='started', question_id='S05', reason_for_run=config['question'],
                   stage='development', protocol_id=config['id'], code_version_or_hash=code,
                   input_hashes=context.hashes, data_period=[config['calendar']['training_first'],

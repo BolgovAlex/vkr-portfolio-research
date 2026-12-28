@@ -83,7 +83,7 @@ def rebuild():
     old_admission = pd.read_parquet(LOCAL / 'pass1_admission.parquet')
     old_outcomes = pd.read_parquet(LOCAL / 'pass1_outcomes.parquet')
     alias = pd.read_parquet(LOCAL / 'pass1_aliases.parquet')
-    reports, fund, _, _ = read_reports(read_json(ROOT / 'research/s02_followup/source_manifest.json'), config['path_end'])
+    reports, fund, _, _ = read_reports(read_json(ROOT / 'research/stages/s02/followup/source_manifest.json'), config['path_end'])
     for frame in (reports, fund):
         frame['issuer_key'] = frame.issuer_name.map(issue_key)
     reports['ticker_key'] = reports.ticker.map(frozen.symbol_key, na_action='ignore')
@@ -117,7 +117,7 @@ def rebuild():
                        check[[name + '_y' for name in columns]].set_axis(columns, axis=1))
     incremental = admission.merge(old_admission[KEYS], on=KEYS, how='left', indicator=True).query('_merge == "left_only"')
     assert incremental.anchor_accessions.str.contains(ANCHOR['accession'], regex=False).all()
-    prior = pd.read_parquet(ROOT / 'research/s02_followup/local/early_admissions.parquet', columns=KEYS + ['analytical_eligible'],
+    prior = pd.read_parquet(ROOT / 'research/stages/s02/followup/local/early_admissions.parquet', columns=KEYS + ['analytical_eligible'],
                             filters=[('signal_date', '<=', coverage.index.max())]).query('analytical_eligible')
     incremental = incremental.drop(columns='_merge').merge(prior[KEYS], on=KEYS, how='left', indicator=True)
     all_outcomes = label_paths(admission, reports, calendar, quotes)
@@ -153,7 +153,7 @@ def rebuild():
                'maximum_combined_admissions': int(coverage.final_combined_admissions.max()),
                'combined_passes_200': int(coverage.final_combined_admissions.ge(200).sum()),
                'first_nonempty_date': str(starts[0].date()), 'model_fits': 0}
-    template = read_json(ROOT / 'research/experiment_template.json')
+    template = read_json(ROOT / 'research/contracts/experiment_template.json')
     files = [OUT / 'pass1/run.json', OUT / 'pass2_protocol.json', *(ROOT / sources[key]['file'] for key in ('index', 'anchor', 'reprint'))]
     outputs = [result / name for name in ('coverage.csv', 'dispositions.csv', 'anchor_sources.json')]
     outputs.extend(LOCAL / name for name in ('pass2_additions.parquet', 'pass2_outcomes.parquet'))

@@ -26,7 +26,7 @@ FILES = {
     'bars': ROOT / 'data/release_v1/prices/daily_panel.parquet',
     'events': ROOT / 'data/release_v1/prices/events.csv.gz',
     'calendar': ROOT / 'data/release_v1/market_inputs/sessions.csv',
-    'bvl': ROOT / 'research/s04_followup/quote_matches.csv',
+    'bvl': ROOT / 'research/stages/s04/followup/quote_matches.csv',
 }
 
 

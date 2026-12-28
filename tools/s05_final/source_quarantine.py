@@ -8,11 +8,11 @@ from tools.s05_final.run import FREEZE, PROTOCOL, ROOT, evaluate, load, predict_
 from tools.model_v1.common import dump, read, sha, utc_now
 
 
-REPORT = ROOT / 'research/s05_final'
+REPORT = ROOT / 'research/stages/s05/final'
 PROBE = REPORT / 'source_quarantine.json'
 PREFIT = REPORT / 'source_quarantine_prefit.json'
 OUT = ROOT / 'runs/s05_final/source_quarantine'
-ADJUDICATIONS = ROOT / 'research/s02_final'
+ADJUDICATIONS = ROOT / 'research/stages/s02/final'
 IDENTITY = ADJUDICATIONS / 'identity_adjudications.csv'
 ACTIONS = ADJUDICATIONS / 'corporate_action_adjudications.csv'
 

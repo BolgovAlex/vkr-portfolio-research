@@ -11,7 +11,7 @@ from tools.data_foundation.s04_status_coverage import CUTOFF, OUT, ROOT, inputs,
 
 
 CALENDAR = ROOT / 'data/long_history/market/sessions.csv'
-NYSE_HISTORICAL = ROOT / 'research/s04_followup/nyse_halts_development.csv'
+NYSE_HISTORICAL = ROOT / 'research/stages/s04/followup/nyse_halts_development.csv'
 
 
 def read_csv(path):

@@ -12,8 +12,8 @@ from tools.stage_close.s03 import save_json
 
 
 ROOT = base.ROOT
-OUT = ROOT / 'research/s02_terminal_diagnostic'
-TERMINAL = ROOT / 'research/s04_close_acceptance/terminal'
+OUT = ROOT / 'research/stages/s02/terminal_diagnostic'
+TERMINAL = ROOT / 'research/stages/s04/close_acceptance/terminal'
 ARCHIVE = ROOT / base.ARCHIVE
 CALENDAR = ROOT / base.SESSION_FILE
 NONTRADE = ROOT / base.NONTRADE

@@ -10,7 +10,7 @@ from io import StringIO
 import json
 from pathlib import Path
 
-from research.s02_2026_public_window.november_preflight.price_probe import CTA_ALIASES
+from research.stages.s02.public_window_2026.november_preflight.price_probe import CTA_ALIASES
 from tools.data_foundation.sources_cta_summary import parse_summary
 
 from .nocp import expected_sessions, reference_universe

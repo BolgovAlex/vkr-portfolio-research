@@ -33,9 +33,9 @@
 exp=research/algorithm_growth/round5
 python -B "$exp/history/run.py" --repository "$PWD" --previous research/algorithm_growth/round4 \
   --root "$data_root" --inputs "$risk_inputs" --market-inputs "$market_inputs" \
-  --trade-dates research/s04_next/trade_dates.csv \
+  --trade-dates research/stages/s04/next/trade_dates.csv \
   --book research/completion/m03_long_common/holding_edition.json.gz \
-  --settings research/s04_joint_2020_r5/protocol.json --overlays "$exp/overlays" \
+  --settings research/stages/s04/joint_2020_r5/protocol.json --overlays "$exp/overlays" \
   --overlay-inputs "$PWD" --output "$exp/history/result.json.gz" --check
 ```
 

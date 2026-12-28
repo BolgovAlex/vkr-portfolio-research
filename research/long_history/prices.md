@@ -4,7 +4,7 @@
 
 ## Широкая панель
 
-Взяты точные метки из `membership_intervals.parquet` и `prices.parquet`, включая суффикс `-YYYYMM` для исторических выпусков. Интервалы состава трактуются как `[start,end)`. На каждой из 6 539 сессий XNYS ожидаются только метки, действовавшие в эту дату. Календарь согласован с общей панелью рынка. Все 156 559 месячных ключей совпали с отдельно собранным [слоем состава](../../data/long_history/universe/monthly_membership.csv.gz). [Описание поставщика, разделы What you have и Three things that will bite you](https://github.com/Johnbrick123/sp500-data/blob/main/README.md) · [Версии и SHA-256](../../data/long_history/prices/member_price_manifest.json)
+Взяты точные метки из `membership_intervals.parquet` и `prices.parquet`, включая суффикс `-YYYYMM` для исторических выпусков. Интервалы состава трактуются как `start,end)`. На каждой из 6 539 сессий XNYS ожидаются только метки, действовавшие в эту дату. Календарь согласован с общей панелью рынка. Все 156 559 месячных ключей совпали с отдельно собранным [слоем состава. [Описание поставщика, разделы What you have и Three things that will bite you](https://github.com/Johnbrick123/sp500-data/blob/main/README.md) · [Версии и SHA-256](../../data/long_history/prices/member_price_manifest.json)
 
 | Проверка | Результат |
 | --- | ---: |

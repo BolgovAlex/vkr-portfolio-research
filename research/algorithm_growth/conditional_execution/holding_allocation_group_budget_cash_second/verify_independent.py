@@ -141,7 +141,7 @@ def main(stage):
         dt, [case[k] for k in ("first_signal", "first_execution", "second_signal", "second_execution")]
     )
     tape, windows, *_ = annual.native_inputs(
-        first, date(2021, 12, 31), read(Path("research/s06_scenarios/protocol.json"))
+        first, date(2021, 12, 31), read(Path("research/stages/s06/scenarios/protocol.json"))
     )
     raw, events, signals, clock, release, _, halts, traded, *_ = tape
     days = [d for d in clock if first <= d <= last]
@@ -177,7 +177,7 @@ def main(stage):
     raw_total = D(".8") / (1 + D(".8") * FEE)
     per_name = raw_total * D(case["target_equity_cap"]) / len(roster)
     second_scen = p4["scenarios"][str(second)]
-    rule = read(Path("research/s06_scenarios/protocol.json"))
+    rule = read(Path("research/stages/s06/scenarios/protocol.json"))
     law = annual.GATE.replay.blocks(hist, rule, recent=False)
     assert sha256(law.astype("<f8").tobytes()).hexdigest() == second_scen["law_sha256"]
     all_states = {}

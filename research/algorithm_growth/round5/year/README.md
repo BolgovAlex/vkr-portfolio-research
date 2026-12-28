@@ -33,7 +33,7 @@
 
 ## Воспроизведение
 
-Запуск из корня полного репозитория. В `$data_root` доступна зафиксированная копия `.research_work/long_history`. Плоские папки `$risk_inputs` и `$market_inputs` содержат те же файлы, что во [входах H44](../../round4/replay/README.md), с исходными контрольными суммами в сводке. Расчет использует опубликованные `research/s04_cash_continuity/exits`, нативный код `tools/s09/s04_economic_rights.py` и две записи Nasdaq из `data/validated_pilot/raw`. Точные пути можно переопределить папками `--continuity` и `--late-sources`.
+Запуск из корня полного репозитория. В `$data_root` доступна зафиксированная копия `.research_work/long_history`. Плоские папки `$risk_inputs` и `$market_inputs` содержат те же файлы, что во [входах H44](../../round4/replay/README.md), с исходными контрольными суммами в сводке. Расчет использует опубликованные `research/stages/s04/cash_continuity/exits`, нативный код `tools/s09/s04_economic_rights.py` и две записи Nasdaq из `data/validated_pilot/raw`. Точные пути можно переопределить папками `--continuity` и `--late-sources`.
 
 ```sh
 experiment=research/algorithm_growth/round5/year

@@ -12,9 +12,9 @@ from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 OUT = base.OUT
 QUARANTINES = (
-    ROOT / 'research/s02_mdt_identity/quarantine_keys.csv',
-    ROOT / 'research/s02_identity_round2/admission_quarantine_keys.csv',
-    ROOT / 'research/s02_identity_round3/admission_quarantine_keys.csv',
+    ROOT / 'research/stages/s02/mdt_identity/quarantine_keys.csv',
+    ROOT / 'research/stages/s02/identity_round2/admission_quarantine_keys.csv',
+    ROOT / 'research/stages/s02/identity_round3/admission_quarantine_keys.csv',
 )
 
 

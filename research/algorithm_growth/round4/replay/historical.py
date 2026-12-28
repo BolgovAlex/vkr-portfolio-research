@@ -126,7 +126,7 @@ def perturbation(inputs, settings, method, targets, mode, router, law, modules, 
 
 def run(*, baseline_only=False, repository=REPOSITORY, data_root=WORK / 'archive_root',
         risk_inputs=RISK_INPUTS, market_inputs=MARKET_INPUTS, trade_dates=RELEASES, year_end=ARCHIVE):
-    native_settings = existing(repository / 'research/s04_joint_2020_r5/protocol.json' if repository else None, JOINT)
+    native_settings = existing(repository / 'research/stages/s04/joint_2020_r5/protocol.json' if repository else None, JOINT)
     assert sha(year_end) == ARCHIVE_HASH and sha(native_settings) == JOINT_HASH
     archive = json.loads(gzip.decompress(year_end.read_bytes()))
     books = archive['pvh_cases']['2020-03-19']['methods']

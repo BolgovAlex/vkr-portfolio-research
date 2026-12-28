@@ -19,7 +19,7 @@ import requests
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s04_close_acceptance/status'
+OUT = ROOT / 'research/stages/s04/close_acceptance/status'
 CAUSAL = ROOT / 'research/stage_close/s04_causal'
 KEY = ['signal_date', 'security_id']
 CUTOFF = date(2021, 12, 31)

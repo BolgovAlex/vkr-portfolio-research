@@ -15,11 +15,11 @@ python -S tools/data_release/verify_release.py
 
 ```sh
 python -m venv .venv-data
-.venv-data/Scripts/python.exe -m pip install -r requirements-data.txt
+.venv-data/Scripts/python.exe -m pip install -r requirements/data.txt
 .venv-data/Scripts/python.exe tools/data_release/integration/load_data.py --smoke --verifycomponentfiles
 ```
 
-На Linux/macOS путь к Python в окружении: `.venv-data/bin/python`. В `requirements-data.txt` нет библиотек обучения моделей. Проверка загрузчика читает данные и проверяет границы таблиц, ничего не обучает.
+На Linux/macOS путь к Python в окружении: `.venv-data/bin/python`. В `requirements/data.txt` нет библиотек обучения моделей. Проверка загрузчика читает данные и проверяет границы таблиц, ничего не обучает.
 
 Основная точка входа - `data/release_v1/manifest.json`. Загрузчик возвращает признаки и будущие исходы раздельно. Отсутствующие будущие метки остаются отсутствующими, технические причины пропусков не добавляются к признакам автоматически. Пересборка таблиц при обычном чтении не требуется.
 
@@ -34,7 +34,7 @@ python -S tools/data_release/verify_release.py --raw-required
 
 Распаковщик проверяет SHA-256 архива и каждого файла, безопасные пути и уже существующие снимки. Отличающиеся файлы не перезаписываются. Реестр: `research/data_release_v1/external_assets.json`. Доступ к закрытому выпуску требует входа в GitHub; новые обращения к поставщикам не нужны.
 
-Для полного повторного аудита дополнительно нужны два прежних исходных архива из `research/first_research/input_sources.json`: SEC CompanyFacts/Submissions и Yahoo 2007-2021. Они находятся в закрытом [выпуске first-research-2026-11-17](https://github.com/BolgovAlex/vkr-portfolio-research/releases/tag/first-research-2026-11-17). Проверить их SHA-256 по этому реестру. Архив SEC содержит верхнюю папку `raw_sec/`: распаковать в `data/first_research_us/fundamental_inputs/`. Архив Yahoo содержит `yahoo/`: распаковать в `.research_work/first_research/prices/cache/`. Большие полные архивы FNSPID и OpenAP для чтения выпущенных таблиц и повторения перечисленных проверок не требуются.
+Для полного повторного аудита дополнительно нужны два прежних исходных архива из `research/first_research/input_sources.json`: SEC CompanyFacts/Submissions и Yahoo 2007-2021. Они находятся в закрытом [выпуске first-research-2026-11-17](https://github.com/BolgovAlex/vkr-portfolio-research/releases/tag/first-research-2026-11-17). Проверить их SHA-256 по этому реестру. Архив SEC содержит верхнюю папку `raw_sec/`: распаковать в `data/first_research_us/fundamental_inputs/`. Архив Yahoo содержит `yahoo/`: распаковать в `archive/workspace/first_research/prices/cache/`. Большие полные архивы FNSPID и OpenAP для чтения выпущенных таблиц и повторения перечисленных проверок не требуются.
 
 ## Подробные проверки без обучения
 

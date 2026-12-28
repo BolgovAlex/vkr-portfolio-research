@@ -14,7 +14,7 @@ from tools.repro.s02_finnhub_minute_probe import CONTROL_SHA, sha
 
 
 ROOT = Path(__file__).resolve().parents[2]
-AUDIT = ROOT / 'research/s02_extension_1990'
+AUDIT = ROOT / 'research/stages/s02/extension_1990'
 sys.path.insert(0, str(AUDIT))
 from audit_dated_candles import CLOSE_REL_TOL, daily_matrices, read_compressed_csv, read_mapping
 from audit_daily_prices import BAR

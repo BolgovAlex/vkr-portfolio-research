@@ -12,7 +12,7 @@ from tools.s03_bridge import BRIDGE, CUTOFF, FACTS, KEYS, PRICE_FIELDS
 
 
 LOCAL = OUT / 'local'
-S02_FINAL = ROOT / 'research/s02_final'
+S02_FINAL = ROOT / 'research/stages/s02/final'
 S02_CURRENT = ROOT / 'research/data_foundation/s02'
 S02_BASE = ROOT / 'research/stage_close/s02'
 S03_BASE = ROOT / 'research/stage_close/s03'

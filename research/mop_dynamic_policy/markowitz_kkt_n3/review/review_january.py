@@ -19,10 +19,10 @@ HQ = "research/hq_reviews/r16/"
 STORE = "research/mop_dynamic_policy/"
 QUOTES = "research/data_foundation/s04/development_daily_paths.parquet"
 EVENTS = "research/data_foundation/s04/development_path_events.parquet"
-CORRECTIONS = "research/s04_close_acceptance/dividend_corrections.parquet"
+CORRECTIONS = "research/stages/s04/close_acceptance/dividend_corrections.parquet"
 REFERENCES = "research/stage_close/s04_causal/nominal_signal_marks.parquet"
 CALENDAR = "data/release_v1/market_inputs/sessions.csv"
-RULE = "research/s04_joint_2020_r5/protocol.json"
+RULE = "research/stages/s04/joint_2020_r5/protocol.json"
 BASELINE = STORE + "nominal_backtest/result.json"
 RANKS = STORE + "monthly_rank_tape/result.json"
 FORECAST = STORE + "nominal_forecast_tape/result.json"
@@ -37,15 +37,15 @@ PINS = """0d452023f1d2dc6af0c342fcf69de00c7c3f1eb5050cecc12a78302b98c3b655  data
 262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e  research/stage_close/s04_causal/nominal_signal_marks.parquet
 e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c  research/data_foundation/s04/development_daily_paths.parquet
 24b3bbbd1af40d7767f9c3721b8045fe78c9287c1fef4f897899675dabca6026  research/data_foundation/s04/development_path_events.parquet
-5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027  research/s04_close_acceptance/dividend_corrections.parquet
-0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e  research/s04_cash_continuity/exits/continuation_events.csv
-a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2  research/s04_cash_continuity/exits/continuation_marks.csv
-c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508  research/s04_cash_continuity/split_terms.csv
-8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba  research/s04_cash_continuity/cash_overlay.csv
-9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6  research/s04_evidence_r3/cash/cash_overlay.csv
-9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5  research/s04_evidence_r3/market/xel_mark_overlay.csv
-5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12  research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv
-e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88  research/s04_joint_2020_r5/protocol.json
+5d34d2c9d20304295b551ca5d6ecfec40f1de262a6c7d8572879c056587db027  research/stages/s04/close_acceptance/dividend_corrections.parquet
+0e316bf4f8f8b2d9c4f67170bf05df73d9bdd02d4f37091be5a1fafb46a57b2e  research/stages/s04/cash_continuity/exits/continuation_events.csv
+a100f8294f25c5409beba9688dac8bc9ca21797bf4f5a223f652680b949f4ed2  research/stages/s04/cash_continuity/exits/continuation_marks.csv
+c0d558da5e4304aa1bcb331b8f32ed91e18961d9c53f0cb7589753be496da508  research/stages/s04/cash_continuity/split_terms.csv
+8e4a57b4b4831f7ffc01c4a76d8e77cfdb627d8990b56ec062fcc0d22cf507ba  research/stages/s04/cash_continuity/cash_overlay.csv
+9b5421beebb55034d621ebd44336b5407fee25e39a746236bf5e128c7401cee6  research/stages/s04/evidence_r3/cash/cash_overlay.csv
+9388f563ffee54239262c863856ca2f4be87ed49d0244f424f62d7a11f1c27c5  research/stages/s04/evidence_r3/market/xel_mark_overlay.csv
+5b96464fbde615b27f7ff5f23a96e37a6ecd766d3d884b8782493ee7cf781d12  research/stages/s04/close_acceptance/terminal/s04_nonterminal_bar_gaps.csv
+e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88  research/stages/s04/joint_2020_r5/protocol.json
 6302a7fed09fe32522ba7ca6ac9105dc8c7628c441ac0c0f69a9f4a5458cb931  tools/s09/conditional_path_2020.py
 250e59afb3df0cf0342e3c62bf92f9f6e6cc477166aab17aae77eb1c36ddfa1d  tools/s07/allocation.py
 93b2f5e67ce149022ec625de34aaa30ea72dc81fed6f976eba42db75bd49123b  research/mop_dynamic_policy/scenarios.py
@@ -117,18 +117,18 @@ def reconstruct(root, book, universe):
         demand(key in events and events[key]["cash_failure"], "Dividend correction has no source event")
         events[key] = corrected_event
     for extra in (
-        "research/s04_cash_continuity/exits/continuation_events.csv",
-        "research/s04_cash_continuity/exits/continuation_marks.csv",
-        "research/s04_evidence_r3/market/xel_mark_overlay.csv",
+        "research/stages/s04/cash_continuity/exits/continuation_events.csv",
+        "research/stages/s04/cash_continuity/exits/continuation_marks.csv",
+        "research/stages/s04/evidence_r3/market/xel_mark_overlay.csv",
     ):
         demand(not any(r["security_id"] in keys for r in calendar_rows(root, extra)), f"Relevant overlay: {extra}")
     for extra in (
-        "research/s04_cash_continuity/cash_overlay.csv",
-        "research/s04_evidence_r3/cash/cash_overlay.csv",
+        "research/stages/s04/cash_continuity/cash_overlay.csv",
+        "research/stages/s04/evidence_r3/cash/cash_overlay.csv",
     ):
         demand(not any(r["security_id"] in keys and r["date"] > ORIGIN for r in calendar_rows(root, extra)),
                f"Relevant cash evidence after empty opening signal: {extra}")
-    demand(not calendar_rows(root, "research/s04_cash_continuity/split_terms.csv", "event_date"),
+    demand(not calendar_rows(root, "research/stages/s04/cash_continuity/split_terms.csv", "event_date"),
            "Relevant split restoration")
     settings = read_json(root, RULE)
     cap, band = Q(settings["initial_capital_usd"]), Q(settings["limit_band"])

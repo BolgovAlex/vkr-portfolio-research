@@ -17,7 +17,7 @@ import exchange_calendars as xcals
 
 URL = 'https://api.nasdaq.com/api/company/'
 ROOT = Path(__file__).resolve().parents[3]
-S02 = ROOT / 'research/s02_2026_public_window/audit.json.gz'
+S02 = ROOT / 'research/stages/s02/public_window_2026/audit.json.gz'
 S02_SHA256 = '15428c03bd7dede2340cc8fb3bed4ad6257f4aab5960a351945fd5d275bfd463'
 NOVEMBER_SHA256 = 'aee838a2d21e392565737a3d9a88b8c6e3b975f1174c24bc962256ee6cd109ae'
 ITCH = ROOT / 'research/algorithm_growth/auction_itch_2026_witness/result.json'

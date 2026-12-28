@@ -12,7 +12,7 @@ import pandas as pd
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / "research/s02_identity_round2"
+OUT = ROOT / "research/stages/s02/identity_round2"
 FOUNDATION = ROOT / "research/data_foundation"
 ADMISSIONS = FOUNDATION / "s02/admissions.parquet"
 WINDOWS = FOUNDATION / "s02_daily/development_signal_windows.parquet"
@@ -20,11 +20,11 @@ FEATURES = FOUNDATION / "s02/price_features.parquet"
 OUTCOMES = FOUNDATION / "s02/development_outcomes.parquet"
 COVERAGE = FOUNDATION / "s02/coverage_by_month.csv"
 BASE_MANIFEST = FOUNDATION / "manifest.json"
-AON_MANIFEST = ROOT / "research/s02_aon_overlay/manifest.json"
-MDT_MANIFEST = ROOT / "research/s02_mdt_identity/result.json"
-MDT_KEYS = ROOT / "research/s02_mdt_identity/quarantine_keys.csv"
-COHORT_TARGETS = ROOT / "research/partial_rebalance/targets.csv"
-COHORT_WEIGHTS = ROOT / "research/kelly_uncertainty/weights.csv"
+AON_MANIFEST = ROOT / "research/stages/s02/aon_overlay/manifest.json"
+MDT_MANIFEST = ROOT / "research/stages/s02/mdt_identity/result.json"
+MDT_KEYS = ROOT / "research/stages/s02/mdt_identity/quarantine_keys.csv"
+COHORT_TARGETS = ROOT / "research/studies/partial_rebalance/targets.csv"
+COHORT_WEIGHTS = ROOT / "research/studies/kelly_uncertainty/weights.csv"
 KEYS = ["signal_date", "security_id"]
 TICKER = "provider_ticker"
 OBSERVED = "observed_archive_proxy"

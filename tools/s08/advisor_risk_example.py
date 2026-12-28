@@ -10,7 +10,7 @@ from tools.s08.run import scaled
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/supervisor_alignment'
+OUT = ROOT / 'docs/supervisor_alignment'
 PROTOCOL = OUT / 'risk_example_protocol.json'
 
 

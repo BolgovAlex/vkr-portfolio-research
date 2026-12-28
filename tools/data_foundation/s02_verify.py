@@ -105,7 +105,7 @@ def verify_primary_receipts(admissions, outcomes):
         source['wayback_timestamp'], format='%Y%m%d%H%M%S', utc=True) for source in receipts}
     evidence = admissions.loc[admissions.ticker_evidence_accession.isin(refs)]
     assert evidence.ticker_evidence_accession.map(refs).le(evidence.ticker_known_at_utc).all()
-    terminal_sources = ('research/s02_final/terminal_screen.csv', 'research/s02_followup/terminal_terms.csv')
+    terminal_sources = ('research/stages/s02/final/terminal_screen.csv', 'research/stages/s02/followup/terminal_terms.csv')
     terminal = pd.concat([pd.read_csv(ROOT / path, usecols=KEY, parse_dates=['signal_date'])
                           for path in terminal_sources], ignore_index=True).drop_duplicates()
     affected = terminal.merge(outcomes, on=KEY, validate='one_to_one')

@@ -125,7 +125,7 @@ def run(vendor, references, recent, minutes):
         checked(references / name, expected)
     market = xcals.get_calendar('XNYS', start='1991-12-01', end='1996-03-01')
     days = market.sessions_in_range('1992-01-01', '1996-02-29').tz_localize(None)
-    signals = pd.read_csv(ROOT / 'research/s02_extension_1990/diagnostic_253_monthly.csv', parse_dates=['date'])['date']
+    signals = pd.read_csv(ROOT / 'research/stages/s02/extension_1990/diagnostic_253_monthly.csv', parse_dates=['date'])['date']
     signals = pd.DatetimeIndex(signals[signals.between(days[WINDOW - 1], days[-1])])
     links = read_mapping(references, pd.read_parquet(references / 'membership_intervals.parquet'), signals)
     labels = sorted(links.ticker.unique())

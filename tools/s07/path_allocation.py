@@ -17,7 +17,7 @@ from tools.s08.simulation import make_factors, origin_inputs
 from tools.stage_close.s03 import ROOT, file_info
 
 
-OUT = ROOT / 'research/path_allocation'
+OUT = ROOT / 'research/studies/path_allocation'
 EPS = 1e-8
 
 

@@ -16,7 +16,7 @@ from tools.data_foundation.sources_cta_summary import INDEX, get
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s04_evidence_r3/market'
+OUT = ROOT / 'research/stages/s04/evidence_r3/market'
 XEL_URL = ('https://investors.xcelenergy.com/feed/StockQuote.svc/GetStockQuoteHistoricalList?'
            'exchange=XNAS&symbol=XEL&startDate=2018-06-07&endDate=2018-06-11&pageSize=5')
 XEL_ID = 'CUSIP.98389B100'
@@ -154,7 +154,7 @@ def verify_distribution(rows):
 
 
 def check_replay():
-    replay_path = ROOT / 'research/s04_cash_continuity/replay.json'
+    replay_path = ROOT / 'research/stages/s04/cash_continuity/replay.json'
     base = json.loads(replay_path.read_bytes())
     assert base['reserved_outcomes_read'] is False
     stops = [row['unknown'] for row in base['runs'] if row['unknown']]

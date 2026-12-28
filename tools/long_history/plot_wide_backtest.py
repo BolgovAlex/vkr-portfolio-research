@@ -8,7 +8,7 @@ import pandas as pd
 from tools.stage_close.s03 import ROOT
 
 
-OUT_RUN = ROOT / 'research/s09_wide_1990'
+OUT_RUN = ROOT / 'research/stages/s09/wide_1990'
 
 
 def main():

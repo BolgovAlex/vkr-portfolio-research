@@ -14,7 +14,7 @@ from types import SimpleNamespace
 HQ_DIR = "research/hq_reviews/r16"
 STATE_MODULE = "research/mop_dynamic_policy/lot_boundary_n2/state.py"
 SCENARIOS_MODULE = "research/mop_dynamic_policy/scenarios.py"
-PUBLIC_M2_STEPS = "S09_M2/steps.jsonl"
+PUBLIC_M2_STEPS = "archive/s09/S09_M2/steps.jsonl"
 M2_TAPE = f"{HQ_DIR}/M2_work/identity.json.gz"
 M2_BOOK = f"{HQ_DIR}/M2_work/run/identity.json"
 JANUARY = "2020-01-31"

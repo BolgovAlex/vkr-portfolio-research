@@ -90,7 +90,7 @@ def parse_prospectus(record):
 
 def load_inputs():
     sources = read_json(OUT / 'source_manifest.json')
-    audit_manifest = ROOT / 'research/s02_followup/source_manifest.json'
+    audit_manifest = ROOT / 'research/stages/s02/followup/source_manifest.json'
     reports, fund, _, _ = read_reports(read_json(audit_manifest), '2002-05-31')
     for frame in (reports, fund):
         frame['issuer_key'] = frame.issuer_name.map(issue_key)
@@ -235,7 +235,7 @@ def run():
         panels.append(item)
     panel = pd.concat(panels, ignore_index=True)
     admission = panel.loc[panel.analytical_eligible].copy()
-    prior_path = ROOT / 'research/s02_followup/local/early_admissions.parquet'
+    prior_path = ROOT / 'research/stages/s02/followup/local/early_admissions.parquet'
     prior = pd.read_parquet(prior_path, columns=KEYS + ['analytical_eligible'],
                             filters=[('signal_date', '<=', dates.max())]).query('analytical_eligible')
     assert not prior.duplicated(KEYS).any() and not admission.duplicated(KEYS).any()
@@ -264,7 +264,7 @@ def run():
     for name, frame in parquet.items():
         frame.to_parquet(LOCAL / name, index=False)
     sources = [OUT / 'protocol.json', OUT / 'source_manifest.json', frozen.ARCHIVE, frozen.SESSIONS,
-               frozen.NONTRADE, prior_path, ROOT / 'research/s02_followup/source_manifest.json',
+               frozen.NONTRADE, prior_path, ROOT / 'research/stages/s02/followup/source_manifest.json',
                frozen.OUT / 'historical_source_manifest.json', frozen.OUT / 'protocol.json',
                ROOT / 'tools/s02_followup/audit_13f.py', ROOT / 'tools/stage_close/s02/build.py',
                ROOT / 'tools/stage_close/s02/parse_filings.py', ROOT / 'tools/stage_close/s02_early/audit.py']
@@ -277,7 +277,7 @@ def run():
                'new_unknown_proxies': int(coverage.new_unknown_proxies.sum()),
                'combined_passes_200': int(coverage.combined_admissions.ge(200).sum()),
                'maximum_combined_on_one_date': int(coverage.combined_admissions.max()), 'model_fits': 0}
-    template = read_json(ROOT / 'research/experiment_template.json')
+    template = read_json(ROOT / 'research/contracts/experiment_template.json')
     template.update(run_id='s02-first-trust-ticker-bridge-pass1', status='completed_analytical_audit',
                     question_id='S02', protocol_id=config['id'], reason_for_run=config['purpose'], stage='development',
                     started_at=started, ended_at=datetime.now(timezone.utc).isoformat(),

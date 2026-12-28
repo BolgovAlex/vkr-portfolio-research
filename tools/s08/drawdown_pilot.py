@@ -20,10 +20,10 @@ from tools.s08.risk import empirical_var, expected_shortfall
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / 'research/drawdown_control'
+BASE = ROOT / 'research/studies/drawdown_control'
 OUT = BASE / 'scenarios'
 PROTOCOL = OUT / 'protocol.json'
-SOURCE_TARGETS = ROOT / 'research/partial_rebalance'
+SOURCE_TARGETS = ROOT / 'research/studies/partial_rebalance'
 MARKET = ROOT / 'data/long_history/market/sessions.csv'
 S02 = ROOT / 'research/data_foundation/s02_daily'
 WINDOWS = S02 / 'development_signal_windows.parquet'

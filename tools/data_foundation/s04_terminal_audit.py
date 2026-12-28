@@ -12,7 +12,7 @@ from tools.data_foundation.sources_cta_summary import ROOT, file_sha256
 
 
 KEY = ['signal_date', 'security_id']
-SCREEN = ROOT / 'research/s02_final/terminal_screen.csv'
+SCREEN = ROOT / 'research/stages/s02/final/terminal_screen.csv'
 OUTCOMES = ROOT / 'research/data_foundation/s02/development_outcomes.parquet'
 LABELS = ROOT / 'research/data_foundation/s04/development_holder_labels.parquet'
 PATHS = ROOT / 'research/data_foundation/s04/development_daily_paths.parquet'

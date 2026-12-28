@@ -12,9 +12,9 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CALENDAR = ROOT / "research/s04_next/daily_calendar.csv"
+CALENDAR = ROOT / "research/stages/s04/next/daily_calendar.csv"
 CALENDAR_SHA256 = "ac418f9cb54e62f3a564afd55d7103c262cd6fbeb1862c35b2d7304f6420cdf4"
-EVIDENCE = ROOT / "research/s04_calendar_addendum/cns_observations"
+EVIDENCE = ROOT / "research/stages/s04/calendar_addendum/cns_observations"
 SEC_ARCHIVES = (
     "https://www.sec.gov/files/data/frequently-requested-foia-document-fails-deliver-data/",
     "https://www.sec.gov/files/data/fails-deliver-data/",

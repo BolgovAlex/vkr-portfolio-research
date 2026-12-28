@@ -22,7 +22,7 @@ BRIDGE = 'research/completion/m03_quote_bridge'
 SOURCES = {
     'bridge': f'{BRIDGE}/valuation_marks.csv',
     'nasdaq': f'{BRIDGE}/sources/nasdaq_PFG_2017-12-14.json',
-    'identity': 'research/s04_close_acceptance/terminal/bar_gap_evidence.json',
+    'identity': 'research/stages/s04/close_acceptance/terminal/bar_gap_evidence.json',
 }
 
 

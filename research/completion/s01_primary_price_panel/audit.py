@@ -100,7 +100,7 @@ def membership_snapshot(root, rosters):
                and row['next_signal'] == fiserv['s02_first_absent_signal']
                and row['same_membership_accession'] == fiserv['same_membership_accession'] for row in rows)
     first_absence = fiserv['s02_first_absent_signal']
-    source_file = root / 'research/s02_final/admission_dispositions_2000_2025.csv'
+    source_file = root / 'research/stages/s02/final/admission_dispositions_2000_2025.csv'
     disposition = pd.read_csv(source_file, dtype={'signal_date': str})
     base_admitted = disposition.loc[
         disposition.signal_date.eq(first_absence)

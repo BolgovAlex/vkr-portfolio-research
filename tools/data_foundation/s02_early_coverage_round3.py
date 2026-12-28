@@ -18,10 +18,10 @@ from replay import clock, issue_key
 from parse_filings import cusip_valid
 
 
-OUT = ROOT / 'research/s02_early_coverage_round3'
+OUT = ROOT / 'research/stages/s02/early_coverage_round3'
 RAW = ROOT / '.research_work/long_history/s02_early_coverage_round3/raw'
 INDICES = ROOT / '.research_work/long_history/s02_secondpass/raw'
-ROUND2 = ROOT / 'research/s02_early_coverage_round2'
+ROUND2 = ROOT / 'research/stages/s02/early_coverage_round2'
 CMU = 'https://db.cs.cmu.edu/files/data/stocks/'
 CMU_SIZE = 174086097
 CMU_SHA = '0c57ced65ffc0b2f79e2d0962f09581377d3e442bbafd9fca60b6cd06cf01813'
@@ -528,7 +528,7 @@ def main():
     inputs = [Path(__file__), OUT / 'protocol.json', BASE, FOLLOW, PROSPECTUSES, frozen.SESSIONS,
               frozen.ARCHIVE, frozen.NONTRADE, ROUND2 / 'additional_admissions.csv', *cmu_inputs]
     inputs += [ROOT / name for name in sorted({row['edgar_index'] for row in receipts})]
-    result = read_json(ROOT / 'research/experiment_template.json')
+    result = read_json(ROOT / 'research/contracts/experiment_template.json')
     result.update(run_id=protocol['id'], status='completed_panel_audit', stage='development', question_id='S02',
                   reason_for_run=protocol['purpose'], protocol_id=protocol['id'], configuration=protocol,
                   started_at=started, ended_at=datetime.now(timezone.utc).isoformat(),

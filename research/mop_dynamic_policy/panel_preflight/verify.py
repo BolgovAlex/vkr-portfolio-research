@@ -10,7 +10,7 @@ import duckdb
 
 DIRECTORY = Path(__file__).resolve().parent
 REPO = DIRECTORY.parents[2]
-SOURCE = REPO / "research/s03_feature_release"
+SOURCE = REPO / "research/stages/s03/feature_release"
 RECEIPT = DIRECTORY / "result.json"
 
 MARKET_FEATURES = (

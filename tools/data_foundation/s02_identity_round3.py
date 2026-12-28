@@ -14,7 +14,7 @@ from tools.data_foundation import s02_identity_round2 as prior
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / "research/s02_identity_round3"
+OUT = ROOT / "research/stages/s02/identity_round3"
 NY = ZoneInfo("America/New_York")
 KEYS = prior.KEYS
 TICKER = prior.TICKER

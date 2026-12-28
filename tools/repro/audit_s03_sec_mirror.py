@@ -14,9 +14,9 @@ from tools.repro import audit_s03_sec_quarters as sec
 from tools.repro.audit_s03_sec_bridge import ALL, EXPECTED, KEYS, REPO, quarter_of
 
 
-CONTROL = "research/s03_sec_quarter_audit/full_replay/control_comparisons.csv.gz"
+CONTROL = "research/stages/s03/sec_quarter_audit/full_replay/control_comparisons.csv.gz"
 CONTROL_SHA = "e7cd7cbc8d0348b52cec36402e4ddf8bfb02f844bba6475ab273bc6288c833a8"
-DIRECT = REPO / "research/s03_sec_quarter_audit/public_mirror/direct_filings.json"
+DIRECT = REPO / "research/stages/s03/sec_quarter_audit/public_mirror/direct_filings.json"
 MIRROR_REVISION = "75008a0c4943e108944d0bc3982a12ab699ad70a"
 MIRROR_LFS_SHA = "fdfd9c5807dac4725a1fb0b84b42a547be75f9a70d3568280a45930d1776a044"
 SUB_FIELDS = ["adsh", "cik", "form", "period", "filed"]
@@ -35,7 +35,7 @@ def csv_rows(path, fields=None):
 
 
 def cohort():
-    bridge = pd.read_parquet(REPO / "research/s03_bridge/provenance_development.parquet")
+    bridge = pd.read_parquet(REPO / "research/stages/s03/bridge/provenance_development.parquet")
     versions = pd.read_parquet(REPO / "data/long_history/fundamentals/companyfacts_cfo_versions.parquet")
     bridge = bridge.loc[bridge.accession.notna()].rename(columns={"issuer_cik": "cik"})
     assert not bridge[KEYS + ["source_filed"]].isna().any().any()

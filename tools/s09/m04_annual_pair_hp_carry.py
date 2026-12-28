@@ -28,7 +28,7 @@ from tools.stage_close.s03 import load_json
 
 
 REPO = Path(__file__).resolve().parents[2]
-S09 = REPO / 'research/s09_conditional_path_2020'
+S09 = REPO / 'research/stages/s09/conditional_path_2020'
 STUDY = S09 / 'hp_carry_sensitivity'
 PARENT = S09 / 'annual_forecast_pair'
 MARKET = REPO / 'research/algorithm_growth/annual_joint_caps'

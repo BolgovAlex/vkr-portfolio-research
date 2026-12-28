@@ -21,7 +21,7 @@ inputs=data['source']; dt=date.fromisoformat; days=list(map(dt,inputs['calendar'
 first,second=sorted(pair); assert (first,pair[first],second,pair[second])==tuple(map(dt,('2020-12-31','2021-01-04','2021-01-29','2021-02-01')))
 fee=D(plan['fee_bps'])/10000; initial=D(plan['starting_nav_usd']); maxfrac=D(plan['target_equity_cap']); assert (fee,initial,maxfrac)==(D('.0003'),D(100000),D('.20'))
 # Reuse only the immutable raw nominal tape and its published corporate-action amendments
-rule=read(archive/'research/s06_scenarios/protocol.json')
+rule=read(archive/'research/stages/s06/scenarios/protocol.json')
 tape, windows, rights_module, src=annual.native_inputs(first,date(2021,12,31),rule)
 rawmarks, events, signals, clocks, release, quote, halts, traded, universe, files=tape
 assert list(d for d in clocks if d<=days[-1])==days and len(days)==21
@@ -50,7 +50,7 @@ assert all((r['maximum_lots'],r['native_lots'],D(r['signal_mark_usd']),D(r['limi
 fit=a['growth_floor_optimization']; assert fit['lot_caps']==cap
 subset={'uniform':uniform,'growth_floor':dict(zip(names,fit['lots']))}
 assert [r['lots'] for r in fit['rounding']['candidates'] if r['mix_fraction']==fit['rounding']['selected_mix_fraction'] and r['feasible']]==[fit['lots']]
-risk=inputs['risk_profile']; config=read(archive/'research/path_allocation/protocol.json')
+risk=inputs['risk_profile']; config=read(archive/'research/studies/path_allocation/protocol.json')
 results={}
 for arm,book in data['books'].items():
  q=subset[arm]; rec=a['packages'][arm]

@@ -18,10 +18,10 @@ from tools.data_foundation.sources_cta_summary import INDEX, get
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s04_evidence_r4/rights'
-PRIOR = ROOT / 'research/s04_evidence_r3/market'
-CLOSE_TRIAL = ROOT / 'research/s04_evidence_r3/replay.json'
-DEFENSIVE_TRIAL = ROOT / 'research/drawdown_control/trial/result.json'
+OUT = ROOT / 'research/stages/s04/evidence_r4/rights'
+PRIOR = ROOT / 'research/stages/s04/evidence_r3/market'
+CLOSE_TRIAL = ROOT / 'research/stages/s04/evidence_r3/replay.json'
+DEFENSIVE_TRIAL = ROOT / 'research/studies/drawdown_control/trial/result.json'
 AGN = 'CUSIP.018490102'
 ACT = 'CUSIP.G0083B108'
 VNO = 'CUSIP.929042109'

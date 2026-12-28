@@ -14,7 +14,7 @@ from tools.s07 import kelly_sial_sensitivity as sial
 
 
 base, model = prior.base, prior.model
-OUT = prior.ROOT / 'research/rebalance_uncertainty'
+OUT = prior.ROOT / 'research/studies/rebalance_uncertainty'
 FUND = ('FUND.IEF', 'IEF')
 FEE = 'fee'
 ERROR = 'fee_error'

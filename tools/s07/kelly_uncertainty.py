@@ -15,8 +15,8 @@ from tools.s07 import partial_rebalance as base
 
 
 ROOT = base.ROOT
-OUT = ROOT / 'research/kelly_uncertainty'
-AON = ROOT / 'research/s04_evidence_r4/aon/analytical_check.json'
+OUT = ROOT / 'research/studies/kelly_uncertainty'
+AON = ROOT / 'research/stages/s04/evidence_r4/aon/analytical_check.json'
 
 
 def shrink(x, rate):

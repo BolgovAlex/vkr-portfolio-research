@@ -24,10 +24,10 @@ from tools.stage_close.s03 import file_info, load_json
 HERE = Path(__file__).resolve().parent
 FIRST = date(2020, 12, 31)
 LAST = date(2021, 12, 31)
-RULE = ROOT / 'research/s06_scenarios/protocol.json'
-LEDGER_RULE = ROOT / 'research/s04_joint_2020_r5/protocol.json'
+RULE = ROOT / 'research/stages/s06/scenarios/protocol.json'
+LEDGER_RULE = ROOT / 'research/stages/s04/joint_2020_r5/protocol.json'
 DAILY_PANEL = ROOT / 'data/release_v1/prices/daily_panel.parquet'
-FEATURES = ROOT / 'research/s03_feature_release/development_features.parquet'
+FEATURES = ROOT / 'research/stages/s03/feature_release/development_features.parquet'
 HOLDERS = ROOT / 'research/data_foundation/s04/development_holder_labels.parquet'
 MARKET_FEATURES = ['momentum_21', 'volatility_21_annualized', 'relative_volume_20', 'atr_14_pct']
 

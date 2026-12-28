@@ -14,7 +14,7 @@ import pandas as pd
 
 REPO_HASHES = {
     'data/long_history/fundamentals/companyfacts_cfo_versions.parquet': '8e1be64c6842b4243c97617fd0e4f269c78b6d8872fa81aa201593582e6c946e',
-    'research/s03_bridge/provenance_development.parquet': '2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9',
+    'research/stages/s03/bridge/provenance_development.parquet': '2b85cd6ad3537e5ef91da0c38ef5f26976d18c20c54c4a2d99218d267562c0d9',
 }
 ZIP_HASHES = {
     '2017q3': '5aa58d799c4fb3f5f98974eb713696d1aebe747a01a794e7ac58517631b5735d',
@@ -186,7 +186,7 @@ def run(repo, zip_dir, output_dir):
     verify_inputs(repo, zip_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     versions = pd.read_parquet(repo / 'data/long_history/fundamentals/companyfacts_cfo_versions.parquet')
-    bridge = pd.read_parquet(repo / 'research/s03_bridge/provenance_development.parquet')
+    bridge = pd.read_parquet(repo / 'research/stages/s03/bridge/provenance_development.parquet')
     receipt = make_receipt()
     all_rows = []
 

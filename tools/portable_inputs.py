@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = ROOT / "research/portable_inputs.json"
+REGISTER = ROOT / "research/contracts/portable_inputs.json"
 ARCHIVES = ROOT / "data/external_archives"
 
 

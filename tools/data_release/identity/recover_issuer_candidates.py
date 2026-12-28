@@ -13,7 +13,7 @@ DENY={'ADCT','ADT','ASH','BEAM','BUD','CCEP','DELL','EQ','FTI','GHC','ITT','JEF'
 
 def main():
     master=list(csv.DictReader((DATA/'security_master.csv').open(encoding='utf8')))
-    hf_path=ROOT/'.research_work/community_data_audit/hf_defeatbeta_tickers.json'
+    hf_path=ROOT/'data/snapshot/community_data_audit/hf_defeatbeta_tickers.json'
     hf={x['ticker']:x for x in json.loads(hf_path.read_text()).values()}
     chosen=[]
     for row in master:

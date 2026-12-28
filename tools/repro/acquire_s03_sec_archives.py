@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / 'research/s03_sec_quarter_audit/full_replay/wayback/sources.json'
+MANIFEST = ROOT / 'research/stages/s03/sec_quarter_audit/full_replay/wayback/sources.json'
 SEC_PATH = 'https://www.sec.gov/files/dera/data/financial-statement-data-sets/'
 
 

@@ -15,13 +15,13 @@ from tools.s08.simulation import origin_inputs, simulate_sleeves
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-REPORT = ROOT / 'research/s08'
+REPORT = ROOT / 'research/stages/s08/base'
 CONFIG = REPORT / 'protocol.json'
 OUT = ROOT / 'runs/s08'
 CODE = ('tools/s08/run.py', 'tools/s08/simulation.py', 'tools/s08/risk.py', 'tools/s06_scenarios.py',
-        'tools/s06_paths.py', 'tools/s07/allocation.py', 'tools/s07/run.py', 'research/s06_scenarios/protocol.json',
-        'research/s07/protocol.json', 'research/s02_final/identity_adjudications.csv',
-        'research/s02_final/corporate_action_adjudications.csv')
+        'tools/s06_paths.py', 'tools/s07/allocation.py', 'tools/s07/run.py', 'research/stages/s06/scenarios/protocol.json',
+        'research/stages/s07/base/protocol.json', 'research/stages/s02/final/identity_adjudications.csv',
+        'research/stages/s02/final/corporate_action_adjudications.csv')
 
 
 def scaled(active_wealth, capital, fraction):
@@ -43,7 +43,7 @@ def run(name, settings, context, sources, workers):
     precision = options.pop('max_two_sided_quantile_interval_fraction', None)
     target = OUT / name
     target.mkdir(parents=True)
-    receipt = load_json(ROOT / 'research/experiment_template.json')
+    receipt = load_json(ROOT / 'research/contracts/experiment_template.json')
     setup = {**settings, 'phase': name, 'workers': workers}
     materials = [file_info(CONFIG), *[file_info(ROOT / path) for path in CODE]]
     receipt.update(run_id=name, status='started', question_id='S08', reason_for_run=settings['scope'],

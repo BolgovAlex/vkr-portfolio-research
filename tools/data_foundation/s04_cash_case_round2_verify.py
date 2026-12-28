@@ -9,10 +9,10 @@ from tools.data_foundation.s04_close_paths import KEY, mark_paths, planned_paths
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-CASES = ROOT / 'research/s04_cash_continuity/cases'
+CASES = ROOT / 'research/stages/s04/cash_continuity/cases'
 CASH = CASES / 'cash_terms_round2.csv'
 SHARES = CASES / 'share_actions_round2.json'
-REPLAY = ROOT / 'research/s04_close_acceptance/replay.json'
+REPLAY = ROOT / 'research/stages/s04/close_acceptance/replay.json'
 BASELINE = ROOT / 'research/data_foundation/s04/development_path_events.parquet'
 CTA = ROOT / 'research/data_foundation/sources/cta_summary_all_rows.csv.gz'
 EVENT_KEY = ['source_symbol', 'date', 'event_type']

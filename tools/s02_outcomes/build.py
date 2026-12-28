@@ -11,7 +11,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s02_outcomes'
+OUT = ROOT / 'research/stages/s02/outcomes'
 LOCAL = ROOT / '.research_work/long_history/s02_outcomes'
 FROZEN = ROOT / 'research/stage_close/s02'
 EARLY = ROOT / 'research/stage_close/s02_early'
@@ -364,7 +364,7 @@ def main():
         'known_before_second_month_end': int(coverage.known_before_second_month_end.sum()),
         'models_fit': 0,
     }
-    manifest = read_json(ROOT / 'research/experiment_template.json')
+    manifest = read_json(ROOT / 'research/contracts/experiment_template.json')
     manifest.update(run_id=config['id'], status='executed', question_id='S02.2/S02.3', stage='development',
                     reason_for_run='Audit analytical outcomes without subsequent signal eligibility',
                     protocol_id=config['id'], code_version_or_hash=digest(Path(__file__)),

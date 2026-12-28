@@ -21,8 +21,8 @@ PINS = {
     'tools/s07/path_allocation.py': 'a3210268ebe3568b8d256b7d1cc67debda15c3cc',
     'tools/s08/risk.py': '72c085ec7a464a31a0bc28714e29cd63966f6f57',
     'tools/s09/wide_2020_first_trade.py': '1fa42a7dbf0bed04f2d56217f29150053da7ee84',
-    'research/path_allocation/protocol.json': '65eae55383a7d33c65163489de316edb1fe741d0',
-    'research/s06_scenarios/protocol.json': 'fb8ad6900fef4545fef109c523cceda6a9f00a59',
+    'research/studies/path_allocation/protocol.json': '65eae55383a7d33c65163489de316edb1fe741d0',
+    'research/stages/s06/scenarios/protocol.json': 'fb8ad6900fef4545fef109c523cceda6a9f00a59',
     'research/completion/wide_2020_risk_gate_protocol.json': 'ceeb9859a5d79c89a5790cbcd1016c70a839c96a',
 }
 
@@ -91,7 +91,7 @@ def native(repo, harness, modules, origin):
     wide = load_module('tools/s09/m03_wide_development.py', repo,
                        ['active_independent_assess'], np=np, gate=gate)
     gate.independent_assess = wide.active_independent_assess
-    config = parse('research/path_allocation/protocol.json', repo)
-    rule = parse('research/s06_scenarios/protocol.json', repo)
+    config = parse('research/studies/path_allocation/protocol.json', repo)
+    rule = parse('research/stages/s06/scenarios/protocol.json', repo)
     gate_plan = parse('research/completion/wide_2020_risk_gate_protocol.json', repo)
     return gate, config, rule, gate_plan

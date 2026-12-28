@@ -14,7 +14,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'research/s02_early_coverage_round2'
+OUT = ROOT / 'research/stages/s02/early_coverage_round2'
 RAW = ROOT / '.research_work/early_round2_raw'
 REPLAY = ROOT / 'tools/s02_secondpass'
 sys.path.insert(0, str(REPLAY))
@@ -30,10 +30,10 @@ DREYFUS_CONTINUATION = re.compile(rf'^\s+(\S.*?)\s+\$?\s*({NUMBER})\s*$')
 DREYFUS_NO_SHARES = re.compile(rf'^\s{{20,}}([A-Za-z].*?)\s{{3,}}(?:\$\s*)?({NUMBER})\s*$')
 KEYS = ['signal_date', 'security_id']
 BASE = ROOT / 'research/data_foundation/s02/admissions.parquet'
-FOLLOW = ROOT / 'research/s02_followup/source_manifest.json'
+FOLLOW = ROOT / 'research/stages/s02/followup/source_manifest.json'
 PROSPECTUSES = ROOT / '.research_work/long_history/s02_secondpass/pass1_aliases.parquet'
 INDEX = ROOT / '.research_work/long_history/s02_secondpass/raw/1999_QTR1_master.idx'
-FRENCH = ROOT / '.research_work/data_audit/french_factors_daily_first_block.csv'
+FRENCH = ROOT / 'data/snapshot/data_audit/french_factors_daily_first_block.csv'
 
 
 def integer(value):
@@ -262,7 +262,7 @@ def main():
              frozen.SESSIONS, frozen.ARCHIVE, frozen.NONTRADE, frozen.OUT / 'protocol.json',
              REPLAY / 'replay.py', REPLAY / 'replay_anchor.py', ROOT / 'tools/s02_followup/audit_13f.py',
              ROOT / 'tools/stage_close/s02/build.py']
-    manifest = read_json(ROOT / 'research/experiment_template.json')
+    manifest = read_json(ROOT / 'research/contracts/experiment_template.json')
     manifest.update(run_id='s02-early-coverage-round2', status='completed_analytical_audit', question_id='S02',
                     reason_for_run=protocol['purpose'], stage='development', protocol_id=protocol['id'],
                     code_version_or_hash=digest(Path(__file__)), configuration=protocol,

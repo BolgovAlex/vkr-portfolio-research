@@ -21,7 +21,7 @@ def digest(path):
 
 
 def main():
-    current=ROOT/'research/data_admission.json'
+    current=ROOT/'research/contracts/data_admission.json'
     if current.exists() and json.loads(current.read_text(encoding='utf8')).get('canonical_stage')=='S04':
         raise SystemExit('Historical partial-audit builder: current S04 admission is preserved. Use tools/i2_resolution/build_resolution.py for the supported case mode.')
     OUT.mkdir(exist_ok=True, parents=True)
@@ -33,7 +33,7 @@ def main():
         'occ_ratio': {'url': 'https://infomemo.theocc.com/infomemos?number=47861', 'publication_date': '2020-11-19', 'read': 'page1 lines0-21: final ratio0.1240788849; fractional cash unknown; separate CUSIPs', 'direct_snapshot': 'HTTP403; PDF text read through web tool'},
         'aapl_ex_notice': {'url':'https://www.nasdaq.com/articles/apple-inc.-aapl-ex-dividend-date-scheduled-for-august-07-2020-2020-08-06','publication_date':'2020-08-06','read':'lines8-12: exAug7, cash0.82 payableAug13, previousAug5close440.25'},
         'pfe_dividends': {'url':'https://investors.pfizer.com/Investors/stock-dividend/dividend-split-history/default.aspx','read':'2020cashdividend table; exact historical announcement times not admitted here'},
-        'aapl_price_raw': {'path':'.research_work/stock_data_audit/nasdaq_full_AAPL.json','sha256':digest(ROOT/'.research_work/stock_data_audit/nasdaq_full_AAPL.json')},
+        'aapl_price_raw': {'path':'data/snapshot/stock_data_audit/nasdaq_full_AAPL.json','sha256':digest(ROOT/'data/snapshot/stock_data_audit/nasdaq_full_AAPL.json')},
     }
     dump(REPORT/'source_register.json', sources)
     events = [
@@ -50,7 +50,7 @@ def main():
         writer.writerows([['US0378331005','AAPL','USD','037833100'],['US7170811035','PFE','USD','717081103'],['US92556V1061','VTRS','USD','92556V106']])
     observations=[]
     for ticker in ['AAPL','PFE','VTRS']:
-        path=(ROOT/'.research_work/stock_data_audit/nasdaq_full_AAPL.json' if ticker=='AAPL' else OUT/'raw'/f'{ticker}_nasdaq_full.json')
+        path=(ROOT/'data/snapshot/stock_data_audit/nasdaq_full_AAPL.json' if ticker=='AAPL' else OUT/'raw'/f'{ticker}_nasdaq_full.json')
         raw=json.loads(path.read_text(encoding='utf8'))
         for row in raw['data']['tradesTable']['rows']:
             day=datetime.strptime(row['date'],'%m/%d/%Y').date().isoformat()
@@ -99,12 +99,12 @@ def main():
         'scenario_generator':{'basis':'joint nominal ex-event price paths plus explicitly modeled future cash/events','event_knowledge':'future realized event list not exposed to policy; only simulated announcements according to defined publication mechanism','prohibition':'total-return shock plus separately added dividends/spinoff value is forbidden','admission':'contract only; complete generator not implemented'},
         'full_snapshot':'raw history may include later data; derived cases restricted2020, no fitting/selection on2022-2025',
     }
-    dump(ROOT/'research/event_conventions.json',conventions)
+    dump(ROOT/'research/contracts/event_conventions.json',conventions)
     admission={'status':'PARTIAL_I2_NOT_CLOSED','event_parameters':'canonicalized_and_independently_checked','event_case_scope':'2020AAPL/PFE/VTRS','price_rows':len(observations),'source_prices_as_nominal':'NOT_ADMITTED','nominal_backtest_allowed':False,
         'missing':['documented unit/adjustment basis for every OHLC field including pre-spinPFE','independent nominal OHLC reconciliation around both events','actual CIL amount/payment and delivery, or separately tested fractional research accounting'],
         'deferred_to_later_iteration':'Full scenario generator; I2 defines its input contract only',
         'source_register':'iterations/i2_data_20261117/source_register.json','arithmetic':'iterations/i2_data_20261117/independent_event_arithmetic.json','why_not_closed':'Primary events and candidate independent quotes are available, but numerical provider agreement does not establish nominal units. The I2 nominal market-data acceptance remains unmet.'}
-    dump(ROOT/'research/data_admission.json',admission)
+    dump(ROOT/'research/contracts/data_admission.json',admission)
     files=[p for p in OUT.rglob('*') if p.is_file() and p.name!='manifest.json']
     dump(OUT/'manifest.json',{'status':'canonical_event_inputs_and_quarantined_price_candidates','scope':'not admitted executable market data','files':[{'path':p.relative_to(ROOT).as_posix(),'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(files)],'source_snapshots_have_later_rows':True,'nasdaq_success_url_template':'https://api.nasdaq.com/api/quote/{symbol}/historical?assetclass=stocks&fromdate=2007-01-01&todate=2025-12-31&limit=5000','retained_failed_queries':'M/D date query: HTTP200/business400; short ISO2020 window: business200/zero rows; all original responses retained in raw/'})
     print(json.dumps({'status':'completed_I2_admission_audit','rows':len(observations),'arithmetic':'passed','I2_closed':False}))

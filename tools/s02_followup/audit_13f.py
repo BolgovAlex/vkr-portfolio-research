@@ -298,7 +298,7 @@ def main():
     reports, fund, rejects, fund_hashes = read_reports(sources, config['signal_end'])
     files = [frozen.ARCHIVE, frozen.NONTRADE, frozen.SESSIONS, frozen.OUT / 'protocol.json', OUT / 'protocol.json',
              frozen.OUT / 'historical_source_manifest.json', OUT / 'source_manifest.json',
-             ROOT / 'research/s02_final/coverage_2000_2025.csv', ROOT / 'tools/stage_close/s02/build.py',
+             ROOT / 'research/stages/s02/final/coverage_2000_2025.csv', ROOT / 'tools/stage_close/s02/build.py',
              ROOT / 'tools/stage_close/s02/parse_filings.py', ROOT / 'tools/stage_close/s02_early/audit.py',
              Path(__file__).resolve(), Path(__file__).with_name('collect_13f.py').resolve()]
     hashes = {path.relative_to(ROOT).as_posix(): digest(path) for path in files} | fund_hashes
@@ -346,7 +346,7 @@ def main():
     labels = label_paths(admitted, reports, calendar, quotes)
     assert not labels.duplicated(KEYS).any()
     coverage = pd.DataFrame(index=signal_dates.rename('signal_date'))
-    baseline = pd.read_csv(ROOT / 'research/s02_final/coverage_2000_2025.csv', usecols=['signal_date', 'admitted'],
+    baseline = pd.read_csv(ROOT / 'research/stages/s02/final/coverage_2000_2025.csv', usecols=['signal_date', 'admitted'],
                            parse_dates=['signal_date']).set_index('signal_date')
     coverage['baseline_admitted'] = baseline.admitted
     coverage['disclosed'] = panel.groupby('signal_date').size().reindex(coverage.index, fill_value=0)
@@ -384,7 +384,7 @@ def main():
         'newly_nonempty_dates_unknown_completed_proxies': int(newly_nonempty.unknown_completed_proxies.sum()),
         'outcome_statuses': labels.status.value_counts().to_dict(), 'prefix_and_future_mutation_dates': prefix_dates,
     }
-    run = read_json(ROOT / 'research/experiment_template.json')
+    run = read_json(ROOT / 'research/contracts/experiment_template.json')
     run.update(run_id='s02-13f-early-disclosure-audit-run01', status='completed_analytical_audit',
                question_id='S02', reason_for_run='Recover historical point-in-time ticker/CUSIP and test early price coverage.',
                stage='development', protocol_id=config['id'], code_version_or_hash=digest(Path(__file__).resolve()),

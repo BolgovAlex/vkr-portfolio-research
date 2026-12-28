@@ -14,10 +14,10 @@ import pyarrow.parquet as pq
 MARKS = 'research/stage_close/s04_causal/nominal_signal_marks.parquet'
 PATHS = 'research/data_foundation/s04/development_daily_paths.parquet'
 EVENTS = 'research/data_foundation/s04/development_path_events.parquet'
-VOLUME_IDS = 'research/s04_close_acceptance/status/daily_volume_matches.csv.gz'
+VOLUME_IDS = 'research/stages/s04/close_acceptance/status/daily_volume_matches.csv.gz'
 ALIASES = 'data/release_v1/identity/symbol_alias_intervals.csv'
 MOVES = 'research/algorithm_growth/round6/identity_bridge/moves.csv'
-LEGAL = ('research/s02_identity_round2/protocol.json', 'research/s02_identity_round3/protocol.json')
+LEGAL = ('research/stages/s02/identity_round2/protocol.json', 'research/stages/s02/identity_round3/protocol.json')
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()

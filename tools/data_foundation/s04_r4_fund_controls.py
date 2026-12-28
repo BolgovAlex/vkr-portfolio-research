@@ -11,7 +11,7 @@ from tools.data_foundation import s04_close_replay as engine
 from tools.stage_close.s03 import ROOT, file_info, save_json
 
 
-OUT = ROOT / 'research/s04_evidence_r4/funds'
+OUT = ROOT / 'research/stages/s04/evidence_r4/funds'
 QUOTES = OUT / 'quotes_2020.csv'
 TERMS = OUT / 'distributions.csv'
 CALENDAR = ROOT / 'data/long_history/market/sessions.csv'

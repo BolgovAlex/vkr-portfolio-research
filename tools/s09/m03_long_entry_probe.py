@@ -253,7 +253,7 @@ def run():
         assert [row for row in trace[index] if row[0] < ex] == [
             row for row in sensitivity[index] if row[0] < ex]
 
-    parent_report = ROOT / 'research/s04_long_3bp/result.json'
+    parent_report = ROOT / 'research/stages/s04/long_3bp/result.json'
     saved = load_json(parent_report)
     for receipt in saved['inputs']:
         assert file_info(ROOT / receipt['path']) == receipt

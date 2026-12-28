@@ -68,7 +68,7 @@ def main():
         raise SystemExit('usage: python3 prepare_universe.py')
     signal, table = select_universe(SOURCE.read_bytes())
     (HERE/'universe.csv').write_bytes(table)
-    receipt = {'source_path':'research/s02_2026_public_window/audit.json.gz', 'source_sha256':SOURCE_SHA,
+    receipt = {'source_path':'research/stages/s02/public_window_2026/audit.json.gz', 'source_sha256':SOURCE_SHA,
                'signal_date':signal['signal_date'], 'signal_at_utc':signal['signal_at_utc'],
                'membership_accession':signal['membership_accession'],
                'membership_report_date':signal['membership_report_date'],

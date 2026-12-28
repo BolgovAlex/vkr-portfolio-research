@@ -134,7 +134,7 @@ def risk(changes, volatility, weights):
 
 
 def verify_risk(protocol, p4, result, names, weights):
-    rule = read(Path("research/s06_scenarios/protocol.json"))
+    rule = read(Path("research/stages/s06/scenarios/protocol.json"))
     first = date.fromisoformat(protocol["signal"])
     _, windows, _, _ = annual.native_inputs(first, date(2021, 12, 31), rule)
     roster, history = windows[first]

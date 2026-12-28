@@ -7,7 +7,7 @@
 Из корня репозитория с выпущенными входами, в исследовательском Python по [SETUP.md](../../../../SETUP.md)
 
 ```sh
-python -m pip install -r requirements-research.txt
+python -m pip install -r requirements/research.txt
 python -B research/completion/m08/app/server.py
 ```
 

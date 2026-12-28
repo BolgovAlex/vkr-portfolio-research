@@ -280,7 +280,7 @@ def archive_check(args):
         )
         for tag in ("first", "second")
     }
-    calendar_path = p19.ROOT / "research/s04_next/month_end_application.csv"
+    calendar_path = p19.ROOT / "research/stages/s04/next/month_end_application.csv"
     assert sha256(calendar_path.read_bytes()).hexdigest() == protocol["calendar_sha256"]
     with calendar_path.open(newline="") as stream:
         rows = list(csv.DictReader(stream))

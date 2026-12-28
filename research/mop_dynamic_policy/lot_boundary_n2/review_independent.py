@@ -14,7 +14,7 @@ assert __debug__
 N='research/mop_dynamic_policy/nominal_backtest/result.json'
 A='research/data_foundation/s04/development_daily_paths.parquet'
 S='research/stage_close/s04_causal/nominal_signal_marks.parquet'
-P='research/s04_joint_2020_r5/protocol.json'
+P='research/stages/s04/joint_2020_r5/protocol.json'
 for p,expected in [(N,'99873c97ceb3b88ba49b83c26ba9443a7ad805855af1d8bc84bc813a41ec0e9d'),(A,'e997e112023fa8bd402d964c39ed833775eb96c6ddcc4ff3c346d2526169574c'),(S,'262b3d0b4e4c7d841e4f290315a5fff1f7e18a58cb87854d17dd4f9efa772e4e'),(P,'e0560ae49f8c112903ed622962f9c7546f61a1df8e843d094a56266213d80d88')]:
  assert hashlib.sha256((root / p).read_bytes()).hexdigest()==expected,p
 B=json.loads((root / N).read_bytes())['branches']

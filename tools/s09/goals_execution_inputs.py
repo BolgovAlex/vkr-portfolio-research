@@ -11,7 +11,7 @@ from tools.s09.goal_history import collect_events
 from tools.stage_close.s03 import ROOT, file_info, load_json
 
 
-FUND_PROXY = ROOT / 'research/drawdown_control/inputs/defensive_funds.csv'
+FUND_PROXY = ROOT / 'research/studies/drawdown_control/inputs/defensive_funds.csv'
 
 
 @dataclass(frozen=True)

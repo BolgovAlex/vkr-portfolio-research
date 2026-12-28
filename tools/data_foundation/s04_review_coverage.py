@@ -11,7 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 FOUNDATION = ROOT / 'research/data_foundation'
 RELEASE = FOUNDATION / 's04'
-OUT = ROOT / 'research/s04_close_acceptance/review'
+OUT = ROOT / 'research/stages/s04/close_acceptance/review'
 END = pd.Timestamp('2021-12-31')
 KEY = ['signal_date', 'security_id']
 QUOTE_KEY = [*KEY, 'date', 'v1_security_id', 'source_symbol']

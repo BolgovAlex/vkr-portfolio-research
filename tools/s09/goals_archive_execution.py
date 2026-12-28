@@ -8,10 +8,10 @@ import pandas as pd
 from tools.stage_close.s03 import ROOT, file_info
 
 
-STATUS = ROOT / 'research/s04_close_acceptance/status'
+STATUS = ROOT / 'research/stages/s04/close_acceptance/status'
 CALENDAR = ROOT / 'data/long_history/market/sessions.csv'
-TRADE_DATES = ROOT / 'research/s04_next/trade_dates.csv'
-FUND = ROOT / 'research/s04_evidence_r4/funds/quotes_2014.csv'
+TRADE_DATES = ROOT / 'research/stages/s04/next/trade_dates.csv'
+FUND = ROOT / 'research/stages/s04/evidence_r4/funds/quotes_2014.csv'
 
 
 def scenario_execution(keys, config):

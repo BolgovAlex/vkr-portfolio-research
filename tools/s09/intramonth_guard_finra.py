@@ -16,7 +16,7 @@ from tools.s09 import intramonth_guard as original
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s09_intramonth_guard_finra'
+OUT = ROOT / 'research/stages/s09/intramonth_guard_finra'
 PROTOCOL = OUT / 'protocol.json'
 CACHE = ROOT / '.research_work/s09_intramonth_guard_finra'
 MATCHES = OUT / 'matches.csv.gz'

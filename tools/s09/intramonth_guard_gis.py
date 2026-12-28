@@ -11,7 +11,7 @@ from tools.s09 import intramonth_guard as original
 from tools.stage_close.s03 import ROOT, load_json
 
 
-OUT = ROOT / 'research/s09_intramonth_guard_gis'
+OUT = ROOT / 'research/stages/s09/intramonth_guard_gis'
 PROTOCOL = OUT / 'protocol.json'
 
 

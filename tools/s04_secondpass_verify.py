@@ -11,7 +11,7 @@ from zipfile import ZipFile
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'research/s04_secondpass'
+REPORT = ROOT / 'research/stages/s04/secondpass'
 WORK = REPORT / 'local'
 
 
@@ -33,7 +33,7 @@ def main():
     assert Counter(row['status'] for row in coverage) == result['mark_comparison']
     c = pd.DataFrame(coverage).query('status == "within_one_cent"')
     c['security_id'] = 'CUSIP.' + c['cusip']
-    bvl = pd.read_csv(ROOT / 'research/s04_followup/quote_matches.csv').query('reconciled_open_to_cent')
+    bvl = pd.read_csv(ROOT / 'research/stages/s04/followup/quote_matches.csv').query('reconciled_open_to_cent')
     common = c.merge(bvl, on=['signal_date', 'security_id'], validate='one_to_one')
     assert common.groupby('signal_date').size().to_dict() == result['sec_close_and_bvl_open_matches_by_signal']
     no_admission = pd.read_parquet(ROOT / 'research/stage_close/s04_causal/next_open_diagnostics.parquet')

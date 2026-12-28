@@ -15,9 +15,9 @@ import pandas as pd
 
 CACHE = Path(__file__).resolve().parent / "cache"
 MARK = "nominal_close_candidate_usd"
-CONTINUITY = "research/s04_cash_continuity"
-R3 = "research/s04_evidence_r3"
-R4 = "research/s04_evidence_r4"
+CONTINUITY = "research/stages/s04/cash_continuity"
+R3 = "research/stages/s04/evidence_r3"
+R4 = "research/stages/s04/evidence_r4"
 ECONOMIC = "tools/s09/s04_economic_rights.py"
 DIVIDENDS = "tools/s09/s04_locked_dividends.py"
 NATIVE_SHA1 = {ECONOMIC: "ba07dfb81e0707b770e1cb8bef56b1c7a2fdfd69",

@@ -18,7 +18,7 @@ from tools.stage_close.s04_check import (
 from tools.stage_close.s04_execution import NextOpen
 
 
-REPORT = ROOT / 'research/s09'
+REPORT = ROOT / 'research/stages/s09/base'
 POLICY_KEYS = (AAPL, PFE)
 SCENARIO_IDS = ('CUSIP.037833100', 'CUSIP.717081103')
 
@@ -128,7 +128,7 @@ def main():
     assert len({row['blackout_sessions'] for row in runs}) == 1
     cash = next(row for row in runs if row['method'] == 'cash')
     assert D(cash['terminal_nav']) == D(plan['initial_capital']) and not cash['fills']
-    strict = ROOT / 'research/s04_followup/result.json'
+    strict = ROOT / 'research/stages/s04/followup/result.json'
     coverage = load_json(strict)['population']
     assert not coverage['strictly_admitted_new_keys']
     checked = {'status': 'passed_control_case_broad_blocked', 'reserved_outcomes_read': False,

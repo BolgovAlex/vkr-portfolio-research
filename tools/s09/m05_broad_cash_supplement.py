@@ -137,20 +137,20 @@ def reviewed_terms(events):
             'issuer_nominal_and_dated_market_ex', row.issuer_source, security=row.security_id,
             record=row.record_date, declared=row.declared_date, witness=row.ex_date_source)
 
-    path = ROOT / 'research/s04_cash_continuity/issuer/dividend_terms.csv'
+    path = ROOT / 'research/stages/s04/cash_continuity/issuer/dividend_terms.csv'
     for row in csv(path).itertuples(index=False):
         add(path, row.symbol, row.event_date, row.amount_usd, row.pay_date,
             row.evidence_grade, row.source_url, record=row.record_date,
             declared=row.announced_date)
 
-    path = ROOT / 'research/s04_close_acceptance/dividend_terms.csv'
+    path = ROOT / 'research/stages/s04/close_acceptance/dividend_terms.csv'
     for row in csv(path).itertuples(index=False):
         if row.event_type == 'dividends':
             add(path, row.source_symbol, row.event_date, row.amount_or_ratio, row.pay_date,
                 'issuer_nominal_reviewed_s04', row.source_url, record=row.record_date,
                 declared=row.announced_date)
 
-    path = ROOT / 'research/s04_evidence_r3/cash/cash_overlay.csv'
+    path = ROOT / 'research/stages/s04/evidence_r3/cash/cash_overlay.csv'
     for row in csv(path).itertuples(index=False):
         add(path, row.symbol, row.date, row.amount_usd, row.pay_date,
             row.evidence_grade, row.source_url, security=row.security_id,

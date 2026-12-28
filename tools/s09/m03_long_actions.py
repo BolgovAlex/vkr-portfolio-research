@@ -23,10 +23,10 @@ BASIS_TERMS = OUT / 'basis_terms.csv'
 DIVIDENDS = ROOT / 'data/release_v1/dividends'
 CONSENSUS = DIVIDENDS / 'paydates_consensus.csv'
 QUARANTINE = DIVIDENDS / 'paydate_quarantine.csv'
-EXITS = ROOT / 'research/s02_followup/terminal_terms.csv'
-CLAIMS = ROOT / 'research/s04_close_acceptance/terminal/verified_claims.csv'
-GAPS = ROOT / 'research/s04_close_acceptance/terminal/s04_nonterminal_bar_gaps.csv'
-LONG_EXITS = tuple(sorted(path for path in (ROOT / 'research/s09_wide_1990').glob('verified_exit*.csv')
+EXITS = ROOT / 'research/stages/s02/followup/terminal_terms.csv'
+CLAIMS = ROOT / 'research/stages/s04/close_acceptance/terminal/verified_claims.csv'
+GAPS = ROOT / 'research/stages/s04/close_acceptance/terminal/s04_nonterminal_bar_gaps.csv'
+LONG_EXITS = tuple(sorted(path for path in (ROOT / 'research/stages/s09/wide_1990').glob('verified_exit*.csv')
                           if 'prices' not in path.name))
 ISSUER = 'issuer_terms_with_dated_ex'
 MARKET = 'market_date_sensitivity'
@@ -215,7 +215,7 @@ def run(terms_path=EXTENDED_TERMS):
                 'archive_exit_witnesses.csv': archive_exits, 'observed_unpriced_marks.csv': mark_gaps}
     unresolved = observed.loc[observed.s04_kind.str.startswith('unresolved')]
     inputs_list = [terms_path, BASIS_TERMS, CONSENSUS, QUARANTINE, EXITS, CLAIMS, GAPS, *LONG_EXITS, entry.CFO_PROVENANCE,
-                   ROOT / 'research/s04_long_3bp/result.json', entry.released.ADMISSIONS,
+                   ROOT / 'research/stages/s04/long_3bp/result.json', entry.released.ADMISSIONS,
                    entry.released.WINDOWS, entry.released.BARS, entry.released.MANIFEST]
     summary = {
         'scope': 'Potential holders from 25 dated rosters. Action and quote inventories do not prove actual ownership, execution or settlement.',

@@ -13,9 +13,9 @@
 
 | Источник | Файлы относительно корня репозитория |
 | --- | --- |
-| Допуск только для сокращения и продолжение оценки | `research/s04_cash_continuity/exits/{continuation_marks.csv,continuation_events.csv,exit_execution.csv}` |
-| Предыдущие исправления | `research/s04_cash_continuity/cash_overlay.csv`, `research/s04_evidence_r3/cash/{cash_overlay.csv,aon_2018_dividend_correction.json}`, `research/s04_evidence_r3/market/xel_mark_overlay.csv` |
-| Более поздние сверенные условия выплат | `research/s04_evidence_r4/early_cash/terms.csv` и `research/s04_evidence_r4/cash_series/{terms.csv,altria_terms.csv,agilent_terms.csv}` |
+| Допуск только для сокращения и продолжение оценки | `research/stages/s04/cash_continuity/exits/{continuation_marks.csv,continuation_events.csv,exit_execution.csv}` |
+| Предыдущие исправления | `research/stages/s04/cash_continuity/cash_overlay.csv`, `research/stages/s04/evidence_r3/cash/{cash_overlay.csv,aon_2018_dividend_correction.json}`, `research/stages/s04/evidence_r3/market/xel_mark_overlay.csv` |
+| Более поздние сверенные условия выплат | `research/stages/s04/evidence_r4/early_cash/terms.csv` и `research/stages/s04/evidence_r4/cash_series/{terms.csv,altria_terms.csv,agilent_terms.csv}` |
 | Длинный выпуск M03 | `research/completion/m03_wide_development/long_actions/cash_terms_extended.csv`, `research/completion/m03_quote_bridge/valuation_marks.csv`, `research/completion/m03_long_common/{cvet_quotes.csv,avgo_identity.json,holding_edition.json.gz}` |
 | Нативный учет прав | `tools/s09/{s04_economic_rights.py,s04_locked_dividends.py}` |
 

@@ -12,7 +12,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-RELEASE = REPO / "research" / "s03_feature_release"
+RELEASE = REPO / "research" / "stages/s03/feature_release"
 FEATURES = RELEASE / "development_features.parquet"
 LABELS = RELEASE / "development_labels.parquet"
 SOURCE_REVISION = "a43f2ffb4b5dbd0b58579d40caa5de26c2abc0b9"

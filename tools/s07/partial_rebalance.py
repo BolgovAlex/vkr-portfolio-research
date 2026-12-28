@@ -15,7 +15,7 @@ from tools.s07.allocation import solve_allocation
 
 
 ROOT = s02.ROOT
-OUT = ROOT / 'research/partial_rebalance'
+OUT = ROOT / 'research/studies/partial_rebalance'
 S02 = 'research/data_foundation/s02'
 WINDOWS = 'research/data_foundation/s02_daily/development_signal_windows.parquet'
 METHODS = ('kelly', 'markowitz')
@@ -113,8 +113,8 @@ def unresolved_outcomes(source, cfg, sessions):
     for item in outcomes.loc[unobserved].itertuples(index=False):
         reason = 'retrospective_disagreement' if item.retro_audit_disputed else item.status
         events[item.label_end_date][item.security_id, item.provider_ticker] = reason
-    terminal = pd.read_csv(source.read('research/s02_final/terminal_screen.csv'), parse_dates=['effective_date'])
-    distribution = pd.read_csv(source.read('research/s02_final/corporate_action_adjudications.csv'),
+    terminal = pd.read_csv(source.read('research/stages/s02/final/terminal_screen.csv'), parse_dates=['effective_date'])
+    distribution = pd.read_csv(source.read('research/stages/s02/final/corporate_action_adjudications.csv'),
                                parse_dates=['effective_date'])
     for item in terminal.loc[terminal.effective_date.le(cutoff)].itertuples():
         day = sessions[sessions.searchsorted(item.effective_date)]

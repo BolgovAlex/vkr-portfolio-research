@@ -21,7 +21,7 @@ from tools.s08 import risk
 from tools.stage_close.s03 import ROOT, file_info, load_json, save_json
 
 
-OUT = ROOT / 'research/s09_conditional_path_2020'
+OUT = ROOT / 'research/stages/s09/conditional_path_2020'
 PROTOCOL = OUT / 'protocol.json'
 D = joint.D
 ENGINE = joint.engine

@@ -10,8 +10,8 @@ from tools.s04_next.build import LAST_TRADE, verify_release_full
 from tools.s04_next.calendar import calendar_releases
 
 ROOT = Path(__file__).resolve().parents[2]
-OLD = ROOT / 'research/s04_next'
-OUT = ROOT / 'research/s04_calendar_addendum'
+OLD = ROOT / 'research/stages/s04/next'
+OUT = ROOT / 'research/stages/s04/calendar_addendum'
 
 
 def digest(path):
