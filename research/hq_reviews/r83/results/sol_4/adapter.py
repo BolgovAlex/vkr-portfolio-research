@@ -28,7 +28,8 @@ def _keys(request):
             if isinstance(entries, dict):
                 for issue in entries:
                     yield f"account/{field}", issue
-        queues = [(f"account/{field}", account.get(field)) for field in ("unsettled", "rights")]
+        queues = [(f"account/{field}", account.get(field))
+                  for field in ("unsettled", "rights", "paid_at_close")]
     else:
         queues = []
     prices = request.get("prices_cents")

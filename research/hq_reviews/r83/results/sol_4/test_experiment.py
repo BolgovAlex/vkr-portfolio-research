@@ -68,6 +68,15 @@ class OperationTests(unittest.TestCase):
             mutated["account"][key] = [{"security_id": extra, "origin": "2021-01-04", due: "OUTSIDE", "amount_micro": 1}]
             self.assertEqual(process(mutated)["issues"][0]["key"], f"account/{key}/0/security_id")
 
+    def test_paid_at_close_requires_exercise_code(self):
+        request = self.base(held=0, change=0)
+        row = {"security_id": ISSUE, "origin": self.signal, "planned": self.signal, "amount_micro": 1}
+        request["account"]["paid_at_close"] = [row]
+        self.assertEqual(process(request)["status"], "OK")
+        row["security_id"] = "CUSIP.ZZ0000018"
+        self.assertEqual(process(request), {"status": "STOP", "issues": [
+            {"key": "account/paid_at_close/0/security_id", "reason": "R82_SYNTHETIC_ID_REQUIRED"}]})
+
     def test_required_exit_refused_yet_next_close_possible(self):
         checks = {(row["case"], row["condition"]): row for row in dependencies(self.calendar, self.signal, self.day, "M")}
         known = checks[("known_outside_limit", "required_exit_with_position")]
