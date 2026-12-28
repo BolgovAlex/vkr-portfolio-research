@@ -6,7 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from analysis import summarize
-from probes import HIGH, LOW, OTHER, fixed_path, load_module, tick_witnesses
+from probes import HIGH, LOW, OTHER, _next_read, fixed_path, load_module, tick_witnesses
 from run import HQ, YEARS, read_calendar, run
 
 
@@ -115,6 +115,62 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(failure["status"], "STOP")
         self.assertEqual(failure["issues"][0]["reason"], "BUY_RESERVE_NOT_COVERED")
         self.assertTrue(all(row["filled"] > 0 for row in day["close"]["fills"]))
+
+    def reserve_case(self, paid_at_close, year="2019"):
+        path, requests = self.example(year)
+        execution_date = f"{year}-02-01"
+        index = next(i for i, row in enumerate(path["days"]) if row["date"] == execution_date)
+        previous = path["days"][index - 1]["day"]["account"]
+        previous["nav_micro"] += 60_028_012_000 - previous["cash_micro"]
+        previous["cash_micro"] = 60_028_012_000
+        previous["paid_at_close"] = paid_at_close
+        orders = deepcopy(requests[execution_date]["orders"])
+        buy = next(row for row in orders if row["security_id"] == OTHER)
+        buy.update(change=2010, limit_cents=1050)
+        request = requests[execution_date] | {"account": previous, "orders": orders}
+        close = self.close(request)
+        self.assertEqual(close["status"], "OK")
+        path["days"] = path["days"][:index + 1]
+        path["days"][-1].update(orders=orders, reserve_micro=21_111_331_500, close=close,
+                                day=_next_read(previous, close, execution_date))
+        return path
+
+    def test_paid_at_close_reserve_covers_exact_cash_and_rejects_one_micro_short(self):
+        for year, last_before in (("2019", "2019-01-31"), ("2021", "2021-01-29")):
+            with self.subTest(year=year):
+                paid = [{"amount_micro": 19_000_000_000}, {"amount_micro": 19_916_680_500}]
+                exact = summarize(self.reserve_case(paid, year))
+                self.assertEqual(exact["status"], "OK")
+                last = exact["days"][-1]
+                self.assertEqual(last["prior_cash_micro"], 60_028_012_000)
+                self.assertEqual(last["reserve_micro"], 21_111_331_500)
+                paid[-1]["amount_micro"] += 1
+                short = summarize(self.reserve_case(paid, year))
+                self.assertEqual(short["status"], "STOP")
+                self.assertEqual(short["last_confirmed"], last_before)
+                self.assertEqual(short["issues"][0]["reason"], "BUY_RESERVE_NOT_COVERED")
+                self.assertTrue(short["issues"][0]["key"].endswith("/reserve_micro"))
+                self.assertEqual((last["paid_at_close_micro"], last["decision_cash_micro"]), (38_916_680_500, 21_111_331_500))
+
+    def test_paid_at_close_missing_and_malformed_amounts_are_distinct(self):
+        for payments, status, reason, key in (
+            (None, "UNKNOWN", "REQUIRED_FIELD_MISSING", "/paid_at_close"),
+            ([{}], "UNKNOWN", "REQUIRED_FIELD_MISSING", "/paid_at_close/0/amount_micro"),
+            ([{"amount_micro": "UNKNOWN"}], "UNKNOWN", "REQUIRED_FIELD_MISSING", "/paid_at_close/0/amount_micro"),
+            ({"amount_micro": 1}, "STOP", "EXPECTED_LIST", "/paid_at_close"),
+            ([{"amount_micro": True}], "STOP", "INVALID_INTEGER", "/paid_at_close/0/amount_micro"),
+            ([{"amount_micro": -1}], "STOP", "INVALID_INTEGER", "/paid_at_close/0/amount_micro"),
+            ([{"amount_micro": 60_028_012_001}], "STOP", "PAID_AT_CLOSE_EXCEEDS_CASH", "/paid_at_close"),
+        ):
+            with self.subTest(payments=payments):
+                got = summarize(self.reserve_case(payments))
+                self.assertEqual(got["status"], status)
+                self.assertEqual(got["issues"][0]["reason"], reason)
+                self.assertTrue(got["issues"][0]["key"].endswith(key))
+        for payments in ([], [{"amount_micro": 0}]):
+            got = summarize(self.reserve_case(payments))
+            self.assertEqual(got["status"], "OK")
+            self.assertEqual(got["days"][-1]["decision_cash_micro"], 60_028_012_000)
 
     def test_release_and_daily_account_validate_without_refilling(self):
         path, _ = self.example()

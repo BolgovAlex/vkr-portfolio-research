@@ -161,10 +161,24 @@ def _totals(rows):
     return result
 
 
+def _paid_on_close(account, key):
+    if "paid_at_close" not in account:
+        return 0
+    rows = _field(account, "paid_at_close", key)
+    paid_key = f"{key}/paid_at_close"
+    _expect(isinstance(rows, list), paid_key, "EXPECTED_LIST")
+    total = 0
+    for index, row in enumerate(rows):
+        item_key = f"{paid_key}/{index}"
+        total += _int(_field(row, "amount_micro", item_key), f"{item_key}/amount_micro", 0)
+    return total
+
+
 def _step(day, key, scope, model, position, previous, signal):
     date = scope["trading"][position]
     previous_date = scope["trading"][position - 1]
-    stock, _, cash = _account(previous, model, previous_date, f"{key}/incoming_account")
+    incoming_key = f"{key}/incoming_account"
+    stock, _, cash = _account(previous, model, previous_date, incoming_key)
     orders, fills, prices = _prepare_day(day, key, stock, date, signal)
     _expect(not orders or signal == previous_date, f"{key}/orders", "ORDERS_OUTSIDE_FIRST_SESSION")
     release = _calendar.sale_timeline(scope, date)["release"] if orders else None
@@ -177,7 +191,13 @@ def _step(day, key, scope, model, position, previous, signal):
     totals = _totals(rows)
     orders_at_limit = sum((row["limit_cents"] * row["order_change"]) * (_CENT + _FEE) for row in rows if row["side"] == "buy")
     reserve = _int(_field(day, "reserve_micro", key), f"{key}/reserve_micro", 0)
-    _expect(orders_at_limit <= reserve <= cash and (orders or reserve == 0), f"{key}/reserve_micro", "BUY_RESERVE_NOT_COVERED")
+    paid_at_close_micro = decision_cash_micro = None
+    if previous_date == signal:
+        paid_at_close_micro = _paid_on_close(previous, incoming_key)
+        decision_cash_micro = cash - paid_at_close_micro
+        _expect(decision_cash_micro >= 0, f"{incoming_key}/paid_at_close", "PAID_AT_CLOSE_EXCEEDS_CASH")
+    covered = reserve == 0 if decision_cash_micro is None else orders_at_limit <= reserve <= decision_cash_micro
+    _expect(covered and (orders or reserve == 0), f"{key}/reserve_micro", "BUY_RESERVE_NOT_COVERED")
     paid_for_buys = totals["buy"]["gross_micro"] + totals["buy"]["fee_micro"]
     confirmation = _field(day, "day", key)
     confirmation_key = f"{key}/day"
@@ -193,6 +213,7 @@ def _step(day, key, scope, model, position, previous, signal):
     _expect(stock_after == dict(expected_stock), confirmation_key, "DAY_STOCK_MISMATCH")
     _expect(marks_after == {code: prices[code] for code in stock_after}, confirmation_key, "DAY_MARK_MISMATCH")
     return rows, {**context, "sides": totals, "fee_micro": day_fees, "prior_cash_micro": cash,
+                  "paid_at_close_micro": paid_at_close_micro, "decision_cash_micro": decision_cash_micro,
                   "reserve_micro": reserve, "buys_at_limit_micro": orders_at_limit, "baseline_buy_outlay_micro": paid_for_buys}, account
 
 
