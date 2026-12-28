@@ -74,6 +74,17 @@ def lots(year, model, date, snapshot, portfolio, nav, answer, table):
     return {s: targets[s]["shares"] - portfolio.get(s, 0) for s in keys}
 
 
+def funded(delta, cash, posted):
+    """Резерв со счета на сигнале, до начисления выплаты на закрытии"""
+    check(0 <= posted <= cash, "paid_at_close")
+    free = cash - posted
+    raw = sum(v for v in delta.values() if v > 0) * 1050 * 10003
+    sent = {s: (v * free // raw if v > 0 and raw > free else v) for s, v in delta.items()}
+    reserve = sum(v for v in sent.values() if v > 0) * 1050 * 10003
+    check(reserve <= free, "reserve")
+    return sent, reserve
+
+
 def check_book(case, grid, path, book, claims, trades, tables):
     model, year = path["model"], case["year"]
     sessions = [r["date"] for r in grid if r["trading"] == "1"]
@@ -98,6 +109,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
     check(len(path["days"]) == len(sessions) - 1 == 252, "calendar")
     stock, due, rights = {}, [], []
     cash = nav = peak = START
+    posted = 0
     accrued = paid = fees = gross = error = slippage = order_count = count = 0
     worst = Q(0)
     earn_bp = cost_bp = Decimal(0)
@@ -116,10 +128,8 @@ def check_book(case, grid, path, book, claims, trades, tables):
             count += 1
             check(signal == sessions[n - 1] and set(month["marks_cents"].values()) == {1000}, *key)
             delta = lots(year, model, signal, month, stock, nav, row["decision"], tables["lots"])
-        raw = sum(v for v in delta.values() if v > 0) * 1050 * 10003
-        sent = {s: (v * cash // raw if v > 0 and raw > cash else v) for s, v in delta.items()}
-        reserve = sum(v for v in sent.values() if v > 0) * 1050 * 10003
-        check(reserve <= cash and reserve == row["reserve_micro"], *key, "reserve")
+        sent, reserve = funded(delta, cash, posted)
+        check(reserve == row["reserve_micro"], *key, "reserve")
         orders = {r["security_id"]: r for r in row["orders"]}
         fills = {r["security_id"]: r for r in row["close"]["fills"]}
         check(
@@ -220,6 +230,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
                 r.update(submitted=sent[s], filled=fills[s]["filled"] if s in fills else 0)
         order_count += len(orders)
         cash += p_day
+        posted = p_day
         accrued += e_day
         paid += p_day
         gross += nominal
@@ -227,6 +238,17 @@ def check_book(case, grid, path, book, claims, trades, tables):
         nav = cash + P * sum(stock.values()) + amounts(rights) + amounts(due)
         check(cash >= 0 and nav == old_nav + e_day - cost and cost == row["day"]["fees_micro"], *key)
         out = row["day"]["account"]
+        decision = row["day"]["decision_account"]
+        if day in case["signals"]:
+            check(
+                decision["cash_micro"] == cash - posted
+                and decision["nav_micro"] == nav
+                and indexed(decision["rights"]) == indexed(rights + today),
+                *key,
+                "decision_account",
+            )
+        else:
+            check(decision is None, *key, "unexpected decision_account")
         check(
             out["date"] == day
             and out["model"] == model

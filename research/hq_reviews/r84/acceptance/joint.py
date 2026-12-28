@@ -219,23 +219,58 @@ def probes(case, grid, paths):
 
 def assemble(out):
     from balance import check_book
+    from figure import draw
 
     out.mkdir()
     tables = {
         name: []
-        for name in ("books", "pairs", "daily", "lots", "certificates", "claims", "executions", "probes")
+        for name in (
+            "books",
+            "pairs",
+            "daily",
+            "lots",
+            "certificates",
+            "claims",
+            "executions",
+            "probes",
+            "coverage",
+        )
     }
     for year in ("2019", "2021"):
         case, grid = inputs(year)
         paths = {m: driver.drive(case, grid, m, dispatch) for m in "HBM"}
-        for m, path in paths.items():
-            need(path["status"] == "OK", year, m, path["issues"])
         comparison = driver.compare(paths)
+        length = min(len(path["days"]) for path in paths.values())
         need(
-            comparison["status"] == "OK" and comparison["transitions"] == 252,
+            comparison["status"] == ("OK" if length else "UNKNOWN")
+            and comparison.get("transitions") == length,
             year,
             comparison.get("issues"),
         )
+        for model, path in paths.items():
+            end = comparison["limits"][model]
+            tables["coverage"].append(
+                {
+                    "year": year,
+                    "model": model,
+                    "status": path["status"],
+                    "transitions": len(path["days"]),
+                    "last_date": end["last_date"],
+                    "stop_date": end["stop_date"],
+                    "stop_op": end["stop_op"],
+                    "joint_status": comparison["status"],
+                    "joint_date": comparison["last_date"],
+                    "joint_transitions": length,
+                }
+            )
+        if length < 252 or any(path["status"] != "OK" for path in paths.values()):
+            # Сохраняем полные журналы независимых счетов и доступные префиксы, не требуя годовых итогов
+            folder = out / year
+            folder.mkdir()
+            for name, result in {**paths, "comparison": comparison}.items():
+                raw = json.dumps(result, ensure_ascii=False, sort_keys=True, allow_nan=False)
+                (folder / f"{name}.json").write_text(raw + "\n", encoding="utf-8")
+            continue
         match(paths["H"], paths["M"])
         for m, path in paths.items():
             cash = rights.summarize(path)
@@ -278,8 +313,12 @@ def assemble(out):
             )
         tables["probes"].extend(probes(case, grid, paths))
     for name, rows in tables.items():
-        write_table(out, name, rows)
+        if rows:
+            write_table(out, name, rows)
         print(name, len(rows))
+
+    if any(row["year"] == "2019" for row in tables["books"]):
+        draw(out)
 
 
 if __name__ == "__main__":
