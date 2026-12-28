@@ -57,8 +57,12 @@ def probes(root, case, calendar, dates, windows, paths):
     first_open = dates[1]
     first_exit_open = windows[second_signal][0]
     outgoing = case["signals"][first_signal]["active"][0]
+    missing_last = {when: row for when, row in case["sessions"].items() if when != dates[-1]}
     cases = (
         ("physical_prefix", first_session_cut(case, dates), None),
+        ("initial_only", dict(case, through=dates[0], sessions={}, signals={}), None),
+        ("bounded_full_input", dict(case, through=first_open), None),
+        ("missing_last_session", dict(case, sessions=missing_last), None),
         ("missing_first_price", remove_needed_price(case, first_open, outgoing), None),
         ("missing_exit_price", remove_needed_price(case, first_exit_open, outgoing), None),
         ("failed_required_exit", case, outgoing),
@@ -69,9 +73,11 @@ def probes(root, case, calendar, dates, windows, paths):
         matched = compare(dict(paths, H=path))
         last = path["days"][-1]["day"]["account"] if path["days"] else path["initial"]
         failed = sorted({code for row in path["days"] for code in row["day"]["failed_exits"]})
-        yield dict(year=case["year"], case=name, model="H", path_status=path["status"],
+        last_op, last_call_date = callback.trace[-1][:2] if callback.trace else (None, None)
+        yield dict(year=case["year"], case=name, model="H", through=trial.get("through"),
+                   path_status=path["status"],
                    accepted=len(path["days"]), last_date=last["date"], last_nav_micro=last["nav_micro"],
-                   last_call_op=callback.trace[-1][0], last_call_date=callback.trace[-1][1],
+                   last_call_op=last_op, last_call_date=last_call_date,
                    stop_op=path.get("stop_op"), stop_date=path.get("stop_date"), issues=path["issues"],
                    required_exit_failed=failed, outgoing_held=last["stock"].get(outgoing, 0),
                    B_accepted=len(paths["B"]["days"]), M_accepted=len(paths["M"]["days"]),

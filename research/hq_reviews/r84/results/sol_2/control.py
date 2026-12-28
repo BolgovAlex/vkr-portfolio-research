@@ -121,7 +121,7 @@ class Control:
 def first_session_cut(case, trading):
     first = trading[1]
     signal = trading[0]
-    return dict(case, sessions={first: case["sessions"][first]},
+    return dict(case, through=first, sessions={first: case["sessions"][first]},
                 signals={signal: case["signals"][signal]})
 
 
