@@ -189,8 +189,11 @@ def probes(case, grid, paths):
             m,
             "missing",
         )
+    # В журнале B должно измениться ровно исходное наблюдение, но ни одна проводка
+    expected_b = deepcopy(paths["B"]["days"][:3])
+    del expected_b[1]["observation"]["prices_cents"][name]
     need(
-        partial["B"]["days"] == paths["B"]["days"][:3] and partial["B"]["status"] == "OK",
+        partial["B"]["days"] == expected_b and partial["B"]["status"] == "OK",
         year,
         "independent",
     )
