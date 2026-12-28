@@ -8,6 +8,7 @@
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
+| Показать влияние прав и комиссий | [Учебный пример со сквозным расчетом](../research/hq_reviews/r84/acceptance/CHAPTER.md) |
 | Описать границу сравнения | [Общая дата и пропуски в R83](../research/hq_reviews/r83/acceptance/CHAPTER.md) |
 | Подготовить ответы | [Вопросы по результатам США](../research/hq_reviews/us_chapter/DEFENSE.md) |
 | Сверить сроки и состав сдачи | [Календарь](../ROADMAP.md#календарь-выпуска) и [приемка текста](ACCEPTANCE.md) |
