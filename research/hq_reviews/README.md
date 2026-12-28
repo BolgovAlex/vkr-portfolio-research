@@ -13,6 +13,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R83](r83/HQ_REVIEW_R83.md) | Как пропуск наблюдения влияет на сравнение трех портфелей | [Раздел главы](r83/acceptance/CHAPTER.md), [датированные входы](r83/acceptance/inputs/slices.csv), [общий горизонт](r83/acceptance/inputs/horizon.csv), [приемка](r83/acceptance/review/RESULT.md) |
 | [R82](r82/HQ_REVIEW_R82.md) | Когда деньги можно использовать в следующем решении | [Раздел главы](r83/CHAPTER.md), [125 событий](r83/inputs/events.csv), [504 сессии](r83/inputs/dates.csv), [приемка](r83/review/RESULT.md) |
 | [R81](r81/HQ_REVIEW_R81.md) | Что меняется при переносе годовых программ на соседние годы | [Раздел главы](r82/CHAPTER.md), [36 сигналов](r82/inputs/signals.csv), [календарь](r82/inputs/access.csv), [приемка](r82/review/RESULT.md) |
 | [R80](r80/HQ_REVIEW_R80.md) | Устойчивость сравнения прогнозов B и H по выпускам и корзине к пропускам на трех стартах | [Раздел главы](r81/CHAPTER.md), [границы](r81/inputs/comparison.csv), [покрытие](r81/inputs/coverage.csv), [приемка](r81/review/RESULT.md) |
