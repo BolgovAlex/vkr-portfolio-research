@@ -90,7 +90,7 @@ class DriverTest(unittest.TestCase):
                 initial, boundary = list(windows)[:2]
                 second = windows[boundary][0]
                 log, requests = [], {}
-                case = dict(source, prefix=True, available_through=second,
+                case = dict(source, through=second,
                             sessions=ReadTape(source["sessions"], log, "session", second),
                             signals=ReadTape(source["signals"], log, "signal", boundary))
                 control = Control(ROOT, rows)
@@ -132,7 +132,7 @@ class DriverTest(unittest.TestCase):
                 following = windows[signal][0]
                 old = source["sessions"][signal]
                 changed = dict(old, events=[dict(event, scheduled=signal) for event in old["events"]])
-                case = dict(source, prefix=True, available_through=following,
+                case = dict(source, through=following,
                             sessions=source["sessions"] | {signal: changed})
                 received = {}
                 control = Control(ROOT, rows)
@@ -283,7 +283,7 @@ class DriverTest(unittest.TestCase):
             with self.subTest(year=year):
                 second = list(windows)[1]
                 stop = windows[second][0]
-                case = dict(source, prefix=True, available_through=stop)
+                case = dict(source, through=stop)
                 path = drive(case, rows, "H", Control(ROOT, rows))
                 result = compare(dict(self.baselines[year], H=path))
                 self.assertEqual(result["last_date"], stop)
@@ -308,6 +308,88 @@ class DriverTest(unittest.TestCase):
                 paths["B"] = dict(long, days=[long["days"][0], bad, *long["days"][2:]])
                 self.assertEqual(compare(paths), expected)
                 self.assertEqual((expected["last_date"], expected["transitions"]), (dates[1], 1))
+
+    def test_explicit_through_limits_full_input(self):
+        for year, (source, rows, dates, _) in self.inputs.items():
+            with self.subTest(year=year):
+                reads = []
+                case = dict(source, through=dates[1],
+                            sessions=ReadTape(source["sessions"], reads, "session", dates[1]),
+                            signals=ReadTape(source["signals"], reads, "signal", dates[0]))
+                callback = Control(ROOT, rows)
+                result = drive(case, rows, "H", callback)
+                self.assertEqual((result["status"], result["prefix"], result["available_through"]),
+                                 ("OK", True, dates[1]))
+                self.assertEqual(result["days"], self.baselines[year]["H"]["days"][:1])
+                self.assertEqual(reads, [("signal", dates[0]), ("session", dates[1])])
+                self.assertEqual(callback.trace[-1], ("day", dates[1], dates[0]))
+
+    def test_initial_boundary_does_not_read_signals_or_sessions(self):
+        for year, (source, rows, dates, _) in self.inputs.items():
+            reads = []
+            inputs = (
+                dict(source, through=dates[0], sessions={}, signals={}),
+                dict(source, through=dates[0],
+                     sessions=ReadTape(source["sessions"], reads, "session", dates[0]),
+                     signals=ReadTape(source["signals"], reads, "signal", dates[0])),
+            )
+            for case in inputs:
+                with self.subTest(year=year, sessions=len(case["sessions"])):
+                    callback = Control(ROOT, rows)
+                    result = drive(case, rows, "H", callback)
+                    self.assertEqual((result["status"], result["prefix"], result["available_through"]),
+                                     ("OK", True, dates[0]))
+                    self.assertEqual(result["initial"], self.baselines[year]["H"]["initial"])
+                    self.assertEqual(result["days"], [])
+                    self.assertEqual(callback.trace, [])
+                    self.assertEqual(reads, [])
+                    matched = compare(dict(self.baselines[year], H=result))
+                    self.assertEqual((matched["status"], matched["last_date"], matched["transitions"]),
+                                     ("UNKNOWN", dates[0], 0))
+
+    def test_missing_last_session_or_tail_requires_stopping(self):
+        for year, (source, rows, dates, windows) in self.inputs.items():
+            openings = list(windows.values())
+            first = (1, dates[1])
+            month = (dates.index(openings[1][0]) - 1, openings[0][1])
+            last = (251, dates[-2])
+            for count, last_date in (first, month, last):
+                with self.subTest(year=year, last_date=last_date):
+                    sessions = {when: row for when, row in source["sessions"].items() if when <= last_date}
+                    signals = {signal: row for signal, row in source["signals"].items()
+                               if row["next_session"] <= last_date}
+                    trial = dict(source, sessions=sessions, signals=signals)
+                    callback = Control(ROOT, rows)
+                    result = drive(trial, rows, "H", callback)
+                    missing_date = dates[count + 1]
+                    self.assertEqual((result["status"], result["stop_op"], result["stop_date"]),
+                                     ("UNKNOWN", "observation", missing_date))
+                    self.assertEqual(result["issues"][0]["key"], f"sessions/{missing_date}")
+                    self.assertNotIn("prefix", result)
+                    self.assertEqual(result["days"], self.baselines[year]["H"]["days"][:count])
+                    self.assertEqual(callback.trace[-1][:2], ("day", last_date))
+                    if count == 251:
+                        matched = compare(dict(self.baselines[year], H=result))
+                        self.assertEqual((matched["status"], matched["last_date"], matched["transitions"]),
+                                         ("OK", last_date, count))
+
+    def test_conflicting_boundary_is_rejected_before_callbacks(self):
+        for year, (source, rows, dates, _) in self.inputs.items():
+            for boundary, key in (
+                ({"through": None}, "through"),
+                ({"through": "2099-01-01"}, "through"),
+                ({"through": dates[1], "prefix": False}, "prefix"),
+                ({"through": dates[1], "available_through": dates[2]}, "available_through"),
+                ({"prefix": True}, "through"),
+                ({"available_through": dates[1]}, "through"),
+            ):
+                with self.subTest(year=year, boundary=boundary):
+                    callback = Control(ROOT, rows)
+                    result = drive(dict(source, **boundary), rows, "H", callback)
+                    self.assertEqual(result["status"], "STOP")
+                    self.assertEqual(result["issues"][0]["key"], key)
+                    self.assertEqual(result["days"], [])
+                    self.assertEqual(callback.trace, [])
 
     def test_common_gap_not_accepted(self):
         paths = {model: dict(path, days=path["days"][:1] + path["days"][2:])

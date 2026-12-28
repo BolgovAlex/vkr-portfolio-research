@@ -80,23 +80,19 @@ def calendar_grid(calendar, year):
     return trading, windows
 
 
-def available_through(case, sessions, signals, trading, windows):
-    """Распознать физический срез только по ключам"""
-    dates = set(sessions)
-    require(dates <= set(trading[1:]), "sessions", "Дата сессии вне сетки")
-    require(set(signals) <= windows.keys(), "signals", "Сигнал вне сетки")
-    prefix = case.get("prefix", False)
-    require(type(prefix) is bool, "prefix", "Ожидается логический признак")
-    if prefix:
-        limit = case.get("available_through", max(dates, default=trading[0]))
-        require(limit in trading, "available_through", "Граница вне торговых дат")
-        return limit
-    length = len(dates)
-    if length < 252 and dates == set(trading[1:length + 1]):
-        expected = {signal for signal, (start, _) in windows.items() if start in dates}
-        if set(signals) <= expected:
-            return trading[length]
-    return trading[-1]
+def available_through(case, trading):
+    """Взять заданную границу или последнюю торговую дату года"""
+    require(type(case.get("prefix", False)) is bool, "prefix", "Ожидается логический признак")
+    if "through" not in case:
+        require(not case.get("prefix") and "available_through" not in case,
+                "through", "Для учебного префикса нужна явная граница through")
+        return trading[-1]
+    limit = case["through"]
+    require(isinstance(limit, str) and limit in trading, "through", "Граница вне торговых дат")
+    require(case.get("prefix", True), "prefix", "Признак префикса противоречит through")
+    require(case.get("available_through", limit) == limit,
+            "available_through", "Граница расходится с through")
+    return limit
 
 
 def reply(call, request):
@@ -157,21 +153,29 @@ def drive(case, calendar, model, call):
         signals = field(case, "signals", "case")
         require(isinstance(sessions, dict) and isinstance(signals, dict),
                 "case", "Срезы и сигналы должны быть отображениями по дате")
-        limit = available_through(case, sessions, signals, trading, windows)
-        if case.get("prefix") is True or limit != trading[-1]:
+        limit = available_through(case, trading)
+        if "through" in case:
             path.update(prefix=True, available_through=limit)
+        else:
+            require(set(sessions) <= set(trading[1:]), "sessions", "Дата сессии вне сетки")
+            require(set(signals) <= windows.keys(), "signals", "Сигнал вне сетки")
 
         by_open = {first: signal for signal, (first, _) in windows.items()}
         signal = start
         for when in trading[1:]:
             if when > limit:
                 break
-            decision, orders, reserve = None, [], 0
-            if when in by_open:
-                signal = by_open[when]
-                stop_date, stop_op = signal, "decide"
-                require(not failed_exits, "failed_exits", "Не исполнен обязательный выход: "
+            opening_signal = by_open.get(when)
+            if opening_signal is not None and failed_exits:
+                stop_date, stop_op = opening_signal, "decide"
+                require(False, "failed_exits", "Не исполнен обязательный выход: "
                         + ", ".join(sorted(failed_exits)))
+            stop_date, stop_op = when, "observation"
+            require(when in sessions, f"sessions/{when}", "Нет сессии в ожидаемом окне", "UNKNOWN")
+            decision, orders, reserve = None, [], 0
+            if opening_signal is not None:
+                signal = opening_signal
+                stop_date, stop_op = signal, "decide"
                 signal_account = account
                 if path["days"]:
                     signal_account = field(path["days"][-1]["day"], "decision_account", "day")
