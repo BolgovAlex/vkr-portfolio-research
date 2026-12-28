@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent.parent/'s02_2026_public_window'/'audit.json.gz'
+SOURCE = HERE.parent.parent/'stages/s02/public_window_2026'/'audit.json.gz'
 SOURCE_SHA = '15428c03bd7dede2340cc8fb3bed4ad6257f4aab5960a351945fd5d275bfd463'
 EXPECTED_FOUR = {'AAPL':'037833100', 'MSFT':'594918104', 'NVDA':'67066G104', 'AMZN':'023135106'}
 FIELDS = ('security_id', 'cusip', 'ticker', 'ticker_known_at_utc', 'ticker_evidence_accession')

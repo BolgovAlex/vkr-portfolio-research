@@ -14,7 +14,7 @@ from pypdf import PdfReader
 
 
 HERE = Path(__file__).resolve().parent
-CALENDAR = HERE.parent.parent / 's04_next/trade_dates.csv'
+CALENDAR = HERE.parent.parent / 'next/trade_dates.csv'
 PDF_SHA256 = '48be8c98858c839a007e9b337eb6844a2e71fa35eeb9308d5bf53d912bd4600a'
 CALENDAR_SHA256 = 'a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a'
 SOURCE = 'https://www.gese.org/wp-content/uploads/board-meetings/20150320/FYI-Insight%20Portfolio%20Review.pdf'

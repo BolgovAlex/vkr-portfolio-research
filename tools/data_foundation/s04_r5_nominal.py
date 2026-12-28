@@ -55,7 +55,7 @@ def add(candidates, day, symbol, close, volume, grade, url):
 def load_cta(candidates):
     anchors = []
     sessions = set(calendar())
-    for name in ('s04_evidence_r4/spinoff_marks', 's04_evidence_r3/market'):
+    for name in ('stages/s04/evidence_r4/spinoff_marks', 'stages/s04/evidence_r3/market'):
         folder = ROOT / 'research' / name
         manifest = folder / 'receipts.json'
         anchors.append(manifest)

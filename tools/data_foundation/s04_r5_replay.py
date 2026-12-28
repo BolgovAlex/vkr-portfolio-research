@@ -25,7 +25,7 @@ MARKS = OUT / 'nominal_quotes.csv'
 CHILD_ACTIONS = OUT / 'child_actions.csv'
 RESULT = OUT / 'replay.json'
 DAILY = OUT / 'paired_daily.csv'
-THREE_BPS = OUT.parent / 's04_long_3bp/result.json'
+THREE_BPS = OUT.parent / 'long_3bp/result.json'
 TOLERANCE = D('1e-22')
 
 

@@ -14,7 +14,7 @@ from scanner import read_events
 from verify_universe import verify as verify_universe
 
 HERE=Path(__file__).resolve().parent
-SOURCE=HERE.parent.parent/'s02_2026_public_window'/'audit.json.gz'
+SOURCE=HERE.parent.parent/'stages/s02/public_window_2026'/'audit.json.gz'
 WMT=HERE.parent.parent/'completion'/'s01_wmt_nasdaq_cross'/'extract.c'
 WMT_SHA='adee25c9e68ae6264fb8e9eb1e17bdce066bdf42ff2491776b666de229fb1032'
 EXTRACT_SHA='c905804527d4478fe2e89178ea57a890bbfb93e924f0e92968b51ae26bc20b8e'

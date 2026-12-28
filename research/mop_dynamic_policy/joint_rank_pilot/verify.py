@@ -20,7 +20,7 @@ from tools.s07.allocation import solve_allocation
 
 
 HERE = Path(__file__).resolve().parent
-WEIGHTS = HERE.parents[1] / 's09_conditional_path_2020/weights.csv'
+WEIGHTS = HERE.parents[1] / 'stages/s09/conditional_path_2020/weights.csv'
 SIGNAL = date(2020, 6, 30)
 
 

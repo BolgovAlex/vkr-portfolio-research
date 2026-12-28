@@ -14,7 +14,7 @@ import pdfplumber
 
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_CALENDAR = HERE.parent.parent / 's04_next/trade_dates.csv'
+DEFAULT_CALENDAR = HERE.parent.parent / 'next/trade_dates.csv'
 PDF_SHA256 = '98a3a95992e3aac81ddb6f197bb45e0457c7132ffea5eb0737ad526a34248233'
 CALENDAR_SHA256 = 'a0eb6a4a46232248f6f8de2b0b38444ba2f48855eac643f4fd013238b40ec62a'
 SOURCE = ('https://www.resourcecenters.com/Pension%20Funds/Select%20Your%20Fund/'

@@ -12,7 +12,7 @@ from tools.s04_final import terminal
 from tools.stage_close.s03 import file_info, load_json, save_json
 
 
-OUT = replay.OUT.parent / 's04_terminal_replay'
+OUT = replay.OUT.parent / 'terminal_replay'
 PROTOCOL = OUT / 'protocol.json'
 RESULT = OUT / 'result.json'
 DAILY = OUT / 'daily.csv'

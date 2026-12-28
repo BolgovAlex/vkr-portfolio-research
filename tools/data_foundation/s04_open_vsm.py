@@ -14,7 +14,7 @@ from tools.data_foundation import s04_r5_quotes as cta, s04_r5_replay as replay
 from tools.stage_close.s03 import file_info, load_json, save_json
 
 
-OUT = replay.OUT.parent / 's04_open_vsm'
+OUT = replay.OUT.parent / 'open_vsm'
 RECEIPTS = OUT / 'cta_receipts.jsonl.gz'
 DIVIDENDS = OUT / 'dividends.csv'
 FALLBACK = OUT / 'corroborated_closes.csv'

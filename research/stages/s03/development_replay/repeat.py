@@ -17,7 +17,7 @@ RELEASES = ("s03_fundamental_expansion", "s03_fundamental_expansion_early")
 
 
 def check_release(release, identity):
-    root = s03.ROOT / "research" / release
+    root = FOLDER.parent / release.removeprefix("s03_")
     inputs = [
         root / name
         for name in (

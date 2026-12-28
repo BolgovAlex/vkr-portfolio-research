@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parent
-CALENDAR = ROOT.parents[1] / "s04_next" / "daily_calendar.csv"
+CALENDAR = ROOT.parents[1] / "next" / "daily_calendar.csv"
 FIELDS = ("open", "high", "low", "close", "volume")
 CALENDARS = {
     "s04": "candidate_standard_equity_settlement_day",

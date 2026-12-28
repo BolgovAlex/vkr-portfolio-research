@@ -12,7 +12,7 @@ from pypdf import PdfReader
 
 
 HERE = Path(__file__).resolve().parent
-CALENDAR = HERE.parent.parent / 's04_next/trade_dates.csv'
+CALENDAR = HERE.parent.parent / 'next/trade_dates.csv'
 CANDIDATE_DAYS = ('2012-10-08', '2012-11-12', '2013-10-14', '2014-11-11')
 ARCHIVE = 'https://990s.foundationcenter.org/990pf_pdf_archive/'
 SOURCES = {
