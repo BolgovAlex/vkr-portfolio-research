@@ -93,7 +93,7 @@ def write_section(output, reports, orders):
 | Покупки | {currency_parts('buy')} |
 | Продажи | {currency_parts('sell')} |
 
-Совокупная потеря {money(stress['total_loss_micro'], 5)} USD составляет {number(stress['total_loss_bp_of_initial_nav'], 6)} б.п. от начального NAV 100 000 USD. Номинал и комиссия при исходных исполнениях составили {money(replay['gross_micro'], 2)} и {money(replay['fees_micro'], 2)} USD. При сохранении цены покупки в лимите оплата фиксированного количества вместе с комиссией укладывается в исходный резерв. Дальнейшая касса зависит от сроков поступления денег и собственного состояния следующего периода. В расчете фиксированы исходные количества и оценка остатков
+Совокупная потеря {money(stress['total_loss_micro'], 5)} USD составляет {number(stress['total_loss_bp_of_initial_nav'], 6)} б.п. от начального NAV 100 000 USD. Номинал и комиссия при исходных исполнениях составили {money(replay['gross_micro'], 2)} и {money(replay['fees_micro'], 2)} USD. При сохранении цены покупки в лимите оплата фиксированного количества вместе с комиссией укладывается в исходный резерв. Покрытие резерва проверяется по кассе сигнала за вычетом выплат на том же закрытии. Дальнейшая касса зависит от сроков поступления денег и собственного состояния следующего периода. В расчете фиксированы исходные количества и оценка остатков
 
 Проверка проведена на двух учебных префиксах 2019 и 2021 с фиксированными заявками. Пробел по цене обязательной продажи оставляет последнее подтвержденное закрытие 31.01.2019 или 29.01.2021. Противоречащая остатку заявка дает `STOP` на тех же границах. Фактическое проскальзывание, глубина стакана и доходность политик остаются `UNKNOWN`. Рыночный допуск `NOT_GRANTED`
 """
@@ -130,6 +130,7 @@ def run(root, output):
                 for row in stress["buy_reserve_by_date"]:
                     day = next(item for item in analysis["days"] if item["date"] == row["date"])
                     cash.append({"year": year, "case": variant, **row, "prior_cash_micro": day["prior_cash_micro"],
+                                 "paid_at_close_micro": day["paid_at_close_micro"], "decision_cash_micro": day["decision_cash_micro"],
                                  "buys_at_limit_micro": day["buys_at_limit_micro"], "baseline_buy_outlay_micro": day["baseline_buy_outlay_micro"]})
             if variant in ("constant_close", "reversed_limits"):
                 witnesses.extend({"case": variant, **row} for row in tick_witnesses(analysis, requests, process))
