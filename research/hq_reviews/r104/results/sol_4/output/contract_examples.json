@@ -1,0 +1,232 @@
+[
+  {
+    "case": "LIMIT_TOUCH",
+    "old": [
+      0,
+      2
+    ],
+    "target": [
+      1,
+      0
+    ],
+    "cash": 10013003,
+    "marks": [
+      1000,
+      2000
+    ],
+    "package": {
+      "submitted": [
+        1,
+        -2
+      ],
+      "limits": [
+        1001,
+        1998
+      ],
+      "reserve": 10013003
+    },
+    "prices": [
+      1001,
+      1998
+    ],
+    "status": "OK",
+    "result": {
+      "filled": [
+        1,
+        -2
+      ],
+      "paid": 10013003,
+      "sale": 39948012,
+      "fee": 14991
+    }
+  },
+  {
+    "case": "NO_REASSIGNMENT",
+    "old": [
+      0,
+      0
+    ],
+    "target": [
+      1,
+      1
+    ],
+    "cash": 30039008,
+    "marks": [
+      1000,
+      2000
+    ],
+    "package": {
+      "submitted": [
+        1,
+        0
+      ],
+      "limits": [
+        1001,
+        0
+      ],
+      "reserve": 10013003
+    },
+    "prices": [
+      1002,
+      2000
+    ],
+    "status": "OK",
+    "result": {
+      "filled": [
+        0,
+        0
+      ],
+      "paid": 0,
+      "sale": 0,
+      "fee": 0
+    }
+  },
+  {
+    "case": "NO_ORDER_WITHOUT_PRICE",
+    "old": [
+      0,
+      0
+    ],
+    "target": [
+      1,
+      0
+    ],
+    "cash": 10013003,
+    "marks": [
+      1000,
+      2000
+    ],
+    "package": {
+      "submitted": [
+        1,
+        0
+      ],
+      "limits": [
+        1001,
+        0
+      ],
+      "reserve": 10013003
+    },
+    "prices": [
+      1001,
+      null
+    ],
+    "status": "OK",
+    "result": {
+      "filled": [
+        1,
+        0
+      ],
+      "paid": 10013003,
+      "sale": 0,
+      "fee": 3003
+    }
+  },
+  {
+    "case": "MISSING_PRICE_OF_SUBMITTED_ORDER",
+    "old": [
+      0,
+      0
+    ],
+    "target": [
+      1,
+      0
+    ],
+    "cash": 10013003,
+    "marks": [
+      1000,
+      2000
+    ],
+    "package": {
+      "submitted": [
+        1,
+        0
+      ],
+      "limits": [
+        1001,
+        0
+      ],
+      "reserve": 10013003
+    },
+    "prices": [
+      null,
+      2000
+    ],
+    "status": "UNKNOWN",
+    "error": "UNKNOWN prices[A]"
+  },
+  {
+    "case": "INVALID_PRICE",
+    "old": [
+      0,
+      0
+    ],
+    "target": [
+      1,
+      0
+    ],
+    "cash": 10013003,
+    "marks": [
+      1000,
+      2000
+    ],
+    "package": {
+      "submitted": [
+        1,
+        0
+      ],
+      "limits": [
+        1001,
+        0
+      ],
+      "reserve": 10013003
+    },
+    "prices": [
+      0,
+      2000
+    ],
+    "status": "STOP",
+    "error": "STOP prices[A] за пределами допустимых целых значений"
+  },
+  {
+    "case": "SALE_NOT_YET_SPENDABLE",
+    "old": [
+      0,
+      1
+    ],
+    "target": [
+      1,
+      0
+    ],
+    "cash": 0,
+    "marks": [
+      1000,
+      2000
+    ],
+    "package": {
+      "submitted": [
+        0,
+        -1
+      ],
+      "limits": [
+        0,
+        1998
+      ],
+      "reserve": 0
+    },
+    "prices": [
+      null,
+      2000
+    ],
+    "status": "OK",
+    "result": {
+      "filled": [
+        0,
+        -1
+      ],
+      "paid": 0,
+      "sale": 19994000,
+      "fee": 6000
+    }
+  }
+]

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+  <title>Заявка и оценка учебного счета</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #132d37;
+      --quiet: #435b64;
+      --canvas: #edf2f2;
+      --surface: #ffffff;
+      --line: #cddadb;
+      --accent: #00645b;
+      --accent-pale: #dcefe9;
+      --warn: #7c4808;
+      --warn-pale: #fff0cf;
+      --refuse: #8c3730;
+      --refuse-pale: #f9e6e2;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 15px; line-height: 1.45; }
+    .wrap { max-width: 1170px; margin: auto; padding: 0 30px; }
+    header { background: #122f39; color: white; border-bottom: 4px solid #45a595; }
+    header .wrap { padding-block: 34px 26px; }
+    h1 { font-size: clamp(29px, 4vw, 46px); line-height: 1.08; letter-spacing: -.04em; margin: 0 0 12px; }
+    header p { color: #dcebea; margin: 0; max-width: 62ch; }
+    main.wrap { padding-block: 22px 40px; }
+    .controls { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; }
+    label { font-weight: 650; }
+    select { min-width: 0; width: min(390px, 100%); background: #f0f5f5; color: var(--ink); font: inherit; padding: 9px 10px; border: 1px solid #93acae; border-radius: 6px; }
+    :focus-visible { outline: 3px solid #158879; outline-offset: 3px; }
+    .period { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 12px; }
+    .period p { margin: 0; }
+    .period span { margin-left: 9px; color: var(--quiet); font-size: 13px; }
+    .badge { padding: 5px 10px; border-radius: 6px; background: var(--accent-pale); color: var(--accent); font-weight: 700; align-self: flex-start; }
+    .badge.unknown { background: var(--warn-pale); color: var(--warn); }
+    .badge.refused { background: var(--refuse-pale); color: var(--refuse); }
+    .phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px; }
+    .after { border-top: 3px solid var(--accent); }
+    h2 { font-size: 21px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.025em; }
+    h3 { font-size: 14px; margin: 17px 0 5px; }
+    .hint { margin: 0 0 12px; color: var(--quiet); font-size: 14px; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; table-layout: fixed; }
+    th, td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: right; overflow-wrap: anywhere; }
+    thead { background: #edf4f3; font-size: 13px; }
+    th:first-child { width: 46%; text-align: left; }
+    tbody th { font-weight: 500; color: var(--quiet); }
+    dl { margin: 0; font-variant-numeric: tabular-nums; }
+    dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 3px 2px; }
+    dt { color: var(--quiet); }
+    dd { margin: 0; font-weight: 650; text-align: right; }
+    .bridge { margin-top: 14px; }
+    .bridge-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .bridge-title span { font-size: 13px; color: var(--quiet); }
+    .bridge dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .bridge dl div { display: block; padding: 8px; background: #f2f7f6; border-radius: 6px; }
+    .bridge dl dd { text-align: left; margin-top: 2px; }
+    .equations { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 9px; display: grid; grid-template-columns: max-content 1fr; gap: 3px 13px; font-size: 14px; }
+    .equations strong { font-variant-numeric: tabular-nums; }
+    footer { color: var(--quiet); margin-top: 14px; font-size: 13px; }
+    @media (max-width: 710px) {
+      .wrap { padding-inline: 14px; }
+      header .wrap { padding-block: 26px 20px; }
+      .controls { flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px; }
+      .period { align-items: flex-start; }
+      .period span { display: block; margin: 3px 0 0; }
+      .phases { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .card { padding-inline: 12px; }
+      .bridge dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .equations { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 390px) { th, td { font-size: 13px; } .period { flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Заявка и оценка счета</h1>
+      <p>Учебный пример США с двумя бумагами. Цель, начисления и исполнения заданы тестовыми ответами</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="controls">
+      <label for="scenario">Сценарий</label>
+      <select id="scenario">{{OPTIONS}}</select>
+    </div>
+    {{PANELS}}
+    <footer>Положительный сдвиг цены означает ухудшение относительно сигнальной отметки. В NAV учитывается сдвиг исполненных заявок</footer>
+  </main>
+  <script>
+    const selector = document.querySelector("#scenario");
+    const cases = document.querySelectorAll(".case");
+    function selectCase() {
+      for (const section of cases) section.hidden = section.id !== selector.value;
+    }
+    selector.addEventListener("change", selectCase);
+    selectCase();
+  </script>
+</body>
+</html>
