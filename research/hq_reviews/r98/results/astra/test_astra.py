@@ -1,10 +1,13 @@
 """Проверки совпадающих скачков и прямая подстановка в независимую формулу"""
 
+import csv
 from fractions import Fraction as Q
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -128,6 +131,61 @@ class Archive(unittest.TestCase):
         n,d = rate.numerator, rate.denominator*10000
         return {m:self.nav[year,m]-sum(((c*n+d-1)//d)*a for c,a in self.terms[year,m])
                 for m in MODELS}
+
+    def test_unknown_prior_preserves_independent_results(self):
+        tables = run.load(ROOT)
+        year = {k: [r for r in rows if r["year"] == "2020"] for k, rows in tables.items()}
+        for p in year["packets"]:
+            if p["model"] == "B" and int(p["month"]) >= 5:
+                p["prior_status"] = "UNKNOWN"
+        for c in year["controls"]:
+            if c["model"] == "B" and int(c["month"]) >= 5:
+                c.update(cash_status="UNKNOWN", slack_micro="")
+        for d in year["domain"]:
+            if d["model"] == "B":
+                d.update(status="UNKNOWN", last_bp="")
+
+        data = run.model.prepare(year, "2020")
+        self.assertEqual((data["status"], data["last"]), ("UNKNOWN", None))
+        self.assertEqual((data["linear_status"], data["linear_last"]), ("UNKNOWN", None))
+        # У B при 10 б.п. условный дефицит на 30 апреля нельзя считать доказанным
+        for rate in (0, 10):
+            self.assertEqual(data["issues"]["B"][rate][0], ("2020-04-30", "B/UNKNOWN"))
+        self.assertTrue(any("LIMIT" in reason for _, reason in data["issues"]["B"][150]))
+
+        with TemporaryDirectory() as tmp, patch.object(run, "load", return_value=tables):
+            out = Path(tmp)/"result"
+            info = run.run(ROOT, out)
+            self.assertEqual(info["status"], "UNKNOWN")
+            self.assertEqual(info["unknown_prior"], [
+                dict(year="2020", signal="2020-04-30", reasons="B/UNKNOWN")])
+            self.assertEqual(info["years"][0], self.data["2019"]["leaders"][0])
+            self.assertEqual(info["years"][2], self.data["2021"]["leaders"][0])
+            self.assertIsNone(info["years"][1]["min_lead_micro"])
+            text = (out/"section.md").read_text(encoding="utf-8")
+            for part in ("2019", "2021", "2020-04-30", "B/UNKNOWN"):
+                self.assertIn(part, text)
+
+            def read(name):
+                with (out/(name+".csv")).open(encoding="utf-8") as f:
+                    return [r for r in csv.DictReader(f) if r["year"] == "2020"]
+
+            checks = {r["bp"]: r for r in read("checks")}
+            self.assertEqual(checks["0"]["status"], "UNKNOWN")
+            self.assertEqual(checks["0"]["first_obstacle"], "2020-04-30")
+            self.assertEqual(checks["50"]["status"], "FAIL")
+            pairs = {r["pair"]: r for r in read("pairs")}
+            self.assertTrue(all(not r["min_micro"] and not r["max_micro"] for r in pairs.values()))
+            self.assertEqual(pairs["B-H"]["first_opposite_bp"], "70000/593")
+            self.assertEqual(pairs["B-H"]["first_opposite_status"], "NO_DOMAIN")
+            b = next(r for r in read("continuous") if r["model"] == "B")
+            self.assertEqual((b["status"], b["price_bp"], b["reserve_bp"]),
+                             ("UNKNOWN", "264000/4051", ""))
+        # Пустой остаток не отменяет сверку остальных полей той же строки
+        c = next(r for r in year["controls"] if r["model"] == "B" and r["month"] == "5")
+        c["buy_extra_micro"] = str(int(c["buy_extra_micro"])+1)
+        with self.assertRaisesRegex(ValueError, "Контроль поправок"):
+            run.model.prepare(year, "2020")
 
     def test_all_common_values_independently(self):
         for year, result in self.data.items():

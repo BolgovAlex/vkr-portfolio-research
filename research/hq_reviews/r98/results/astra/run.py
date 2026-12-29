@@ -115,7 +115,7 @@ def summary(results):
     missing = sum(r["unknown"] for r in results["continuous"])
     status = "OK" if all(r["last_bp"] is not None and r["linear_last_bp"] is not None
                          for r in results["leaders"]) else "UNKNOWN"
-    return dict(role="astra", base=BASE, manifest_sha256=PIN, status=status,
+    info: dict = dict(role="astra", base=BASE, manifest_sha256=PIN, status=status,
                 years=results["leaders"], recorded=known, unknown=missing,
                 intervals_including_zero=sum(r["cells_all"] for r in results["leaders"]),
                 changes=len(results["changes"]), market_execution="UNKNOWN",
@@ -123,6 +123,11 @@ def summary(results):
                 limits=["Прежняя версия США на разработке, отдельные годовые старты",
                         "Поправка только на записанных количествах, все покупки в резерве",
                         "Вне общей области только арифметическое продолжение"])
+    if status == "UNKNOWN":
+        info["unknown_prior"] = [
+            dict(year=r["year"], signal=r["first_obstacle"], reasons=r["reasons"])
+            for r in results["checks"] if r["bp"] == 0 and "UNKNOWN" in r["reasons"]]
+    return info
 
 
 def run(root, out):

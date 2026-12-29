@@ -1,6 +1,8 @@
 """Авторские проверки платежной границы, остатков и смены статусов"""
 
 import csv
+import hashlib
+import io
 import json
 import re
 import unittest
@@ -8,9 +10,10 @@ from collections import defaultdict
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 from r98_cash import _obstacle, _scope, analyze_book, gate, settlement
-from run import BASE, digest_findings, main, read_tables
+from run import BASE, FIELDS, MANIFEST, R98, digest_findings, main, read_tables
 
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -106,6 +109,62 @@ class CashTests(unittest.TestCase):
         self.assertEqual(settlement(no_sale, [sales[2]])[0], "NO_RECORDED_SALE")
         self.assertEqual(settlement(no_sale, sales)[0], "UNKNOWN")
 
+    def test_blank_control_slack_keeps_april_signal_unknown(self):
+        source = _with_unknown_cash({5})
+        with TemporaryDirectory() as name:
+            out = Path(name)
+            self.assertEqual(main(source, out), 0)
+            summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["status"], "UNKNOWN")
+            self.assertEqual(summary["findings"]["comparison_coverage"],
+                             {"daily_status": "OK", "signal_status": "UNKNOWN",
+                              "unknown_day_rate_rows": 0, "unknown_signal_rate_rows": 8})
+            self.assertEqual(summary["findings"]["signal_rows"], 864)
+            s = _result_row(out, "signals", year="2020", model="B", month="5", bp="0")
+            self.assertEqual((s["signal"], s["first_obstacle_date"], s["first_obstacle_reasons"]),
+                             ("2020-04-30", "2020-04-30", "CASH_UNKNOWN"))
+            self.assertEqual((s["cash_status"], s["scope"], s["mechanical_only"]), ("UNKNOWN", "AT", "1"))
+            self.assertEqual([s[k] for k in ("slack_micro", "spend_rights_micro",
+                                             "ignore_sales_false_pass", "spend_rights_false_pass")], [""] * 4)
+            self.assertNotEqual(s["ignore_sales_micro"], "")
+            b = _result_row(out, "by_rate", year="2020", model="B", bp="0")
+            self.assertEqual((b["cash_unknown"], b["first_counterfactuals_known"]), ("1", "0"))
+            self.assertEqual(b["ignore_sales_first_obstacle_date"], "")
+            h = _result_row(out, "signals", year="2020", model="H", month="5", bp="0")
+            self.assertEqual(h["cash_status"], "PASS")
+            later = _result_row(out, "signals", year="2020", model="B", month="6", bp="0")
+            self.assertEqual(later["scope"], "AFTER")
+            self.assertNotEqual(later["slack_micro"], "")
+
+    def test_missing_preceding_settlement_preserves_known_components(self):
+        source = _with_unknown_cash(set(range(5, 13)), missing_sale=True)
+        with TemporaryDirectory() as name:
+            out = Path(name)
+            self.assertEqual(main(source, out), 0)
+            summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["status"], "UNKNOWN")
+            f = summary["findings"]
+            self.assertEqual((f["cash_day_rows"], f["signal_rows"], f["book_rate_rows"]), (18240, 864, 72))
+            self.assertEqual(f["comparison_coverage"]["daily_status"], "UNKNOWN")
+            self.assertEqual(f["comparison_coverage"]["unknown_signal_rate_rows"], 64)
+            t = _result_row(out, "settlements", year="2020", model="B", month="4")
+            self.assertEqual((t["settlement_status"], t["first_zero"]), ("UNKNOWN", ""))
+            d = _result_row(out, "cash_days", year="2020", model="B", date="2020-04-30", bp="10")
+            self.assertEqual(d["cash_decomposition_status"], "UNKNOWN")
+            self.assertEqual([d[k] for k in ("cleared_loss_micro", "pending_loss_micro", "cash_loss_micro")], [""] * 3)
+            self.assertEqual(d["nav_loss_micro"], "274275113")
+            self.assertGreater(int(d["buy_extra_micro"]), 0)
+            b = _result_row(out, "by_rate", year="2020", model="B", bp="10")
+            self.assertEqual((b["cash_unknown"], b["max_premature_micro"]), ("8", ""))
+            s = _result_row(out, "signals", year="2020", model="B", month="5", bp="10")
+            self.assertEqual((s["cash_status"], s["first_obstacle_reasons"]), ("UNKNOWN", "CASH_UNKNOWN"))
+            self.assertEqual((s["slack_micro"], s["spend_rights_micro"], s["ignore_sales_false_pass"]), ("", "", ""))
+            m = _result_row(out, "signals", year="2020", model="M", month="5", bp="10")
+            expected = next(r for r in self.signals if r["year"] == "2020" and r["model"] == "M"
+                            and r["month"] == 5 and r["bp"] == 10)
+            self.assertEqual((m["slack_micro"], m["cash_status"]),
+                             (str(expected["slack_micro"]), expected["cash_status"]))
+
     def test_publishable_outputs_repeat_and_keep_contract_fields(self):
         with TemporaryDirectory() as name:
             first, second = (Path(name) / d for d in ("first", "second"))
@@ -126,3 +185,39 @@ class CashTests(unittest.TestCase):
             self.assertEqual(summary["scope_status"]["actual_spendable_cash"], "UNKNOWN")
             for link in re.findall(r"\[[^]]+\]\(([^)]+)\)", (first / "section.md").read_text()):
                 self.assertTrue((first / link).is_file(), link)
+
+
+def _with_unknown_cash(months, missing_sale=False):
+    blobs = {name: (ROOT / R98 / "shared" / f"{name}.csv").read_bytes() for name in FIELDS}
+    for name in ("packets", "controls"):
+        reader = csv.DictReader(io.StringIO(blobs[name].decode("utf-8")))
+        out = io.StringIO(newline="")
+        writer = csv.DictWriter(out, reader.fieldnames, lineterminator="\n")
+        writer.writeheader()
+        for row in reader:
+            if (row["year"], row["model"]) == ("2020", "B"):
+                month = int(row["month"])
+                if month in months:
+                    if name == "packets":
+                        row["prior_status"] = "UNKNOWN"
+                    else:
+                        row.update(cash_status="UNKNOWN", slack_micro="")
+                if missing_sale and name == "packets" and month == 4:
+                    row.update(sale_status="UNKNOWN", first_zero="")
+            writer.writerow(row)
+        blobs[name] = out.getvalue().encode("utf-8")
+    inputs = {R98 / "shared" / f"{name}.csv": data for name, data in blobs.items()}
+    manifest = "\n".join(f"{hashlib.sha256(data).hexdigest()}  {path}" for path, data in inputs.items())
+    inputs[MANIFEST] = manifest.encode("utf-8")
+
+    class InputCopy:
+        def __truediv__(self, path):
+            data = inputs[path]
+            return SimpleNamespace(read_bytes=lambda: data, read_text=lambda *, encoding: data.decode(encoding))
+
+    return InputCopy()
+
+
+def _result_row(out, table, **key):
+    with (out / f"{table}.csv").open(newline="", encoding="utf-8") as file:
+        return next(r for r in csv.DictReader(file) if all(r[k] == v for k, v in key.items()))

@@ -33,8 +33,13 @@ def chapter(facts, issues):
             f"на {facts['premature_before_obstacle_book_days']} датах книг предшествуют первому препятствию", "",
         ))
     a, b = facts["peaks"]["all"], facts["peaks"]["before_obstacle"]
-    for row, end, label in ((a, facts["peaks"]["all_clearance_close"], "На всей механической сетке"),
-                            (b, facts["peaks"]["before_clearance_close"], "До первой остановки своей книги")):
+    coverage = facts.get("comparison_coverage")
+    partial_days = coverage and coverage["daily_status"] == "UNKNOWN"
+    all_scope = "Среди подтвержденных строк механической сетки" if partial_days else "На всей механической сетке"
+    early_scope = ("Среди подтвержденных строк до первой остановки своей книги"
+                   if partial_days else "До первой остановки своей книги")
+    for row, end, label in ((a, facts["peaks"]["all_clearance_close"], all_scope),
+                            (b, facts["peaks"]["before_clearance_close"], early_scope)):
         if row is None:
             continue
         lines.extend((
@@ -44,6 +49,12 @@ def chapter(facts, issues):
             f"к NAV {usd(row['nav_loss_micro'])} USD. На закрытии {end['date']} сумма "
             f"{usd(end['day_transfer_to_cash_micro'])} USD переходит в поправку к кассе. "
             f"Поправка к NAV на этом закрытии составляет {usd(end['nav_loss_micro'])} USD", "",
+        ))
+    if coverage is not None:
+        lines.extend((
+            f"Статус UNKNOWN сохраняется для {coverage['unknown_day_rate_rows']} дневных строк "
+            f"и {coverage['unknown_signal_rate_rows']} строк сигналов со ставкой. "
+            "Числа относятся к строкам с установленной поправкой или подтвержденным сравнением", "",
         ))
     if facts["signal_rows"]:
         lines.extend((

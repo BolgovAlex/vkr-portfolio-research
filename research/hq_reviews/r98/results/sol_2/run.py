@@ -99,11 +99,19 @@ def percent(value):
     return f"{Decimal(ratio.numerator) / Decimal(ratio.denominator):.3f}".replace(".", ",")
 
 
-def section(cases, domains, counts):
-    feb = cases["2019"][25]
-    comparison = cases["2020"][10]
-    january = cases["2020"][50]
-    empty = cases["2021"][200]
+def describe_case(case):
+    date = case["first_block_date"]
+    stop = f"Первое препятствие {date} - {reason_code(case)}" if date else "Проверки пройдены до конца года"
+    if case["status"] == "UNKNOWN":
+        outcome = "общих переходов нет, сравнение UNKNOWN"
+    else:
+        outcome = f"общий отрезок до {case['through']} включает {case['transitions']} переходов"
+    return f"В {case['year']} году при {case['bp']} б.п. {outcome}. {stop}"
+
+
+def february_example(feb):
+    if feb["through"] != "2019-02-27" or reason_code(feb) != "B/CASH/FAIL":
+        return describe_case(feb)
     feb_books = feb["books"]
     historical = feb_books["H"]["full_base"]["nav_micro"] - feb_books["M"]["full_base"]["nav_micro"]
     original = feb_books["M"]["base"]["nav_micro"] - feb_books["H"]["base"]["nav_micro"]
@@ -114,38 +122,66 @@ def section(cases, domains, counts):
         f"{book['adjusted']['peak']} / {book['adjusted']['trough']} |"
         for model, book in feb_books.items()
     )
-    range_rows = "\n".join(
-        f"| {year} | {domains[year]['last_bp']} | {cases[year][10]['through']} | "
-        f"{cases[year][10]['transitions']} из {cases[year][10]['total_transitions']} |"
-        for year in YEARS
-    )
+    return f"""При 25 б.п. в 2019 году первое препятствие возникает на сигнале B {feb['first_block_date']}, запас кассы отрицателен на {usd(-feb['reasons'][0]['slack_micro'])} USD. До {feb['through']} остаются {feb['transitions']} переходов. За полный архивный год H опережал M на {usd(historical)} USD. На общем коротком отрезке уже M опережает H на {usd(original)} USD по исходным оценкам и на {usd(with_cost)} USD после поправки. Смена первого места относительно полного года в этом сравнении возникает при выборе даты окончания
+
+| Книга | Исходный NAV, USD | NAV с поправкой, USD | Исходная просадка | Просадка с поправкой | Пик / дно после поправки |
+| --- | ---: | ---: | ---: | ---: | --- |
+{table}"""
+
+
+def drawdown_example(comparison, january):
+    if (comparison["through"], january["through"]) != ("2020-04-29", "2020-01-30"):
+        return "\n\n".join(describe_case(case) for case in (comparison, january))
     h10 = comparison["books"]["H"]
     h50 = january["books"]["H"]
     h10_cost = h10["base"]["nav_micro"] - h10["adjusted"]["nav_micro"]
     h50_cost = h50["base"]["nav_micro"] - h50["adjusted"]["nav_micro"]
     b10_cost = (comparison["books"]["B"]["base"]["nav_micro"] - comparison["books"]["B"]["adjusted"]["nav_micro"])
     b10_window = (comparison["books"]["B"]["full_base"]["nav_micro"] - comparison["books"]["B"]["base"]["nav_micro"])
+    attribution = ""
+    if any(reason["status"] == "UNKNOWN" for reason in comparison["reasons"]):
+        attribution = describe_case(comparison) + "\n\n"
+    return attribution + f"""В 2020 году у B на 10 б.п. исходный NAV на {comparison['through']} ниже исходного NAV конца года на {usd(b10_window)} USD. Поправка на тех же датах дополнительно уменьшает NAV на {usd(b10_cost)} USD. Просадка H при 10 б.п. достигает {percent(h10['adjusted']['drawdown'])}% с дном {h10['adjusted']['trough']}. При 50 б.п. наблюдение обрывается {january['through']}, просадка H равна {percent(h50['adjusted']['drawdown'])}%. Мартовское дно выпадает из наблюдения, хотя расход H на оставшемся отрезке увеличивается с {usd(h10_cost)} до {usd(h50_cost)} USD"""
+
+
+def section(cases, domains, counts):
+    feb = cases["2019"][25]
+    comparison = cases["2020"][10]
+    january = cases["2020"][50]
+    empty = cases["2021"][200]
+    range_rows = "\n".join(
+        f"| {year} | {domains[year]['last_bp'] or domains[year]['status']} | {cases[year][10]['through'] or 'н/д'} | "
+        f"{cases[year][10]['transitions']} из {cases[year][10]['total_transitions']} |"
+        for year in YEARS
+    )
+    empty_example = describe_case(empty)
+    if empty["status"] == "UNKNOWN" and reason_code(empty) == "H/LIMIT/FAIL|M/LIMIT/FAIL":
+        empty_example = f"При 200 б.п. в 2021 году ограничения цен H и M срабатывают на первом исполнении {empty['first_block_date']}, сравнение UNKNOWN"
+    leader_result = (f"Во всех {counts['nonempty']} непустых случаях ценовая поправка сохранила первого на тех же датах"
+                     if not counts["changed_leaders"]
+                     else f"Ценовая поправка сменила первого на тех же датах в {counts['changed_leaders']} случаях")
+    last_complete = [cases[year][0]["record_coverage"]["through"] for year in ("2019", "2020")]
+    if all(last_complete):
+        coverage = f"При требовании полноты всех подач наблюдение ограничивается датой {last_complete[0]} в 2019 году и {last_complete[1]} в 2020 году"
+    else:
+        coverage = "При требовании полноты всех подач отсутствие общего закрытия дает UNKNOWN"
     return f"""### Просадка и лидер на общем отрезке до первого ограничения
 
 Архив содержит три отдельные книги H, B и M для каждого старта США в 2019, 2020 и 2021 годах. Начальная оценка каждой книги равна 100 000 USD. При ставке $b$ б.п. для исполнения с ценой $C$ в центах и подписанным количеством $q$ рассчитывается расход $|q|\\lceil Cb/10000\\rceil (10000+3\\,\\mathrm{{sign}}(q))$ в микро-USD. Поправка включает изменение комиссии. Из архивного NAV на дату $t$ вычитается сумма расходов по записанным исполнениям до $t$ включительно
 
 Общая граница ставится на последнем закрытии строго раньше первого FAIL или UNKNOWN любой из трех книг. Касса проверяется на сигнале, цена на исполнении. Все причины на первой дате сохраняются. Логарифмический рост равен $10000\\log(V_t/V_0)$ в б.п. Просадка равна максимуму $1-V_t/\\max_{{s\\le t}}V_s$ с учетом начальной оценки. При равной глубине сохраняются раннее дно и затем ранний пик. Тот же расчет повторяется на исходном NAV на совпадающих датах, логарифмический рост остается за наблюденный период
 
-В {counts['nonempty']} из 24 сочетаний года и ставки есть общий переход. В {counts['full']} сочетаниях сохранен весь год, в {counts['shortened']} остается непустая часть года. Во всех {counts['nonempty']} непустых случаях ценовая поправка сохранила первого на тех же датах. Границы полного года ниже 10 б.п. по подготовленной штабом области двух проверок
+В {counts['nonempty']} из 24 сочетаний года и ставки есть общий переход. В {counts['full']} сочетаниях сохранен весь год, в {counts['shortened']} остается непустая часть года. {leader_result}. Границы полного года ниже 10 б.п. по подготовленной штабом области двух проверок
 
 | Год | Верхняя граница полной области, б.п. | Последнее закрытие при 10 б.п. | Переходы |
 | --- | ---: | --- | ---: |
 {range_rows}
 
-При 25 б.п. в 2019 году первое препятствие возникает на сигнале B {feb['first_block_date']}, запас кассы отрицателен на {usd(-feb['reasons'][0]['slack_micro'])} USD. До {feb['through']} остаются {feb['transitions']} переходов. За полный архивный год H опережал M на {usd(historical)} USD. На общем коротком отрезке уже M опережает H на {usd(original)} USD по исходным оценкам и на {usd(with_cost)} USD после поправки. Смена первого места относительно полного года в этом сравнении возникает при выборе даты окончания
+{february_example(feb)}
 
-| Книга | Исходный NAV, USD | NAV с поправкой, USD | Исходная просадка | Просадка с поправкой | Пик / дно после поправки |
-| --- | ---: | ---: | ---: | ---: | --- |
-{table}
+{drawdown_example(comparison, january)}
 
-В 2020 году у B на 10 б.п. исходный NAV на {comparison['through']} ниже исходного NAV конца года на {usd(b10_window)} USD. Поправка на тех же датах дополнительно уменьшает NAV на {usd(b10_cost)} USD. Просадка H при 10 б.п. достигает {percent(h10['adjusted']['drawdown'])}% с дном {h10['adjusted']['trough']}. При 50 б.п. наблюдение обрывается {january['through']}, просадка H равна {percent(h50['adjusted']['drawdown'])}%. Мартовское дно выпадает из наблюдения, хотя расход H на оставшемся отрезке увеличивается с {usd(h10_cost)} до {usd(h50_cost)} USD
-
-При 200 б.п. в 2021 году ограничения цен H и M срабатывают на первом исполнении {empty['first_block_date']}, сравнение UNKNOWN. В архиве 2019 года остается 2 подачи без собственного наблюдения исполнения, в архиве 2020 года их 23. При требовании полноты всех подач наблюдение ограничивается датой {cases['2019'][0]['record_coverage']['through']} в 2019 году и {cases['2020'][0]['record_coverage']['through']} в 2020 году. Основные таблицы условны по записанным исполнениям. Позднейшие расходы исключены, измененный годовой счет и рыночное исполнение остаются UNKNOWN
+{empty_example}. В архиве 2019 года остается 2 подачи без собственного наблюдения исполнения, в архиве 2020 года их 23. {coverage}. Основные таблицы условны по записанным исполнениям. Позднейшие расходы исключены, измененный годовой счет и рыночное исполнение остаются UNKNOWN
 
 [Общие отрезки](prefix.csv), [разность горизонта и издержек](effects.csv), [автономное приложение](demo.html)
 """

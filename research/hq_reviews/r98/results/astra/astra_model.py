@@ -113,14 +113,22 @@ def linear_bound(packets):
             cleared &= p["sale_status"] == "NO_RECORDED_SALE" and not p["first_zero"]
     price, execution, security = min(limits, default=(None, None, None))
     cash, signal, slack, prior = min(reserves, default=(None, None, None, None))
+    if unknown:
+        cash = signal = slack = prior = None
     if empty or unknown:
         status, last = ("EMPTY" if empty else "UNKNOWN"), None
     else:
         last = min(x for x in (MAX, price, cash) if x is not None)
         status = "FULL" if last == MAX else "BOUND"
     return dict(status=status, last_bp=last, price_bp=price, execution=execution,
-                security_id=security, reserve_bp=None if unknown else cash, signal=signal,
+                security_id=security, reserve_bp=cash, signal=signal,
                 slack_micro=slack, prior_slope_micro_q=prior, slope_micro_q=slope)
+
+
+def cash_slack(p, prior):
+    if p["prior_status"] != "PASS":
+        return None
+    return int(p["cash_micro"])-int(p["reserve_micro"])-prior
 
 
 def condition(packets, rate, right=False):
@@ -128,10 +136,11 @@ def condition(packets, rate, right=False):
     total = 0
     failures = []
     for p, fills in packets:
-        if int(p["cash_micro"])-int(p["reserve_micro"]) < total:
-            failures.append((p["signal"], p["model"]+"/CASH"))
-        elif p["prior_status"] != "PASS":
+        slack = cash_slack(p, total)
+        if slack is None:
             failures.append((p["signal"], p["model"]+"/UNKNOWN"))
+        elif slack < 0:
+            failures.append((p["signal"], p["model"]+"/CASH"))
         for f in fills:
             n = int(rate*f.cents//10000)+1 if right else f.ticks(rate)
             if n > f.room or f.cents+f.sign*n <= 0:
@@ -149,10 +158,16 @@ def controls(packets, refs):
             buy = sum(f.ticks(rate)*f.tick for f in fills if f.qty > 0)
             sell = sum(f.ticks(rate)*f.tick for f in fills if f.qty < 0)
             conflicts = sum(f.ticks(rate) > f.room for f in fills)
-            slack = int(p["cash_micro"])-int(p["reserve_micro"])-prior
-            require((prior, buy, sell, slack, conflicts) == tuple(int(r[k]) for k in
-                    ("prior_micro","buy_extra_micro","sell_extra_micro","slack_micro","limit_conflicts")),
+            require((prior, buy, sell, conflicts) == tuple(int(r[k]) for k in
+                    ("prior_micro", "buy_extra_micro", "sell_extra_micro", "limit_conflicts")),
                     "Контроль поправок по партии")
+            slack = cash_slack(p, prior)
+            if slack is None:
+                require(r["cash_status"] == "UNKNOWN" and r["slack_micro"] == "",
+                        "Ожидается неизвестный остаток")
+            else:
+                require(r["cash_status"] == ("PASS" if slack >= 0 else "FAIL")
+                        and r["slack_micro"] == str(slack), "Контроль остатка по партии")
             prior += buy+sell
         amounts[rate], issues[rate] = condition(packets, Q(rate))
         require(amounts[rate] == prior, "Сумма по контрольной ставке")
