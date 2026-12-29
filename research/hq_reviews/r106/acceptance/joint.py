@@ -268,6 +268,12 @@ def archive():
                 k: sum(int(r[k]) for r in cost)
                 for k in ("h60", "extra", "extra_one_source", "extra_both")
             }
+            common["p_comparable"] = sum(int(r["p"]) for r in cost)
+            common["x60_comparable"] = sum(int(r["x60"]) for r in cost)
+            need(
+                common["x60_comparable"] == common["h60"] + common["extra"],
+                "сравнимые месяцы",
+            )
             gained = common["extra_one_source"] - common["extra_both"]
             gaps = min(int(r["x60"]) + int(r["one_gap"]) for r in months)
             numbers = {

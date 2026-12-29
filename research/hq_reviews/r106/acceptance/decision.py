@@ -157,9 +157,9 @@ def display(p, report):
     mode = report["mode"]
     action = report["action"]
     print(
-        "I. Продажи без подтверждения"
+        "I. Возможны частичное исполнение и отказ по каждой продаже"
         if mode == "I"
-        else "II. Только если все продажи подтверждены"
+        else "II. Только если подтверждено полное исполнение всех продаж"
     )
     print("Худшие запасы исходной заявки, " + render(report["full"]))
     if action["status"] == "STOP":

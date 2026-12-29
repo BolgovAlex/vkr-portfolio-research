@@ -121,4 +121,5 @@ class Package(unittest.TestCase):
             (row["months"], row["comparable"], row["transitions"]), (600, 562, 599)
         )
         self.assertEqual(row["x60_end_250"], 47)
+        self.assertEqual((row["p_comparable"], row["x60_comparable"]), (277859, 254703))
         self.assertEqual(row["x60"] - row["h60"] - row["extra"], 4588)
