@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R106](r106/HQ_REVIEW_R106.md) | Что меняют цены до включения и отказ по части заявок | [Метод](r106/PLAN.md), [данные](r106/README.md), [функции](r106/CONTRACT.md). Выполняется |
+| [R106](r106/HQ_REVIEW_R106.md) | Что меняют цены до включения и отказ по части заявок | [Проверка заявок](r106/acceptance/README.md), [глава](r106/acceptance/CHAPTER.md), [приемка](r106/acceptance/REVIEW.md) |
 | [R105](r105/HQ_REVIEW_R105.md) | Как учесть выбывшие позиции и комиссию в ограничениях | [Программа](r105/acceptance/README.md), [вывод](r105/acceptance/CHAPTER.md), [приемка](r105/acceptance/REVIEW.md) |
 | [R104](r104/HQ_REVIEW_R104.md) | Как принять решение до исполнения и оценить счет при смене цен | [Программа](r104/acceptance/README.md), [вывод](r104/acceptance/CHAPTER.md), [приемка](r104/acceptance/REVIEW.md) |
 | [R103](r103/HQ_REVIEW_R103.md) | Как глубина данных зависит от состава и как получить следующую заявку | [Программа](r103/acceptance/README.md), [вывод](r103/acceptance/CHAPTER.md), [приемка](r103/acceptance/REVIEW.md) |
