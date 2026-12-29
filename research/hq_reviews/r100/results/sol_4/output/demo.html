@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Условная стоимость выхода | ВКР</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f4; --panel: #fff; --ink: #172625; --muted: #465858;
+  --line: #d7e0da; --accent: #006755; --tint: #e6f4ee;
+  --negative: #8d3027; --radius: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.48; }
+main { width: min(1120px, calc(100% - 48px)); margin: 36px auto 50px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(29px, 4vw, 46px); line-height: 1.12; letter-spacing: -.037em; }
+h2 { font-size: clamp(19px, 2.8vw, 24px); line-height: 1.24; letter-spacing: -.015em; }
+header p { color: var(--muted); margin-top: 9px; max-width: 720px; }
+.controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0 16px; }
+label { display: grid; gap: 5px; font-size: 13px; font-weight: 650; color: var(--muted); }
+select {
+  display: block; width: 100%; color: var(--ink); background: var(--panel); min-height: 44px;
+  border: 1px solid #aebdb6; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 15px;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#period { margin-bottom: 12px; color: var(--muted); }
+.books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.book { min-width: 0; padding: 15px 17px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.book-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.symbol {
+  display: inline-grid; place-items: center; border-radius: 6px; background: var(--tint);
+  color: #075548; width: 25px; height: 24px; flex: 0 0 25px;
+}
+.amount { font-size: clamp(24px, 3.25vw, 36px); letter-spacing: -.04em; font-weight: 760; margin: 4px 0 0; }
+.amount-label { color: var(--muted); margin-top: -1px; font-size: 13px; }
+.unit { font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--muted); padding-left: 4px; }
+.metrics { margin: 12px 0 0; display: grid; gap: 7px; }
+.metrics div { display: flex; justify-content: space-between; gap: 8px; }
+.metrics dt { color: var(--muted); }
+.metrics dd { margin: 0; text-align: right; white-space: nowrap; font-weight: 650; }
+.delta { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.loss { color: var(--negative); }
+details { margin-top: 11px; }
+summary { color: var(--accent); cursor: pointer; font-weight: 650; min-height: 28px; }
+details p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.explain { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 14px; margin: 16px 0; }
+.lower { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.block { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 17px; }
+.block p { color: var(--muted); font-size: 13px; margin-top: 7px; }
+table { width: 100%; border-collapse: collapse; margin-top: 7px; }
+th, td { padding: 7px 4px; font-size: 13px; text-align: right; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 650; }
+th:first-child, td:first-child { text-align: left; }
+td { white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+footer { margin-top: 14px; font-size: 13px; color: var(--muted); }
+@media (max-width: 860px) {
+  main { width: calc(100% - 32px); margin-top: 25px; }
+  .lower { grid-template-columns: 1fr; }
+  .books { gap: 9px; }
+  .book { padding-inline: 12px; }
+  .metrics { font-size: 13px; }
+}
+@media (max-width: 635px) {
+  main { width: calc(100% - 24px); margin-top: 20px; }
+  .controls { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 17px; }
+  .books { grid-template-columns: 1fr; }
+  .book { padding: 12px 14px; }
+  .amount { font-size: 30px; }
+  .metrics { font-size: 14px; }
+  .lower { gap: 10px; }
+  .block { padding: 12px 10px; }
+  th, td { font-size: 12px; padding-inline: 3px; }
+}
+@media print {
+  body { background: white; }
+  main { width: 100%; margin: 0; }
+  .book, .block, .explain { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Сколько остается при выходе</h1>
+  <p>Три архивные книги США на одной месячной дате. Измените скидку и комиссию для одной условной продажи оставшихся акций</p>
+</header>
+<form class="controls" aria-label="Дата и ставки выхода">
+  <label for="year">Год старта<select id="year"></select></label>
+  <label for="month">Месяц<select id="month"></select></label>
+  <label for="b">Скидка, б.п.<select id="b"></select></label>
+  <label for="f">Комиссия, б.п.<select id="f"></select></label>
+</form>
+<p id="period" aria-live="polite"></p>
+<section class="books" id="books" aria-label="Стоимость трех книг"></section>
+<div class="explain">На выбранной дате скидка уменьшает номинал оставшихся акций, затем комиссия начисляется на уменьшенную сумму. Другие месяцы служат альтернативами той же однократной продаже</div>
+<div class="lower">
+  <section class="block" aria-labelledby="pair-title">
+    <h2 id="pair-title">Разрывы между книгами</h2>
+    <p>Левая минус правая. Последний столбец показывает изменение логарифмического разрыва</p>
+    <table><thead><tr><th>Пара</th><th>По отметкам, USD</th><th>После выхода, USD</th><th>Сдвиг, б.п.</th></tr></thead><tbody id="pairs"></tbody></table>
+  </section>
+  <section class="block" aria-labelledby="repeat-title">
+    <h2 id="repeat-title">Ошибка повторного списания</h2>
+    <p>Рост к старту в логарифмических б.п. Ошибочный вариант каждый месяц берет текущую стоимость после выхода и делит ее на предыдущую оценку по отметкам</p>
+    <table><thead><tr><th>Книга</th><th>Один выход</th><th>Каждый месяц</th><th>Ошибка</th></tr></thead><tbody id="bridge"></tbody></table>
+  </section>
+</div>
+<footer>Архив разработки 2019-2021. Расчетная касса из снимка, продажи к расчету и требования хранятся отдельно. Фактическое исполнение и доступные к расходованию деньги неизвестны</footer>
+</main>
+<script id="data" type="application/json">{"b":[0,10,50,100,500],"f":[0,3,5,10,25,50],"models":["H","B","M"],"rows":{"2019/B/1":{"cash":"31585581830","date":"2019-01-31","nav":"104409519330","prevDate":"2018-12-31","prevNav":"100000000000","rights":"86287500","sales":"0","stocks":"72737650000","stopRates":[]},"2019/B/10":{"cash":"38473004561","date":"2019-10-31","nav":"117269769561","prevDate":"2019-09-30","prevNav":"116796855179","rights":"96555000","sales":"0","stocks":"78700210000","stopRates":[]},"2019/B/11":{"cash":"62176736113","date":"2019-11-29","nav":"115930191113","prevDate":"2019-10-31","prevNav":"117269769561","rights":"45875000","sales":"0","stocks":"53707580000","stopRates":[]},"2019/B/12":{"cash":"46473074460","date":"2019-12-31","nav":"117152481960","prevDate":"2019-11-29","prevNav":"115930191113","rights":"117087500","sales":"0","stocks":"70562320000","stopRates":[]},"2019/B/2":{"cash":"63964119249","date":"2019-02-28","nav":"105575081749","prevDate":"2019-01-31","prevNav":"104409519330","rights":"359382500","sales":"0","stocks":"41251580000","stopRates":[]},"2019/B/3":{"cash":"23921682688","date":"2019-03-29","nav":"108049720188","prevDate":"2019-02-28","prevNav":"105575081749","rights":"120437500","sales":"0","stocks":"84007600000","stopRates":[]},"2019/B/4":{"cash":"34560423947","date":"2019-04-30","nav":"107849283947","prevDate":"2019-03-29","prevNav":"108049720188","rights":"0","sales":"0","stocks":"73288860000","stopRates":[]},"2019/B/5":{"cash":"48672320251","date":"2019-05-31","nav":"108026817751","prevDate":"2019-04-30","prevNav":"107849283947","rights":"284037500","sales":"0","stocks":"59070460000","stopRates":[]},"2019/B/6":{"cash":"31063447475","date":"2019-06-28","nav":"110739212475","prevDate":"2019-05-31","prevNav":"108026817751","rights":"74655000","sales":"0","stocks":"79601110000","stopRates":[]},"2019/B/7":{"cash":"31562006750","date":"2019-07-31","nav":"111216186750","prevDate":"2019-06-28","prevNav":"110739212475","rights":"0","sales":"0","stocks":"79654180000","stopRates":[]},"2019/B/8":{"cash":"30640799957","date":"2019-08-30","nav":"115343559957","prevDate":"2019-07-31","prevNav":"111216186750","rights":"329050000","sales":"0","stocks":"84373710000","stopRates":[]},"2019/B/9":{"cash":"65842025179","date":"2019-09-30","nav":"116796855179","prevDate":"2019-08-30","prevNav":"115343559957","rights":"102330000","sales":"0","stocks":"50852500000","stopRates":[]},"2019/H/1":{"cash":"21518002462","date":"2019-01-31","nav":"105502692462","prevDate":"2018-12-31","prevNav":"100000000000","rights":"0","sales":"0","stocks":"83984690000","stopRates":[]},"2019/H/10":{"cash":"24231181728","date":"2019-10-31","nav":"119398571728","prevDate":"2019-09-30","prevNav":"118589370640","rights":"120540000","sales":"0","stocks":"95046850000","stopRates":[]},"2019/H/11":{"cash":"37921749958","date":"2019-11-29","nav":"117690354958","prevDate":"2019-10-31","prevNav":"119398571728","rights":"437415000","sales":"0","stocks":"79331190000","stopRates":[]},"2019/H/12":{"cash":"24793499602","date":"2019-12-31","nav":"119347619602","prevDate":"2019-11-29","prevNav":"117690354958","rights":"10070000","sales":"0","stocks":"94544050000","stopRates":[]},"2019/H/2":{"cash":"27061821206","date":"2019-02-28","nav":"107495711206","prevDate":"2019-01-31","prevNav":"105502692462","rights":"385450000","sales":"0","stocks":"80048440000","stopRates":[]},"2019/H/3":{"cash":"21862456458","date":"2019-03-29","nav":"109270271458","prevDate":"2019-02-28","prevNav":"107495711206","rights":"100275000","sales":"0","stocks":"87307540000","stopRates":[]},"2019/H/4":{"cash":"22085939782","date":"2019-04-30","nav":"110244799782","prevDate":"2019-03-29","prevNav":"109270271458","rights":"0","sales":"0","stocks":"88158860000","stopRates":[]},"2019/H/5":{"cash":"37070060961","date":"2019-05-31","nav":"108989708461","prevDate":"2019-04-30","prevNav":"110244799782","rights":"249667500","sales":"0","stocks":"71669980000","stopRates":[]},"2019/H/6":{"cash":"22785534886","date":"2019-06-28","nav":"113174469886","prevDate":"2019-05-31","prevNav":"108989708461","rights":"65325000","sales":"0","stocks":"90323610000","stopRates":[]},"2019/H/7":{"cash":"22840204014","date":"2019-07-31","nav":"113773564014","prevDate":"2019-06-28","prevNav":"113174469886","rights":"0","sales":"0","stocks":"90933360000","stopRates":[]},"2019/H/8":{"cash":"23082475972","date":"2019-08-30","nav":"117918610972","prevDate":"2019-07-31","prevNav":"113773564014","rights":"290565000","sales":"0","stocks":"94545570000","stopRates":[]},"2019/H/9":{"cash":"49122150640","date":"2019-09-30","nav":"118589370640","prevDate":"2019-08-30","prevNav":"117918610972","rights":"95040000","sales":"0","stocks":"69372180000","stopRates":[]},"2019/M/1":{"cash":"21615311646","date":"2019-01-31","nav":"105497161646","prevDate":"2018-12-31","prevNav":"100000000000","rights":"0","sales":"0","stocks":"83881850000","stopRates":[]},"2019/M/10":{"cash":"35809639492","date":"2019-10-31","nav":"119195169492","prevDate":"2019-09-30","prevNav":"118631617675","rights":"120540000","sales":"0","stocks":"83264990000","stopRates":[]},"2019/M/11":{"cash":"38709711700","date":"2019-11-29","nav":"117551914200","prevDate":"2019-10-31","prevNav":"119195169492","rights":"434882500","sales":"0","stocks":"78407320000","stopRates":[]},"2019/M/12":{"cash":"26108438593","date":"2019-12-31","nav":"119001583593","prevDate":"2019-11-29","prevNav":"117551914200","rights":"39655000","sales":"0","stocks":"92853490000","stopRates":[]},"2019/M/2":{"cash":"42227342811","date":"2019-02-28","nav":"107475870311","prevDate":"2019-01-31","prevNav":"105497161646","rights":"387217500","sales":"0","stocks":"64861310000","stopRates":[]},"2019/M/3":{"cash":"21907531535","date":"2019-03-29","nav":"109206201535","prevDate":"2019-02-28","prevNav":"107475870311","rights":"86350000","sales":"0","stocks":"87212320000","stopRates":[]},"2019/M/4":{"cash":"22232165999","date":"2019-04-30","nav":"110428555999","prevDate":"2019-03-29","prevNav":"109206201535","rights":"37410000","sales":"0","stocks":"88158980000","stopRates":[]},"2019/M/5":{"cash":"45181413368","date":"2019-05-31","nav":"108998323368","prevDate":"2019-04-30","prevNav":"110428555999","rights":"245280000","sales":"0","stocks":"63571630000","stopRates":[]},"2019/M/6":{"cash":"22506162205","date":"2019-06-28","nav":"113119872205","prevDate":"2019-05-31","prevNav":"108998323368","rights":"66960000","sales":"0","stocks":"90546750000","stopRates":[]},"2019/M/7":{"cash":"24057320822","date":"2019-07-31","nav":"113591460822","prevDate":"2019-06-28","prevNav":"113119872205","rights":"0","sales":"0","stocks":"89534140000","stopRates":[]},"2019/M/8":{"cash":"23117765821","date":"2019-08-30","nav":"117901495821","prevDate":"2019-07-31","prevNav":"113591460822","rights":"292180000","sales":"0","stocks":"94491550000","stopRates":[]},"2019/M/9":{"cash":"48069662675","date":"2019-09-30","nav":"118631617675","prevDate":"2019-08-30","prevNav":"117901495821","rights":"97335000","sales":"0","stocks":"70464620000","stopRates":[]},"2020/B/1":{"cash":"20584116238","date":"2020-01-31","nav":"102665936238","prevDate":"2019-12-31","prevNav":"100000000000","rights":"72540000","sales":"0","stocks":"82009280000","stopRates":[]},"2020/B/10":{"cash":"52998676781","date":"2020-10-30","nav":"113514571781","prevDate":"2020-09-30","prevNav":"114649393869","rights":"320505000","sales":"0","stocks":"60195390000","stopRates":[]},"2020/B/11":{"cash":"31311712126","date":"2020-11-30","nav":"118956492126","prevDate":"2020-10-30","prevNav":"113514571781","rights":"128750000","sales":"0","stocks":"87516030000","stopRates":[]},"2020/B/12":{"cash":"68535507005","date":"2020-12-31","nav":"119590087005","prevDate":"2020-11-30","prevNav":"118956492126","rights":"39950000","sales":"0","stocks":"51014630000","stopRates":[]},"2020/B/2":{"cash":"53975476018","date":"2020-02-28","nav":"98539326018","prevDate":"2020-01-31","prevNav":"102665936238","rights":"23750000","sales":"0","stocks":"44540100000","stopRates":[]},"2020/B/3":{"cash":"65424638842","date":"2020-03-31","nav":"96630838842","prevDate":"2020-02-28","prevNav":"98539326018","rights":"89640000","sales":"0","stocks":"31116560000","stopRates":[]},"2020/B/4":{"cash":"22284074166","date":"2020-04-30","nav":"110622789166","prevDate":"2020-03-31","prevNav":"96630838842","rights":"110575000","sales":"0","stocks":"88228140000","stopRates":[]},"2020/B/5":{"cash":"46335261589","date":"2020-05-29","nav":"111474871589","prevDate":"2020-04-30","prevNav":"110622789166","rights":"140760000","sales":"0","stocks":"64998850000","stopRates":[]},"2020/B/6":{"cash":"55230037470","date":"2020-06-30","nav":"109908817470","prevDate":"2020-05-29","prevNav":"111474871589","rights":"84180000","sales":"0","stocks":"54594600000","stopRates":[]},"2020/B/7":{"cash":"45505062447","date":"2020-07-31","nav":"113197117447","prevDate":"2020-06-30","prevNav":"109908817470","rights":"126095000","sales":"0","stocks":"67565960000","stopRates":[]},"2020/B/8":{"cash":"44546721067","date":"2020-08-31","nav":"115665283567","prevDate":"2020-07-31","prevNav":"113197117447","rights":"127992500","sales":"0","stocks":"70990570000","stopRates":[]},"2020/B/9":{"cash":"34199033869","date":"2020-09-30","nav":"114649393869","prevDate":"2020-08-31","prevNav":"115665283567","rights":"46010000","sales":"0","stocks":"80404350000","stopRates":[]},"2020/H/1":{"cash":"21241643437","date":"2020-01-31","nav":"102702513437","prevDate":"2019-12-31","prevNav":"100000000000","rights":"150640000","sales":"0","stocks":"81310230000","stopRates":[]},"2020/H/10":{"cash":"62588157687","date":"2020-10-30","nav":"112862010187","prevDate":"2020-09-30","prevNav":"114836845085","rights":"216752500","sales":"0","stocks":"50057100000","stopRates":[]},"2020/H/11":{"cash":"22714377607","date":"2020-11-30","nav":"115938637607","prevDate":"2020-10-30","prevNav":"112862010187","rights":"99590000","sales":"0","stocks":"93124670000","stopRates":[]},"2020/H/12":{"cash":"23723929600","date":"2020-12-31","nav":"116294549600","prevDate":"2020-11-30","prevNav":"115938637607","rights":"141390000","sales":"0","stocks":"92429230000","stopRates":[]},"2020/H/2":{"cash":"40766869367","date":"2020-02-28","nav":"96263989367","prevDate":"2020-01-31","prevNav":"102702513437","rights":"86690000","sales":"0","stocks":"55410430000","stopRates":[]},"2020/H/3":{"cash":"58577951012","date":"2020-03-31","nav":"94636016012","prevDate":"2020-02-28","prevNav":"96263989367","rights":"68135000","sales":"0","stocks":"35989930000","stopRates":[]},"2020/H/4":{"cash":"19446480810","date":"2020-04-30","nav":"105083280810","prevDate":"2020-03-31","prevNav":"94636016012","rights":"201120000","sales":"0","stocks":"85435680000","stopRates":[]},"2020/H/5":{"cash":"22018866604","date":"2020-05-29","nav":"108181946604","prevDate":"2020-04-30","prevNav":"105083280810","rights":"108300000","sales":"0","stocks":"86054780000","stopRates":[]},"2020/H/6":{"cash":"22009267047","date":"2020-06-30","nav":"109328277047","prevDate":"2020-05-29","prevNav":"108181946604","rights":"0","sales":"0","stocks":"87319010000","stopRates":[]},"2020/H/7":{"cash":"30550748817","date":"2020-07-31","nav":"113265413817","prevDate":"2020-06-30","prevNav":"109328277047","rights":"194415000","sales":"0","stocks":"82520250000","stopRates":[]},"2020/H/8":{"cash":"39061248721","date":"2020-08-31","nav":"115911161221","prevDate":"2020-07-31","prevNav":"113265413817","rights":"124152500","sales":"0","stocks":"76725760000","stopRates":[]},"2020/H/9":{"cash":"28430900085","date":"2020-09-30","nav":"114836845085","prevDate":"2020-08-31","prevNav":"115911161221","rights":"83275000","sales":"0","stocks":"86322670000","stopRates":[]},"2020/M/1":{"cash":"21232800785","date":"2020-01-31","nav":"102678760785","prevDate":"2019-12-31","prevNav":"100000000000","rights":"152490000","sales":"0","stocks":"81293470000","stopRates":[]},"2020/M/10":{"cash":"62306348807","date":"2020-10-30","nav":"112751526307","prevDate":"2020-09-30","prevNav":"114790546819","rights":"213457500","sales":"0","stocks":"50231720000","stopRates":[]},"2020/M/11":{"cash":"22752161155","date":"2020-11-30","nav":"115725801155","prevDate":"2020-10-30","prevNav":"112751526307","rights":"89300000","sales":"0","stocks":"92884340000","stopRates":[]},"2020/M/12":{"cash":"23964166729","date":"2020-12-31","nav":"116043921729","prevDate":"2020-11-30","prevNav":"115725801155","rights":"140325000","sales":"0","stocks":"91939430000","stopRates":[]},"2020/M/2":{"cash":"40636275853","date":"2020-02-28","nav":"96314535853","prevDate":"2020-01-31","prevNav":"102678760785","rights":"82400000","sales":"0","stocks":"55595860000","stopRates":[]},"2020/M/3":{"cash":"61268140141","date":"2020-03-31","nav":"94948915141","prevDate":"2020-02-28","prevNav":"96314535853","rights":"69245000","sales":"0","stocks":"33611530000","stopRates":[]},"2020/M/4":{"cash":"20844049867","date":"2020-04-30","nav":"105210182367","prevDate":"2020-03-31","prevNav":"94948915141","rights":"175972500","sales":"0","stocks":"84190160000","stopRates":[]},"2020/M/5":{"cash":"35748245238","date":"2020-05-29","nav":"107849015238","prevDate":"2020-04-30","prevNav":"105210182367","rights":"79200000","sales":"0","stocks":"72021570000","stopRates":[]},"2020/M/6":{"cash":"23237734311","date":"2020-06-30","nav":"109122234311","prevDate":"2020-05-29","prevNav":"107849015238","rights":"0","sales":"0","stocks":"85884500000","stopRates":[]},"2020/M/7":{"cash":"29360317763","date":"2020-07-31","nav":"113241597763","prevDate":"2020-06-30","prevNav":"109122234311","rights":"134430000","sales":"0","stocks":"83746850000","stopRates":[]},"2020/M/8":{"cash":"42885299652","date":"2020-08-31","nav":"115894627152","prevDate":"2020-07-31","prevNav":"113241597763","rights":"138947500","sales":"0","stocks":"72870380000","stopRates":[]},"2020/M/9":{"cash":"28782016819","date":"2020-09-30","nav":"114790546819","prevDate":"2020-08-31","prevNav":"115894627152","rights":"85490000","sales":"0","stocks":"85923040000","stopRates":[]},"2021/B/1":{"cash":"21245810829","date":"2021-01-29","nav":"97549450829","prevDate":"2020-12-31","prevNav":"100000000000","rights":"137740000","sales":"0","stocks":"76165900000","stopRates":[]},"2021/B/10":{"cash":"44985495089","date":"2021-10-29","nav":"105146445089","prevDate":"2021-09-30","prevNav":"103145043888","rights":"308800000","sales":"0","stocks":"59852150000","stopRates":[]},"2021/B/11":{"cash":"42651846265","date":"2021-11-30","nav":"103733521265","prevDate":"2021-10-29","prevNav":"105146445089","rights":"67965000","sales":"0","stocks":"61013710000","stopRates":[]},"2021/B/12":{"cash":"45986297703","date":"2021-12-31","nav":"109630152703","prevDate":"2021-11-30","prevNav":"103733521265","rights":"105525000","sales":"0","stocks":"63538330000","stopRates":[]},"2021/B/2":{"cash":"48557084876","date":"2021-02-26","nav":"96030084876","prevDate":"2021-01-29","prevNav":"97549450829","rights":"24510000","sales":"0","stocks":"47448490000","stopRates":[]},"2021/B/3":{"cash":"37529750737","date":"2021-03-31","nav":"102282910737","prevDate":"2021-02-26","prevNav":"96030084876","rights":"144270000","sales":"0","stocks":"64608890000","stopRates":[]},"2021/B/4":{"cash":"48522618611","date":"2021-04-30","nav":"104523003611","prevDate":"2021-03-31","prevNav":"102282910737","rights":"174295000","sales":"0","stocks":"55826090000","stopRates":[]},"2021/B/5":{"cash":"43345495661","date":"2021-05-28","nav":"104744225661","prevDate":"2021-04-30","prevNav":"104523003611","rights":"189810000","sales":"0","stocks":"61208920000","stopRates":[]},"2021/B/6":{"cash":"41410485153","date":"2021-06-30","nav":"104190335153","prevDate":"2021-05-28","prevNav":"104744225661","rights":"35280000","sales":"0","stocks":"62744570000","stopRates":[]},"2021/B/7":{"cash":"23776104706","date":"2021-07-30","nav":"106257454706","prevDate":"2021-06-30","prevNav":"104190335153","rights":"172160000","sales":"0","stocks":"82309190000","stopRates":[]},"2021/B/8":{"cash":"63111671322","date":"2021-08-31","nav":"106284741322","prevDate":"2021-07-30","prevNav":"106257454706","rights":"128500000","sales":"0","stocks":"43044570000","stopRates":[]},"2021/B/9":{"cash":"32682683888","date":"2021-09-30","nav":"103145043888","prevDate":"2021-08-31","prevNav":"106284741322","rights":"51100000","sales":"0","stocks":"70411260000","stopRates":[]},"2021/H/1":{"cash":"21148211841","date":"2021-01-29","nav":"98978941841","prevDate":"2020-12-31","prevNav":"100000000000","rights":"45840000","sales":"0","stocks":"77784890000","stopRates":[]},"2021/H/10":{"cash":"31541470960","date":"2021-10-29","nav":"107977630960","prevDate":"2021-09-30","prevNav":"104407964379","rights":"192610000","sales":"0","stocks":"76243550000","stopRates":[]},"2021/H/11":{"cash":"45187233818","date":"2021-11-30","nav":"105727863818","prevDate":"2021-10-29","prevNav":"107977630960","rights":"191170000","sales":"0","stocks":"60349460000","stopRates":[]},"2021/H/12":{"cash":"21641434041","date":"2021-12-31","nav":"112646539041","prevDate":"2021-11-30","prevNav":"105727863818","rights":"136595000","sales":"0","stocks":"90868510000","stopRates":[]},"2021/H/2":{"cash":"41496726057","date":"2021-02-26","nav":"97544776057","prevDate":"2021-01-29","prevNav":"98978941841","rights":"65040000","sales":"0","stocks":"55983010000","stopRates":[]},"2021/H/3":{"cash":"37782748146","date":"2021-03-31","nav":"103480978146","prevDate":"2021-02-26","prevNav":"97544776057","rights":"131950000","sales":"0","stocks":"65566280000","stopRates":[]},"2021/H/4":{"cash":"21662445539","date":"2021-04-30","nav":"106529480539","prevDate":"2021-03-31","prevNav":"103480978146","rights":"134055000","sales":"0","stocks":"84732980000","stopRates":[]},"2021/H/5":{"cash":"33828403077","date":"2021-05-28","nav":"106613773077","prevDate":"2021-04-30","prevNav":"106529480539","rights":"273250000","sales":"0","stocks":"72512120000","stopRates":[]},"2021/H/6":{"cash":"29802298728","date":"2021-06-30","nav":"106759798728","prevDate":"2021-05-28","prevNav":"106613773077","rights":"136200000","sales":"0","stocks":"76821300000","stopRates":[]},"2021/H/7":{"cash":"39581738403","date":"2021-07-30","nav":"107151863403","prevDate":"2021-06-30","prevNav":"106759798728","rights":"129435000","sales":"0","stocks":"67440690000","stopRates":[]},"2021/H/8":{"cash":"37916990386","date":"2021-08-31","nav":"107584280386","prevDate":"2021-07-30","prevNav":"107151863403","rights":"179170000","sales":"0","stocks":"69488120000","stopRates":[]},"2021/H/9":{"cash":"43782564379","date":"2021-09-30","nav":"104407964379","prevDate":"2021-08-31","prevNav":"107584280386","rights":"9120000","sales":"0","stocks":"60616280000","stopRates":[]},"2021/M/1":{"cash":"21315392052","date":"2021-01-29","nav":"98928962052","prevDate":"2020-12-31","prevNav":"100000000000","rights":"39860000","sales":"0","stocks":"77573710000","stopRates":[]},"2021/M/10":{"cash":"37241557661","date":"2021-10-29","nav":"107494107661","prevDate":"2021-09-30","prevNav":"103889161127","rights":"182340000","sales":"0","stocks":"70070210000","stopRates":[]},"2021/M/11":{"cash":"43958554752","date":"2021-11-30","nav":"105233302252","prevDate":"2021-10-29","prevNav":"107494107661","rights":"180507500","sales":"0","stocks":"61094240000","stopRates":[]},"2021/M/12":{"cash":"21708532094","date":"2021-12-31","nav":"112116862094","prevDate":"2021-11-30","prevNav":"105233302252","rights":"131250000","sales":"0","stocks":"90277080000","stopRates":[]},"2021/M/2":{"cash":"40210389594","date":"2021-02-26","nav":"97462409594","prevDate":"2021-01-29","prevNav":"98928962052","rights":"67070000","sales":"0","stocks":"57184950000","stopRates":[]},"2021/M/3":{"cash":"44864247142","date":"2021-03-31","nav":"102832657142","prevDate":"2021-02-26","prevNav":"97462409594","rights":"90020000","sales":"0","stocks":"57878390000","stopRates":[]},"2021/M/4":{"cash":"21293298906","date":"2021-04-30","nav":"106205248906","prevDate":"2021-03-31","prevNav":"102832657142","rights":"140350000","sales":"0","stocks":"84771600000","stopRates":[]},"2021/M/5":{"cash":"31984212732","date":"2021-05-28","nav":"105995237732","prevDate":"2021-04-30","prevNav":"106205248906","rights":"289205000","sales":"0","stocks":"73721820000","stopRates":[]},"2021/M/6":{"cash":"35160557516","date":"2021-06-30","nav":"106020347516","prevDate":"2021-05-28","prevNav":"105995237732","rights":"126000000","sales":"0","stocks":"70733790000","stopRates":[]},"2021/M/7":{"cash":"38177958753","date":"2021-07-30","nav":"106629531253","prevDate":"2021-06-30","prevNav":"106020347516","rights":"112512500","sales":"0","stocks":"68339060000","stopRates":[]},"2021/M/8":{"cash":"38134200697","date":"2021-08-31","nav":"107199275697","prevDate":"2021-07-30","prevNav":"106629531253","rights":"170555000","sales":"0","stocks":"68894520000","stopRates":[]},"2021/M/9":{"cash":"41015601127","date":"2021-09-30","nav":"103889161127","prevDate":"2021-08-31","prevNav":"107199275697","rights":"5700000","sales":"0","stocks":"62867860000","stopRates":[]}},"start":"100000000000","years":["2019","2020","2021"]}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const names = {H:"Келли, история", B:"Келли, бустинг", M:"Марковиц"};
+const months = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const controls = Object.fromEntries(["year","month","b","f"].map(id => [id,document.getElementById(id)]));
+const integer = new Intl.NumberFormat("ru-RU", {maximumFractionDigits:0});
+const printedLog = new Intl.NumberFormat("ru-RU", {minimumFractionDigits:3, maximumFractionDigits:3, signDisplay:"exceptZero"});
+const unknown = "UNKNOWN";
+function parse(raw) {
+  if (raw === "" || raw === undefined || raw === null) return null;
+  const [n,d="1"] = String(raw).split("/");
+  return {n:BigInt(n), d:BigInt(d)};
+}
+const q = (n,d=1n) => ({n:BigInt(n), d:BigInt(d)});
+const times = (a,b) => a && b ? q(a.n*b.n,a.d*b.d) : null;
+const plus = (a,b) => a && b ? q(a.n*b.d+b.n*a.d,a.d*b.d) : null;
+const minus = (a,b) => a && b ? q(a.n*b.d-b.n*a.d,a.d*b.d) : null;
+const divide = (a,b) => a && b && b.n>0n ? q(a.n*b.d,a.d*b.n) : null;
+const equal = (a,b) => a && b && a.n*b.d===b.n*a.d;
+const denominator = 10000n;
+const micro = 1000000n;
+function fixed(a,digits,signed=false) {
+  if (!a) return unknown;
+  const scale = 10n**BigInt(digits), abs = a.n < 0n ? -a.n : a.n;
+  const rounded = (2n*abs*scale+a.d)/(2n*a.d);
+  const sign = rounded===0n ? "" : a.n<0n ? "−" : signed ? "+" : "";
+  const rest = digits ? "," + String(rounded%scale).padStart(digits,"0") : "";
+  return sign + integer.format(rounded/scale) + rest;
+}
+const dollars = (a,signed=false) => fixed(divide(a,q(micro)),2,signed);
+const bps = a => fixed(times(a,q(denominator)),3,true);
+function log(a,b) {
+  const relative = divide(a,b);
+  return relative && relative.n>0n ? 10000*Math.log(Number(relative.n)/Number(relative.d)) : null;
+}
+const shownLog = x => x===null || !Number.isFinite(x) ? unknown : printedLog.format(x===0 ? 0 : x);
+function state(y,m,model,b,f) {
+  const row = data.rows[y+"/"+model+"/"+m] || {};
+  const v=parse(row.nav), s=parse(row.stocks), c=parse(row.cash), a=parse(row.sales), r=parse(row.rights);
+  const gross=times(s,q(denominator-BigInt(b),denominator)), slip=minus(s,gross), fee=times(gross,q(f,denominator));
+  const p=minus(gross,fee);
+  const stopped=row.stopRates?.some(([rb,rf])=>rb===b && rf===f);
+  const w=stopped ? null : minus(v,plus(slip,fee));
+  return {model,date:row.date,prevDate:row.prevDate,prevNav:parse(row.prevNav),v,s,c,a,r,w,slip,fee,
+          settled:plus(plus(c,a),p)};
+}
+function reversal(y,m,model,b,f) {
+  const initial=parse(data.start);
+  let prev=initial, prevDate=null, mistake=0;
+  for (let i=1;i<=m;i++) {
+    const row=state(y,i,model,b,f), step=log(row.w,prev);
+    if (!row.date || !row.prevDate || (prevDate && row.prevDate!==prevDate) || (row.prevNav && prev && !equal(row.prevNav,prev)) || step===null) {
+      mistake=null;
+      break;
+    }
+    mistake += step;
+    prev=row.v;
+    prevDate=row.date;
+  }
+  const once=log(state(y,m,model,b,f).w,initial);
+  return [once,mistake,once!==null && mistake!==null ? mistake-once : null];
+}
+function metric(name,value,kind="") {
+  return "<div"+(kind ? ' class="'+kind+'"' : "")+"><dt>"+name+"</dt><dd>"+value+"</dd></div>";
+}
+function card(a,expanded) {
+  const delta=minus(a.w,a.v);
+  const pctShift=bps(divide(delta,a.v));
+  return '<article class="book" data-model="'+a.model+'"><div class="book-title"><span class="symbol">'+a.model+
+    '</span>'+names[a.model]+'</div><p class="amount" data-field="exit">'+dollars(a.w)+'<span class="unit">USD</span></p>'+
+    '<p class="amount-label">Оценка после выхода</p><dl class="metrics">'+
+    metric("По отметкам",dollars(a.v)+" USD")+
+    metric("Скидка",dollars(a.slip)+" USD")+metric("Комиссия",dollars(a.fee)+" USD")+
+    metric("Выход минус отметки",'<span class="loss" data-field="delta">'+dollars(delta,true)+" USD</span>","delta")+
+    metric("К оценке по отметкам",'<span data-field="bp">'+pctShift+" б.п.</span>")+
+    '</dl><details'+(expanded?' open':'')+'><summary>Расчетная касса и состав</summary><dl class="metrics">'+
+    metric("Касса в снимке",dollars(a.c)+" USD")+metric("Продажи к расчету",dollars(a.a)+" USD")+
+    metric("Дивидендные права",dollars(a.r)+" USD")+metric("Оставшиеся акции",dollars(a.s)+" USD")+
+    metric("Касса при погашении продаж",dollars(a.settled)+" USD")+
+    '</dl><p>Погашение включает и прежние продажи, и условную продажу оставшихся акций. Расходуемая сумма UNKNOWN</p></details></article>';
+}
+function setOptions(control,values,label,defaultValue) {
+  for (const value of values) {
+    const option=document.createElement("option");
+    option.value=String(value); option.textContent=label(value);
+    control.append(option);
+  }
+  control.value=String(defaultValue);
+}
+setOptions(controls.year,data.years,String,"2020");
+setOptions(controls.month,months.map((_,i)=>i+1),n=>months[n-1],12);
+setOptions(controls.b,data.b,String,10);
+setOptions(controls.f,data.f,String,3);
+function render() {
+  const y=controls.year.value, m=Number(controls.month.value), b=Number(controls.b.value), f=Number(controls.f.value);
+  const list=data.models.map(model=>state(y,m,model,b,f)), by=Object.fromEntries(list.map(x=>[x.model,x]));
+  const dates=new Set(list.map(a=>a.date));
+  document.getElementById("period").textContent =
+    dates.size===1 && list[0].date ? "Дата оценки "+list[0].date.split("-").reverse().join(".") : "Общая дата оценки UNKNOWN";
+  const expanded=new Set(Array.from(document.querySelectorAll(".book details[open]"), node=>node.closest(".book").dataset.model));
+  document.getElementById("books").innerHTML=list.map(a=>card(a,expanded.has(a.model))).join("");
+  document.getElementById("pairs").innerHTML=[["B","M"],["B","H"],["H","M"]].map(([l,r])=>{
+    const a=by[l], z=by[r], same=a.date && a.date===z.date;
+    const mark=same ? log(a.v,z.v) : null, exit=same ? log(a.w,z.w) : null;
+    return "<tr><td>"+l+"-"+r+"</td><td>"+dollars(same ? minus(a.v,z.v) : null,true)+"</td><td>"+
+      dollars(same ? minus(a.w,z.w) : null,true)+"</td><td>"+shownLog(mark!==null && exit!==null ? exit-mark : null)+"</td></tr>";
+  }).join("");
+  document.getElementById("bridge").innerHTML=data.models.map(model=>{
+    return "<tr><td>"+model+"</td>"+reversal(y,m,model,b,f).map(x=>"<td>"+shownLog(x)+"</td>").join("")+"</tr>";
+  }).join("");
+}
+for (const select of Object.values(controls)) select.addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

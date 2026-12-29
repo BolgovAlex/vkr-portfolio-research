@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Условная стоимость выхода | ВКР</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f4; --panel: #fff; --ink: #172625; --muted: #465858;
+  --line: #d7e0da; --accent: #006755; --tint: #e6f4ee;
+  --negative: #8d3027; --radius: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.48; }
+main { width: min(1120px, calc(100% - 48px)); margin: 36px auto 50px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(29px, 4vw, 46px); line-height: 1.12; letter-spacing: -.037em; }
+h2 { font-size: clamp(19px, 2.8vw, 24px); line-height: 1.24; letter-spacing: -.015em; }
+header p { color: var(--muted); margin-top: 9px; max-width: 720px; }
+.controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0 16px; }
+label { display: grid; gap: 5px; font-size: 13px; font-weight: 650; color: var(--muted); }
+select {
+  display: block; width: 100%; color: var(--ink); background: var(--panel); min-height: 44px;
+  border: 1px solid #aebdb6; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 15px;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#period { margin-bottom: 12px; color: var(--muted); }
+.books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.book { min-width: 0; padding: 15px 17px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.book-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.symbol {
+  display: inline-grid; place-items: center; border-radius: 6px; background: var(--tint);
+  color: #075548; width: 25px; height: 24px; flex: 0 0 25px;
+}
+.amount { font-size: clamp(24px, 3.25vw, 36px); letter-spacing: -.04em; font-weight: 760; margin: 4px 0 0; }
+.amount-label { color: var(--muted); margin-top: -1px; font-size: 13px; }
+.unit { font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--muted); padding-left: 4px; }
+.metrics { margin: 12px 0 0; display: grid; gap: 7px; }
+.metrics div { display: flex; justify-content: space-between; gap: 8px; }
+.metrics dt { color: var(--muted); }
+.metrics dd { margin: 0; text-align: right; white-space: nowrap; font-weight: 650; }
+.delta { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.loss { color: var(--negative); }
+details { margin-top: 11px; }
+summary { color: var(--accent); cursor: pointer; font-weight: 650; min-height: 28px; }
+details p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.explain { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 14px; margin: 16px 0; }
+.lower { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.block { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 17px; }
+.block p { color: var(--muted); font-size: 13px; margin-top: 7px; }
+table { width: 100%; border-collapse: collapse; margin-top: 7px; }
+th, td { padding: 7px 4px; font-size: 13px; text-align: right; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 650; }
+th:first-child, td:first-child { text-align: left; }
+td { white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+footer { margin-top: 14px; font-size: 13px; color: var(--muted); }
+@media (max-width: 860px) {
+  main { width: calc(100% - 32px); margin-top: 25px; }
+  .lower { grid-template-columns: 1fr; }
+  .books { gap: 9px; }
+  .book { padding-inline: 12px; }
+  .metrics { font-size: 13px; }
+}
+@media (max-width: 635px) {
+  main { width: calc(100% - 24px); margin-top: 20px; }
+  .controls { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 17px; }
+  .books { grid-template-columns: 1fr; }
+  .book { padding: 12px 14px; }
+  .amount { font-size: 30px; }
+  .metrics { font-size: 14px; }
+  .lower { gap: 10px; }
+  .block { padding: 12px 10px; }
+  th, td { font-size: 12px; padding-inline: 3px; }
+}
+@media print {
+  body { background: white; }
+  main { width: 100%; margin: 0; }
+  .book, .block, .explain { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Сколько остается при выходе</h1>
+  <p>Три архивные книги США на одной месячной дате. Измените скидку и комиссию для одной условной продажи оставшихся акций</p>
+</header>
+<form class="controls" aria-label="Дата и ставки выхода">
+  <label for="year">Год старта<select id="year"></select></label>
+  <label for="month">Месяц<select id="month"></select></label>
+  <label for="b">Скидка, б.п.<select id="b"></select></label>
+  <label for="f">Комиссия, б.п.<select id="f"></select></label>
+</form>
+<p id="period" aria-live="polite"></p>
+<section class="books" id="books" aria-label="Стоимость трех книг"></section>
+<div class="explain">На выбранной дате скидка уменьшает номинал оставшихся акций, затем комиссия начисляется на уменьшенную сумму. Другие месяцы служат альтернативами той же однократной продаже</div>
+<div class="lower">
+  <section class="block" aria-labelledby="pair-title">
+    <h2 id="pair-title">Разрывы между книгами</h2>
+    <p>Левая минус правая. Последний столбец показывает изменение логарифмического разрыва</p>
+    <table><thead><tr><th>Пара</th><th>По отметкам, USD</th><th>После выхода, USD</th><th>Сдвиг, б.п.</th></tr></thead><tbody id="pairs"></tbody></table>
+  </section>
+  <section class="block" aria-labelledby="repeat-title">
+    <h2 id="repeat-title">Ошибка повторного списания</h2>
+    <p>Рост к старту в логарифмических б.п. Ошибочный вариант каждый месяц берет текущую стоимость после выхода и делит ее на предыдущую оценку по отметкам</p>
+    <table><thead><tr><th>Книга</th><th>Один выход</th><th>Каждый месяц</th><th>Ошибка</th></tr></thead><tbody id="bridge"></tbody></table>
+  </section>
+</div>
+<footer>Архив разработки 2019-2021. Расчетная касса из снимка, продажи к расчету и требования хранятся отдельно. Фактическое исполнение и доступные к расходованию деньги неизвестны</footer>
+</main>
+<script id="data" type="application/json">__R100_DEMO_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const names = {H:"Келли, история", B:"Келли, бустинг", M:"Марковиц"};
+const months = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const controls = Object.fromEntries(["year","month","b","f"].map(id => [id,document.getElementById(id)]));
+const integer = new Intl.NumberFormat("ru-RU", {maximumFractionDigits:0});
+const printedLog = new Intl.NumberFormat("ru-RU", {minimumFractionDigits:3, maximumFractionDigits:3, signDisplay:"exceptZero"});
+const unknown = "UNKNOWN";
+function parse(raw) {
+  if (raw === "" || raw === undefined || raw === null) return null;
+  const [n,d="1"] = String(raw).split("/");
+  return {n:BigInt(n), d:BigInt(d)};
+}
+const q = (n,d=1n) => ({n:BigInt(n), d:BigInt(d)});
+const times = (a,b) => a && b ? q(a.n*b.n,a.d*b.d) : null;
+const plus = (a,b) => a && b ? q(a.n*b.d+b.n*a.d,a.d*b.d) : null;
+const minus = (a,b) => a && b ? q(a.n*b.d-b.n*a.d,a.d*b.d) : null;
+const divide = (a,b) => a && b && b.n>0n ? q(a.n*b.d,a.d*b.n) : null;
+const equal = (a,b) => a && b && a.n*b.d===b.n*a.d;
+const denominator = 10000n;
+const micro = 1000000n;
+function fixed(a,digits,signed=false) {
+  if (!a) return unknown;
+  const scale = 10n**BigInt(digits), abs = a.n < 0n ? -a.n : a.n;
+  const rounded = (2n*abs*scale+a.d)/(2n*a.d);
+  const sign = rounded===0n ? "" : a.n<0n ? "−" : signed ? "+" : "";
+  const rest = digits ? "," + String(rounded%scale).padStart(digits,"0") : "";
+  return sign + integer.format(rounded/scale) + rest;
+}
+const dollars = (a,signed=false) => fixed(divide(a,q(micro)),2,signed);
+const bps = a => fixed(times(a,q(denominator)),3,true);
+function log(a,b) {
+  const relative = divide(a,b);
+  return relative && relative.n>0n ? 10000*Math.log(Number(relative.n)/Number(relative.d)) : null;
+}
+const shownLog = x => x===null || !Number.isFinite(x) ? unknown : printedLog.format(x===0 ? 0 : x);
+function state(y,m,model,b,f) {
+  const row = data.rows[y+"/"+model+"/"+m] || {};
+  const v=parse(row.nav), s=parse(row.stocks), c=parse(row.cash), a=parse(row.sales), r=parse(row.rights);
+  const gross=times(s,q(denominator-BigInt(b),denominator)), slip=minus(s,gross), fee=times(gross,q(f,denominator));
+  const p=minus(gross,fee);
+  const stopped=row.stopRates?.some(([rb,rf])=>rb===b && rf===f);
+  const w=stopped ? null : minus(v,plus(slip,fee));
+  return {model,date:row.date,prevDate:row.prevDate,prevNav:parse(row.prevNav),v,s,c,a,r,w,slip,fee,
+          settled:plus(plus(c,a),p)};
+}
+function reversal(y,m,model,b,f) {
+  const initial=parse(data.start);
+  let prev=initial, prevDate=null, mistake=0;
+  for (let i=1;i<=m;i++) {
+    const row=state(y,i,model,b,f), step=log(row.w,prev);
+    if (!row.date || !row.prevDate || (prevDate && row.prevDate!==prevDate) || (row.prevNav && prev && !equal(row.prevNav,prev)) || step===null) {
+      mistake=null;
+      break;
+    }
+    mistake += step;
+    prev=row.v;
+    prevDate=row.date;
+  }
+  const once=log(state(y,m,model,b,f).w,initial);
+  return [once,mistake,once!==null && mistake!==null ? mistake-once : null];
+}
+function metric(name,value,kind="") {
+  return "<div"+(kind ? ' class="'+kind+'"' : "")+"><dt>"+name+"</dt><dd>"+value+"</dd></div>";
+}
+function card(a,expanded) {
+  const delta=minus(a.w,a.v);
+  const pctShift=bps(divide(delta,a.v));
+  return '<article class="book" data-model="'+a.model+'"><div class="book-title"><span class="symbol">'+a.model+
+    '</span>'+names[a.model]+'</div><p class="amount" data-field="exit">'+dollars(a.w)+'<span class="unit">USD</span></p>'+
+    '<p class="amount-label">Оценка после выхода</p><dl class="metrics">'+
+    metric("По отметкам",dollars(a.v)+" USD")+
+    metric("Скидка",dollars(a.slip)+" USD")+metric("Комиссия",dollars(a.fee)+" USD")+
+    metric("Выход минус отметки",'<span class="loss" data-field="delta">'+dollars(delta,true)+" USD</span>","delta")+
+    metric("К оценке по отметкам",'<span data-field="bp">'+pctShift+" б.п.</span>")+
+    '</dl><details'+(expanded?' open':'')+'><summary>Расчетная касса и состав</summary><dl class="metrics">'+
+    metric("Касса в снимке",dollars(a.c)+" USD")+metric("Продажи к расчету",dollars(a.a)+" USD")+
+    metric("Дивидендные права",dollars(a.r)+" USD")+metric("Оставшиеся акции",dollars(a.s)+" USD")+
+    metric("Касса при погашении продаж",dollars(a.settled)+" USD")+
+    '</dl><p>Погашение включает и прежние продажи, и условную продажу оставшихся акций. Расходуемая сумма UNKNOWN</p></details></article>';
+}
+function setOptions(control,values,label,defaultValue) {
+  for (const value of values) {
+    const option=document.createElement("option");
+    option.value=String(value); option.textContent=label(value);
+    control.append(option);
+  }
+  control.value=String(defaultValue);
+}
+setOptions(controls.year,data.years,String,"2020");
+setOptions(controls.month,months.map((_,i)=>i+1),n=>months[n-1],12);
+setOptions(controls.b,data.b,String,10);
+setOptions(controls.f,data.f,String,3);
+function render() {
+  const y=controls.year.value, m=Number(controls.month.value), b=Number(controls.b.value), f=Number(controls.f.value);
+  const list=data.models.map(model=>state(y,m,model,b,f)), by=Object.fromEntries(list.map(x=>[x.model,x]));
+  const dates=new Set(list.map(a=>a.date));
+  document.getElementById("period").textContent =
+    dates.size===1 && list[0].date ? "Дата оценки "+list[0].date.split("-").reverse().join(".") : "Общая дата оценки UNKNOWN";
+  const expanded=new Set(Array.from(document.querySelectorAll(".book details[open]"), node=>node.closest(".book").dataset.model));
+  document.getElementById("books").innerHTML=list.map(a=>card(a,expanded.has(a.model))).join("");
+  document.getElementById("pairs").innerHTML=[["B","M"],["B","H"],["H","M"]].map(([l,r])=>{
+    const a=by[l], z=by[r], same=a.date && a.date===z.date;
+    const mark=same ? log(a.v,z.v) : null, exit=same ? log(a.w,z.w) : null;
+    return "<tr><td>"+l+"-"+r+"</td><td>"+dollars(same ? minus(a.v,z.v) : null,true)+"</td><td>"+
+      dollars(same ? minus(a.w,z.w) : null,true)+"</td><td>"+shownLog(mark!==null && exit!==null ? exit-mark : null)+"</td></tr>";
+  }).join("");
+  document.getElementById("bridge").innerHTML=data.models.map(model=>{
+    return "<tr><td>"+model+"</td>"+reversal(y,m,model,b,f).map(x=>"<td>"+shownLog(x)+"</td>").join("")+"</tr>";
+  }).join("");
+}
+for (const select of Object.values(controls)) select.addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

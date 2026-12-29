@@ -1,0 +1,320 @@
+{
+  "role": "sol_3",
+  "status": "OK",
+  "base_commit": "93a6f6c1580c28f9d4975d51d68599bed40b473f",
+  "input_sha256": {
+    "research/hq_reviews/r100/shared/end.csv": "7b30b8fbe7bde78cf4083acc309c51ec93a73634e03c55fef038bf335e0dd34e",
+    "research/hq_reviews/r100/shared/months.csv": "fae19dab66013310faa164af36a4b092f66e95f1fe23b956a17b966d0b68b177"
+  },
+  "findings": {
+    "stage_rows": 270,
+    "end_pair_rows": 270,
+    "claim_rows": 108,
+    "monthly_book_rows": 108,
+    "monthly_dates": 36,
+    "common_order_rows": 116,
+    "stage_moves": {
+      "cash_to_after_sales": {
+        "FLIP": 210,
+        "SAME": 60
+      },
+      "after_sales_to_value": {
+        "SAME": 270
+      },
+      "nav_to_value": {
+        "SAME": 270
+      }
+    },
+    "cash_stage_flip_pairs_by_year": {
+      "2019": [
+        "B-H",
+        "B-M",
+        "H-M"
+      ],
+      "2020": [
+        "H-M"
+      ],
+      "2021": [
+        "B-H",
+        "B-M",
+        "H-M"
+      ]
+    },
+    "end_stage_ties": {
+      "nav_sign": 0,
+      "cash_sign": 0,
+      "after_sales_sign": 0,
+      "value_sign": 0
+    },
+    "end_zero_sales": 9,
+    "monthly_zero_sales": 108,
+    "monthly_zero_stock": 0,
+    "monthly_zero_rights": 9,
+    "claim_statuses": {
+      "NONE": 104,
+      "ROOT": 4
+    },
+    "zero_gap_v0": 0,
+    "zero_rights_gap": 7,
+    "two_zero_rights": 6,
+    "zero_slope_rows": [
+      {
+        "year": "2019",
+        "month": 1,
+        "pair": "H-M",
+        "date": "2019-01-31",
+        "left_rights_micro": "0",
+        "right_rights_micro": "0",
+        "gap_v0_micro": "1349288713/250",
+        "status": "NONE"
+      },
+      {
+        "year": "2019",
+        "month": 4,
+        "pair": "B-H",
+        "date": "2019-04-30",
+        "left_rights_micro": "0",
+        "right_rights_micro": "0",
+        "gap_v0_micro": "-2376189296",
+        "status": "NONE"
+      },
+      {
+        "year": "2019",
+        "month": 7,
+        "pair": "B-M",
+        "date": "2019-07-31",
+        "left_rights_micro": "0",
+        "right_rights_micro": "0",
+        "gap_v0_micro": "-590608271997/250",
+        "status": "NONE"
+      },
+      {
+        "year": "2019",
+        "month": 7,
+        "pair": "B-H",
+        "date": "2019-07-31",
+        "left_rights_micro": "0",
+        "right_rights_micro": "0",
+        "gap_v0_micro": "-1271358856877/500",
+        "status": "NONE"
+      },
+      {
+        "year": "2019",
+        "month": 7,
+        "pair": "H-M",
+        "date": "2019-07-31",
+        "left_rights_micro": "0",
+        "right_rights_micro": "0",
+        "gap_v0_micro": "90142312883/500",
+        "status": "NONE"
+      },
+      {
+        "year": "2019",
+        "month": 10,
+        "pair": "H-M",
+        "date": "2019-10-31",
+        "left_rights_micro": "120540000",
+        "right_rights_micro": "120540000",
+        "gap_v0_micro": "94044676279/500",
+        "status": "NONE"
+      },
+      {
+        "year": "2020",
+        "month": 6,
+        "pair": "H-M",
+        "date": "2020-06-30",
+        "left_rights_micro": "0",
+        "right_rights_micro": "0",
+        "gap_v0_micro": "204178303353/1000",
+        "status": "NONE"
+      }
+    ],
+    "roots": [
+      {
+        "year": "2020",
+        "month": 1,
+        "pair": "B-M",
+        "low_micro": "-13754885257/1000",
+        "high_micro": "66195114743/1000",
+        "status": "ROOT",
+        "v": "66195114743/79950000000",
+        "date": "2020-01-31",
+        "gap_v0_micro": "66195114743/1000",
+        "gap_v1_micro": "-13754885257/1000",
+        "rights_gap_micro": "-79950000",
+        "max_full_assumption_error_micro": "79950000",
+        "sign_v0": "GT",
+        "sign_v1": "LT",
+        "order_change": "FLIP",
+        "algebraic_v": "66195114743/79950000000",
+        "left_after_sales_micro": "12810851097098/125",
+        "right_after_sales_micro": "102420613662041/1000",
+        "left_rights_micro": "72540000",
+        "right_rights_micro": "152490000",
+        "zero_gap_v0": 0,
+        "zero_rights_gap": 0,
+        "both_rights_zero": 0,
+        "reason": ""
+      },
+      {
+        "year": "2020",
+        "month": 1,
+        "pair": "B-H",
+        "low_micro": "-7497150857/200",
+        "high_micro": "8122849143/200",
+        "status": "ROOT",
+        "v": "8122849143/15620000000",
+        "date": "2020-01-31",
+        "gap_v0_micro": "8122849143/200",
+        "gap_v1_micro": "-7497150857/200",
+        "rights_gap_micro": "-78100000",
+        "max_full_assumption_error_micro": "78100000",
+        "sign_v0": "GT",
+        "sign_v1": "LT",
+        "order_change": "FLIP",
+        "algebraic_v": "8122849143/15620000000",
+        "left_after_sales_micro": "12810851097098/125",
+        "right_after_sales_micro": "102446194531069/1000",
+        "left_rights_micro": "72540000",
+        "right_rights_micro": "150640000",
+        "zero_gap_v0": 0,
+        "zero_rights_gap": 0,
+        "both_rights_zero": 0,
+        "reason": ""
+      },
+      {
+        "year": "2020",
+        "month": 7,
+        "pair": "B-H",
+        "low_micro": "-48860279287/1000",
+        "high_micro": "19459720713/1000",
+        "status": "ROOT",
+        "v": "19459720713/68320000000",
+        "date": "2020-07-31",
+        "gap_v0_micro": "19459720713/1000",
+        "gap_v1_micro": "-48860279287/1000",
+        "rights_gap_micro": "-68320000",
+        "max_full_assumption_error_micro": "68320000",
+        "sign_v0": "GT",
+        "sign_v1": "LT",
+        "order_change": "FLIP",
+        "algebraic_v": "19459720713/68320000000",
+        "left_after_sales_micro": "28245801742197/250",
+        "right_after_sales_micro": "4518549889923/40",
+        "left_rights_micro": "126095000",
+        "right_rights_micro": "194415000",
+        "zero_gap_v0": 0,
+        "zero_rights_gap": 0,
+        "both_rights_zero": 0,
+        "reason": ""
+      },
+      {
+        "year": "2020",
+        "month": 7,
+        "pair": "H-M",
+        "low_micro": "-1728736699/50",
+        "high_micro": "1270513301/50",
+        "status": "ROOT",
+        "v": "1728736699/2999250000",
+        "date": "2020-07-31",
+        "gap_v0_micro": "-1728736699/50",
+        "gap_v1_micro": "1270513301/50",
+        "rights_gap_micro": "59985000",
+        "max_full_assumption_error_micro": "59985000",
+        "sign_v0": "LT",
+        "sign_v1": "GT",
+        "order_change": "FLIP",
+        "algebraic_v": "1728736699/2999250000",
+        "left_after_sales_micro": "4518549889923/40",
+        "right_after_sales_micro": "22599664396411/200",
+        "left_rights_micro": "194415000",
+        "right_rights_micro": "134430000",
+        "zero_gap_v0": 0,
+        "zero_rights_gap": 0,
+        "both_rights_zero": 0,
+        "reason": ""
+      }
+    ],
+    "strict_claim_flips": 4,
+    "largest_full_assumption_error": {
+      "year": "2019",
+      "month": 11,
+      "pair": "B-H",
+      "low_micro": "-1726860839083/1000",
+      "high_micro": "-1335320839083/1000",
+      "status": "NONE",
+      "v": null,
+      "date": "2019-11-29",
+      "gap_v0_micro": "-1335320839083/1000",
+      "gap_v1_micro": "-1726860839083/1000",
+      "rights_gap_micro": "-391540000",
+      "max_full_assumption_error_micro": "391540000",
+      "sign_v0": "LT",
+      "sign_v1": "LT",
+      "order_change": "SAME",
+      "algebraic_v": "-1335320839083/391540000000",
+      "left_after_sales_micro": "57907256185637/500",
+      "right_after_sales_micro": "117149833210357/1000",
+      "left_rights_micro": "45875000",
+      "right_rights_micro": "437415000",
+      "zero_gap_v0": 0,
+      "zero_rights_gap": 0,
+      "both_rights_zero": 0,
+      "reason": ""
+    },
+    "largest_absolute_gap": {
+      "year": "2020",
+      "month": 4,
+      "pair": "B-H",
+      "low_micro": "2767939497869/500",
+      "high_micro": "2813211997869/500",
+      "status": "NONE",
+      "v": null,
+      "date": "2020-04-30",
+      "gap_v0_micro": "2813211997869/500",
+      "gap_v1_micro": "2767939497869/500",
+      "rights_gap_micro": "-90545000",
+      "max_full_assumption_error_micro": "90545000",
+      "sign_v0": "GT",
+      "sign_v1": "GT",
+      "order_change": "SAME",
+      "algebraic_v": "30914417559/497500000",
+      "left_after_sales_micro": "55198772026221/500",
+      "right_after_sales_micro": "13096390007088/125",
+      "left_rights_micro": "110575000",
+      "right_rights_micro": "201120000",
+      "zero_gap_v0": 0,
+      "zero_rights_gap": 0,
+      "both_rights_zero": 0,
+      "reason": ""
+    },
+    "leader_changes": [
+      {
+        "year": "2020",
+        "month": 1,
+        "date": "2020-01-31",
+        "leaders": [
+          "B",
+          "H"
+        ]
+      },
+      {
+        "year": "2020",
+        "month": 7,
+        "date": "2020-07-31",
+        "leaders": [
+          "M",
+          "H"
+        ]
+      }
+    ]
+  },
+  "scope_status": {
+    "actual_receipt": "UNKNOWN",
+    "available_cash": "UNKNOWN",
+    "strict_S01": "UNKNOWN",
+    "annual_scenario_risk": "UNKNOWN",
+    "new_trading": "STOP"
+  },
+  "issues": []
+}
