@@ -1,0 +1,233 @@
+{
+  "role": "sol_3",
+  "status": "OK",
+  "base_commit": "7e69b4bca9210f83af78c988bae65ef8da7e8334",
+  "input_manifest": "research/hq_reviews/r96/sol_3.sha256",
+  "findings": {
+    "coverage": {
+      "period": "2019/2021",
+      "price_checks": 18941,
+      "signal_gaps": 16,
+      "close_gaps": 408,
+      "price_gaps": 424,
+      "excluded": 404,
+      "remaining": 20,
+      "event_conditions_missing": 40,
+      "events_excluded": 20,
+      "dated_rights_overlap": 20,
+      "kept": 13,
+      "new": 4,
+      "exit": 3,
+      "positions_unknown": 20,
+      "inputs": "research/hq_reviews/r85/acceptance/output/summary.csv + research/hq_reviews/r85/acceptance/output/overlap.csv; суммы двух отдельных стартов"
+    },
+    "right_price_overlap": {
+      "period": "2019/2021",
+      "keys": 20,
+      "cta_matched": 7,
+      "cta_stop": 13,
+      "conditional_rate": 17,
+      "both": 7,
+      "only_rate": 10,
+      "only_cta": 0,
+      "neither": 3,
+      "rate_carried_outside": 4,
+      "rate_added": 13,
+      "rate_without_units": 2,
+      "rate_record_absent": 1,
+      "unscaled_match": 19,
+      "scaled_match": 4,
+      "cta_scaled_conflicts": 7,
+      "no_later_signal_in_window": 5,
+      "next_signal_known": 12,
+      "next_signal_zero": 12,
+      "inputs": "research/hq_reviews/r85/acceptance/output/overlap.csv + research/hq_reviews/r86/acceptance/output/priority.csv + research/hq_reviews/r87/acceptance/output/coverage.csv + research/hq_reviews/r87/acceptance/output/joint.csv + research/hq_reviews/r88/acceptance/output/cases.csv",
+      "key": "год старта, сигнал, дата, выпуск; CTA PRIORITY"
+    },
+    "nominal_unknown": [
+      {
+        "symbol": "MRK",
+        "date": "2021-03-12",
+        "reason": "Подтверждение валюты и суммы на акцию того времени"
+      },
+      {
+        "symbol": "T",
+        "date": "2021-04-08",
+        "reason": "Подтверждение валюты и суммы на акцию того времени"
+      },
+      {
+        "symbol": "O",
+        "date": "2021-04-30",
+        "reason": "Запись события по выпуску и дате с номиналом"
+      }
+    ],
+    "nee": {
+      "key": "NEE_100",
+      "event_date": "2019-05-31",
+      "paid_close": "2019-06-17",
+      "available_open": "2019-06-18",
+      "security_id": "CUSIP.65339F101",
+      "signal_before": "2019-04-30",
+      "next_signal": "2019-05-31",
+      "shares": 100,
+      "previous_close_usd": "198.940000",
+      "event_close_usd": "198.21",
+      "previous_position_usd": "19894.000000",
+      "event_position_usd": "19821.00",
+      "stock_change_usd": "-73.000000",
+      "break_even_rate_usd": "0.730000",
+      "rate_usd": "1.250000000",
+      "right_usd": "125.000000000",
+      "event_stock_and_right_usd": "19946.000000000",
+      "value_change_usd": "52.000000000",
+      "secondary_candidate_rate_usd": "0.312500000",
+      "secondary_right_usd": "31.250000000",
+      "secondary_value_change_usd": "-41.750000000",
+      "available_at_signal_usd": "0.000000000",
+      "available_at_model_open_usd": "125.000000000",
+      "actually_available_usd": "UNKNOWN",
+      "source_paths": "research/hq_reviews/r86/acceptance/output/priority.csv + research/hq_reviews/r87/acceptance/output/joint.csv + research/hq_reviews/r88/acceptance/output/cases.csv",
+      "source_key": "2019/2019-04-30/2019-05-31/CUSIP.65339F101",
+      "assumed_quantity": "100 акций до и после события, без сделки"
+    },
+    "archive": {
+      "year": "2020",
+      "pair": "H-M",
+      "month": "8",
+      "start": "2020-07-31",
+      "end": "2020-08-31",
+      "year_start": "2019-12-31",
+      "year_end": "2020-12-31",
+      "full_month_q": "13125965095230725948623/13126852903538204159184",
+      "no_rights_month_q": "13096340620182091061123/13088610316992322971684",
+      "month_shift_q": "4775381580437850206282921400294322960161212/4772240060164388853912102661773060701883087",
+      "full_month_bp": "-0.67635276933568398866281470785940403136157806327512366868952617379",
+      "no_rights_month_bp": "5.9043864033903912709051462419998615861529311592446321159712209858",
+      "month_shift_bp": "6.5807391727260752595679609498592656175145092225197557846607471761",
+      "start_effect_q": "4270376720781679060457/4268113522231787615457",
+      "end_effect_q": "3354773051191416848148/3354343811597350293773",
+      "start_effect_bp": "5.3011680952480910455527786043205697294224941633716513652912759291",
+      "end_effect_bp": "1.2795710774779842140151823455386958880920150591481044193694724079",
+      "full_year_q": "116294549600/116043921729",
+      "no_rights_year_q": "116153159600/115903596729",
+      "year_shift_q": "11232390134332037457/11232463815515906882",
+      "full_year_mean_bp": "1.7978653210802298555224157347736311205896848015183234262571338246",
+      "no_rights_year_mean_bp": "1.7923989168298260876841824775253402694657337676424613722533793464",
+      "year_shift_sum_bp": "-0.065596851004845214058799086979490213487412406510344648045053683187",
+      "year_shift_mean_bp": "-0.0054664042504037678382332572482908511239510338758620540037544735989",
+      "inputs": "research/hq_reviews/r95/results/sol_3/output/sign_changes.csv + research/hq_reviews/r95/results/sol_3/output/month_transfers.csv + research/hq_reviews/r95/results/sol_3/output/panel.csv + research/hq_reviews/r95/acceptance/output/comparison.csv",
+      "source_key": "2020/H-M/8/no_rights"
+    },
+    "masked_price_errors": [
+      {
+        "sample": "MASK_FOUR",
+        "method": "PREV",
+        "n": 14214,
+        "dates": 408,
+        "before_bp": "77.979913",
+        "after_bp": "",
+        "source_path": "research/hq_reviews/r86/acceptance/output/common.csv",
+        "source_key": "BOTH/FOUR/ALL/PREV/mae_bp",
+        "comparison_key": ""
+      },
+      {
+        "sample": "MASK_FOUR",
+        "method": "MEAN5",
+        "n": 14214,
+        "dates": 408,
+        "before_bp": "114.301762",
+        "after_bp": "",
+        "source_path": "research/hq_reviews/r86/acceptance/output/common.csv",
+        "source_key": "BOTH/FOUR/ALL/MEAN5/mae_bp",
+        "comparison_key": ""
+      },
+      {
+        "sample": "MASK_FOUR",
+        "method": "MED5",
+        "n": 14214,
+        "dates": 408,
+        "before_bp": "117.584999",
+        "after_bp": "",
+        "source_path": "research/hq_reviews/r86/acceptance/output/common.csv",
+        "source_key": "BOTH/FOUR/ALL/MED5/mae_bp",
+        "comparison_key": ""
+      },
+      {
+        "sample": "MASK_FOUR",
+        "method": "PEERS",
+        "n": 14214,
+        "dates": 408,
+        "before_bp": "63.184895",
+        "after_bp": "",
+        "source_path": "research/hq_reviews/r86/acceptance/output/common.csv",
+        "source_key": "BOTH/FOUR/ALL/PEERS/mae_bp",
+        "comparison_key": ""
+      },
+      {
+        "sample": "MASK_EVENT",
+        "method": "PREV",
+        "n": 246,
+        "dates": 171,
+        "before_bp": "102.712082408",
+        "after_bp": "85.482998987",
+        "source_path": "research/hq_reviews/r88/acceptance/output/correction.csv",
+        "source_key": "BOTH/PAIR/PREV/before_bp,after_bp",
+        "comparison_key": "research/hq_reviews/r86/acceptance/output/common.csv BOTH/PAIR/EVENT/PREV"
+      },
+      {
+        "sample": "MASK_EVENT",
+        "method": "PEERS",
+        "n": 246,
+        "dates": 171,
+        "before_bp": "93.605673744",
+        "after_bp": "66.066364786",
+        "source_path": "research/hq_reviews/r88/acceptance/output/correction.csv",
+        "source_key": "BOTH/PAIR/PEERS/before_bp,after_bp",
+        "comparison_key": "research/hq_reviews/r86/acceptance/output/common.csv BOTH/PAIR/EVENT/PEERS"
+      }
+    ],
+    "cta_price_errors": [
+      {
+        "sample": "CTA_EVENT",
+        "method": "PREV",
+        "n": 7,
+        "dates": 7,
+        "issues": 3,
+        "before_bp": "54.73",
+        "after_bp": "56.37",
+        "source_path": "research/hq_reviews/r88/acceptance/CHAPTER.md",
+        "source_key": "Почему по NEE меняется знак / На семи спорных датах с ориентиром CTA",
+        "comparison_key": "research/hq_reviews/r87/acceptance/output/joint.csv CTA-совпадения по cta_cents"
+      },
+      {
+        "sample": "CTA_EVENT",
+        "method": "PEERS",
+        "n": 7,
+        "dates": 7,
+        "issues": 3,
+        "before_bp": "71.75",
+        "after_bp": "53.32",
+        "source_path": "research/hq_reviews/r88/acceptance/CHAPTER.md",
+        "source_key": "Почему по NEE меняется знак / На семи спорных датах с ориентиром CTA",
+        "comparison_key": "research/hq_reviews/r87/acceptance/output/joint.csv CTA-совпадения по cta_cents"
+      }
+    ]
+  },
+  "limits": [
+    "Проверка относится к условным данным разработки США за 2019 и 2021 годы и к отдельным архивным счетам 2020 года",
+    "Фактические позиции на спорных датах, официальные закрытия, зачисления и расходуемость денег остаются UNKNOWN",
+    "Два совпадающих сообщения CTA служат ценовым ориентиром одного потока",
+    "Ошибка на пропусках вне контрольных выборок остается UNKNOWN",
+    "Рыночный повтор остается STOP, годовой риск и допуск по S01 остаются UNKNOWN"
+  ],
+  "scope_status": {
+    "actual_holdings": "UNKNOWN",
+    "actual_payment": "UNKNOWN",
+    "actual_cash_available": "UNKNOWN",
+    "annual_risk": "UNKNOWN",
+    "strict_S01": "UNKNOWN",
+    "market_replay": "STOP"
+  },
+  "issues": {},
+  "claim_count": 103
+}
