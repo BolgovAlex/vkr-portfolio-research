@@ -116,7 +116,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
         year,
         model,
     )
-    check(len(path["days"]) == len(sessions) - 1 == 252, "calendar")
+    check(0 < len(path["days"]) <= len(sessions) - 1 == 252, "calendar")
     stock, due, rights = {}, [], []
     cash = nav = peak = START
     posted = 0
@@ -395,7 +395,8 @@ def check_book(case, grid, path, book, claims, trades, tables):
                 "fees_micro": cost,
             }
         )
-    check(count == 12 and not evidence and not cross, year, model, "coverage")
+    expected = sum(month["next_session"] <= day for month in case["signals"].values())
+    check(count == expected and not evidence and not cross, year, model, "coverage")
     check(
         nav == START + accrued - fees + change == book["nav_micro"]
         and book["executed_nominal_micro"] == gross
@@ -434,6 +435,8 @@ def check_book(case, grid, path, book, claims, trades, tables):
     return dict(
         year=year,
         model=model,
+        through=day,
+        transitions=n,
         orders=order_count,
         price_move_micro=change,
         earned_micro=accrued,

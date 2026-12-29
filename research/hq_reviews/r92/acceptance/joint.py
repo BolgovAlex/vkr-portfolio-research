@@ -88,10 +88,45 @@ def calculate(year):
     stamp = sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()
     paths = {m: driver.drive(case, grid, m, dispatch) for m in "HBM"}
     need(stamp == sha256(json.dumps(case, sort_keys=True).encode()).hexdigest(), year, "case")
-    comparison = driver.compare(paths)
-    claims = {m: rights.summarize(path) for m, path in paths.items()}
-    trades = {m: execution.summarize(path) for m, path in paths.items()}
-    return case, grid, paths, comparison, claims, trades
+    return case, grid, paths
+
+
+def common_slice(path, count, through):
+    return dict(
+        path, status="OK", issues=[], prefix=True, available_through=through, days=path["days"][:count]
+    )
+
+
+def horizon(paths, result, table):
+    """Сохраняем индивидуальную границу даже при отсутствии общего результата"""
+    n = min(len(p["days"]) for p in paths.values())
+    need(
+        result.get("transitions") == n and result["status"] == ("OK" if n else "UNKNOWN"),
+        "comparison",
+        result.get("issues"),
+    )
+    for m, path in paths.items():
+        days = path["days"]
+        last = days[-1]["day"]["account"] if days else path["initial"]
+        need(last["date"] == result["limits"][m]["last_date"], m, "last date")
+        table.append(
+            dict(
+                year=path["year"],
+                model=m,
+                status=path["status"],
+                transitions=len(days),
+                last_date=last["date"],
+                stop_date=path.get("stop_date"),
+                stop_op=path.get("stop_op"),
+                issues=json.dumps(path["issues"], ensure_ascii=False, sort_keys=True),
+                account=json.dumps(last, sort_keys=True, separators=(",", ":")),
+                common_date=result["last_date"],
+                common_transitions=n,
+                comparison=result["status"],
+                annual="OK" if n == 252 else "UNKNOWN",
+            )
+        )
+    return n
 
 
 def match(path_h, path_m):
@@ -166,24 +201,25 @@ def compare_pairs(year, books, result, table):
 def join(data, tables, baseline):
     from reconcile import check_book
 
-    case, grid, paths, result, claims, trades = data
+    case, grid, paths = data
     year = case["year"]
+    result = driver.compare(paths)
+    n = horizon(paths, result, tables["coverage"])
+    if n == 0:
+        return
+    if n < 252:
+        paths = {m: common_slice(path, n, result["last_date"]) for m, path in paths.items()}
+    claims = {m: rights.summarize(path) for m, path in paths.items()}
+    trades = {m: execution.summarize(path) for m, path in paths.items()}
     for m in "HBM":
-        for report in paths[m], claims[m], trades[m]:
+        for report in claims[m], trades[m]:
             need(report["status"] == "OK", year, m, report.get("issues"))
         need(
-            len(paths[m]["days"]) == trades[m]["transitions"] == claims[m]["confirmed_transitions"] == 252,
+            len(paths[m]["days"]) == trades[m]["transitions"] == claims[m]["confirmed_transitions"] == n,
             year,
             m,
             "length",
         )
-    need(
-        result["status"] == "OK"
-        and result["transitions"] == 252
-        and result["last_date"] == max(case["sessions"]),
-        year,
-        result.get("issues"),
-    )
     match(paths["H"], paths["M"])
     books = {}
     for m in "HBM":
@@ -207,14 +243,17 @@ def join(data, tables, baseline):
         record = check_book(case, grid, path, result["books"][m], claims[m], trades[m], tables)
         books[m] = record
         tables["books"].append(record)
-        tables["base"].append(contrast(record, baseline[year, m]))
+        if n == 252:
+            tables["base"].append(contrast(record, baseline[year, m]))
         for row in claims[m]["claims"]:
             tables["claims"].append(dict(year=year, model=m, **row))
     compare_pairs(year, books, result, tables["pairs"])
 
 
 def validate(tables):
-    need(len(tables["certificates"]) == 288 and len(tables["daily"]) == 1512, "calendar")
+    need(len(tables["daily"]) == sum(r["common_transitions"] for r in tables["coverage"]), "calendar")
+    if all(r["annual"] == "OK" for r in tables["coverage"]):
+        need(len(tables["certificates"]) == 288, "certificates")
     by_day = Counter()
     for r in tables["orders"]:
         by_day[r["year"], r["model"], r["date"]] += r["quote_move_micro_at_order_size"]
@@ -225,11 +264,8 @@ def validate(tables):
         need(book["post_trade_move_error_micro"] == book["quote_move_at_order_size_micro"], "shift")
 
 
-def assemble(out):
-    from chart import draw
-
-    baseline = base_table()
-    tables = {
+def empty_tables():
+    return {
         key: []
         for key in (
             "daily",
@@ -241,15 +277,62 @@ def assemble(out):
             "pairs",
             "claims",
             "positions",
+            "coverage",
         )
     }
+
+
+def check_limits(data, baseline):
+    """Изолированные срезы сохраненного пути без повторной подачи заявок"""
+    case, grid, paths = data
+    results = []
+    for n, status in ((0, "UNKNOWN"), (1, "STOP"), (251, "UNKNOWN")):
+        days = paths["H"]["days"]
+        cut = dict(
+            paths["H"],
+            status=status,
+            issues=[dict(key="H", reason="SYNTHETIC_PROBE")],
+            stop_op="decide" if not n else "close",
+            stop_date=days[n]["date"] if n else days[0]["signal"],
+            days=days[:n],
+        )
+        trial = empty_tables()
+        join((case, grid, dict(paths, H=cut)), trial, baseline)
+        validate(trial)
+        row = trial["coverage"][0]
+        need(
+            not trial["base"]
+            and row["annual"] == "UNKNOWN"
+            and row["status"] == status
+            and len(trial["pairs"]) == (3 if n else 0)
+            and len(trial["daily"]) == 3 * n
+            and row["common_transitions"] == n
+            and row["last_date"] == row["common_date"]
+            and all(b["through"] == row["common_date"] for b in trial["books"]),
+            n,
+            "prefix",
+        )
+        results.append(row)
+    return results
+
+
+def assemble(out):
+    from chart import draw
+
+    baseline = base_table()
+    tables = empty_tables()
     for year in ("2019", "2021"):
-        join(calculate(year), tables, baseline)
+        data = calculate(year)
+        join(data, tables, baseline)
+        if year == "2019" and all(len(p["days"]) == 252 for p in data[2].values()):
+            tables["prefix_probes"] = check_limits(data, baseline)
     validate(tables)
     out.mkdir()
     for key, rows in tables.items():
-        write_table(out, key, rows)
-    draw(tables, out / "movement.svg")
+        if rows:
+            write_table(out, key, rows)
+    if len(tables["base"]) == 6:
+        draw(tables, out / "movement.svg")
     print("R92", {k: len(v) for k, v in tables.items()})
 
 
