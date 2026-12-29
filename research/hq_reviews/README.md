@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R88](r88/HQ_REVIEW_R88.md) | Как учесть дивиденд при пропуске цены | [Опорные суммы](r88/README.md), [модель](r88/CONTRACT.md), [допуск](r88/ADMISSION.md). Выполняется |
 | [R87](r87/HQ_REVIEW_R87.md) | Что меняет восстановление цены в день дивиденда | [Раздел главы](r87/acceptance/CHAPTER.md), [20 позиций](r87/acceptance/output/joint.csv), [приемка](r87/acceptance/review/RESULT.md) |
 | [R86](r86/HQ_REVIEW_R86.md) | Как восстановить пропуски цен и проверить косвенные оценки | [Раздел главы](r86/acceptance/CHAPTER.md), [20 случаев](r86/acceptance/output/priority.csv), [приемка](r86/acceptance/review/RESULT.md) |
 | [R85](r85/HQ_REVIEW_R85.md) | Какие пробелы могли затронуть портфель | [Раздел главы](r85/acceptance/CHAPTER.md), [20 ключей](r85/acceptance/output/overlap.csv), [приемка](r85/acceptance/review/RESULT.md) |
