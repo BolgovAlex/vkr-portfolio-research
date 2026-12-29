@@ -208,9 +208,6 @@ def run():
     )
     common = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip())
     demand(digest((common / "hq-release-88").read_bytes()) == grant["ticket_sha256"])
-    targets = keys(git("show", BASE + ":" + SOURCE))
-    sources = list(parse((HERE / "sources.csv").read_bytes()))
-    demand(len(sources) == len({s["path"] for s in sources}) == 38)
     demand(not OUT.exists())
     allowed()
     with (common / "hq-release-88-used").open("x") as marker:
@@ -221,6 +218,9 @@ def run():
         docs = []
         headers = []
         try:
+            targets = keys(git("show", BASE + ":" + SOURCE))
+            sources = list(parse((HERE / "sources.csv").read_bytes()))
+            demand(len(sources) == len({s["path"] for s in sources}) == 38)
             for src in sources:
                 allowed()
                 path = src["path"]
