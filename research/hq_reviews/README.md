@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R98](r98/HQ_REVIEW_R98.md) | Когда дополнительный расход несовместим с сохраненными заявками | [План](r98/PLAN.md), [данные](r98/README.md), [задания](r98/HQ_REVIEW_R98.md). Выполняется |
+| [R98](r98/HQ_REVIEW_R98.md) | Когда дополнительный расход несовместим с сохраненными заявками | [Вывод](r98/acceptance/CHAPTER.md), [демонстрация](r98/results/sol_2/output/demo.html), [приемка](r98/acceptance/README.md) |
 | [R97](r97/HQ_REVIEW_R97.md) | Как исполнение по отдельной цене меняет следующие решения | [Вывод](r97/acceptance/CHAPTER.md), [счета](r97/acceptance/output/books.csv), [приемка](r97/acceptance/README.md) |
 | [R96](r96/HQ_REVIEW_R96.md) | Как объяснить результаты США в рукописи и на защите | [Разделы](r96/acceptance/CHAPTER.md), [демонстрация](r96/results/sol_2/output/demo.html), [приемка](r96/acceptance/README.md) |
 | [R95](r95/HQ_REVIEW_R95.md) | Какой эффект различим по месячным данным трех годовых стартов | [Глава](r95/acceptance/CHAPTER.md), [интервалы](r95/results/astra/output/intervals.svg), [приложение](r95/results/sol_2/output/months.html), [приемка](r95/acceptance/README.md) |
