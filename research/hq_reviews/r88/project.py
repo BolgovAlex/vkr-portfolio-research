@@ -1,13 +1,13 @@
 """Один выпуск по закрепленным производным таблицам и техническим заголовкам"""
 
 import csv
-import gzip
 import hashlib
 import io
 import json
 import os
 import re
 import subprocess as sp
+import zlib
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -16,7 +16,7 @@ BASE = "889a2c0cfb3f4729e00399f8ad95e387673aa53a"
 IDENT = "US_DATED_TERMS_88"
 KEY = ["year", "signal", "date", "security_id", "symbol"]
 COLS = KEY + (
-    "group table line source_id legal_id amount_usd record pay announced source_url evidence_grade amount_basis source_amount_usd source_amount_basis ex_evidence usable row_sha256".split()
+    "group table line source_id legal_id raw_value unit_field amount_usd record pay announced source_url evidence_grade amount_basis source_amount_usd source_amount_basis ex_evidence usable row_sha256".split()
 )
 OUT = HERE / "shared"
 SOURCE = "research/hq_reviews/r87/acceptance/output/joint.csv"
@@ -112,6 +112,8 @@ def select(entry, raw, targets):
             val("security_id"),
             val("legal_security_id"),
             rec[amt],
+            rec.get("currency", "USD" if amt == "amount_usd" else "UNKNOWN"),
+            rec[amt] if amt == "amount_usd" and rec.get("currency", "USD") == "USD" else "",
             when("record_date"),
             when("pay_date"),
             when("announced_date") or when("publication_date"),
@@ -128,12 +130,44 @@ def select(entry, raw, targets):
         yield row
 
 
-def header(entry, raw, targets):
+def prefix(stream):
+    # Ровно две строки, предел распаковки одного шага - один байт
+    decomp = zlib.decompressobj(31)
+    pair = []
+    line = bytearray()
+    for _ in range(32768):
+        chunk = decomp.unconsumed_tail or stream.read(1)
+        demand(chunk)
+        piece = decomp.decompress(chunk, 1)
+        line.extend(piece)
+        demand(len(line) <= 8192)
+        if piece == b"\n":
+            pair.append(bytes(line))
+            line.clear()
+            if len(pair) == 2:
+                return pair
+    raise ValueError("STOP")
+
+
+def technical(entry, targets):
+    with sp.Popen(
+        ["git", "--no-lazy-fetch", "cat-file", "blob", entry["oid"]],
+        cwd=HERE,
+        env={**os.environ, "GIT_ALLOW_PROTOCOL": "", "GIT_NO_LAZY_FETCH": "1"},
+        bufsize=0,
+        stdout=sp.PIPE,
+        stderr=sp.DEVNULL,
+    ) as proc:
+        try:
+            return header(entry, proc.stdout, targets)
+        finally:
+            proc.stdout.close()
+
+
+def header(entry, stream, targets):
     day = Path(entry["path"]).name.split(".")[0]
     demand(date.fromisoformat(day).year in {2019, 2021} and day not in {d for d, s in targets})
-    with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:
-        banner = f.readline(4096)
-        fields = f.readline(8192)
+    banner, fields = prefix(stream)
     demand(banner.endswith(b"\n") and fields.endswith(b"\n") and b"Symbol" in fields)
     demand(str(day[:4]).encode() in banner and b"," in fields)
     return [
@@ -143,6 +177,13 @@ def header(entry, raw, targets):
         fields.decode("ascii").rstrip("\r\n"),
         digest(banner + fields),
     ]
+
+
+def coverage(targets, docs):
+    for k in sorted(targets.values()):
+        rows = [r for r in docs if r[: len(KEY)] == k]
+        count = sum(bool(r[COLS.index("amount_usd")]) and r[len(KEY)] != "audit" for r in rows)
+        yield k + [len(rows), count, "CANDIDATE" if count else "NO_USD_ROW" if rows else "ABSENT"]
 
 
 def csv_file(name, fields, rows):
@@ -184,20 +225,23 @@ def run():
                 allowed()
                 path = src["path"]
                 demand(git("rev-parse", BASE + ":" + path).decode().strip() == src["oid"])
-                raw = git("cat-file", "blob", src["oid"])
                 if src["group"] == "header":
-                    headers.append(header(src, raw, targets))
+                    headers.append(technical(src, targets))
+                    checksum = headers[-1][-1]
                     hits = 1
                 else:
+                    raw = git("cat-file", "blob", src["oid"])
+                    checksum = digest(raw)
                     rows = list(select(src, raw, targets))
                     docs.extend(rows)
                     hits = len(rows)
-                print(src["oid"], digest(raw), hits, file=log)
+                print(src["oid"], checksum, hits, file=log)
             demand(len(headers) == len({r[0][:7] for r in headers}) == 24)
             allowed()
             csv_file("terms.csv", COLS, sorted(docs))
             csv_file("headers.csv", ["date", "oid", "banner", "fields", "prefix_sha256"], sorted(headers))
-            for n in ("terms.csv", "headers.csv"):
+            csv_file("coverage.csv", KEY + ["hits", "usd_rows", "lookup"], coverage(targets, docs))
+            for n in ("terms.csv", "headers.csv", "coverage.csv"):
                 print(n, digest((OUT / n).read_bytes()), file=log)
             print("END", file=log)
         except BaseException as ex:
