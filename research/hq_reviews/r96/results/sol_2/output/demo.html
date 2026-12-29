@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Портфельные результаты США</title>
+<style>
+:root { color-scheme:light; --bg:#f4f3ef; --white:#fff; --ink:#142827; --sub:#435956; --edge:#ced7d2; --accent:#175e50; --down:#96382d; --soft:#e9f1ed; }
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Arial,sans-serif}
+main {max-width:1312px;margin:0 auto;padding:32px 32px 42px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(34px,4vw,51px);line-height:1.04;letter-spacing:-.05em}
+h2 {font-size:24px;line-height:1.16;letter-spacing:-.027em}
+h3 {font-size:17px}
+.head {display:flex;justify-content:space-between;align-items:end;gap:18px}
+.sub {color:var(--sub);margin-top:7px}
+a {color:var(--accent);font-weight:680;text-underline-offset:3px}
+a:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #08786d;outline-offset:3px}
+.jump {white-space:nowrap;margin-bottom:3px}
+.top {margin-top:22px;border:1px solid var(--edge);background:var(--white);border-radius:13px;padding:17px 19px}
+.topline {display:flex;align-items:end;justify-content:space-between;gap:10px}
+.topline label {font-size:14px;font-weight:650;color:var(--sub);display:flex;align-items:center;gap:8px}
+select {font:inherit;background:white;color:var(--ink);border:1px solid #91a6a0;border-radius:6px;min-height:40px;padding:4px 11px}
+.yearset {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.year {border:1px solid var(--edge);background:white;border-radius:8px;color:var(--ink);text-align:left;padding:9px 13px;cursor:pointer;font:inherit;min-width:0}
+.year[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+.year span {display:block}
+.year-name {font-size:14px;font-weight:690}
+.year strong {display:block;font-size:clamp(22px,3vw,37px);line-height:1.18;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.positive {color:var(--accent)}
+.negative {color:var(--down)}
+caption,.unit {color:var(--sub);font-size:13px;text-align:left}
+#annual-story {margin-top:10px;font-weight:680}
+#period {margin-top:3px;color:var(--sub);font-size:14px}
+#status-note {color:var(--down);margin-top:6px}
+#status-note:empty {display:none}
+.grid {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(295px,1fr);gap:14px;margin:14px 0}
+.card {min-width:0;padding:17px 19px;border:1px solid var(--edge);border-radius:13px;background:var(--white)}
+.plot {display:grid;grid-template-columns:45px minmax(0,1fr);margin:13px 0 10px}
+.axis {height:158px;position:relative;font-size:12px;color:var(--sub);text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+.axis span {position:absolute;right:6px;transform:translateY(-50%)}
+.axis .a0 {top:50%} .axis .a1 {top:0} .axis .a2 {top:100%}
+.bars {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-width:0}
+.month {appearance:none;background:transparent;border:0;padding:0;min-width:0;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.slot {margin:0 2px;display:block;position:relative;height:158px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.slot::before {content:"";position:absolute;left:-2px;right:-2px;top:50%;border-top:1px solid #8a9e97}
+.month[aria-pressed=true] .slot,.month:hover .slot {background:var(--soft)}
+.bar {position:absolute;left:22%;right:22%;bottom:var(--low);height:var(--height);min-height:2px;border-radius:2px;background:var(--accent)}
+.bar.down {background:var(--down)}
+.month-label {display:block;font-size:clamp(10px,1.2vw,13px);padding-top:4px}
+.detail {padding:9px 12px;background:var(--soft);border-radius:7px;min-height:59px;font-variant-numeric:tabular-nums}
+.detail strong,.detail span {display:block}
+.detail span {color:var(--sub);font-size:14px}
+table {border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td {padding:7px 4px;line-height:1.34;border-bottom:1px solid #e4e9e5;text-align:left;vertical-align:top}
+thead th {color:var(--sub);font-size:13px;font-weight:650}
+tbody th {font-weight:620}
+.num {text-align:right;white-space:nowrap}
+.troughs {margin-top:11px;color:var(--sub);font-size:14px}
+.troughs p+p {margin-top:6px}
+summary {cursor:pointer;font-weight:680;font-size:14px;margin-top:12px}
+#versions {margin-top:14px;scroll-margin-top:12px}
+.bridge-sign {font-weight:650}
+.explanation {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}
+.explanation div {background:var(--soft);border-radius:8px;padding:10px 12px}
+.explanation strong,.explanation span {display:block}
+.explanation span {font-weight:700;font-variant-numeric:tabular-nums}
+footer {margin-top:17px;border-top:1px solid var(--edge);padding-top:10px;color:var(--sub);font-size:13px}
+@media (max-width:800px) {
+ main {padding:21px 15px 32px}
+ .head {display:block}
+ .jump {display:inline-block;margin-top:9px}
+ .grid {grid-template-columns:1fr}
+ .card,.top {padding:14px}
+}
+@media (max-width:460px) {
+ main {padding:16px 10px 24px}
+ .yearset {gap:5px}
+ .year {padding:8px 6px}
+ .topline h2 {font-size:19px}
+ h2 {font-size:21px}
+ .plot {grid-template-columns:32px minmax(0,1fr)}
+ .slot {margin:0 1px}
+ .bar {left:15%;right:15%}
+ .explanation {grid-template-columns:1fr}
+ th,td {font-size:13px}
+ thead th {font-size:12px}
+ .num {white-space:normal}
+}
+@media print {
+ .head {display:block}
+ main {padding:0}
+ .card,.top {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+<div>
+<h1>Портфельные результаты США</h1>
+<p class="sub">От календарного месяца к годовому разрыву. Прежняя условная версия и общая программа 2020 года</p>
+</div>
+<a class="jump" href="#versions">Сопоставить версии 2020</a>
+</header>
+<section class="top" aria-labelledby="annual-title">
+<div class="topline">
+<h2 id="annual-title">Архивные годы</h2>
+<label>Пара <select id="pair"><option>B-M</option><option>B-H</option><option>H-M</option></select></label>
+</div>
+<div class="yearset" aria-label="Выбрать год">
+<button class="year" type="button" data-year="2019" aria-pressed="false"><span class="year-name">2019</span><strong id="year-2019"></strong><span class="unit">лог. б.п.</span></button>
+<button class="year" type="button" data-year="2020" aria-pressed="true"><span class="year-name">2020</span><strong id="year-2020"></strong><span class="unit">лог. б.п.</span></button>
+<button class="year" type="button" data-year="2021" aria-pressed="false"><span class="year-name">2021</span><strong id="year-2021"></strong><span class="unit">лог. б.п.</span></button>
+</div>
+<p id="annual-story" aria-live="polite"></p>
+<p id="period"></p>
+<p id="status-note" role="status"></p>
+</section>
+<div class="grid">
+<section class="card">
+<h2>Разность по месяцам</h2>
+<p class="sub">Левая книга минус правая, логарифмические б.п.</p>
+<div class="plot">
+<div class="axis" aria-hidden="true"><span class="a1" id="axis-high"></span><span class="a0">0</span><span class="a2" id="axis-low"></span></div>
+<div class="bars" id="bars" aria-label="Выбрать месяц"></div>
+</div>
+<p class="detail" id="month-detail" aria-live="polite"></p>
+<details>
+<summary>Показать все календарные закрытия</summary>
+<table aria-label="Вклад каждого месяца">
+<thead><tr><th>Месяц</th><th>Конечное закрытие</th><th class="num">Разность, б.п.</th></tr></thead><tbody id="month-table"></tbody>
+</table>
+</details>
+</section>
+<section class="card">
+<h2>Просадка на двух сетках</h2>
+<p class="sub">Максимум снижения от пика по всем дням и по 13 месячным границам</p>
+<table aria-label="Дневная и месячная просадки">
+<thead><tr><th>Книга</th><th class="num">Дни, %</th><th class="num">Границы, %</th><th class="num">Разница, п.п.</th></tr></thead><tbody id="dd-table"></tbody>
+</table>
+<div class="troughs" id="troughs"></div>
+</section>
+</div>
+<section class="card" id="versions">
+<h2>Одна дата и две версии в 2020 году</h2>
+<p class="sub" id="bridge-period"></p>
+<div class="explanation" id="bridge-effects" aria-live="polite"></div>
+<table aria-label="Разрыв на трех опубликованных границах">
+<thead><tr><th>Версия и закрытие</th><th class="num">Разность, USD</th><th class="num">Разность, лог. б.п.</th><th class="num">Комиссия, б.п.</th></tr></thead><tbody id="bridge-table"></tbody>
+</table>
+<p class="sub" id="fee-context"></p>
+</section>
+<footer>H - Келли с историческим прогнозом. B - Келли с бустингом. M - календарный Марковиц. Условные наблюдения разработки</footer>
+<noscript>Для выбора года, пары и месяца требуется JavaScript</noscript>
+</main>
+<script type="application/json" id="payload">{"annual":{"2019|B-M":{"year":"2019","pair":"B-M","start":"2018-12-31","end":"2019-12-31","left_model":"B","right_model":"M","left_nav_usd":"117152.48196","right_nav_usd":"119001.583593","annual_usd":"-1849.101633","annual_bp":"-156.604496262312134"},"2019|B-H":{"year":"2019","pair":"B-H","start":"2018-12-31","end":"2019-12-31","left_model":"B","right_model":"H","left_nav_usd":"117152.48196","right_nav_usd":"119347.619602","annual_usd":"-2195.137642","annual_bp":"-185.640570012820555"},"2019|H-M":{"year":"2019","pair":"H-M","start":"2018-12-31","end":"2019-12-31","left_model":"H","right_model":"M","left_nav_usd":"119347.619602","right_nav_usd":"119001.583593","annual_usd":"346.036009","annual_bp":"29.036073750508421"},"2020|B-M":{"year":"2020","pair":"B-M","start":"2019-12-31","end":"2020-12-31","left_model":"B","right_model":"M","left_nav_usd":"119590.087005","right_nav_usd":"116043.921729","annual_usd":"3546.165276","annual_bp":"301.011984710120710"},"2020|B-H":{"year":"2020","pair":"B-H","start":"2019-12-31","end":"2020-12-31","left_model":"B","right_model":"H","left_nav_usd":"119590.087005","right_nav_usd":"116294.5496","annual_usd":"3295.537405","annual_bp":"279.437600857157952"},"2020|H-M":{"year":"2020","pair":"H-M","start":"2019-12-31","end":"2020-12-31","left_model":"H","right_model":"M","left_nav_usd":"116294.5496","right_nav_usd":"116043.921729","annual_usd":"250.627871","annual_bp":"21.574383852962758"},"2021|B-M":{"year":"2021","pair":"B-M","start":"2020-12-31","end":"2021-12-31","left_model":"B","right_model":"M","left_nav_usd":"109630.152703","right_nav_usd":"112116.862094","annual_usd":"-2486.709391","annual_bp":"-224.292862934322150"},"2021|B-H":{"year":"2021","pair":"B-H","start":"2020-12-31","end":"2021-12-31","left_model":"B","right_model":"H","left_nav_usd":"109630.152703","right_nav_usd":"112646.539041","annual_usd":"-3016.386338","annual_bp":"-271.424907106839728"},"2021|H-M":{"year":"2021","pair":"H-M","start":"2020-12-31","end":"2021-12-31","left_model":"H","right_model":"M","left_nav_usd":"112646.539041","right_nav_usd":"112116.862094","annual_usd":"529.676947","annual_bp":"47.132044172517578"}},"annual_counts":{"B-M":{"known":3,"ahead":1},"B-H":{"known":3,"ahead":1},"H-M":{"known":3,"ahead":3}},"views":{"2019|B-M":{"year":"2019","pair":"B-M","status":"OK","reason":"","months":[{"month":1,"start":"2018-12-31","end":"2019-01-31","ratio_q":"52204759665/52748580823","diff_bp":"-103.631961112094","leave_out_mean_bp":"-4.815685013656"},{"month":2,"start":"2019-01-31","end":"2019-02-28","ratio_q":"5568935732531958699427/5610751979372463805815","diff_bp":"-74.807888965572","leave_out_mean_bp":"-7.436055208795"},{"month":3,"start":"2019-02-28","end":"2019-03-29","ratio_q":"11612737714065326538468/11529453654555394284715","diff_bp":"71.976259925381","leave_out_mean_bp":"-20.780068744336"},{"month":4,"start":"2019-03-29","end":"2019-04-30","ratio_q":"11777810638121522258645/11931774576456838807812","diff_bp":"-129.876673209735","leave_out_mean_bp":"-2.429802095689"},{"month":5,"start":"2019-04-30","end":"2019-05-31","ratio_q":"11929245493410070738249/11755391126662357373496","diff_bp":"146.810349793463","leave_out_mean_bp":"-27.583167823252"},{"month":6,"start":"2019-05-31","end":"2019-06-28","ratio_q":"2414077698173541923160/2443995963741189102191","diff_bp":"-123.170811690777","leave_out_mean_bp":"-3.039425870140"},{"month":7,"start":"2019-06-28","end":"2019-07-31","ratio_q":"83871738881916095225/83860192768753974363","diff_bp":"1.376734062111","leave_out_mean_bp":"-14.361930029493"},{"month":8,"start":"2019-07-31","end":"2019-08-30","ratio_q":"727891303995865194703/728475265407371142875","diff_bp":"-8.019429380905","leave_out_mean_bp":"-13.507733352855"},{"month":9,"start":"2019-08-30","end":"2019-09-30","ratio_q":"4590174644264270235653/4561131035364087813325","diff_bp":"63.474453659306","leave_out_mean_bp":"-20.007177265602"},{"month":10,"start":"2019-09-30","end":"2019-10-31","ratio_q":"662471546066471647175/662934330913975380908","diff_bp":"-6.983292806352","leave_out_mean_bp":"-13.601927586906"},{"month":11,"start":"2019-10-31","end":"2019-11-29","ratio_q":"164503794987547465769/164110546305814805550","diff_bp":"23.933761862235","leave_out_mean_bp":"-16.412568920413"},{"month":12,"start":"2019-11-29","end":"2019-12-31","ratio_q":"56672833364934024000/56773153615992325963","diff_bp":"-17.685998399372","leave_out_mean_bp":"-12.628954351176"}],"mean_bp":"-13.050374688526","threshold_bp":"4.156284592533","static_10bp_mean":"-14.680990089012","s01":"UNKNOWN"},"2019|B-H":{"year":"2019","pair":"B-H","status":"OK","reason":"","months":[{"month":1,"start":"2018-12-31","end":"2019-01-31","ratio_q":"17401586555/17583782077","diff_bp":"-104.156209436781","leave_out_mean_bp":"-7.407669143276"},{"month":2,"start":"2019-01-31","end":"2019-02-28","ratio_q":"1856409230235876012673/1870595922842492435330","diff_bp":"-76.129549287631","leave_out_mean_bp":"-9.955547338654"},{"month":3,"start":"2019-02-28","end":"2019-03-29","ratio_q":"5807440758609178013364/5768108920956885710021","diff_bp":"67.957013028470","leave_out_mean_bp":"-23.054325731026"},{"month":4,"start":"2019-03-29","end":"2019-04-30","ratio_q":"5892360266719805842363/5955959884313591699508","diff_bp":"-107.357376632885","leave_out_mean_bp":"-7.116653943631"},{"month":5,"start":"2019-04-30","end":"2019-05-31","ratio_q":"11909394894045598530282/11754462015111137375567","diff_bp":"130.946610594003","leave_out_mean_bp":"-28.780652782439"},{"month":6,"start":"2019-05-31","end":"2019-06-28","ratio_q":"12069434482850984250975/12225877832440959746386","diff_bp":"-128.786582250472","leave_out_mean_bp":"-5.168544342032"},{"month":7,"start":"2019-06-28","end":"2019-07-31","ratio_q":"83912219854490848070/83994632529229065831","diff_bp":"-9.816476240986","leave_out_mean_bp":"-15.984008524712"},{"month":8,"start":"2019-07-31","end":"2019-08-30","ratio_q":"2187174650395064431233/2185743043193758503500","diff_bp":"6.547606667971","leave_out_mean_bp":"-17.471652425526"},{"month":9,"start":"2019-08-30","end":"2019-09-30","ratio_q":"3443130732151381105997/3419630045669433865620","diff_bp":"68.487826117286","leave_out_mean_bp":"-23.102581466373"},{"month":10,"start":"2019-09-30","end":"2019-10-31","ratio_q":"869184260458551193065/871586105668416236207","diff_bp":"-27.595216241779","leave_out_mean_bp":"-14.367759433731"},{"month":11,"start":"2019-10-31","end":"2019-11-29","ratio_q":"21695766832360938328/21632477751531275601","diff_bp":"29.213796427234","leave_out_mean_bp":"-19.532215130914"},{"month":12,"start":"2019-11-29","end":"2019-12-31","ratio_q":"21610841984456256360/21686508384547782127","diff_bp":"-34.952012757251","leave_out_mean_bp":"-13.698959750506"}],"mean_bp":"-15.470047501068","threshold_bp":"4.156284592533","static_10bp_mean":"-17.389335366999","s01":"UNKNOWN"},"2019|H-M":{"year":"2019","pair":"H-M","status":"OK","reason":"","months":[{"month":1,"start":"2018-12-31","end":"2019-01-31","ratio_q":"52751346231/52748580823","diff_bp":"0.524248324687","leave_out_mean_bp":"2.591984129620"},{"month":2,"start":"2019-01-31","end":"2019-02-28","ratio_q":"5670246210675557802538/5669496846253614647841","diff_bp":"1.321660322058","leave_out_mean_bp":"2.519492129859"},{"month":3,"start":"2019-02-28","end":"2019-03-29","ratio_q":"5871958762033886441719/5869599151055296950605","diff_bp":"4.019246896911","leave_out_mean_bp":"2.274256986691"},{"month":4,"start":"2019-03-29","end":"2019-04-30","ratio_q":"6019707911589408032685/6033279145362842188271","diff_bp":"-22.519296576851","leave_out_mean_bp":"4.686851847942"},{"month":5,"start":"2019-04-30","end":"2019-05-31","ratio_q":"12035576124100222607539/12016498336278851905776","diff_bp":"15.863739199460","leave_out_mean_bp":"1.197484959186"},{"month":6,"start":"2019-05-31","end":"2019-06-28","ratio_q":"12335827465636206096048/12328901892768527226505","diff_bp":"5.615770559694","leave_out_mean_bp":"2.129118471892"},{"month":7,"start":"2019-06-28","end":"2019-07-31","ratio_q":"2145008503595177805145/2142608893684364634382","diff_bp":"11.193210303097","leave_out_mean_bp":"1.622078495219"},{"month":8,"start":"2019-07-31","end":"2019-08-30","ratio_q":"2232424546401766223164/2235678897022816164249","diff_bp":"-14.567036048876","leave_out_mean_bp":"3.963919072671"},{"month":9,"start":"2019-08-30","end":"2019-09-30","ratio_q":"699093209346349004772/699443778679868206505","diff_bp":"-5.013372457980","leave_out_mean_bp":"3.095404200772"},{"month":10,"start":"2019-09-30","end":"2019-10-31","ratio_q":"177055571402214501155/176691001667305106436","diff_bp":"20.611923435427","leave_out_mean_bp":"0.765831846826"},{"month":11,"start":"2019-10-31","end":"2019-11-29","ratio_q":"83500725040431265127/83544825353407153200","diff_bp":"-5.280034564999","leave_out_mean_bp":"3.119646210501"},{"month":12,"start":"2019-11-29","end":"2019-12-31","ratio_q":"86602105798941618200/86452707491507895087","diff_bp":"17.266014357879","leave_out_mean_bp":"1.070005399330"}],"mean_bp":"2.419672812542","threshold_bp":"4.156284592533","static_10bp_mean":"2.708345277987","s01":"UNKNOWN"},"2020|B-M":{"year":"2020","pair":"B-M","status":"OK","reason":"","months":[{"month":1,"start":"2019-12-31","end":"2020-01-31","ratio_q":"34221978746/34226253595","diff_bp":"-1.249075062819","leave_out_mean_bp":"27.478278161176"},{"month":2,"start":"2020-01-31","end":"2020-02-28","ratio_q":"1686315980686224767355/1648036999446110490169","diff_bp":"229.613740689491","leave_out_mean_bp":"6.490749456421"},{"month":3,"start":"2020-02-28","end":"2020-03-31","ratio_q":"1551159065358879000371/1559367017355735906423","diff_bp":"-52.775452316235","leave_out_mean_bp":"32.162494275123"},{"month":4,"start":"2020-03-31","end":"2020-04-30","ratio_q":"5251756910591634081203/5083274088421503549507","diff_bp":"326.071106766933","leave_out_mean_bp":"-2.278102005165"},{"month":5,"start":"2020-04-30","end":"2020-05-29","ratio_q":"3909430523072199023721/3976852958144665103836","diff_bp":"-170.990753663795","leave_out_mean_bp":"42.909339852174"},{"month":6,"start":"2020-05-29","end":"2020-06-30","ratio_q":"11853557730112590607860/12164387057323494890179","diff_bp":"-258.845363035360","leave_out_mean_bp":"50.896122522316"},{"month":7,"start":"2020-06-30","end":"2020-07-31","ratio_q":"12352322373381320124017/12446250098544727319610","diff_bp":"-75.752888146707","leave_out_mean_bp":"34.251352077893"},{"month":8,"start":"2020-07-31","end":"2020-08-31","ratio_q":"13098121516837547860621/13118937721201219120944","diff_bp":"-15.879896024219","leave_out_mean_bp":"28.808352794031"},{"month":9,"start":"2020-08-31","end":"2020-09-30","ratio_q":"13287248755650549731088/13277281148630624823373","diff_bp":"7.504448618987","leave_out_mean_bp":"26.682503281012"},{"month":10,"start":"2020-09-30","end":"2020-10-30","ratio_q":"13030399766665616714639/12926894148902158011783","diff_bp":"79.751122516980","leave_out_mean_bp":"20.114623835740"},{"month":11,"start":"2020-10-30","end":"2020-11-30","ratio_q":"13412526051333127358682/13136564762122980207055","diff_bp":"207.895050240571","leave_out_mean_bp":"8.465175860868"},{"month":12,"start":"2020-11-30","end":"2020-12-31","ratio_q":"1537739847649975498975/1533797540158438756206","diff_bp":"25.669944126293","leave_out_mean_bp":"25.031094598530"}],"mean_bp":"25.084332059177","threshold_bp":"4.156284592533","static_10bp_mean":"23.942260879891","s01":"UNKNOWN"},"2020|B-H":{"year":"2020","pair":"B-H","status":"OK","reason":"","months":[{"month":1,"start":"2019-12-31","end":"2020-01-31","ratio_q":"102665936238/102702513437","diff_bp":"-3.562105030704","leave_out_mean_bp":"25.727245989806"},{"month":2,"start":"2020-01-31","end":"2020-02-28","ratio_q":"240958010819918302473/235310299865903142413","diff_bp":"237.176212369842","leave_out_mean_bp":"3.841944407938"},{"month":3,"start":"2020-02-28","end":"2020-03-31","ratio_q":"2668407929664537749/2675091576262517556","diff_bp":"-25.016003374156","leave_out_mean_bp":"27.677600384665"},{"month":4,"start":"2020-03-31","end":"2020-04-30","ratio_q":"1659622708751692474/1609747237308139065","diff_bp":"305.131214405218","leave_out_mean_bp":"-2.335783049824"},{"month":5,"start":"2020-04-30","end":"2020-05-29","ratio_q":"1952357539074262984515/1994564778456960282044","diff_bp":"-213.882336528822","leave_out_mean_bp":"44.847267035089"},{"month":6,"start":"2020-05-29","end":"2020-06-30","ratio_q":"11890149822848322371880/12187355644860941117683","diff_bp":"-246.886803621045","leave_out_mean_bp":"47.847673134382"},{"month":7,"start":"2020-06-30","end":"2020-07-31","ratio_q":"12375645817167413339009/12448867692876668982990","diff_bp":"-58.991760724450","leave_out_mean_bp":"30.766305598328"},{"month":8,"start":"2020-07-31","end":"2020-08-31","ratio_q":"13100876207476904845239/13120809330151688922787","diff_bp":"-15.203543254883","leave_out_mean_bp":"26.785558555640"},{"month":9,"start":"2020-08-31","end":"2020-09-30","ratio_q":"13289144376639587954049/13282636250696175218195","diff_bp":"4.898524615137","leave_out_mean_bp":"24.958097840184"},{"month":10,"start":"2020-09-30","end":"2020-10-30","ratio_q":"13035655294504809546385/12939561058776453343503","diff_bp":"73.989508157848","leave_out_mean_bp":"18.677099336301"},{"month":11,"start":"2020-10-30","end":"2020-11-30","ratio_q":"13425668826134397287562/13160724800831147568067","diff_bp":"199.314581737923","leave_out_mean_bp":"7.283910829021"},{"month":12,"start":"2020-11-30","end":"2020-12-31","ratio_q":"308113594636939888823/307422037195313698880","diff_bp":"22.470112105252","leave_out_mean_bp":"23.360680795628"}],"mean_bp":"23.286466738096","threshold_bp":"4.156284592533","static_10bp_mean":"22.013161110610","s01":"UNKNOWN"},"2020|H-M":{"year":"2020","pair":"H-M","status":"OK","reason":"","months":[{"month":1,"start":"2019-12-31","end":"2020-01-31","ratio_q":"102702513437/102678760785","diff_bp":"2.313029967885","leave_out_mean_bp":"1.751032171371"},{"month":2,"start":"2020-01-31","end":"2020-02-28","ratio_q":"9884267136423976573095/9891744912621150756761","diff_bp":"-7.562471680350","leave_out_mean_bp":"2.648805048483"},{"month":3,"start":"2020-02-28","end":"2020-03-31","ratio_q":"9114823957172856078236/9140161357541409305747","diff_bp":"-27.759448942079","leave_out_mean_bp":"4.484893890458"},{"month":4,"start":"2020-03-31","end":"2020-04-30","ratio_q":"29174103837329133755/29113077494470327662","diff_bp":"20.939892361716","leave_out_mean_bp":"0.057681044659"},{"month":5,"start":"2020-04-30","end":"2020-05-29","ratio_q":"464261801722299573/462274773753333455","diff_bp":"42.891582865027","leave_out_mean_bp":"-1.937927182915"},{"month":6,"start":"2020-05-29","end":"2020-06-30","ratio_q":"8657082978844485053/8667441795551966762","diff_bp":"-11.958559414314","leave_out_mean_bp":"3.048449387934"},{"month":7,"start":"2020-06-30","end":"2020-07-31","ratio_q":"12359775025871050875087/12380508773478199445861","diff_bp":"-16.761127422257","leave_out_mean_bp":"3.485046479565"},{"month":8,"start":"2020-07-31","end":"2020-08-31","ratio_q":"13125965095230725948623/13126852903538204159184","diff_bp":"-0.676352769336","leave_out_mean_bp":"2.022794238391"},{"month":9,"start":"2020-08-31","end":"2020-09-30","ratio_q":"13308973344438058747920/13305505578983857705999","diff_bp":"2.605924003850","leave_out_mean_bp":"1.724405440828"},{"month":10,"start":"2020-09-30","end":"2020-10-30","ratio_q":"12955491864457278445153/12948029559614261151095","diff_bp":"5.761614359132","leave_out_mean_bp":"1.437524499439"},{"month":11,"start":"2020-10-30","end":"2020-11-30","ratio_q":"13072258348143400027349/13061046548854346365985","diff_bp":"8.580468502648","leave_out_mean_bp":"1.181265031847"},{"month":12,"start":"2020-11-30","end":"2020-12-31","ratio_q":"13458279922419884788000/13453974187833603862503","diff_bp":"3.199832021041","leave_out_mean_bp":"1.670413802902"}],"mean_bp":"1.797865321080","threshold_bp":"4.156284592533","static_10bp_mean":"1.929099769281","s01":"UNKNOWN"},"2021|B-M":{"year":"2021","pair":"B-M","status":"OK","reason":"","months":[{"month":1,"start":"2020-12-31","end":"2021-01-29","ratio_q":"97549450829/98928962052","diff_bp":"-140.426001212673","leave_out_mean_bp":"-7.624260156514"},{"month":2,"start":"2021-01-29","end":"2021-02-26","ratio_q":"431825301024915596616/432154751471170947883","diff_bp":"-7.626344179388","leave_out_mean_bp":"-19.696956250449"},{"month":3,"start":"2021-02-26","end":"2021-03-31","ratio_q":"151041499101758097133/149621648384407084612","diff_bp":"94.448640219196","leave_out_mean_bp":"-28.976500286683"},{"month":4,"start":"2021-03-31","end":"2021-04-30","ratio_q":"5374189096890995469881/5431490996826632451861","diff_bp":"-106.059843675594","leave_out_mean_bp":"-10.748456296248"},{"month":5,"start":"2021-04-30","end":"2021-05-28","ratio_q":"5562193278896368688433/5539470308105319725126","diff_bp":"40.936211667899","leave_out_mean_bp":"-24.111734054747"},{"month":6,"start":"2021-05-28","end":"2021-06-30","ratio_q":"2760919835979747898249/2776254801218386202019","diff_bp":"-55.389275034359","leave_out_mean_bp":"-15.354871627269"},{"month":7,"start":"2021-06-30","end":"2021-07-30","ratio_q":"11265452274095749610296/11109766598457358036709","diff_bp":"139.161264974371","leave_out_mean_bp":"-33.041284355336"},{"month":8,"start":"2021-07-30","end":"2021-08-31","ratio_q":"5666546073255609768233/5695361090944992040041","diff_bp":"-50.722258246017","leave_out_mean_bp":"-15.779145880755"},{"month":9,"start":"2021-08-31","end":"2021-09-30","ratio_q":"5528536998264438394968/5520916308271386494947","diff_bp":"13.793788687915","leave_out_mean_bp":"-21.644241056567"},{"month":10,"start":"2021-09-30","end":"2021-10-29","ratio_q":"10923575975782378855303/11087484452395242025968","diff_bp":"-148.935583506735","leave_out_mean_bp":"-6.850661766144"},{"month":11,"start":"2021-10-29","end":"2021-11-30","ratio_q":"11150742302914542911165/11064907636774058040428","diff_bp":"77.274438061737","leave_out_mean_bp":"-27.415209181460"},{"month":12,"start":"2021-11-30","end":"2021-12-31","ratio_q":"5768371497663856893578/5815138449096510714455","diff_bp":"-80.747900690675","leave_out_mean_bp":"-13.049542022150"}],"mean_bp":"-18.691071911194","threshold_bp":"4.156284592533","static_10bp_mean":"-19.577233195585","s01":"UNKNOWN"},"2021|B-H":{"year":"2021","pair":"B-H","status":"OK","reason":"","months":[{"month":1,"start":"2020-12-31","end":"2021-01-29","ratio_q":"97549450829/98978941841","diff_bp":"-145.476814149335","leave_out_mean_bp":"-11.449826632500"},{"month":2,"start":"2021-01-29","end":"2021-02-26","ratio_q":"9504956185927897696716/9515439335598138001253","diff_bp":"-11.023062816821","leave_out_mean_bp":"-23.672894935456"},{"month":3,"start":"2021-02-26","end":"2021-03-31","ratio_q":"475103029633275515429/473204148305327672376","diff_bp":"40.047864447880","leave_out_mean_bp":"-28.315706504974"},{"month":4,"start":"2021-03-31","end":"2021-04-30","ratio_q":"515054412020198575486/518864064229976935583","diff_bp":"-73.693807363294","leave_out_mean_bp":"-17.975554522141"},{"month":5,"start":"2021-04-30","end":"2021-05-28","ratio_q":"3719449316375374637093/3714530596103201860349","diff_bp":"13.233075816355","leave_out_mean_bp":"-25.877998447563"},{"month":6,"start":"2021-05-28","end":"2021-06-30","ratio_q":"3702708249606172691927/3727490816496190919736","diff_bp":"-66.707926854738","leave_out_mean_bp":"-18.610634568373"},{"month":7,"start":"2021-06-30","end":"2021-07-30","ratio_q":"290872422506721446512/286261245134026797581","diff_bp":"159.799220037801","leave_out_mean_bp":"-39.202193376786"},{"month":8,"start":"2021-07-30","end":"2021-08-31","ratio_q":"438023387844543601491/439678146161269199866","diff_bp":"-37.706673925391","leave_out_mean_bp":"-21.247112107404"},{"month":9,"start":"2021-08-31","end":"2021-09-30","ratio_q":"616488073448492643376/616498526998811409391","diff_bp":"-0.169564702734","leave_out_mean_bp":"-24.659576582191"},{"month":10,"start":"2021-09-30","end":"2021-10-29","ratio_q":"1219791810381199053859/1237484164921274174720","diff_bp":"-144.002224008809","leave_out_mean_bp":"-11.583880281639"},{"month":11,"start":"2021-10-29","end":"2021-11-30","ratio_q":"5600449938666741182200/5558454513658303444901","diff_bp":"75.268362503678","leave_out_mean_bp":"-31.517569964593"},{"month":12,"start":"2021-11-30","end":"2021-12-31","ratio_q":"11590961855329328600054/11685222153038226206865","diff_bp":"-80.993356091432","leave_out_mean_bp":"-17.311959183219"}],"mean_bp":"-22.618742258903","threshold_bp":"4.156284592533","static_10bp_mean":"-23.677058737871","s01":"UNKNOWN"},"2021|H-M":{"year":"2021","pair":"H-M","status":"OK","reason":"","months":[{"month":1,"start":"2020-12-31","end":"2021-01-29","ratio_q":"98978941841/98928962052","diff_bp":"5.050812936662","leave_out_mean_bp":"3.825566475987"},{"month":2,"start":"2021-01-29","end":"2021-02-26","ratio_q":"4825001724456895594482/4823363085444123211277","diff_bp":"3.396718637434","leave_out_mean_bp":"3.975938685008"},{"month":3,"start":"2021-02-26","end":"2021-03-31","ratio_q":"5042752738626607366362/5015394256131325824547","diff_bp":"54.400775771316","leave_out_mean_bp":"-0.660793781709"},{"month":4,"start":"2021-03-31","end":"2021-04-30","ratio_q":"5477354773891174179769/5495111520516138204138","diff_bp":"-32.366036312300","leave_out_mean_bp":"7.227098225893"},{"month":5,"start":"2021-04-30","end":"2021-05-28","ratio_q":"5661471153225293251881/5645808807598886248774","diff_bp":"27.703135851544","leave_out_mean_bp":"1.766264392816"},{"month":6,"start":"2021-05-28","end":"2021-06-30","ratio_q":"943002520532902600408/941935772634625385561","diff_bp":"11.318651820379","leave_out_mean_bp":"3.255762941104"},{"month":7,"start":"2021-06-30","end":"2021-07-30","ratio_q":"946689816247751863079/948645607919272137182","diff_bp":"-20.637955063430","leave_out_mean_bp":"6.160909021450"},{"month":8,"start":"2021-07-30","end":"2021-08-31","ratio_q":"11471661387750501903658/11486602146385481616891","diff_bp":"-13.015584320625","leave_out_mean_bp":"5.467966226649"},{"month":9,"start":"2021-08-31","end":"2021-09-30","ratio_q":"11192458158426976397163/11176840639753499755022","diff_bp":"13.963353390649","leave_out_mean_bp":"3.015335525624"},{"month":10,"start":"2021-09-30","end":"2021-10-29","ratio_q":"11217705500915183691920/11223240963622079007519","diff_bp":"-4.933359497926","leave_out_mean_bp":"4.733218515495"},{"month":11,"start":"2021-10-29","end":"2021-11-30","ratio_q":"5682561188009819254849/5681421337634296460960","diff_bp":"2.006075558059","leave_out_mean_bp":"4.102360783133"},{"month":12,"start":"2021-11-30","end":"2021-12-31","ratio_q":"2963541822635817805083/2963469081793979578723","diff_bp":"0.245455400757","leave_out_mean_bp":"4.262417161069"}],"mean_bp":"3.927670347710","threshold_bp":"4.156284592533","static_10bp_mean":"4.099825542285","s01":"UNKNOWN"}},"drawdowns":{"2019|B":{"year":"2019","model":"B","daily_pct":"2.374539858938","monthly_pct":"1.142305005812","understatement_pp":"1.232234853126","daily_trough":"2019-11-11","monthly_trough":"2019-11-29","daily_trough_sampled":"0"},"2019|H":{"year":"2019","model":"H","daily_pct":"2.979635114987","monthly_pct":"1.430684425515","understatement_pp":"1.548950689472","daily_trough":"2019-11-11","monthly_trough":"2019-11-29","daily_trough_sampled":"0"},"2019|M":{"year":"2019","model":"M","daily_pct":"2.724838016374","monthly_pct":"1.378625743814","understatement_pp":"1.346212272560","daily_trough":"2019-11-11","monthly_trough":"2019-11-29","daily_trough_sampled":"0"},"2020|B":{"year":"2020","model":"B","daily_pct":"9.714675696538","monthly_pct":"5.878383441621","understatement_pp":"3.836292254917","daily_trough":"2020-03-23","monthly_trough":"2020-03-31","daily_trough_sampled":"0"},"2020|H":{"year":"2020","model":"H","daily_pct":"11.627428869955","monthly_pct":"7.854235651154","understatement_pp":"3.773193218801","daily_trough":"2020-03-23","monthly_trough":"2020-03-31","daily_trough_sampled":"0"},"2020|M":{"year":"2020","model":"M","daily_pct":"10.994908639489","monthly_pct":"7.528183613538","understatement_pp":"3.466725025951","daily_trough":"2020-03-23","monthly_trough":"2020-03-31","daily_trough_sampled":"0"},"2021|B":{"year":"2021","model":"B","daily_pct":"4.138416497000","monthly_pct":"3.969915124000","understatement_pp":"0.168501373000","daily_trough":"2021-10-12","monthly_trough":"2021-02-26","daily_trough_sampled":"0"},"2021|H":{"year":"2021","model":"H","daily_pct":"3.735317896023","monthly_pct":"2.952397874117","understatement_pp":"0.782920021906","daily_trough":"2021-10-01","monthly_trough":"2021-09-30","daily_trough_sampled":"0"},"2021|M":{"year":"2021","model":"M","daily_pct":"3.894447037357","monthly_pct":"3.087814305160","understatement_pp":"0.806632732197","daily_trough":"2021-10-01","monthly_trough":"2021-09-30","daily_trough_sampled":"0"}},"bridges":{"B-M":{"pair":"B-M","common_date":"2020-12-30","archive_final_date":"2020-12-31","archive_30_usd":"4086.725276000","common_30_usd":"4088.865711","archive_31_usd":"3546.165276","archive_30_bp":"349.859801323","common_30_bp":"350.145885889","archive_31_bp":"301.011984710120710","version_change_usd":"2.140435000","version_change_bp":"0.286084566","last_day_usd":"-540.560000000","last_day_bp":"-48.847816612879290","published_last_day_bp":"-48.847816613","common30_minus_archive31_usd":"542.700435","common30_minus_archive31_bp":"49.133901178879290","status":"OK","reason":"","archive_fee_bp":3,"common_fee_bp":3,"same_date_source":"research/hq_reviews/r71/inputs/bridge.csv pair=B-M,date=2020-12-30","archive_end_source":"research/hq_reviews/r91/acceptance/output/annual.csv year=2020,pair=B-M,annual_gap_usd+annual_bp"},"B-H":{"pair":"B-H","common_date":"2020-12-30","archive_final_date":"2020-12-31","archive_30_usd":"3824.6374050000","common_30_usd":"3833.103344","archive_31_usd":"3295.537405","archive_30_bp":"327.051685152","common_30_bp":"327.880780286","archive_31_bp":"279.437600857157952","version_change_usd":"8.4659390000","version_change_bp":"0.829095134","last_day_usd":"-529.1000000000","last_day_bp":"-47.614084294842048","published_last_day_bp":"-47.614084294","common30_minus_archive31_usd":"537.565939","common30_minus_archive31_bp":"48.443179428842048","status":"OK","reason":"","archive_fee_bp":3,"common_fee_bp":3,"same_date_source":"research/hq_reviews/r71/inputs/bridge.csv pair=B-H,date=2020-12-30","archive_end_source":"research/hq_reviews/r91/acceptance/output/annual.csv year=2020,pair=B-H,annual_gap_usd+annual_bp"},"H-M":{"pair":"H-M","common_date":"2020-12-30","archive_final_date":"2020-12-31","archive_30_usd":"262.0878710000","common_30_usd":"255.762367","archive_31_usd":"250.627871","archive_30_bp":"22.808116172","common_30_bp":"22.265105604","archive_31_bp":"21.574383852962758","version_change_usd":"-6.3255040000","version_change_bp":"-0.543010568","last_day_usd":"-11.4600000000","last_day_bp":"-1.233732319037242","published_last_day_bp":"-1.233732319","common30_minus_archive31_usd":"5.134496","common30_minus_archive31_bp":"0.690721751037242","status":"OK","reason":"","archive_fee_bp":3,"common_fee_bp":3,"same_date_source":"research/hq_reviews/r71/inputs/bridge.csv pair=H-M,date=2020-12-30","archive_end_source":"research/hq_reviews/r91/acceptance/output/annual.csv year=2020,pair=H-M,annual_gap_usd+annual_bp"}},"common":{"date":"2020-12-30","fee_bp":3,"transitions":252,"start_usd":"100000","nav":{"H":"114999.32","B":"118832.42","M":"114743.56"},"log":{"H":"1397.56","B":"1725.44","M":"1375.30"},"exact_bm_usd":"4088.865711"},"archive_fee":3,"status":"OK"}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("payload").textContent);
+const get=id=>document.getElementById(id);
+const years=["2019","2020","2021"];
+const names=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const short=["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+const state={year:"2020",month:3};
+const pair=get("pair");
+let current=[];
+function signClass(value) {return Number(value)>0?"positive":Number(value)<0?"negative":"";}
+function number(value,digits=2,showSign=false) {
+  if(value==null) return "UNKNOWN";
+  const n=Number(value);
+  return (showSign&&n>0?"+":"")+new Intl.NumberFormat("ru-RU",
+    {minimumFractionDigits:digits,maximumFractionDigits:digits}).format(n);
+}
+function when(value){return value?value.split("-").reverse().join("."):"UNKNOWN";}
+function el(tag,body,cls) {
+  const node=document.createElement(tag);
+  if(body!=null) node.textContent=body;
+  if(cls) node.className=cls;
+  return node;
+}
+function cell(row,body,cls,head=false){row.append(el(head?"th":"td",body,cls));}
+function focusMonth(index, keyboard=false) {
+  state.month=index;
+  get("bars").querySelectorAll(".month").forEach((button,j)=>button.setAttribute("aria-pressed",j===index));
+  const month=current[index];
+  const bits=[el("strong",names[index]+"  "+when(month.start)+" - "+when(month.end)),
+              el("span",number(month.diff_bp,3,true)+" лог. б.п."),
+              el("span","Среднее по остальным 11 месяцам  "+number(month.leave_out_mean_bp,3,true)+" б.п. за месяц")];
+  get("month-detail").replaceChildren(...bits);
+  if(keyboard) get("bars").querySelectorAll(".month")[index].focus();
+}
+function renderMonths(view) {
+  current=names.map((_,i)=>view?.months.find(row=>row.month===i+1) || {});
+  const scale=Math.max(50,Math.ceil(Math.max(...current.map(r=>Math.abs(Number(r.diff_bp||0))))/50)*50);
+  get("axis-high").textContent=number(scale,0,true);
+  get("axis-low").textContent=number(-scale,0);
+  const bars=get("bars"), table=get("month-table");
+  bars.replaceChildren();table.replaceChildren();
+  current.forEach((row,i)=>{
+    const amount=Number(row.diff_bp||0);
+    const button=el("button",null,"month");
+    button.type="button";
+    button.setAttribute("aria-label",names[i]+", "+number(row.diff_bp,3,true)+" логарифмических базисных пункта");
+    const slot=el("span",null,"slot");
+    if(row.diff_bp!=null) {
+      const bar=el("span",null,"bar"+(amount<0?" down":""));
+      bar.style.setProperty("--low",(50+Math.min(0,50*amount/scale))+"%");
+      bar.style.setProperty("--height",Math.abs(50*amount/scale)+"%");
+      slot.append(bar);
+    }
+    button.append(slot,el("span",short[i],"month-label"));
+    button.addEventListener("click",()=>focusMonth(i));
+    button.addEventListener("keydown",event=>{
+      if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+        event.preventDefault();
+        focusMonth(Math.max(0,Math.min(11,i+(event.key==="ArrowLeft"?-1:1))),true);
+      }
+    });
+    bars.append(button);
+    const detail=el("tr");
+    cell(detail,names[i],"",true);cell(detail,when(row.end));cell(detail,number(row.diff_bp,3,true),"num");
+    table.append(detail);
+  });
+  focusMonth(state.month);
+}
+function drawdownTable() {
+  const table=get("dd-table"), notes=get("troughs");
+  table.replaceChildren();notes.replaceChildren();
+  pair.value.split("-").forEach(model=>{
+    const row=data.drawdowns[state.year+"|"+model]||{};
+    const item=el("tr");
+    cell(item,model,"",true);
+    for(const unit of ["daily_pct","monthly_pct","understatement_pp"]) cell(item,number(row[unit],3),"num");
+    table.append(item);
+    notes.append(el("p",model+"  дневное дно "+when(row.daily_trough)+
+                    (row.daily_trough_sampled==="0"?" вне месячной сетки":"")));
+  });
+}
+function versionTable() {
+  const row=data.bridges[pair.value]||{};
+  const archiveRate=row.archive_fee_bp, newRate=row.common_fee_bp;
+  const text=pair.value+"  |  изменение версии измерено на 30.12.2020";
+  get("bridge-period").textContent=text+(row.status!=="OK"?"  |  "+(row.reason||"UNKNOWN"):"");
+  const effects=get("bridge-effects"), table=get("bridge-table");
+  effects.replaceChildren();table.replaceChildren();
+  for(const [title,field] of [["Смена версии на 30.12","version_change"],["Только 31 декабря архива","last_day"]]) {
+    const box=el("div");
+    box.append(el("strong",title),el("span",number(row[field+"_usd"],2,true)+" USD, "+number(row[field+"_bp"],3,true)+" лог. б.п."));
+    effects.append(box);
+  }
+  for(const [title,field,rate] of [["Архив, 30.12.2020","archive_30",archiveRate],
+                                   ["Общая, 30.12.2020","common_30",newRate],
+                                   ["Архив, 31.12.2020","archive_31",archiveRate]]) {
+    const tr=el("tr");
+    cell(tr,title,"",true);cell(tr,number(row[field+"_usd"],2,true),"num");
+    cell(tr,number(row[field+"_bp"],2,true),"num");cell(tr,number(rate,0),"num");table.append(tr);
+  }
+  const contra=data.views["2020|"+pair.value]?.static_10bp_mean;
+  const rateText=archiveRate!=null&&archiveRate===newRate?"В обеих версиях ставка "+number(archiveRate,0)+" б.п. на сторону. ":"";
+  get("fee-context").textContent=rateText+(contra!=null?"Ставка 10 б.п. относится к отдельной статической поправке архива. "+
+    "При тех же записанных исполнениях среднее "+number(contra,2,true)+" б.п. за месяц":"");
+}
+function show() {
+  const selected=data.annual[state.year+"|"+pair.value]||{};
+  const view=data.views[state.year+"|"+pair.value];
+  for(const year of years) {
+    const result=data.annual[year+"|"+pair.value];
+    const label=get("year-"+year);
+    label.textContent=number(result?.annual_bp,2,true);
+    label.className=signClass(result?.annual_bp);
+  }
+  document.querySelectorAll(".year").forEach(button=>button.setAttribute("aria-pressed",button.dataset.year===state.year));
+  const counts=data.annual_counts[pair.value];
+  const [a,b]=pair.value.split("-");
+  get("annual-story").textContent=counts.known===3 ? a+" впереди "+b+" в "+counts.ahead+" из 3 архивных лет" :
+    "Полное сопоставление трех архивных стартов UNKNOWN";
+  get("period").textContent=when(selected.start)+" - "+when(selected.end)+
+    "  |  Среднее "+number(view?.mean_bp,2,true)+" б.п. за месяц";
+  get("status-note").textContent=data.status==="OK"?"": "Часть сопоставлений "+data.status;
+  renderMonths(view);drawdownTable();versionTable();
+}
+document.querySelectorAll(".year").forEach(button=>button.addEventListener("click",()=>{
+  state.year=button.dataset.year;state.month=state.year==="2020"?3:0;show();
+}));
+pair.addEventListener("change",show);
+show();
+</script>
+</body>
+</html>
