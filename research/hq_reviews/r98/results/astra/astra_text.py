@@ -13,7 +13,19 @@ def usd(x, digits=6):
 
 def section(t, info):
     if info["status"] != "OK":
-        return "## UNKNOWN\n\nОбщая область не подтверждена\n\n[Границы](leaders.csv)\n"
+        rows = ["## Сравнение по годам"]
+        for r in info["years"]:
+            if r["last_bp"] is None:
+                rows.append(f"{r['year']} - общая область не подтверждена ({r['domain_status']})")
+            else:
+                rows.append(f"{r['year']} - до {r['last_bp']} б.п. включительно "
+                            f"достижимы порядки {r['common_orders']}")
+        for issue in info["unknown_prior"]:
+            rows.append(f"{issue['signal']} - {issue['reasons']}, не подтверждено "
+                        "погашение прежних продаж к сигналу. Денежная граница неизвестна")
+        rows.extend(["[Границы](leaders.csv)", "[Проверки](checks.csv)",
+                     "[Парные разрывы](pairs.csv)", "[Непрерывные ограничения](continuous.csv)"])
+        return "\n\n".join(rows)+"\n"
     leaders = t["leaders"]
     rows = []
     for r in leaders:
