@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R87](r87/HQ_REVIEW_R87.md) | Что подтверждается отдельной сводкой CTA и слагаемыми дивиденда | [Охват](r87/README.md), [план](r87/SOURCE_PLAN.md), [квитанции](r87/shared/receipts.csv). Работа ролей продолжается |
 | [R86](r86/HQ_REVIEW_R86.md) | Как восстановить пропуски цен и проверить косвенные оценки | [Раздел главы](r86/acceptance/CHAPTER.md), [20 случаев](r86/acceptance/output/priority.csv), [приемка](r86/acceptance/review/RESULT.md) |
 | [R85](r85/HQ_REVIEW_R85.md) | Какие пробелы могли затронуть портфель | [Раздел главы](r85/acceptance/CHAPTER.md), [20 ключей](r85/acceptance/output/overlap.csv), [приемка](r85/acceptance/review/RESULT.md) |
 | [R84](r84/HQ_REVIEW_R84.md) | Как связать аналитическое решение с последующим состоянием счета | [Раздел главы](r84/acceptance/CHAPTER.md), [шесть счетов](r84/acceptance/output/books.csv), [приемка](r84/acceptance/review/RESULT.md) |
