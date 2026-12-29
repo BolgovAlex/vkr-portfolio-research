@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -14,8 +15,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
+from threading import Lock
 from urllib.error import HTTPError, URLError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -103,6 +105,12 @@ def mapping(queue, source):
         d = a["signal_date"].date().isoformat()
         check(a["security_id"] in ids[d] and a["signal_date"] == datetime.fromisoformat(d))
         bykey[d, a["security_id"]].append(a)
+    observations = defaultdict(set)
+    for r in queue:
+        for mark in bykey[r["signal"], r["security_id"]]:
+            symbol = mark["source_symbol"]
+            if symbol:
+                observations[r["date"], symbol].add(r["security_id"])
     out = []
     for r in queue:
         items = bykey[r["signal"], r["security_id"]]
@@ -134,10 +142,9 @@ def mapping(queue, source):
                     status="SIGNAL_ONLY",
                 )
         out.append(z)
-    counts = Counter((r["date"], r["symbol"]) for r in out)
     for r in out:
-        if r["symbol"] and counts[r["date"], r["symbol"]] != 1:
-            r["status"] = "AMBIGUOUS"
+        if r["symbol"] and len(observations[r["date"], r["symbol"]]) != 1:
+            r.update(status="AMBIGUOUS", symbol="", v1_security_id="", scale="", anchor_utc="")
     return out
 
 
@@ -237,9 +244,12 @@ def retain(body, day, symbols):
     src = io.BytesIO(body)
     dt = datetime.fromisoformat(day)
     title = " ".join(src.readline().decode("ascii").split())
+    dates = re.findall(
+        r"\b([A-Z][a-z]{2}) (\d{1,2}),? (?:\d{2}:\d{2}:\d{2}(?:\.\d+)? (?:[A-Z]{2,4} )?)?(\d{4})\b", title
+    )
     check(
-        re.search(r"\b" + dt.strftime("%b") + r" 0?" + str(dt.day) + r"\b", title)
-        and re.search(r"\b" + str(dt.year) + r"\b", title)
+        len(dates) == 1
+        and (dates[0][0], int(dates[0][1]), int(dates[0][2])) == (dt.strftime("%b"), dt.day, dt.year)
     )
     fields = next(csv.reader([src.readline().decode("ascii")]))
     old = "MsgCat" in fields
@@ -353,12 +363,25 @@ def within_window(now=None):
 def grab(url):
     within_window()
     request = Request(url, headers={"User-Agent": "VKR academic price validation/1.0"})
-    with build_opener(NoRedirect).open(request, timeout=40) as response:
+    deadline = time.monotonic() + 80
+    with build_opener(ProxyHandler({}), NoRedirect).open(request, timeout=25) as response:
         check(response.status == 200 and response.url == url)
-        return response.read(MAX + 1)
+        buf = bytearray()
+        while len(buf) <= MAX:
+            within_window()
+            if time.monotonic() >= deadline:
+                raise TimeoutError()
+            chunk = response.read1(min(MAX - len(buf) + 1, 1024 * 1024))
+            if time.monotonic() >= deadline:
+                raise TimeoutError()
+            if not chunk:
+                break
+            buf.extend(chunk)
+        within_window()
+        return bytes(buf)
 
 
-def fetch(day, pair, symbols, reader=grab):
+def fetch(day, pair, symbols, reader=grab, record=lambda _: None):
     rec = dict(
         date=day,
         filename="",
@@ -379,6 +402,7 @@ def fetch(day, pair, symbols, reader=grab):
         report = dict(rec, filename=name, expected_bytes=size, attempt=n, status="STOP")
         attempts.append(report)
         url = URL + name + ("" if n == 1 else "?session=" + day.replace("-", ""))
+        record(dict(report, status="START"))
         try:
             body = reader(url)
             report.update(observed_bytes=len(body), sha256=sha(body))
@@ -400,6 +424,8 @@ def fetch(day, pair, symbols, reader=grab):
         except Exception:
             report["status"] = "HEADER_OR_SCHEMA"
             break
+        finally:
+            record(dict(report))
         if n == 1:
             time.sleep(1)
     return attempts, []
@@ -422,9 +448,16 @@ def release_data(queue, files, dest, log):
     print("links", write(dest, "links", AKEY, links), len(links), file=log, flush=True)
     print("events", write(dest, "events", EKEY, terms), len(terms), file=log, flush=True)
 
+    lock = Lock()
+
+    def record(report):
+        with lock:
+            print("HTTP", json.dumps(report, sort_keys=True), file=log, flush=True)
+            os.fsync(log.fileno())
+
     def one(day):
         names = {r["symbol"] for r in links if r["date"] == day and r["status"] == "SIGNAL_ONLY"}
-        return fetch(day, dates.get(day), names)
+        return fetch(day, dates.get(day), names, record=record)
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         attempts, messages = zip(*pool.map(one, days), strict=True)
@@ -470,6 +503,24 @@ def main():
     release = git("rev-parse", "HEAD").decode().strip()
     queue = list(rows(verified(HERE / "keys.csv", QUEUE)))
     fix_scope(queue)
+    basis = list(
+        rows(
+            verified(
+                HERE.parent / "r86/shared/recovery.csv",
+                "c5c2acae75a71039cc2991277b403d76bc2f9756943a3b5a2e2cc7fb74d8e5aa",
+            )
+        )
+    )
+    confirmed = {
+        tuple(r[k] for k in KEY)
+        for r in basis
+        if r["kind"] == "CLOSE"
+        and r["focus"] == "1"
+        and r["factor"]
+        and Decimal(r["factor"]) == 1
+        and r["basis_failure"] == "0"
+    }
+    check(confirmed == {tuple(r[k] for k in KEY) for r in queue if r["focus"] == "1"})
     target = HERE / "shared"
     within_window()
     with (common / "hq-used-87").open("x") as f:

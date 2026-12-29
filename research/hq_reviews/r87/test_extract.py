@@ -71,6 +71,34 @@ class Tests(unittest.TestCase):
         receipts, lines = m.fetch(DAY, (NAME, 8), {"XYZ"}, out)
         self.assertEqual((len(receipts), receipts[0]["status"], lines), (1, "STOP_TIME", []))
 
+    def test_hidden_collision(self):
+        a = anchor()
+        b = dict(a, security_id="CUSIP.Y", nominal_mark_admitted=False)
+        r = m.mapping([ITEM, dict(ITEM, security_id="CUSIP.Y")], parquet([a, b]))
+        self.assertEqual([(x["status"], x["symbol"]) for x in r], [("AMBIGUOUS", ""), ("UNKNOWN", "")])
+
+    def test_calendar_stamp(self):
+        with self.assertRaises(ValueError):
+            m.retain((MOD + PIL).replace("Feb 01 2021", "Feb 01 2020 revision 2021").encode(), DAY, {"XYZ"})
+        self.assertEqual(
+            len(
+                m.retain(
+                    (MOD + PIL).replace("Feb 01 2021", "Feb 1 18:07:45 EST 2021").encode(), DAY, {"XYZ"}
+                )
+            ),
+            1,
+        )
+
+    def test_interruption(self):
+        rows = []
+
+        def stop(_):
+            raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            m.fetch(DAY, (NAME, 8), {"XYZ"}, reader=stop, record=rows.append)
+        self.assertEqual([x["status"] for x in rows], ["START", "STOP"])
+
     def test_exact_key(self):
         a = anchor()
         result = m.mapping(
