@@ -208,6 +208,28 @@ assert module.baseline(book,1) == expected
         self.assertEqual((a["reserved_micro"], b["reserved_micro"]), (2_490_747, 9_002_700))
         self.assertEqual(allocate(data["problem"], 1), exhaustive_solution(data["problem"], 1))
 
+
+    def test_invalid_keys_are_checked_before_rows(self):
+        order = row(0, 500, 1, 500)
+        p = problem(100_000_000, {"A": order})
+        for solve in (allocate, baseline):
+            with self.subTest(solver=solve.__name__, key=None):
+                with self.assertRaisesRegex(ValueError, "^UNKNOWN: rows/key"):
+                    solve(p | {"rows": {"A": None, " ": order, None: order}}, 0)
+            for key in ("", " ", "\t\n", 7):
+                with self.subTest(solver=solve.__name__, key=key):
+                    with self.assertRaisesRegex(ValueError, "^STOP: ключи rows"):
+                        solve(p | {"rows": {key: order}}, 0)
+            with self.assertRaisesRegex(ValueError, "^STOP: ключи rows"):
+                solve(p | {"rows": {"A": None, " ": order}}, 0)
+
+    def test_nonblank_keys_are_preserved_exactly(self):
+        order = row(0, 500, 1, 500)
+        p = problem(100_000_000, {"A": order, " A ": order})
+        for solve in (allocate, baseline):
+            with self.subTest(solver=solve.__name__):
+                self.assertEqual(solve(p, 0)["buys"], {" A ": 1, "A": 1})
+
     def test_unknown_and_stop_on_invalid_inputs(self):
         p = problem(100_000_000, {"A": row(0, 100, 5, 100)})
         for name in ("nav", "opening", "rows"):

@@ -44,10 +44,13 @@ def _validate(problem, k):
         raise ValueError("UNKNOWN: отсутствует rows")
     if type(rows) is not dict or not rows:
         raise ValueError("STOP: rows должен быть непустым словарем")
+    if None in rows:
+        raise ValueError("UNKNOWN: rows/key не задан")
+    if any(type(key) is not str or not key.strip() for key in rows):
+        raise ValueError("STOP: ключи rows должны быть непустыми строками")
+
     stock = reserve = 0
     for key, row in rows.items():
-        if type(key) is not str or not key:
-            raise ValueError("STOP: ключи rows должны быть непустыми строками")
         _fields(row, {"old", "mark", "sent", "limit"}, key)
         old = _int(row["old"], 0, f"{key}.old")
         mark = _int(row["mark"], 1, f"{key}.mark")
