@@ -11,7 +11,7 @@ def chart(folder):
     blue, orange, ink = "#175992", "#ad490e", "#153347"
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="588" viewBox="0 0 1160 588" role="img">',
-        "<title>Ошибка оценки закрытия на всей выборке и в дни событий</title>",
+        "<title>Ошибка оценки закрытия на всей выборке и у выпусков с дивидендом</title>",
         '<rect width="1160" height="588" fill="#ffffff"/>',
         '<g font-family="Arial, sans-serif">',
     ]
@@ -42,7 +42,7 @@ def chart(folder):
         y = [220, 297, 389, 468][i]
         e, f = [float(r["mae_bp"]) for r in (a, b)]
         left, right = [round(337 + (v - 50) * 8, 3) for v in (e, f)]
-        label(35, y + 7, year + "   " + ("Все" if group == "ALL" else "События"), 22, weight=700)
+        label(35, y + 7, year + "  " + ("Все" if group == "ALL" else "Дивиденд"), 20, weight=700)
         label(288, y + 7, f"n = {int(a['n']):,}".replace(",", " "), 17, "#48606c", align="end")
         line(left, y, right, y, "#96acb7", 5)
         for x, v, c in [(left, e, blue), (right, f, orange)]:
@@ -64,7 +64,7 @@ def chart(folder):
     label(
         35,
         540,
-        "В дни событий 2019 года ошибка выросла на 3,83 б.п. В 2021 году она снизилась на 22,47 б.п.",
+        "У самих бумаг с дивидендом ошибка выросла на 3,83 б.п. в 2019 и снизилась на 22,47 б.п. в 2021",
         20,
         weight=700,
     )
