@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R107](r107/HQ_REVIEW_R107.md) | Как широк доступный перечень и какие продажи обязательны | [Метод](r107/PLAN.md), [измерения](r107/README.md), [границы](r107/METADATA_STOP.md). Выполняется |
 | [R106](r106/HQ_REVIEW_R106.md) | Что меняют цены до включения и отказ по части заявок | [Проверка заявок](r106/acceptance/README.md), [глава](r106/acceptance/CHAPTER.md), [приемка](r106/acceptance/REVIEW.md) |
 | [R105](r105/HQ_REVIEW_R105.md) | Как учесть выбывшие позиции и комиссию в ограничениях | [Программа](r105/acceptance/README.md), [вывод](r105/acceptance/CHAPTER.md), [приемка](r105/acceptance/REVIEW.md) |
 | [R104](r104/HQ_REVIEW_R104.md) | Как принять решение до исполнения и оценить счет при смене цен | [Программа](r104/acceptance/README.md), [вывод](r104/acceptance/CHAPTER.md), [приемка](r104/acceptance/REVIEW.md) |
