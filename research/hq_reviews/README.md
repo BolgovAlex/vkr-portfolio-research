@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R90](r90/HQ_REVIEW_R90.md) | Выбор бумаг, общая доля акций и прирост капитала | [План](r90/PLAN.md), [данные](r90/README.md), [контракт](r90/CONTRACT.md). Выполняется |
 | [R89](r89/HQ_REVIEW_R89.md) | Когда прогноз различает доходность двух акций | [Раздел главы](r89/acceptance/CHAPTER.md), [границы к 50%](r89/acceptance/output/comparison.csv), [приемка](r89/acceptance/review/RESULT.md) |
 | [R88](r88/HQ_REVIEW_R88.md) | Как учесть дивиденд при пропуске цены | [Раздел главы](r88/acceptance/CHAPTER.md), [номиналы и пороги](r88/acceptance/output/cases.csv), [приемка](r88/acceptance/review/RESULT.md) |
 | [R87](r87/HQ_REVIEW_R87.md) | Что меняет восстановление цены в день дивиденда | [Раздел главы](r87/acceptance/CHAPTER.md), [20 позиций](r87/acceptance/output/joint.csv), [приемка](r87/acceptance/review/RESULT.md) |
