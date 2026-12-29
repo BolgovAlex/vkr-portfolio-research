@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R93](r93/HQ_REVIEW_R93.md) | Как первое различие Келли и Марковица передается в следующие решения | [План](r93/PLAN.md), [учебные входы](r93/README.md), [контракт](r93/CONTRACT.md). Выполняется |
+| [R93](r93/HQ_REVIEW_R93.md) | Как первое различие Келли и Марковица передается в следующие решения | [Глава](r93/acceptance/CHAPTER.md), [рисунок](r93/acceptance/output/movement.svg), [приемка](r93/acceptance/README.md) |
 | [R92](r92/HQ_REVIEW_R92.md) | Что меняется при переходе от одной постоянной цены к разным котировкам | [Глава](r92/acceptance/CHAPTER.md), [переоценка](r92/acceptance/output/movement.svg), [приемка](r92/acceptance/README.md) |
 | [R91](r91/HQ_REVIEW_R91.md) | Как границы года влияют на сравнение стратегий | [Глава](r91/acceptance/CHAPTER.md), [автономный экран](r91/acceptance/output/portfolio.html), [приемка](r91/acceptance/README.md) |
 | [R90](r90/HQ_REVIEW_R90.md) | Выбор бумаг, общая доля акций и прирост капитала | [Раздел главы](r90/acceptance/CHAPTER.md), [рисунок](r90/acceptance/output/selection.svg), [приемка](r90/acceptance/review/RESULT.md) |
