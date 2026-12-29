@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R96](r96/HQ_REVIEW_R96.md) | Как объяснить результаты США в рукописи и на защите | [План](r96/PLAN.md), [источники](r96/README.md), [формат](r96/CONTRACT.md). Выполняется |
 | [R95](r95/HQ_REVIEW_R95.md) | Какой эффект различим по месячным данным трех годовых стартов | [Глава](r95/acceptance/CHAPTER.md), [интервалы](r95/results/astra/output/intervals.svg), [приложение](r95/results/sol_2/output/months.html), [приемка](r95/acceptance/README.md) |
 | [R94](r94/HQ_REVIEW_R94.md) | Когда преимущество в росте требует большего оборота или просадки | [Глава](r94/acceptance/CHAPTER.md), [рисунок](r94/acceptance/output/annual.svg), [приемка](r94/acceptance/README.md) |
 | [R93](r93/HQ_REVIEW_R93.md) | Как первое различие Келли и Марковица передается в следующие решения | [Глава](r93/acceptance/CHAPTER.md), [рисунок](r93/acceptance/output/movement.svg), [приемка](r93/acceptance/README.md) |
