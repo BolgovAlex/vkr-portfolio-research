@@ -1,0 +1,127 @@
+[
+  {
+    "case": "CELL_EXACT",
+    "issues": [],
+    "model": "H",
+    "nav_micro": 92911148000,
+    "security_id": "CUSIP.ZZ0000002",
+    "signal": "2019-01-31",
+    "status": "OK",
+    "stock": {},
+    "target": {
+      "rule": "CELL",
+      "shares": 1000
+    }
+  },
+  {
+    "case": "CELL_SPLIT",
+    "issues": [
+      {
+        "key": "H/2019-01-31/CUSIP.ZZ0000002",
+        "reason": "no common share cell"
+      }
+    ],
+    "model": "H",
+    "nav_micro": 92911150943,
+    "security_id": "CUSIP.ZZ0000002",
+    "signal": "2019-01-31",
+    "status": "UNKNOWN",
+    "stock": {
+      "CUSIP.ZZ0000006": 1
+    },
+    "target": null
+  },
+  {
+    "case": "CAP_SELL",
+    "issues": [],
+    "model": "H",
+    "nav_micro": 100000000000,
+    "security_id": "CUSIP.ZZ0000002",
+    "signal": "2019-01-31",
+    "status": "OK",
+    "stock": {
+      "CUSIP.ZZ0000002": 2000
+    },
+    "target": {
+      "rule": "CELL",
+      "shares": 1076
+    }
+  },
+  {
+    "case": "STRICT_HOLD",
+    "issues": [],
+    "model": "H",
+    "nav_micro": 597261680640000,
+    "security_id": "CUSIP.ZZ0000002",
+    "signal": "2019-01-31",
+    "status": "OK",
+    "stock": {
+      "CUSIP.ZZ0000002": 6428493,
+      "CUSIP.ZZ0000006": 316789
+    },
+    "target": {
+      "rule": "HOLD",
+      "shares": 6428493
+    }
+  },
+  {
+    "case": "SWAP_ID_PRICE",
+    "issues": [
+      {
+        "key": "input",
+        "reason": "2019/2019-01-31/H вне учебного среза R92"
+      }
+    ],
+    "model": "H",
+    "signal": "2019-01-31",
+    "status": "STOP"
+  },
+  {
+    "case": "OLD_MARK",
+    "issues": [
+      {
+        "key": "CUSIP.ZZ0000002",
+        "reason": "mark or issue"
+      }
+    ],
+    "model": "H",
+    "signal": "2019-01-31",
+    "status": "STOP"
+  },
+  {
+    "case": "ACCOUNT_TRANSFER",
+    "issues": [
+      {
+        "key": "separate/exact",
+        "reason": "source binding"
+      }
+    ],
+    "model": "H",
+    "signal": "2019-01-31",
+    "status": "STOP"
+  },
+  {
+    "case": "BAD_PROOF",
+    "issues": [
+      {
+        "key": "once/binary64",
+        "reason": "sign witnesses"
+      }
+    ],
+    "model": "H",
+    "signal": "2019-01-31",
+    "status": "STOP"
+  },
+  {
+    "case": "MISSING_MODE",
+    "issues": [
+      {
+        "key": "proof/once/binary64",
+        "reason": "missing field"
+      }
+    ],
+    "model": "H",
+    "signal": "2019-01-31",
+    "status": "UNKNOWN"
+  }
+]
