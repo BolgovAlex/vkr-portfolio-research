@@ -13,6 +13,7 @@
 | Для чего | Материал |
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
+| Проследить отказ продажи и следующую заявку на 500 допустимых именах | [Портфель по шагам](../research/hq_reviews/r105/acceptance/README.md) |
 | Сохранить счет и продолжить с новыми ценами | [Заявка и оценка](../research/hq_reviews/r104/acceptance/README.md) |
 | Изменить начальную сумму и позиции | [Программа счета](../research/hq_reviews/r103/acceptance/README.md), [покрытие 25-50 лет](../research/hq_reviews/r103/results/sol_2/output/demo.html) |
 | Показать по месяцам учебный счет и длину входов | [Открыть пример локально](../research/hq_reviews/r102/results/sol_2/output/demo.html), [почему остается 20 лет](../research/hq_reviews/r102/acceptance/CHAPTER.md) |

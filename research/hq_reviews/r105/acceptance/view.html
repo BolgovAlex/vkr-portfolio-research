@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфель по шагам | ВКР США</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142e34;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1180px;margin:auto;padding:20px 24px}header{color:#f8fffb;background:#11343a}header>div,.row,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em}h2{font-size:19px}header p{font-size:14px;color:#c5ddd8}.tag{border:1px solid #639992;border-radius:20px;padding:5px 12px;color:#c4f6db;font-weight:650}.grow{flex:1}.row{justify-content:space-between}label,small,.muted,th{font-size:13px;color:#4a6565}select,button,input{font:inherit;color:inherit;min-height:40px;border-radius:8px;border:1px solid #c8d6d2;padding:7px 10px;background:white;max-width:100%}button,select{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c88239}button:hover{border-color:#177069}button.active{background:#09695e;color:white;border-color:#09695e}label{display:grid;gap:4px}select{font-size:15px;color:#102f35}input[type=range]{accent-color:#08695f;flex:1;min-width:80px;padding:0;min-height:20px}#n{width:74px;text-align:center}.track{margin:12px 0}.switch{gap:5px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.card,article{background:white;border:1px solid #dce5e1;border-radius:13px;padding:14px 16px}.card b{display:block;font-size:clamp(16px,1.95vw,23px);font-weight:650;margin-top:3px}article{margin-top:12px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin-top:10px}th,td{text-align:right;border-bottom:1px solid #e8efeb;padding:7px 8px}td{font-size:14px}th{font-weight:560;background:#f4f8f6}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700}th:first-child{background:#f4f8f6}.buy{color:#006656}.sell{color:#93400d}.warn{color:#a03916;font-weight:630}tr:hover td{background:#eff8f5}#tip{padding-top:12px}.note{font-size:14px;margin-top:10px;color:#405b5b}.foot{padding:14px 1px}.list{display:flex;gap:9px 23px;flex-wrap:wrap}.list b{display:block}.list>div{min-width:120px}.link{background:none;color:#116a62;border:0;text-decoration:underline;padding:4px}.heading{margin:6px 0 10px}.scroll:focus-visible{outline:2px solid teal}#mode,#model{max-width:100%}
+.mobile{display:none}@media(max-width:900px){.mobile{display:block}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main,header>div{padding:14px 10px}.card,article{padding:11px 9px}.switch{gap:4px}.row{gap:7px}label{width:100%}.tag{font-size:12px}.cards{gap:6px}.card b{font-size:15px;overflow-wrap:anywhere}button{font-size:14px}.track{gap:4px}.track button{padding:7px}#n{width:62px}#notes{font-size:13px}.list{gap:6px 15px}.card small{font-size:12px}th,td{font-size:13px}.hint{width:100%}}
+</style>
+<header><div><div class="grow"><h1>Портфель по шагам</h1><p>500 доступных бумаг, 600 шагов. Сигналы, цены и платежи вымышлены</p></div><span class="tag">Учебный счет TEST</span></div></header>
+<main>
+<div class="row"><label>Правило<select id="model"><option value="H">H - Келли</option><option value="B">B - Келли, другой прогноз</option><option value="M">M - Марковиц</option></select></label>
+<label>Когда доступны выплаты<select id="mode"><option value="NEXT">На следующем шаге</option><option value="EVEN">Задержка по четным кодам</option></select></label>
+<div class="switch" aria-label="Стадия"><button id="before" class="active">1. Заявка</button><button id="after">2. Исполнение и счет</button></div></div>
+<div class="row track"><strong>Шаг</strong><button id="prev" aria-label="Назад">←</button><input id="n" type="number" min="0" max="599" value="3" aria-label="Номер шага"><button id="next" aria-label="Вперед">→</button><input type="range" min="0" max="599" id="range" value="3" aria-label="Выбрать шаг"><span>599</span></div>
+<div id="metrics" class="cards"></div>
+<article><div class="row"><h2 id="title"></h2><span class="muted" id="count"></span></div>
+<small class="mobile">Прокрутите таблицу вправо, чтобы увидеть все поля</small><div class="scroll" tabindex="0" aria-label="Позиции и заявки"><table id="orders"></table></div>
+<p class="note" id="tip"></p></article>
+<article id="effects" hidden><h2 class="heading">Изменение стоимости, USD</h2><div class="list" id="bridge"></div><p class="note">Знак показывает вклад в стоимость. В таблице заявок положительное проскальзывание означает менее выгодную цену</p></article>
+<article><div class="row"><h2>Запас до ограничений, USD</h2><span class="muted">Минус означает превышение</span></div><div class="scroll" tabindex="0"><table id="limits"></table></div>
+<p class="note" id="notes"></p></article>
+<div class="row foot"><div class="muted grow">Собственные решения с начальных 100 000 USD. В подборе восьми имен нет обучения. Сделки реального рынка не проводились</div><button id="example" class="link">Пример выхода T005</button></div>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+const by=id=>document.getElementById(id);
+const money=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd=x=>money.format(x/1e6), px=x=>x===null?'-':money.format(x/100);
+const sign=x=>x>0?'+'+x:String(x);
+const color=x=>x>0?'buy':x<0?'sell':'';
+const qty=x=>'<span class="'+color(x)+'">'+sign(x)+'</span>';
+const slack=x=>'<span class="'+(x<0?'warn':'buy')+'">'+usd(x/10)+'</span>';
+const table=(cols,rows)=>'<thead><tr>'+cols.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
+let step=3,shown=false;
+function paint(){
+ const rows=data[by('model').value+by('mode').value][step];
+ const [nav,open,pending,reserve,norders,nfills,fee,slip,earned,move,cash,claims,end,old80,old10,target80,target10,trade80,trade10,close80,close10,positions]=rows;
+ by('n').value=step;by('range').value=step;by('prev').disabled=step===0;by('next').disabled=step===599;
+ for(const id of ['before','after']){
+  const active=shown===(id==='after');by(id).classList.toggle('active',active);by(id).setAttribute('aria-pressed',String(active));
+ }
+ const metrics=shown?[['Стоимость после',end],['Свободно',cash],['К получению',claims],['Изменение',end-nav]]:[['Стоимость до',nav],['Доступно',open],['К получению',pending],['Резерв покупок',reserve]];
+ by('metrics').innerHTML=metrics.map(([k,v])=>'<div class="card"><small>'+k+', USD</small><b>'+usd(v)+'</b></div>').join('');
+ by('title').textContent=shown?'Исполнение по лимитам':'Решение на сигнале';
+ by('count').textContent=(shown?'Исполнено '+nfills+' из '+norders:'Подано '+norders)+' / цены в USD';
+ const cols=shown?['Код','Подано','Лимит','Исполнено','Цена пробы','Отметка','Сдвиг, %','Сдвиг, б.п.','Остаток','Закрытие']:['Код','Было','Цена','Цель','Подано','Лимит','Причина'];
+ const lines=positions.map(([k,old,mark,want,sent,limit,why,price,filled,last,close])=>{
+  if(!shown)return [k,old,px(mark),want,qty(sent),px(limit),why];
+  const bps=filled&&price!==mark?Math.sign(filled)*(price-mark)*10000/mark:0;
+  return [k,qty(sent),px(limit),filled?qty(filled):sent?'<span class="warn">Отказ</span>':'-',px(price),px(mark),filled?(bps/100).toFixed(4).replace('.',','):'-',filled?money.format(bps):'-',last,px(close)];
+ });
+ by('orders').innerHTML=table(cols,lines);
+ by('tip').textContent=shown?'Цена пробы - предложение рынка в модели. За лимитом сделка не проходит, непроданные акции остаются на счете. Выручка ожидает расчета':'Цель вне выбранной восьмерки равна нулю. Покупки резервируются по порядку кодов. Для просмотра исхода выберите второй этап';
+ by('effects').hidden=!shown;
+ by('bridge').innerHTML=shown?[['Переоценка',move],['Сдвиг цены',-slip],['Комиссия',-fee],['Новые права',earned]].map(([k,v])=>'<div><small>'+k+'</small><b class="'+color(v)+'">'+usd(v)+'</b></div>').join(''):'';
+ const stages=[['До решения',slack(old80),slack(old10)],['Целые цели по отметкам',slack(target80),slack(target10)]];
+ if(shown)stages.push(['После сделок по отметкам',slack(trade80),slack(trade10)],['После переоценки',slack(close80),slack(close10)]);
+ by('limits').innerHTML=table(['Этап','80% на акции','10% на выпуск'],stages);
+ by('notes').textContent='Для целей предполагается полный переход по отметкам с комиссией. В исполненный счет попадают только принятые сделки. Суммы округлены до центов';
+}
+by('before').onclick=()=>{shown=false;paint()};by('after').onclick=()=>{shown=true;paint()};
+function choose(n){step=Math.max(0,Math.min(599,Math.trunc(n)||0));paint()}
+by('prev').onclick=()=>choose(step-1);by('next').onclick=()=>choose(step+1);
+by('range').oninput=e=>choose(e.target.value);by('n').onchange=e=>choose(e.target.value);
+by('mode').onchange=paint;by('model').onchange=paint;
+by('example').onclick=()=>{shown=true;by('model').value='H';by('mode').value='NEXT';choose(3);window.scrollTo(0,0)};
+paint();
+</script></html>
