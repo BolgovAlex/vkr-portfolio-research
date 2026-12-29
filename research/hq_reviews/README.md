@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R99](r99/HQ_REVIEW_R99.md) | Как глубина покупки и продажи влияет на сравнение портфелей | [План](r99/PLAN.md), [данные](r99/README.md), [задания](r99/HQ_REVIEW_R99.md). Выполняется |
+| [R99](r99/HQ_REVIEW_R99.md) | Как глубина покупки и продажи влияет на сравнение портфелей | [Вывод](r99/acceptance/CHAPTER.md), [демонстрация](r99/results/sol_2/output/demo.html), [приемка](r99/acceptance/README.md) |
 | [R98](r98/HQ_REVIEW_R98.md) | Когда дополнительный расход несовместим с сохраненными заявками | [Вывод](r98/acceptance/CHAPTER.md), [демонстрация](r98/results/sol_2/output/demo.html), [приемка](r98/acceptance/README.md) |
 | [R97](r97/HQ_REVIEW_R97.md) | Как исполнение по отдельной цене меняет следующие решения | [Вывод](r97/acceptance/CHAPTER.md), [счета](r97/acceptance/output/books.csv), [приемка](r97/acceptance/README.md) |
 | [R96](r96/HQ_REVIEW_R96.md) | Как объяснить результаты США в рукописи и на защите | [Разделы](r96/acceptance/CHAPTER.md), [демонстрация](r96/results/sol_2/output/demo.html), [приемка](r96/acceptance/README.md) |

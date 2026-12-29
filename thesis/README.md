@@ -25,6 +25,7 @@
 | Проверить цену независимо и отделить ее от выплаты | [CTA и дивиденд NEE в R87](../research/hq_reviews/r87/acceptance/CHAPTER.md) |
 | Сравнить способы оценки пропущенной цены | [Опыт с маскированием и рисунок R86](../research/hq_reviews/r86/acceptance/CHAPTER.md) |
 | Отделить пробелы данных от остановок счета | [Состав портфеля, события и 20 цен в R85](../research/hq_reviews/r85/acceptance/CHAPTER.md) |
+| Показать, как глубина определяет доступный объем | [Две стороны стакана R99](../research/hq_reviews/r99/acceptance/CHAPTER.md), [демонстрация](../research/hq_reviews/r99/results/sol_2/output/demo.html) |
 | Сравнить смену лидера и предел достаточности кассы | [Три года и восемь ставок R98](../research/hq_reviews/r98/acceptance/CHAPTER.md), [демонстрация](../research/hq_reviews/r98/results/sol_2/output/demo.html) |
 | Объяснить изменение заявок после издержек | [Две цены на двух учебных годах в R97](../research/hq_reviews/r97/acceptance/CHAPTER.md) |
 | Показать влияние прав и комиссий | [Учебный пример со сквозным расчетом](../research/hq_reviews/r84/acceptance/CHAPTER.md) |
