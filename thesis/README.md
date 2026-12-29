@@ -13,6 +13,8 @@
 | Для чего | Материал |
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
+| Показать покупки, продажи и кассу на каждом решении | [Модельный портфель, 12 месяцев 2020 года](defense/portfolio.html) |
+| Условно продать остаток акций на одной дате | [Расчет и границы](../research/hq_reviews/r100/acceptance/CHAPTER.md), [демонстрация выхода](../research/hq_reviews/r100/results/sol_4/output/demo.html) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
 | Объяснить вклад апреля и разброс по полугодиям | [Расчет R95](../research/hq_reviews/r95/acceptance/CHAPTER.md), [интервалы](../research/hq_reviews/r95/results/astra/output/intervals.svg) |
 | Сравнить рост, просадку и объем операций на трех годах | [Ограничения и лидерство R94](../research/hq_reviews/r94/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r94/acceptance/output/annual.svg) |
