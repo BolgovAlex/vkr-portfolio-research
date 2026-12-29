@@ -20,5 +20,6 @@ do
     "$py" -I -B "$r/run.py" "$PWD" "$out/$role"
     diff -qr "$r/output" "$out/$role"
 done
-"$py" -I -B "$a/joint.py" "$out/joint"
+"$py" -I -B "$a/experiment.py" "$out/paths"
+"$py" -I -B "$a/joint.py" "$out/paths" "$out/joint"
 diff -qr "$a/output" "$out/joint"
