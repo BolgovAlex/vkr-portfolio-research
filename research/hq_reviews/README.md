@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R91](r91/HQ_REVIEW_R91.md) | Сохраняется ли вывод на полном годовом окне | [План](r91/PLAN.md), [данные](r91/README.md), [контракт экрана](r91/CONTRACT.md). Выполняется |
 | [R90](r90/HQ_REVIEW_R90.md) | Выбор бумаг, общая доля акций и прирост капитала | [Раздел главы](r90/acceptance/CHAPTER.md), [рисунок](r90/acceptance/output/selection.svg), [приемка](r90/acceptance/review/RESULT.md) |
 | [R89](r89/HQ_REVIEW_R89.md) | Когда прогноз различает доходность двух акций | [Раздел главы](r89/acceptance/CHAPTER.md), [границы к 50%](r89/acceptance/output/comparison.csv), [приемка](r89/acceptance/review/RESULT.md) |
 | [R88](r88/HQ_REVIEW_R88.md) | Как учесть дивиденд при пропуске цены | [Раздел главы](r88/acceptance/CHAPTER.md), [номиналы и пороги](r88/acceptance/output/cases.csv), [приемка](r88/acceptance/review/RESULT.md) |
