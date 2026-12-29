@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R94](r94/HQ_REVIEW_R94.md) | Когда преимущество в росте требует большего оборота или просадки | [План](r94/PLAN.md), [данные](r94/README.md), [таблицы](r94/CONTRACT.md). Выполняется |
 | [R93](r93/HQ_REVIEW_R93.md) | Как первое различие Келли и Марковица передается в следующие решения | [Глава](r93/acceptance/CHAPTER.md), [рисунок](r93/acceptance/output/movement.svg), [приемка](r93/acceptance/README.md) |
 | [R92](r92/HQ_REVIEW_R92.md) | Что меняется при переходе от одной постоянной цены к разным котировкам | [Глава](r92/acceptance/CHAPTER.md), [переоценка](r92/acceptance/output/movement.svg), [приемка](r92/acceptance/README.md) |
 | [R91](r91/HQ_REVIEW_R91.md) | Как границы года влияют на сравнение стратегий | [Глава](r91/acceptance/CHAPTER.md), [автономный экран](r91/acceptance/output/portfolio.html), [приемка](r91/acceptance/README.md) |
