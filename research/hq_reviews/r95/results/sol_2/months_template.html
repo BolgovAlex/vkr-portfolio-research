@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Месячные разности портфелей США</title>
+<style>
+:root { color-scheme: light; --paper:#f4f6f7; --card:#fff; --ink:#142d3c; --muted:#496171; --line:#dbe4e9; --positive:#147566; --negative:#ac4c35; --blue:#174e68; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.48 system-ui,-apple-system,Arial,sans-serif; }
+main { width:min(1220px,100%); margin:auto; padding:36px 30px 32px; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(28px,4.2vw,46px); line-height:1.04; letter-spacing:-.045em; }
+h2 { font-size:21px; line-height:1.25; letter-spacing:-.026em; }
+.subtitle { margin-top:10px; color:var(--muted); }
+.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:25px 0 15px; }
+.filters label { display:grid; gap:4px; min-width:118px; color:var(--muted); font-size:13px; font-weight:650; }
+select { width:100%; min-height:42px; border:1px solid #aebfc8; border-radius:8px; padding:5px 12px; background:white; color:var(--ink); font:inherit; font-size:15px; }
+select:focus-visible, summary:focus-visible, .point:focus-visible { outline:2px solid #2f7196; outline-offset:3px; }
+.period { margin-left:auto; padding-bottom:9px; color:var(--muted); font-size:14px; }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:15px; }
+.metric,.card { min-width:0; padding:18px 20px; border:1px solid var(--line); background:var(--card); border-radius:12px; }
+.metric h2 { font-size:14px; color:var(--muted); font-weight:650; }
+.value { display:block; font-size:clamp(21px,3vw,34px); line-height:1.34; font-weight:750; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.value.positive { color:var(--positive); } .value.negative { color:var(--negative); }
+.unit,.hint { color:var(--muted); font-size:13px; line-height:1.4; }
+.hint { margin-top:5px; }
+.upper,.lower { display:grid; gap:15px; align-items:start; }
+.upper { grid-template-columns:minmax(0,2fr) minmax(270px,1fr); }
+.lower { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:15px; }
+#plot { display:block; width:100%; height:245px; overflow:hidden; }
+#plot text { fill:var(--muted); font:11px system-ui,-apple-system,Arial,sans-serif; }
+#plot .point { cursor:pointer; outline:none; }
+#plot .point:hover .hit, #plot .point:focus .hit, #plot .point.active .hit { fill:#edf3f7; }
+#plot .point:focus-visible .hit { stroke:#174e68; stroke-width:1.5; }
+.month-detail { min-height:71px; padding:11px 13px; background:#edf4f7; border-radius:8px; color:var(--blue); }
+.month-detail strong { display:block; font-size:14px; }
+.month-detail span { display:block; font-variant-numeric:tabular-nums; font-size:14px; }
+table { margin-top:12px; width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums; }
+th,td { border-bottom:1px solid #e6edf0; padding:7px 4px; line-height:1.3; }
+thead th { color:var(--muted); font-size:12px; font-weight:650; }
+tbody th { font-weight:600; }
+.num { text-align:right; white-space:nowrap; }
+.troughs { margin-top:14px; display:grid; gap:7px; color:var(--muted); font-size:14px; }
+details { border-bottom:1px solid #e6edf0; }
+summary { cursor:pointer; padding:10px 0; font-weight:650; }
+details p { margin:0 0 7px; color:var(--muted); font-size:14px; }
+details ul { margin:6px 0 11px; padding-left:19px; font-variant-numeric:tabular-nums; }
+footer { margin-top:23px; border-top:1px solid var(--line); padding-top:12px; color:var(--muted); font-size:13px; }
+#notice:empty { display:none; }
+#notice { margin-bottom:12px; color:var(--negative); }
+@media (max-width:780px) {
+ main { padding:24px 16px; }
+ .upper,.lower { grid-template-columns:1fr; }
+ .filters { margin-top:20px; }
+ .period { margin-left:0; flex-basis:100%; padding:0; }
+ .metric,.card { padding:14px; }
+}
+@media (max-width:440px) {
+ main { padding:20px 10px 26px; }
+ .filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .filters label { min-width:0; }
+ .period { grid-column:1/-1; }
+ .metrics { gap:6px; }
+ .metric { padding:9px 7px; }
+ .metric h2 { font-size:12px; }
+ .metric .value { font-size:19px; }
+ .metric .unit { font-size:11px; }
+ .card { padding:12px; }
+ table { font-size:14px; }
+}
+@media print {
+ body { background:#fff; }
+ main { padding:0; }
+ .card,.metric { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Месячные разности портфелей США</h1>
+<p class="subtitle">Три отдельных архивных старта 2019-2021. Логарифмический рост после учтенных комиссий</p>
+</header>
+<div class="filters" aria-label="Выбор сравнения">
+<label>Год<select id="year">
+<option>2019</option><option>2020</option><option>2021</option>
+</select></label>
+<label>Пара<select id="pair">
+<option>B-M</option><option>B-H</option><option>H-M</option>
+</select></label>
+<p id="period" class="period"></p>
+</div>
+<p id="notice" role="status"></p>
+<section class="metrics" aria-label="Полная годовая оценка">
+<div class="metric"><h2>Полный год</h2><strong id="year-value" class="value"></strong><p class="unit">б.п. лог. разности</p></div>
+<div class="metric"><h2>Среднее за месяц</h2><strong id="mean-value" class="value"></strong><p id="mean-relation" class="unit">б.п. на месяц</p></div>
+<div class="metric"><h2>Порог среднего</h2><strong id="delta-value" class="value"></strong><p class="unit">б.п. на месяц</p></div>
+</section>
+<div class="upper">
+<section class="card" aria-labelledby="bars-title">
+<h2 id="bars-title">Разность по месяцам</h2>
+<p class="hint">Левая книга минус правая, б.п. Выберите месяц на графике</p>
+<svg id="plot" role="group" aria-labelledby="bars-title" aria-describedby="month-detail"></svg>
+<div id="month-detail" class="month-detail" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>Дневная и месячная просадки</h2>
+<p class="hint">Максимальная просадка от своего пика, %</p>
+<table aria-label="Просадка каждой книги">
+<thead><tr><th>Книга</th><th class="num">Все дни</th><th class="num">13 границ</th><th class="num">Разница, п.п.</th></tr></thead>
+<tbody id="drawdowns"></tbody>
+</table>
+<div id="troughs" class="troughs"></div>
+</section>
+</div>
+<div class="lower">
+<section class="card">
+<h2>Исключение месяцев</h2>
+<p class="hint">Проверка чувствительности. Годовая оценка выше использует все 12 месяцев</p>
+<div id="sensitivity"></div>
+</section>
+<section class="card">
+<h2>Значения на закрытиях</h2>
+<table aria-label="Месячные разности">
+<thead><tr><th>Месяц</th><th>Закрытие</th><th class="num">Разность, б.п.</th></tr></thead>
+<tbody id="months"></tbody>
+</table>
+</section>
+</div>
+<footer>Данные из months.csv R95 и days.csv R94 прежней условной версии США. Сравнение относится к разработке</footer>
+<noscript>Для выбора года, пары и месяца требуется JavaScript</noscript>
+</main>
+<script type="application/json" id="payload">__R95_JSON__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("payload").textContent);
+const get = id => document.getElementById(id);
+const choice = {year:get("year"), pair:get("pair")};
+const svgNS = "http://www.w3.org/2000/svg";
+const names = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const short = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+const criteria = {SIGN:"Знак среднего", STRICT_SIGN:"Строгий разворот знака",
+                  POS_DELTA:"Отношение к +δ", NEG_DELTA:"Отношение к −δ"};
+let active = null;
+let chosen = 0;
+const fmt = (value, digits=2) => value == null ? "UNKNOWN" :
+  new Intl.NumberFormat("ru-RU",{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(value));
+const signed = (value, digits=2) => value == null ? "UNKNOWN" : (Number(value)>0?"+":"") + fmt(value,digits);
+const stamp = date => date ? date.split("-").reverse().join(".") : "UNKNOWN";
+function html(tag,text,className) {
+  const element = document.createElement(tag);
+  if (text != null) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+function svg(tag, attrs, value) {
+  const element = document.createElementNS(svgNS,tag);
+  Object.entries(attrs).forEach(([key,amount])=>element.setAttribute(key,amount));
+  if (value != null) element.textContent = value;
+  return element;
+}
+function cell(value,node,tag="td",cls="") { node.append(html(tag,value,cls)); }
+function pick(index) {
+  chosen = index;
+  document.querySelectorAll(".point").forEach((el,i)=>{
+    el.classList.toggle("active",i===index);
+    el.setAttribute("aria-pressed",i===index);
+  });
+  const row = active.months[index];
+  get("month-detail").replaceChildren(
+    html("strong",names[index]+"  "+stamp(row.start)+" - "+stamp(row.end)),
+    html("span",signed(row.diff_bp,6)+" б.п. в этом месяце")
+  );
+}
+function chart() {
+  const plot = get("plot");
+  if (!active) return;
+  const w = Math.max(270,Math.round(plot.clientWidth));
+  const h=245, left=44, right=w-12, top=17, bottom=h-29;
+  plot.setAttribute("viewBox","0 0 "+w+" "+h);
+  const items = active.months;
+  const maxVal = Math.max(5,...items.map(r=>Math.abs(Number(r.diff_bp||0))));
+  const rawStep = maxVal/2;
+  const magnitude = 10 ** Math.floor(Math.log10(rawStep));
+  const step = [1,2,2.5,5,10].map(v=>v*magnitude).find(v=>v>=rawStep);
+  const scale = 2*step;
+  const y = value => bottom - (value+scale) * (bottom-top)/(2*scale);
+  const span = (right-left)/12;
+  plot.replaceChildren(svg("title",{}, "Разность "+choice.pair.value+" по месяцам "+choice.year.value));
+  for (const tick of [-scale,-step,0,step,scale]) {
+    const yy = y(tick);
+    plot.append(svg("line",{x1:left,x2:right,y1:yy,y2:yy,stroke:tick===0?"#879ea9":"#dce7ea",
+                             "stroke-width":tick===0?1.6:1}));
+    plot.append(svg("text",{x:left-6,y:yy+4,"text-anchor":"end"},fmt(tick,0)));
+  }
+  items.forEach((row,index)=>{
+    const x = left+span*index;
+    const value = Number(row.diff_bp || 0);
+    const group = svg("g",{class:"point",tabindex:0,role:"button",
+                          "aria-label":names[index]+", "+signed(row.diff_bp,4)+" базисных пункта"});
+    group.append(svg("rect",{class:"hit",x:x+2,y:top,width:span-4,height:bottom-top,
+                             rx:4,fill:"transparent",opacity:0.65}));
+    const yy = y(value), zero=y(0);
+    if (row.diff_bp != null)
+      group.append(svg("rect",{class:"bar",x:x+span*0.21,y:value===0?zero-1:Math.min(yy,zero),width:span*0.58,
+                               height:Math.max(1.7,Math.abs(yy-zero)),rx:2,
+                               fill:value>0?"#147566":value<0?"#ac4c35":"#486879"}));
+    group.append(svg("title",{},names[index]+"  "+signed(row.diff_bp,6)+" б.п."));
+    group.addEventListener("click",()=>pick(index));
+    group.addEventListener("keydown",event=>{
+      if (event.key==="Enter" || event.key===" ") {event.preventDefault();pick(index);}
+      if (event.key==="ArrowLeft" || event.key==="ArrowRight") {
+        event.preventDefault();
+        const i=Math.max(0,Math.min(11,index+(event.key==="ArrowLeft"?-1:1)));
+        pick(i);
+        plot.querySelectorAll(".point")[i].focus();
+      }
+    });
+    plot.append(group,svg("text",{x:x+span/2,y:h-7,"text-anchor":"middle"},short[index]));
+  });
+  pick(chosen);
+}
+function metrics(stats) {
+  for (const [id,value] of [["year-value",stats.annual_log_diff_bp],["mean-value",stats.mean_bp]]) {
+    const field = get(id);
+    field.textContent=signed(value,2);
+    field.className="value"+(Number(value)>0?" positive":Number(value)<0?" negative":"");
+  }
+  get("delta-value").textContent="±"+fmt(data.delta_bp,3);
+  const meanRelation = stats.vs_positive_delta==="+"?"выше +δ":
+    stats.vs_negative_delta==="-"?"ниже −δ":
+    stats.vs_positive_delta==="0"?"равно +δ":
+    stats.vs_negative_delta==="0"?"равно −δ":
+    stats.mean_bp==null?"":"между порогами";
+  get("mean-relation").textContent="б.п. на месяц"+(meanRelation?", "+meanRelation:"");
+  get("notice").textContent=stats.status==="OK"?"":stats.status+" - "+(stats.reason||"");
+}
+function tables(selected) {
+  const monthly = get("months");
+  monthly.replaceChildren();
+  selected.months.forEach((row,index)=>{
+    const tr=html("tr");
+    cell(names[index],tr,"th");
+    cell(stamp(row.end),tr);
+    cell(signed(row.diff_bp,3),tr,"td","num");
+    monthly.append(tr);
+  });
+  const dds = get("drawdowns"), troughs = get("troughs");
+  dds.replaceChildren();
+  troughs.replaceChildren();
+  selected.drawdowns.forEach(row=>{
+    const tr=html("tr");
+    cell(row.model,tr,"th");
+    for (const key of ["daily_pct","monthly_pct","underestimate_pp"]) cell(fmt(row[key],3),tr,"td","num");
+    dds.append(tr);
+    troughs.append(html("p",row.model+"  дневное дно "+stamp(row.daily_trough)+
+          (row.daily_trough_sampled===0?" вне месячной сетки":"")));
+  });
+}
+function monthSet(text) {
+  return text.split("|").map(value=>short[Number(value)-1]).join(", ");
+}
+function countSets(n) {
+  const count = new Intl.PluralRules("ru").select(n);
+  return n+" "+({one:"набор",few:"набора",many:"наборов"}[count]||"набора");
+}
+function sensitivity(selected) {
+  const area = get("sensitivity");
+  area.replaceChildren();
+  if (!selected.filters.length) {
+    area.append(html("p","UNKNOWN. Нужны все календарные месяцы"));
+    return;
+  }
+  selected.filters.forEach(row=>{
+    const detail=html("details");
+    const verdict=row.status==="OK" ? row.min_excluded+" мес., "+countSets(row.witness_count) :
+      row.status==="NOT_APPLICABLE"?"исходная ничья":row.status==="IMPOSSIBLE"?"изменение невозможно":row.status;
+    detail.append(html("summary",criteria[row.criterion]+"  "+verdict));
+    const witnesses=selected.witnesses.filter(w=>w.criterion===row.criterion);
+    if (witnesses.length) {
+      const first=witnesses[0];
+      detail.append(html("p","Пример исключения  "+monthSet(first.excluded_months)+
+                         ". Среднее по "+first.remaining_count+" мес. "+signed(first.retained_mean_bp,4)+" б.п."));
+      if (witnesses.length>1) {
+        const list=html("ul");
+        for (const witness of witnesses)
+          list.append(html("li",monthSet(witness.excluded_months)+"  "+signed(witness.retained_mean_bp,4)+" б.п."));
+        detail.append(list);
+      }
+    } else if (row.status==="IMPOSSIBLE") detail.append(html("p","Средние непустых наборов лежат от "+signed(row.min_single_mean_bp,4)+
+                                    " до "+signed(row.max_single_mean_bp,4)+" б.п."));
+    else if (row.reason && row.status!=="NOT_APPLICABLE") detail.append(html("p",row.reason));
+    area.append(detail);
+  });
+}
+function show() {
+  active=data.views[choice.year.value+"|"+choice.pair.value];
+  chosen=0;
+  const first=active.months[0], last=active.months.at(-1);
+  get("period").textContent=stamp(first.start)+" - "+stamp(last.end);
+  metrics(active.stats);
+  tables(active);
+  sensitivity(active);
+  chart();
+}
+Object.values(choice).forEach(el=>el.addEventListener("change",show));
+new ResizeObserver(chart).observe(get("plot"));
+show();
+</script>
+</body>
+</html>
