@@ -8,6 +8,7 @@
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
+| Связать стоимость права с датой поступления и оценкой акции | [Влияние вычета, долевые ограничения и пороги продажи R88](../research/hq_reviews/r88/acceptance/CHAPTER.md) |
 | Проверить цену независимо и отделить ее от выплаты | [CTA и дивиденд NEE в R87](../research/hq_reviews/r87/acceptance/CHAPTER.md) |
 | Сравнить способы оценки пропущенной цены | [Опыт с маскированием и рисунок R86](../research/hq_reviews/r86/acceptance/CHAPTER.md) |
 | Отделить пробелы данных от остановок счета | [Состав портфеля, события и 20 цен в R85](../research/hq_reviews/r85/acceptance/CHAPTER.md) |
