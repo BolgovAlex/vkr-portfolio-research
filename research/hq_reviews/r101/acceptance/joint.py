@@ -100,7 +100,43 @@ def datecheck(i, times, feature, past):
     return result, common & pools[-1]
 
 
+def validate_sources(cohorts, signals, labels, holders, events):
+    dates = set()
+    for r in cohorts:
+        day = r["signal_date"]
+        verify(day not in dates and r["signal_at_utc"][:10] == day, ("cohort", day))
+        dates.add(day)
+    verify(len({d[:7] for d in dates}) == len(dates), "календарь сигналов")
+
+    def keys(name, rows, expected_dates):
+        found = set()
+        for r in rows:
+            k = (r["signal_date"], r["security_id"])
+            verify(k[0] in expected_dates and k[1] and k not in found, (name, k))
+            found.add(k)
+        return found
+
+    base = keys("signals", signals, dates)
+    verify({d for d, s in base} == dates, "даты признаков")
+    verify(keys("feedback", labels, dates) == base, "ключи обучения")
+    paths = keys("paths", holders, dates)
+    verify(paths <= base, "путь вне панели")
+    seen = set()
+    for r in events:
+        k = (r["signal_date"], r["security_id"])
+        e = (*k, r["date"], r["event_type"])
+        verify(k in paths and e not in seen, ("events", e))
+        seen.add(e)
+
+
 def summarize():
+    validate_sources(
+        read(HERE / "reference/cohorts.csv"),
+        data("signals"),
+        data("feedback"),
+        data("paths"),
+        data("events"),
+    )
     times, feature, past = historical()
     post = defaultdict(set)
     paths = Counter()
