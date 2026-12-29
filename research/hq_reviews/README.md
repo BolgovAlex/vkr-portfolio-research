@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R95](r95/HQ_REVIEW_R95.md) | Какой эффект различим по месячным данным трех годовых стартов | [План](r95/PLAN.md), [данные](r95/README.md), [таблицы](r95/CONTRACT.md). Выполняется |
 | [R94](r94/HQ_REVIEW_R94.md) | Когда преимущество в росте требует большего оборота или просадки | [Глава](r94/acceptance/CHAPTER.md), [рисунок](r94/acceptance/output/annual.svg), [приемка](r94/acceptance/README.md) |
 | [R93](r93/HQ_REVIEW_R93.md) | Как первое различие Келли и Марковица передается в следующие решения | [Глава](r93/acceptance/CHAPTER.md), [рисунок](r93/acceptance/output/movement.svg), [приемка](r93/acceptance/README.md) |
 | [R92](r92/HQ_REVIEW_R92.md) | Что меняется при переходе от одной постоянной цены к разным котировкам | [Глава](r92/acceptance/CHAPTER.md), [переоценка](r92/acceptance/output/movement.svg), [приемка](r92/acceptance/README.md) |
