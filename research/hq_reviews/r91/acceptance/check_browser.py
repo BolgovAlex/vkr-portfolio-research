@@ -54,6 +54,7 @@ def run(browser, save):
     }
     for width in (1370, 768, 701, 393, 320):
         page.set_viewport_size({"width": width, "height": 920})
+        assert "R91" in page.locator("header").inner_text()
         for year in ("2019", "2020", "2021"):
             page.locator("#years button", has_text=year).click()
             for w in ["YEAR", "CORE", *map(str, range(13))] if width == 1370 else ["YEAR", "0", "12"]:
@@ -91,8 +92,17 @@ def run(browser, save):
                         ("assets", "sol_3", "equity_usd cash_usd sales_usd rights_usd nav_usd"),
                         ("orders", "sol_4", "submitted recorded missing buy_usd sell_usd fee_usd"),
                     ):
-                        for value, field in zip(snap[tag][i], fields.split(), strict=True):
+                        for value, field in zip(
+                            snap[tag][i][: len(fields.split())], fields.split(), strict=True
+                        ):
                             close(value, raw[role][k][field])
+                    flow = raw["sol_4"][k]
+                    share, nominal = snap["orders"][i][6:]
+                    if int(flow["submitted"]):
+                        close(share, 100 * Decimal(flow["recorded"]) / Decimal(flow["submitted"]))
+                    else:
+                        assert share == "Нет подач"
+                    close(nominal, (Decimal(flow["buy_usd"]) + Decimal(flow["sell_usd"])) / 1000)
                 for i, p in enumerate(PAIRS):
                     k = year, w, p
                     close(snap["gaps"][p], raw["astra"][k]["diff_bp"])

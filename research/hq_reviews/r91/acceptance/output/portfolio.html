@@ -97,15 +97,27 @@ footer{padding-block:3px 33px;font-size:13px;color:var(--sub)}
 .side .gaps{margin-top:12px;margin-bottom:0;border-bottom:0;padding-bottom:0}
 .side .big{margin-top:24px}
 }
-@media(min-width:701px) and (max-width:970px){
+@media(min-width:701px) and (max-width:1120px){
 thead th{white-space:normal;vertical-align:bottom;font-size:12px}
 th,td{padding:10px 6px}
 tbody td,tbody .legend{font-size:13px}
+#details[data-view=orders] :is(th,td){padding-inline:3px;font-size:12px}
+
+#details[data-view=orders] .legend span:last-child{display:none}
+}
+@media(min-width:701px) and (max-width:850px){
+#details[data-view=orders] thead{display:none}
+#details[data-view=orders] tbody{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#details[data-view=orders] tbody tr{display:block}
+#details[data-view=orders] tbody :is(th,td){padding:6px 0}
+#details[data-view=orders] tbody td{display:flex;justify-content:space-between}
+#details[data-view=orders] tbody td:before{content:attr(data-label);color:var(--sub)}
+#details[data-view=orders] .legend span:last-child{display:inline}
 }
 @media(max-width:700px){
 .bar{min-height:56px}
 .mark{gap:8px}
-.bar .hint,.export span{display:none}
+.bar .hint span,.export span{display:none}
 .brand{width:27px;height:27px}
 button.export{padding:8px 9px}
 .controls{width:100%;gap:8px}
@@ -145,7 +157,7 @@ tbody th{display:block;font-weight:700;padding-bottom:7px}
 </head>
 <body>
 <header><div class="bar">
-<div class="mark"><svg aria-hidden="true" class="brand" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#133e45"/><path d="M7 23V13M16 23V6M25 23V10" stroke="#90d5c6" stroke-width="3"/><path d="M7 23L16 17L25 20" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Акции США <span class="hint"> / &nbsp; Архив расчетов R91</span></div>
+<div class="mark"><svg aria-hidden="true" class="brand" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#133e45"/><path d="M7 23V13M16 23V6M25 23V10" stroke="#90d5c6" stroke-width="3"/><path d="M7 23L16 17L25 20" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Акции США <span class="hint"> / <span>&nbsp; Архив расчетов </span>R91</span></div>
 <button class="export" id="export" title="Скачать данные выбранного периода в CSV" aria-label="Скачать данные выбранного периода в CSV"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v10m-5-5 5 5 5-5M2 12v5h16v-5"/></svg><span>Выгрузить </span>CSV</button>
 </div></header>
 <main>
@@ -301,9 +313,13 @@ function details(){
     rows=models.map(m=>[tag(m),...["equity","cash","sales","rights","nav"].map(k=>fmt(book[m][k+"_usd"]))]);
     help="Остатки в USD на конец периода. Выручка к расчету и требования по дивидендам уже входят в капитал. Они не подтверждают наличие денег на счете брокера"
   }else if(tab==="orders"){
-    names=["Стратегия","Подано","Есть исполнение","Без записи","Покупки, USD","Продажи, USD","Комиссии, USD"];
-    rows=models.map(m=>[tag(m),...["submitted","recorded","missing"].map(k=>book[m][k]),...["buy","sell","fee"].map(k=>fmt(book[m][k+"_usd"]))]);
-    help="По дате ожидаемого исполнения после первой даты окна и по последнюю включительно. Учитываются модельные исполнения. Причины отсутствия записи неизвестны"
+    names=["Стратегия","Подано","Есть запись","Без записи","Покупки, USD","Продажи, USD","Комиссии, USD","С записью, %","Номинал к старту, %"];
+    rows=models.map(m=>{
+      const r=book[m];
+      return [tag(m),r.submitted,r.recorded,r.missing,...["buy","sell","fee"].map(k=>fmt(r[k+"_usd"])),
+              +r.submitted?fmt(100*r.recorded/r.submitted)+"%":"Нет подач",fmt((+r.buy_usd + +r.sell_usd)/1000)+"%"]
+    });
+    help="По дате ожидаемого исполнения после первой даты окна и по последнюю включительно. Доля с записью рассчитана от всех подач периода. Без подач доля не определена. Номинал складывает покупки и продажи с записью модельного исполнения и делит сумму на стартовые 100 000 USD. Причины отсутствия записи неизвестны"
   }else if(tab==="hold"){
     names=["Пара","У первой","У второй","Общие","Всего разных","Совпадение"];
     rows=pairs.map(k=>[k,...["left_positions","right_positions","common","union"].map(z=>p[k][z]),p[k].jaccard_pct?fmt(p[k].jaccard_pct)+"%":"Нет позиций"]);
@@ -314,6 +330,7 @@ function details(){
     help="Из показателя первой стратегии вычитается показатель второй. Изменение денежного разрыва равно разрыву в конце за вычетом разрыва в начале"
   }
   id("details").setAttribute("aria-label",id("tabs").querySelector('[aria-pressed=true]').textContent);
+  id("details").dataset.view=tab;
   id("details").innerHTML="<thead><tr>"+names.map(s=>`<th scope="col">${s}</th>`).join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr><th scope='row'>"+row[0]+"</th>"+row.slice(1).map((v,i)=>`<td data-label="${names[i+1]}">${v}</td>`).join("")+"</tr>").join("")+"</tbody>";
   id("help").textContent=help;
 }
