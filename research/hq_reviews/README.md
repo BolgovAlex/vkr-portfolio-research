@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R89](r89/HQ_REVIEW_R89.md) | Когда прогноз различает доходность двух акций | [План](r89/PLAN.md), [покрытие](r89/README.md), [контракт](r89/CONTRACT.md). Выполняется |
 | [R88](r88/HQ_REVIEW_R88.md) | Как учесть дивиденд при пропуске цены | [Раздел главы](r88/acceptance/CHAPTER.md), [номиналы и пороги](r88/acceptance/output/cases.csv), [приемка](r88/acceptance/review/RESULT.md) |
 | [R87](r87/HQ_REVIEW_R87.md) | Что меняет восстановление цены в день дивиденда | [Раздел главы](r87/acceptance/CHAPTER.md), [20 позиций](r87/acceptance/output/joint.csv), [приемка](r87/acceptance/review/RESULT.md) |
 | [R86](r86/HQ_REVIEW_R86.md) | Как восстановить пропуски цен и проверить косвенные оценки | [Раздел главы](r86/acceptance/CHAPTER.md), [20 случаев](r86/acceptance/output/priority.csv), [приемка](r86/acceptance/review/RESULT.md) |
