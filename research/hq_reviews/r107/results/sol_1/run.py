@@ -1,20 +1,28 @@
-"""Фиксация решения R107 по исходному пакету."""
+"""Фиксация решения по пакету и последующее сопоставление с R106."""
 
 import csv
+import json
 import sys
+from fractions import Fraction
 from hashlib import file_digest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from study import ALLOCATION_FIELDS, BUY_FIELDS, MODELS, allocation_rows, read_packets, study
+import comparison
+from report import section
+from study import (
+    ALLOCATION_FIELDS, BUY_FIELDS, MODELS, allocation_rows, order_counterexample, read_packets, study,
+)
 
 
 REVISION = "41c6a3e63de62241b6c69bc1e7a25a1d239f1636"
+FROZEN_COMMIT = "c86d0e78080ff482f5746ad1690bca7b89b7d718"
 R106 = Path("research/hq_reviews/r106")
 R107 = Path("research/hq_reviews/r107")
 PACKAGES = R106 / "shared/packages.csv"
 SIGNALS = R106 / "shared/signals.csv"
+PREFIXES = R106 / "results/sol_1/output/prefixes.csv"
 MANIFEST = R107 / "sol_1.sha256"
 
 
@@ -65,12 +73,63 @@ def primary(repo, out, entries):
     return packets, active, allocations, positions, checked
 
 
-def run(repo, out):
-    _, entries = manifest(repo)
-    primary(repo, out, entries)
+def exact_number(value):
+    if isinstance(value, Fraction):
+        return str(value)
+    raise TypeError(type(value).__name__)
+
+
+def run(repo, out, freeze_only=False):
+    out.mkdir(parents=True, exist_ok=True)
+    artifact = dict(
+        revision=REVISION, frozen_commit=FROZEN_COMMIT, python="CPython 3.13.2",
+        units=dict(price="cents", money="micro USD", slack="10 × micro USD", quantity="shares"),
+        scope=dict(data="SYNTHETIC_ONLY", market_run="STOP", realized_execution="UNKNOWN",
+                   verified_market_years=0, archive_upper_date_assumption="STOP"),
+    )
+    try:
+        manifest_hash, entries = manifest(repo)
+        artifact["input_manifest_sha256"] = manifest_hash
+        packets, active, allocations, positions, checked = primary(repo, out, entries)
+        artifact.update(
+            primary_status="OK", certified_reduced_rows=checked,
+            stored_purchase_rows=len(positions),
+            input_sha256={p.name: entries[p.as_posix()] for p in (PACKAGES, SIGNALS)},
+            primary_output_sha256={name: digest(out / name) for name in ("allocation.csv", "buys.csv")},
+        )
+        if freeze_only:
+            return 0
+        reference = verify(repo, entries, PREFIXES)
+        artifact["input_sha256"][PREFIXES.name] = entries[PREFIXES.as_posix()]
+        baseline = comparison.read_prefixes(reference)
+        differences = comparison.compare_all(packets, allocations, baseline)
+        example_rows, examples = comparison.examples(differences, packets, active, allocations)
+        counter = order_counterexample()
+        artifact.update(
+            status="OK", comparison=comparison.summarize(differences), examples=examples, counterexample=counter,
+        )
+        chapter = section(artifact)
+        write_csv(out, "comparison.csv", differences, tuple(differences[0]))
+        write_csv(out, "examples.csv", example_rows, tuple(example_rows[0]))
+        counter_rows = [
+            {**record, "buys": " ".join(f"{key}={qty}" for key, qty in record["buys"].items())}
+            for record in counter
+        ]
+        write_csv(out, "counterexample.csv", counter_rows, tuple(counter_rows[0]))
+    except ValueError as error:
+        status = "UNKNOWN" if str(error).startswith("UNKNOWN") else "STOP"
+        artifact.update(status=status, reason=str(error))
+        chapter = f"# Максимальная очередь покупок\n\n{error}\n"
+    (out / "summary.json").write_text(
+        json.dumps(artifact, ensure_ascii=False, sort_keys=True, indent=2, default=exact_number) + "\n",
+        encoding="utf-8",
+    )
+    (out / "section.md").write_text(chapter, encoding="utf-8")
+    return 0 if artifact["status"] == "OK" else 2
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("Использование: run.py <корень репозитория> <каталог результата>")
-    run(Path(sys.argv[1]), Path(sys.argv[2]))
+    arguments = sys.argv[1:]
+    if len(arguments) not in (2, 3) or arguments[2:] not in ([], ["--freeze-only"]):
+        raise SystemExit("Использование: run.py <корень репозитория> <каталог результата> [--freeze-only]")
+    raise SystemExit(run(Path(arguments[0]), Path(arguments[1]), freeze_only=len(arguments) == 3))
