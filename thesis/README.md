@@ -2,12 +2,13 @@
 
 [Рабочая рукопись](MANUSCRIPT.md)
 
-Это редакция от 9 декабря 2026 года. Новые результаты США представлены в отдельных разделах. До сборки итогового текста сверяй каждое утверждение с его периодом и допущениями
+В рабочую редакцию 29 декабря 2026 года включено сравнение трех годовых стартов США в разделе 5. Остальные новые результаты перечислены ниже. Сводная редакция и защита в работе
 
 | Для чего | Материал |
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
+| Объяснить вклад апреля и разброс по полугодиям | [Расчет R95](../research/hq_reviews/r95/acceptance/CHAPTER.md), [экран по месяцам](../research/hq_reviews/r95/results/sol_2/output/months.html), [ответы к защите](defense/US_RESULTS.md) |
 | Сравнить рост, просадку и объем операций на трех годах | [Ограничения и лидерство R94](../research/hq_reviews/r94/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r94/acceptance/output/annual.svg) |
 | Разделить решения Келли и Марковица на общем прогнозе | [Разность стоимости и права в R93](../research/hq_reviews/r93/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r93/acceptance/output/movement.svg) |
 | Объяснить переоценку акций и учет прав до сделки | [Шесть учебных счетов R92](../research/hq_reviews/r92/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r92/acceptance/output/movement.svg) |
@@ -20,7 +21,7 @@
 | Отделить пробелы данных от остановок счета | [Состав портфеля, события и 20 цен в R85](../research/hq_reviews/r85/acceptance/CHAPTER.md) |
 | Показать влияние прав и комиссий | [Учебный пример со сквозным расчетом](../research/hq_reviews/r84/acceptance/CHAPTER.md) |
 | Описать границу сравнения | [Общая дата и пропуски в R83](../research/hq_reviews/r83/acceptance/CHAPTER.md) |
-| Подготовить ответы | [Вопросы по результатам США](../research/hq_reviews/us_chapter/DEFENSE.md) |
+| Разобрать прежний двухмесячный пример | [Вопросы по двум решениям](../research/hq_reviews/us_chapter/DEFENSE.md) |
 | Сверить сроки и состав сдачи | [Календарь](../ROADMAP.md#календарь-выпуска) и [приемка текста](ACCEPTANCE.md) |
 | Проверить титул и требования | [Формальные материалы](formal/README.md) |
 | Посмотреть прежние слайды и Project Proposal | [Материалы защиты прежней постановки](defense/README.md) |
