@@ -2,13 +2,19 @@
 
 [Рабочая рукопись](MANUSCRIPT.md)
 
-В рабочую редакцию 29 декабря 2026 года включено сравнение трех годовых стартов США в разделе 5. Остальные новые результаты перечислены ниже. Сводная редакция и защита в работе
+Редакция 29 декабря 2026 года включает объяснение прогнозов, цен и выплат, лотов, риска исполнения, проскальзывания и годовых сравнений. Это рабочий текст на данных разработки. Финальный PDF и комплект защиты еще не выпущены
+
+[Открыть автономную демонстрацию после скачивания](../research/hq_reviews/r96/results/sol_2/output/demo.html)
+
+[Ответы к защите и демонстрация за одну минуту](defense/US_RESULTS.md)
+
+[Пять расчетов и их роль в тексте](../research/hq_reviews/r96/acceptance/CHAPTER.md)
 
 | Для чего | Материал |
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
-| Объяснить вклад апреля и разброс по полугодиям | [Расчет R95](../research/hq_reviews/r95/acceptance/CHAPTER.md), [экран по месяцам](../research/hq_reviews/r95/results/sol_2/output/months.html), [ответы к защите](defense/US_RESULTS.md) |
+| Объяснить вклад апреля и разброс по полугодиям | [Расчет R95](../research/hq_reviews/r95/acceptance/CHAPTER.md), [интервалы](../research/hq_reviews/r95/results/astra/output/intervals.svg) |
 | Сравнить рост, просадку и объем операций на трех годах | [Ограничения и лидерство R94](../research/hq_reviews/r94/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r94/acceptance/output/annual.svg) |
 | Разделить решения Келли и Марковица на общем прогнозе | [Разность стоимости и права в R93](../research/hq_reviews/r93/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r93/acceptance/output/movement.svg) |
 | Объяснить переоценку акций и учет прав до сделки | [Шесть учебных счетов R92](../research/hq_reviews/r92/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r92/acceptance/output/movement.svg) |
