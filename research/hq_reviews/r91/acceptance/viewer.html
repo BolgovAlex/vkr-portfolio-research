@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три портфеля | Акции США</title>
+<style>
+:root{--ink:#132e3a;--sub:#4c6571;--line:#d8e2e4;--paper:#f4f7f7;--deep:#133e45;--H:#00766a;--B:#b7461b;--M:#5354ab}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select{cursor:pointer;color:inherit;font:inherit;background:white}
+button{border:0}
+button:hover,a:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #3986cc;outline-offset:3px}
+a{color:var(--H);text-underline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,main,footer{max-width:1280px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+.bar,.row,.toolbar,.segment,.mark,.legend{display:flex;align-items:center}
+.row,.toolbar,.bar{justify-content:space-between;gap:14px}
+.bar{min-height:65px;font-size:14px}
+.mark{font-weight:700;gap:12px}
+.brand{height:31px;width:31px}
+.hint,small{font-size:13px;color:var(--sub)}
+button.export{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600}
+.toolbar{margin:26px 0 20px;align-items:center;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.9px;margin-bottom:6px}
+h2{font-size:19px;letter-spacing:-.3px;line-height:1.25}
+.lead{color:var(--sub);font-size:14px}
+.segment{border-radius:9px;padding:3px;background:#e6eded;gap:2px;white-space:nowrap}
+.segment button{border-radius:6px;padding:8px 14px;background:none;color:#405964;font-weight:600;font-size:14px}
+.segment button[aria-pressed=true]{background:var(--deep);color:#fff}
+select{max-width:100%;border:1px solid #cddadc;border-radius:8px;padding:10px 12px;font-weight:550;font-size:14px;min-height:41px}
+#window{width:232px}
+.panel,article{background:white;border:1px solid var(--line);border-radius:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+article{padding:16px 21px;cursor:pointer}article[aria-pressed=true]{border-color:var(--card);box-shadow:inset 0 0 0 1px var(--card)} article:hover{border-color:var(--card)}
+.legend{gap:9px;font-weight:650;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.dot.H{border-radius:50%}
+.dot.M{transform:rotate(45deg);width:9px;height:9px}
+.id{font-size:13px;color:var(--sub);font-weight:500;margin-left:auto}
+.amount{font-size:clamp(22px,2.2vw,29px);font-weight:620;letter-spacing:-.7px;line-height:1.17}
+.valueRow{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin:11px 0 4px}
+.change{font-size:15px;font-weight:650}
+.up{color:#006e59}
+.down{color:#a63617}
+.primary{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr);gap:14px;margin:14px 0}
+.panel{padding:21px 22px;min-width:0}
+.plothead{flex-wrap:wrap;gap:9px}
+.plothead .segment button{font-size:13px;padding:5px 10px}
+.plothead .segment button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #162c3c17}
+#plot{width:100%;height:277px;position:relative;margin:12px 0 5px;touch-action:pan-y}
+#plot svg{display:block;width:100%;height:100%;overflow:visible}
+#tip{position:absolute;z-index:2;min-width:172px;pointer-events:none;background:#fff;border:1px solid var(--line);padding:11px 14px;border-radius:10px;box-shadow:0 6px 24px #132e3a1c;font-size:13px}
+#tip .row{margin-top:5px}
+#tip .legend{font-size:13px}
+#plot-key{margin-top:5px}
+#pair{max-width:100%;padding:6px 9px;font-size:13px;min-height:33px}
+.big{font-size:32px;line-height:1.2;font-weight:620;letter-spacing:-1px;margin:17px 0 2px}
+.gaps{display:grid;grid-template-columns:1fr auto;gap:11px 12px;margin:17px 0 15px;padding:15px 0;border-block:1px solid var(--line);font-size:14px}
+.gaps strong{text-align:right}
+.side .hint{line-height:1.5}
+.ann{margin-top:11px}
+.pill{display:inline-block;color:var(--deep);background:#e8f4f2;padding:3px 8px;font-size:12px;font-weight:650;border-radius:6px}
+.detail{margin:14px 0}
+.tabs{display:flex;gap:23px;border-bottom:1px solid var(--line);margin-top:14px}
+.tabs button{padding:9px 0;color:var(--sub);font-size:14px;white-space:nowrap;font-weight:580;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--H);border-bottom-color:currentColor}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:11px 10px}
+thead th{font-weight:520;color:var(--sub);font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tbody tr{border-top:1px solid #e6eced}
+tbody th{font-weight:600}
+tbody .legend{font-size:14px}
+#help{margin-top:10px}
+details{margin:13px 0}
+summary{cursor:pointer;font-weight:620}
+details p{margin:12px 0;color:var(--sub);max-width:90ch}
+.links{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;font-size:14px}
+footer{padding-block:3px 33px;font-size:13px;color:var(--sub)}
+@media(max-width:1000px){
+.primary{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+.panel,article{padding:16px}
+.valueRow{gap:4px 11px}
+.toolbar{margin-top:20px}
+}
+@media(max-width:845px){
+.primary{grid-template-columns:1fr}
+.valueRow{display:grid}
+.metrics .legend{font-size:14px}
+.id{display:none}
+.side{display:grid;grid-template-columns:1fr 1.1fr;gap:0 21px;align-content:center}
+.side .row,.side .ann{grid-column:1/-1}
+.side .gaps{margin-top:12px;margin-bottom:0;border-bottom:0;padding-bottom:0}
+.side .big{margin-top:24px}
+}
+@media(min-width:701px) and (max-width:970px){
+thead th{white-space:normal;vertical-align:bottom;font-size:12px}
+th,td{padding:10px 6px}
+tbody td,tbody .legend{font-size:13px}
+}
+@media(max-width:700px){
+.bar{min-height:56px}
+.mark{gap:8px}
+.bar .hint,.export span{display:none}
+.brand{width:27px;height:27px}
+button.export{padding:8px 9px}
+.controls{width:100%;gap:8px}
+.controls .segment{flex:1}
+.controls button{flex:1;padding:8px 10px}
+#window{width:47%;padding:8px 4px;font-size:13px}
+.metrics{grid-template-columns:1fr;gap:6px}
+article{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:48px;padding:10px 13px;border-radius:10px}
+.valueRow{display:flex;margin:0;gap:9px;justify-content:flex-end}
+.amount{font-size:18px;letter-spacing:-.4px}
+.change{font-size:13px}
+article small{display:none}
+article .legend{gap:7px;max-width:40%;line-height:1.25}
+.panel{padding:16px}
+.toolbar{margin:18px 0 14px}
+#plot{height:226px}
+#plot-key{font-size:12px}
+.plothead h2{font-size:17px}
+.primary{gap:10px;margin:10px 0}
+.tabs{gap:6px 16px;flex-wrap:wrap}
+.tabs button{font-size:13px}
+thead{display:none}
+td,th{padding:4px 0;white-space:normal;overflow-wrap:anywhere}
+tbody td{display:flex;gap:10px;justify-content:space-between}
+td:before{content:attr(data-label);font-size:13px;color:var(--sub);text-align:left}
+tbody tr{display:block;padding:9px 0}
+tbody tr:first-child{border-top:0}
+tbody th{display:block;font-weight:700;padding-bottom:7px}
+.detail .row{flex-wrap:wrap;gap:3px}
+.side{display:block}
+.side .big{margin-top:15px}
+.side .ann{padding-top:12px;border-top:1px solid var(--line)}
+}
+@media(max-width:390px){.controls button{padding:8px 7px}.valueRow{display:grid;text-align:right;gap:2px}.plothead .segment button{padding:5px 7px}.panel{padding:13px}.side h2{font-size:17px}.bar{font-size:13px}.side .row{flex-wrap:wrap;gap:9px}}
+@media print{body{background:white}button.export,#plot-key,details{display:none}article,.panel{break-inside:avoid}.panel{padding:14px}*{print-color-adjust:exact}main{padding:0}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="mark"><svg aria-hidden="true" class="brand" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#133e45"/><path d="M7 23V13M16 23V6M25 23V10" stroke="#90d5c6" stroke-width="3"/><path d="M7 23L16 17L25 20" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Акции США <span class="hint"> / &nbsp; Архив расчетов R91</span></div>
+<button class="export" id="export" title="Скачать данные выбранного периода в CSV" aria-label="Скачать данные выбранного периода в CSV"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v10m-5-5 5 5 5-5M2 12v5h16v-5"/></svg><span>Выгрузить </span>CSV</button>
+</div></header>
+<main>
+<div class="toolbar">
+<div><h1>Сравнение портфелей</h1><p class="lead" id="range" aria-live="polite"></p></div>
+<div class="row controls">
+<div class="segment" id="years" role="group" aria-label="Год старта"><button>2019</button><button>2020</button><button>2021</button></div>
+<select id="window" aria-label="Период оценки"></select></div>
+</div>
+<div class="metrics" id="cards"></div>
+<div class="primary">
+<section class="panel">
+<div class="row plothead"><h2>Динамика</h2><div class="segment" id="mode" role="group" aria-label="Показатель графика"><button value="pct">Доходность, %</button><button value="usd">Капитал, USD</button></div></div>
+<div id="plot" tabindex="0" role="slider" aria-label="Оценка на закрытии, для перехода используйте стрелки" aria-valuemin="0"><svg id="svg" aria-hidden="true"></svg><div id="tip" hidden></div></div>
+<div id="plot-key" class="hint"></div>
+</section>
+<section class="panel side">
+<div class="row"><h2>Разница в росте</h2><select id="pair" aria-label="Первая стратегия минус вторая"><option>B-M</option><option>B-H</option><option>H-M</option></select></div>
+<div><div class="big" id="difference"></div><p class="hint" id="explain"></p></div>
+<div id="breakdown" class="gaps" aria-label="Состав годовой разности"></div>
+<div class="ann hint" id="annual"></div>
+</section>
+</div>
+<section class="panel detail">
+<div class="row"><h2>Подробности</h2><div class="hint" id="dates"></div></div>
+<div class="tabs" id="tabs" role="group" aria-label="Раздел таблицы"><button value="risk">Просадка</button><button value="assets">Капитал</button><button value="hold">Состав</button><button value="orders">Сделки</button><button value="growth">Сравнение</button></div>
+<table id="details"></table><p id="help" class="hint"></p>
+</section>
+<details class="panel"><summary>Как читать результаты и где проверить данные</summary>
+<p>H - Келли с историческим прогнозом. B - Келли с прогнозом бустинга. M - Марковиц с историческим прогнозом. У всех счетов на старте года по 100 000 USD. При смене года расчет начинается заново. Сравнение описывает сохраненные данные разработки 2019-2021 годов, без новых сделок</p>
+<p>Полный год включает первую партию и остаток декабря. Внутренние 11 интервалов идут от закрытия после первой партии до закрытия после последней. В результат окна входят операции после его начальной даты и по конечную включительно. Участки 0 и 12 возвращают две границы года</p>
+<p>Доходность на графике и карточках - простое изменение капитала с начала выбранного окна. Суммы на карточках показаны на конец окна. Разность логарифмического роста в базисных пунктах равна 10 000 × ln отношения двух множителей роста. Один базисный пункт составляет 0,01 процентного пункта. На графике расстояние между датами задано числом торговых переходов</p>
+<p>Цены, исполнение и сроки расчетов условны. Просадка описывает прошлый путь счета, она не оценивает вероятность будущих потерь. Значения округлены для показа. CSV содержит дневной капитал трех счетов за выбранные даты в USD</p>
+<p>Исходные таблицы в GitHub открываются по версиям авторских расчетов</p>
+<div id="links" class="links"></div>
+</details>
+</main>
+<footer>Архивная модель США R70, выпуск R91. Данные разработки, условные исполнения. Счета разных лет не объединяются</footer>
+<script>
+"use strict";
+const DATA=__DATA__,REFS=__REFS__;
+const id=x=>document.getElementById(x);
+const models=["H","B","M"],pairs=["B-M","B-H","H-M"];
+const name={H:"Келли, история",B:"Келли, бустинг",M:"Марковиц"};
+const short={H:"История",B:"Бустинг",M:"Марковиц"};
+const colors={H:"#00766a",B:"#b7461b",M:"#5354ab"};
+const cashFmt=new Intl.NumberFormat("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=x=>cashFmt.format(+x).replace("-","−");
+const signed=x=>(+x>0?"+":"")+fmt(x);
+const pct=x=>signed(x)+"%";
+const money=x=>fmt(x)+" $";
+const day=x=>x?x.split("-").reverse().join("."):"";
+const shortDate=x=>day(x).slice(0,5);
+const tone=x=>+x>0?"up":+x<0?"down":"";
+const dot=m=>`<i class="dot ${m}" style="--c:${colors[m]}"></i>`;
+const tag=m=>`<span class="legend">${dot(m)}${m} <span>${short[m]}</span></span>`;
+const pairName=p=>p.split("-").map(m=>short[m]).join(" − ");
+let picked=null;
+let year="2020",period="YEAR",unit="pct",tab="risk",pair="B-M",points=[],current;
+const panel=k=>DATA[year].windows[k];
+const bps=x=>Math.abs(+x)>0&&Math.abs(+x)<.005?(+x).toLocaleString("ru-RU",{signDisplay:"always",maximumSignificantDigits:3}).replace("-","−"):signed(x);
+function buttons(group,key){for(const b of id(group).querySelectorAll("button")) b.setAttribute("aria-pressed",(b.value||b.textContent)===key)}
+function each(group,fn){id(group).addEventListener("click",e=>{if(e.target.tagName==="BUTTON")fn(e.target.value||e.target.textContent)})}
+function controls(){
+  const options=["YEAR","CORE",...Array.from({length:13},(_,i)=>String(i))];
+  id("window").innerHTML=options.map(k=>{
+    const row=panel(k).books.H;
+    const label=k==="YEAR"?"Весь год":k==="CORE"?"11 интервалов":`${k}. ${shortDate(row.start)} - ${shortDate(row.end)}`;
+    return `<option value="${k}">${label}</option>`
+  }).join("");
+  id("window").value=period;buttons("years",year);
+}
+function summary(){
+  const p=current.pairs[pair],all=panel("YEAR").pairs[pair],core=panel("CORE").pairs[pair];
+  const diff=+p.diff_bp, entry=+panel("0").pairs[pair].diff_bp, last=+panel("12").pairs[pair].diff_bp;
+  id("difference").textContent=bps(diff)+" б.п.";
+  id("explain").textContent=pairName(pair)+", логарифмический рост за период";
+  id("breakdown").innerHTML='<b style="grid-column:1/-1">Из чего сложился год</b>'+[["Первая партия",entry],["11 интервалов",+core.diff_bp],["Остаток декабря",last],["Весь "+year+" год",+all.diff_bp]].map(([label,v])=>`<span>${label}</span><strong>${bps(v)} б.п.</strong>`).join("");
+  id("annual").textContent=`Вклад начала и конца года в разрыв составляет ${bps(entry+last)} б.п.`;
+}
+function cards(){
+  id("cards").innerHTML=models.map(m=>{
+    const v=current.books[m],ret=100*(v.end_usd/v.start_usd-1);
+    return `<article style="--card:${colors[m]}" role="button" tabindex="0" aria-pressed="${picked===m}" data-model="${m}" title="Выделить линию на графике"><div class="legend">${dot(m)}${name[m]}<span class="id">${m}</span></div><div class="valueRow"><span class="amount">${money(v.end_usd)}</span><span class="change ${tone(ret)}">${pct(ret)}</span></div><small>На начало периода &nbsp; ${money(v.start_usd)}</small></article>`
+  }).join("")
+}
+let focusPoint=0,paintTip;
+function draw(){
+  buttons("mode",unit);
+  const el=id("plot"),svg=id("svg"),tip=id("tip"),W=el.clientWidth,H=el.clientHeight,N=points.length;
+  const left=unit==="pct"?49:72,right=W-10,top=14,bottom=H-30;
+  const values=points.map(row=>models.map((m,i)=>unit==="pct"?100*(row[i+1]/points[0][i+1]-1):+row[i+1]));
+  const flat=values.flat(),lo=Math.min(...flat),hi=Math.max(...flat);
+  let raw=(hi-lo)/(H<240?5:6)||1;
+  let pow=10**Math.floor(Math.log10(raw));
+  let step=pow*[1,2,2.5,5,10].find(s=>s>=raw/pow),base=Math.floor(lo/step)*step,cap=Math.ceil(hi/step)*step;
+  if(base===cap){base-=step;cap+=step}
+  const x=i=>left+(right-left)*i/(N-1),y=v=>bottom-(bottom-top)*(v-base)/(cap-base);
+  const decimals=step>=1&&Number.isInteger(step)?0:Math.min(5,Math.max(1,Math.ceil(-Math.log10(step))+(Math.abs(step/pow-2.5)<.001?1:0)));
+  const label=v=>v.toLocaleString("ru-RU",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+  let html="";
+  for(let i=0;i<=Math.round((cap-base)/step);i++){
+    let v=base+step*i;if(Math.abs(v)<1e-10)v=0;
+    html+=`<path d="M${left} ${y(v)} H${right}" stroke="${v===0?'#acbdc1':'#e4ebed'}" /><text x="${left-9}" y="${y(v)+4}" text-anchor="end">${label(v)}${unit==="pct"?"%":""}</text>`
+  }
+  const ticks=Math.min(N,Math.max(2,Math.floor((right-left)/78)+1));
+  for(let t=0;t<ticks;t++){
+    const i=Math.round((N-1)*t/(ticks-1));
+    html+=`<text x="${x(i)}" y="${H-5}" text-anchor="${t===0?"start":t===ticks-1?"end":"middle"}">${shortDate(points[i][0])}</text>`
+  }
+  for(const z of [0,1,2].sort((a,b)=>Number(picked===models[a])-Number(picked===models[b]))){
+    let path=values.map((r,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(r[z]).toFixed(2)).join("");
+    html+=`<path d="${path}" fill="none" stroke="${colors[models[z]]}" stroke-linejoin="round" stroke-linecap="round" opacity="${!picked||picked===models[z]?1:0.23}" stroke-width="${picked===models[z]?2.6:z===2?1.9:2.1}" stroke-dasharray="${z===2&&!picked?'4 4':'none'}"/><circle cx="${right}" cy="${y(values.at(-1)[z])}" r="3" fill="${colors[models[z]]}"/>`;
+  }
+  svg.innerHTML=`<g font-size="12" fill="#4c6571">${html}</g><g id="guide"></g>`;
+  id("plot-key").textContent=(unit==="pct"?"От начала окна. ":"На закрытии. ")+(picked?"Выделена линия «"+name[picked]+"». Нажмите повторно для сброса":"Выделите стратегию карточкой. Для просмотра дат используйте стрелки");
+  el.setAttribute("aria-valuemax",N-1);
+  const clear=()=>{id("guide").replaceChildren();tip.hidden=true};
+  paintTip=(i,show=true)=>{
+    i=Math.max(0,Math.min(N-1,i));focusPoint=i;
+    const date=day(points[i][0]),txt=values[i].map(v=>unit==="pct"?pct(v):money(v));
+    el.setAttribute("aria-valuenow",i);
+    el.setAttribute("aria-valuetext",date+", "+models.map((m,k)=>m+" "+txt[k]).join(", "));
+    if(!show){clear();return}
+    id("guide").innerHTML=`<path d="M${x(i)} ${top} V${bottom}" stroke="#687e88" stroke-dasharray="3 2"/>`+models.map((m,k)=>`<circle cx="${x(i)}" cy="${y(values[i][k])}" r="4.3" stroke="white" stroke-width="1.5" fill="${colors[m]}"/>`).join("");
+    tip.hidden=false;
+    tip.innerHTML="<b>"+date+"</b>"+models.map((m,k)=>`<div class="row"><span class="legend">${dot(m)}${m}</span><b>${txt[k]}</b></div>`).join("");
+    tip.style.top="10px";tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)+(x(i)<W*.52?15:-tip.offsetWidth-15)))+"px";
+  }
+  paintTip(N-1,false);
+  const move=e=>paintTip(Math.round((e.clientX-el.getBoundingClientRect().left-left)/(right-left)*(N-1)));
+  el.onpointermove=move;el.onpointerdown=move;
+  el.onpointerleave=clear;el.onblur=clear;el.onfocus=()=>paintTip(focusPoint);
+  el.onkeydown=e=>{
+    const jump={ArrowLeft:focusPoint-1,ArrowRight:focusPoint+1,Home:0,End:N-1};
+    if(e.key in jump){e.preventDefault();paintTip(jump[e.key])}
+    if(e.key==="Escape")clear()
+  }
+}
+function details(){
+  buttons("tabs",tab);
+  const book=current.books,p=current.pairs;
+  let names,rows,help;
+  if(tab==="risk"){
+    names=["Стратегия","Просадка","Пик","Минимум","Восстановление"];
+    rows=models.map(m=>{
+      const r=book[m];
+      return [tag(m),fmt(r.max_drawdown_pct)+"%",day(r.peak_date)||"Нет",day(r.trough_date)||"Нет",day(r.recovery_date)||(+r.max_drawdown_pct?"Не наблюдалось":"Не требуется")]
+    });
+    help="Максимальное снижение от предыдущего пика внутри периода. Восстановление фиксируется при возврате к пику до конца периода"
+  }else if(tab==="assets"){
+    names=["Стратегия","Акции","Касса","Продажи к расчету","Права","Всего, USD"];
+    rows=models.map(m=>[tag(m),...["equity","cash","sales","rights","nav"].map(k=>fmt(book[m][k+"_usd"]))]);
+    help="Остатки в USD на конец периода. Выручка к расчету и требования по дивидендам уже входят в капитал. Они не подтверждают наличие денег на счете брокера"
+  }else if(tab==="orders"){
+    names=["Стратегия","Подано","Есть исполнение","Без записи","Покупки, USD","Продажи, USD","Комиссии, USD"];
+    rows=models.map(m=>[tag(m),...["submitted","recorded","missing"].map(k=>book[m][k]),...["buy","sell","fee"].map(k=>fmt(book[m][k+"_usd"]))]);
+    help="По дате ожидаемого исполнения после первой даты окна и по последнюю включительно. Учитываются модельные исполнения. Причины отсутствия записи неизвестны"
+  }else if(tab==="hold"){
+    names=["Пара","У первой","У второй","Общие","Всего разных","Совпадение"];
+    rows=pairs.map(k=>[k,...["left_positions","right_positions","common","union"].map(z=>p[k][z]),p[k].jaccard_pct?fmt(p[k].jaccard_pct)+"%":"Нет позиций"]);
+    help="Число выпусков с положительной позицией на последнем закрытии. Совпадение равно доле общих выпусков в объединении двух составов"
+  }else{
+    names=["Пара","Лог-рост, б.п.","Разрыв в начале, USD","В конце, USD","Изменение, USD"];
+    rows=pairs.map(k=>[k,bps(p[k].diff_bp),...["start","end","change"].map(z=>signed(p[k][z+"_gap_usd"]))]);
+    help="Из показателя первой стратегии вычитается показатель второй. Изменение денежного разрыва равно разрыву в конце за вычетом разрыва в начале"
+  }
+  id("details").setAttribute("aria-label",id("tabs").querySelector('[aria-pressed=true]').textContent);
+  id("details").innerHTML="<thead><tr>"+names.map(s=>`<th scope="col">${s}</th>`).join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr><th scope='row'>"+row[0]+"</th>"+row.slice(1).map((v,i)=>`<td data-label="${names[i+1]}">${v}</td>`).join("")+"</tr>").join("")+"</tbody>";
+  id("help").textContent=help;
+}
+function render(){
+  current=panel(period);points=DATA[year].points.slice(current.first,current.last+1);controls();
+  const dates=day(points[0][0])+" - "+day(points.at(-1)[0]);
+  id("range").textContent=dates+" / "+(points.length-1)+" "+word(points.length-1)+" / Условная модель";
+  id("dates").textContent=dates;
+  cards();summary();draw();details()
+}
+function word(n){return n%100>=11&&n%100<=14?"переходов":n%10===1?"переход":n%10>=2&&n%10<=4?"перехода":"переходов"}
+function pick(e){
+  const card=e.target.closest("[data-model]");
+  if(!card)return;
+  picked=picked===card.dataset.model?null:card.dataset.model;
+  for(const item of id("cards").children)item.setAttribute("aria-pressed",picked===item.dataset.model);
+  draw()
+}
+id("cards").addEventListener("click",pick);
+id("cards").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+each("years",y=>{year=y;render()});
+each("mode",v=>{unit=v;draw()});
+each("tabs",v=>{tab=v;details()});
+id("window").onchange=e=>{period=e.target.value;render()};
+id("pair").onchange=e=>{pair=e.target.value;summary()};
+id("export").onclick=()=>{
+  const text=["year,window,date,H_USD,B_USD,M_USD",...points.map(row=>[year,period,...row].join(","))].join("\r\n")+"\r\n";
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));
+  a.download="US_"+year+"_"+period+".csv";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+id("links").innerHTML=["astra","sol_1","sol_2","sol_3","sol_4"].map((r,i)=>`<a href="https://github.com/BolgovAlex/vkr-portfolio-research/blob/${REFS[r]}/research/hq_reviews/r91/results/${r}/output/screen.csv" rel="noopener" target="_blank">${["Рост","Состав","Просадки","Деньги","Сделки"][i]}</a>`).join("");
+render();
+new ResizeObserver(draw).observe(id("plot"));
+</script>
+</body>
+</html>
