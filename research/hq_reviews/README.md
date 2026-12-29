@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R108](r108/HQ_REVIEW_R108.md) | Сколько выпусков с 253 ценами и какие покупки допустить после части продаж | [План](r108/PLAN.md), [первичные итоги](r108/README.md), [допуск](r108/ADMISSION.md). Выдано |
+| [R108](r108/HQ_REVIEW_R108.md) | История цен и количество покупок после подтверждений | [Программа](r108/acceptance/README.md), [глава](r108/acceptance/CHAPTER.md), [приемка](r108/acceptance/REVIEW.md) |
 | [R107](r107/HQ_REVIEW_R107.md) | Выборка по последнему месяцу и обязательные продажи | [Программа](r107/acceptance/README.md), [глава](r107/acceptance/CHAPTER.md), [приемка](r107/acceptance/REVIEW.md) |
 | [R106](r106/HQ_REVIEW_R106.md) | Что меняют цены до включения и отказ по части заявок | [Проверка заявок](r106/acceptance/README.md), [глава](r106/acceptance/CHAPTER.md), [приемка](r106/acceptance/REVIEW.md) |
 | [R105](r105/HQ_REVIEW_R105.md) | Как учесть выбывшие позиции и комиссию в ограничениях | [Программа](r105/acceptance/README.md), [вывод](r105/acceptance/CHAPTER.md), [приемка](r105/acceptance/REVIEW.md) |
