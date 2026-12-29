@@ -210,15 +210,35 @@ def main():
     import pyarrow as pa
 
     check(sys.version_info[:3] == (3, 13, 2) and pa.__version__ == "21.0.0")
-    grant = json.loads((HERE / "GRANT.json").read_text())
+    check(sys.argv[1:] == ["--release-once"])
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(ROOT), *args], stderr=subprocess.DEVNULL)
+
+    prefix = HERE.relative_to(ROOT).as_posix() + "/"
+    raw = (HERE / "GRANT.json").read_bytes()
+    check(git("show", "HEAD:" + prefix + "GRANT.json") == raw)
+    grant = json.loads(raw)
     check(grant["id"] == "US_PRICE_GAPS_86" and grant["limit"] == 1 and grant["status"] == "GRANTED")
+    check(git("rev-parse", "HEAD^").decode().strip() == grant["reviewed"])
     check(grant["sha256"] == {name: sha((HERE / name).read_bytes()) for name in CODE})
+    for name in CODE:
+        check(
+            git("show", "HEAD^:" + prefix + name)
+            == git("show", "HEAD:" + prefix + name)
+            == (HERE / name).read_bytes()
+        )
+    common = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip())
+    verified(common / "hq-release-86", grant["ticket_sha256"])
+    release = git("rev-parse", "HEAD").decode().strip()
     queue = list(rows(verified(HERE / "queue.csv", QUEUE)))
     check(len(queue) == 464)
     target = HERE / "shared"
+    with (common / "hq-used-86").open("x") as f:
+        f.write(release + "\n")
     target.mkdir()
     with (target / "attempt.txt").open("x") as log:
-        print("US_PRICE_GAPS_86 1/1 START", file=log, flush=True)
+        print("US_PRICE_GAPS_86 1/1 START", release, file=log, flush=True)
         try:
             output = derive(queue, sources())
             blob = render(output)
