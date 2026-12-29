@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Портфельные результаты США</title>
+<style>
+:root { color-scheme:light; --bg:#f4f3ef; --white:#fff; --ink:#142827; --sub:#435956; --edge:#ced7d2; --accent:#175e50; --down:#96382d; --soft:#e9f1ed; }
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Arial,sans-serif}
+main {max-width:1312px;margin:0 auto;padding:32px 32px 42px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(34px,4vw,51px);line-height:1.04;letter-spacing:-.05em}
+h2 {font-size:24px;line-height:1.16;letter-spacing:-.027em}
+h3 {font-size:17px}
+.head {display:flex;justify-content:space-between;align-items:end;gap:18px}
+.sub {color:var(--sub);margin-top:7px}
+a {color:var(--accent);font-weight:680;text-underline-offset:3px}
+a:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #08786d;outline-offset:3px}
+.jump {white-space:nowrap;margin-bottom:3px}
+.top {margin-top:22px;border:1px solid var(--edge);background:var(--white);border-radius:13px;padding:17px 19px}
+.topline {display:flex;align-items:end;justify-content:space-between;gap:10px}
+.topline label {font-size:14px;font-weight:650;color:var(--sub);display:flex;align-items:center;gap:8px}
+select {font:inherit;background:white;color:var(--ink);border:1px solid #91a6a0;border-radius:6px;min-height:40px;padding:4px 11px}
+.yearset {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.year {border:1px solid var(--edge);background:white;border-radius:8px;color:var(--ink);text-align:left;padding:9px 13px;cursor:pointer;font:inherit;min-width:0}
+.year[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+.year span {display:block}
+.year-name {font-size:14px;font-weight:690}
+.year strong {display:block;font-size:clamp(22px,3vw,37px);line-height:1.18;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.positive {color:var(--accent)}
+.negative {color:var(--down)}
+caption,.unit {color:var(--sub);font-size:13px;text-align:left}
+#annual-story {margin-top:10px;font-weight:680}
+#period {margin-top:3px;color:var(--sub);font-size:14px}
+#status-note {color:var(--down);margin-top:6px}
+#status-note:empty {display:none}
+.grid {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(295px,1fr);gap:14px;margin:14px 0}
+.card {min-width:0;padding:17px 19px;border:1px solid var(--edge);border-radius:13px;background:var(--white)}
+.plot {display:grid;grid-template-columns:45px minmax(0,1fr);margin:13px 0 10px}
+.axis {height:158px;position:relative;font-size:12px;color:var(--sub);text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+.axis span {position:absolute;right:6px;transform:translateY(-50%)}
+.axis .a0 {top:50%} .axis .a1 {top:0} .axis .a2 {top:100%}
+.bars {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-width:0}
+.month {appearance:none;background:transparent;border:0;padding:0;min-width:0;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.slot {margin:0 2px;display:block;position:relative;height:158px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.slot::before {content:"";position:absolute;left:-2px;right:-2px;top:50%;border-top:1px solid #8a9e97}
+.month[aria-pressed=true] .slot,.month:hover .slot {background:var(--soft)}
+.bar {position:absolute;left:22%;right:22%;bottom:var(--low);height:var(--height);min-height:2px;border-radius:2px;background:var(--accent)}
+.bar.down {background:var(--down)}
+.month-label {display:block;font-size:clamp(10px,1.2vw,13px);padding-top:4px}
+.detail {padding:9px 12px;background:var(--soft);border-radius:7px;min-height:59px;font-variant-numeric:tabular-nums}
+.detail strong,.detail span {display:block}
+.detail span {color:var(--sub);font-size:14px}
+table {border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td {padding:7px 4px;line-height:1.34;border-bottom:1px solid #e4e9e5;text-align:left;vertical-align:top}
+thead th {color:var(--sub);font-size:13px;font-weight:650}
+tbody th {font-weight:620}
+.num {text-align:right;white-space:nowrap}
+.troughs {margin-top:11px;color:var(--sub);font-size:14px}
+.troughs p+p {margin-top:6px}
+summary {cursor:pointer;font-weight:680;font-size:14px;margin-top:12px}
+#versions {margin-top:14px;scroll-margin-top:12px}
+.bridge-sign {font-weight:650}
+.explanation {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}
+.explanation div {background:var(--soft);border-radius:8px;padding:10px 12px}
+.explanation strong,.explanation span {display:block}
+.explanation span {font-weight:700;font-variant-numeric:tabular-nums}
+footer {margin-top:17px;border-top:1px solid var(--edge);padding-top:10px;color:var(--sub);font-size:13px}
+@media (max-width:800px) {
+ main {padding:21px 15px 32px}
+ .head {display:block}
+ .jump {display:inline-block;margin-top:9px}
+ .grid {grid-template-columns:1fr}
+ .card,.top {padding:14px}
+}
+@media (max-width:460px) {
+ main {padding:16px 10px 24px}
+ .yearset {gap:5px}
+ .year {padding:8px 6px}
+ .topline h2 {font-size:19px}
+ h2 {font-size:21px}
+ .plot {grid-template-columns:32px minmax(0,1fr)}
+ .slot {margin:0 1px}
+ .bar {left:15%;right:15%}
+ .explanation {grid-template-columns:1fr}
+ th,td {font-size:13px}
+ thead th {font-size:12px}
+ .num {white-space:normal}
+}
+@media print {
+ .head {display:block}
+ main {padding:0}
+ .card,.top {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+<div>
+<h1>Портфельные результаты США</h1>
+<p class="sub">От календарного месяца к годовому разрыву. Прежняя условная версия и общая программа 2020 года</p>
+</div>
+<a class="jump" href="#versions">Сопоставить версии 2020</a>
+</header>
+<section class="top" aria-labelledby="annual-title">
+<div class="topline">
+<h2 id="annual-title">Архивные годы</h2>
+<label>Пара <select id="pair"><option>B-M</option><option>B-H</option><option>H-M</option></select></label>
+</div>
+<div class="yearset" aria-label="Выбрать год">
+<button class="year" type="button" data-year="2019" aria-pressed="false"><span class="year-name">2019</span><strong id="year-2019"></strong><span class="unit">лог. б.п.</span></button>
+<button class="year" type="button" data-year="2020" aria-pressed="true"><span class="year-name">2020</span><strong id="year-2020"></strong><span class="unit">лог. б.п.</span></button>
+<button class="year" type="button" data-year="2021" aria-pressed="false"><span class="year-name">2021</span><strong id="year-2021"></strong><span class="unit">лог. б.п.</span></button>
+</div>
+<p id="annual-story" aria-live="polite"></p>
+<p id="period"></p>
+<p id="status-note" role="status"></p>
+</section>
+<div class="grid">
+<section class="card">
+<h2>Разность по месяцам</h2>
+<p class="sub">Левая книга минус правая, логарифмические б.п.</p>
+<div class="plot">
+<div class="axis" aria-hidden="true"><span class="a1" id="axis-high"></span><span class="a0">0</span><span class="a2" id="axis-low"></span></div>
+<div class="bars" id="bars" aria-label="Выбрать месяц"></div>
+</div>
+<p class="detail" id="month-detail" aria-live="polite"></p>
+<details>
+<summary>Показать все календарные закрытия</summary>
+<table aria-label="Вклад каждого месяца">
+<thead><tr><th>Месяц</th><th>Конечное закрытие</th><th class="num">Разность, б.п.</th></tr></thead><tbody id="month-table"></tbody>
+</table>
+</details>
+</section>
+<section class="card">
+<h2>Просадка на двух сетках</h2>
+<p class="sub">Максимум снижения от пика по всем дням и по 13 месячным границам</p>
+<table aria-label="Дневная и месячная просадки">
+<thead><tr><th>Книга</th><th class="num">Дни, %</th><th class="num">Границы, %</th><th class="num">Разница, п.п.</th></tr></thead><tbody id="dd-table"></tbody>
+</table>
+<div class="troughs" id="troughs"></div>
+</section>
+</div>
+<section class="card" id="versions">
+<h2>Одна дата и две версии в 2020 году</h2>
+<p class="sub" id="bridge-period"></p>
+<div class="explanation" id="bridge-effects" aria-live="polite"></div>
+<table aria-label="Разрыв на трех опубликованных границах">
+<thead><tr><th>Версия и закрытие</th><th class="num">Разность, USD</th><th class="num">Разность, лог. б.п.</th><th class="num">Комиссия, б.п.</th></tr></thead><tbody id="bridge-table"></tbody>
+</table>
+<p class="sub" id="fee-context"></p>
+</section>
+<footer>H - Келли с историческим прогнозом. B - Келли с бустингом. M - календарный Марковиц. Условные наблюдения разработки</footer>
+<noscript>Для выбора года, пары и месяца требуется JavaScript</noscript>
+</main>
+<script type="application/json" id="payload">__R96_PAYLOAD__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("payload").textContent);
+const get=id=>document.getElementById(id);
+const years=["2019","2020","2021"];
+const names=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const short=["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+const state={year:"2020",month:3};
+const pair=get("pair");
+let current=[];
+function signClass(value) {return Number(value)>0?"positive":Number(value)<0?"negative":"";}
+function number(value,digits=2,showSign=false) {
+  if(value==null) return "UNKNOWN";
+  const n=Number(value);
+  return (showSign&&n>0?"+":"")+new Intl.NumberFormat("ru-RU",
+    {minimumFractionDigits:digits,maximumFractionDigits:digits}).format(n);
+}
+function when(value){return value?value.split("-").reverse().join("."):"UNKNOWN";}
+function el(tag,body,cls) {
+  const node=document.createElement(tag);
+  if(body!=null) node.textContent=body;
+  if(cls) node.className=cls;
+  return node;
+}
+function cell(row,body,cls,head=false){row.append(el(head?"th":"td",body,cls));}
+function focusMonth(index, keyboard=false) {
+  state.month=index;
+  get("bars").querySelectorAll(".month").forEach((button,j)=>button.setAttribute("aria-pressed",j===index));
+  const month=current[index];
+  const bits=[el("strong",names[index]+"  "+when(month.start)+" - "+when(month.end)),
+              el("span",number(month.diff_bp,3,true)+" лог. б.п."),
+              el("span","Среднее по остальным 11 месяцам  "+number(month.leave_out_mean_bp,3,true)+" б.п. за месяц")];
+  get("month-detail").replaceChildren(...bits);
+  if(keyboard) get("bars").querySelectorAll(".month")[index].focus();
+}
+function renderMonths(view) {
+  current=names.map((_,i)=>view?.months.find(row=>row.month===i+1) || {});
+  const scale=Math.max(50,Math.ceil(Math.max(...current.map(r=>Math.abs(Number(r.diff_bp||0))))/50)*50);
+  get("axis-high").textContent=number(scale,0,true);
+  get("axis-low").textContent=number(-scale,0);
+  const bars=get("bars"), table=get("month-table");
+  bars.replaceChildren();table.replaceChildren();
+  current.forEach((row,i)=>{
+    const amount=Number(row.diff_bp||0);
+    const button=el("button",null,"month");
+    button.type="button";
+    button.setAttribute("aria-label",names[i]+", "+number(row.diff_bp,3,true)+" логарифмических базисных пункта");
+    const slot=el("span",null,"slot");
+    if(row.diff_bp!=null) {
+      const bar=el("span",null,"bar"+(amount<0?" down":""));
+      bar.style.setProperty("--low",(50+Math.min(0,50*amount/scale))+"%");
+      bar.style.setProperty("--height",Math.abs(50*amount/scale)+"%");
+      slot.append(bar);
+    }
+    button.append(slot,el("span",short[i],"month-label"));
+    button.addEventListener("click",()=>focusMonth(i));
+    button.addEventListener("keydown",event=>{
+      if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+        event.preventDefault();
+        focusMonth(Math.max(0,Math.min(11,i+(event.key==="ArrowLeft"?-1:1))),true);
+      }
+    });
+    bars.append(button);
+    const detail=el("tr");
+    cell(detail,names[i],"",true);cell(detail,when(row.end));cell(detail,number(row.diff_bp,3,true),"num");
+    table.append(detail);
+  });
+  focusMonth(state.month);
+}
+function drawdownTable() {
+  const table=get("dd-table"), notes=get("troughs");
+  table.replaceChildren();notes.replaceChildren();
+  pair.value.split("-").forEach(model=>{
+    const row=data.drawdowns[state.year+"|"+model]||{};
+    const item=el("tr");
+    cell(item,model,"",true);
+    for(const unit of ["daily_pct","monthly_pct","understatement_pp"]) cell(item,number(row[unit],3),"num");
+    table.append(item);
+    notes.append(el("p",model+"  дневное дно "+when(row.daily_trough)+
+                    (row.daily_trough_sampled==="0"?" вне месячной сетки":"")));
+  });
+}
+function versionTable() {
+  const row=data.bridges[pair.value]||{};
+  const archiveRate=row.archive_fee_bp, newRate=row.common_fee_bp;
+  const text=pair.value+"  |  изменение версии измерено на 30.12.2020";
+  get("bridge-period").textContent=text+(row.status!=="OK"?"  |  "+(row.reason||"UNKNOWN"):"");
+  const effects=get("bridge-effects"), table=get("bridge-table");
+  effects.replaceChildren();table.replaceChildren();
+  for(const [title,field] of [["Смена версии на 30.12","version_change"],["Только 31 декабря архива","last_day"]]) {
+    const box=el("div");
+    box.append(el("strong",title),el("span",number(row[field+"_usd"],2,true)+" USD, "+number(row[field+"_bp"],3,true)+" лог. б.п."));
+    effects.append(box);
+  }
+  for(const [title,field,rate] of [["Архив, 30.12.2020","archive_30",archiveRate],
+                                   ["Общая, 30.12.2020","common_30",newRate],
+                                   ["Архив, 31.12.2020","archive_31",archiveRate]]) {
+    const tr=el("tr");
+    cell(tr,title,"",true);cell(tr,number(row[field+"_usd"],2,true),"num");
+    cell(tr,number(row[field+"_bp"],2,true),"num");cell(tr,number(rate,0),"num");table.append(tr);
+  }
+  const contra=data.views["2020|"+pair.value]?.static_10bp_mean;
+  const rateText=archiveRate!=null&&archiveRate===newRate?"В обеих версиях ставка "+number(archiveRate,0)+" б.п. на сторону. ":"";
+  get("fee-context").textContent=rateText+(contra!=null?"Ставка 10 б.п. относится к отдельной статической поправке архива. "+
+    "При тех же записанных исполнениях среднее "+number(contra,2,true)+" б.п. за месяц":"");
+}
+function show() {
+  const selected=data.annual[state.year+"|"+pair.value]||{};
+  const view=data.views[state.year+"|"+pair.value];
+  for(const year of years) {
+    const result=data.annual[year+"|"+pair.value];
+    const label=get("year-"+year);
+    label.textContent=number(result?.annual_bp,2,true);
+    label.className=signClass(result?.annual_bp);
+  }
+  document.querySelectorAll(".year").forEach(button=>button.setAttribute("aria-pressed",button.dataset.year===state.year));
+  const counts=data.annual_counts[pair.value];
+  const [a,b]=pair.value.split("-");
+  get("annual-story").textContent=counts.known===3 ? a+" впереди "+b+" в "+counts.ahead+" из 3 архивных лет" :
+    "Полное сопоставление трех архивных стартов UNKNOWN";
+  get("period").textContent=when(selected.start)+" - "+when(selected.end)+
+    "  |  Среднее "+number(view?.mean_bp,2,true)+" б.п. за месяц";
+  get("status-note").textContent=data.status==="OK"?"": "Часть сопоставлений "+data.status;
+  renderMonths(view);drawdownTable();versionTable();
+}
+document.querySelectorAll(".year").forEach(button=>button.addEventListener("click",()=>{
+  state.year=button.dataset.year;state.month=state.year==="2020"?3:0;show();
+}));
+pair.addEventListener("change",show);
+show();
+</script>
+</body>
+</html>
