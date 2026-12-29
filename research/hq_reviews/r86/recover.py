@@ -229,6 +229,11 @@ def main():
             == (HERE / name).read_bytes()
         )
     common = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip())
+    check(
+        Path(git("rev-parse", "--absolute-git-dir").decode().strip()).resolve()
+        == common.resolve()
+        == (ROOT / ".git").resolve()
+    )
     verified(common / "hq-release-86", grant["ticket_sha256"])
     release = git("rev-parse", "HEAD").decode().strip()
     queue = list(rows(verified(HERE / "queue.csv", QUEUE)))
