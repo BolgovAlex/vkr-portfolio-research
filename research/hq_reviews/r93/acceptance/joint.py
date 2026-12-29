@@ -171,7 +171,7 @@ def history(year, paths, books, result, tables):
                 rep.get("issues"),
             )
         for k in ("earned", "paid", "open", "gross", "fees", "quote_move"):
-            key = "quote_move_at_order_size_micro" if k == "quote_move" else k + "_micro"
+            key = "quote_move_filled_micro" if k == "quote_move" else k + "_micro"
             rep = c if k in ("earned", "paid", "open") else e
             need(rep["totals"][k + "_diff_micro"] == x[key] - y[key], tag, k)
         money = {k: 0 for k in ("price_move", "earned", "fees")}
@@ -345,12 +345,14 @@ def validate(tables):
         need(len(tables["certificates"]) == 288, "certificates")
     by_day = Counter()
     for r in tables["orders"]:
-        by_day[r["year"], r["model"], r["date"]] += r["quote_move_micro_at_order_size"]
+        by_day[r["year"], r["model"], r["date"]] += (
+            r["filled"] * (r["close_cents"] - r["signal_mark_cents"]) * 10000
+        )
     for r in tables["daily"]:
         key = r["year"], r["model"], r["date"]
         need(r["post_trade_error_micro"] == by_day[key], key, "error vs signal move")
     for book in tables["books"]:
-        need(book["post_trade_move_error_micro"] == book["quote_move_at_order_size_micro"], "shift")
+        need(book["post_trade_move_error_micro"] == book["quote_move_filled_micro"], "shift")
 
 
 def empty_tables():
@@ -411,6 +413,86 @@ def check_limits(data, baseline):
     return results
 
 
+def rejected_close(data, baseline, day, code, price):
+    """Только одна операция закрытия и учета на копии уже сохраненных заявок каждой книги"""
+    from copy import deepcopy
+
+    case, grid, paths = data
+    cut = deepcopy(case["sessions"][day])
+    cut["prices_cents"][code] = price
+    limited = dict(case, sessions={k: v for k, v in case["sessions"].items() if k < day} | {day: cut})
+    copies = {}
+    for model, path in paths.items():
+        days = [s for s in path["days"] if s["date"] <= day]
+        step = deepcopy(days[-1])
+        need(step["date"] == day and step["decision"], model, day)
+        previous = path["initial"] if len(days) == 1 else days[-2]["day"]["account"]
+        common = dict(
+            synthetic=True,
+            year=case["year"],
+            model=model,
+            signal=step["signal"],
+            date=day,
+            calendar=grid,
+            account=previous,
+            orders=step["orders"],
+        )
+        prices = {s: cut["prices_cents"][s] for s in step["close"]["prices_cents"]}
+        close = dispatch(dict(common, op="close", prices_cents=prices))
+        need(close["status"] == "OK", model, close.get("issues"))
+        account = dispatch(
+            dict(
+                common, op="day", reserve_micro=step["reserve_micro"], actions=step["actions"], close=close
+            )
+        )
+        need(account["status"] == "OK", model, account.get("issues"))
+        step.update(close=close, day=account, observation=cut)
+        days[-1] = step
+        copies[model] = common_slice(dict(path, days=days), len(days), day)
+    trial = empty_tables()
+    join((limited, grid, copies), trial, baseline)
+    validate(trial)
+    results = []
+    for m in "HM":
+        step = copies[m]["days"][-1]
+        account = step["day"]["account"]
+        (order,) = [
+            r for r in trial["orders"] if r["model"] == m and r["date"] == day and r["security_id"] == code
+        ]
+        failed = step["day"]["failed_exits"]
+        need(
+            order["status"] == "LIMIT_REJECT"
+            and order["filled"] == order["fee_micro"] == 0
+            and order["held"] == account["stock"].get(code, 0)
+            and failed == ([code] if order["required_exit"] else [])
+            and not any(r["origin"] == day and r["security_id"] == code for r in account["unsettled"])
+            and not trial["base"]
+            and all(r["annual"] == "UNKNOWN" for r in trial["coverage"]),
+            m,
+            day,
+            code,
+        )
+        results.append(
+            dict(
+                date=day,
+                model=m,
+                security_id=code,
+                held=order["held"],
+                ordered=order["order_change"],
+                limit_cents=order["limit_cents"],
+                close_cents=price,
+                filled=order["filled"],
+                fee_micro=order["fee_micro"],
+                remaining=account["stock"].get(code, 0),
+                failed_exit=bool(failed),
+                nav_micro=account["nav_micro"],
+                common_transitions=len(copies[m]["days"]),
+                annual="UNKNOWN",
+            )
+        )
+    return results
+
+
 def assemble(out):
     from chart import draw
 
@@ -421,6 +503,9 @@ def assemble(out):
         join(data, tables, baseline)
         if year == "2019" and all(len(p["days"]) == 252 for p in data[2].values()):
             tables["prefix_probes"] = check_limits(data, baseline)
+            tables["refusal_probes"] = rejected_close(
+                data, baseline, "2019-03-01", "CUSIP.ZZ0000002", 893
+            ) + rejected_close(data, baseline, "2019-01-02", "CUSIP.ZZ0000016", 1139)
     validate(tables)
     out.mkdir()
     for key, rows in tables.items():

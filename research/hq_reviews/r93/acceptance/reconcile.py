@@ -122,7 +122,9 @@ def check_book(case, grid, path, book, claims, trades, tables):
     stock, due, rights = {}, [], []
     cash = nav = peak = START
     posted = 0
-    accrued = paid = fees = gross = error = change = signal_gross = signal_move = order_count = count = 0
+    accrued = paid = fees = gross = error = change = signal_gross = signal_move = filled_move = (
+        order_count
+    ) = count = 0
     worst = Q(0)
     move_bp = earn_bp = cost_bp = Decimal(0)
     previous = {}
@@ -179,7 +181,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
             s = e["security_id"]
             rate = Q(e["cash_usd"]) * 1_000_000
             check(e["kind"] == "dividends" and rate.denominator == 1, *key, s)
-            error += int(rate) * sent.get(s, 0)
+            error += int(rate) * (fills[s]["filled"] if s in fills else 0)
             if s in before:
                 new.append(
                     {
@@ -209,8 +211,8 @@ def check_book(case, grid, path, book, claims, trades, tables):
             limit = limit_price(mark, size)
             price = prices[s]
             value = price * CENT
-            # По построению основной сетки все заявки остаются внутри лимита
-            check((price - limit) * size <= 0, *key, s, "limit")
+            filled = size if (price - limit) * size <= 0 else 0
+            filled_move += filled * (price - mark) * CENT
             exit_ = s not in month["active"]
             check(
                 order
@@ -224,15 +226,15 @@ def check_book(case, grid, path, book, claims, trades, tables):
                 *key,
                 s,
             )
-            tax = abs(size) * price * 3
-            nominal += abs(size) * value
+            tax = abs(filled) * price * 3
+            nominal += abs(filled) * value
             cost += tax
             direction = 1 if size > 0 else -1
             signal_gross += abs(size) * mark * CENT
             signal_move += size * (price - mark) * CENT
             order_check = cross.pop((day, s))
             check(
-                (mark, price, size, limit, tax)
+                (mark, price, filled, limit, tax)
                 == tuple(
                     order_check[k]
                     for k in ("signal_mark_cents", "close_cents", "filled", "limit_cents", "fee_micro")
@@ -247,9 +249,9 @@ def check_book(case, grid, path, book, claims, trades, tables):
             )
             tables["orders"].append(order_check)
             release = None
-            if size > 0:
-                cash -= size * value + tax
-            else:
+            if filled > 0:
+                cash -= filled * value + tax
+            elif filled < 0:
                 t = [d for d in settle if d > day]
                 release = next((d for d in sessions if len(t) >= 2 and d > t[1]), "OUTSIDE")
                 due.append(
@@ -257,7 +259,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
                         "security_id": s,
                         "origin": day,
                         "release": release,
-                        "amount_micro": -size * value - tax,
+                        "amount_micro": -filled * value - tax,
                     }
                 )
             check(
@@ -265,7 +267,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
                 == {
                     "security_id": s,
                     "change": size,
-                    "filled": size,
+                    "filled": filled,
                     "price_cents": price,
                     "fee_micro": tax,
                     "required_exit": exit_,
@@ -275,16 +277,22 @@ def check_book(case, grid, path, book, claims, trades, tables):
                 s,
                 "execution",
             )
-            q = before.get(s, 0) + size
+            q = before.get(s, 0) + filled
             check(q >= 0, *key, s)
             if q:
                 stock[s] = q
             else:
-                stock.pop(s)
+                stock.pop(s, None)
         if first:
             for r in tables["lots"][-len(delta) :]:
                 s = r["security_id"]
                 r.update(submitted=sent[s], filled=fills[s]["filled"] if s in fills else 0)
+        check(
+            sorted(row["day"]["failed_exits"])
+            == sorted(s for s, v in fills.items() if v["required_exit"] and not v["filled"]),
+            *key,
+            "failed exits",
+        )
         order_count += len(orders)
         cash += p_day
         posted = p_day
@@ -296,7 +304,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
         audit = book["daily"][n - 1]["revaluation"]
         per_code = {item["security_id"]: item for item in audit["by_security"]}
         check(
-            len(per_code) == len(audit["by_security"]) and per_code.keys() == before.keys() | stock.keys(),
+            len(per_code) == len(audit["by_security"]) and per_code.keys() == before.keys() | orders.keys(),
             *key,
             "position",
         )
@@ -308,17 +316,25 @@ def check_book(case, grid, path, book, claims, trades, tables):
             check(alt is not None, *key, code, "previous")
             effect = (end - begin) * (prices[code] - alt) * CENT
             wrong += effect
-            other = evidence.pop((day, code))
             check(
                 (begin, end, moves.get(code, 0))
-                == (item["opening_qty"], item["closing_qty"], item["price_move_micro"])
-                == (other["quantity_before"], other["quantity_after"], other["price_change_micro"])
-                and other["previous_mark_cents"] == previous.get(code)
-                and other["close_cents"] == prices[code],
+                == (item["opening_qty"], item["closing_qty"], item["price_move_micro"]),
                 *key,
                 code,
                 "move",
             )
+            # При отказе первой покупки в оценке прав нет позиции ни до, ни после
+            if begin or end:
+                other = evidence.pop((day, code))
+                check(
+                    (begin, end, moves.get(code, 0))
+                    == (other["quantity_before"], other["quantity_after"], other["price_change_micro"])
+                    and other["previous_mark_cents"] == previous.get(code)
+                    and other["close_cents"] == prices[code],
+                    *key,
+                    code,
+                    "valuation",
+                )
             tables["positions"].append(
                 dict(
                     year=year,
@@ -433,7 +449,11 @@ def check_book(case, grid, path, book, claims, trades, tables):
         and weighted["priced_signal_nominal_micro"] == signal_gross
         and weighted["quote_move_micro_at_order_size"] == signal_move
         and Q(weighted["weighted_adverse_close_bp_from_signal"]) == Q(signal_move * 10000, signal_gross)
-        and Q(weighted["fee_bp_of_executed_nominal"]) == 3,
+        and (
+            Q(weighted["fee_bp_of_executed_nominal"]) == 3
+            if gross
+            else weighted["fee_bp_of_executed_nominal"] is None
+        ),
         year,
         model,
         "trades",
@@ -453,6 +473,7 @@ def check_book(case, grid, path, book, claims, trades, tables):
         nav_micro=nav,
         signal_nominal_micro=signal_gross,
         quote_move_at_order_size_micro=signal_move,
+        quote_move_filled_micro=filled_move,
         adverse_bp=weighted["weighted_adverse_close_bp_from_signal"],
         log_growth_bp=book["log_growth_bp"],
         max_drawdown_bp=book["max_drawdown_bp"],
