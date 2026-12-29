@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R104](r104/HQ_REVIEW_R104.md) | Как принять решение до исполнения и оценить счет при смене цен | [План](r104/PLAN.md), [данные](r104/README.md), [функции](r104/CONTRACT.md). Выполняется |
 | [R103](r103/HQ_REVIEW_R103.md) | Как глубина данных зависит от состава и как получить следующую заявку | [Программа](r103/acceptance/README.md), [вывод](r103/acceptance/CHAPTER.md), [приемка](r103/acceptance/REVIEW.md) |
 | [R102](r102/HQ_REVIEW_R102.md) | Как подключить ранние ценовые ряды к программе | [Вывод](r102/acceptance/CHAPTER.md), [учебный счет](r102/results/sol_2/output/demo.html), [приемка](r102/acceptance/REVIEW.md) |
 | [R101](r101/HQ_REVIEW_R101.md) | Как перейти к непрерывному управлению портфелем на 25-50 лет широкого рынка США | [Вывод](r101/acceptance/CHAPTER.md), [покрытие](r101/acceptance/output/spans.csv), [приемка](r101/acceptance/README.md) |
