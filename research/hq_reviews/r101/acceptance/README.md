@@ -16,7 +16,7 @@
 git clone --filter=blob:none --single-branch --no-checkout --no-tags https://github.com/BolgovAlex/vkr-portfolio-research.git r101
 cd r101
 p=research/hq_reviews/r101/acceptance
-sha=$(git log --diff-filter=A -1 --format=%H -- "$p/README.md")
+sha=$(git log -1 --format=%H -- "$p/checks.sha256")
 git show "$sha:$p/sparse-replay.txt" >.git/r101-paths
 git sparse-checkout set --no-cone --stdin <.git/r101-paths
 git checkout --detach "$sha"
