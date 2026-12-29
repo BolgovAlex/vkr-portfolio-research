@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R105](r105/HQ_REVIEW_R105.md) | Как учесть выбывшие позиции и комиссию в ограничениях | [Метод](r105/PLAN.md), [данные](r105/README.md), [функции](r105/CONTRACT.md). Выполняется |
 | [R104](r104/HQ_REVIEW_R104.md) | Как принять решение до исполнения и оценить счет при смене цен | [Программа](r104/acceptance/README.md), [вывод](r104/acceptance/CHAPTER.md), [приемка](r104/acceptance/REVIEW.md) |
 | [R103](r103/HQ_REVIEW_R103.md) | Как глубина данных зависит от состава и как получить следующую заявку | [Программа](r103/acceptance/README.md), [вывод](r103/acceptance/CHAPTER.md), [приемка](r103/acceptance/REVIEW.md) |
 | [R102](r102/HQ_REVIEW_R102.md) | Как подключить ранние ценовые ряды к программе | [Вывод](r102/acceptance/CHAPTER.md), [учебный счет](r102/results/sol_2/output/demo.html), [приемка](r102/acceptance/REVIEW.md) |
