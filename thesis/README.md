@@ -13,6 +13,7 @@
 | Для чего | Материал |
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
+| Показать по месяцам учебный счет и длину входов | [Открыть пример локально](../research/hq_reviews/r102/results/sol_2/output/demo.html), [почему остается 20 лет](../research/hq_reviews/r102/acceptance/CHAPTER.md) |
 | Объяснить отличие длины данных от длины управления | [Что есть для 25-50 лет](../research/hq_reviews/r101/acceptance/CHAPTER.md) |
 | Показать покупки, продажи и кассу на каждом решении | [Модельный портфель, 12 месяцев 2020 года](defense/portfolio.html) |
 | Условно продать остаток акций на одной дате | [Расчет и границы](../research/hq_reviews/r100/acceptance/CHAPTER.md), [демонстрация выхода](../research/hq_reviews/r100/results/sol_4/output/demo.html) |
