@@ -8,6 +8,7 @@
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
+| Сравнить рост, просадку и объем операций на трех годах | [Ограничения и лидерство R94](../research/hq_reviews/r94/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r94/acceptance/output/annual.svg) |
 | Разделить решения Келли и Марковица на общем прогнозе | [Разность стоимости и права в R93](../research/hq_reviews/r93/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r93/acceptance/output/movement.svg) |
 | Объяснить переоценку акций и учет прав до сделки | [Шесть учебных счетов R92](../research/hq_reviews/r92/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r92/acceptance/output/movement.svg) |
 | Сравнить полный год и интервалы между пакетами | [Глава R91](../research/hq_reviews/r91/acceptance/CHAPTER.md), [три годовых старта на экране](../research/hq_reviews/r91/acceptance/output/portfolio.html) |
