@@ -5,6 +5,7 @@ from dataclasses import replace
 from fractions import Fraction
 from html.parser import HTMLParser
 import json
+from shutil import copyfile
 from pathlib import Path
 import tempfile
 import unittest
@@ -155,6 +156,14 @@ class ArchiveTest(unittest.TestCase):
             validate(replace(self.data, controls=controls))
 
 
+    def test_numeric_cash_status_requires_a_known_slack(self):
+        for rate in (0, 10):
+            key = ("2020", "B", 5, rate)
+            controls = self.data.controls | {key: dict(self.data.controls[key], slack_micro="")}
+            with self.subTest(rate=rate), self.assertRaisesRegex(ValueError, "cash_status"):
+                validate(replace(self.data, controls=controls))
+
+
 class DemoParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -209,6 +218,80 @@ class OutputTest(unittest.TestCase):
                 self.assertEqual(Fraction(row["drawdown"]), Fraction(book["adjusted"]["drawdown"]))
             else:
                 self.assertEqual(book["path_nav"], [])
+
+
+    def variant_with_unknown_cash(self, work, month):
+        root = Path(work)
+        shared = root / "research/hq_reviews/r98/shared"
+        shared.mkdir(parents=True)
+        for name in ("days.csv", "domain.csv", "years.csv"):
+            copyfile(SHARED / name, shared / name)
+        for name in ("packets.csv", "controls.csv"):
+            with (SHARED / name).open(encoding="utf-8", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            for row in rows:
+                if (row["year"], row["model"], int(row["month"])) == ("2020", "B", month):
+                    if name == "packets.csv":
+                        row["prior_status"] = "UNKNOWN"
+                    else:
+                        row.update(cash_status="UNKNOWN", slack_micro="")
+            run.write_csv(shared / name, rows)
+        return root
+
+    def read_variant_outputs(self, work, month):
+        root = self.variant_with_unknown_cash(work, month)
+        output = root / "result"
+        run.run(root, output)
+        with (output / "prefix.csv").open(encoding="utf-8", newline="") as stream:
+            prefix = list(csv.DictReader(stream))
+        summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+        page = DemoParser()
+        page.feed((output / "demo.html").read_text(encoding="utf-8"))
+        payload = json.loads("".join(page.payload))
+        text = (output / "section.md").read_text(encoding="utf-8")
+        return prefix, summary, payload, text
+
+    def test_unsettled_april_cash_cuts_prefix_without_poisoning_other_years_or_resuming(self):
+        with tempfile.TemporaryDirectory() as work:
+            prefix, summary, payload, text = self.read_variant_outputs(work, month=5)
+        untouched = read_archive(SHARED)
+        expected_reason = dict(model="B", check="CASH", status="UNKNOWN", slack_micro=None, prior_status="UNKNOWN")
+        self.assertEqual(len(prefix), 72)
+        for rate in (0, 1, 10, 25):
+            with self.subTest(rate=rate):
+                case = payload["cases"]["2020"][str(rate)]
+                self.assertEqual(case["first_block_date"], "2020-04-30")
+                self.assertEqual(case["through"], "2020-04-29")
+                self.assertEqual(case["reasons"], [expected_reason])
+                self.assertEqual(case["transitions"], 82)
+                self.assertTrue(all(len(book["path_nav"]) == 83 for book in case["books"].values()))
+                rows = [r for r in prefix if r["year"] == "2020" and int(r["bp"]) == rate]
+                self.assertEqual([(r["through"], r["reason"]) for r in rows], [("2020-04-29", "B/CASH/UNKNOWN")] * 3)
+        for case in summary["cases"]:
+            if case["year"] != "2020":
+                self.assertEqual(case, run.compact(analyze(untouched, case["year"], case["bp"])))
+        self.assertEqual(untouched.controls[("2020", "B", 6, 0)]["cash_status"], "PASS")
+        self.assertIn("2020-04-30 - B/CASH/UNKNOWN", text)
+
+    def test_unknown_cash_on_first_signal_builds_empty_comparison_and_demo(self):
+        with tempfile.TemporaryDirectory() as work:
+            prefix, summary, payload, text = self.read_variant_outputs(work, month=1)
+        for case in payload["cases"]["2020"].values():
+            self.assertEqual(case["status"], "UNKNOWN")
+            self.assertEqual(case["first_block_date"], "2019-12-31")
+            self.assertIsNone(case["through"])
+            self.assertEqual(case["transitions"], 0)
+            self.assertIsNone(case["reasons"][0]["slack_micro"])
+            for book in case["books"].values():
+                self.assertEqual(book["path_nav"], [])
+                self.assertIsNone(book["adjusted"])
+                self.assertIsNone(book["base"])
+        for row in prefix:
+            if row["year"] == "2020":
+                self.assertEqual(row["reason"], "B/CASH/UNKNOWN")
+                self.assertEqual([row[key] for key in ("through", "nav_micro", "drawdown", "log_bp")], [""] * 4)
+        self.assertEqual(summary["counts"]["empty"], 9)
+        self.assertIn("общих переходов нет, сравнение UNKNOWN", text)
 
 
 if __name__ == "__main__":

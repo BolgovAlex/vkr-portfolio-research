@@ -165,6 +165,9 @@ function issueText(reason) {
   if (check === "CASH" && status === "FAIL") {
     return model + " - не хватает " + usd(-reason.slack_micro) + " на сигнале";
   }
+  if (check === "CASH" && reason.prior_status === "UNKNOWN") {
+    return model + " - доступность выручки прежних пакетов на сигнале UNKNOWN";
+  }
   if (check === "LIMIT" && status === "FAIL") {
     return model + " - число конфликтов цены с лимитом при исполнении " + reason.limit_conflicts;
   }
@@ -337,14 +340,16 @@ function render() {
     "В двух проверках не встретилось препятствий";
   elements.capital.textContent = usd(data.start_nav);
   const domain = archive.domain;
+  const boundary = scenario.reasons.some(reason => reason.status === "UNKNOWN") ? "Область штаба до " : "Весь год до ";
   elements.domain.textContent = domain.last_bp ?
-    "Весь год до " + decimal.format(asFraction(domain.last_bp)) + " б.п." : "Область " + domain.status;
+    boundary + decimal.format(asFraction(domain.last_bp)) + " б.п." : "Область " + domain.status;
   elements["range-note"].textContent = scenario.status === "UNKNOWN" ?
     "UNKNOWN - сравнение недоступно" : "По " + showDate(scenario.through) + " включительно";
   const record = scenario.record_coverage;
   elements.coverage.textContent = record.first_missing_date ?
     "Подач без собственного наблюдения исполнения за год " + record.missing_submissions +
-    ". При требовании полноты общий отрезок доступен до " + showDate(record.through) + " включительно" :
+    (record.through ? ". При требовании полноты общий отрезок доступен до " + showDate(record.through) + " включительно" :
+      ". Подтвержденный отрезок UNKNOWN") :
     "Все подачи этого года имеют собственные записи исполнения";
   const leaders = scenario.leaders;
   elements.leader.textContent = leaders.base ?

@@ -59,6 +59,11 @@ def money(row, field):
     return int(row[field])
 
 
+def cash_slack(control):
+    value = control["slack_micro"]
+    return None if value == "" else int(value)
+
+
 def tape(data, year, model):
     return sorted(item[-1] for item in data.days if item[:2] == (year, model))
 
@@ -118,15 +123,17 @@ def validate_packets(data, key, dates):
         for bp in RATES:
             control = data.controls[(*key, month, bp)]
             buy, sell = money(control, "buy_extra_micro"), money(control, "sell_extra_micro")
-            slack, conflicts = money(control, "slack_micro"), int(control["limit_conflicts"])
+            slack, conflicts = cash_slack(control), int(control["limit_conflicts"])
             issue = f"{key}/{month}/{bp}"
             require(min(buy, sell, conflicts) >= 0 and (bp != 0 or (buy == sell == 0)), f"{issue}/cost")
-            require(money(control, "prior_micro") == prior[bp] and slack == cash - reserve - prior[bp],
+            require(money(control, "prior_micro") == prior[bp]
+                    and (slack is None or slack == cash - reserve - prior[bp]),
                     f"{issue}/cash")
             cash_status, limit_status = control["cash_status"], control["limit_status"]
             require(cash_status in STATUS and limit_status in STATUS, f"{issue}/status")
             if cash_status != "UNKNOWN":
-                require(packet["prior_status"] == "PASS" and cash_status == ("FAIL" if slack < 0 else "PASS"),
+                require(slack is not None and packet["prior_status"] == "PASS"
+                        and cash_status == ("FAIL" if slack < 0 else "PASS"),
                         f"{issue}/cash_status")
             if limit_status != "UNKNOWN" or conflicts:
                 require(limit_status == ("FAIL" if conflicts else "PASS"), f"{issue}/limit_status")
@@ -178,8 +185,10 @@ def restrict(data, year, bp):
             execution, signal = packet["execution"], packet["signal"]
             costs[model][execution] = (money(check, "buy_extra_micro"), money(check, "sell_extra_micro"))
             if check["cash_status"] != "PASS":
-                first[signal].append(dict(model=model, check="CASH", status=check["cash_status"],
-                                          slack_micro=money(check, "slack_micro")))
+                reason = dict(model=model, check="CASH", status=check["cash_status"], slack_micro=cash_slack(check))
+                if check["cash_status"] == "UNKNOWN":
+                    reason["prior_status"] = packet["prior_status"]
+                first[signal].append(reason)
             if check["limit_status"] != "PASS":
                 first[execution].append(dict(model=model, check="LIMIT", status=check["limit_status"],
                                              limit_conflicts=int(check["limit_conflicts"])))
