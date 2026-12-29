@@ -1,0 +1,141 @@
+[
+  {
+    "case": "LIMIT_TOUCH",
+    "input": {
+      "old": [
+        0,
+        2
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "cash": 10013003,
+      "prices": [
+        1001,
+        1998
+      ]
+    },
+    "status": "OK",
+    "result": {
+      "submitted": [
+        1,
+        -2
+      ],
+      "filled": [
+        1,
+        -2
+      ],
+      "reserve": 10013003,
+      "paid": 10013003,
+      "sale": 39948012,
+      "fee": 14991
+    }
+  },
+  {
+    "case": "ONE_MICRO_SHORT_NO_REALLOCATION",
+    "input": {
+      "old": [
+        0,
+        0
+      ],
+      "target": [
+        1,
+        1
+      ],
+      "cash": 30039008,
+      "prices": [
+        1002,
+        2000
+      ]
+    },
+    "status": "OK",
+    "result": {
+      "submitted": [
+        1,
+        0
+      ],
+      "filled": [
+        0,
+        0
+      ],
+      "reserve": 10013003,
+      "paid": 0,
+      "sale": 0,
+      "fee": 0
+    }
+  },
+  {
+    "case": "SALE_NOT_SPENDABLE",
+    "input": {
+      "old": [
+        0,
+        1
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "cash": 0,
+      "prices": [
+        1000,
+        2000
+      ]
+    },
+    "status": "OK",
+    "result": {
+      "submitted": [
+        0,
+        -1
+      ],
+      "filled": [
+        0,
+        -1
+      ],
+      "reserve": 0,
+      "paid": 0,
+      "sale": 19994000,
+      "fee": 6000
+    }
+  },
+  {
+    "case": "MISSING_PRICE",
+    "input": {
+      "old": [
+        0,
+        0
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "cash": 10013003,
+      "prices": [
+        null,
+        2000
+      ]
+    },
+    "status": "UNKNOWN",
+    "error": "UNKNOWN prices[A]"
+  },
+  {
+    "case": "INVALID_PRICE",
+    "input": {
+      "old": [
+        0,
+        0
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "cash": 10013003,
+      "prices": [
+        0,
+        2000
+      ]
+    },
+    "status": "STOP",
+    "error": "STOP prices[A]: ожидается целое число от 1"
+  }
+]
