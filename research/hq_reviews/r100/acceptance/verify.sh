@@ -22,3 +22,6 @@ do
 done
 "$py" -I -B "$a/joint.py" "$out/joint"
 diff -qr "$a/output" "$out/joint"
+# Отдельная демонстрация принятого счета R68, без подстановки в R100
+"$py" -I -B thesis/defense/build_portfolio.py "$out/portfolio.html"
+cmp thesis/defense/portfolio.html "$out/portfolio.html"
