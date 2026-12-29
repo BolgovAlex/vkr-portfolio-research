@@ -1,0 +1,227 @@
+{
+  "source_sha": "87e457c4bdab16c382b648de9e16c4ba718dc0ac",
+  "inputs_sha256": {
+    "AGENTS.md": "5d677e21b9a9690aa84b8f6d6429f5eb8a960bc1fc83b458f4cd34305437a3f8",
+    "research/hq_reviews/r82/shared/calendar.csv": "c3ba89797d19e71acd944fa00042df4e5f49258570136f1afd772e85cc2c52bc",
+    "research/hq_reviews/r82/shared/schedule.csv": "d0a77b678c7ceb102573676ffa66a821e7f1acb8879a8fedbeb7d780eb0601d0",
+    "research/hq_reviews/r85/acceptance/output/overlap.csv": "c30a567eac5de3435263cca782916e8270ecff10a6c70fde8ebd52fcc608b932",
+    "research/hq_reviews/r86/acceptance/output/priority.csv": "52c2a20b029854d84f5598bfcfb98e2fbbaf5bc26b3e686e0f742d6728d480cc",
+    "research/hq_reviews/r87/acceptance/output/joint.csv": "7154378b189aa7cdba882e4a4d39eba57c10f0c5060e173838532d24775df3f8",
+    "research/hq_reviews/r88/ADMISSION.md": "5a07f70b70e83e386ed7e276110d9e5002ca71709e11dbc408d04020092d458f",
+    "research/hq_reviews/r88/CONTRACT.md": "46cc6d7ace2a67406c567ee0f21a8451875db58aff0bc7ea400314fc5dcbc304",
+    "research/hq_reviews/r88/HQ_REVIEW_R88.md": "65915c2a243830fcb78c1373d4d378ffc33a3dfbac6165e71d29645f95c10808",
+    "research/hq_reviews/r88/README.md": "52da2c0e7081cbfaecb21a34b1d0f774f7715d27b1a9d1443fbaf9d9e4f46439",
+    "research/hq_reviews/r88/SOURCE_PLAN.md": "65f403c429251052326d27b1539c4a21ee0cd3a909c9160e3fcbe763d1932b68",
+    "research/hq_reviews/r88/shared/reference.csv": "9db8078289136d85e00fb77d58a35020a4ccccb2b682d3c34ceccf7cfe71e0bb",
+    "research/hq_reviews/r88/sol_2-paths.txt": "e262ba037627a696a8b865f8c60419170f12329789e8725b61220239a157b35d"
+  },
+  "status": "OK",
+  "keys": 20,
+  "distinct_dates": 19,
+  "nominal_known": 17,
+  "nominal_unknown": 3,
+  "originally_unknown": 16,
+  "new_nominals": 13,
+  "new_nominal_bases": {
+    "CUSIP_IN_TABLE": 3,
+    "SIGNAL_SYMBOL": 10
+  },
+  "by_year": {
+    "2019": {
+      "keys": 10,
+      "candidate_valued": 10,
+      "cta_valued": 7
+    },
+    "2021": {
+      "keys": 10,
+      "candidate_valued": 7,
+      "cta_valued": 0
+    }
+  },
+  "unknown_rate_keys": [
+    {
+      "year": "2021",
+      "signal": "2021-02-26",
+      "date": "2021-03-12",
+      "security_id": "CUSIP.58933Y105",
+      "symbol": "MRK",
+      "rate_reason": "NO_USD_ROW"
+    },
+    {
+      "year": "2021",
+      "signal": "2021-03-31",
+      "date": "2021-04-08",
+      "security_id": "CUSIP.00206R102",
+      "symbol": "T",
+      "rate_reason": "NO_USD_ROW"
+    },
+    {
+      "year": "2021",
+      "signal": "2021-03-31",
+      "date": "2021-04-30",
+      "security_id": "CUSIP.756109104",
+      "symbol": "O",
+      "rate_reason": "ABSENT"
+    }
+  ],
+  "candidate_signs": {
+    "NEGATIVE": 7,
+    "POSITIVE": 10,
+    "UNKNOWN": 3
+  },
+  "cta_pairs": 7,
+  "cta_exact": 7,
+  "r87_bridge": {
+    "SCALED": {
+      "comparable": 17,
+      "strict_sign_flips": 0,
+      "max_abs_rate_effect_usd": "16.8480012",
+      "max_abs_r87_precision_residual_usd": "0.000000041"
+    },
+    "SECONDARY": {
+      "comparable": 17,
+      "strict_sign_flips": 1,
+      "max_abs_rate_effect_usd": "93.750000",
+      "max_abs_r87_precision_residual_usd": "0.000000"
+    }
+  },
+  "within_year_paid_close": 12,
+  "outside_count": 5,
+  "first_signal_zero": 12,
+  "first_signal_unknown": 3,
+  "first_signal_none": 5,
+  "first_signal_on_event": 3,
+  "calendar_rows": 3060,
+  "signal_rows": 91,
+  "at_signal_plan_above_hold": 54,
+  "immediate_error_signal_rows": 12,
+  "max_immediate_error_at_signal_usd": "125.000000",
+  "exits": 3,
+  "actual_credit": "UNKNOWN",
+  "actual_cash": "UNKNOWN",
+  "actual_position": "UNKNOWN",
+  "market_run": "NOT_GRANTED",
+  "market_calls": 0,
+  "optimizer_calls": 0,
+  "probes": [
+    {
+      "year": "2019",
+      "signal": "2019-04-30",
+      "date": "2019-05-31",
+      "security_id": "SYNTHETIC",
+      "probe": "BEFORE_EVENT",
+      "model_rate_usd": "1.250000",
+      "pay": "2019-05-30",
+      "status": "STOP",
+      "reason": "Срок вне фрагмента",
+      "paid_close": null,
+      "available_open": null,
+      "next_signal": null,
+      "at_next_signal_usd": null,
+      "plan_usd_days": null,
+      "immediate_error_at_next_signal_usd": null
+    },
+    {
+      "year": "2019",
+      "signal": "2019-04-30",
+      "date": "2019-05-31",
+      "security_id": "SYNTHETIC",
+      "probe": "EQUAL_TO_SIGNAL",
+      "model_rate_usd": "1.250000",
+      "pay": "2019-05-31",
+      "status": "OK",
+      "reason": "OK",
+      "paid_close": "2019-05-31",
+      "available_open": "2019-06-03",
+      "next_signal": "2019-05-31",
+      "at_next_signal_usd": 0,
+      "plan_usd_days": 0,
+      "immediate_error_at_next_signal_usd": "125.000000"
+    },
+    {
+      "year": "2019",
+      "signal": "2019-04-30",
+      "date": "2019-05-31",
+      "security_id": "SYNTHETIC",
+      "probe": "NON_TRADING_PAY",
+      "model_rate_usd": "1.250000",
+      "pay": "2019-06-01",
+      "status": "OK",
+      "reason": "OK",
+      "paid_close": "2019-06-03",
+      "available_open": "2019-06-04",
+      "next_signal": "2019-05-31",
+      "at_next_signal_usd": 0,
+      "plan_usd_days": "375.000000",
+      "immediate_error_at_next_signal_usd": "125.000000"
+    },
+    {
+      "year": "2019",
+      "signal": "2019-04-30",
+      "date": "2019-05-31",
+      "security_id": "SYNTHETIC",
+      "probe": "OUTSIDE",
+      "model_rate_usd": "1.250000",
+      "pay": "OUTSIDE",
+      "status": "OK",
+      "reason": "OK",
+      "paid_close": "OUTSIDE",
+      "available_open": "OUTSIDE",
+      "next_signal": "2019-05-31",
+      "at_next_signal_usd": 0,
+      "plan_usd_days": "26875.000000",
+      "immediate_error_at_next_signal_usd": "125.000000"
+    },
+    {
+      "year": "2019",
+      "signal": "2019-04-30",
+      "date": "2019-05-31",
+      "security_id": "SYNTHETIC",
+      "probe": "UNKNOWN_PAY",
+      "model_rate_usd": "1.250000",
+      "pay": "UNKNOWN",
+      "status": "UNKNOWN",
+      "reason": "PAY_UNKNOWN",
+      "paid_close": "UNKNOWN",
+      "available_open": "UNKNOWN",
+      "next_signal": "2019-05-31",
+      "at_next_signal_usd": 0,
+      "plan_usd_days": null,
+      "immediate_error_at_next_signal_usd": "125.000000"
+    },
+    {
+      "year": "2019",
+      "signal": "2019-04-30",
+      "date": "2019-05-31",
+      "security_id": "SYNTHETIC",
+      "probe": "UNKNOWN_RATE",
+      "model_rate_usd": null,
+      "pay": "2019-06-17",
+      "status": "UNKNOWN",
+      "reason": "RATE_UNKNOWN",
+      "paid_close": "2019-06-17",
+      "available_open": "2019-06-18",
+      "next_signal": "2019-05-31",
+      "at_next_signal_usd": null,
+      "plan_usd_days": null,
+      "immediate_error_at_next_signal_usd": null
+    },
+    {
+      "year": "2019",
+      "signal": "2019-04-30",
+      "date": "2019-05-31",
+      "security_id": "SYNTHETIC",
+      "probe": "YEAR_END_CLOSE",
+      "model_rate_usd": "1.250000",
+      "pay": "2019-12-31",
+      "status": "OK",
+      "reason": "OK",
+      "paid_close": "2019-12-31",
+      "available_open": "OUTSIDE",
+      "next_signal": "2019-05-31",
+      "at_next_signal_usd": 0,
+      "plan_usd_days": "26750.000000",
+      "immediate_error_at_next_signal_usd": "125.000000"
+    }
+  ]
+}
