@@ -133,6 +133,52 @@ def value(x, s, r):
     return x["base"] + x["sales"] * s + x["rights"] * r
 
 
+def extra_cost(x, y):
+    # Равенство допустимо лишь при двух строго положительных капиталах
+    gap = x["g"] - y["g"]
+    delta = x["t"] - y["t"]
+    if not delta:
+        return ("COINCIDENT" if not gap else "PARALLEL_ORDER"), None
+    c = gap / delta
+    if c < 0:
+        return "NEGATIVE_CROSSING", None
+    level = x["g"] - c * x["t"]
+    if level <= 0:
+        return ("AT_CAPITAL_LIMIT" if not level else "ABOVE_CAPITAL_LIMIT"), None
+    return ("TIE_AT_ZERO" if not c else "LEADER_SWITCH"), c
+
+
+def probes():
+    def book(g, t):
+        return dict(g=Q(g), t=Q(t))
+
+    for a, b, target in (
+        ((1, 0), (1, 0), ("COINCIDENT", None)),
+        ((1, 2), (1, 1), ("TIE_AT_ZERO", 0)),
+        ((2, 2), (1, 1), ("AT_CAPITAL_LIMIT", None)),
+        ((2, 3), (1, 1), ("LEADER_SWITCH", Q(1, 2))),
+        ((1, 0), (2, 2), ("LEADER_SWITCH", Q(1, 2))),
+        ((3, 2), (2, 2), ("PARALLEL_ORDER", None)),
+        ((3, 2), (1, 1), ("ABOVE_CAPITAL_LIMIT", None)),
+        ((1, 2), (2, 1), ("NEGATIVE_CROSSING", None)),
+    ):
+        check(extra_cost(book(*a), book(*b)) == target, "cost", a, b)
+    idle = {m: book(1, 0) for m in "HBM"}
+    check(
+        cost_grid(
+            idle,
+            "test",
+            "idle",
+            [
+                dict(kind="POINT", lower_q="0", upper_q="0", leaders="H=B=M"),
+                dict(kind="OPEN_INTERVAL", lower_q="0", upper_q="", leaders="H=B=M"),
+            ],
+        )
+        == "",
+        "idle",
+    )
+
+
 def compare(key, models, panels):
     year, w, pair = key
     left, right = pair.split("-")
@@ -192,19 +238,9 @@ def compare(key, models, panels):
         key,
         "cash",
     )
-    root = dg / dt if dt else None
-    if root is None:
-        check(dg != 0, key, "coincidence")
-        kind = "PARALLEL_ORDER"
-    elif root < 0:
-        kind = "NEGATIVE_CROSSING"
-    elif min(z["g"] - root * z["t"] for z in (x, y)) <= 0:
-        kind = "ABOVE_CAPITAL_LIMIT"
-    else:
-        kind = "LEADER_SWITCH"
+    kind, root = extra_cost(x, y)
     check(
-        kind == cost["cost_case"]
-        and (Q(cost["crossing_q"]) == root if kind == "LEADER_SWITCH" else cost["crossing_q"] == ""),
+        kind == cost["cost_case"] and (Q(cost["crossing_q"]) if cost["crossing_q"] else None) == root,
         key,
         "cost",
     )
@@ -230,7 +266,7 @@ def compare(key, models, panels):
         shared_low_diff_q=min(corners),
         shared_high_diff_q=max(corners),
         cost_case=kind,
-        crossing_bp=f"{dec(root) * 10000:.12f}" if kind == "LEADER_SWITCH" else "",
+        crossing_bp=f"{dec(root) * 10000:.12f}" if root is not None else "",
         missing_left=x["missing"],
         missing_right=y["missing"],
     )
@@ -289,13 +325,17 @@ def boundaries(models, year, w, checks, regimes):
             "valuation",
         )
         winners.append(row["leader_set"])
-    upper = min(z["g"] / z["t"] for z in models.values() if z["t"])
+    return "; ".join(sorted(winners)), cost_grid(models, year, w, regimes)
+
+
+def cost_grid(models, year, w, regimes):
+    upper = min((z["g"] / z["t"] for z in models.values() if z["t"]), default=None)
     cuts = {0}
     for pair in PAIRS:
         a, b = (models[m] for m in pair.split("-"))
         if a["t"] != b["t"]:
             root = (a["g"] - b["g"]) / (a["t"] - b["t"])
-            if 0 < root < upper:
+            if root > 0 and (upper is None or root < upper):
                 cuts.add(root)
     cuts = sorted(cuts)
     check(len(regimes) == 2 * len(cuts), year, w, "regimes")
@@ -303,13 +343,16 @@ def boundaries(models, year, w, checks, regimes):
     for i, c in enumerate(cuts):
         point, span = regimes[2 * i : 2 * i + 2]
         stop = cuts[i + 1] if i + 1 < len(cuts) else upper
-        for r, kind, rate, high in ((point, "POINT", c, c), (span, "OPEN_INTERVAL", (c + stop) / 2, stop)):
+        for r, kind, rate, high in (
+            (point, "POINT", c, c),
+            (span, "OPEN_INTERVAL", (c + stop) / 2 if stop is not None else c + 1, stop),
+        ):
             scores = {m: z["g"] - rate * z["t"] for m, z in models.items()}
             check(
                 min(scores.values()) > 0
                 and r["kind"] == kind
                 and Q(r["lower_q"]) == c
-                and Q(r["upper_q"]) == high
+                and (Q(r["upper_q"]) if r["upper_q"] else None) == high
                 and leaders(scores) == split(r["leaders"], "="),
                 year,
                 w,
@@ -318,7 +361,7 @@ def boundaries(models, year, w, checks, regimes):
             )
         if c:
             events.append(f"{dec(c) * 10000:.6f} {point['ranking']}")
-    return "; ".join(sorted(winners)), "; ".join(events)
+    return "; ".join(events)
 
 
 def means(yearly):
@@ -357,6 +400,7 @@ def group(records):
 
 
 def assemble(out):
+    probes()
     root = ROUND / "shared"
     windows = indexed(
         read(root / "windows.csv"), ("year", "window", "model"), product(YEARS, WINDOWS, "HBM")
