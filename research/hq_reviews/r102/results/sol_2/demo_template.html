@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебный счет через смену лет</title>
+<style>
+:root{color-scheme:light;--text:#142c39;--muted:#4b6170;--line:#d5e0e5;--bg:#edf3f4;--teal:#086756;--a:#235aa1;--b:#12806e;
+      font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg)}h1,h2,h3,p{margin:0}
+.wrap{max-width:1120px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header{background:#123a46;color:#fff;border-bottom:4px solid #61be9e}
+.banner{padding-block:clamp(24px,5vw,47px)}.banner p{margin-top:7px;max-width:66ch;color:#dbedea}
+h1{font-size:clamp(29px,4.7vw,52px);line-height:1.04;letter-spacing:-.043em}
+h2{font-size:clamp(19px,3vw,26px);line-height:1.14;letter-spacing:-.02em}
+h3{font-size:17px}
+main{padding-block:18px 30px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(13px,3vw,22px)}
+.panel+.panel{margin-top:14px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:3px;font-size:13px;font-weight:650;flex:0 1 159px}
+select,button{font:inherit;color:inherit;border:1px solid #aebfc8;border-radius:8px;min-height:41px;background:#f6faf9}
+select{width:100%;padding:7px 8px}button{padding:7px 10px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+select:focus-visible,button:focus-visible{outline:3px solid #087c68;outline-offset:3px}
+.navigation{display:flex;gap:6px;max-width:100%;margin-left:auto}
+.note{color:var(--muted);font-size:13px}.progress{height:5px;margin:10px 0 4px;background:#e8edf0;border-radius:5px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.readout{border-left:2px solid #b7d8d1;padding-left:9px;min-width:0}
+.readout:first-child{border-color:var(--teal)}
+.readout span{display:block;font-size:12px;color:var(--muted);font-weight:620}
+.readout strong{font-size:clamp(15px,2.1vw,22px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:7px 14px;flex-wrap:wrap;margin-bottom:10px}
+.duo,.cash-model{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.asset,.box{min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px}
+.asset{border-top:3px solid var(--c)}.asset h3{color:var(--c)}.asset h3 span{color:var(--muted);font-size:12px;font-weight:550;margin-left:6px}
+.stats{margin:5px 0 0}.stats div{border-top:1px solid #e8eff0;padding:4px 0;display:flex;justify-content:space-between;align-items:baseline;gap:7px}
+dt{color:var(--muted);font-size:13px}dd{font-weight:650;margin:0;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.asset .path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:5px 0 7px}
+.path span{display:block;color:var(--muted);font-size:12px}.path strong{font-size:18px;font-variant-numeric:tabular-nums}
+.limit{margin-top:10px}.annotation{margin-top:10px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.grid,.duo,.cash-model{grid-template-columns:repeat(2,minmax(0,1fr))}.cash-model{grid-template-columns:1fr}
+  .navigation{margin-left:0}label{flex:1 1 43%}.asset{padding:8px}.asset h3 span{display:block;margin-left:0}
+  .asset .stats div{display:block}.asset dd{text-align:left}.asset .path{gap:4px}.path span{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap banner">
+<h1>Учебный счет через смену лет</h1>
+<p>TEST_A и TEST_B, 300 месячных переходов. Цены и задания вымышлены, рыночная доходность UNKNOWN</p>
+</div></header>
+<main class="wrap">
+<section class="panel" aria-label="Выбор месяца">
+<div class="controls">
+<label>Год<select id="year"></select></label>
+<label>Месяц<select id="month"></select></label>
+<div class="navigation"><button type="button" id="prev">Предыдущий</button><button type="button" id="next">Следующий</button></div>
+</div>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<p class="note" id="period" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="balance">
+<div class="head"><h2 id="balance">Оценка на закрытии</h2><p class="note">USD</p></div>
+<div class="grid" aria-live="polite">
+<div class="readout"><span>NAV</span><strong id="nav"></strong></div>
+<div class="readout"><span>Касса</span><strong id="cash"></strong></div>
+<div class="readout"><span>Продажи к расчету</span><strong id="sales"></strong></div>
+<div class="readout"><span>Права</span><strong id="rights"></strong></div>
+<div class="readout"><span>Акции</span><strong id="stocks"></strong></div>
+</div>
+<p class="note annotation" id="due"></p>
+</section>
+<section class="panel" aria-labelledby="position">
+<div class="head"><h2 id="position">Позиции и сделки</h2><p class="note">Количество акций. Плюс - покупка, минус - продажа</p></div>
+<div class="duo" id="assets"></div>
+</section>
+<section class="panel" aria-labelledby="movements">
+<div class="head"><h2 id="movements">Откуда меняется касса</h2><p class="note">Комиссия 3 б.п. от номинала</p></div>
+<div class="cash-model">
+<div class="box"><h3>До подачи</h3><dl class="stats" id="opening"></dl></div>
+<div class="box"><h3>После подачи</h3><dl class="stats" id="trade"></dl></div>
+</div>
+<p class="note limit">Текущие продажи и права остаются требованиями до следующего месяца</p>
+</section>
+<noscript>Для переключения года и месяца включите JavaScript. Страница работает локально</noscript>
+</main>
+<script type="application/json" id="r102-data">{{DATA}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

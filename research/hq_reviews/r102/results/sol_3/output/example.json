@@ -1,0 +1,1415 @@
+{
+  "opening_positions": {
+    "TEST_A": 60,
+    "TEST_B": 80
+  },
+  "scenarios": {
+    "DELAY_B": {
+      "actions": [
+        {
+          "id": "div-a",
+          "issue": "TEST_A",
+          "kind": "DIVIDEND",
+          "on": "2020-12-29",
+          "planned_on": "2021-01-04",
+          "rate_micro": 250000
+        },
+        {
+          "id": "div-b",
+          "issue": "TEST_B",
+          "kind": "DIVIDEND",
+          "on": "2020-12-29",
+          "planned_on": "2021-01-04",
+          "rate_micro": 100000
+        },
+        {
+          "fee_bp": 3,
+          "id": "sale-a",
+          "issue": "TEST_A",
+          "kind": "SALE",
+          "on": "2020-12-30",
+          "planned_on": "2021-01-04",
+          "price_micro": 10000000,
+          "shares": 20
+        },
+        {
+          "fee_bp": 3,
+          "id": "sale-b",
+          "issue": "TEST_B",
+          "kind": "SALE",
+          "on": "2020-12-30",
+          "planned_on": "2021-01-04",
+          "price_micro": 20000000,
+          "shares": 10
+        },
+        {
+          "id": "index-exit-a",
+          "issue": "TEST_A",
+          "kind": "INDEX_EXIT",
+          "on": "2020-12-31"
+        },
+        {
+          "denominator": 2,
+          "id": "split-a",
+          "issue": "TEST_A",
+          "kind": "SPLIT",
+          "numerator": 3,
+          "on": "2020-12-31"
+        },
+        {
+          "id": "rename-a",
+          "issue": "TEST_A",
+          "kind": "RENAME",
+          "new_alias": "TEST_A_NEW",
+          "old_alias": "TEST_A",
+          "on": "2020-12-31"
+        },
+        {
+          "alias": "TEST_A",
+          "id": "reuse-a",
+          "issue": "TEST_OTHER",
+          "kind": "REUSE_ALIAS",
+          "on": "2020-12-31"
+        },
+        {
+          "claim_id": "div-a",
+          "id": "credit-div-a",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "sale-a",
+          "id": "credit-sale-a",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "sale-b",
+          "id": "credit-sale-b",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "id": "delist-b",
+          "issue": "TEST_B",
+          "kind": "DELIST_UNKNOWN",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "div-a",
+          "id": "release-div-a",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "sale-a",
+          "id": "release-sale-a",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "sale-b",
+          "id": "release-sale-b",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "div-b",
+          "id": "delay-div-b",
+          "kind": "RESCHEDULE",
+          "on": "2021-01-08",
+          "planned_on": "2021-01-08"
+        },
+        {
+          "claim_id": "div-b",
+          "id": "credit-div-b",
+          "kind": "CREDIT",
+          "on": "2021-01-08"
+        },
+        {
+          "claim_id": "div-b",
+          "id": "release-div-b",
+          "kind": "RELEASE",
+          "on": "2021-01-11"
+        }
+      ],
+      "aliases": {
+        "TEST_A": "TEST_OTHER",
+        "TEST_A_NEW": "TEST_A",
+        "TEST_B": "TEST_B"
+      },
+      "positions": {
+        "TEST_A": 60,
+        "TEST_B": 70,
+        "TEST_OTHER": 0
+      },
+      "snapshots": [
+        {
+          "as_of": "2020-12-31",
+          "availability_status": "UNKNOWN",
+          "available_micro": 0,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 23000000,
+          "sales_open_micro": 399880000,
+          "scenario": "DELAY_B",
+          "unresolved_exits": ""
+        },
+        {
+          "as_of": "2021-01-04",
+          "availability_status": "UNKNOWN",
+          "available_micro": 0,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 414880000,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 8000000,
+          "sales_open_micro": 0,
+          "scenario": "DELAY_B",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-05",
+          "availability_status": "UNKNOWN",
+          "available_micro": 414880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 8000000,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 8000000,
+          "sales_open_micro": 0,
+          "scenario": "DELAY_B",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-08",
+          "availability_status": "UNKNOWN",
+          "available_micro": 414880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": "2021-01-08",
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-08"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 8000000,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 0,
+          "sales_open_micro": 0,
+          "scenario": "DELAY_B",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-11",
+          "availability_status": "OK",
+          "available_micro": 422880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": "2021-01-11",
+              "credited_on": "2021-01-08",
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-08"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 0,
+          "sales_open_micro": 0,
+          "scenario": "DELAY_B",
+          "unresolved_exits": "TEST_B"
+        }
+      ],
+      "statuses": [
+        {
+          "id": "div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "div-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "index-exit-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "split-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "rename-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "reuse-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "delist-b",
+          "reason": "DELIST_TERMS_UNKNOWN",
+          "status": "UNKNOWN"
+        },
+        {
+          "id": "release-div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "delay-div-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-div-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-div-b",
+          "reason": "",
+          "status": "OK"
+        }
+      ]
+    },
+    "FULL": {
+      "actions": [
+        {
+          "id": "div-a",
+          "issue": "TEST_A",
+          "kind": "DIVIDEND",
+          "on": "2020-12-29",
+          "planned_on": "2021-01-04",
+          "rate_micro": 250000
+        },
+        {
+          "id": "div-b",
+          "issue": "TEST_B",
+          "kind": "DIVIDEND",
+          "on": "2020-12-29",
+          "planned_on": "2021-01-04",
+          "rate_micro": 100000
+        },
+        {
+          "fee_bp": 3,
+          "id": "sale-a",
+          "issue": "TEST_A",
+          "kind": "SALE",
+          "on": "2020-12-30",
+          "planned_on": "2021-01-04",
+          "price_micro": 10000000,
+          "shares": 20
+        },
+        {
+          "fee_bp": 3,
+          "id": "sale-b",
+          "issue": "TEST_B",
+          "kind": "SALE",
+          "on": "2020-12-30",
+          "planned_on": "2021-01-04",
+          "price_micro": 20000000,
+          "shares": 10
+        },
+        {
+          "id": "index-exit-a",
+          "issue": "TEST_A",
+          "kind": "INDEX_EXIT",
+          "on": "2020-12-31"
+        },
+        {
+          "denominator": 2,
+          "id": "split-a",
+          "issue": "TEST_A",
+          "kind": "SPLIT",
+          "numerator": 3,
+          "on": "2020-12-31"
+        },
+        {
+          "id": "rename-a",
+          "issue": "TEST_A",
+          "kind": "RENAME",
+          "new_alias": "TEST_A_NEW",
+          "old_alias": "TEST_A",
+          "on": "2020-12-31"
+        },
+        {
+          "alias": "TEST_A",
+          "id": "reuse-a",
+          "issue": "TEST_OTHER",
+          "kind": "REUSE_ALIAS",
+          "on": "2020-12-31"
+        },
+        {
+          "claim_id": "div-a",
+          "id": "credit-div-a",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "sale-a",
+          "id": "credit-sale-a",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "sale-b",
+          "id": "credit-sale-b",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "div-b",
+          "id": "credit-div-b",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "id": "delist-b",
+          "issue": "TEST_B",
+          "kind": "DELIST_UNKNOWN",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "div-a",
+          "id": "release-div-a",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "sale-a",
+          "id": "release-sale-a",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "sale-b",
+          "id": "release-sale-b",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "div-b",
+          "id": "release-div-b",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        }
+      ],
+      "aliases": {
+        "TEST_A": "TEST_OTHER",
+        "TEST_A_NEW": "TEST_A",
+        "TEST_B": "TEST_B"
+      },
+      "positions": {
+        "TEST_A": 60,
+        "TEST_B": 70,
+        "TEST_OTHER": 0
+      },
+      "snapshots": [
+        {
+          "as_of": "2020-12-31",
+          "availability_status": "UNKNOWN",
+          "available_micro": 0,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 23000000,
+          "sales_open_micro": 399880000,
+          "scenario": "FULL",
+          "unresolved_exits": ""
+        },
+        {
+          "as_of": "2021-01-04",
+          "availability_status": "UNKNOWN",
+          "available_micro": 0,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 422880000,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 0,
+          "sales_open_micro": 0,
+          "scenario": "FULL",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-05",
+          "availability_status": "OK",
+          "available_micro": 422880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 0,
+          "sales_open_micro": 0,
+          "scenario": "FULL",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-08",
+          "availability_status": "OK",
+          "available_micro": 422880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 0,
+          "sales_open_micro": 0,
+          "scenario": "FULL",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-11",
+          "availability_status": "OK",
+          "available_micro": 422880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 0,
+          "rights_open_micro": 0,
+          "sales_open_micro": 0,
+          "scenario": "FULL",
+          "unresolved_exits": "TEST_B"
+        }
+      ],
+      "statuses": [
+        {
+          "id": "div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "div-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "index-exit-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "split-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "rename-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "reuse-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-div-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "delist-b",
+          "reason": "DELIST_TERMS_UNKNOWN",
+          "status": "UNKNOWN"
+        },
+        {
+          "id": "release-div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-div-b",
+          "reason": "",
+          "status": "OK"
+        }
+      ]
+    },
+    "NO_PLAN": {
+      "actions": [
+        {
+          "id": "div-a",
+          "issue": "TEST_A",
+          "kind": "DIVIDEND",
+          "on": "2020-12-29",
+          "planned_on": "2021-01-04",
+          "rate_micro": 250000
+        },
+        {
+          "id": "div-b",
+          "issue": "TEST_B",
+          "kind": "DIVIDEND",
+          "on": "2020-12-29",
+          "planned_on": null,
+          "rate_micro": 100000
+        },
+        {
+          "fee_bp": 3,
+          "id": "sale-a",
+          "issue": "TEST_A",
+          "kind": "SALE",
+          "on": "2020-12-30",
+          "planned_on": "2021-01-04",
+          "price_micro": 10000000,
+          "shares": 20
+        },
+        {
+          "fee_bp": 3,
+          "id": "sale-b",
+          "issue": "TEST_B",
+          "kind": "SALE",
+          "on": "2020-12-30",
+          "planned_on": "2021-01-04",
+          "price_micro": 20000000,
+          "shares": 10
+        },
+        {
+          "id": "index-exit-a",
+          "issue": "TEST_A",
+          "kind": "INDEX_EXIT",
+          "on": "2020-12-31"
+        },
+        {
+          "denominator": 2,
+          "id": "split-a",
+          "issue": "TEST_A",
+          "kind": "SPLIT",
+          "numerator": 3,
+          "on": "2020-12-31"
+        },
+        {
+          "id": "rename-a",
+          "issue": "TEST_A",
+          "kind": "RENAME",
+          "new_alias": "TEST_A_NEW",
+          "old_alias": "TEST_A",
+          "on": "2020-12-31"
+        },
+        {
+          "alias": "TEST_A",
+          "id": "reuse-a",
+          "issue": "TEST_OTHER",
+          "kind": "REUSE_ALIAS",
+          "on": "2020-12-31"
+        },
+        {
+          "claim_id": "div-a",
+          "id": "credit-div-a",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "sale-a",
+          "id": "credit-sale-a",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "sale-b",
+          "id": "credit-sale-b",
+          "kind": "CREDIT",
+          "on": "2021-01-04"
+        },
+        {
+          "id": "delist-b",
+          "issue": "TEST_B",
+          "kind": "DELIST_UNKNOWN",
+          "on": "2021-01-04"
+        },
+        {
+          "claim_id": "div-a",
+          "id": "release-div-a",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "sale-a",
+          "id": "release-sale-a",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        },
+        {
+          "claim_id": "sale-b",
+          "id": "release-sale-b",
+          "kind": "RELEASE",
+          "on": "2021-01-05"
+        }
+      ],
+      "aliases": {
+        "TEST_A": "TEST_OTHER",
+        "TEST_A_NEW": "TEST_A",
+        "TEST_B": "TEST_B"
+      },
+      "positions": {
+        "TEST_A": 60,
+        "TEST_B": 70,
+        "TEST_OTHER": 0
+      },
+      "snapshots": [
+        {
+          "as_of": "2020-12-31",
+          "availability_status": "UNKNOWN",
+          "available_micro": 0,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": null
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 8000000,
+          "rights_open_micro": 23000000,
+          "sales_open_micro": 399880000,
+          "scenario": "NO_PLAN",
+          "unresolved_exits": ""
+        },
+        {
+          "as_of": "2021-01-04",
+          "availability_status": "UNKNOWN",
+          "available_micro": 0,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": null
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": null,
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 414880000,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 8000000,
+          "rights_open_micro": 8000000,
+          "sales_open_micro": 0,
+          "scenario": "NO_PLAN",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-05",
+          "availability_status": "UNKNOWN",
+          "available_micro": 414880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": null
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 8000000,
+          "rights_open_micro": 8000000,
+          "sales_open_micro": 0,
+          "scenario": "NO_PLAN",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-08",
+          "availability_status": "UNKNOWN",
+          "available_micro": 414880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": null
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 8000000,
+          "rights_open_micro": 8000000,
+          "sales_open_micro": 0,
+          "scenario": "NO_PLAN",
+          "unresolved_exits": "TEST_B"
+        },
+        {
+          "as_of": "2021-01-11",
+          "availability_status": "UNKNOWN",
+          "available_micro": 414880000,
+          "claims": {
+            "div-a": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 15000000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "DIVIDEND",
+              "planned_on": "2021-01-04"
+            },
+            "div-b": {
+              "accrued_on": "2020-12-29",
+              "amount_micro": 8000000,
+              "available_on": null,
+              "credited_on": null,
+              "issue": "TEST_B",
+              "kind": "DIVIDEND",
+              "planned_on": null
+            },
+            "sale-a": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_A",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            },
+            "sale-b": {
+              "accrued_on": "2020-12-30",
+              "amount_micro": 199940000,
+              "available_on": "2021-01-05",
+              "credited_on": "2021-01-04",
+              "issue": "TEST_B",
+              "kind": "SALE",
+              "planned_on": "2021-01-04"
+            }
+          },
+          "credited_blocked_micro": 0,
+          "open_past_plan_micro": 0,
+          "open_without_plan_micro": 8000000,
+          "rights_open_micro": 8000000,
+          "sales_open_micro": 0,
+          "scenario": "NO_PLAN",
+          "unresolved_exits": "TEST_B"
+        }
+      ],
+      "statuses": [
+        {
+          "id": "div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "div-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "index-exit-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "split-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "rename-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "reuse-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "credit-sale-b",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "delist-b",
+          "reason": "DELIST_TERMS_UNKNOWN",
+          "status": "UNKNOWN"
+        },
+        {
+          "id": "release-div-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-sale-a",
+          "reason": "",
+          "status": "OK"
+        },
+        {
+          "id": "release-sale-b",
+          "reason": "",
+          "status": "OK"
+        }
+      ]
+    }
+  },
+  "status": "SYNTHETIC_ONLY"
+}
