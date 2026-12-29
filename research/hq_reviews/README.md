@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R103](r103/HQ_REVIEW_R103.md) | Как глубина данных зависит от состава и как получить следующую заявку | [План](r103/PLAN.md), [данные](r103/README.md), [функции](r103/CONTRACT.md). Выполняется |
 | [R102](r102/HQ_REVIEW_R102.md) | Как подключить ранние ценовые ряды к программе | [Вывод](r102/acceptance/CHAPTER.md), [учебный счет](r102/results/sol_2/output/demo.html), [приемка](r102/acceptance/REVIEW.md) |
 | [R101](r101/HQ_REVIEW_R101.md) | Как перейти к непрерывному управлению портфелем на 25-50 лет широкого рынка США | [Вывод](r101/acceptance/CHAPTER.md), [покрытие](r101/acceptance/output/spans.csv), [приемка](r101/acceptance/README.md) |
 | [R100](r100/HQ_REVIEW_R100.md) | Как условная продажа в конце года меняет сравнение | [Вывод](r100/acceptance/CHAPTER.md), [демонстрация](r100/results/sol_4/output/demo.html), [приемка](r100/acceptance/README.md) |
