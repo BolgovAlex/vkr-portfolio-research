@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R101](r101/HQ_REVIEW_R101.md) | Как перейти к непрерывному управлению портфелем на 25-50 лет широкого рынка США | [План](r101/PLAN.md), [данные](r101/README.md), [задания](r101/HQ_REVIEW_R101.md). Выполняется |
 | [R100](r100/HQ_REVIEW_R100.md) | Как условная продажа в конце года меняет сравнение | [Вывод](r100/acceptance/CHAPTER.md), [демонстрация](r100/results/sol_4/output/demo.html), [приемка](r100/acceptance/README.md) |
 | [R99](r99/HQ_REVIEW_R99.md) | Как глубина покупки и продажи влияет на сравнение портфелей | [Вывод](r99/acceptance/CHAPTER.md), [демонстрация](r99/results/sol_2/output/demo.html), [приемка](r99/acceptance/README.md) |
 | [R98](r98/HQ_REVIEW_R98.md) | Когда дополнительный расход несовместим с сохраненными заявками | [Вывод](r98/acceptance/CHAPTER.md), [демонстрация](r98/results/sol_2/output/demo.html), [приемка](r98/acceptance/README.md) |
