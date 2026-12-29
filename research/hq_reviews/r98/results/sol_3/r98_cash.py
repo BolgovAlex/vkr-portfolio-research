@@ -172,12 +172,22 @@ def _one_rate(key, bp, days, packets, controls, traces, domain, supplemental):
         archive_slack = signal_cash - reserve
         require(ctrl["prior_micro"] == at["nav_loss_micro"],
                 f"{key} {stamp} {bp} PRIOR_COST_MISMATCH")
-        require(ctrl["slack_micro"] == archive_slack - ctrl["prior_micro"],
-                f"{key} {stamp} {bp} CONTROL_SLACK_FORMULA_MISMATCH")
-        slack = archive_slack - at["cash_loss_micro"] if prior_resolved and at["cash_loss_micro"] is not None else None
+        control_slack, control_status = ctrl["slack_micro"], ctrl["cash_status"]
+        if control_slack is None:
+            require(control_status == "UNKNOWN", f"{key} {stamp} {bp} CONTROL_SLACK_MISSING")
+        else:
+            require(control_slack == archive_slack - ctrl["prior_micro"],
+                    f"{key} {stamp} {bp} CONTROL_SLACK_FORMULA_MISMATCH")
+        if not prior_resolved or at["cash_loss_micro"] is None:
+            cash_status_reason = "PRIOR_SETTLEMENT_NOT_CONFIRMED_BEFORE_SIGNAL"
+        elif control_status == "UNKNOWN":
+            cash_status_reason = "CONTROL_CASH_UNKNOWN"
+        else:
+            cash_status_reason = ""
+        slack = None if cash_status_reason else archive_slack - at["cash_loss_micro"]
         correct = gate(slack)
-        if prior_resolved:
-            require(at["pending_loss_micro"] == 0 and slack == ctrl["slack_micro"] and correct == ctrl["cash_status"],
+        if slack is not None:
+            require(at["pending_loss_micro"] == 0 and slack == control_slack and correct == control_status,
                     f"{key} {stamp} {bp} CONTROL_CASH_CROSSCHECK_MISMATCH")
         extra = at["cleared_loss_micro"]
         rights = at["rights_micro"]
@@ -191,9 +201,9 @@ def _one_rate(key, bp, days, packets, controls, traces, domain, supplemental):
             **key, "month": p["month"], "bp": bp, "slack_micro": slack, "ignore_sales_micro": ignore,
             "spend_rights_micro": spend, "signal": stamp, "execution": p["execution"],
             "cash_status": correct, "ignore_sales_status": wrong_ignore, "spend_rights_status": wrong_rights,
-            "ignore_sales_false_pass": int(correct == "FAIL" and wrong_ignore == "PASS"),
-            "spend_rights_false_pass": int(correct == "FAIL" and wrong_rights == "PASS"),
-            "cash_status_reason": "" if prior_resolved else "PRIOR_SETTLEMENT_NOT_CONFIRMED_BEFORE_SIGNAL",
+            "ignore_sales_false_pass": None if slack is None else int(correct == "FAIL" and wrong_ignore == "PASS"),
+            "spend_rights_false_pass": None if slack is None else int(correct == "FAIL" and wrong_rights == "PASS"),
+            "cash_status_reason": cash_status_reason,
             "signal_cash_micro": signal_cash, "day_cash_micro": p["day_cash_micro"],
             "signal_minus_day_cash_micro": signal_cash - p["day_cash_micro"], "reserve_micro": reserve,
             "archived_slack_micro": archive_slack, "prior_buy_extra_micro": at["buy_extra_micro"],
@@ -236,18 +246,21 @@ def analyze_book(key, days, packets, controls, domain, year):
         before = [r for r in positive if r["scope"] == "BEFORE"]
         peak = max(positive, key=lambda a: a["pending_loss_micro"], default=cd[0])
         early = max(before, key=lambda a: a["pending_loss_micro"], default=None)
+        confirmed = sum(r["cash_decomposition_status"] == "OK" for r in cd)
+        before_complete = all(r["cash_decomposition_status"] == "OK" for r in cd if r["scope"] == "BEFORE")
         metrics.append({
-            **key, "bp": bp, "confirmed_rows": sum(a["cash_decomposition_status"] == "OK" for a in cd),
+            **key, "bp": bp, "confirmed_rows": confirmed,
             "premature_days": len(positive), "premature_days_before": len(before),
-            "max_premature_micro": peak["pending_loss_micro"],
-            "max_premature_first_date": peak["date"] if positive else None,
-            "max_before_micro": early["pending_loss_micro"] if early else 0,
-            "max_before_first_date": early["date"] if early else None,
+            "max_premature_micro": peak["pending_loss_micro"] if confirmed == len(cd) else None,
+            "max_premature_first_date": peak["date"] if positive and confirmed == len(cd) else None,
+            "max_before_micro": (early["pending_loss_micro"] if early else 0) if before_complete else None,
+            "max_before_first_date": early["date"] if early and before_complete else None,
             "cash_failures": sum(r["cash_status"] == "FAIL" for r in sg),
             "cash_unknown": sum(r["cash_status"] == "UNKNOWN" for r in sg),
-            **{f"{n}_false_pass_{scope.lower()}": sum(r[f"{n}_false_pass"] and r["scope"] == scope for r in sg)
+            **{f"{n}_false_pass_{scope.lower()}": sum(r[f"{n}_false_pass"] == 1 and r["scope"] == scope for r in sg)
                for n in ("ignore_sales", "spend_rights") for scope in ("BEFORE", "AT", "AFTER")},
-            "both_errors_false_pass": sum(r["ignore_sales_false_pass"] and r["spend_rights_false_pass"] for r in sg),
+            "both_errors_false_pass": sum(r["ignore_sales_false_pass"] == r["spend_rights_false_pass"] == 1
+                                          for r in sg),
             "first_obstacle_date": sg[0]["first_obstacle_date"], "first_obstacle_reasons": sg[0]["first_obstacle_reasons"],
             **extras,
         })
