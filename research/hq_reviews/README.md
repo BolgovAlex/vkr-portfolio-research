@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R92](r92/HQ_REVIEW_R92.md) | Как учесть изменение цены при выборе количества акций и расчете капитала | [План](r92/PLAN.md), [учебные данные](r92/README.md), [контракт](r92/CONTRACT.md). Выполняется |
+| [R92](r92/HQ_REVIEW_R92.md) | Что меняется при переходе от одной постоянной цены к разным котировкам | [Глава](r92/acceptance/CHAPTER.md), [переоценка](r92/acceptance/output/movement.svg), [приемка](r92/acceptance/README.md) |
 | [R91](r91/HQ_REVIEW_R91.md) | Как границы года влияют на сравнение стратегий | [Глава](r91/acceptance/CHAPTER.md), [автономный экран](r91/acceptance/output/portfolio.html), [приемка](r91/acceptance/README.md) |
 | [R90](r90/HQ_REVIEW_R90.md) | Выбор бумаг, общая доля акций и прирост капитала | [Раздел главы](r90/acceptance/CHAPTER.md), [рисунок](r90/acceptance/output/selection.svg), [приемка](r90/acceptance/review/RESULT.md) |
 | [R89](r89/HQ_REVIEW_R89.md) | Когда прогноз различает доходность двух акций | [Раздел главы](r89/acceptance/CHAPTER.md), [границы к 50%](r89/acceptance/output/comparison.csv), [приемка](r89/acceptance/review/RESULT.md) |

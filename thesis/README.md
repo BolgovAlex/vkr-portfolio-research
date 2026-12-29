@@ -8,6 +8,7 @@
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
+| Объяснить переоценку акций и учет прав до сделки | [Шесть учебных счетов R92](../research/hq_reviews/r92/acceptance/CHAPTER.md), [рисунок](../research/hq_reviews/r92/acceptance/output/movement.svg) |
 | Сравнить полный год и интервалы между пакетами | [Глава R91](../research/hq_reviews/r91/acceptance/CHAPTER.md), [три годовых старта на экране](../research/hq_reviews/r91/acceptance/output/portfolio.html) |
 | Объяснить последствия отбора дат по наличию данных | [Разложение прироста трех счетов и границы расчета R90](../research/hq_reviews/r90/acceptance/CHAPTER.md) |
 | Сравнить правильность выбора акций и точность вероятностей | [Пары акций, циклы предпочтений и ориентир 50% R89](../research/hq_reviews/r89/acceptance/CHAPTER.md) |
