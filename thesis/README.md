@@ -8,6 +8,7 @@
 | --- | --- |
 | Связать раздел с расчетом | [Карта доказательств и численных результатов](../research/mop_dynamic_policy/ARTIFACT_MAP.md) |
 | Разобрать потери портфелей | [Глава с рисунками](../research/hq_reviews/us_chapter/CHAPTER.md) |
+| Сравнить способы оценки пропущенной цены | [Опыт с маскированием и рисунок R86](../research/hq_reviews/r86/acceptance/CHAPTER.md) |
 | Отделить пробелы данных от остановок счета | [Состав портфеля, события и 20 цен в R85](../research/hq_reviews/r85/acceptance/CHAPTER.md) |
 | Показать влияние прав и комиссий | [Учебный пример со сквозным расчетом](../research/hq_reviews/r84/acceptance/CHAPTER.md) |
 | Описать границу сравнения | [Общая дата и пропуски в R83](../research/hq_reviews/r83/acceptance/CHAPTER.md) |

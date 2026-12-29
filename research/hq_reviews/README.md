@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R86](r86/HQ_REVIEW_R86.md) | Как восстановить пропуски цен и проверить косвенные оценки | [Первые результаты штаба](r86/README.md), [проекция](r86/shared/recovery.csv), [метод сравнения](r86/MASK.md). Работа ролей продолжается |
+| [R86](r86/HQ_REVIEW_R86.md) | Как восстановить пропуски цен и проверить косвенные оценки | [Раздел главы](r86/acceptance/CHAPTER.md), [20 случаев](r86/acceptance/output/priority.csv), [приемка](r86/acceptance/review/RESULT.md) |
 | [R85](r85/HQ_REVIEW_R85.md) | Какие пробелы могли затронуть портфель | [Раздел главы](r85/acceptance/CHAPTER.md), [20 ключей](r85/acceptance/output/overlap.csv), [приемка](r85/acceptance/review/RESULT.md) |
 | [R84](r84/HQ_REVIEW_R84.md) | Как связать аналитическое решение с последующим состоянием счета | [Раздел главы](r84/acceptance/CHAPTER.md), [шесть счетов](r84/acceptance/output/books.csv), [приемка](r84/acceptance/review/RESULT.md) |
 | [R83](r83/HQ_REVIEW_R83.md) | Как пропуск наблюдения влияет на сравнение трех портфелей | [Раздел главы](r83/acceptance/CHAPTER.md), [датированные входы](r83/acceptance/inputs/slices.csv), [общий горизонт](r83/acceptance/inputs/horizon.csv), [приемка](r83/acceptance/review/RESULT.md) |
