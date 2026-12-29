@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доступность входов на сигнале</title>
+<style>
+:root{color-scheme:light;--text:#172c40;--muted:#4e6171;--line:#d5e0e8;--bg:#edf3f6;--teal:#086956;
+      --yes:#15836a;--no:#a8becd;--unknown:#e2af55;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg)}h1,h2,h3,p{margin:0}
+.wrap{max-width:1080px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header{background:#14394b;color:#fff;border-bottom:4px solid #6cc3ac}
+.banner{padding-block:clamp(24px,5vw,47px)}.banner p{margin-top:8px;color:#d9edea;max-width:70ch}
+h1{font-size:clamp(30px,5vw,53px);line-height:1.04;letter-spacing:-.043em}
+h2{font-size:clamp(20px,3vw,26px);line-height:1.12;letter-spacing:-.025em}
+main{padding-block:18px 34px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,23px)}
+.panel+.panel{margin-top:14px}.controls{display:grid;grid-template-columns:1fr 1.4fr 1.35fr;gap:12px}
+label{display:grid;gap:3px;font-size:13px;font-weight:650;min-width:0}
+select{font:inherit;color:inherit;width:100%;border:1px solid #aebfc8;border-radius:8px;min-height:43px;background:#f6faf9;padding:7px 8px}
+select:focus-visible,button:focus-visible{outline:3px solid #087c68;outline-offset:3px}
+.note{color:var(--muted);font-size:13px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:12px 0}
+.stat{border-left:2px solid #abd4cb;padding-left:9px;min-width:0}
+.stat span{display:block;font-size:12px;color:var(--muted);font-weight:620}.stat strong{font-size:clamp(17px,2.4vw,24px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart{margin-top:14px;border:1px solid var(--line);border-radius:9px;padding:11px 9px 5px}
+.bars{display:flex;gap:2px;height:53px;align-items:stretch}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:2px;cursor:pointer}
+.bar.current{outline:2px solid #122e40;outline-offset:2px;z-index:1}
+.bar span{display:block}.yes{background:var(--yes)}.no{background:var(--no)}.unknown{background:var(--unknown)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:5px}
+.legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 0;color:var(--muted);font-size:12px}
+.legend li{display:flex;align-items:center;gap:5px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px}
+.twocol{display:grid;grid-template-columns:1.15fr 1fr;gap:13px}
+.card{min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px}
+.card h3{font-size:17px}.stats{margin:6px 0 0}.stats div{border-top:1px solid #e8eff0;padding:5px 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stats dt{color:var(--muted);font-size:13px}.stats dd{font-weight:650;margin:0;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+#outcome{font-weight:700;color:var(--teal);margin-top:4px}
+#reason{margin-block:4px 8px}.ending{margin-top:12px}
+@media(max-width:620px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label:last-child{grid-column:1/-1}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.bars{gap:1px}}
+</style>
+</head>
+<body>
+<header><div class="wrap banner">
+<h1>Доступность входов на сигнале</h1>
+<p>Архивная реконструкция США, 600 месячных решений. Диагностический порог - 16 серий</p>
+</div></header>
+<main class="wrap">
+<section class="panel" aria-label="Выбор окна и сигнала">
+<div class="controls">
+<label>Горизонт<select id="window"></select></label>
+<label>Уровень требований<select id="mode">
+<option value="ready_p">P - ценовая история</option>
+<option value="ready_h60">H60 - общий пул</option>
+<option value="ready_mask" selected>H60 + полная маска</option>
+</select></label>
+<label>Дата сигнала<select id="signal"></select></label>
+</div>
+</section>
+<section class="panel" aria-labelledby="horizon">
+<div class="head"><h2 id="horizon">Подтвержденный горизонт</h2><p class="note" id="start"></p></div>
+<div class="metrics" aria-live="polite">
+<div class="stat"><span>Прошли порог</span><strong id="ready"></strong></div>
+<div class="stat"><span>Месяцев подряд</span><strong id="streak"></strong></div>
+<div class="stat"><span>Полных лет</span><strong id="years"></strong></div>
+<div class="stat"><span>Месяцев UNKNOWN</span><strong id="unknown"></strong></div>
+</div>
+<div class="chart">
+<p class="note">Каждый столбец - год управления. Нажмите на год, чтобы выбрать его первый сигнал</p>
+<div class="bars" id="bars" aria-label="Доступность по годам управления"></div>
+<div class="axis"><span id="axis-start"></span><span id="axis-middle"></span><span id="axis-end"></span></div>
+</div>
+<ul class="legend" aria-label="Обозначения">
+<li><span class="dot yes"></span>Порог пройден</li>
+<li><span class="dot no"></span>Условие не прошло</li>
+<li><span class="dot unknown"></span>UNKNOWN</li>
+</ul>
+</section>
+<section class="panel" aria-labelledby="selected">
+<div class="head"><h2 id="selected">Сигнал на выбранную дату</h2><p class="note" id="management"></p></div>
+<div class="twocol">
+<article class="card"><h3>Достаточность входов</h3><div id="outcome" aria-live="polite"></div><p class="note" id="reason"></p>
+<dl class="stats" id="snapshot"></dl></article>
+<article class="card"><h3>Календарные границы</h3><dl class="stats" id="calendar"></dl></article>
+</div>
+<p class="note ending">Диагностика относится к архивным обозначениям. Торговый допуск STOP</p>
+</section>
+<noscript>Для выбора параметров включите JavaScript. Страница работает локально</noscript>
+</main>
+<script type="application/json" id="r103-data">{{DATA}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>
