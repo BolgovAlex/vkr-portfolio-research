@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+  <title>Заявка и оценка учебного счета</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #132d37;
+      --quiet: #435b64;
+      --canvas: #edf2f2;
+      --surface: #ffffff;
+      --line: #cddadb;
+      --accent: #00645b;
+      --accent-pale: #dcefe9;
+      --warn: #7c4808;
+      --warn-pale: #fff0cf;
+      --refuse: #8c3730;
+      --refuse-pale: #f9e6e2;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 15px; line-height: 1.45; }
+    .wrap { max-width: 1170px; margin: auto; padding: 0 30px; }
+    header { background: #122f39; color: white; border-bottom: 4px solid #45a595; }
+    header .wrap { padding-block: 34px 26px; }
+    h1 { font-size: clamp(29px, 4vw, 46px); line-height: 1.08; letter-spacing: -.04em; margin: 0 0 12px; }
+    header p { color: #dcebea; margin: 0; max-width: 62ch; }
+    main.wrap { padding-block: 22px 40px; }
+    .controls { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; }
+    label { font-weight: 650; }
+    select { min-width: 0; width: min(390px, 100%); background: #f0f5f5; color: var(--ink); font: inherit; padding: 9px 10px; border: 1px solid #93acae; border-radius: 6px; }
+    :focus-visible { outline: 3px solid #158879; outline-offset: 3px; }
+    .period { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 12px; }
+    .period p { margin: 0; }
+    .period span { margin-left: 9px; color: var(--quiet); font-size: 13px; }
+    .badge { padding: 5px 10px; border-radius: 6px; background: var(--accent-pale); color: var(--accent); font-weight: 700; align-self: flex-start; }
+    .badge.unknown { background: var(--warn-pale); color: var(--warn); }
+    .badge.refused { background: var(--refuse-pale); color: var(--refuse); }
+    .phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px; }
+    .after { border-top: 3px solid var(--accent); }
+    h2 { font-size: 21px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.025em; }
+    h3 { font-size: 14px; margin: 17px 0 5px; }
+    .hint { margin: 0 0 12px; color: var(--quiet); font-size: 14px; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; table-layout: fixed; }
+    th, td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: right; overflow-wrap: anywhere; }
+    thead { background: #edf4f3; font-size: 13px; }
+    th:first-child { width: 46%; text-align: left; }
+    tbody th { font-weight: 500; color: var(--quiet); }
+    dl { margin: 0; font-variant-numeric: tabular-nums; }
+    dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 3px 2px; }
+    dt { color: var(--quiet); }
+    dd { margin: 0; font-weight: 650; text-align: right; }
+    .bridge { margin-top: 14px; }
+    .bridge-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .bridge-title span { font-size: 13px; color: var(--quiet); }
+    .bridge dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .bridge dl div { display: block; padding: 8px; background: #f2f7f6; border-radius: 6px; }
+    .bridge dl dd { text-align: left; margin-top: 2px; }
+    .equations { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 9px; display: grid; grid-template-columns: max-content 1fr; gap: 3px 13px; font-size: 14px; }
+    .equations strong { font-variant-numeric: tabular-nums; }
+    footer { color: var(--quiet); margin-top: 14px; font-size: 13px; }
+    @media (max-width: 710px) {
+      .wrap { padding-inline: 14px; }
+      header .wrap { padding-block: 26px 20px; }
+      .controls { flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px; }
+      .period { align-items: flex-start; }
+      .period span { display: block; margin: 3px 0 0; }
+      .phases { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .card { padding-inline: 12px; }
+      .bridge dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .equations { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 390px) { th, td { font-size: 13px; } .period { flex-wrap: wrap; } }
+
+    .controls {flex-wrap:wrap}
+    #post {font:inherit; border:0; border-radius:8px; padding:10px 16px; background:#13675c; color:white; cursor:pointer}
+    .planning .after, .planning .bridge, .planning .badge, .planning footer {display:none}
+    .planning .phases {grid-template-columns: minmax(0, 620px)}
+    .planning .period span {display:none}
+    </style>
+</head>
+<body class="planning">
+  <header>
+    <div class="wrap">
+      <h1>Заявка и оценка счета</h1>
+      <p>Учебный пример США с двумя бумагами. Входы вымышлены. Цели, заявки, сделки и счет рассчитаны совместно</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="controls">
+      <label for="scenario">Сценарий</label>
+      <select id="scenario"><option value="m">M / Март, продажа и покупка</option><option value="h">H / Март, тот же счет</option><option value="b">B / Март, тот же счет</option><option value="no_buy">M / Покупка за пределом</option><option value="unknown_execution">M / Нет цены исполнения</option><option value="unknown_close">M / Нет цены закрытия</option><option value="now">H / Деньги получены</option><option value="wait">H / Деньги задержаны</option></select>
+      <button type="button" aria-expanded="false" id="post">Показать исполнение и счет</button>
+    </div>
+    <section class="case" id="m">
+      <div class="period">
+        <p>Граница сигнала <strong>1997-02</strong><br>
+           Месяц учета <strong>1997-03</strong> <span>Строка учебной ленты</span></p>
+        <p class="badge ok">Оценка известна</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,34</td><td>20,58</td></tr><tr><th scope="row">Акции до решения</th><td>1000</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>727</td><td>487</td></tr><tr><th scope="row">Подано, шт</th><td>-273</td><td>+487</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,33</td><td>20,60</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>90000,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>0,000000</dd></div><div><dt>Расходуемая касса</dt><dd>90000,000000</dd></div><div><dt>Требования к расчету</dt><dd>0,000000</dd></div><div><dt>Лимитный резерв</dt><dd>10035,209660</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Отметки закрытия и движение денег сверены</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,33</td><td>20,60</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+9,67</td><td>+9,72</td></tr><tr><th scope="row">Исход заявки</th><td>Исполнено</td><td>Исполнено</td></tr><tr><th scope="row">Исполнено, шт</th><td>-273</td><td>+487</td></tr><tr><th scope="row">Акции на закрытии</th><td>727</td><td>487</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>10,51</td><td>20,87</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>10035,209660</dd></div><div><dt>Неиспользованный резерв</dt><dd>0,000000</dd></div><div><dt>Выручка к расчету</dt><dd>2819,243973</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>Свободная касса</dt><dd>79964,790340</dd></div><div><dt>Все требования к расчету</dt><dd>2819,243973</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство проверено</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>100340,000000</dd></div><div><dt>Переоценка конечных акций</dt><dd>+264,820000</dd></div><div><dt>Эффект цены исполнения</dt><dd>-12,470000</dd></div><div><dt>Комиссия</dt><dd>-3,855687</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>NAV на закрытии</dt><dd>100588,494313</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>100340,000000 + (248,494313) = 100588,494313 USD</strong>
+          <span>Касса + требования + акции</span><strong>79964,790340 + 2819,243973 + 17804,460000 = 100588,494313 USD</strong>
+        </div>
+      </article>
+    </section><section class="case" id="h" hidden>
+      <div class="period">
+        <p>Граница сигнала <strong>1997-02</strong><br>
+           Месяц учета <strong>1997-03</strong> <span>Строка учебной ленты</span></p>
+        <p class="badge ok">Оценка известна</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,34</td><td>20,58</td></tr><tr><th scope="row">Акции до решения</th><td>1000</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>970</td><td>487</td></tr><tr><th scope="row">Подано, шт</th><td>-30</td><td>+487</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,33</td><td>20,60</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>90000,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>0,000000</dd></div><div><dt>Расходуемая касса</dt><dd>90000,000000</dd></div><div><dt>Требования к расчету</dt><dd>0,000000</dd></div><div><dt>Лимитный резерв</dt><dd>10035,209660</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Отметки закрытия и движение денег сверены</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,33</td><td>20,60</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+9,67</td><td>+9,72</td></tr><tr><th scope="row">Исход заявки</th><td>Исполнено</td><td>Исполнено</td></tr><tr><th scope="row">Исполнено, шт</th><td>-30</td><td>+487</td></tr><tr><th scope="row">Акции на закрытии</th><td>970</td><td>487</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>10,51</td><td>20,87</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>10035,209660</dd></div><div><dt>Неиспользованный резерв</dt><dd>0,000000</dd></div><div><dt>Выручка к расчету</dt><dd>309,807030</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>Свободная касса</dt><dd>79964,790340</dd></div><div><dt>Все требования к расчету</dt><dd>309,807030</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство проверено</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>100340,000000</dd></div><div><dt>Переоценка конечных акций</dt><dd>+306,130000</dd></div><div><dt>Эффект цены исполнения</dt><dd>-10,040000</dd></div><div><dt>Комиссия</dt><dd>-3,102630</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>NAV на закрытии</dt><dd>100632,987370</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>100340,000000 + (292,987370) = 100632,987370 USD</strong>
+          <span>Касса + требования + акции</span><strong>79964,790340 + 309,807030 + 20358,390000 = 100632,987370 USD</strong>
+        </div>
+      </article>
+    </section><section class="case" id="b" hidden>
+      <div class="period">
+        <p>Граница сигнала <strong>1997-02</strong><br>
+           Месяц учета <strong>1997-03</strong> <span>Строка учебной ленты</span></p>
+        <p class="badge ok">Оценка известна</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,34</td><td>20,58</td></tr><tr><th scope="row">Акции до решения</th><td>1000</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>970</td><td>0</td></tr><tr><th scope="row">Подано, шт</th><td>-30</td><td>0</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,33</td><td>-</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>90000,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>0,000000</dd></div><div><dt>Расходуемая касса</dt><dd>90000,000000</dd></div><div><dt>Требования к расчету</dt><dd>0,000000</dd></div><div><dt>Лимитный резерв</dt><dd>0,000000</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Отметки закрытия и движение денег сверены</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,33</td><td>20,60</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+9,67</td><td>-</td></tr><tr><th scope="row">Исход заявки</th><td>Исполнено</td><td>Нет заявки</td></tr><tr><th scope="row">Исполнено, шт</th><td>-30</td><td>0</td></tr><tr><th scope="row">Акции на закрытии</th><td>970</td><td>0</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>10,51</td><td>20,87</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>0,000000</dd></div><div><dt>Неиспользованный резерв</dt><dd>0,000000</dd></div><div><dt>Выручка к расчету</dt><dd>309,807030</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>Свободная касса</dt><dd>90000,000000</dd></div><div><dt>Все требования к расчету</dt><dd>309,807030</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство проверено</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>100340,000000</dd></div><div><dt>Переоценка конечных акций</dt><dd>+164,900000</dd></div><div><dt>Эффект цены исполнения</dt><dd>-0,300000</dd></div><div><dt>Комиссия</dt><dd>-0,092970</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>NAV на закрытии</dt><dd>100504,507030</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>100340,000000 + (164,507030) = 100504,507030 USD</strong>
+          <span>Касса + требования + акции</span><strong>90000,000000 + 309,807030 + 10194,700000 = 100504,507030 USD</strong>
+        </div>
+      </article>
+    </section><section class="case" id="no_buy" hidden>
+      <div class="period">
+        <p>Граница сигнала <strong>1997-02</strong><br>
+           Месяц учета <strong>1997-03</strong> <span>Контрольное изменение учебного входа</span></p>
+        <p class="badge refused">Отказ по лимиту</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,34</td><td>20,58</td></tr><tr><th scope="row">Акции до решения</th><td>1000</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>727</td><td>487</td></tr><tr><th scope="row">Подано, шт</th><td>-273</td><td>+487</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,33</td><td>20,60</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>90000,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>0,000000</dd></div><div><dt>Расходуемая касса</dt><dd>90000,000000</dd></div><div><dt>Требования к расчету</dt><dd>0,000000</dd></div><div><dt>Лимитный резерв</dt><dd>10035,209660</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Отметки закрытия и движение денег сверены</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,33</td><td>20,61</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+9,67</td><td>+14,58</td></tr><tr><th scope="row">Исход заявки</th><td>Исполнено</td><td>Отказ по лимиту</td></tr><tr><th scope="row">Исполнено, шт</th><td>-273</td><td>0</td></tr><tr><th scope="row">Акции на закрытии</th><td>727</td><td>0</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>10,51</td><td>20,87</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>0,000000</dd></div><div><dt>Неиспользованный резерв</dt><dd>10035,209660</dd></div><div><dt>Выручка к расчету</dt><dd>2819,243973</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>Свободная касса</dt><dd>90000,000000</dd></div><div><dt>Все требования к расчету</dt><dd>2819,243973</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство проверено</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>100340,000000</dd></div><div><dt>Переоценка конечных акций</dt><dd>+123,590000</dd></div><div><dt>Эффект цены исполнения</dt><dd>-2,730000</dd></div><div><dt>Комиссия</dt><dd>-0,846027</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>NAV на закрытии</dt><dd>100460,013973</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>100340,000000 + (120,013973) = 100460,013973 USD</strong>
+          <span>Касса + требования + акции</span><strong>90000,000000 + 2819,243973 + 7640,770000 = 100460,013973 USD</strong>
+        </div>
+      </article>
+    </section><section class="case" id="unknown_execution" hidden>
+      <div class="period">
+        <p>Граница сигнала <strong>1997-02</strong><br>
+           Месяц учета <strong>1997-03</strong> <span>Контрольное изменение учебного входа</span></p>
+        <p class="badge unknown">UNKNOWN</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,34</td><td>20,58</td></tr><tr><th scope="row">Акции до решения</th><td>1000</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>727</td><td>487</td></tr><tr><th scope="row">Подано, шт</th><td>-273</td><td>+487</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,33</td><td>20,60</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>90000,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>0,000000</dd></div><div><dt>Расходуемая касса</dt><dd>90000,000000</dd></div><div><dt>Требования к расчету</dt><dd>0,000000</dd></div><div><dt>Лимитный резерв</dt><dd>10035,209660</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Цена поданной заявки отсутствует. Пакет известен, учет закрытия остановлен</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,33</td><td>UNKNOWN</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+9,67</td><td>UNKNOWN</td></tr><tr><th scope="row">Исход заявки</th><td>UNKNOWN</td><td>UNKNOWN</td></tr><tr><th scope="row">Исполнено, шт</th><td>UNKNOWN</td><td>UNKNOWN</td></tr><tr><th scope="row">Акции на закрытии</th><td>UNKNOWN</td><td>UNKNOWN</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>10,51</td><td>20,87</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>UNKNOWN</dd></div><div><dt>Неиспользованный резерв</dt><dd>UNKNOWN</dd></div><div><dt>Выручка к расчету</dt><dd>UNKNOWN</dd></div><div><dt>Новые права</dt><dd>UNKNOWN</dd></div><div><dt>Свободная касса</dt><dd>UNKNOWN</dd></div><div><dt>Все требования к расчету</dt><dd>UNKNOWN</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство пока непроверяемо</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>100340,000000</dd></div><div><dt>Переоценка конечных акций</dt><dd>UNKNOWN</dd></div><div><dt>Эффект цены исполнения</dt><dd>UNKNOWN</dd></div><div><dt>Комиссия</dt><dd>UNKNOWN</dd></div><div><dt>Новые права</dt><dd>UNKNOWN</dd></div><div><dt>NAV на закрытии</dt><dd>UNKNOWN</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>Общий эффект UNKNOWN</strong>
+          <span>Касса + требования + акции</span><strong>Конечная оценка UNKNOWN</strong>
+        </div>
+      </article>
+    </section><section class="case" id="unknown_close" hidden>
+      <div class="period">
+        <p>Граница сигнала <strong>1997-02</strong><br>
+           Месяц учета <strong>1997-03</strong> <span>Контрольное изменение учебного входа</span></p>
+        <p class="badge unknown">UNKNOWN</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,34</td><td>20,58</td></tr><tr><th scope="row">Акции до решения</th><td>1000</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>727</td><td>487</td></tr><tr><th scope="row">Подано, шт</th><td>-273</td><td>+487</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,33</td><td>20,60</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>90000,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>0,000000</dd></div><div><dt>Расходуемая касса</dt><dd>90000,000000</dd></div><div><dt>Требования к расчету</dt><dd>0,000000</dd></div><div><dt>Лимитный резерв</dt><dd>10035,209660</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Исполнение отражено. Для удерживаемой бумаги отсутствует отметка закрытия</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,33</td><td>20,60</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+9,67</td><td>+9,72</td></tr><tr><th scope="row">Исход заявки</th><td>Исполнено</td><td>Исполнено</td></tr><tr><th scope="row">Исполнено, шт</th><td>-273</td><td>+487</td></tr><tr><th scope="row">Акции на закрытии</th><td>727</td><td>487</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>UNKNOWN</td><td>20,87</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>10035,209660</dd></div><div><dt>Неиспользованный резерв</dt><dd>0,000000</dd></div><div><dt>Выручка к расчету</dt><dd>2819,243973</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>Свободная касса</dt><dd>79964,790340</dd></div><div><dt>Все требования к расчету</dt><dd>2819,243973</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство пока непроверяемо</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>100340,000000</dd></div><div><dt>Переоценка конечных акций</dt><dd>UNKNOWN</dd></div><div><dt>Эффект цены исполнения</dt><dd>-12,470000</dd></div><div><dt>Комиссия</dt><dd>-3,855687</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>NAV на закрытии</dt><dd>UNKNOWN</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>Общий эффект UNKNOWN</strong>
+          <span>Касса + требования + акции</span><strong>Конечная оценка UNKNOWN</strong>
+        </div>
+      </article>
+    </section><section class="case" id="now" hidden>
+      <div class="period">
+        <p>Граница сигнала <strong>1996-12</strong><br>
+           Месяц учета <strong>1997-01</strong> <span>Контрольное изменение учебного входа</span></p>
+        <p class="badge ok">Оценка известна</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,00</td><td>20,00</td></tr><tr><th scope="row">Акции до решения</th><td>0</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>4</td><td>0</td></tr><tr><th scope="row">Подано, шт</th><td>+4</td><td>0</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,01</td><td>-</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>20,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>422,880000</dd></div><div><dt>Расходуемая касса</dt><dd>442,880000</dd></div><div><dt>Требования к расчету</dt><dd>0,000000</dd></div><div><dt>Лимитный резерв</dt><dd>40,052012</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Отметки закрытия и движение денег сверены</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,00</td><td>20,00</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+0,00</td><td>-</td></tr><tr><th scope="row">Исход заявки</th><td>Исполнено</td><td>Нет заявки</td></tr><tr><th scope="row">Исполнено, шт</th><td>+4</td><td>0</td></tr><tr><th scope="row">Акции на закрытии</th><td>4</td><td>0</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>10,17</td><td>20,29</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>40,012000</dd></div><div><dt>Неиспользованный резерв</dt><dd>0,040012</dd></div><div><dt>Выручка к расчету</dt><dd>0,000000</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>Свободная касса</dt><dd>402,868000</dd></div><div><dt>Все требования к расчету</dt><dd>0,000000</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство проверено</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>442,880000</dd></div><div><dt>Переоценка конечных акций</dt><dd>+0,680000</dd></div><div><dt>Эффект цены исполнения</dt><dd>0,000000</dd></div><div><dt>Комиссия</dt><dd>-0,012000</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>NAV на закрытии</dt><dd>443,548000</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>442,880000 + (0,668000) = 443,548000 USD</strong>
+          <span>Касса + требования + акции</span><strong>402,868000 + 0,000000 + 40,680000 = 443,548000 USD</strong>
+        </div>
+      </article>
+    </section><section class="case" id="wait" hidden>
+      <div class="period">
+        <p>Граница сигнала <strong>1996-12</strong><br>
+           Месяц учета <strong>1997-01</strong> <span>Контрольное изменение учебного входа</span></p>
+        <p class="badge ok">Оценка известна</p>
+      </div>
+      <div class="phases">
+        <article class="card">
+          <h2>Пакет на сигнале</h2>
+          <table aria-label="Поданный пакет"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Сигнальная отметка, USD</th><td>10,00</td><td>20,00</td></tr><tr><th scope="row">Акции до решения</th><td>0</td><td>0</td></tr><tr><th scope="row">Цель, шт</th><td>4</td><td>0</td></tr><tr><th scope="row">Подано, шт</th><td>+1</td><td>0</td></tr><tr><th scope="row">Лимит заявки, USD</th><td>10,01</td><td>-</td></tr></tbody></table>
+          <h3>Деньги на сигнале, USD</h3>
+          <dl><div><dt>Касса до подтверждения</dt><dd>20,000000</dd></div><div><dt>Подтверждено к сигналу</dt><dd>0,000000</dd></div><div><dt>Расходуемая касса</dt><dd>20,000000</dd></div><div><dt>Требования к расчету</dt><dd>422,880000</dd></div><div><dt>Лимитный резерв</dt><dd>10,013003</dd></div></dl>
+        </article>
+        <article class="card after">
+          <h2>Исполнение и закрытие</h2>
+          <p class="hint">Отметки закрытия и движение денег сверены</p>
+          <table aria-label="Исполнение и закрытие"><thead><tr><th scope="col">Показатель</th><th scope="col">TEST_A</th><th scope="col">TEST_B</th></tr></thead><tbody><tr><th scope="row">Следующая цена, USD</th><td>10,00</td><td>20,00</td></tr><tr><th scope="row">Сдвиг цены, б.п.</th><td>+0,00</td><td>-</td></tr><tr><th scope="row">Исход заявки</th><td>Исполнено</td><td>Нет заявки</td></tr><tr><th scope="row">Исполнено, шт</th><td>+1</td><td>0</td></tr><tr><th scope="row">Акции на закрытии</th><td>1</td><td>0</td></tr><tr><th scope="row">Отметка закрытия, USD</th><td>10,17</td><td>20,29</td></tr></tbody></table>
+          <h3>Деньги после исполнения, USD</h3>
+          <dl><div><dt>Оплачено за покупки</dt><dd>10,003000</dd></div><div><dt>Неиспользованный резерв</dt><dd>0,010003</dd></div><div><dt>Выручка к расчету</dt><dd>0,000000</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>Свободная касса</dt><dd>9,997000</dd></div><div><dt>Все требования к расчету</dt><dd>422,880000</dd></div></dl>
+        </article>
+      </div>
+      <article class="card bridge">
+        <div class="bridge-title"><h2>Разложение стоимости, USD</h2><span>Равенство проверено</span></div>
+        <dl><div><dt>NAV до решения</dt><dd>442,880000</dd></div><div><dt>Переоценка конечных акций</dt><dd>+0,170000</dd></div><div><dt>Эффект цены исполнения</dt><dd>0,000000</dd></div><div><dt>Комиссия</dt><dd>-0,003000</dd></div><div><dt>Новые права</dt><dd>0,000000</dd></div><div><dt>NAV на закрытии</dt><dd>443,047000</dd></div></dl>
+        <div class="equations">
+          <span>NAV до + изменение</span><strong>442,880000 + (0,167000) = 443,047000 USD</strong>
+          <span>Касса + требования + акции</span><strong>9,997000 + 422,880000 + 10,170000 = 443,047000 USD</strong>
+        </div>
+      </article>
+    </section>
+    <footer>Положительный сдвиг цены означает ухудшение относительно сигнальной отметки. В NAV учитывается сдвиг исполненных заявок</footer>
+  </main>
+  <script>
+    const selector = document.querySelector("#scenario");
+    const cases = document.querySelectorAll(".case");
+
+    const toggle = document.querySelector("#post");
+    function stage(planning) {
+      document.body.classList.toggle("planning",planning);
+      toggle.textContent = planning ? "Показать исполнение и счет" : "Оставить только заявку";
+      toggle.setAttribute("aria-expanded",String(!planning));
+    }
+    toggle.addEventListener("click",()=>stage(!document.body.classList.contains("planning")));
+    function selectCase() {
+      stage(true);
+      for (const section of cases) section.hidden = section.id !== selector.value;
+    }
+    selector.addEventListener("change", selectCase);
+    selectCase();
+  </script>
+</body>
+</html>

@@ -358,6 +358,10 @@ def main():
         ],
     )
     emit(out / "archive.csv", archive())
+    view_spec = importlib.util.spec_from_file_location("view", HERE / "view.py")
+    view = importlib.util.module_from_spec(view_spec)
+    view_spec.loader.exec_module(view)
+    (out / "demo.html").write_text(view.render(d), encoding="utf-8")
 
 
 if __name__ == "__main__":

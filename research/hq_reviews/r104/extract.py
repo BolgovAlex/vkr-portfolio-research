@@ -107,7 +107,7 @@ def observe(file, windows):
     for name, start, end in old.lib.excluded():
         excluded[name].append((start, end))
     target = {(s, d) for s, dates, _ in windows for d in dates}
-    # Числовые ключи даты и имени для точного фильтра до обращения к ценам
+    # В выдачу сканера включаем только разрешенные пары даты и имени
     names = sorted({n for n, _ in target})
     index = {n: i for i, n in enumerate(names)}
     codes = pa.array(names, type=pa.large_string())
@@ -121,10 +121,12 @@ def observe(file, windows):
     )
     source = ds.dataset(str(file), format="parquet")
     field = ds.field("date")
+    day = field.cast(pa.date32()).cast(pa.int32()).cast(pa.int64())
+    ident = pc.index_in(ds.field("ticker").cast(pa.large_string()), value_set=codes)
     filt = (
         (field >= datetime.fromisoformat(FIRST))
         & (field <= datetime(2021, 12, 31))
-        & ds.field("ticker").isin(codes)
+        & (day * width + ident).isin(wanted)
     )
     vals = {}
     for block in source.to_batches(
@@ -135,10 +137,7 @@ def observe(file, windows):
     ):
         if not len(block):
             continue
-        date = block.column("date").to_numpy().astype("datetime64[D]").astype("int64")
-        ids = pc.index_in(block.column("ticker"), value_set=codes).to_numpy()
-        batch = block.filter(pc.is_in(pa.array(date * width + ids), value_set=wanted))
-        for r in batch.to_pylist():
+        for r in block.to_pylist():
             n = r["ticker"]
             d = r["date"].date().isoformat()
             need((n, d) in target and (n, d) not in vals, "ключ цены")

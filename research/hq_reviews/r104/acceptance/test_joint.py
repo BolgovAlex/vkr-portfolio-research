@@ -156,6 +156,53 @@ class JointTest(unittest.TestCase):
                 info,
             )
 
+    def test_incomplete_preparation(self):
+        with (
+            patch.object(
+                d.execution,
+                "prepare",
+                return_value={"submitted": (0, 0), "reserve": 0, "limits": (0, 0)},
+            ),
+            self.assertRaisesRegex(ValueError, "STOP package/priority"),
+        ):
+            d.plan(self.state, self.signal, "H", "MOVING")
+
+    def test_buying_b_before_a(self):
+        state = dict(self.state, cash=20_050_000, claims={"1996-12/B": 1_000_000_000})
+        signal = dict(self.signal, h="UU")
+        self.assertEqual(
+            d.plan(state, signal, "H", "DELAY")["package"]["submitted"], (2, 0)
+        )
+        invalid = {"submitted": (0, 1), "limits": (0, 2002), "reserve": 20_026_006}
+        with (
+            patch.object(d.execution, "prepare", return_value=invalid),
+            self.assertRaisesRegex(ValueError, "STOP package/priority"),
+        ):
+            d.plan(state, signal, "H", "DELAY")
+
+    def test_outcome_file(self):
+        header = "month,price_a,price_b,unit_a,unit_b,close_a,close_b\n"
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "outcome.csv"
+            args = (
+                "--at-signal",
+                "--positions",
+                "1000",
+                "0",
+                "--cash-usd",
+                "90000",
+                "--outcome",
+                str(path),
+            )
+            path.write_text(header + "1997-03,1033,2061,0,0,1051,2087\n")
+            self.assertIn("вне лимита", cli(*args))
+            path.write_text(header + "1997-03,1033,,0,0,1051,2087\n")
+            with self.assertRaisesRegex(ValueError, "UNKNOWN"):
+                cli(*args)
+            path.write_text(header + "1997-03,1033,2061,0,0,1051\n")
+            with self.assertRaisesRegex(ValueError, "STOP"):
+                cli(*args)
+
     def test_calendar_and_scope(self):
         rows = joint.archive()
         self.assertEqual(

@@ -62,9 +62,42 @@ def plan(state, signal, model, mode):
     hold = state["as_of"] + "/B" if mode == "DELAY" else None
     confirmed = tuple(k for k in state["claims"] if k != hold)
     rule = markowitz if model == "M" else kelly
-    return account.plan(
+    ticket = account.plan(
         state, signal, model, confirmed, rule.target, rights.release, execution.prepare
     )
+    remaining = ticket["opening"]
+    for wanted, old, mark, sent in zip(
+        ticket["target"],
+        ticket["old"],
+        ticket["marks"],
+        ticket["package"]["submitted"],
+        strict=True,
+    ):
+        if wanted > old:
+            cost = (mark + mark // 1000) * 10003
+            if sent != min(wanted - old, remaining // cost):
+                raise ValueError("STOP package/priority")
+            remaining -= cost * sent
+    return ticket
+
+
+def outcome(path):
+    fields = ("price_a", "price_b", "unit_a", "unit_b", "close_a", "close_b")
+    with path.open(newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        if reader.fieldnames != ["month", *fields]:
+            raise ValueError("STOP outcome/header")
+        row = next(reader, None)
+        if (
+            row is None
+            or next(reader, None) is not None
+            or None in row
+            or None in row.values()
+        ):
+            raise ValueError("STOP outcome/row")
+    for k in fields:
+        row[k] = int(row[k]) if row[k] else None
+    return row
 
 
 def post(ticket, later):
@@ -146,11 +179,12 @@ def main():
     parser.add_argument("--state", type=Path)
     parser.add_argument("--save", type=Path)
     parser.add_argument("--plan-only", action="store_true")
+    parser.add_argument("--outcome", type=Path)
     args = parser.parse_args()
     if args.state and (args.at_signal or args.cash_usd is not None or args.positions):
         parser.error("Снимок уже содержит кассу и позиции")
-    if args.save and args.plan_only:
-        parser.error("Сохранить новый счет можно только после учета")
+    if args.plan_only and (args.save or args.outcome):
+        parser.error("Режим подачи не принимает исход и не сохраняет новый счет")
     state = (
         account.load_state(args.state.read_text(encoding="utf-8"))
         if args.state
@@ -182,9 +216,12 @@ def main():
             describe(ticket, signal)
             if args.plan_only:
                 return
-        if later_rows is None:
-            later_rows = rows(args.mode, "later")
-        later = next((r for r in later_rows if r["month"] >= month), None)
+        if month == args.month and args.outcome:
+            later = outcome(args.outcome)
+        else:
+            if later_rows is None:
+                later_rows = rows(args.mode, "later")
+            later = next((r for r in later_rows if r["month"] >= month), None)
         if later is None:
             raise ValueError(f"UNKNOWN {month} later")
         state, detail = post(ticket, later)
