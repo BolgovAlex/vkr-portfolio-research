@@ -69,3 +69,45 @@ class Integration(unittest.TestCase):
         self.assertIsNone(joint.src.common(z, [z] * 60))
         self.assertEqual(z, joint.src.common(z, [z] * 60 + [set()]))
         self.assertEqual(set(), joint.src.common(z, [z] * 59 + [{("a", "second")}, z]))
+
+    def test_selected_month(self):
+        state = demo.start(90_000_000_000, (1000, 0))
+        single = list(demo.simulate("M", state, "1997-03", "1997-03"))
+        self.assertEqual(len(single), 1)
+        self.assertEqual(single[0][0], state)
+        self.assertEqual(single[0][3]["target"], (750, 500))
+        multi = list(demo.simulate("M", state, "1997-04", "1997-03"))
+        self.assertEqual(multi[1][0], single[0][-1])
+
+    def test_command(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+
+        output = StringIO()
+        with (
+            patch(
+                "sys.argv",
+                [
+                    "demo",
+                    "--model",
+                    "M",
+                    "--month",
+                    "1997-03",
+                    "--at-signal",
+                    "--cash-usd",
+                    "90000",
+                    "--positions",
+                    "1000",
+                    "0",
+                ],
+            ),
+            redirect_stdout(output),
+        ):
+            demo.main()
+        for text in (
+            "было 1000 цель 750",
+            "До решения, USD 100000,000000",
+            "+0,10% (10 б.п.)",
+        ):
+            self.assertIn(text, output.getvalue())

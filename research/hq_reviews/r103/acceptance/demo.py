@@ -52,11 +52,13 @@ def move(state, signal, later, model):
     )
 
 
-def simulate(model, initial=None, through="2021-12"):
+def simulate(model, initial=None, through="2021-12", first="1997-01"):
     state = initial if initial is not None else start()
     for before, after in zip(
         tape("test_signal.csv"), tape("test_later.csv"), strict=True
     ):
+        if before["month"] < first:
+            continue
         if before["month"] > through:
             break
         new, step = move(state, before, after, model)
@@ -75,7 +77,7 @@ def main():
         default="1997-01",
         help="Месяц с января 1997 по декабрь 2021 в виде ГГГГ-ММ",
     )
-    parser.add_argument("--model", choices="HBM", default="H")
+    parser.add_argument("--model", choices=("H", "B", "M"), default="H")
     parser.add_argument(
         "--cash-usd",
         type=int,
@@ -90,6 +92,11 @@ def main():
         metavar=("A", "B"),
         help="Дополнительные стартовые позиции",
     )
+    parser.add_argument(
+        "--at-signal",
+        action="store_true",
+        help="Взять введенную кассу и позиции непосредственно перед решением выбранного месяца",
+    )
     opts = parser.parse_args()
     if opts.month not in {r["month"] for r in tape("test_signal.csv")}:
         parser.error("нет такого учебного месяца")
@@ -98,11 +105,18 @@ def main():
     ):
         parser.error("нужны неотрицательные остатки и положительный капитал")
     initial = start(opts.cash_usd * 1_000_000, tuple(opts.positions))
-    old, signal, after, step, state = list(simulate(opts.model, initial, opts.month))[
-        -1
-    ]
+    old, signal, after, step, state = list(
+        simulate(
+            opts.model, initial, opts.month, opts.month if opts.at_signal else "1997-01"
+        )
+    )[-1]
     codes = signal["b" if opts.model == "B" else "h"]
     print("Учебный счет", opts.model, opts.month, "| Цены и прогнозы вымышлены")
+    print(
+        "Переданные остатки на выбранный сигнал"
+        if opts.at_signal
+        else "Перенос счета с января 1997"
+    )
     print("До решения, USD", usd(step["nav_before"]), "доступно", usd(step["opening"]))
     for i, symbol in enumerate("AB"):
         code = codes[i]
@@ -130,12 +144,27 @@ def main():
         )
         if submitted:
             print(
-                "Лимит в центах",
+                "Отметка в центах",
+                MARK[i],
+                "лимит",
                 limit,
                 "цена",
                 after[f"price_{symbol.lower()}"],
                 "вне лимита" if not trade else "в пределах лимита",
             )
+            if trade:
+                price = after[f"price_{symbol.lower()}"]
+                bp = (1 if trade > 0 else -1) * (price - MARK[i]) * 10000 // MARK[i]
+                pct = f"{bp / 100:+.2f}%".replace(".", ",") if bp else "0,00%"
+                print(
+                    "Проскальзывание от отметки",
+                    pct,
+                    f"({bp} б.п.)",
+                    "комиссия, USD",
+                    usd(3 * price * abs(trade)),
+                )
+            else:
+                print("Исполнения нет, проскальзывание не определено, комиссия 0 USD")
         if submitted != step["target"][i] - old["old"][i]:
             print("Покупка ограничена доступной кассой")
     print(
