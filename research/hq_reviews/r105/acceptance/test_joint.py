@@ -170,6 +170,32 @@ class JointTest(unittest.TestCase):
                     str(path),
                 )
 
+    def test_resume_after_rejected_exit(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "row.csv"
+            for close in (8400, 7042):
+                snapshot = str(Path(work) / f"{close}.json")
+                path.write_text(f"step,key,price,unit,close\n0,T599,1,100,{close}\n")
+                text = invoke(
+                    "--step",
+                    "0",
+                    "--cash-usd",
+                    "0",
+                    "--position",
+                    "T599=1",
+                    "--outcome",
+                    str(path),
+                    "--save",
+                    snapshot,
+                )
+                self.assertIn("следующего сигнала TEST", text)
+                args = ("--step", "1", "--state", snapshot, "--plan-only")
+                if close == 8400:
+                    with self.assertRaisesRegex(ValueError, "STOP signal/marks/T599"):
+                        invoke(*args)
+                else:
+                    self.assertIn("T599", invoke(*args))
+
     def test_incident_controls(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             d.decode('{"cash":0,"cash":1,"step":1}')

@@ -421,8 +421,42 @@ def coverage():
 
 
 def render(books):
-    head = "nav opening pending reserve orders fills fee slippage earned revaluation cash claims nav_after old80 old10 goal80 goal10 trade80 trade10 close80 close10".split()
-    fields = "key old mark target sent limit reason price filled after close".split()
+    head = [
+        "nav",
+        "opening",
+        "pending",
+        "reserve",
+        "orders",
+        "fills",
+        "fee",
+        "slippage",
+        "earned",
+        "revaluation",
+        "cash",
+        "claims",
+        "nav_after",
+        "old80",
+        "old10",
+        "goal80",
+        "goal10",
+        "trade80",
+        "trade10",
+        "close80",
+        "close10",
+    ]
+    fields = [
+        "key",
+        "old",
+        "mark",
+        "target",
+        "sent",
+        "limit",
+        "reason",
+        "price",
+        "filled",
+        "after",
+        "close",
+    ]
     data = {}
     for (model, mode), (ledger, lines) in books.items():
         data[model + mode] = [

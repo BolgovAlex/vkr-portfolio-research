@@ -254,6 +254,11 @@ def main():
             if args.save:
                 with args.save.open("x", encoding="utf-8") as file:
                     print(json.dumps(state, sort_keys=True), file=file)
+                if args.outcome and state["old"]:
+                    print(
+                        "Для продолжения цены закрытия оставшихся позиций должны "
+                        "совпасть с отметками следующего сигнала TEST"
+                    )
         if info["status"] != "OK":
             raise ValueError(f"UNKNOWN close {step}")
 
