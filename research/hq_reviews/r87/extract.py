@@ -58,6 +58,7 @@ def rows(raw):
 def read_sources():
     files = {}
     for info in rows(verified(HERE / "sources.csv", PINS)):
+        within_window()
         file = info["path"]
         data = verified(ROOT / file, info["sha256"])
         oid = (
@@ -335,9 +336,22 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+class ReleaseClosed(RuntimeError):
+    """Наступила граница разрешенного выпуска."""
+
+
+def within_window(now=None):
+    now = now or datetime.now(timezone.utc)
+    if not (
+        datetime(2026, 12, 29, 6, 32, tzinfo=timezone.utc)
+        <= now
+        < datetime(2026, 12, 29, 17, 55, tzinfo=timezone.utc)
+    ):
+        raise ReleaseClosed("STOP_TIME")
+
+
 def grab(url):
-    now = datetime.now(timezone.utc)
-    check(now.date().isoformat() == "2026-12-29" and (now.hour, now.minute) < (17, 55))
+    within_window()
     request = Request(url, headers={"User-Agent": "VKR academic price validation/1.0"})
     with build_opener(NoRedirect).open(request, timeout=40) as response:
         check(response.status == 200 and response.url == url)
@@ -374,6 +388,9 @@ def fetch(day, pair, symbols, reader=grab):
             data = retain(body, day, symbols)
             report.update(status="PASS", retained=len(data))
             return attempts, data
+        except ReleaseClosed:
+            report["status"] = "STOP_TIME"
+            break
         except HTTPError as err:
             report["status"] = f"HTTP_{err.code}"
             if err.code in (401, 403, 404, 429):
@@ -414,10 +431,14 @@ def release_data(queue, files, dest, log):
     for name, fields, records in [("receipts", DKEY, attempts), ("cta", CKEY, messages)]:
         table = [r for parts in records for r in parts]
         print(name, write(dest, name, fields, table), len(table), file=log, flush=True)
+    within_window()
+    if any(t[-1]["status"] == "STOP_TIME" for t in attempts):
+        raise ReleaseClosed("STOP_TIME")
     print("RELEASED", Counter(t[-1]["status"] for t in attempts), sum(len(msg) for msg in messages))
 
 
 def main():
+    within_window()
     import pyarrow as pa
 
     check(sys.version_info[:3] == (3, 13, 2) and pa.__version__ == "21.0.0")
@@ -450,6 +471,7 @@ def main():
     queue = list(rows(verified(HERE / "keys.csv", QUEUE)))
     fix_scope(queue)
     target = HERE / "shared"
+    within_window()
     with (common / "hq-used-87").open("x") as f:
         f.write(release + "\n")
     target.mkdir()
@@ -458,6 +480,9 @@ def main():
         try:
             release_data(queue, read_sources(), target, log)
             print("END", file=log)
+        except ReleaseClosed:
+            print("STOP_TIME", file=log)
+            raise SystemExit("STOP_TIME") from None
         except Exception as error:
             print("STOP", type(error).__name__, file=log)
             raise SystemExit("STOP") from None

@@ -52,6 +52,25 @@ def anchor():
 
 
 class Tests(unittest.TestCase):
+    def test_window(self):
+        m.within_window(datetime.fromisoformat("2026-12-29T06:32:00+00:00"))
+        for t in ("2026-12-29T17:55:00+00:00", "2026-12-28T07:00:00+00:00"):
+            with self.assertRaises(m.ReleaseClosed):
+                m.within_window(datetime.fromisoformat(t))
+        with (
+            patch.object(m, "within_window", side_effect=m.ReleaseClosed),
+            patch.object(m, "read_sources") as load,
+        ):
+            with self.assertRaises(m.ReleaseClosed):
+                m.main()
+            load.assert_not_called()
+
+        def out(_):
+            raise m.ReleaseClosed()
+
+        receipts, lines = m.fetch(DAY, (NAME, 8), {"XYZ"}, out)
+        self.assertEqual((len(receipts), receipts[0]["status"], lines), (1, "STOP_TIME", []))
+
     def test_exact_key(self):
         a = anchor()
         result = m.mapping(
