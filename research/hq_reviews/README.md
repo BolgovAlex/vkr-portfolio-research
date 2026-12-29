@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R97](r97/HQ_REVIEW_R97.md) | Как исполнение по отдельной цене меняет следующие решения | [План](r97/PLAN.md), [данные](r97/README.md), [контракт](r97/CONTRACT.md). Выполняется |
 | [R96](r96/HQ_REVIEW_R96.md) | Как объяснить результаты США в рукописи и на защите | [Разделы](r96/acceptance/CHAPTER.md), [демонстрация](r96/results/sol_2/output/demo.html), [приемка](r96/acceptance/README.md) |
 | [R95](r95/HQ_REVIEW_R95.md) | Какой эффект различим по месячным данным трех годовых стартов | [Глава](r95/acceptance/CHAPTER.md), [интервалы](r95/results/astra/output/intervals.svg), [приложение](r95/results/sol_2/output/months.html), [приемка](r95/acceptance/README.md) |
 | [R94](r94/HQ_REVIEW_R94.md) | Когда преимущество в росте требует большего оборота или просадки | [Глава](r94/acceptance/CHAPTER.md), [рисунок](r94/acceptance/output/annual.svg), [приемка](r94/acceptance/README.md) |
