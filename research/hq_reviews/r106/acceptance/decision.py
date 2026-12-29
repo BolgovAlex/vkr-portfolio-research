@@ -167,7 +167,7 @@ def display(p, report):
         print("При снятии всех покупок, " + render(report["failure"]))
         return
     print(
-        f"{action['status']}. Оставить {action['keep']} акций к покупке, освободить {amount(action['released'])} USD резерва"
+        f"{action['status']}. Акций к покупке {action['keep']}, высвобождаемый резерв {amount(action['released'])} USD"
     )
     print("Ключ | подано | оставить | лимит, USD")
     for k, r in sorted(p["rows"].items()):
@@ -184,6 +184,12 @@ def display(p, report):
         print("При добавлении одной акции, " + render(report["failure"]))
 
 
+def unique(pairs):
+    fields = dict(pairs)
+    check(len(fields) == len(pairs), "повтор поля в JSON")
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Проверить заявки по отметкам сигнала без исполнения сделок"
@@ -198,7 +204,7 @@ def main():
     if (args.model is None) != (args.step is None):
         parser.error("Для примера нужны и метод, и шаг, для своего JSON только --input")
     if args.input:
-        p = json.loads(args.input.read_text(encoding="utf-8"))
+        p = json.loads(args.input.read_text(encoding="utf-8"), object_pairs_hook=unique)
     else:
         p = example(args.model, args.step)
     output = [decide(p, mode) for mode in ([args.mode] if args.mode else ["I", "II"])]
