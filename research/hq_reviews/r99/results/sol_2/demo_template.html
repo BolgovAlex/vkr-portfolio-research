@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Глубина и горизонт сравнения</title>
+<style>
+:root{color-scheme:light;--text:#152a34;--muted:#4b606c;--line:#d5e0e4;--bg:#edf3f3;--accent:#0f665a;
+      --h:#245ca2;--b:#097659;--m:#a34a20;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg)}
+h1,h2,h3,p{margin:0}.wrap{max-width:1220px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header{color:#fff;background:#153941;border-bottom:4px solid #61be9e}
+.banner{padding-block:clamp(29px,5vw,53px)}.banner p{max-width:65ch;color:#d4ede8;margin-top:8px}
+h1{font-size:clamp(30px,5vw,55px);line-height:1.04;letter-spacing:-.045em}
+h2{font-size:clamp(19px,3vw,26px);line-height:1.15;letter-spacing:-.025em}
+main{padding-block:22px 40px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,25px)}
+.panel+.panel{margin-top:16px}.control{display:grid;grid-template-columns:1fr 1.65fr;gap:12px;max-width:510px}
+label{display:grid;gap:4px;font-weight:650;font-size:13px}select,button{font:inherit;color:inherit;border:1px solid #afc1c8;border-radius:8px;background:#fff}
+select{width:100%;padding:8px;font-weight:650;min-height:44px;background:#f7fbfa}
+button{padding:7px 10px;text-align:left;cursor:pointer;background:#f3f8f6;line-height:1.4}
+button[aria-pressed="true"]{background:#dcefe9;border-color:#427f6e;color:#154f43;font-weight:700}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #07846f;outline-offset:3px}
+.metrics{border-top:1px solid var(--line);margin-top:15px;padding-top:14px;display:grid;gap:14px 18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.k{font-size:13px;color:var(--muted);font-weight:620}.v{font-size:clamp(17px,2.1vw,25px);font-weight:740;line-height:1.2;
+   letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}.note{font-size:13px;color:var(--muted)}
+.progress{height:5px;border-radius:5px;background:#e6eeef;margin:8px 0 4px;overflow:hidden}.progress span{height:100%;display:block;background:var(--accent)}
+.boundary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:15px}
+.boundary button strong{display:block;font-size:13px}.boundary button span{font-size:12px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}
+.legend{list-style:none;padding:0;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 9px}
+.legend li{display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.line{width:20px;border-top:2px solid #506370}.line.base{border-top-style:dashed}.line.exclude{height:8px;border:0;background:#e8eef0}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{padding:8px;margin:0;min-width:0;border:1px solid var(--line);border-radius:10px}
+figcaption{font-weight:680;font-size:13px;margin:2px 6px 4px}svg{width:100%;height:220px;display:block}
+svg text{font:11px system-ui,-apple-system,sans-serif;fill:var(--muted)}
+svg path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}svg path.base{stroke-width:1.4;stroke-dasharray:4 4;opacity:.8}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{min-width:0;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:9px;padding:10px}
+.card h3{color:var(--c);margin:0 0 4px;font-size:17px}.card dl{margin:0}
+.card dl div{display:flex;justify-content:space-between;gap:5px;align-items:baseline;border-top:1px solid #e8eff0;padding:4px 0}
+.card dt{color:var(--muted);font-size:12px}.card dd{font-size:13px;white-space:nowrap;margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.card dl div:first-child dd{font-size:17px;color:var(--c)}details{font-size:13px;margin-top:10px}
+summary{cursor:pointer;font-weight:650}.reasons{padding-left:20px;max-height:180px;overflow:auto;margin-block:5px 0}
+#coverage{margin-top:8px}
+@media(max-width:850px){.charts{grid-template-columns:1fr}}
+@media(max-width:670px){.cards{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.cut{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="wrap banner"><h1>Глубина и горизонт сравнения</h1><p>Три архивных счета США при разной глубине покупки и продажи. Даты и количества записанных исполнений сохранены</p></div></header>
+<main class="wrap">
+<section class="panel" aria-label="Глубина и граница">
+<div class="control"><label>Год старта<select id="year"></select></label><label>Случай глубины<select id="case"></select></label></div>
+<div class="metrics" aria-live="polite">
+  <div><div class="k">Покупки, USD на уровень</div><div class="v" id="buy"></div></div>
+  <div><div class="k">Продажи, USD на уровень</div><div class="v" id="sell"></div></div>
+  <div><div class="k">Общий отрезок</div><div class="v" id="length"></div><div class="progress" aria-hidden="true"><span id="bar"></span></div><div class="note" id="through"></div></div>
+  <div class="cut"><div class="k">Первое препятствие</div><div class="v" id="stop"></div><div class="note" id="why"></div></div>
+</div>
+<details id="detail"><summary id="detail-title">Причины остановки</summary><ul id="reasons" class="reasons"></ul></details>
+<div class="boundary" aria-label="Сравнить соседние глубины">
+  <button type="button" id="equal"><strong>EQUAL - минимум на диагонали</strong><span id="equal-note"></span></button>
+  <button type="button" id="below"><strong>BELOW - на 1 USD меньше</strong><span id="below-note"></span></button>
+</div>
+</section>
+<section class="panel" aria-labelledby="traces">
+<div class="head"><h2 id="traces">Капитал и просадка</h2><p class="note" id="series-note"></p></div>
+<ul class="legend" aria-label="Обозначения">
+  <li><span class="dot" style="--c:var(--h)"></span>H</li><li><span class="dot" style="--c:var(--b)"></span>B</li><li><span class="dot" style="--c:var(--m)"></span>M</li>
+  <li><span class="line base"></span>Исходный счет</li><li><span class="line"></span>С поправкой</li><li><span class="line exclude"></span>Вне общего отрезка</li>
+</ul>
+<div class="charts">
+<figure><figcaption>NAV, USD</figcaption><svg id="nav" role="img"></svg></figure>
+<figure><figcaption>Снижение от текущего максимума, %</figcaption><svg id="dd" role="img"></svg></figure>
+</div>
+<p class="note" id="coverage"></p>
+</section>
+<section class="panel" aria-labelledby="closing">
+<div class="head"><h2 id="closing">Последнее общее закрытие</h2><p class="note">Старт 100 000 USD на каждую книгу</p></div>
+<div class="cards" id="cards"></div>
+<details><summary>Как считать издержки и остатки</summary><p>Издержки покупки вычитаются из кассы сразу. Издержки продажи до наблюдаемого погашения уменьшают продажи к расчету, затем уменьшают кассу. Права и стоимость акций сохраняются. Модельный шаг между ценами равен 1 б.п. от исходной цены с округлением вверх до цента</p></details>
+</section>
+<noscript>Для смены года и глубины требуется JavaScript. Приложение работает локально</noscript>
+</main>
+<script type="application/json" id="r99-data">{{DATA}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>
