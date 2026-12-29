@@ -63,8 +63,21 @@ def close(c=None, e=None):
 
 class Tests(unittest.TestCase):
     def test_present(self):
-        self.assertEqual(close()["conditional_cents"], 1142)
-        self.assertEqual(close()["result"], "CASH_ONLY")
+        row = close(e={"event_status": "payment_outside_development", "cash_usd": 0.41})
+        self.assertEqual(row["conditional_cents"], 1142)
+        self.assertEqual(row["result"], "CASH_ONLY")
+
+    def test_scale_unresolved(self):
+        for rate in [0.0, 0.25, 0.50]:
+            row = close(e={"event_status": "unresolved_cash_amount_or_payment", "cash_usd": rate})
+            self.assertEqual(
+                (row["result"], row["candidate_cents"], row["conditional_cents"]), ("UNKNOWN", 1142, "")
+            )
+        for rate in [0.0, None]:
+            self.assertEqual(
+                close(e={"event_status": "payment_outside_development", "cash_usd": rate})["result"],
+                "UNKNOWN",
+            )
 
     def test_basis(self):
         for field in [
@@ -123,7 +136,7 @@ class Tests(unittest.TestCase):
             [item(), item("dividends"), item("MARK"), dict(item(), security_id="Y", reason="ABSENT")],
             sources,
         )
-        self.assertEqual([r["result"] for r in output], ["CASH_ONLY"] + ["UNKNOWN"] * 3)
+        self.assertEqual([r["result"] for r in output], ["UNKNOWN"] * 4)
         self.assertNotIn(b"hidden", m.render(output))
 
     def test_multiple(self):

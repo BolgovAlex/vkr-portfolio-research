@@ -163,7 +163,6 @@ def row(item, found):
     cents = Fraction(number(px)) * 100
     if cents <= 0 or cents.denominator != 1:
         return r
-    r["candidate_cents"] = int(cents)
     if (
         value != "conditional_nominal_vendor_close"
         or raw["basis_failure"]
@@ -172,13 +171,17 @@ def row(item, found):
     ):
         return r
     check(raw["cash_failure"])
+    r["candidate_cents"] = int(cents)
     event = found.get(key[:-1] + ("dividends",))
     if (
         event
         and key[:-1] + ("splits",) not in found
         and event["cash_failure"] is True
         and event["basis_failure"] is False
-        and event["event_status"] in {"unresolved_cash_amount_or_payment", "payment_outside_development"}
+        and event["event_status"] == "payment_outside_development"
+        and event["cash_usd"] is not None
+        and number(event["cash_usd"]) > 0
+        and event["payable_on"] is None
     ):
         r.update(conditional_cents=int(cents), result="CASH_ONLY")
     return r
