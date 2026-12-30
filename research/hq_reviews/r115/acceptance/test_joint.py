@@ -123,3 +123,36 @@ class Joint(TestCase):
             self.assertEqual(value["state"]["old"], 1)
             self.assertFalse(value["state"]["seen"])
             self.assertIsNone(value["state"]["free_cash"])
+
+    def test_late_record(self):
+        rows = self.rows("CMX-200703")
+        key = rows[0]["event_id"]
+        args = {
+            "stage": "AFTER",
+            "eligible": True,
+            "record_stage": "AFTER",
+            "record_quantity": 1,
+        }
+        first = m.apply(m.position(rows[0], 1), rows, **args)
+        self.assertEqual(first["action"], "REPLACE")
+        self.assertEqual(first["record_decision"]["action"], "PENDING")
+        self.assertEqual(first["record_decision"]["reason"], "RECORD_RIGHT_UNCONFIRMED")
+        self.assertNotIn("special", first["state"]["rights"][key])
+        late = m.apply(first["state"], rows, record_eligible=True, **args)
+        self.assertEqual(late["action"], "ALREADY")
+        self.assertEqual(late["record_decision"]["action"], "ACCRUE")
+        self.assertEqual(
+            late["state"]["rights"][key]["special"]["cash"], Fraction(15, 2)
+        )
+        again = m.apply(late["state"], rows, record_eligible=True, **args)
+        self.assertEqual(again["action"], "ALREADY")
+        self.assertEqual(again["record_decision"]["action"], "ALREADY")
+        self.assertEqual(again["state"], late["state"])
+
+    def test_no_packet(self):
+        rows = self.rows("TWX-200101")
+        state = m.position(rows[0], 1)
+        for missing in ([], None, [{}]):
+            with self.assertRaises(ValueError):
+                m.apply(state, missing, stage="AFTER")
+        self.assertIsNone(m.apply(state, rows, stage="AFTER")["record_decision"])

@@ -86,6 +86,19 @@ def apply(
     record_eligible=None,
 ):
     """Неизвестный выбор сохраняет альтернативы. Право CMX имеет свой остаток"""
+    need(isinstance(rows, (list, tuple)) and rows)
+    need(
+        isinstance(state, dict)
+        and {"series", "issue", "old", "free_cash", "seen", "rights"} <= state.keys()
+    )
+    need(
+        all(
+            isinstance(r, dict)
+            and {"event_id", "series", "issue", "record", "special", "branch"}
+            <= r.keys()
+            for r in rows
+        )
+    )
     row = rows[0]
     key = row["event_id"]
     need((state["series"], state["issue"]) == (row["series"], row["issue"]))
@@ -93,11 +106,13 @@ def apply(
     need(branch is None or branch in {r["branch"] for r in rows})
     choices = conditional(rows, state["old"], record_quantity)
     old = state
-    if row["record"]:
+    record_decision = None
+    if row["record"] or row["special"]:
         step = book.apply_special(
             state, row, record_quantity, stage=record_stage, eligible=record_eligible
         )
         need(step["free_delta"] == 0)
+        record_decision = {k: step[k] for k in ("action", "reason", "free_delta")}
         old = step["state"]
         if step["action"] == "ACCRUE":
             need(
@@ -121,7 +136,7 @@ def apply(
         )
     else:
         need(updated["old"] == state["old"])
-    return transition
+    return {**transition, "record_decision": record_decision}
 
 
 def at_gap(row, links):
