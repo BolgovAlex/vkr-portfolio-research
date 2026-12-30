@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R124](r124/HQ_REVIEW_R124.md) | Исторические входы на 300 датах | [План](r124/PLAN.md), [данные](r124/README.md), [допуск](r124/ADMISSION.md). Выдано |
 | [R123](r123/HQ_REVIEW_R123.md) | Уточненные суммы дивидендных прав на исторические позиции | [Портфель](r123/acceptance/README.md), [вывод](r123/acceptance/CHAPTER.md), [приемка](r123/acceptance/REVIEW.md) |
 | [R122](r122/HQ_REVIEW_R122.md) | Дневной состав и вклад позиций по девяти книгам США | [Команда](r122/acceptance/README.md), [вывод](r122/acceptance/CHAPTER.md), [приемка](r122/acceptance/REVIEW.md) |
 | [R121](r121/HQ_REVIEW_R121.md) | Портфель и сохраненные заявки на дату | [Запуск](r121/acceptance/README.md), [вывод](r121/acceptance/CHAPTER.md), [приемка](r121/acceptance/REVIEW.md) |
