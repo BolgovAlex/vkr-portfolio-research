@@ -62,28 +62,30 @@ def sessions():
 
 
 def read_prices(stream, wanted, source):
-    rows = csv.reader(stream)
-    header = next(rows)
+    lines = iter(stream)
+    header = next(csv.reader([next(lines)], strict=True))
     adj = "adjclose" if source == "yahoo_long" else "adj close"
     raw_col, adj_col = header.index("close"), header.index(adj)
     if header[0] != "date" or len(set(header)) != len(header):
         raise ValueError("Неверная схема")
     values = {}
-    for row in rows:
-        if not row or row[0] not in wanted:
+    # В этих файлах дата без кавычек, одна сессия на физическую строку
+    for line in lines:
+        day = line[:10]
+        if day not in wanted or line[10:11] != ",":
             continue
-        day = row[0]
         if day in values:
             values[day] = "DUPLICATE"
             continue
         try:
+            row = next(csv.reader([line], strict=True))
             raw, corrected = float(row[raw_col]), float(row[adj_col])
             if len(row) != len(header) or not all(
                 math.isfinite(x) and x > 0 for x in (raw, corrected)
             ):
                 raise ValueError
             values[day] = (raw, corrected)
-        except (ValueError, IndexError):
+        except (ValueError, IndexError, csv.Error):
             values[day] = "INVALID"
     return values
 

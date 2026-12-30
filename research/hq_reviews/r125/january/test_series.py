@@ -20,7 +20,11 @@ class TestMonth(unittest.TestCase):
         cls.days = cls.periods[JAN]
         cls.files = s.inputs()
         cls.prices = cls.files["fnspid", "AAPL"]
-        cls.rows = cls.prices.read_text().splitlines()
+        allowed = {d + "," for dates in cls.periods.values() for d in dates}
+        with cls.prices.open() as stream:
+            cls.rows = [next(stream).rstrip()] + [
+                line.rstrip() for line in stream if line[:11] in allowed
+            ]
         cls.jan = next(s.monthly({JAN: cls.days}))[2]
 
     def test_calendar(self):
@@ -44,14 +48,15 @@ class TestMonth(unittest.TestCase):
     def test_decimal_all(self):
         checks = 0
         data = {}
-        wanted = {d for days in self.periods.values() for d in days}
+        wanted = {d + "," for days in self.periods.values() for d in days}
         for (src, t), path in self.files.items():
             field = "adj close" if src == "fnspid" else "adjclose"
             with path.open() as stream:
+                selected = [next(stream)] + [
+                    line for line in stream if line[:11] in wanted
+                ]
                 data[src, t] = {
-                    r["date"]: Decimal(r[field])
-                    for r in csv.DictReader(stream)
-                    if r["date"] in wanted
+                    r["date"]: Decimal(r[field]) for r in csv.DictReader(selected)
                 }
         for a, b, values in s.monthly(self.periods):
             for (src, t), prices in data.items():
@@ -84,6 +89,17 @@ class TestMonth(unittest.TestCase):
             self.assertEqual(
                 s.estimate(self.days, self.read(drop), "OK"), s.missing("MISSING_" + d)
             )
+
+    def test_excluded_quote(self):
+        lines = ["date,close,adj close\n", '1991-11-28,"\n', "1991-11-29,100,100\n"]
+        self.assertEqual(
+            s.read_prices(lines, {"1991-11-29"}, "fnspid"),
+            {"1991-11-29": (100.0, 100.0)},
+        )
+        self.assertEqual(
+            s.read_prices(lines, {"1991-11-28", "1991-11-29"}, "fnspid"),
+            {"1991-11-28": "INVALID", "1991-11-29": (100.0, 100.0)},
+        )
 
     def test_duplicate(self):
         edge = next(r for r in self.rows if r.startswith(JAN[0] + ","))
