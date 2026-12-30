@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R113](r113/HQ_REVIEW_R113.md) | Как перейти от обучаемого ранжирования к решениям по своему счету | [План](r113/PLAN.md), [программа](r113/README.md), [допуск](r113/ADMISSION.md). Выдано |
+| [R113](r113/HQ_REVIEW_R113.md) | Как перейти от обучаемого ранжирования к решениям по своему счету | [Запуск](r113/acceptance/README.md), [глава](r113/acceptance/CHAPTER.md), [приемка](r113/acceptance/REVIEW.md) |
 | [R112](r112/HQ_REVIEW_R112.md) | Помогает ли связь между бумагами предсказывать совместные события | [Просмотр](r112/acceptance/README.md), [глава](r112/acceptance/CHAPTER.md), [приемка](r112/acceptance/REVIEW.md) |
 | [R111](r111/HQ_REVIEW_R111.md) | Что меняет связь цен при одинаковых распределениях | [Просмотр](r111/acceptance/README.md), [глава](r111/acceptance/CHAPTER.md), [приемка](r111/acceptance/REVIEW.md) |
 | [R110](r110/HQ_REVIEW_R110.md) | Как собрать обучающие строки без знания будущего | [Программа](r110/acceptance/README.md), [глава](r110/acceptance/CHAPTER.md), [приемка](r110/acceptance/REVIEW.md) |
