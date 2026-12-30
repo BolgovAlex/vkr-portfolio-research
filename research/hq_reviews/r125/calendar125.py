@@ -8,6 +8,8 @@ from pathlib import Path
 import exchange_calendars as xcals
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import itertools
+
 import pairs
 
 
@@ -18,7 +20,7 @@ def count(days, sessions):
         months.setdefault(d[:7], []).append(d)
     if len(days) != 360 or any(months[d[:7]][-1] != d for d in days):
         raise ValueError("Границы календаря")
-    for s, e in zip(days[:-1], days[1:], strict=True):
+    for s, e in itertools.pairwise(days):
         delta = pos[e] - pos[s]
         if delta != len(months[e[:7]]):
             raise ValueError("Переход между месяцами")
