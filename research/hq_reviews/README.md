@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R121](r121/HQ_REVIEW_R121.md) | Состояние счета и состав к следующему сигналу | [План](r121/PLAN.md), [данные](r121/README.md), [допуск](r121/ADMISSION.md). Выдано |
+| [R121](r121/HQ_REVIEW_R121.md) | Портфель и сохраненные заявки на дату | [Запуск](r121/acceptance/README.md), [вывод](r121/acceptance/CHAPTER.md), [приемка](r121/acceptance/REVIEW.md) |
 | [R120](r120/HQ_REVIEW_R120.md) | Дивиденды FE и T, конверсии AGC, HET и CBE | [Что изменилось](r120/acceptance/CHAPTER.md), [учет](r120/acceptance/README.md), [приемка](r120/acceptance/REVIEW.md) |
 | [R119](r119/HQ_REVIEW_R119.md) | Пересечение потребностей по выпускам и повторный допуск после разрывов | [Расчет](r119/acceptance/CHAPTER.md), [приемка](r119/acceptance/REVIEW.md). Применимость котировок и условия проверки выпуска |
 | [R118](r118/HQ_REVIEW_R118.md) | Приоритет пропусков в обучении, отборе и условных позициях | [Расчет](r118/acceptance/CHAPTER.md), [приемка](r118/acceptance/REVIEW.md). Граница восстановления по цене и учет в отдельных годах |
