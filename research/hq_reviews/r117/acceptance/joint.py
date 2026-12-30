@@ -53,10 +53,6 @@ def key(r, day="date"):
     return r["issue"], r[day]
 
 
-def books(r):
-    return r["year"], r["model"]
-
-
 def csv_out(folder, name, rows):
     with (folder / (name + ".csv")).open("w", encoding="utf-8", newline="") as stream:
         w = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
@@ -82,6 +78,15 @@ def limit_test(sent, limit, session):
         return None
     mark = F(session["main"]) if session["main"] else None
     return order.within(sent, limit, mark)
+
+
+def compare_status(filled, decision):
+    """Отсутствие архивной строки не определяет условие цены"""
+    if filled is None:
+        return "NO_ROW_" + {None: "UNKNOWN", True: "WITHIN", False: "OUTSIDE"}[decision]
+    if decision is None:
+        return "UNKNOWN"
+    return "AGREE" if decision == (filled != 0) else "DIFFER"
 
 
 def signal_limit(sent, mark):
@@ -236,16 +241,20 @@ def run(dest):
             witness = checks.pop(check_key)
             require(
                 witness["execution"] == t
-                and str(decision) == witness["main_within"]
+                and ("UNKNOWN" if decision is None else str(decision))
+                == witness["main_within"]
                 and witness["signal_match"] == "True",
                 "сверка подач",
             )
             require(
-                actual is None or F(execution["main"]) == actual, "отметка исполнения"
+                actual is None or decision is None or F(execution["main"]) == actual,
+                "отметка исполнения",
             )
-            require(decision == bool(filled), "условие цены на следующей сессии")
+            status = compare_status(filled, decision)
+            d[v + "_price_check_" + status] += 1
+            require(status != "DIFFER", "цена и записанное количество")
             d[v + "_orders"] += 1
-            d[v + "_fills"] += int(bool(filled))
+            d[v + "_fills"] += int(filled is not None and filled != 0)
             d[v + "_no_row"] += int(filled is None)
             used[v].update(((i, s), (i, t)))
     require(

@@ -87,3 +87,10 @@ class Joint(unittest.TestCase):
 
         self.assertEqual(shift("B") - shift("M"), F("0.85"))
         self.assertEqual(shift("H"), F("0.21"))
+
+    def test_absence_is_not_zero(self):
+        for result, tag in [(None, "UNKNOWN"), (True, "WITHIN"), (False, "OUTSIDE")]:
+            self.assertEqual(j.compare_status(None, result), "NO_ROW_" + tag)
+        self.assertEqual(j.compare_status(0, False), "AGREE")
+        self.assertEqual(j.compare_status(0, True), "DIFFER")
+        self.assertEqual(j.compare_status(11, None), "UNKNOWN")
