@@ -79,8 +79,12 @@ def history(dest):
     results = []
     for t, r in enumerate(raw):
         f, k, n = fs[t], opt(r["k"]), opt(r["no_next"])
-        match(r, t=t, status="OK")
-        check((k is None) == (n is None) == (t == 599), ("правая граница", t))
+        match(r, t=t, status="UNKNOWN" if f is None else "OK")
+        unavailable = t == 599 or f is None or fs[t + 1] is None
+        check(
+            (k is None) == (n is None) == (r["exit_positive"] == "") == unavailable,
+            ("стык сигналов", t),
+        )
         match(
             support[t,],
             f=f,
@@ -101,7 +105,7 @@ def history(dest):
         )
         for h in H:
             pair = seq[h][t]
-            if t >= h:
+            if t >= h and None not in fs[t - h : t + 1] and None not in ks[t - h : t]:
                 loss = sum(fs[i] - ks[i] for i in range(t - h, t))
                 check(
                     pair == (max(0, fs[t - h] - loss), min(ks[t - h : t])),

@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import joint
@@ -82,6 +83,41 @@ class Cases(unittest.TestCase):
             p.spans([4, None, 4, 5], [None, None, 2], 1), [None, None, None, (2, 2)]
         )
         self.assertEqual(joint.ranges(5, None, None, (2, 2), None), (None, None))
+
+    def test_missing_session(self):
+        source = list(joint.read(joint.SHARED / "series.csv"))
+        source[200].update(status="UNKNOWN", f="")
+        support = joint.table("sol_4", "support", 600, "t")
+        spans = joint.table("sol_1", "spans", 1800, "t", "h")
+        train = joint.table("sol_1", "training", 600, "u")
+        support[200,]["f"] = ""
+        for i in (199, 200):
+            source[i].update(k="", no_next="", exit_positive="")
+            support[i,].update(
+                k="", positive="", missing="", exit_positive="", other_positive=""
+            )
+        for h in joint.H:
+            for i in range(200, 201 + h):
+                spans[i, h].update(low="", high="")
+        for i in range(200, 321):
+            train[i,].update(train_current_low="", train_current_high="")
+            if i > 200:
+                train[i,].update(train_only_low="", train_only_high="")
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td)
+            with (
+                patch.object(joint, "read", return_value=source),
+                patch.object(joint, "table", side_effect=[spans, support, train]),
+            ):
+                joint.history(dest)
+            data = {
+                (int(r["t"]), int(r["h"])): r for r in joint.read(dest / "history.csv")
+            }
+        for h in joint.H:
+            self.assertTrue(data[199, h]["low"])
+            self.assertEqual(data[199, h]["with_price_low"], "")
+            self.assertEqual(data[200 + h, h]["high"], "")
+            self.assertTrue(data[201 + h, h]["high"])
 
     def test_last(self):
         self.assertIsNone(self.panel.row("X00", 599, 60, 599)[1])
