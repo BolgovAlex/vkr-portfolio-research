@@ -58,11 +58,19 @@ def patch(rows, changes):
         if k not in changes:
             updated.append(r)
             continue
-        if k in applied or r["rate"] != "UNKNOWN" or r["due"] != "UNKNOWN":
-            raise ValueError(f"Повтор или перезапись {k}")
+        if k in applied:
+            raise ValueError(f"Повтор события {k}")
         applied.add(k)
         fact = changes[k]
-        updated.append({**r, "rate": fact["rate"], "due": fact["due"]})
+        current = r.copy()
+        for field in ("rate", "due"):
+            old, new = r[field], fact[field]
+            if old == "UNKNOWN":
+                current[field] = new
+            elif new != "UNKNOWN" and old != new:
+                if field != "rate" or Fraction(old) != Fraction(new):
+                    raise ValueError(f"Перезапись {k} {field}")
+        updated.append(current)
     if applied != changes.keys():
         raise ValueError("Нет исходной строки события")
     return updated

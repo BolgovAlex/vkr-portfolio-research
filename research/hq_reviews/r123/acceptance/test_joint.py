@@ -96,3 +96,20 @@ class Account(unittest.TestCase):
         ]:
             answer = joint.evidence.resolve([job], [doc], rows)
             self.assertEqual(answer[0]["rate"], "UNKNOWN")
+
+    def test_fill_fields_independently(self):
+        day = "2019-05-31"
+        c = p.accepted({day})
+        complete = {"date": day, "issue": "274", "due": "2019-06-17", "rate": "1.25"}
+        for missing in ("rate", "due"):
+            old = {**complete, missing: "UNKNOWN"}
+            after = p.patch([old], c)[0]
+            self.assertEqual(Fraction(after["rate"]), Fraction("5/4"))
+            self.assertEqual(after["due"], complete["due"])
+            self.assertEqual(old[missing], "UNKNOWN")
+            if missing == "due":
+                self.assertEqual(after["rate"], "1.25")
+            partial = {k: {**fact, missing: "UNKNOWN"} for k, fact in c.items()}
+            self.assertEqual(p.patch([complete], partial), [complete])
+        with self.assertRaisesRegex(ValueError, "due"):
+            p.patch([{**complete, "due": "2019-06-18"}], c)
