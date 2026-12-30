@@ -11,6 +11,18 @@ feed = joint.feed
 
 
 class TestJoint(unittest.TestCase):
+    def test_feature_versions(self):
+        day = "1991-11-29"
+        row = next(feed.frames(day, None, first=day))
+        meta = {"AAPL": {"fields": list(feed.tape.FIELDS)}}
+        info = joint.detail(row, "AAPL", meta)
+        self.assertEqual(list(info["sources"].values()), ["base"] * 8 + ["early"] * 3)
+        self.assertTrue(all(x is not None for x in info["values"].values()))
+        versions = joint.feature_versions()
+        self.assertEqual(set(versions), {"base", "early", "verified", "yahoo"})
+        self.assertTrue(versions["early"]["sha256"].startswith("acd180c7"))
+        self.assertIsNone(joint.detail(row, "absent", meta))
+
     def test_namespace(self):
         f = {"t": {"complete": True, "early253": True, "fund253": False}}
         x = {"t": {"status": "OK", "permno": None, "cusip": "x"}}

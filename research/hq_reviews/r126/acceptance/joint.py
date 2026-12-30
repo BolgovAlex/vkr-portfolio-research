@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from r125.january import series
 from r126 import feed
-from r126.results.astra.api import assess
+from r126.results.astra.api import assess, enrich
 from r126.results.sol_1.api import identify
 from r126.results.sol_2.api import window
 from r126.results.sol_3.api import advance
@@ -71,6 +71,40 @@ def early_pair(start, end, left, prior, recent):
         "after_full_id": len(all_keys & left["full_id"]),
         "after_full_id_depth": len(all_keys & left["full_id_depth"]),
     }
+
+
+def feature_versions():
+    files = (
+        "broad_development_features",
+        "early_dated_candle_features",
+        "verified_early/features",
+        "yahoo_historical/features",
+    )
+    manifest = feed.tape.ROOT / "sources.sha256"
+    pins = {
+        name: h
+        for h, name in (line.split() for line in manifest.read_text().splitlines())
+    }
+    out = {}
+    for source, file in zip(("base", *feed.tape.PRIORITY), files, strict=True):
+        name = f"research/stages/s03/market_features/{file}.parquet"
+        out[source] = {"path": name, "sha256": pins[name]}
+    return out
+
+
+def detail(frame, ticker, fields):
+    if ticker not in fields:
+        return None
+    base, extra = (
+        [x for x in frame[k] if x["ticker"] == ticker] for k in ("base", "extra")
+    )
+    (row,) = enrich(base, extra)
+    require(
+        [k for k, v in row["values"].items() if v is not None]
+        == fields[ticker]["fields"],
+        "Набор признаков " + ticker,
+    )
+    return {**fields[ticker], "values": row["values"], "sources": row["sources"]}
 
 
 def evaluate(asof, root, ticker=None):
@@ -149,7 +183,7 @@ def evaluate(asof, root, ticker=None):
             trace.append(
                 {
                     "day": d,
-                    "features": fields.get(ticker),
+                    "features": detail(frame, ticker, fields),
                     "keys": ids.get(ticker),
                     "phases": [x for x in episode["phases"] if x["ticker"] == ticker],
                     "exit": episode["exits"].get(ticker),
@@ -212,6 +246,7 @@ def query(asof, ticker, root):
     return {
         "asof": asof,
         "ticker": ticker,
+        "feature_versions": feature_versions(),
         "current": trace[-1],
         "history": trace[:-1],
         "minima": windows[-1] if asof <= feed.LAST else None,
