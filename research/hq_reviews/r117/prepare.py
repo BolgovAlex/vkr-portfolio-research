@@ -1,4 +1,4 @@
-"""Сохраненные состояния и независимое покрытие по ключу выпуска и даты"""
+"""Сохраненные состояния и покрытие по ключу выпуска и даты"""
 
 import csv
 import gzip
@@ -102,7 +102,7 @@ def base(dest):
             require(data, "пустая таблица")
             groups[short] = data
             write(dest, short, data, list(data[0]))
-    return groups
+    return groups, names
 
 
 def needs(groups):
@@ -257,13 +257,123 @@ def context(wanted, dest):
     }
 
 
+FROZEN = {
+    ("2019", "2019-10-31", "22"),
+    ("2019", "2019-10-31", "142"),
+    ("2019", "2019-11-29", "1"),
+    ("2019", "2019-11-29", "311"),
+    ("2020", "2020-08-31", "41"),
+    ("2020", "2020-09-30", "258"),
+}
+
+
+def conditional(r):
+    if (
+        r.get("status") == "CONDITIONAL"
+        and r.get("rows") == "1"
+        and r.get("reason") == "OK"
+        and r["ordinal"].isdigit()
+        and 1 <= int(r["ordinal"]) <= 16
+        and r["cents"].isdigit()
+        and int(r["cents"]) > 0
+    ):
+        return int(r["cents"])
+    return None
+
+
+def check_limit(mark, signed, limit):
+    if not signed or limit <= 0 or (mark is not None and mark <= 0):
+        raise ValueError("сторона или цена")
+    if mark is None:
+        return "UNKNOWN"
+    expected = 105 * mark // 100 if signed > 0 else (95 * mark + 99) // 100
+    return "MATCH" if expected == limit else "CONFLICT"
+
+
+def select_signals(book, names, wanted):
+    lookup = {}
+    for r in book:
+        k = r["year"], r["signal"], names.get(r["security_id"])
+        if k not in wanted:
+            continue
+        require(k not in lookup, "повтор сигнальной опоры")
+        lookup[k] = r
+    return lookup
+
+
+def check_signals(dest, inputs, names):
+    sessions = one(rows(dest / "session.csv"))
+    edge = {k for k, r in sessions.items() if r["reason"] == "OUTSIDE"}
+    candidates = defaultdict(list)
+    batches = {(x["model"], x["signal"], x["execution"]) for x in inputs["r68_batches"]}
+    signals = {(x["year"], x["model"], x["signal"]) for x in inputs["r70_signals"]}
+    for r in inputs["r68_orders"]:
+        if (r["issue"], r["signal"]) not in edge:
+            continue
+        require((r["model"], r["signal"], r["execution"]) in batches, "нет пакета")
+        candidates["2020", r["signal"], r["issue"]].append(
+            ("R68", r["model"], int(r["sent"]), int(r["limit_cents"]))
+        )
+    for r in inputs["r70_orders"]:
+        if key(r) not in edge:
+            continue
+        require((r["year"], r["model"], r["date"]) in signals, "нет сигнала")
+        limit = 100 * Fraction(r["field_3"])
+        require(limit.denominator == 1, "доли цента")
+        candidates[r["year"], r["date"], r["issue"]].append(
+            ("R70", r["model"], int(r["field_2"]), int(limit))
+        )
+    require(
+        set(candidates) == FROZEN and {(i, d) for _, d, i in FROZEN} == edge,
+        "смена очереди",
+    )
+    lookup = select_signals(rows(HQ / "r80/panel/marks.csv"), names, FROZEN)
+    tally = Counter()
+    evidence = []
+    for yr, d, i in sorted(FROZEN):
+        m = lookup.get((yr, d, i), {})
+        cents = conditional(m)
+        for version, model, qty, limit in sorted(candidates[yr, d, i]):
+            status = check_limit(cents, qty, limit)
+            evidence.append(
+                {
+                    "version": version,
+                    "year": yr,
+                    "signal": d,
+                    "issue": i,
+                    "model": model,
+                    "qty": qty,
+                    "limit_cents": limit,
+                    "ordinal": m.get("ordinal", ""),
+                    "rows": m.get("rows", ""),
+                    "status": m.get("status", "UNKNOWN"),
+                    "reason": m.get("reason", "ABSENT"),
+                    "mark_cents": cents or "UNKNOWN",
+                    "compatibility": status,
+                }
+            )
+            tally[version + "_" + status] += 1
+    write(dest, "signal_support", evidence, list(evidence[0]))
+    obstacles = {
+        key(x)
+        for x in rows(dest / "obstacles.csv")
+        if x["first_unknown"] or not x["main"]
+    }
+    return {
+        "signal_keys": len(edge),
+        "order_limits": tally,
+        "overlap_with_price_or_unit_obstacle": len(set(sessions) & obstacles),
+    }
+
+
 F1 = Fraction(1)
 
 
 def run(dest):
     dest.mkdir(parents=True, exist_ok=True)
-    inputs = base(dest)
+    inputs, names = base(dest)
     stats = context(needs(inputs), dest)
+    stats.update(check_signals(dest, inputs, names))
     stats["tables"] = {s: len(t) for s, t in inputs.items()}
     (dest / "scope.json").write_text(
         json.dumps(stats, sort_keys=True, indent=2) + "\n", encoding="utf-8"
