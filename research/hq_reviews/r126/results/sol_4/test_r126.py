@@ -86,7 +86,8 @@ class ChangeTests(unittest.TestCase):
     def test_end_identity_required_and_start_identity_only_vetoes(self):
         no_start = frame(START, ident=None)
         self.current["prices"] = [window()]
-        self.current["extra"] *= 2
+        identified = self.current["extra"][0]
+        self.current["extra"] = [identified | {"source": source} for source in ("early", "verified")]
         self.assertEqual(changes(no_start, self.current, DAYS)["ZZ.001"]["kibot"], answer(0.125))
         bad_start = frame(START, ident="id-2")
         for previous, end, reason in (
@@ -102,6 +103,37 @@ class ChangeTests(unittest.TestCase):
         self.current["prices"] = [window(permno="id-2")]
         self.assertEqual(changes(self.previous, self.current, DAYS)["ZZ.001"]["kibot"],
                          answer(None, "WINDOW_PERMNO_MISMATCH"))
+
+    def test_shared_permno_blocks_both_versions_on_either_edge(self):
+        for side in ("start", "end"):
+            with self.subTest(side=side):
+                previous, current = frame(START), frame(END)
+                end_id = "id-1" if side == "end" else "id-2"
+                for book, other in (
+                    (previous, frame(START, "ZZ.002", ident="id-1" if side == "start" else None)),
+                    (current, frame(END, "ZZ.002", ident=end_id)),
+                    (previous, frame(START, "ZZ.003", ident=None)),
+                    (current, frame(END, "ZZ.003", ident="id-3")),
+                ):
+                    book["base"].extend(other["base"])
+                    book["extra"].extend(other["extra"])
+                current["prices"] = [
+                    window(source, ticker=ticker, permno=ident)
+                    for ticker, ident in (("ZZ.001", "id-1"), ("ZZ.002", end_id), ("ZZ.003", "id-3"))
+                    for source in SOURCES
+                ]
+                actual = changes(previous, current, DAYS)
+                for ticker in ("ZZ.001", "ZZ.002"):
+                    self.assertEqual(actual[ticker], dict.fromkeys(SOURCES, answer(None, "SHARED_ID")))
+                self.assertEqual(actual["ZZ.003"], dict.fromkeys(SOURCES, answer(0.125)))
+
+    def test_shared_end_permno_counts_new_index_member(self):
+        added = frame(END, "ZZ.002")
+        self.current["base"].extend(added["base"])
+        self.current["extra"].extend(added["extra"])
+        self.current["prices"] = [window()]
+        actual = changes(self.previous, self.current, DAYS)
+        self.assertEqual(actual, {"ZZ.001": dict.fromkeys(SOURCES, answer(None, "SHARED_ID"))})
 
     def test_multiple_candidates_block_only_that_version(self):
         self.current["prices"] = [window(), window(agrees=False), window("yahoo", end_price=175)]

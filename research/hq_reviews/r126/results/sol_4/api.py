@@ -66,6 +66,7 @@ def _membership(frame):
 
 def _identities(frame, members):
     found = defaultdict(set)
+    owners = defaultdict(set)
     for row in _rows(frame, "extra"):
         ticker = _ticker(row, "extra")
         if ticker not in members or row.get("day") != frame["day"] or "id" not in row:
@@ -75,7 +76,12 @@ def _identities(frame, members):
             if not isinstance(key, str) or not key:
                 raise ValueError("extra: некорректный PERMNO")
             found[ticker].add(key)
-    return found
+            owners[key].add(ticker)
+    shared = {
+        ticker for tickers in owners.values() if len(tickers) > 1
+        for ticker in tickers
+    }
+    return found, shared
 
 
 def _event_tickers(previous, current):
@@ -176,14 +182,18 @@ def changes(previous, current, sessions):
         raise ValueError("frames: ожидаются два словаря срезов")
     first_session, offset = _calendar(previous.get("day"), current.get("day"), sessions)
     starts, ends = _membership(previous), _membership(current)
-    ids_at_start = _identities(previous, starts)
-    ids_at_end = _identities(current, ends)
+    ids_at_start, shared_at_start = _identities(previous, starts)
+    ids_at_end, shared_at_end = _identities(current, ends)
+    shared = shared_at_start | shared_at_end
     affected = _event_tickers(previous, current)
     windows = _price_windows(current, ends, first_session)
     result = {}
     for ticker in sorted(starts):
         end_ids = ids_at_end[ticker]
-        reason = _shared_reason(ticker, starts, ends, affected, ids_at_start[ticker], end_ids)
+        if ticker in shared:
+            reason = "SHARED_ID"
+        else:
+            reason = _shared_reason(ticker, starts, ends, affected, ids_at_start[ticker], end_ids)
         if reason is not None:
             result[ticker] = {source: _unknown(reason) for source in SOURCES}
             continue
