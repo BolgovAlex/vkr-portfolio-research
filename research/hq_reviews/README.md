@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R126](r126/HQ_REVIEW_R126.md) | Датированные выпуски и первое окно | [Допуск](r126/ADMISSION.md), [интерфейсы](r126/CONTRACT.md), [входы](r126/shared/months.csv) |
+| [R126](r126/HQ_REVIEW_R126.md) | Датированные выпуски и первое окно | [Запрос](r126/acceptance/README.md), [вывод](r126/acceptance/CHAPTER.md), [приемка](r126/acceptance/REVIEW.md) |
 | [R125](r125/HQ_REVIEW_R125.md) | Изменения к дате решения | [Программа](r125/acceptance/README.md), [дневные ряды](r125/january/README.md), [вывод](r125/acceptance/CHAPTER.md), [приемка](r125/acceptance/REVIEW.md) |
 | [R124](r124/HQ_REVIEW_R124.md) | Состав, признаки и предыстория на 300 датах | [Программа](r124/acceptance/README.md), [вывод](r124/acceptance/CHAPTER.md), [приемка](r124/acceptance/REVIEW.md) |
 | [R123](r123/HQ_REVIEW_R123.md) | Уточненные суммы дивидендных прав на исторические позиции | [Портфель](r123/acceptance/README.md), [вывод](r123/acceptance/CHAPTER.md), [приемка](r123/acceptance/REVIEW.md) |
