@@ -25,7 +25,7 @@ class TestPair(unittest.TestCase):
             self.assertEqual(project.point({"source": source}), ("EXCLUDED", None))
         for bad in (None, float("nan"), -1, 0):
             self.assertIsNone(
-                project.point(dict(source="yahoo", close=1, adj_close=bad))[1]
+                project.point({"source": "yahoo", "close": 1, "adj_close": bad})[1]
             )
 
     def test_pair(self):
@@ -38,14 +38,14 @@ class TestPair(unittest.TestCase):
         right = {k: ("wiki", 2.0) for k in old}
         right["A"] = ("wiki", 3.0)
         right["D"] = ("yahoo", 2.0)
-        ev = [dict(ticker="E")]
+        ev = [{"ticker": "E"}]
         result = project.pack("s", "e", old, new, {"s": left, "e": right}, ev)
         self.assertEqual(
             [r[-1] for r in result["rows"]], [1.5, None, None, None, None, 1.0, None]
         )
 
         def base(keys):
-            return [dict(ticker=k, observed=v) for k, v in keys.items()]
+            return [{"ticker": k, "observed": v} for k, v in keys.items()]
 
         self.assertEqual(
             result, project.reference("s", "e", base(old), base(new), left, right, ev)

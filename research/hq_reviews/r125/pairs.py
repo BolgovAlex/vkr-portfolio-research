@@ -33,11 +33,30 @@ def blocks(asof, root, *, only_window=False):
     days = span(asof)
     if only_window:
         days = days[-60:]
-    for item in tape.blocks("pairs", days, root):
+    keys = set(days)
+    cal = {
+        r["start"]: r for r in tape.read(HERE / "calendar.csv") if r["start"] in keys
+    }
+    ends = [cal[d]["end"] for d in days]
+    actual = tape.dates(asof)
+    if ends != actual[-len(days) - 1 : -1]:
+        raise ValueError("Некорректный конечный месяц")
+    for item, (day, base, _) in zip(
+        tape.blocks("pairs", days, root), tape.months(ends), strict=True
+    ):
         s, e = item["day"], item["end"]
-        if not s < e < asof:
+        if e != day or not s < e < asof:
             raise ValueError("Граница интервала")
+        endpoint = {r["ticker"]: r["values"]["momentum_21"] for r in base}
+        n = int(cal[s]["sessions"])
         rows = [
-            dict(zip(COLUMNS, row, strict=True), start=s, end=e) for row in item["rows"]
+            dict(
+                zip(COLUMNS, row, strict=True),
+                start=s,
+                end=e,
+                sessions=n,
+                endpoint=endpoint.get(row[0]),
+            )
+            for row in item["rows"]
         ]
         yield s, e, rows, item["events"]
