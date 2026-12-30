@@ -1,0 +1,171 @@
+{
+  "status": "OK",
+  "scope": {
+    "data": "SYNTHETIC_ONLY",
+    "real_market_operations": "STOP",
+    "real_total_return_and_broker_cash": "UNKNOWN",
+    "completed_market_years_added": 0
+  },
+  "runtime": "CPython 3.13",
+  "inputs": {
+    "revision": "d9972a13ce8cf3ef0d4a2895d3c919af515b03db",
+    "manifest_sha256": "f97f0296c45e84db85e3b255cebf3f7fe134d06ae4fcdefa5bb8f990528e21ae",
+    "sha256": {
+      "sol_3-paths.txt": "c112240804be660f7eece17410ce1355d51f50f7eb6ba4fbde07286bccd44648",
+      "shared/normalized.csv.gz": "1bec8fba847e44e518a94974a8acfb97c1d467517be3ed1b961d6ccfc5034432",
+      "shared/returns.csv.gz": "c53ed4882007f7fcf9d1ccaea8aa0a4dd8507ae6380a90898408c4780af80ccb"
+    }
+  },
+  "units": {
+    "prices": "synthetic_cents",
+    "cash": "synthetic_cents_per_old_share",
+    "returns": "exact_ratio"
+  },
+  "variants": {
+    "checked": 43056,
+    "matched": 43056,
+    "known": 33224,
+    "unknown": 9832
+  },
+  "coverage": {
+    "intervals": 599,
+    "keys": 24,
+    "key_end_pairs": 14376,
+    "known_at_end": 11084,
+    "known_final": 11105,
+    "unknown_at_end": 3292,
+    "unknown_final": 3271,
+    "newly_known": 21,
+    "became_unknown": 0,
+    "changed": 22,
+    "unknown_final_reasons": {
+      "EVENT_INCOMPLETE": 1,
+      "EVENT_MISSING": 1,
+      "P0_MISSING": 3242,
+      "P1_MISSING": 27
+    }
+  },
+  "revisions": {
+    "comparable": 22,
+    "changed": 22,
+    "positive": 15,
+    "negative": 7,
+    "max_absolute": {
+      "key": "X09",
+      "end": 322,
+      "asof_final": 324,
+      "status": "CHANGED",
+      "return_at_end": "16/4873",
+      "return_final": "133/4873",
+      "difference": "117/4873",
+      "sign_at_end": "POS",
+      "sign_final": "POS",
+      "reason_at_end": null,
+      "reason_final": null,
+      "changed_inputs": "event"
+    },
+    "mean_absolute_pp_among_changes": "1.828132",
+    "sign_changes": 7,
+    "changed_inputs": {
+      "event": 8,
+      "p0": 7,
+      "p1": 7
+    },
+    "sign_transitions": {
+      "POS->NEG": 7,
+      "POS->POS": 15
+    }
+  },
+  "latest_comparison": {
+    "comparable": 11101,
+    "changed": 1860,
+    "positive": 1859,
+    "negative": 1,
+    "max_absolute": {
+      "key": "X01",
+      "end": 151,
+      "asof": 153,
+      "mode": "LIVE",
+      "total_status": "OK",
+      "unknown_reason": null,
+      "price_return": "10610/5293",
+      "total_return": "8/5293",
+      "difference": "-10602/5293",
+      "cash_effect": "0",
+      "share_effect": "-10602/5293",
+      "price_sign": "POS",
+      "total_sign": "POS"
+    },
+    "mean_absolute_pp_among_changes": "0.492447",
+    "price_known_total_unknown": 0,
+    "total_known_price_unknown": 4,
+    "both_unknown": 3271,
+    "cash_nonzero": 1859,
+    "share_effect_nonzero": 2,
+    "cash_and_share_nonzero": 1,
+    "opposite_signs": 1,
+    "from_zero": 0,
+    "to_zero": 0,
+    "sign_matrix": {
+      "NEG": {
+        "NEG": 104,
+        "ZERO": 0,
+        "POS": 1
+      },
+      "ZERO": {
+        "NEG": 0,
+        "ZERO": 0,
+        "POS": 0
+      },
+      "POS": {
+        "NEG": 0,
+        "ZERO": 0,
+        "POS": 10996
+      }
+    }
+  },
+  "sensitivity": {
+    "double_cash_after_split": {
+      "cases": 1,
+      "comparable": 1,
+      "changed": 1,
+      "positive": 1,
+      "negative": 0,
+      "max_absolute": {
+        "key": "X00",
+        "end": 300,
+        "asof": 302,
+        "scenario": "DOUBLE_CASH_AFTER_SPLIT",
+        "base_return": "7/50",
+        "alternative_return": "9/50",
+        "difference": "1/25",
+        "base_sign": "POS",
+        "alternative_sign": "POS"
+      },
+      "mean_absolute_pp_among_changes": "4.000000",
+      "sign_changes": 0
+    },
+    "force_loss_when_p1_missing": {
+      "cases": 33,
+      "comparable": 4,
+      "changed": 3,
+      "positive": 0,
+      "negative": 3,
+      "max_absolute": {
+        "key": "X13",
+        "end": 182,
+        "asof": 184,
+        "scenario": "FORCE_LOSS_WHEN_P1_MISSING",
+        "base_return": "1071/5429",
+        "alternative_return": "-1",
+        "difference": "-6500/5429",
+        "base_sign": "POS",
+        "alternative_sign": "NEG"
+      },
+      "mean_absolute_pp_among_changes": "109.605820",
+      "unknown_replaced": 29,
+      "known_unchanged": 1,
+      "known_sign_changes": 3
+    }
+  }
+}
