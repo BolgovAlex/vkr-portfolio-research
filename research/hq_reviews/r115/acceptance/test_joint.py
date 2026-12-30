@@ -156,3 +156,12 @@ class Joint(TestCase):
             with self.assertRaises(ValueError):
                 m.apply(state, missing, stage="AFTER")
         self.assertIsNone(m.apply(state, rows, stage="AFTER")["record_decision"])
+
+    def test_bad_field_type(self):
+        rows = self.rows("CMX-200703")
+        state = m.position(rows[0], 1)
+        with self.assertRaises(ValueError):
+            m.apply(state, rows, stage="AFTER", branch=[])
+        for field in ("record", "special", "branch"):
+            with self.assertRaises(ValueError):
+                m.apply(state, [{**rows[0], field: []}], stage="AFTER")

@@ -91,14 +91,27 @@ def apply(
         isinstance(state, dict)
         and {"series", "issue", "old", "free_cash", "seen", "rights"} <= state.keys()
     )
+    fields = (
+        "event_id",
+        "series",
+        "issue",
+        "record",
+        "special",
+        "branch",
+        "effective",
+        "kind",
+        "cash",
+        "ratio",
+        "successor",
+    )
     need(
         all(
-            isinstance(r, dict)
-            and {"event_id", "series", "issue", "record", "special", "branch"}
-            <= r.keys()
+            isinstance(r, dict) and all(isinstance(r.get(k), str) for k in fields)
             for r in rows
         )
     )
+    need(branch is None or isinstance(branch, str))
+    need(isinstance(stage, str) and isinstance(record_stage, str))
     row = rows[0]
     key = row["event_id"]
     need((state["series"], state["issue"]) == (row["series"], row["issue"]))
