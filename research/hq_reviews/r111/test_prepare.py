@@ -52,3 +52,43 @@ class Cases(unittest.TestCase):
             [f.number(x) for x in ("1996-12", "2000-01", "2005-02", "2021-11")],
             [300, 337, 398, 599],
         )
+
+    def test_exact_parquet_filter(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from projection import project
+
+        dates = [datetime(2006, 1, 31), datetime(2006, 2, 28), datetime(2006, 3, 31)]
+        table = pa.table(
+            {
+                "signal_date": pa.array(
+                    [d for d in dates for _ in range(2)], type=pa.timestamp("ns")
+                ),
+                "security_id": ["A", "B"] * 3,
+                "v": [-2.0, 3.0, 5.0, -4.0, -7.0, -8.0],
+            }
+        )
+        selected = [("2006-01-31", "B"), ("2006-02-28", "A")]
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / "test.parquet"
+            pq.write_table(table, src)
+            scan = pq.read_table
+
+            def measured(*args, **kwargs):
+                self.assertIsNotNone(kwargs.get("filters"))
+                result = scan(*args, **kwargs)
+                self.assertEqual(result["v"].to_pylist(), [3.0, 5.0])
+                return result
+
+            with patch.object(pq, "read_table", measured):
+                self.assertEqual(
+                    project(src, selected, "v"),
+                    dict(zip(selected, [3.0, 5.0], strict=True)),
+                )
+            with self.assertRaises(ValueError):
+                project(src, selected + [("2006-01-31", "C")], "v")
+            pq.write_table(pa.concat_tables([table, table]), src)
+            with self.assertRaises(ValueError):
+                project(src, selected, "v")

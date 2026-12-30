@@ -9,6 +9,7 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frame as f
+from projection import project
 
 FIELDS = "signal_date security_id label_end_date available_at_utc status provider_adjusted_return_proxy".split()
 BASE = f.P / "frame"
@@ -31,12 +32,12 @@ def load(calendar, request):
     # Сначала определить индексы нужных строк, затем проецировать величины
     keys = pq.read_table(LABELS, columns=FIELDS[:-1]).to_pylist()
     picked = []
-    pos = []
+    exact = []
     timing = {
         (int(r["s"]), r["key"]): f.utc(r["available"])
         for r in f.read(BASE / "timing.csv.gz")
     }
-    for i, r in enumerate(keys):
+    for r in keys:
         date = r["signal_date"].date().isoformat()
         s = f.number(date)
         if s > 597:
@@ -59,17 +60,14 @@ def load(calendar, request):
             and all(stamp < f.utc(calendar[t]["cutoff"]) for t in request[k]),
             ("зрелость", k),
         )
-        pos.append(i)
+        exact.append((date, r["security_id"]))
         picked.append(k)
     f.need(
         len(picked) == len(set(picked)) and set(picked) == set(request), "полнота меток"
     )
     col = FIELDS[-1]
-    values = (
-        pq.read_table(LABELS, columns=[col])[col]
-        .take(pa.array(pos, type=pa.int64()))
-        .to_pylist()
-    )
+    selected = project(LABELS, exact, col)
+    values = [selected[key] for key in exact]
     f.need(
         all(x is not None and math.isfinite(x) and x >= -1 for x in values),
         "недопустимый прокси",
