@@ -70,6 +70,18 @@ class Integration(unittest.TestCase):
                 self.assertIsNone(r["gap_close_usd"])
                 self.assertEqual(r["gap_price_kind"], "FUND_VALUATION")
 
+    def test_reference_is_not_a_last_trade(self):
+        rows = j.conversions(j.corrections("astra", "sol_4"))
+        dates = {"AGC-200108": "2001-08-28", "HET-200801": "2008-01-25"}
+        seen = []
+        for row in rows:
+            issue = row["event_id"].split("|")[1]
+            if issue in dates:
+                seen.append(issue)
+                self.assertEqual(row["last_positive_prc_date"], dates[issue])
+                self.assertIsNone(row["last_trade_date"])
+        self.assertCountEqual(seen, list(dates) * 2)
+
     def test_unchanged_dates(self):
         rows = j.corrections("astra", "sol_4")
         for r in rows:

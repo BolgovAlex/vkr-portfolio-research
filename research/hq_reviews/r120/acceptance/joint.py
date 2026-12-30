@@ -180,8 +180,26 @@ def r68(patches):
     return out, changes_by_key
 
 
+def normalized_bounds():
+    """Дата в старом архиве не служит доказательством последней сделки"""
+    rows = read("bounds")
+    cutoffs = index(read("cutoffs"), "event_id")
+    for row in rows:
+        event = row["event_id"]
+        legacy = row["confirmed_last_trade"] or None
+        row["archive_reference_date"] = legacy
+        row["last_positive_prc_date"] = None
+        if (event,) in cutoffs:
+            reported = cutoffs[event,]["last_positive_prc_date"]
+            check(reported == legacy, (event, "дата отметки"))
+            row["last_positive_prc_date"] = reported
+        # Вход программы допускает сюда только подтвержденную дату последней сделки
+        row["confirmed_last_trade"] = "UNKNOWN"
+    return index(rows, "event_id")
+
+
 def conversions(patches):
-    bounds = index(read("bounds"), "event_id")
+    bounds = normalized_bounds()
     terms = index(read("conversions"), "event_id")
     check(terms.keys() == bounds.keys() and len(terms) == 10, "состав обменов")
     check(all((r["case_id"],) in terms for r in patches), "посторонний обмен")
@@ -238,6 +256,12 @@ def conversions(patches):
                     issue,
                 )
                 check(quote["regular_close_usable"] == quote["execution_allowed"] == "False", issue)
+                check(
+                    cell(b["last_positive_prc_date"]) == quote["prior_positive_price_reference_date"], issue
+                )
+                check(
+                    applied["last_trade_date"] is None and journal["base"]["last_trade_date"] is None, issue
+                )
                 if is_gap:
                     check(quote["gap_price_kind"] == cell(applied["gap_price_kind"]), issue)
             records.append(
@@ -249,6 +273,9 @@ def conversions(patches):
                     old_cusip=journal["old_cusip"],
                     successor_cusip=journal["successor_cusip"] if term["successor"] else "NOT_APPLICABLE",
                     fraction_rule=journal["fraction_rule"] if term["successor"] else "NOT_APPLICABLE",
+                    archive_reference_date=b["archive_reference_date"],
+                    last_positive_prc_date=b["last_positive_prc_date"],
+                    last_trade_date=applied["last_trade_date"],
                     gap_price_kind=applied["gap_price_kind"],
                     gap_close_usd=applied["gap_close_usd"],
                     state_before=before["state"],
