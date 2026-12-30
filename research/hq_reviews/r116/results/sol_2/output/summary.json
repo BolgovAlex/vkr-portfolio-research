@@ -1,0 +1,183 @@
+{
+  "affected_rows": 734,
+  "complete_without_next_path": {
+    "cta_first_last_ready": 153,
+    "main_last_ready": 153,
+    "old_last_ready": 153,
+    "paths": 232
+  },
+  "coverage": {
+    "CENSORED": 335,
+    "COMPLETE": 31001,
+    "INCOMPLETE": 0,
+    "unit_unknown_paths": 97
+  },
+  "daily_changes": {
+    "cta_first": {
+      "lost_price": 290,
+      "new_price_BAR": 1,
+      "new_price_BASIS": 302,
+      "new_price_unit_unknown": 302,
+      "rows_blocked": 1240,
+      "rows_gained": 1,
+      "rows_kept": 687319,
+      "rows_lost": 290
+    },
+    "main": {
+      "lost_price": 359,
+      "new_price_BAR": 1,
+      "new_price_BASIS": 302,
+      "new_price_unit_unknown": 302,
+      "rows_blocked": 1240,
+      "rows_gained": 1,
+      "rows_kept": 687250,
+      "rows_lost": 359
+    }
+  },
+  "daily_totals": {
+    "cash_failure_rows": 1487,
+    "cta_first_first_bad": 360,
+    "cta_first_price": 292,
+    "cta_first_price_and_unit": 936,
+    "cta_first_ready": 687320,
+    "cta_first_returns": 147,
+    "cta_first_unit": 302,
+    "keys": 658081,
+    "main_first_bad": 398,
+    "main_price": 361,
+    "main_price_and_unit": 936,
+    "main_ready": 687251,
+    "main_returns": 182,
+    "main_unit": 302,
+    "old_first_bad": 100,
+    "old_price": 3,
+    "old_price_and_unit": 1238,
+    "old_ready": 687609,
+    "old_returns": 3,
+    "old_unit": 0,
+    "rows": 688850
+  },
+  "examples": {
+    "price_conflict": {
+      "issue": 36,
+      "main_first_bad": "2011-01-03",
+      "main_price_reason": "PATH_CONFLICT",
+      "signal": "2010-11-30"
+    },
+    "price_restored": {
+      "issue": 85,
+      "old_first_bad": "2019-12-31",
+      "old_price_reason": "BAR",
+      "old_returns": "2020-01-02",
+      "signal": "2019-11-29"
+    },
+    "price_without_unit": {
+      "first_unit_break": "2017-04-03",
+      "issue": 185,
+      "main_first_bad": "2017-04-03",
+      "signal": "2017-03-31"
+    }
+  },
+  "first_session": "2010-08-02",
+  "first_signal": "2010-07-30",
+  "historical_NAV": "UNKNOWN",
+  "input_counts": {
+    "events": 9243,
+    "issues": 423,
+    "keys": 658081,
+    "paths": 31336,
+    "rows": 688850,
+    "shared": 30769
+  },
+  "input_manifest_sha256": "a348be31c85b749741b049717ca5d3f9bb2a3131c2427a6a0d912dac7cc552be",
+  "last_session": "2021-12-31",
+  "last_signal": "2021-11-30",
+  "market_admission": "STOP",
+  "path_membership": {
+    "complete": {
+      "main_to_cta_first": {
+        "BLOCKED": 360,
+        "GAINED": 38,
+        "KEPT": 30603,
+        "LOST": 0
+      },
+      "old_to_cta_first": {
+        "BLOCKED": 99,
+        "GAINED": 1,
+        "KEPT": 30640,
+        "LOST": 261
+      },
+      "old_to_main": {
+        "BLOCKED": 99,
+        "GAINED": 1,
+        "KEPT": 30602,
+        "LOST": 299
+      }
+    },
+    "observed": {
+      "main_to_cta_first": {
+        "BLOCKED": 360,
+        "GAINED": 38,
+        "KEPT": 30938,
+        "LOST": 0
+      },
+      "old_to_cta_first": {
+        "BLOCKED": 99,
+        "GAINED": 1,
+        "KEPT": 30975,
+        "LOST": 261
+      },
+      "old_to_main": {
+        "BLOCKED": 99,
+        "GAINED": 1,
+        "KEPT": 30937,
+        "LOST": 299
+      }
+    }
+  },
+  "path_methods": {
+    "cta_first": {
+      "censored_observed_ready": 335,
+      "complete_ready": 30641,
+      "first_price": 264,
+      "first_price_and_unit": 68,
+      "first_unit": 28,
+      "observed_ready": 30976,
+      "ready_runs": 31319,
+      "recovery_days": 147,
+      "recovery_paths": 147
+    },
+    "main": {
+      "censored_observed_ready": 335,
+      "complete_ready": 30603,
+      "first_price": 302,
+      "first_price_and_unit": 68,
+      "first_unit": 28,
+      "observed_ready": 30938,
+      "ready_runs": 31319,
+      "recovery_days": 182,
+      "recovery_paths": 182
+    },
+    "old": {
+      "censored_observed_ready": 335,
+      "complete_ready": 30901,
+      "first_price": 3,
+      "first_price_and_unit": 97,
+      "first_unit": 0,
+      "observed_ready": 31236,
+      "ready_runs": 31320,
+      "recovery_days": 3,
+      "recovery_paths": 3
+    }
+  },
+  "python": "CPython 3.13",
+  "revision": "3da4708a987c42089328151168c909224444af7a",
+  "scope": "S04_US_DEVELOPMENT_PANEL",
+  "seam_counts": {
+    "cta_first_old_unit_unknown_new_known": 0,
+    "main_old_unit_unknown_new_known": 0
+  },
+  "seam_examples": [],
+  "sessions": 2876,
+  "wide_market_completed_years": 0
+}
