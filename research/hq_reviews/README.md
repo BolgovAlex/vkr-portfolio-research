@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R112](r112/HQ_REVIEW_R112.md) | Помогает ли связь между бумагами предсказывать совместные события | [План](r112/PLAN.md), [прогнозы](r112/README.md), [допуск](r112/ADMISSION.md). Выдано |
+| [R112](r112/HQ_REVIEW_R112.md) | Помогает ли связь между бумагами предсказывать совместные события | [Просмотр](r112/acceptance/README.md), [глава](r112/acceptance/CHAPTER.md), [приемка](r112/acceptance/REVIEW.md) |
 | [R111](r111/HQ_REVIEW_R111.md) | Что меняет связь цен при одинаковых распределениях | [Просмотр](r111/acceptance/README.md), [глава](r111/acceptance/CHAPTER.md), [приемка](r111/acceptance/REVIEW.md) |
 | [R110](r110/HQ_REVIEW_R110.md) | Как собрать обучающие строки без знания будущего | [Программа](r110/acceptance/README.md), [глава](r110/acceptance/CHAPTER.md), [приемка](r110/acceptance/REVIEW.md) |
 | [R109](r109/HQ_REVIEW_R109.md) | Как отказ продажи меняет следующий счет | [Посмотреть счет](r109/acceptance/README.md), [глава](r109/acceptance/CHAPTER.md), [приемка](r109/acceptance/REVIEW.md) |
