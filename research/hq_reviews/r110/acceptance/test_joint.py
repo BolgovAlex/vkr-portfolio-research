@@ -1,0 +1,88 @@
+"""Проверки на границах между пятью частями программы."""
+
+import csv
+from fractions import Fraction
+import gzip
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import joint
+from joint import p
+
+
+class Cases(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.panel = p.Panel(599)
+
+    def test_confirmed(self):
+        item = self.panel.row("X00", 299, 60, 302)
+        self.assertEqual(item[1], Fraction(7, 50))
+        self.assertEqual(item[0], self.panel.row("X00", 299, 60, 301)[0])
+        self.assertIsNone(self.panel.row("X00", 299, 60, 301)[1])
+
+    def test_physical_prefix(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d) / "early.csv.gz"
+            with (
+                gzip.open(target, "wt", newline="") as out,
+                gzip.open(joint.SHARED / "tape.csv.gz", "rt", newline="") as src,
+            ):
+                rows = csv.DictReader(src)
+                writer = csv.DictWriter(out, fieldnames=rows.fieldnames)
+                writer.writeheader()
+                writer.writerows(x for x in rows if int(x["published"]) <= 301)
+            short = p.Panel(301, target)
+            for k in p.CODES:
+                for h in joint.H:
+                    self.assertEqual(
+                        short.row(k, 299, h, 301), self.panel.row(k, 299, h, 301)
+                    )
+            with self.assertRaises(ValueError):
+                short.row("X00", 299, 60, 302)
+
+    def test_correction(self):
+        self.assertNotEqual(
+            self.panel.ret("X11", 296, 296), self.panel.ret("X11", 296, 298)
+        )
+        a = self.panel.row("X11", 296, 12, 296)
+        b = self.panel.row("X11", 296, 12, 299)
+        self.assertEqual(a[0], b[0])
+
+    def test_exit(self):
+        self.assertEqual(self.panel.ret("X15", 399, 399), -1)
+        self.assertIsNone(self.panel.ret("X16", 423, 599))
+        self.assertIsNone(self.panel.ret("X14", 281, 282))
+        self.assertEqual(self.panel.ret("X14", 281, 283), Fraction(209, 3041))
+
+    def test_no_retroactive_feature(self):
+        self.assertIsNone(self.panel.row("X10", 122, 12, 599))
+        self.assertIsNotNone(self.panel.ret("X10", 122, 599))
+
+    def test_not_tradable(self):
+        self.assertEqual(self.panel.member("X08", 160), 0)
+        self.assertIsNotNone(self.panel.ret("X08", 160, 160))
+        self.assertIsNone(self.panel.row("X08", 160, 12, 599))
+
+    def test_width(self):
+        f = [5, 4, 4, 5]
+        k = [3, 3, 3]
+        c = p.spans(f, k, 2)[2]
+        j = p.spans(f, k, 3)[3]
+        self.assertEqual(c, (2, 3))
+        self.assertEqual(joint.ranges(4, 3, 1, c, j), (1, 3))
+        with self.assertRaises(ValueError):
+            joint.ranges(4, 3, 1, c, (2, 3))
+
+    def test_gap(self):
+        self.assertEqual(
+            p.spans([4, None, 4, 5], [None, None, 2], 1), [None, None, None, (2, 2)]
+        )
+        self.assertEqual(joint.ranges(5, None, None, (2, 2), None), (None, None))
+
+    def test_last(self):
+        self.assertIsNone(self.panel.row("X00", 599, 60, 599)[1])
+        self.assertIsNone(self.panel.ret("X00", 300, 299))
