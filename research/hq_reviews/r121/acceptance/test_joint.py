@@ -1,10 +1,13 @@
 import csv
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 import portfolio as app
 
@@ -41,6 +44,7 @@ class Program(unittest.TestCase):
                                 writer = csv.DictWriter(out, fieldnames=reader.fieldnames)
                                 writer.writeheader()
                                 writer.writerows(r for r in reader if r["model"] == model and r[col] <= day)
+                        app.byte_index(root, [f.stem for f in root.glob("*.csv")], root / "offsets.csv")
                         cropped = app.history(model, day, mode, root)
                         self.assertEqual(cropped, [s for s in path if s["date"] <= day])
                         self.assertTrue(cropped[-1]["orders"])
@@ -49,6 +53,38 @@ class Program(unittest.TestCase):
                             self.assertTrue(
                                 set(r).isdisjoint(("filled", "close_cents", "fee_micro", "release"))
                             )
+
+    def test_poison_future(self):
+        day = "2020-11-30"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in (*app.CLOCK, "patches"):
+                (root / (name + ".csv")).write_bytes((app.SHARED / (name + ".csv")).read_bytes())
+            source = Path(app.__file__).parent / "offsets.csv"
+            (root / "offsets.csv").write_bytes(source.read_bytes())
+            for row in app.read(source):
+                if row["day"] > day or row["model"] not in ("*", "B"):
+                    with (root / (row["table"] + ".csv")).open("r+b") as f:
+                        f.seek(int(row["start"]))
+                        f.write(b"\xff" * int(row["length"]))
+            for mode in ("documented", "recorded"):
+                self.assertEqual(app.history("B", day, mode, root), app.history("B", day, mode))
+
+            # Обычный вход CLI с теми же файлами, где испорчены все будущие строки
+            direct = Path.open
+
+            def swap(path, *args, **kwargs):
+                if path.parent == app.SHARED:
+                    path = root / path.name
+                return direct(path, *args, **kwargs)
+
+            with (
+                patch.object(Path, "open", swap),
+                patch.object(sys, "argv", ["portfolio.py", "B", day, "--json"]),
+                redirect_stdout(io.StringIO()) as stream,
+            ):
+                app.main()
+            self.assertEqual(json.loads(stream.getvalue())["packet"]["known_margin_micro"], 208538992)
 
     def test_no_later_payment(self):
         a, b = [app.history("B", "2020-11-30", mode)[-1] for mode in ("documented", "recorded")]

@@ -3,6 +3,7 @@
 import csv
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -88,6 +89,11 @@ def compare(state, ref, control, lots, batches):
 
 
 def run(folder):
+    with tempfile.TemporaryDirectory() as folder_tmp:
+        result = Path(folder_tmp) / "offsets.csv"
+        app.byte_index(app.SHARED, (*app.CLOCK, "patches"), result)
+        check(result.read_bytes() == (Path(__file__).parent / "offsets.csv").read_bytes(), "индекс")
+
     end = "2020-12-30"
     paths = {(m, v): app.history(m, end, v) for m in "HBM" for v in ("recorded", "documented")}
     # В расчет состояния контрольные таблицы не подаются

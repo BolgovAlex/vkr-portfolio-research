@@ -43,6 +43,53 @@ def read(path):
         return list(csv.DictReader(src))
 
 
+def slot(table, row):
+    if table == "patches":
+        return "*", row["case_id"].split("|")[1]
+    return row["model"], row[CLOCK[table]]
+
+
+def byte_index(root, tables, dest):
+    """Однократная подготовка адресов записей статического CSV до запуска счета"""
+    with dest.open("w", encoding="ascii", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["table", "model", "day", "start", "length"])
+        for table in tables:
+            with (root / (table + ".csv")).open("rb") as f:
+                columns = next(csv.reader([f.readline().decode("utf-8")]))
+                previous = None
+                while raw := f.readline():
+                    fields = next(csv.reader([raw.decode("utf-8")], strict=True))
+                    book, when = slot(table, dict(zip(columns, fields, strict=True)))
+                    if previous and (book, when) == previous[:2]:
+                        previous[3] += len(raw)
+                    else:
+                        if previous:
+                            writer.writerow([table, *previous])
+                        previous = [book, when, f.tell() - len(raw), len(raw)]
+                if previous:
+                    writer.writerow([table, *previous])
+
+
+def prefix(root, table, model, asof, ranges):
+    result = []
+    owner = "*" if table == "patches" else model
+    with (root / (table + ".csv")).open("rb", buffering=0) as f:
+        header = f.readline().decode("utf-8")
+        for r in ranges:
+            if r["table"] != table or r["model"] != owner or r["day"] > asof:
+                continue
+            f.seek(int(r["start"]))
+            chunk = f.read(int(r["length"]))
+            if len(chunk) != int(r["length"]):
+                raise ValueError(f"{table} - неполный срез")
+            for row in csv.DictReader([header, *chunk.decode("utf-8").splitlines()]):
+                if slot(table, row) != (owner, r["day"]):
+                    raise ValueError(f"{table} - нарушен индекс")
+                result.append(row)
+    return result
+
+
 def inputs(model, asof, mode, root=SHARED):
     """После отбора по часам событий в расчет поступает только физический префикс"""
     if model not in ("H", "B", "M") or mode not in ("documented", "recorded"):
@@ -50,14 +97,14 @@ def inputs(model, asof, mode, root=SHARED):
     if date.fromisoformat(asof).isoformat() != asof:
         raise ValueError("Дата нужна в формате ГГГГ-ММ-ДД")
     result = {}
+    ranges = read((Path(__file__).parent if root == SHARED else root) / "offsets.csv")
     sources = ("accruals", "settlements") if mode == "documented" else ("entries",)
     for name in ("calendar", "submitted", "outcomes", "marks", *sources):
-        col = CLOCK[name]
-        result[name] = [r for r in read(root / (name + ".csv")) if r["model"] == model and r[col] <= asof]
+        result[name] = prefix(root, name, model, asof, ranges)
     if not any(r["date"] == asof for r in result["calendar"]):
         raise ValueError(f"{model} {asof} - нет закрытия в календаре")
     if mode == "documented":
-        result["patches"] = [r for r in read(root / "patches.csv") if r["case_id"].split("|")[1] <= asof]
+        result["patches"] = prefix(root, "patches", model, asof, ranges)
     return result
 
 
