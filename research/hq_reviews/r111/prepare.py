@@ -105,14 +105,16 @@ def after(members, calendar):
             del r["security_id"]
             if typ == "paths":
                 f.need(k not in status, ("путь", k))
-                status[k] = dict(t=t, key=k, **r)
+                status[k] = dict(t=t, key=k[1], **r)
             else:
                 f.need(k in status, ("событие", k))
-                events.append(dict(t=t, key=k, **r))
+                events.append(dict(t=t, key=k[1], **r))
     flags = [
         dict(t=t, key=k, present_next=int((t + 1, k) in next_keys) if t < 599 else None)
         for t, k in sorted(chosen)
     ]
+    for row in [*status.values(), *events]:
+        f.need((row["t"], row["key"]) in chosen, "ключ ретроспективы")
     return dict(presence=flags, paths=list(status.values()), events=events)
 
 

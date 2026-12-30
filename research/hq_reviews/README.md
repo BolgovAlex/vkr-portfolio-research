@@ -15,6 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R111](r111/HQ_REVIEW_R111.md) | Что меняет связь цен при одинаковых распределениях | [План](r111/PLAN.md), [матрицы](r111/README.md), [допуск](r111/ADMISSION.md). Выдано |
 | [R110](r110/HQ_REVIEW_R110.md) | Как собрать обучающие строки без знания будущего | [Программа](r110/acceptance/README.md), [глава](r110/acceptance/CHAPTER.md), [приемка](r110/acceptance/REVIEW.md) |
 | [R109](r109/HQ_REVIEW_R109.md) | Как отказ продажи меняет следующий счет | [Посмотреть счет](r109/acceptance/README.md), [глава](r109/acceptance/CHAPTER.md), [приемка](r109/acceptance/REVIEW.md) |
 | [R108](r108/HQ_REVIEW_R108.md) | История цен и количество покупок после подтверждений | [Программа](r108/acceptance/README.md), [глава](r108/acceptance/CHAPTER.md), [приемка](r108/acceptance/REVIEW.md) |
