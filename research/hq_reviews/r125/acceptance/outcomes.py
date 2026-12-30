@@ -126,28 +126,60 @@ def query(asof, ticker, root):
     return read_history(*next(windows(asof, root)), ticker)
 
 
+def explain(reason):
+    if reason.startswith("PRICE_LEFT_"):
+        start, end = reason.removeprefix("PRICE_LEFT_").split("_RIGHT_")
+        labels = {
+            "OK": "есть цена",
+            "INVALID": "цена непригодна",
+            "MISSING": "нет строки",
+            "EXCLUDED": "источник вне допуска",
+        }
+        return f"в начале {labels[start]}, в конце {labels[end]}"
+    return {
+        "START_NO_CLOSE": "нет закрытия в начале",
+        "END_NO_CLOSE": "нет закрытия в конце",
+        "END_OUTSIDE": "метка вышла из состава",
+        "CROSSING": "событие по старому выпуску",
+        "EVENT_CROSSING": "событие по старому выпуску",
+        "PROVIDER_MISMATCH": "на двух закрытиях разные поставщики",
+        "NO_ENDPOINT": "нет показателя S03 на конечную дату",
+        "NOT_21_SESSIONS": "интервал отличается от 21 сессии XNYS",
+    }.get(reason, reason)
+
+
 def describe(record):
     yield (
         f"{record['asof']}, {record['ticker']}. Меток в составе {len(record['members'])}, текущая метка "
         + ("есть" if record["current"] else "отсутствует")
     )
     path = record["history"]
-    yield f"{path[0]['start']} - {path[-1]['end']}, 60 интервалов, вне состава на старте {record['outside']}"
+    yield f"{path[0]['start']} - {path[-1]['end']}, {len(path)} интервалов, вне состава на старте {record['outside']}"
     yield f"Известны по снимку {record['known']['snapshot']}, отдельно по S03 {record['known']['s03']}"
-    yield "Начало       Конец        Снимок          S03             Событие"
+    reasons = {}
 
-    def fmt(x):
-        return "UNKNOWN" if x is None else f"{x:.4%}"
+    def fmt(entry):
+        if entry["value"] is not None:
+            return f"{entry['value']:.4%}"
+        key = reasons.setdefault(entry["reason"], len(reasons) + 1)
+        return f"UNKNOWN[{key}]"
 
+    table = []
     for p in path:
         if p["status"] == OUTSIDE:
-            yield f"{p['start']}   {p['end']}   OUTSIDE"
+            table.append(f"{p['start']}   {p['end']}   OUTSIDE")
             continue
         queue = p["exit_or_event"]
         note = ""
         if queue:
             note = ("Выход " if queue["left_index"] else "") + queue["state"]
-        yield f"{p['start']}   {p['end']}   {fmt(p['snapshot']['value']):15} {fmt(p['s03']['value']):15} {note}".rstrip()
+        table.append(
+            f"{p['start']}   {p['end']}   {p['sessions']:<7} {fmt(p['snapshot']):14} {fmt(p['s03']):14} {note}".rstrip()
+        )
+    for reason, index in reasons.items():
+        yield f"[{index}] {explain(reason)} ({reason})"
+    yield "Начало       Конец        Сессий  Снимок         S03            Событие"
+    yield from table
     yield "Две отдельные архивные оценки. Доступность на дату UNKNOWN. Торги STOP"
 
 

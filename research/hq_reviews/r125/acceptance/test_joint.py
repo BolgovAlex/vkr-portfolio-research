@@ -46,6 +46,39 @@ class TestPair(unittest.TestCase):
         self.assertEqual(other["snapshot"], block["snapshot"])
         self.assertIsNone(other["s03"]["TEST"]["value"])
 
+    def test_readable_reasons(self):
+        item = self.evaluate(factor=None, left="EXCLUDED", sessions=22)
+        point = {
+            "start": item["start"],
+            "end": item["end"],
+            "status": "PRESENT",
+            "sessions": 22,
+            "snapshot": item["snapshot"]["TEST"],
+            "s03": item["s03"]["TEST"],
+            "exit_or_event": None,
+        }
+        lines = list(
+            o.describe(
+                {
+                    "asof": pairs.FIRST,
+                    "ticker": "TEST",
+                    "members": ["TEST"],
+                    "current": True,
+                    "history": [point],
+                    "outside": 0,
+                    "known": {"snapshot": 0, "s03": 0},
+                }
+            )
+        )
+        self.assertIn(
+            "[1] в начале источник вне допуска, в конце есть цена (PRICE_LEFT_EXCLUDED_RIGHT_OK)",
+            lines,
+        )
+        self.assertIn(
+            "[2] интервал отличается от 21 сессии XNYS (NOT_21_SESSIONS)", lines
+        )
+        self.assertRegex(lines[-2], r"22\s+UNKNOWN\[1\]\s+UNKNOWN\[2\]")
+
     def test_conflict(self):
         with self.assertRaises(ValueError):
             self.evaluate(crossing=True, factor=None)
