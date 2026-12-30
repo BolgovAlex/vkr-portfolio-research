@@ -50,7 +50,7 @@ def write(path, rows):
 
 
 def prior(month, venues, labels):
-    # Последнее изменение s+1 должно завершиться не позже t−1
+    # Последняя метка оканчивается на end(t−2) = signal(t−1)
     pairs = {k: astra.training(month, labels, k) for k in ("p", "q")}
     widths = {g: selection.width(venues, g) for g in GROUPS}
     return widths, pairs
