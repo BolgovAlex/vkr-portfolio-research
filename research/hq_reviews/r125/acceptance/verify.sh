@@ -24,6 +24,6 @@ do
     "$py" -I -B "$r/run.py" "$PWD" "$out/$role" "$local_dir"
     diff -qr "$r/output" "$out/$role"
 done
-"$py" -I -B -m unittest discover -s "$a"
+R125_PAIRS="$local_dir" "$py" -I -B -m unittest discover -s "$a"
 "$py" -I -B "$a/joint.py" "$out/joint" "$local_dir"
 diff -qr "$a/output" "$out/joint"
