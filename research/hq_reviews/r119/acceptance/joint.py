@@ -328,11 +328,12 @@ if __name__ == "__main__":
             writer.writeheader()
             writer.writerows(data)
     summary = {
-        "first_complete_month": "1977-11",
-        "full_years_available": 44,
-        "verified_windows": 530,
+        "first_joint_calendar_month": "1977-11",
+        "full_common_calendar_years": 44,
+        "verified_calendar_windows": 530,
         "portfolios_run": 0,
         "wind_requests": 0,
+        "wind_requests_saved": "UNKNOWN",
         "realized_effect": "UNKNOWN",
     }
     (target / "summary.json").write_text(
