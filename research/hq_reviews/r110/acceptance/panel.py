@@ -53,6 +53,8 @@ class Panel:
     def member(self, key, t):
         self.cutoff(t)
         q = versions.pick(self.book, "Q", key, t, t)
+        # Проверяем схему Q, сама цена для включения в список не требуется
+        quotes.price(q)
         return None if q is None else q["eligible"]
 
     def _ret(self, key, end, u):

@@ -63,6 +63,18 @@ class Cases(unittest.TestCase):
         self.assertIsNone(self.panel.row("X10", 122, 12, 599))
         self.assertIsNotNone(self.panel.ret("X10", 122, 599))
 
+    def test_missing_eligibility(self):
+        observed = p.versions.pick(self.panel.book, "Q", "X00", 299, 299)
+        with patch.object(
+            p.versions, "pick", return_value=dict(observed, eligible=None)
+        ):
+            with self.assertRaises(ValueError):
+                self.panel.row("X00", 299, 60, 299)
+        with patch.object(p.versions, "pick", return_value=dict(observed, price=None)):
+            self.assertEqual(self.panel.member("X00", 299), 1)
+        with patch.object(p.versions, "pick", return_value=None):
+            self.assertIsNone(self.panel.member("X00", 299))
+
     def test_not_tradable(self):
         self.assertEqual(self.panel.member("X08", 160), 0)
         self.assertIsNotNone(self.panel.ret("X08", 160, 160))
