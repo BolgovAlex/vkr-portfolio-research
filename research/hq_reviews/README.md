@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R122](r122/HQ_REVIEW_R122.md) | Дневные позиции и изменение счета по девяти книгам | [План](r122/PLAN.md), [данные](r122/README.md), [допуск](r122/ADMISSION.md). Выдано |
+| [R122](r122/HQ_REVIEW_R122.md) | Дневной состав и вклад позиций по девяти книгам США | [Команда](r122/acceptance/README.md), [вывод](r122/acceptance/CHAPTER.md), [приемка](r122/acceptance/REVIEW.md) |
 | [R121](r121/HQ_REVIEW_R121.md) | Портфель и сохраненные заявки на дату | [Запуск](r121/acceptance/README.md), [вывод](r121/acceptance/CHAPTER.md), [приемка](r121/acceptance/REVIEW.md) |
 | [R120](r120/HQ_REVIEW_R120.md) | Дивиденды FE и T, конверсии AGC, HET и CBE | [Что изменилось](r120/acceptance/CHAPTER.md), [учет](r120/acceptance/README.md), [приемка](r120/acceptance/REVIEW.md) |
 | [R119](r119/HQ_REVIEW_R119.md) | Пересечение потребностей по выпускам и повторный допуск после разрывов | [Расчет](r119/acceptance/CHAPTER.md), [приемка](r119/acceptance/REVIEW.md). Применимость котировок и условия проверки выпуска |
