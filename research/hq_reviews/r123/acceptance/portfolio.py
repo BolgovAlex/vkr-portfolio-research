@@ -67,9 +67,12 @@ def patch(rows, changes):
             old, new = r[field], fact[field]
             if old == "UNKNOWN":
                 current[field] = new
-            elif new != "UNKNOWN" and old != new:
-                if field != "rate" or Fraction(old) != Fraction(new):
-                    raise ValueError(f"Перезапись {k} {field}")
+            elif (
+                new != "UNKNOWN"
+                and old != new
+                and (field != "rate" or Fraction(old) != Fraction(new))
+            ):
+                raise ValueError(f"Перезапись {k} {field}")
         updated.append(current)
     if applied != changes.keys():
         raise ValueError("Нет исходной строки события")
