@@ -15,7 +15,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R123](r123/HQ_REVIEW_R123.md) | Условия выплат по восстановленным позициям | [План](r123/PLAN.md), [данные](r123/README.md), [допуск](r123/ADMISSION.md). Выдано |
+| [R123](r123/HQ_REVIEW_R123.md) | Уточненные суммы дивидендных прав на исторические позиции | [Портфель](r123/acceptance/README.md), [вывод](r123/acceptance/CHAPTER.md), [приемка](r123/acceptance/REVIEW.md) |
 | [R122](r122/HQ_REVIEW_R122.md) | Дневной состав и вклад позиций по девяти книгам США | [Команда](r122/acceptance/README.md), [вывод](r122/acceptance/CHAPTER.md), [приемка](r122/acceptance/REVIEW.md) |
 | [R121](r121/HQ_REVIEW_R121.md) | Портфель и сохраненные заявки на дату | [Запуск](r121/acceptance/README.md), [вывод](r121/acceptance/CHAPTER.md), [приемка](r121/acceptance/REVIEW.md) |
 | [R120](r120/HQ_REVIEW_R120.md) | Дивиденды FE и T, конверсии AGC, HET и CBE | [Что изменилось](r120/acceptance/CHAPTER.md), [учет](r120/acceptance/README.md), [приемка](r120/acceptance/REVIEW.md) |
