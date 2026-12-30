@@ -308,6 +308,13 @@ def examples(ledger, groups):
             (t, "orders"),
         )
         state = after["next_state"]
+        sales = sum(v for k, v in state["claims"].items() if "/S/" in k)
+        rights = sum(v for k, v in state["claims"].items() if "/D/" in k)
+        need(
+            (sales, rights, sales + rights)
+            == (int(line["sales"]), int(line["earned"]), int(line["claims"])),
+            (t, "claims"),
+        )
         answers.append(
             {
                 "step": t,
@@ -317,6 +324,9 @@ def examples(ledger, groups):
                 "allowed": before["allowed"],
                 "gate": line["gate"],
                 "cash": state["cash"],
+                "sale_claims": sales,
+                "dividend_claims": rights,
+                "total_claims": sales + rights,
                 "after": int(line["nav_after"]),
                 "old": state["old"],
             }
