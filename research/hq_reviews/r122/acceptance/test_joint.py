@@ -1,7 +1,9 @@
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from fractions import Fraction
+from io import StringIO
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -123,3 +125,20 @@ class Account(unittest.TestCase):
         data["fills"][0]["fee"] = "0"
         with self.assertRaisesRegex(ValueError, "fee"):
             p.history(data)
+
+    def test_execution_price_and_close(self):
+        data = p.inputs("2019", "H", "2019-01-02")
+        mark = next(
+            r for r in data["marks"] if r["date"] == "2019-01-02" and r["issue"] == "81"
+        )
+        for quote, label, expected in [
+            ("27.99", "цена исполнения расходится", Fraction("9628.56")),
+            ("UNKNOWN", "отметка закрытия неизвестна", None),
+        ]:
+            mark["main"] = quote
+            s = p.history(data)[-1]
+            self.assertEqual(s["positions"]["81"], 344)
+            self.assertEqual(s["values"]["81"], expected)
+            with redirect_stdout(StringIO()) as out:
+                p.describe(s)
+            self.assertIn("исполнено 344 по 28.000000, " + label, out.getvalue())

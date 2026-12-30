@@ -206,6 +206,11 @@ def describe(state):
             "NO_RECORD": "записи исполнения нет",
             "RECORDED": f"исполнено {number(r['qty'])} по {number(r['price'])}",
         }[r["status"]]
+        if r["status"] == "RECORDED":
+            if r["mark_match"] is False:
+                detail += ", цена исполнения расходится с отметкой закрытия"
+            elif r["mark_match"] is None:
+                detail += ", отметка закрытия неизвестна"
         print(
             f"Подача {r['date']} выпуск {r['issue']} - {r['ordered']} по лимиту {number(r['limit'])}, {detail}"
         )
