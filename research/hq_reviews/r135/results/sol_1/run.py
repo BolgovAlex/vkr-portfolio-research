@@ -273,6 +273,12 @@ def section(data):
     scope = summary["scope"]
     coverage = summary["coverage"]
     moves = summary["transfers"]["STRICT"]
+    above_tolerance = moves["moved"] - moves["d_at_most_1e_10"]
+    size = moves["moved_median_bp"]
+    size_text = f"{size:.2e}" if isinstance(size, (int, float)) and 0 < size < 0.005 else show(size)
+    strict_pairs = [r for r in data["comparisons"] if r["period"] == "STRICT" and r["mask"] == "ALL_FOUR"]
+    directions = {r["contrast"]: r["mean_delta_rho"] for r in strict_pairs}
+    strict_below_all = all(isinstance(value, (int, float)) and value < 0 for value in directions.values())
     lines = [
         "# Ранговый Ridge на сохраненных составах J16",
         "",
@@ -287,8 +293,9 @@ def section(data):
         "Ridge обучается на центрированных рангах шести полей со штрафом 1 к наклонам. "
         "Каждому зрелому месяцу соответствует единичная масса независимо от числа выпусков. "
         "На общей поддержке каждая пара использует одно и то же полное сечение и равные веса месяцев. "
-        "Верхняя четверть сравнивается со средней доходностью состава. На границе ничьи оставшиеся "
-        "места распределяются между совпадающими прогнозами поровну",
+        "Контроли - обратный ранг 21-сессионного моментума, среднее исторических сценариев H "
+        "и среднее сценариев прежнего бустинга B. Верхняя четверть сравнивается со средней доходностью "
+        "состава. На границе ничьи оставшиеся места распределяются между совпадающими прогнозами поровну",
         "",
         "| Период | Ridge минус контроль | Общих дат | Средний Спирмен Ridge | Средний Спирмен контроля | Δ Спирмена | Плюс / минус / ничья | Δ верхней четверти, б.п. |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -301,6 +308,17 @@ def section(data):
             f"{show(row['mean_control_rho'], digits=4)} | {show(row['mean_delta_rho'], digits=4)} | "
             f"{row['rho_positive']} / {row['rho_negative']} / {row['rho_ties']} | {show(row['mean_delta_quarter_bp'])} |"
         )
+    if strict_below_all:
+        strict_boost = next(row for row in strict_pairs if row["contrast"] == "ridge-boost")
+        caption = (
+            f"На строгих датах Ridge уступил всем трем контролям по среднему Спирмену. "
+            f"В сравнении с B средняя парная разница {show(strict_boost['mean_delta_rho'], digits=4)}, "
+            f"при {strict_boost['rho_positive']} выигрышах по датам против "
+            f"{strict_boost['rho_negative']} проигрышей. Верхняя четверть Ridge относительно "
+            f"верхней четверти B дала разницу {show(strict_boost['mean_delta_quarter_bp'])} б.п. "
+            "Частота выигрышей, средняя величина разницы и доходность верхней четверти измеряют разные свойства"
+        )
+        lines.extend(["", caption])
     lines.extend([
         "",
         "Фактические знаменатели каждой пары и число констант вынесены в сводки. Для проверки "
@@ -334,15 +352,19 @@ def section(data):
         "",
         f"Ridge дал {moves['moved']} положительных переводов из {moves['forecast']} прогнозов "
         f"на строгом участке, или {show(moves['moved_share'], 100)}%. Медиана положительного "
-        f"перевода {show(moves['moved_median_bp'])} б.п. входящего капитала. "
+        f"перевода {size_text} б.п. входящего капитала. "
         f"Число срабатываний по ограничениям - {limits}. При совпадении пределов отмечаются оба. "
-        f"В {moves['no_move_with_forecast']} случаях с прогнозом покупки остались прежними, "
+        f"Прогнозов с неизмененными покупками {moves['no_move_with_forecast']}, "
         f"в том числе константа {moves['constant_score']}, отсутствие разрешенной пары "
         f"{moves['no_feasible_pair']}, отсутствие положительного разрыва {moves['no_positive_gap']}. "
         f"Ничьих оценок внутри состава {moves['score_ties']}, ничьих при максимальном улучшении "
         f"{moves['selected_gap_ties']}. Недопуск {moves['not_ready']}, прогрев {moves['warmup']}. "
-        f"Сохранено {moves['d_at_most_1e_10']} положительных переводов до 10⁻¹⁰ доли. [Переводы](transfers.csv)",
+        f"Сохранено {moves['d_at_most_1e_10']} положительных переводов до 10⁻¹⁰ доли. "
+        f"Выше этого порога {above_tolerance} переводов на {moves['forecast']} прогнозов. [Переводы](transfers.csv)",
         "",
+        *(["Среди переводов выше численного порога медиана достигает ограничения 100 б.п., "
+           f"так как у {moves['one_percent']} из {above_tolerance} срабатывает предел 1% входящего капитала", ""]
+          if above_tolerance > 0 and 2 * moves["one_percent"] > above_tolerance else []),
         "Каждое сравнение начинается с прежнего H. Перевод сохраняет общую долю акций, оборот "
         "и исходную комиссию. Ранговое качество и допустимый размер описывают разные свойства. "
         "Последующий счет, результат реального исполнения и преимущество на независимом окне "
