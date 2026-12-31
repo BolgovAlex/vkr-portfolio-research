@@ -35,6 +35,8 @@ def build(dest):
                 r["elapsed"],
                 r["pending"],
                 r["unknown"],
+                u["common_session"],
+                u["censored"],
             ]
         rows.append(
             [
