@@ -1,0 +1,88 @@
+{
+  "run_id": "R132-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "US-HBM-SENSITIVITY",
+  "reason_for_run": "Проверка влияния пропусков, хвостов и издержек на порядок капиталов, покупки и права",
+  "stage": "development",
+  "protocol_id": "401a20b28eb284f5e3a0e8c562c53a8c6f57c536",
+  "code_version_or_hash": "7a8b286d6b55c32cfcd9e4608335c7d47047fd07",
+  "input_hashes": {
+    "research/hq_reviews/r132/local.sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3",
+    "research/hq_reviews/r132/feed.py": "55623d95f6b45bae7717b3f4f29e8f0144b1c9e67e53e47c39ea3759f6390960",
+    "research/hq_reviews/r132/PLAN.md": "555d2b654e5578fd47ce77d0492340b92e04a216b29945b7ff4942db32d49ea4",
+    "research/hq_reviews/r132/acceptance/PLAN.md": "90bf2cf4decb64afadc413ad0c32956fa579423521a9d1e310bf5bb02be65f3f",
+    "research/hq_reviews/r132/results/astra/output/summary.json": "9bb60077bb8c8427f5ab4083d35628d8ca2df4e97ba28078572cca3736403edd",
+    "research/hq_reviews/r132/results/sol_1/output/summary.json": "f16c8874284cc5aea3ef80d733a343bcf813f558288d9229a6cdfcc0a70e06e3",
+    "research/hq_reviews/r132/results/sol_2/output/summary.json": "34abed5adb1ab32ea59e0c51520883b47416bface7cf33bee6fdf92e12463163",
+    "research/hq_reviews/r132/results/sol_3/output/summary.json": "33495c028abe4083e75c2ed60878d1e113de2b1f5525f2f16f1526d47c6c9bf8",
+    "research/hq_reviews/r132/results/sol_4/output/summary.json": "303f89456965504e4c3c3d7abe1cc2a40118aa60f61f87f02a2cd8da94a8ddd0"
+  },
+  "data_period": "1996-12-31 / 2021-12-31",
+  "fit_label_cutoff": "60 интервалов с окончанием строго до сигнала",
+  "configuration": {
+    "policies": [
+      "H",
+      "B",
+      "M",
+      "E"
+    ],
+    "fee": 0.0003,
+    "nominal_start": "2010-07-30",
+    "initial": 100000,
+    "versions": "CPython 3.13.2, NumPy 2.3.5, SciPy 1.17.0, threadpoolctl 3.6.0",
+    "threads": 1,
+    "aggregate_plan": "02b320ce549ab9e535db69b7fac212e567f06b45",
+    "slippage_bp": [
+      0,
+      1,
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "free": true,
+    "ranks": [
+      0.05,
+      0.95
+    ],
+    "unknown": [
+      -1,
+      0,
+      1
+    ],
+    "solves_astra": 705,
+    "solves_sol2": 261,
+    "training": 0
+  },
+  "seed": null,
+  "started_at": "2026-12-31T12:18:42Z",
+  "ended_at": "2026-12-31T12:18:43Z",
+  "outputs": [
+    "output/summary.json",
+    "output/leaders.csv"
+  ],
+  "metrics": {
+    "common_months": 270,
+    "conditional_months": 300,
+    "unknown_vectors": 243,
+    "nominal_rows": 3836,
+    "wide_market_years": 0
+  },
+  "errors": [],
+  "review": {
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "Сопоставление капиталов и порядков",
+      "Количество, размер прав и охват",
+      "Чистая копия и проверка описи"
+    ],
+    "evidence": [
+      "REVIEW.md",
+      "inputs.json"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
