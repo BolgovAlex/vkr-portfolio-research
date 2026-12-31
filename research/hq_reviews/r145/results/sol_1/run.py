@@ -2,6 +2,7 @@
 
 from collections import Counter
 import csv
+from decimal import Decimal
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -30,6 +31,7 @@ METRICS = {
 COUNT_FIELDS = ("same", "false_full", "extra_cut", "impossible", "flat_full", "flat_cut",
                 "flat_stop", "unsafe", "raw_false_admit", "both_cut", "both_cut_unsafe",
                 "unsafe_with_guard_stop", "history_exceeds_room", "common")
+REV = "2de585af9de5702a210b73c0ab98500e9912ad2c"
 
 
 class StudyStop(ValueError):
@@ -173,6 +175,31 @@ def section(counts, amounts, date_counts):
         name, _, _ = METRICS[r["metric"]]
         cells = (r["book"], name, sample_names[r["sample"]], r["n"], r["nonzero"], ru(r["mean"]), r["unit"])
         amounts_text.append("| " + " | ".join(map(str, cells)) + " |")
+    feasible = ""
+    if not any(r["impossible"] for r in counts) and all(r["unsafe"] == r["both_cut_unsafe"] for r in counts):
+        feasible = (
+            "Защищенный план существует на всех датах. Во всех случаях недофинансирования "
+            "статичный вариант уже сокращал исходный пакет, требовалось сократить его сильнее"
+        )
+    nominal = ""
+    summaries = {key: [r["mean"] for r in amounts if r["metric"] == key]
+                 for key in ("limited_gap", "history_cut")}
+    if all(x not in ("WITHHELD", "UNKNOWN") for group in summaries.values() for x in group):
+        ranges = {key: (min(map(Decimal, values)), max(map(Decimal, values)))
+                  for key, values in summaries.items()}
+        room_min, room_max = ranges["limited_gap"]
+        cut_min, cut_max = ranges["history_cut"]
+        nominal = (
+            f"По трем счетам средний запас при свободных пропорциях составляет от "
+            f"{ru(f'{room_min:.4f}')} до {ru(f'{room_max:.4f}')} п.п. исходного капитала. "
+            f"Среднее дополнительное сокращение по истории составляет от {ru(f'{cut_min:.2f}')} "
+            f"до {ru(f'{cut_max:.2f}')} п.п"
+        )
+    if all(r["history_exceeds_room"] == r["unsafe"] for r in counts) and any(r["unsafe"] for r in counts):
+        nominal += (". " if nominal else "") + (
+            "Во всех недофинансированных случаях даже верхняя оценка свободного вложения "
+            "при сохранении исходного общего номинала лежит ниже статичного вложения"
+        )
     return f"""# Защита капитала с учетом незавершенных годовых окон
 
 Фиксация денежной доли на уровне 75% дает недостаточный остаток хотя бы на одном счете в {date_counts['unsafe_any']} из {date_counts['dates']} общих дат. На всех трех счетах одновременно такой результат наблюдается в {date_counts['unsafe_all']} датах
@@ -186,6 +213,8 @@ def section(counts, amounts, date_counts):
 | Счет | Дат | Совпадение | Ложный полный допуск | Большее сокращение | Невозможность | Статика ниже D | Оба сокращают | Статика ниже D при обоих сокращениях |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(counts_text)}
+
+{feasible}
 
 Дефицит равен положительной части разности D и денег после статичного плана. Дополнительное сокращение измеряется как разность вложений статичного и защищенного планов на общих допустимых ключах. Величины в USD рассчитаны по капиталу каждого входящего счета и усреднены по указанному множеству. Нулевые вклады остаются в знаменателе, отказы выделены отдельно
 
@@ -201,11 +230,13 @@ def section(counts, amounts, date_counts):
 |---|---|---|---:|---:|---:|---|
 {chr(10).join(amounts_text)}
 
+{nominal}
+
 На вымышленном счете с пиком 120 000 USD и текущим капиталом 100 000 USD история требует оставить 90 000 USD. Если статичный план оставляет 75 000 USD, его недофинансирование составляет 15 п.п. входящего капитала, или 15 000 USD. Это верно и тогда, когда для достижения 75% уже пришлось сократить исходный пакет
 
-Границы относятся к модели одновременного полного обесценения акций и к номиналу разовых сделок. Для оценки вероятности убытка, годового VaR и результата нового связанного счета нужны отдельные проверки
+В R141 ни одно из 259 наблюдаемых окон H, B или M не дало годовой потери выше 25%. Здесь проверяется резерв на случай полного обесценения акций. Для оценки вероятности убытка, годового VaR и результата нового связанного счета нужны отдельные проверки
 
-[Счетчики](counts.csv), [агрегаты](amounts.csv)
+[Счетчики](counts.csv), [агрегаты](amounts.csv), [годовые окна R141](https://github.com/BolgovAlex/vkr-portfolio-research/blob/{REV}/research/hq_reviews/r141/acceptance/CHAPTER.md)
 """
 
 
