@@ -19,7 +19,11 @@ TABLES = ("pairs", "decomposition", "risk", "intervals", "late")
 
 
 def fmt(value, digits=3):
-    return f"{value:.{digits}f}".replace(".", ",") if value is not None else "UNKNOWN"
+    if value is None:
+        return "UNKNOWN"
+    if value and round(value, digits) == 0:
+        return f"{value:.8f}".rstrip("0").replace(".", ",")
+    return f"{value:.{digits}f}".replace(".", ",")
 
 
 def show(row, metric="mean_bps", divisor=1, digits=3):
@@ -53,15 +57,19 @@ def section(data):
     controls = []
     for name in study.CONTROLS:
         p = ("robust/control", name, "delayed")
+        observed = pairs[*p, "growth"]
         controls.append(f'| {name} | {show(pairs[*p, "growth"])} | {ci(intervals[*p, "growth", 6])} | '
-                        f'{show(pairs[*p, "turnover"], divisor=100)} | {pairs[*p, "growth"]["pairs"]} |')
+                        f'{show(pairs[*p, "turnover"], divisor=100)} | {observed["positive"]} / {observed["pairs"]} |')
     splitting = []
     for left, right in (*study.LEGS[1:], study.LEGS[0]):
         cells = " | ".join(show(legs[left, right, m]) for m in study.COMPONENTS)
         splitting.append(f"| {left} минус {right} | {cells} | {legs[left, right, 'price']['pairs']} |")
     risk = []
     for r in data["risk"]:
-        risk.append(f'| {r["method"]} | {show(r, "lower_5_bps")} | {r["negative"]} / {r["pairs"]} | '
+        tail = show(r, "lower_5_bps")
+        if r["lower_5_bps"] is None and r["pairs"] and r["negative"] >= r["tail_mass_months"]:
+            tail += ", знак минус"
+        risk.append(f'| {r["method"]} | {tail} | {r["negative"]} / {r["pairs"]} | '
                     f'{fmt(None if r["negative_share"] is None else 100 * r["negative_share"], 2)} |')
     lengths = [
         f'| {length} | {ci(intervals[*principal, "investment", length], 100)} | '
@@ -88,11 +96,11 @@ def section(data):
 | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(splitting)}
 
-Ожидаемая выручка от продаж учитывается в конечной стоимости по номиналу. Возможность потратить ее до покупки зависит от режима кассы. Расходы уже входят в начальный для месячной переоценки капитал A
+Ожидаемая выручка от продаж учитывается в конечной стоимости по номиналу. Возможность потратить ее до покупки зависит от режима кассы. Расходы уже входят в начальный для месячной переоценки капитал A. При равном F часть роста множителя составляет {show(legs["matched", "radial", "multiplier"])} б.п., после дополнительного вложения и перераспределения добавляется {show(legs["retain", "matched", "multiplier"])} б.п.
 
 ## Хвост и условия продолжения
 
-Среднее нижних 5% лог-ростов использует дробную массу крайнего наблюдения. Доля отрицательных месяцев рассчитана по общей поддержке трех пакетов robust при delayed
+Среднее нижних 5% лог-ростов использует дробную массу крайнего наблюдения. Масса хвоста равна {fmt(data["risk"][0]["tail_mass_months"], 1)} месяца. Доля отрицательных месяцев рассчитана по общей поддержке трех пакетов robust при delayed
 
 | Метод | Нижние 5%, б.п. | Отрицательные месяцы | Доля, % |
 | --- | ---: | ---: | ---: |
@@ -106,7 +114,7 @@ def section(data):
 
 Основной допуск требует нижней границы F выше нуля и нижней границы лог-роста строго выше минус {fmt(data["threshold_bps"])} б.п. Результат - {labels[gate["advance"]]}. Для превосходства по росту нужна положительная нижняя граница и средний эффект не ниже {fmt(data["threshold_bps"])} б.п. Результат - {labels[gate["growth_superiority"]]}
 
-| Контроль после retain при delayed | Лог-рост robust минус контроль, б.п. | 95% ДИ, 6 мес. | Оборот, п.п. | Пар |
+| Контроль после retain при delayed | Лог-рост robust минус контроль, б.п. | 95% ДИ, 6 мес. | Оборот, п.п. | Положительных разностей / пар |
 | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(controls)}
 
