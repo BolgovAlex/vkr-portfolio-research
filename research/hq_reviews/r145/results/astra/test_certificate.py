@@ -40,11 +40,12 @@ class TestCertificate(unittest.TestCase):
     def test_peak_and_expiry(self):
         row = dict(history=(Q(120),) + (Q(100),) * 11, D=Q(9, 10), e=Q(0),
                    x=(Q(2, 25),) * 3, c=(Q(0),) * 3)
-        flat = feed.protect(row, feed.KEEP)
+        flat: dict = feed.protect(row, feed.KEEP)
+        rolling: dict = feed.protect(row, row["D"])
         self.assertEqual(flat["status"], "FULL")
         self.assertEqual(flat["plan"]["cash"] * 100, Q("75.9928"))
         self.assertEqual(check(row)[2][0], "CASH")
-        self.assertEqual(feed.protect(row, row["D"])["plan"]["stock"] * 100, Q(100000, 10003))
+        self.assertEqual(rolling["plan"]["stock"] * 100, Q(100000, 10003))
         now: dict = dict(row, history=(Q(100),) * 12, D=feed.KEEP)
         self.assertEqual(certificate(now)["status"], "FULL")
         with self.assertRaises(ValueError):
