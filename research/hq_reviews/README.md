@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R144](r144/HQ_REVIEW_R144.md) | Прогноз преимущества и выбор между двумя структурами Келли | [План](r144/PLAN.md), [данные и команды](r144/CONTRACT.md) |
 | [R143](r143/HQ_REVIEW_R143.md) | Перенос внутри покупок и продаж при том же обороте | [Результат](r143/acceptance/CHAPTER.md), [проверка](r143/acceptance/REVIEW.md), [повтор](r143/acceptance/README.md) |
 | [R142](r142/HQ_REVIEW_R142.md) | Состав, доля акций и прямые издержки в разности ES | [Результат](r142/acceptance/CHAPTER.md), [проверка](r142/acceptance/REVIEW.md), [повтор](r142/acceptance/README.md) |
 | [R141](r141/HQ_REVIEW_R141.md) | Годовые потери и выбор худших периодов | [Результат](r141/acceptance/CHAPTER.md), [проверка](r141/acceptance/REVIEW.md), [повтор](r141/acceptance/README.md) |
