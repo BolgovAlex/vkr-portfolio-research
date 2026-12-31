@@ -192,9 +192,18 @@ def _sum(books, group, radius, arm):
 
 
 def section(summary):
-    books = summary["books"]
+    books = {book: summary["books"][book] for book in ("H", "B", "M")}
+    arms = ("K", "J")
     radius = summary["primary_radius"]
-    k, j = (_sum(books, "UNKNOWN", radius, arm) for arm in ("K", "J"))
+    labels = {
+        "KEEP_ACTIVE": "KEEP с действием",
+        "KEEP_EMPTY": "KEEP без действия",
+        "TRIM_ACTIVE": "TRIM с действием",
+        "TRIM_EMPTY": "TRIM без действия",
+        "STOP": "STOP",
+    }
+    outcome_header = " | ".join(labels[key] for key in OUTCOMES)
+    k, j = (_sum(books, "UNKNOWN", radius, arm) for arm in arms)
     k_active = k["KEEP_ACTIVE"] + k["TRIM_ACTIVE"]
     j_active = j["KEEP_ACTIVE"] + j["TRIM_ACTIVE"]
     lines = [
@@ -202,8 +211,8 @@ def section(summary):
         "",
         f"При диапазоне стоимости замороженных позиций ±10% условные ненулевые "
         f"действия получены у K в {k_active} из {k['cases']} состояний UNKNOWN "
-        f"и у J в {j_active} из {j['cases']}. Из них сокращение покупок добавило "
-        f"{k['TRIM_ACTIVE']} допусков K и {j['TRIM_ACTIVE']} допусков J",
+        f"и у J в {j_active} из {j['cases']}. Сокращение покупок увеличило число "
+        f"допущенных непустых пакетов на {k['TRIM_ACTIVE']} у K и на {j['TRIM_ACTIVE']} у J",
         "",
         "После округления заявок продажи фиксируются. У каждой продажи "
         "известной бумаги может остаться одна акция. Покупки проверяются "
@@ -212,12 +221,13 @@ def section(summary):
         "и ранее начатые обязательства фиксированы. Лимиты и защита "
         "сегодняшнего годового старта считаются от капитала с измененной оценкой",
         "",
-        "| Счет | План | UNKNOWN | Исходное действие | Действие после сокращения | "
-        "Исходно пусто | Пусто после сокращения | STOP | Из STOP с лимитом замороженного выпуска |",
+        "| Счет | План | UNKNOWN | Исходное действие | Добавлено непустых действий | "
+        "Исходно пусто | Добавлено пустых пакетов | STOP | Из STOP с лимитом замороженного выпуска |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for name, book in books.items():
-        for arm, stats in book["UNKNOWN"][radius]["arms"].items():
+        for arm in arms:
+            stats = book["UNKNOWN"][radius]["arms"][arm]
             c = stats["outcomes"]
             lines.append(
                 f"| {name} | {arm} | {stats['cases']} | {c['KEEP_ACTIVE']} | {c['TRIM_ACTIVE']} | "
@@ -228,10 +238,12 @@ def section(summary):
     lines += [
         "",
         f"Группа UNKNOWN занимает {m['eligible']} разных месяцев на трех счетах. "
-        f"Ненулевые действия получены на {m['K']} разных месяцах у K и "
-        f"на {m['J']} у J после учета пересечений дат между счетами. "
+        f"Число разных месяцев с ненулевыми действиями составило {m['K']} у K и {m['J']} у J. "
+        "Общие для счетов даты посчитаны один раз. "
         "Пустой пакет означает отсутствие известных заявок в текущем составе. "
         "Подтвержденные выходы уже входят в исходное состояние",
+        "",
+        "Парная таблица показывает допуск непустых пакетов после сокращения покупок",
         "",
         "| Счет | Пар UNKNOWN | Оба | Только K | Только J | Ни один |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
@@ -245,24 +257,22 @@ def section(summary):
 
     lines += [
         "",
-        "| Диапазон | План | UNKNOWN | KEEP с действием | TRIM с действием | "
-        "KEEP без действия | TRIM без действия | STOP |",
+        f"| Диапазон | План | UNKNOWN | {outcome_header} |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for d, pct in (("0", "0%"), ("1/10", "10%"), ("1", "100%")):
-        for arm in ("K", "J"):
+        for arm in arms:
             counts = _sum(books, "UNKNOWN", d, arm)
             values = " | ".join(str(counts[key]) for key in OUTCOMES)
             lines.append(f"| {pct} | {arm} | {counts['cases']} | {values} |")
 
     lines += [
         "",
-        "| Покрытие при диапазоне 10% | План | Состояний | KEEP с действием | "
-        "TRIM с действием | KEEP без действия | TRIM без действия | STOP |",
+        f"| Покрытие при диапазоне 10% | План | Состояний | {outcome_header} |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for group in ("FULL", "PARTIAL"):
-        for arm in ("K", "J"):
+        for arm in arms:
             counts = _sum(books, group, radius, arm)
             values = " | ".join(str(counts[key]) for key in OUTCOMES)
             lines.append(f"| {group} | {arm} | {counts['cases']} | {values} |")
