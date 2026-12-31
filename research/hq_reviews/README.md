@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R145](r145/HQ_REVIEW_R145.md) | Защита капитала на год и допустимая часть предложения | [План](r145/PLAN.md), [данные и команды](r145/CONTRACT.md) |
+| [R145](r145/HQ_REVIEW_R145.md) | Защита капитала на год | [Результат](r145/acceptance/CHAPTER.md), [проверка](r145/acceptance/REVIEW.md), [прогресс](r145/acceptance/PROGRESS.md) |
 | [R144](r144/HQ_REVIEW_R144.md) | Выбор структуры по прогнозу преимущества | [Результат](r144/acceptance/CHAPTER.md), [проверка](r144/acceptance/REVIEW.md), [повтор](r144/acceptance/README.md) |
 | [R143](r143/HQ_REVIEW_R143.md) | Перенос внутри покупок и продаж при том же обороте | [Результат](r143/acceptance/CHAPTER.md), [проверка](r143/acceptance/REVIEW.md), [повтор](r143/acceptance/README.md) |
 | [R142](r142/HQ_REVIEW_R142.md) | Состав, доля акций и прямые издержки в разности ES | [Результат](r142/acceptance/CHAPTER.md), [проверка](r142/acceptance/REVIEW.md), [повтор](r142/acceptance/README.md) |
