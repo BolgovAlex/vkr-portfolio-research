@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R143](r143/HQ_REVIEW_R143.md) | Перенос внутри покупок и продаж при том же обороте | [План](r143/PLAN.md), [данные и команды](r143/CONTRACT.md) |
 | [R142](r142/HQ_REVIEW_R142.md) | Состав, доля акций и прямые издержки в разности ES | [Результат](r142/acceptance/CHAPTER.md), [проверка](r142/acceptance/REVIEW.md), [повтор](r142/acceptance/README.md) |
 | [R141](r141/HQ_REVIEW_R141.md) | Годовые потери и выбор худших периодов | [Результат](r141/acceptance/CHAPTER.md), [проверка](r141/acceptance/REVIEW.md), [повтор](r141/acceptance/README.md) |
 | [R140](r140/HQ_REVIEW_R140.md) | Когда выпускать покупки после продаж | [Результат](r140/acceptance/CHAPTER.md), [программа](r140/results/sol_4/README.md), [сводка](r140/acceptance/PROGRESS.md), [приемка](r140/acceptance/REVIEW.md) |
