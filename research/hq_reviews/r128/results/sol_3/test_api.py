@@ -16,6 +16,9 @@ ENTRY = "2020-02-03"
 SID = "CUSIP.ZZ0000001"
 SYMBOL = "ZZ-ISSUE"
 QUOTE = "conditional_nominal_vendor_close"
+SESSIONS = [
+    f"2020-02-{d:02d}" for d in (3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 18, 19, 20, 21, 24, 25, 26, 27, 28)
+] + [DAY]
 
 
 def nominal(d, *, anchor=OLD, kind="path", factor=1, **fields):
@@ -173,6 +176,40 @@ class RightsTests(unittest.TestCase):
         self.assertEqual((event["amount_usd"], event["payable_on"], event["payable_status"]),
                          (Fraction(3, 2), None, "AFTER_WINDOW"))
         self.assertEqual(result["carried"], [(d, "dividend")])
+
+    def test_expected_gap_on_february_fourth_blocks_the_march_right(self):
+        gap = "2020-02-04"
+        rows = [nominal(ENTRY, kind="entry"), *(nominal(d) for d in SESSIONS if d != gap)]
+        result = rights(OLD, NEW, SID, DAY, rows, [anchored(DAY)], expected_days=SESSIONS)
+        event, = result["events"]
+        self.assertEqual((result["basis"], result["first_basis_gap"], result["old_quantity"]),
+                         (UNKNOWN, gap, None))
+        self.assertEqual((event["amount_usd"], event["payable_on"], event["reason"]),
+                         (None, "2020-03-12", "UNKNOWN_ENTITLED_QUANTITY"))
+        legacy = rights(OLD, NEW, SID, DAY, rows, [anchored(DAY)])
+        self.assertEqual((legacy["basis"], legacy["events"][0]["amount_usd"]), ("OK", Fraction(2)))
+
+    def test_gap_preserves_earlier_right_and_blocks_rights_on_and_after_gap(self):
+        before, gap = "2020-02-04", "2020-02-05"
+        rows = [nominal(ENTRY, kind="entry"), *(nominal(d) for d in SESSIONS if d != gap)]
+        actions = [anchored(d) for d in (before, gap, DAY)]
+        result = rights(OLD, NEW, SID, DAY, rows, actions, expected_days=SESSIONS)
+        self.assertEqual([e["amount_usd"] for e in result["events"]], [Fraction(2), None, None])
+        self.assertEqual(result["first_basis_gap"], gap)
+        self.assertEqual(result["carried"], [(before, "dividend")])
+        self.assertEqual([e["payable_on"] for e in result["pending_claims"]], ["2020-03-12"] * 3)
+
+    def test_existing_path_with_unknown_cash_flag_preserves_units_and_price(self):
+        uncertain = "2020-02-04"
+        rows = [nominal(ENTRY, kind="entry"),
+                *(nominal(d, cash_failure=None) if d == uncertain else nominal(d) for d in SESSIONS)]
+        saved = deepcopy(rows)
+        result = rights(OLD, NEW, SID, DAY, rows, [], expected_days=SESSIONS)
+        self.assertEqual((result["basis"], result["old_quantity"]), ("OK", Fraction(1)))
+        self.assertEqual((result["cash_terms_unresolved"], result["reason"]),
+                         ([uncertain], "CASH_TERMS_UNRESOLVED"))
+        self.assertEqual(result["events"], [])
+        self.assertEqual(rows, saved)
 
     def test_rejects_repeated_primary_key_and_actions_after_boundary(self):
         rows = bridge()

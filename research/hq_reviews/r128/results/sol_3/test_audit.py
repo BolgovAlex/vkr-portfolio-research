@@ -52,3 +52,12 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual((first["bridge"], first["dividend_candidates"], first["shared_duplicate_cash_lower"]),
                          ("2012-12-03", 1, 1))
         self.assertEqual((first["pay_in_another_month"], first["known_planned_dates"]), (1, 1))
+
+    def test_audit_passes_unobserved_expected_session_to_rights(self):
+        data = Tape()
+        data.blocks[1]["span"].insert(2, "2012-11-02")
+        report = audit(data, Path("unused-synthetic"), "2012-12-31", rights, units)
+        first = report["monthly"][0]
+        self.assertEqual((first["calendar_gaps"], first["r128_basis_paths"]), (1, 1))
+        self.assertEqual((first["dividend_candidates"], first["known_cash_rights"],
+                          first["shared_duplicate_cash_lower"], first["known_planned_dates"]), (1, 0, 0, 1))
