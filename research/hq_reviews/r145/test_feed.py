@@ -49,7 +49,7 @@ class TestGuard(unittest.TestCase):
         seen = []
 
         def events(*args, **kwargs):
-            yield "signal", {}
+            yield "signal", dict(job=dict(day="a", end="b"))
             seen.append("close")
             yield "close", dict(day="a", end="b", actual=())
 
