@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R129](r129/HQ_REVIEW_R129.md) | Условные доли на 300 датах и замена пропусков | [Входы](r129/README.md), [интерфейс](r129/CONTRACT.md), [допуск](r129/ADMISSION.md) |
+| [R129](r129/HQ_REVIEW_R129.md) | Условные доли на 300 датах и замена пропусков | [Запрос](r129/acceptance/README.md), [вывод](r129/acceptance/CHAPTER.md), [сводка](r129/acceptance/output/summary.json), [приемка](r129/acceptance/REVIEW.md) |
 | [R128](r128/HQ_REVIEW_R128.md) | Выбытия и перенос старой позиции | [Сборка](r128/acceptance/README.md), [вывод](r128/acceptance/CHAPTER.md), [стыки](r128/acceptance/output/transfer.csv), [приемка](r128/acceptance/REVIEW.md) |
 | [R127](r127/HQ_REVIEW_R127.md) | Дневные цены и приоритеты восстановления | [Сборка](r127/acceptance/README.md), [вывод](r127/acceptance/CHAPTER.md), [92 старта](r127/acceptance/output/priority.csv), [приемка](r127/acceptance/REVIEW.md) |
 | [R126](r126/HQ_REVIEW_R126.md) | Датированные выпуски и первое окно | [Запрос](r126/acceptance/README.md), [вывод](r126/acceptance/CHAPTER.md), [приемка](r126/acceptance/REVIEW.md) |
