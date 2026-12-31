@@ -4,12 +4,12 @@
 
 ## Учебный счет
 
-Из корня репозитория на Python 3.13 со стандартной библиотекой
+Из корня репозитория. Переменная PY задает путь к Python 3.13.2 с NumPy 2.3.5, SciPy 1.17.0 и threadpoolctl 3.6.0 по [контракту](../CONTRACT.md). Учебным примерам нужны зависимости общего модуля. Частные данные для них не нужны
 
 ~~~sh
 r=research/hq_reviews/r151/results/sol_2
-python3 -I -B "$r/manage.py" "$r/examples/conditional.json"
-python3 -I -B "$r/manage.py" "$r/examples/blocked.json" || test "$?" -eq 2
+"$PY" -I -B "$r/manage.py" "$r/examples/conditional.json"
+"$PY" -I -B "$r/manage.py" "$r/examples/blocked.json" || test "$?" -eq 2
 ~~~
 
 Первый пример дает CONDITIONAL и [null, 0, 4, null]. Известную позицию сохраняем, вторую увеличиваем на четыре акции. Для бумаг без цены заявки нет. Во втором примере BLOCK с причиной issuer и без пакета. При отсутствии опорной стоимости неизвестной позиции команда возвращает UNKNOWN. Оба счета вымышлены
