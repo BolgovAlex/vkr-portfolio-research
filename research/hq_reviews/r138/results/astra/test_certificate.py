@@ -20,7 +20,7 @@ def compare(c, e, w, buys, sales):
 class TestCertificate(unittest.TestCase):
     def test_no_demand_still_forces_sales(self):
         old = (0.1,) * 8
-        simple = feed.simple(old, 0, old, exact=True)
+        simple: dict = feed.simple(old, 0, old, exact=True)
         self.assertEqual(simple["Bmax"], 0)
         gap = F(4, 5) - sum(simple["v"])
         self.assertEqual(gap, F(16, 25) * F(1999, 1000000))
@@ -36,7 +36,8 @@ class TestCertificate(unittest.TestCase):
         a, b = F(2001, 1000000), F(1999, 1000000)
         exact = (1 - b / 2) / (10 + a)
         args = (0.0,), 0.5, (0.1,)
-        spent = sum(feed.simple(*args, exact=True)["v"])
+        simple: dict = feed.simple(*args, exact=True)
+        spent = sum(simple["v"])
         result = compare(*args, exact, 0.5)
         self.assertLess(result["refined"], result["bound"])
         self.assertAlmostEqual(result["refined"], float(exact - spent), places=14)

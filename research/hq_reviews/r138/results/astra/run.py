@@ -45,11 +45,12 @@ def on_signal(s):
     return {name: observe(s, name) for name in feed.RULES}
 
 
-def analyze(root):
+def analyze(root: Path) -> dict:
     groups = {"strict": [], "late": []}
     ready = {"strict": 0, "late": 0}
     seen = set()
-    for s, prepared, _ in feed.walk(root, on_signal):
+    for signal, prepared, _ in feed.walk(root, on_signal):
+        s: dict = signal
         feed.check(s["day"] not in seen, "Повтор сигнала")
         seen.add(s["day"])
         window = "strict" if s["end"] <= feed.STRICT_END else "late"
