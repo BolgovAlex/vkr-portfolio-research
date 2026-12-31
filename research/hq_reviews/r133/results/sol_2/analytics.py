@@ -1,6 +1,7 @@
 """Открытая сводка принятых переходов R133"""
 
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass
 from math import expm1, fsum, log
 
@@ -84,7 +85,7 @@ def period(rows):
     )
 
 
-def annually(by_book):
+def annually(by_book) -> Iterator[dict]:
     years = dict.fromkeys(day[:4] for day in feed.CALENDAR[1:])
     for book in feed.BOOKS:
         accepted = by_book[book]
@@ -129,7 +130,7 @@ def _continuity(previous, prefix_end, before, day, end):
             raise WalkStop(day, end, "CARRY", "STATE_MISMATCH", book)
 
 
-def collect(rows):
+def collect(rows) -> tuple[dict, list[dict], list[dict]]:
     """Дать открытую сводку и сохранить закрытый префикс при STOP"""
     by_book = {book: [] for book in feed.BOOKS}
     signal_rows, phases = {}, []

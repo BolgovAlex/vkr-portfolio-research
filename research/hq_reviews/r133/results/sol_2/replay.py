@@ -109,7 +109,8 @@ def _stream(root, grid, after):
             if records is None:
                 records = iter(feed.records(root, through=grid[-1][0]))
             packet = next(records, None)
-            require(packet is not None, "RECORD_MISSING")
+            if packet is None:
+                raise CheckError("RECORD_MISSING")
             job, orders, nodes = packet
             require((job["day"], job["end"]) == (day, end) and set(orders) == set(feed.BOOKS), "SIGNAL_CALENDAR")
             require(type(job["ready"]) is bool and job["ready"] == bool(job["keys"]), "SIGNAL_ADMISSION")
@@ -131,7 +132,8 @@ def _stream(root, grid, after):
             if outcomes is None:
                 outcomes = iter(feed.outcomes(root, through=end_bound))
             response = next(outcomes, None)
-            require(response is not None, "OUTCOME_MISSING")
+            if response is None:
+                raise CheckError("OUTCOME_MISSING")
             require((response["start"], response["day"]) == (day, end), "OUTCOME_CALENDAR")
             returns = feed.actual(job, response)
         except FAILURES as error:

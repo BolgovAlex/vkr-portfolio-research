@@ -13,7 +13,7 @@ def walk(root, through, after):
     yield from _stream(root, grid, after)
 
 
-def history(root):
+def history(root) -> dict:
     """Открытая сводка четырех книг по месяцам и годам без частных строк"""
     from r133.results.sol_2.analytics import collect
 
