@@ -117,3 +117,71 @@ class Cross(unittest.TestCase):
         self.assertEqual(j.segment(f, later)[-1], [{"day": "2020-03-02"}])
         with self.assertRaises(ValueError):
             j.segment(f, None)
+
+    def test_calendar_reaches_entitlements(self):
+        from unittest.mock import patch
+
+        old, new, day = self.t, "2020-02-28", "2020-03-02"
+        days = [d for d in j.feed.sessions(day) if old < d <= day]
+
+        def obs(d, a=old, kind="path"):
+            return {
+                "date": d,
+                "anchor": a,
+                "kind": kind,
+                "security_id": "ZZ",
+                "event": "no_recorded_event",
+                "price": 20,
+                "factor": 1,
+                "quote": "conditional_nominal_vendor_close",
+                "basis_failure": False,
+                "cash_failure": False,
+            }
+
+        event = {
+            "source": "base",
+            "security_id": "ZZ",
+            "day": day,
+            "date": day,
+            "signal_date": old,
+            "source_symbol": "ZZ",
+            "event_type": "dividends",
+            "event_status": "cash_amount_and_payable_supported",
+            "cash_usd": 2,
+            "payable_on": "2020-03-12",
+            "split_ratio": 1,
+            "basis_failure": False,
+            "cash_failure": False,
+        }
+        start = {"day": old}
+        left = {
+            "day": new,
+            "start": old,
+            "span": [old] + days[:-1],
+            "actions": [],
+            "nominal": [obs(days[0], kind="entry")] + [obs(t) for t in days[:-1]],
+        }
+        right = {
+            "day": day,
+            "start": new,
+            "span": [new, day],
+            "actions": [event],
+            "nominal": [obs(day), obs(day, new, "entry"), obs(day, new)],
+        }
+        member = {
+            "Z": {"state": "SAME", "price": 20, "cusip": "ZZ", "matched_on": ["cusip"]}
+        }
+        with (
+            patch.object(j, "bridge", return_value=member),
+            patch.object(j, "assess", return_value={"Z": {"complete": True}}),
+        ):
+            initial = j.account(start, left, right)[0]
+            self.assertEqual(
+                (initial["shared_cash_rights"], initial["joint_terms"]), (1, 1)
+            )
+            left["nominal"][2]["cash_failure"] = None
+            missing = j.account(start, left, right)[0]
+            self.assertEqual((missing["joint_price"], missing["joint_terms"]), (1, 0))
+            left["nominal"].pop(2)
+            gap = j.account(start, left, right)[0]
+            self.assertEqual((gap["calendar_gaps"], gap["shared_cash_rights"]), (1, 0))

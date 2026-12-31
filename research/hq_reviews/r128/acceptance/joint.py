@@ -260,7 +260,7 @@ def account(prev, frame, later):
         shared = edge in left and any(r["anchor"] == new for r in rows)
         out["shared"] += shared
         units = carry(old, new, sid, edge, rows, actions)
-        claims = rights(old, new, sid, edge, rows, actions)
+        claims = rights(old, new, sid, edge, rows, actions, expected_days=days)
         require(
             claims["spendable"]
             == claims["actual_receipt"]
