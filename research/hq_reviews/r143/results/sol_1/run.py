@@ -162,6 +162,14 @@ def section(scope, opportunity, rows, decisions):
     if equal["mean_bp"] != "WITHHELD" and base["mean_bp"] != "WITHHELD":
         head = (f"Оценка hist относительно equal составляет {ru(equal['mean_bp'])} логарифмического б.п., "
                 f"относительно исходного пакета B - {ru(base['mean_bp'])} б.п")
+    if all(indexed["hist", "equal", size]["high_bp"] != "WITHHELD" for size in BLOCKS) and all(
+        indexed["hist", "equal", size]["criterion"] == "BELOW_THRESHOLD" for size in BLOCKS
+    ):
+        upper = max(float(indexed["hist", "equal", size]["high_bp"]) for size in BLOCKS)
+        head += (". " if head else "") + (
+            f"Наибольшая верхняя граница среди трех длин блока равна {ru(f'{upper:.3f}')} б.п. "
+            f"и лежит ниже практического порога"
+        )
     d, q = opportunity["matched"], opportunity["dust"]
     required = ""
     if d["distinct"] >= MIN_SUPPORT:
@@ -179,6 +187,24 @@ def section(scope, opportunity, rows, decisions):
         dust_decision = "решение по двум контролям сохраняется"
     else:
         dust_decision = "решение по двум контролям меняется"
+    dust_interpretation = ""
+    n = scope["months"]
+    k = int(dust["nonzero_months"])
+    if k >= MIN_SUPPORT and dust["mean_bp"] != "WITHHELD" and dust["low_bp"] != "WITHHELD":
+        need = 10000 * (n * feed.DELTA - (n - k) * EPS) / k
+        dust_interpretation = (
+            f"У dust_hist против dust_equal интервал при блоке шесть месяцев {interval(dust)} б.п. "
+            f"Число месяцев с вкладом выше допуска равно {k}. Для достижения календарного порога "
+            f"средний вклад этих месяцев должен быть не ниже {ru(f'{need:.3f}')} б.п., "
+            f"даже если остальные дают максимальный вклад в пределах допуска"
+        )
+    full = indexed["full", "base", 6]
+    full_interpretation = ""
+    if full["mean_bp"] != "WITHHELD" and full["low_bp"] != "WITHHELD":
+        full_interpretation = (
+            f"Средний эффект full против base равен {ru(full['mean_bp'])} б.п. "
+            f"с интервалом {interval(full)} б.п."
+        ).rstrip(".")
     threshold = ru(f"{10000 * feed.DELTA:.3f}")
     return f"""# Перераспределение сделок при неизменном обороте
 
@@ -208,7 +234,11 @@ def section(scope, opportunity, rows, decisions):
 
 Dust учитывает в переносе только общие бумаги, у которых обе доли достигают 1 б.п. капитала, и пересчитывает оба направления. Перенос выше допуска остается в {q['transferred_material']} пробах, различие целей выше допуска - в {q['distinct_material']}. {dust_sign}, {dust_decision}
 
-Full переносит максимальный доступный объем к историческим пропорциям. Сравнение full с base отражает одновременно выбор пропорций и иной размер переноса. Три длины блока показывают чувствительность на одном календаре. Эти разовые эффекты относятся к прежним состояниям B, а достижимость исполнения, причинный эффект прогноза и результат самостоятельного счета требуют отдельной проверки
+{dust_interpretation}
+
+Full переносит максимальный доступный объем к историческим пропорциям. Сравнение full с base отражает одновременно выбор пропорций и иной размер переноса. {full_interpretation}
+
+Три длины блока показывают чувствительность на одном календаре. Разовые эффекты относятся к прежним состояниям B. Достижимость исполнения, причинный эффект прогноза и результат самостоятельного счета требуют отдельной проверки
 
 [Интервалы и поддержка](contrasts.csv), [порог S01](https://github.com/BolgovAlex/vkr-portfolio-research/blob/{REV}/research/stage_close/s01/README.md?plain=1#L13)
 """
