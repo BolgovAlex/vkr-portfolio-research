@@ -284,6 +284,9 @@ def section(data):
     }
     delayed = pairs["delayed", "retain"]
     matched = pairs["delayed", "matched"]
+    available = pairs["available", "retain"]
+    packages = {(r["mode"], r["method"]): r for r in data["packages"]
+                if r["period"] == STRICT and r["name"] == "robust"}
     cash = next(r for r in data["cash"] if r["period"] == STRICT and r["name"] == "robust")
     late = next(r for r in data["pairs"] if r["period"] == LATE and r["name"] == "robust"
                 and r["mode"] == "delayed" and r["compared_with_radial"] == "retain")
@@ -294,8 +297,15 @@ def section(data):
         f"оставляет в акциях в среднем на {show(delayed['mean_gain_F'], 100)} п.п. входящего счета больше "
         f"равномерного сокращения, или {show(delayed['mean_gain_F'], NOMINAL)} USD на условные 100 000. "
         f"Изменение удержанных позиций составляет {show(delayed['mean_gain_kept'], 100)} п.п., "
-        f"изменение новых покупок {show(delayed['mean_change_bought'], 100)} п.п. Знаменатель включает "
+        f"изменение новых покупок {show(delayed['mean_change_bought'], 10000, 4)} б.п. Знаменатель включает "
         f"все строгие месяцы, из них {scope['strict_ready']} с допуском",
+        "",
+        f"Относительно запроса robust при задержке radial теряет "
+        f"{show(packages['delayed', 'radial']['mean_loss_F'], 100)} п.п. вложений, retain теряет "
+        f"{show(packages['delayed', 'retain']['mean_loss_F'], 100)} п.п. При доступной выручке разница F "
+        f"между retain и radial составляет {show(available['mean_gain_F'], 10000, 4)} б.п. счета. "
+        f"Обязательные продажи остаются одинаковыми, в среднем "
+        f"{show(packages['delayed', 'radial']['mean_forced'], 100)}% входящего капитала",
         "",
         "После сделки стоимость акций F состоит из сохраненной части K и покупок B. При прежней "
         "стоимости акций Q продажи равны Q − K. Они состоят из обязательной продажи без связи и "
@@ -313,21 +323,25 @@ def section(data):
         "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for (mode, method), row in pairs.items():
-        rendered_f = "Равная по конструкции" if method == "matched" else show(row["mean_gain_F"], 100)
+        rendered_f = "Равная по конструкции" if method == "matched" else show(row["mean_gain_F"], 100, 4)
         lines.append(
-            f"| {mode} | {method} | {rendered_f} | {show(row['mean_gain_kept'], 100)} | "
-            f"{show(row['mean_save_turn'], 100)} | {show(row['mean_change_hhi'], digits=5)} | "
+            f"| {mode} | {method} | {rendered_f} | {show(row['mean_gain_kept'], 100, 4)} | "
+            f"{show(row['mean_save_turn'], 100, 4)} | {show(row['mean_change_hhi'], digits=7)} | "
             f"{row['delta_linked_liquidations']} |"
         )
     lines.extend([
         "",
         "При сравнении концентрации HHI считается внутри акционной части и только там, где у "
         "обоих пакетов F положительна. Полный выход считается по положительной прежней связанной "
-        "позиции с нулевой конечной долей. Для выходов без связи измерима сумма, индивидуальное "
-        "число таких позиций в потоке UNKNOWN",
+        "позиции с нулевой конечной долей. Для robust каждый метод в режиме delayed дал "
+        f"{packages['delayed', 'radial']['liquidated_linked']} таких событий на строгом календаре. "
+        f"При равном F средняя разность HHI matched и radial составила "
+        f"{show(matched['mean_change_hhi'], digits=5)} на {matched['change_hhi_known']} общих датах. "
+        "Число отдельных выходов без связи UNKNOWN",
         "",
-        "При равномерном сокращении старый выпуск дополнительно продается, если его прежняя "
-        "доля превышает уменьшенную цель. Задержка делает большее сокращение необходимым, "
+        "При равномерном сокращении связанный выпуск начинает продаваться, если уменьшенная "
+        "цель стала ниже прежней доли, а исходная цель ее покрывала. Ранее намеченная продажа "
+        "увеличивается при дальнейшем уменьшении положительной цели. Задержка вынуждает снизить масштаб, "
         "когда покупки при максимальном доступном масштабе превысили бы свободную кассу. "
         f"У robust это произошло на {cash['cash_binding']} строгих сигналах, в том числе "
         f"на {cash['cash_binding_with_extra_sales']} появились или выросли продажи связанных выпусков. "
