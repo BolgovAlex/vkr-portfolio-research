@@ -1,6 +1,6 @@
 """Парные денежные сводки и круговые месячные блоки R135"""
 
-from math import fsum
+from math import floor, fsum
 
 import numpy as np
 
@@ -57,12 +57,6 @@ def thin(pairs):
     return 0 < sum(value != 0 for _, _, value in pairs) < 3
 
 
-def money_stat(pairs, metric):
-    if not pairs or metric == "growth":
-        return None
-    return fsum(value * row.nav_h for row, _, value in pairs)
-
-
 def restricted_control(periods):
     """Пересечение масок трех пар может раскрыть одиночное наблюдение"""
     triangle = (("logit", "low_vol"), ("low_vol", "keep"), ("logit", "keep"))
@@ -91,55 +85,60 @@ def _for_output(periods, pair, metric, hidden=None):
         protected.add("FULL")
     if pair == ("low_vol", "keep") and hidden is not None:
         protected.update(hidden[metric])
-    subgroup_protected = any(
-        thin([item for item in known[period] if (item[0].next_ready is False) == refusal])
-        for period in ("STRICT", "LATE", "FULL") for refusal in (False, True)
-    )
-    return known, protected, subgroup_protected
+    return known, protected
 
 
 def summaries(periods):
     hidden = restricted_control(periods)
-    for pair in PAIRS:
-        for metric in METRICS:
-            known, protected, _ = _for_output(periods, pair, metric, hidden)
-            for period, rows in periods.items():
-                axis = calendar(rows, metric)
-                eligible = [row for row in axis if pair in row.effects]
-                observed = known[period]
-                values = [value for _, _, value in observed]
-                complete = len(rows) == COUNTS[period]
-                open_values = complete and period not in protected and bool(values)
-                show = "OK" if open_values else "COUNTS_AND_SIGN" if complete and observed else "UNKNOWN"
-                marked = sum(event.distinct for _, event, _ in observed)
-                yield dict(
-                    period=period, pair="/".join(pair), metric=metric, calendar_months=expected_count(period, metric),
-                    observed_calendar_months=len(axis), forecast_months=len(eligible), pairs=len(observed),
-                    unavailable_in_forecast=len(eligible) - len(observed), support_observed=bool(observed), status=show,
-                    reason=("MASK_TRIANGLE" if pair == ("low_vol", "keep") and period in hidden[metric]
-                            else "SMALL_GROUP" if period in protected else None),
-                    mean_bps=None if not open_values else BP * fsum(values) / len(values),
-                    sum_bps=None if not open_values else BP * fsum(values),
-                    sum_usd=money_stat(observed, metric) if open_values else None,
-                    nav_h_sum_usd=fsum(row.nav_h for row, _, _ in observed) if open_values else None,
-                    effect_sign=sign(values), distinct_pairs=marked,
-                    distinct_share=marked / len(observed) if observed else None,
-                    incoming_flat_pairs=sum(row.prior == "FLAT" for row, _, _ in observed),
-                    positive_months=sum(value > 0 for value in values),
-                    negative_months=sum(value < 0 for value in values), zero_months=sum(value == 0 for value in values),
-                    mean_negative_part_bps=(BP * fsum(max(-v, 0) for v in values) / len(values)
-                                            if open_values and metric == "simple" else None),
-                    worst_drop_bps=(BP * max(0.0, -min(values)) if open_values and metric == "simple" else None),
-                )
+    views = {(pair, metric): _for_output(periods, pair, metric, hidden) for pair in PAIRS for metric in METRICS}
+    strict_masks = {
+        tuple(row.day for row, _, _ in known["STRICT"])
+        for (_, metric), (known, protected) in views.items()
+        if metric != "growth" and "STRICT" not in protected and known["STRICT"]
+    }
+    for (pair, metric), (known, protected) in views.items():
+        for period, rows in periods.items():
+            axis = calendar(rows, metric)
+            eligible = [row for row in axis if pair in row.effects]
+            observed = known[period]
+            values = [value for _, _, value in observed]
+            complete = len(rows) == COUNTS[period]
+            open_values = complete and period not in protected and bool(values)
+            show = "OK" if open_values else "COUNTS_AND_SIGN" if complete and observed else "UNKNOWN"
+            marked = sum(event.distinct for _, event, _ in observed)
+            gains = sum(value > 0 for value in values)
+            losses = sum(value < 0 for value in values)
+            usd_release = "NOT_APPLICABLE"
+            if metric != "growth":
+                usd_release = "WITHHELD" if complete and observed else "UNKNOWN"
+                if period == "STRICT" and open_values and len(strict_masks) == 1:
+                    usd_release = "AGGREGATE"
+            downside = open_values and period == "STRICT" and pair == PRIMARY and metric == "simple"
+            yield dict(
+                period=period, pair="/".join(pair), metric=metric, calendar_months=expected_count(period, metric),
+                observed_calendar_months=len(axis), forecast_months=len(eligible), pairs=len(observed),
+                unavailable_in_forecast=len(eligible) - len(observed), support_observed=bool(observed), status=show,
+                reason=("MASK_TRIANGLE" if pair == ("low_vol", "keep") and period in hidden[metric]
+                        else "SMALL_GROUP" if period in protected else None),
+                mean_bps=None if not open_values else BP * fsum(values) / len(values),
+                sum_bps=None if not open_values else BP * fsum(values),
+                sum_usd=fsum(value * row.nav_h for row, _, value in observed) if usd_release == "AGGREGATE" else None,
+                usd_release=usd_release,
+                effect_sign=sign(values), distinct_pairs=marked,
+                distinct_share=marked / len(observed) if observed else None,
+                incoming_flat_pairs=sum(row.prior == "FLAT" for row, _, _ in observed),
+                positive_months=gains, negative_months=losses, zero_months=len(values) - gains - losses,
+                mean_negative_part_bps=(BP * fsum(max(-v, 0) for v in values) / len(values)
+                                        if downside and min(gains, losses) >= 3 else None),
+                worst_drop_bps_floor=floor(BP * max(0.0, -min(values))) if downside else None,
+            )
 
 
 def by_next(periods):
-    hidden = restricted_control(periods)
     for pair in PAIRS:
         for metric in METRICS:
-            known, protected, suppressed = _for_output(periods, pair, metric, hidden)
             for period, rows in periods.items():
-                observed = known[period]
+                observed = points(calendar(rows, metric), pair, metric)
                 groups = dict(
                     COMMON_REFUSAL=[p for p in observed if p[0].next_ready is False],
                     OTHER=[p for p in observed if p[0].next_ready is not False],
@@ -147,15 +146,10 @@ def by_next(periods):
                 )
                 for name, group in groups.items():
                     values = [value for _, _, value in group]
-                    public = (name != "NEXT_READY_SIGN" and len(rows) == COUNTS[period]
-                              and period not in protected and not suppressed and bool(group))
                     yield dict(
                         period=period, pair="/".join(pair), metric=metric, group=name, pairs=len(group),
                         effect_sign=sign(values),
-                        sum_bps=BP * fsum(values) if public else None,
-                        mean_bps=BP * fsum(values) / len(values) if public else None,
-                        sum_usd=money_stat(group, metric) if public else None,
-                        release="NUMERIC" if public else "COUNTS_AND_SIGN" if values else "EMPTY",
+                        release="COUNTS_AND_SIGN" if values else "EMPTY",
                     )
 
 

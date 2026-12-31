@@ -1,10 +1,14 @@
 """Авторские проверки без частных данных и переоценки прогноза"""
 
+import csv
 import json
 import math
 import sys
 import unittest
+from dataclasses import replace
+from datetime import date, timedelta
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import numpy as np
@@ -180,8 +184,11 @@ class MetricTests(unittest.TestCase):
                          if r["pair"] == "logit/low_vol" and r["metric"] == "lost_value"]
         refusal = next(r for r in published if (r["period"], r["group"]) == ("STRICT", "COMMON_REFUSAL"))
         rest = next(r for r in published if (r["period"], r["group"]) == ("STRICT", "OTHER"))
-        self.assertEqual((refusal["pairs"], refusal["effect_sign"], refusal["sum_usd"]), (1, "NEGATIVE", None))
-        self.assertEqual((rest["pairs"], rest["effect_sign"], rest["sum_usd"]), (1, "POSITIVE", None))
+        self.assertEqual((refusal["pairs"], refusal["effect_sign"], refusal["release"]),
+                         (1, "NEGATIVE", "COUNTS_AND_SIGN"))
+        self.assertEqual((rest["pairs"], rest["effect_sign"], rest["release"]),
+                         (1, "POSITIVE", "COUNTS_AND_SIGN"))
+        self.assertTrue(all({"sum_usd", "sum_bps", "mean_bps"}.isdisjoint(r) for r in published))
 
     def test_mask_triangle_checks_overlapping_horizons(self):
         def sample(i, lv, vlk, lk):
@@ -201,6 +208,92 @@ class MetricTests(unittest.TestCase):
         self.assertIsNone(views["FULL", "low_vol/keep"]["mean_bps"])
         self.assertIsNotNone(views["STRICT", "low_vol/keep"]["mean_bps"])
         self.assertIsNotNone(views["FULL", "logit/low_vol"]["mean_bps"])
+
+    def test_strict_usd_requires_the_same_paired_dates(self):
+        samples = [month(i, 0.001) for i in range(1, 6)]
+        samples[0].effects[PAIR].values["simple"] = None
+        samples[1].effects[PAIR].values["lost_value"] = None
+        periods = dict(STRICT=samples, LATE=[], FULL=samples)
+        with patch.dict(metrics.COUNTS, {"STRICT": len(samples)}):
+            views = {r["metric"]: r for r in metrics.summaries(periods)
+                     if (r["period"], r["pair"]) == ("STRICT", "logit/low_vol")}
+        self.assertEqual([views[m]["pairs"] for m in ("simple", "lost_value", "lost_mass")], [4, 4, 5])
+        for m in ("simple", "lost_mass", "lost_value", "sale_fee"):
+            self.assertEqual(views[m]["usd_release"], "WITHHELD")
+            self.assertIsNone(views[m]["sum_usd"])
+            self.assertIsNotNone(views[m]["mean_bps"])
+
+    def test_downside_does_not_repeat_a_single_losing_month(self):
+        samples = [month(i, value) for i, value in enumerate((-0.00123745, 0.001, 0.002, 0.002), 1)]
+        periods = dict(STRICT=samples, LATE=[], FULL=samples)
+        with patch.dict(metrics.COUNTS, {"STRICT": len(samples)}):
+            row = next(r for r in metrics.summaries(periods)
+                       if (r["period"], r["pair"], r["metric"]) == ("STRICT", "logit/low_vol", "simple"))
+        self.assertEqual(row["negative_months"], 1)
+        self.assertIsNone(row["mean_negative_part_bps"])
+        self.assertEqual(row["worst_drop_bps_floor"], 12)
+        self.assertNotIn("worst_drop_bps", row)
+
+    def test_release_hides_nested_late_masks_and_money_subtotals_in_all_views(self):
+        strict = [month(i, value, i > 3) for i, value in enumerate(
+            (-0.00123745, -0.001, -0.0005, 0.001, 0.002, 0.003), 1)]
+        late = []
+        for i in range(30):
+            values = dict.fromkeys(stream.METRICS, 0.001)
+            if i < 2:
+                values.update(lost_value=None, sale_fee=None)
+            signal = date(2021, 1, 1) + timedelta(days=i)
+            sample = replace(month(1, 0.001), day=signal.isoformat(),
+                             end=(signal + timedelta(days=1)).isoformat(),
+                             next_ready=None if i == 29 else True, nav_h=10_123.45 + i)
+            sample.effects["logit", "keep"] = replace(sample.effects[PAIR], values=values)
+            late.append(sample)
+
+        scope = dict.fromkeys(("signals", "ready", "strict_signals", "strict_ready", "strict_rank_ok", "strict_link_ok"), 0)
+        rows = strict + late
+        scope["signals"] = len(rows)
+        sizes = dict(STRICT=len(strict), LATE=len(late), FULL=len(rows))
+        transfers = dict(sizes, LATE=len(late) - 1, FULL=len(rows) - 1)
+        with TemporaryDirectory() as temp:
+            repo = Path(temp)
+            manifest = repo / run.TASK / "sol_2.sha256"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("test", encoding="utf-8")
+            out = repo / "out"
+            with (patch.object(run, "read", return_value=(rows, scope, None)),
+                  patch.object(run.feed, "STRICT_END", strict[-1].end),
+                  patch.dict(metrics.COUNTS, sizes), patch.dict(metrics.TRANSFER_COUNTS, transfers),
+                  patch.object(metrics, "REPEATS", 20), patch("builtins.print")):
+                run.main(repo, out, ROOT)
+            summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+            manuscript = (out / "section.md").read_text(encoding="utf-8")
+            with (out / "contrasts.csv").open(encoding="utf-8", newline="") as file:
+                contrasts = list(csv.DictReader(file))
+            with (out / "next_state.csv").open(encoding="utf-8", newline="") as file:
+                groups = list(csv.DictReader(file))
+
+        subset = {r["metric"]: r for r in summary["contrasts"]
+                  if (r["period"], r["pair"]) == ("LATE", "logit/keep")}
+        self.assertEqual([subset[m]["pairs"] for m in ("simple", "lost_mass", "lost_value")], [30, 29, 27])
+        self.assertEqual([subset[m]["usd_release"] for m in ("simple", "lost_mass", "lost_value")],
+                         ["WITHHELD"] * 3)
+        self.assertTrue(all("nav_h_sum_usd" not in r and "worst_drop_bps" not in r
+                            for r in summary["contrasts"] + contrasts))
+        self.assertTrue(all(r["sum_usd"] is None and r["worst_drop_bps_floor"] is None
+                            and r["mean_negative_part_bps"] is None
+                            for r in summary["contrasts"] if r["period"] != "STRICT"))
+        self.assertTrue(all(r["sum_usd"] == "UNKNOWN" for r in contrasts if r["period"] != "STRICT"))
+        self.assertTrue(all(not {"sum_bps", "mean_bps", "sum_usd"} & r.keys()
+                            for r in summary["next_state"] + groups))
+        self.assertEqual(set(summary["audit"]), {"dollar_identities", "right_censored"})
+        strict_value = next(r for r in summary["contrasts"]
+                            if (r["period"], r["pair"], r["metric"]) == ("STRICT", "logit/low_vol", "lost_value"))
+        expected = sum(m.nav_h * m.effects[PAIR].values["lost_value"] for m in strict)
+        self.assertAlmostEqual(strict_value["sum_usd"], expected)
+        self.assertEqual(len(summary["intervals"]), 81)
+        self.assertIn("от 12 до 13 б.п.", manuscript)
+        self.assertNotIn("12,375", manuscript)
+        self.assertNotIn("Сумма входящих капиталов", manuscript)
 
     def test_masked_denominator_and_empty_replicate(self):
         values = (None, 2.0, 6.0, None)
@@ -234,7 +327,7 @@ class MetricTests(unittest.TestCase):
         periods = dict.fromkeys(metrics.COUNTS, [])
         stats, ci = list(metrics.summaries(periods)), list(metrics.intervals(periods))
         scope = dict.fromkeys(("signals", "ready", "strict_signals", "strict_ready", "strict_rank_ok", "strict_link_ok"), 0)
-        report = dict(contrasts=stats, intervals=ci, scope=scope, audit={"max_usd_error": None},
+        report = dict(contrasts=stats, intervals=ci, scope=scope, audit={"dollar_identities": 0},
                       next_state=list(metrics.by_next(periods)), moves=list(metrics.movement(periods)),
                       decision=metrics.decision(stats, ci))
         self.assertIn("остается UNKNOWN", run.section(report))

@@ -95,15 +95,10 @@ def section(result):
         f'Чистый рост logit/low_vol {fmt(strict_growth["mean_bps"])} б.п., '
         f'logit/keep {fmt(verdict["growth_bps"]["keep"])} б.п. на пригодный месяц'
     )
-    coverage_note = (
-        f'Сумма вклада общих отказов {fmt(refusal["sum_bps"])} б.п., прочих дат {fmt(other["sum_bps"])} б.п.'
-        if refusal["release"] == other["release"] == "NUMERIC" else
-        "Для малого разбиения оставлены счетчики и знаки, чтобы суммы не раскрывали единичный вклад"
-    )
     savings = None if fees["sum_usd"] is None else -fees["sum_usd"]
     move = next(r for r in result["moves"] if (r["period"], r["pair"]) == ("STRICT", main))
-    err = result["audit"]["max_usd_error"]
-    usd_check = "UNKNOWN" if err is None else format(err, ".2e").replace(".", ",")
+    drop = strict_simple["worst_drop_bps_floor"]
+    drop_band = "UNKNOWN" if drop is None else f"от {drop} до {drop + 1} б.п. (верхняя граница не включена)"
     strict_value_cis = ", ".join(
         f'{length} мес. {interval_text(ci["STRICT", main, "lost_value", length])}' for length in BLOCKS
     )
@@ -115,17 +110,17 @@ def section(result):
 
 {chr(10).join(table)}
 
-У logit и low_vol разные конечные доли на {move["distinct"]} из {move["forecast_months"]} строгих сигналов сравнения. Переводов размером до 1e-10 включительно у logit было {move["left_small"]}, у low_vol {move["right_small"]}. Среди изменений простого множителя {strict_simple["positive_months"]} положительных, {strict_simple["negative_months"]} отрицательных и {strict_simple["zero_months"]} нулевых на {strict_simple["pairs"]} пригодных месяцах. Средняя величина отрицательной части с учетом нулей {fmt(strict_simple["mean_negative_part_bps"])} б.п. Худшее ухудшение {fmt(strict_simple["worst_drop_bps"])} б.п.
+У logit и low_vol разные конечные доли на {move["distinct"]} из {move["forecast_months"]} строгих сигналов сравнения. Переводов размером до 1e-10 включительно у logit было {move["left_small"]}, у low_vol {move["right_small"]}. Среди изменений простого множителя {strict_simple["positive_months"]} положительных, {strict_simple["negative_months"]} отрицательных и {strict_simple["zero_months"]} нулевых на {strict_simple["pairs"]} пригодных месяцах. Средняя величина отрицательной части с учетом нулей {fmt(strict_simple["mean_negative_part_bps"])} б.п. Худшее ухудшение {drop_band}
 
-Сумма разовых изменений непереносимой массы на капиталах H равна {fmt(strict_mass["sum_usd"], 2)} USD, стоимости в закрытии {fmt(strict_value["sum_usd"], 2)} USD. Сумма входящих капиталов для стоимости {fmt(strict_value["nav_h_sum_usd"], 2)} USD. Сумма изменения конечных денежных оценок месяца равна {fmt(strict_simple["sum_usd"], 2)} USD, наибольшая невязка независимой сверки кассы и оценок акций {usd_check} USD. Эти суммы относятся к сохраненным счетам. Условная экономия следующей комиссии {fmt(savings, 2)} USD остается отдельной строкой
+Сумма разовых изменений непереносимой массы на капиталах H равна {fmt(strict_mass["sum_usd"], 2)} USD, стоимости в закрытии {fmt(strict_value["sum_usd"], 2)} USD. Сумма изменения конечных денежных оценок месяца равна {fmt(strict_simple["sum_usd"], 2)} USD. Денежные оценки сверены с месячными множителями в {result["audit"]["dollar_identities"]} сравнениях. Эти суммы относятся к сохраненным счетам. Условная экономия следующей комиссии {fmt(savings, 2)} USD остается отдельной строкой
 
-По стоимости число пар на общих отказах следующего состава - {refusal["pairs"]}, знак «{code_sign(refusal["effect_sign"])}». На прочих датах {other["pairs"]} пар, знак «{code_sign(other["effect_sign"])}». {coverage_note}. При общем отказе все доли считаются непереносимыми, средняя разность массы {fmt(refusal_mass["mean_bps"])} б.п. При следующем допущенном составе знак разности стоимости «{code_sign(next_eligible["effect_sign"])}» на {next_eligible["pairs"]} парах. Знак чистого лог-роста «{code_sign(admitted_growth["effect_sign"])}» на {admitted_growth["pairs"]} парах
+По стоимости число пар на общих отказах следующего состава - {refusal["pairs"]}, знак «{code_sign(refusal["effect_sign"])}». На прочих датах {other["pairs"]} пар, знак «{code_sign(other["effect_sign"])}». При общем отказе все доли считаются непереносимыми, знак разности массы «{code_sign(refusal_mass["effect_sign"])}». При следующем допущенном составе знак разности стоимости «{code_sign(next_eligible["effect_sign"])}» на {next_eligible["pairs"]} парах. Знак чистого лог-роста «{code_sign(admitted_growth["effect_sign"])}» на {admitted_growth["pairs"]} парах. Разбиения приведены счетчиками и знаками для защиты малых групп
 
 ## Календарь и парные интервалы
 
 {chr(10).join(cov)}
 
-Последняя дата цензурирована по переносу. Ее месячный исход участвует в росте при полном ответе. По поздним маскам часть сумм low_vol/keep сохраняется только как счетчики и знаки, поскольку разность трех итогов выделяет малую группу. Поздние месяцы используют в том числе условный входящий капитал H. Нулевое действие участвует при известном результате соответствующей метрики. Общий неизвестный исход положительной позиции оставляет лог-рост неизвестным. Каждый бутстрэп сохраняет календарные места без пары и делит повтор на число пригодных значений
+Последняя дата цензурирована по переносу. Ее месячный исход участвует в росте при полном ответе. Для LATE и FULL опубликованы результаты в долях, а часть разностей low_vol/keep раскрывается счетчиками и знаками. Итоги в USD относятся только к общему строгому участку с совпадающими масками. Поздние месяцы используют в том числе условный входящий капитал H. Нулевое действие участвует при известном результате соответствующей метрики. Общий неизвестный исход положительной позиции оставляет лог-рост неизвестным. Каждый бутстрэп сохраняет календарные места без пары и делит повтор на число пригодных значений
 
 95%-е интервалы в б.п. для строгого участка, основной блок 6 месяцев, 10 000 парных выборок
 
@@ -146,10 +141,8 @@ def main(repo, output, root):
     periods = windows(rows, feed.STRICT_END)
     stats, ci = list(summaries(periods)), list(intervals(periods))
     groups, moves = list(by_next(periods)), list(movement(periods))
-    all_effects = [e for row in rows for e in row.effects.values() if e.error_log is not None]
     audit = dict(
-        dollar_identities=len(all_effects), max_log_error=max((e.error_log for e in all_effects), default=None),
-        max_usd_error=max((e.error_usd for e in all_effects), default=None),
+        dollar_identities=sum(e.error_log is not None for row in rows for e in row.effects.values()),
         right_censored=sum(row.next_ready is None for row in rows),
     )
     report = dict(
