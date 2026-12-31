@@ -1,6 +1,7 @@
 """Агрегаты по общим сценариям без индивидуальных входов"""
 
 from collections import Counter
+from collections.abc import Iterator
 
 from r132.results.sol_2.api import PAIRS, VALUES, bps, outcome_order, sign
 from r132.results.sol_2.driver import BOOKS, HORIZONS, SOLVE_LIMIT
@@ -46,7 +47,7 @@ def subtract(x, y):
     return None if x is None or y is None else x - y
 
 
-def pair_range(variants, baseline):
+def pair_range(variants, baseline) -> Iterator[dict]:
     for a, b in PAIRS:
         points = [(vector, bps(nav[a], nav[b])) for vector, nav in variants.items() if a in nav and b in nav]
         low, low_n, low_patterns = bound(points, min)
@@ -67,7 +68,7 @@ def pair_range(variants, baseline):
 def orders(variants, baseline):
     base = outcome_order(baseline) if len(baseline) == len(BOOKS) else None
     observed, leaders_summary = {}, {}
-    stats = dict(complete=0, stop=0, tied=0, strict_switches=0, leader_switches=0, leader_ties=0,
+    stats: dict = dict(complete=0, stop=0, tied=0, strict_switches=0, leader_switches=0, leader_ties=0,
                  min_nonzero_for_switch=None, min_nonzero_for_leader_switch=None,
                  baseline=" > ".join(base[0]) if base and 0 not in base[2] else None)
     order_sizes, leader_sizes = [], []
@@ -194,6 +195,6 @@ def make_report(base, data, budget, missing_ends):
         "historical_availability": "UNKNOWN", "execution": "STOP",
     }
     return result, dict(
-        control=list(controls(base)), pairs=p, orders=attained, book_ranges=list(book_ranges(data, baseline)),
+        control=list(controls(base)), pairs=p, order_counts=attained, book_ranges=list(book_ranges(data, baseline)),
         feedback=feedback_rows, feedback_pairs=feedback_detail,
     )

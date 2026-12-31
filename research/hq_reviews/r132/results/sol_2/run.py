@@ -12,7 +12,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from r132 import feed
-from r132.results.sol_2.api import BRANCH_DAY, MISSING_ENDS, NAV_TOL, VALUES, relative_error
+from r132.results.sol_2.api import BRANCH_DAY, MISSING_ENDS, NAV_TOL, VALUES, outcome_order, relative_error
 from r132.results.sol_2.driver import (
     BOOKS, FAILURES, GRID, HORIZONS, CheckError, SolveBudget, branches, control, problem, require,
 )
@@ -57,12 +57,16 @@ def zero_control(data, accepted_control):
     data["max_error"]["zero_final_nav"] = max_final_error
 
 
-def execute(repo, root, budget):
+def checked_control(repo, root) -> dict:
     try:
         summary, calendar = accepted(repo)
-        base = control(feed.records(root), feed.outcomes(root), summary, calendar)
+        return control(feed.records(root), feed.outcomes(root), summary, calendar)
     except FAILURES as error:
-        base = dict(checkpoints={}, issues=[problem(feed.FIRST, "CONTROL_INPUT", error)], max_error={}, signals=0, ready=0)
+        return dict(checkpoints={}, issues=[problem(feed.FIRST, "CONTROL_INPUT", error)], max_error={}, signals=0, ready=0)
+
+
+def execute(repo, root, budget):
+    base = checked_control(repo, root)
     if base["issues"] or base["signals"] != 300 or base["ready"] != 235 or not all(
         len(base["checkpoints"].get(end, {})) == len(BOOKS) for end, _, _ in HORIZONS
     ):
@@ -84,7 +88,11 @@ def write_csv(name, rows):
     with name.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
-        writer.writerows({k: "UNKNOWN" if v is None else v for k, v in row.items()} for row in rows)
+        for row in rows:
+            values = {k: "UNKNOWN" if v is None else v for k, v in row.items()}
+            if "min_nonzero_for_switch" in row and row["strict_switches"] == 0 and row["stop"] == 0:
+                values["min_nonzero_for_switch"] = "NONE"
+            writer.writerow(values)
 
 
 def fmt(value):
@@ -100,12 +108,14 @@ def section(result):
         f'По всем четырем книгам получены {orders["complete"]} итоговых порядков из {grid["vectors"]}. '
         f'Порядок FLAT - {orders["baseline"] or "UNKNOWN"}'
     )
+    leaders = ", ".join(f'{book} на {row["vectors"]} из {orders["complete"]}' for book, row in
+                        sorted(orders["leaders"].items(), key=lambda item: -item[1]["vectors"]))
     if orders["leader_switches"] is None:
         leader = "Смена лидера остается UNKNOWN до проверки общего контроля"
     elif orders["leader_switches"]:
         leader = (
-            f'В {orders["leader_switches"]} общих векторах сменился единственный лидер. '
-            f'Достаточно {orders["min_nonzero_for_leader_switch"]} ненулевых замен на этой сетке'
+            f'Единственный лидер сменился в {orders["leader_switches"]} из {orders["complete"]} общих векторов. '
+            f'Минимум для смены лидера - {orders["min_nonzero_for_leader_switch"]} ненулевых замен'
         )
     else:
         leader = "Среди завершенных общих векторов смены единственного лидера нет"
@@ -122,34 +132,62 @@ def section(result):
             f'{histogram} | {flips} | {need} |'
         )
     matrix = [
-        "| Постоянная замена | H | B | M | E |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| Постоянная замена | H | B | M | E | Управляемый порядок |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
     for label in ("LOSS", "FLAT", "DOUBLE"):
         changes = [r for r in feedback["books"] if r["case"] == label]
-        matrix.append(f"| {label} | " + " | ".join(fmt(row["difference_vs_fixed_usd"]) for row in changes) + " |")
+        navs = {row["book"]: row["nav"] for row in changes if row["nav"] is not None}
+        ranked = "UNKNOWN"
+        if len(navs) == len(BOOKS):
+            order, _, signs = outcome_order(navs)
+            ranked = " > ".join(order) if 0 not in signs else "Численная ничья"
+        effects = " | ".join(fmt(row["difference_vs_fixed_usd"]) for row in changes)
+        matrix.append(f"| {label} | {effects} | {ranked} |")
     notice = (
         "Управляемый нулевой контроль сошелся с исходным счетом по целям и капиталу"
         if feedback["zero_status"] == "OK" else
         "Статус нулевого управляемого контроля STOP. Сравнение обратной связи остается условным"
     )
+    em = next(row for row in result["pairs"] if row["pair"] == "E/H")
+    witness = ""
+    if em["complete"] == em["total"] and em["strict_switches"] and em["max_attained"] == 1:
+        counts = em["max_patterns"].replace("/", " / ")
+        witness = (
+            f'В достигающем верхней границы E/H векторе счетчики потерь, нулей и удвоений равны {counts}. '
+            f'Преимущество E над H в этой точке - {fmt(em["max_bps"])} б.п. по логарифмической мере. '
+        )
+    b = next(row for row in feedback["books"] if row["case"] == "DOUBLE" and row["book"] == "B")
+    earliest = ""
+    if b["difference_vs_fixed_usd"] is not None and b["first_target_vs_fixed"] not in (None, "NONE"):
+        earliest = (
+            f'При удвоениях первая отличающаяся цель B появилась {b["first_target_vs_fixed"]}, '
+            f'расхождение NAV стало заметно на закрытии {b["first_nav_end_vs_fixed"]}. '
+        )
+    m = {row["case"]: row["substitutions"] for row in feedback["books"] if row["book"] == "M"}
+    substitution = ""
+    if all(m.get(label) is not None for label in ("LOSS", "FLAT", "DOUBLE")):
+        substitution = (
+            f'У M число подстановок по положительным целям составило {m["FLAT"]} в нулевом варианте, '
+            f'{m["LOSS"]} при полной потере и {m["DOUBLE"]} при удвоении. '
+        )
     return f"""# Чувствительность порядка к пяти пропускам
 
 Контроль восстановлен со 100 000 USD на каждую книгу. Проверено {test["signals"]} сигналов, из них {test["ready"]} с допуском к акциям. Общий префикс заканчивается 28.06.2019. На каждом из пяти следующих закрытий с пробелом неизвестен исход одной бумаги. Для всех четырех книг применяется один вектор подстановок. Значения сетки - полная потеря, нулевое изменение и удвоение. Сохраняются целевые доли после затрат R131, собственные остатки и комиссия 3 б.п. на сторону
 
-{intro}. {leader}. Всего в {orders["strict_switches"] if orders["strict_switches"] is not None else "UNKNOWN"} векторах изменилась хотя бы одна строгая парная связь с FLAT
+{intro}. {leader}. Распределение лидеров - {leaders or "UNKNOWN"}. Всего в {orders["strict_switches"] if orders["strict_switches"] is not None else "UNKNOWN"} векторах изменилась хотя бы одна строгая парная связь с FLAT
 
 {chr(10).join(table)}
 
-Разность равна натуральному логарифму отношения конечных капиталов первой и второй книги пары, умноженному на 10 000. Ничья лежит в полосе от -0,0001 до +0,0001 б.п. включительно. Знаменатели по каждой паре и счетчики составов достигающих векторов даны в pairs.csv. Числа описывают сетку, заданную до расчета
+{witness}Разность равна натуральному логарифму отношения конечных капиталов первой и второй книги пары, умноженному на 10 000. Ничья лежит в полосе от -0,0001 до +0,0001 б.п. включительно. Знаменатели по каждой паре и счетчики составов достигающих векторов даны в pairs.csv. Числа описывают сетку, заданную до расчета
 
-В трех постоянных вариантах у каждой книги исходные цели и расходы на 28.06.2019 совпадают. После оценки 31.07.2019 идет собственное продолжение. По {feedback["new_signals_per_variant"]} следующих сигналов на вариант, всего {feedback["solve_calls"]} вызовов решателя из лимита {feedback["solve_limit"]}. Для E применены равные доли. {notice}
+В трех постоянных вариантах у каждой книги исходные цели и расходы на 28.06.2019 совпадают. После оценки 31.07.2019 идет собственное продолжение. По {feedback["new_signals_per_variant"]} следующих сигналов на вариант, число вызовов решателя - {feedback["solve_calls"]} из {feedback["solve_limit"]} допустимых. Для E применены равные доли. {notice}
 
 Разница конечных капиталов управляемого и механического счетов на том же векторе, USD
 
 {chr(10).join(matrix)}
 
-Сопоставление с управляемым нулевым вариантом, первые даты различия целей и капитала, оборот и расходы находятся в feedback.csv и feedback_pairs.csv. Три пересчитанных продолжения характеризуют реакцию только на постоянные замены. Исторический исход этих пяти позиций и доступность версий остаются UNKNOWN. Фактическое исполнение имеет статус STOP
+{earliest}{substitution}Сопоставление с управляемым нулевым вариантом, первые даты различия целей и капитала, оборот и расходы находятся в feedback.csv и feedback_pairs.csv. Три пересчитанных продолжения характеризуют реакцию только на постоянные замены. Исторический исход этих пяти позиций и доступность версий остаются UNKNOWN. Фактическое исполнение имеет статус STOP
 """
 
 

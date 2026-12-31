@@ -38,7 +38,8 @@ def problem(day, stage, error, book=None, case=None):
 
 def signal(stream, day, end):
     item = next(stream, None)
-    require(item is not None, "RECORD_MISSING")
+    if item is None:
+        raise CheckError("RECORD_MISSING")
     job, orders, nodes = item
     require((job["day"], job["end"]) == (day, end) and set(orders) == set(BOOKS), "SIGNAL_CALENDAR")
     require(type(job["ready"]) is bool and job["ready"] == bool(job["keys"]), "SIGNAL_ADMISSION")
@@ -47,7 +48,8 @@ def signal(stream, day, end):
 
 def observed(stream, job, missing_ends):
     row = next(stream, None)
-    require(row is not None, "OUTCOME_MISSING")
+    if row is None:
+        raise CheckError("OUTCOME_MISSING")
     require((row["start"], row["day"]) == (job["day"], job["end"]), "OUTCOME_CALENDAR")
     r = feed.actual(job, row)
     n = sum(value is None for value in r)
@@ -72,7 +74,7 @@ def archive_horizon(account, row, end, months):
     require(abs(account.fees - row["fees"]) <= max(WEIGHT_TOL, NAV_TOL * row["fees"]), "CONTROL_FEES")
 
 
-def control(records, outcomes, expected, calendar, *, grid=GRID, missing_ends=MISSING_ENDS, horizons=HORIZONS):
+def control(records, outcomes, expected, calendar, *, grid=GRID, missing_ends=MISSING_ENDS, horizons=HORIZONS) -> dict:
     """Сверить полный записанный путь и отдельно механический нулевой контроль"""
     active = {book: (Account(), Account()) for book in BOOKS}
     source, tape = iter(records), iter(outcomes)

@@ -95,9 +95,9 @@ class ArithmeticTests(unittest.TestCase):
 
     def test_fixed_recomputes_fees_using_its_actual_positions(self):
         job = dict(keys=("TEST",), links={"TEST": "TEST"})
-        saved = dict(x=(0.07,), fee=0.07 * feed.FEE)
-        empty = feed.fixed(job, saved, {})
-        stocked = feed.fixed(job, saved, {"TEST": 0.09})
+        saved: dict = dict(x=(0.07,), fee=0.07 * feed.FEE)
+        empty: dict = feed.fixed(job, saved, {})
+        stocked: dict = feed.fixed(job, saved, {"TEST": 0.09})
         self.assertNotEqual(empty["commission"], stocked["commission"])
         y = saved["x"][0] / (1 - saved["fee"])
         self.assertAlmostEqual(empty["x"][0] / empty["A"], y, 14)

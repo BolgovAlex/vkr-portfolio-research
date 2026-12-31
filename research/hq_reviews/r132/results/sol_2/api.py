@@ -57,7 +57,7 @@ def exposure(job, account, x):
 
 
 def apply_fixed(job, account, point, returns, replacement):
-    result = feed.settle(job, point, account.nav, returns, missing=replacement)
+    result: dict = feed.settle(job, point, account.nav, returns, missing=replacement)
     return account.close(result, job, point["turnover"], point["cost"], result["missing_weight"] > 0)
 
 
@@ -68,7 +68,7 @@ def apply_decision(job, account, x, returns, replacement):
         replacement if r is None and goal > 0 else r for goal, r in zip(x, returns, strict=True)
     )
     substituted = any(r is None and goal > 0 for goal, r in zip(x, returns, strict=True))
-    result = advance(job, account.nav, account.positions, x, changes)
+    result: dict = advance(job, account.nav, account.positions, x, changes)
     if replacement != 0 and result["missing_weight"] != 0:
         raise ValueError("Пропуск после условной оценки")
     return account.close(result, job, result["turnover"], result["fee"], substituted)
