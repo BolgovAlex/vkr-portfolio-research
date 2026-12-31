@@ -1,0 +1,111 @@
+{
+  "run_id": "R131-sol_4-E",
+  "status": "COMPLETED_DIAGNOSTIC_ACCOUNT_STOP",
+  "question_id": "R131-sol_4",
+  "reason_for_run": "Перевод целевых долей E в целые количества и проверка старого держателя",
+  "stage": "development",
+  "protocol_id": "R131-sol_4@6071a6d057e8cd4dd258dcdc3e830320c9f29489",
+  "code_version_or_hash": "24cab138544a4c4115d5cc007f8f721d7e9bf803",
+  "input_hashes": {
+    "base_commit": "a595a26b4b1df5003d403a112b1b73b924860bb2",
+    "role_manifest_sha256": "3570c2cdfd33e650f3e4e77dd4b6066099bdfa541e20046acc3a017fc6b8086f",
+    "private_manifest_sha256": "15735b6dc13bdeac62357a7f2580f15393781739547eeab30a76c15957f51c66"
+  },
+  "data_period": {
+    "first_signal": "2010-07-30",
+    "last_end": "2021-12-31",
+    "last_signal": "2021-11-30"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "months": 137,
+    "nav_usd_each_signal": 100000,
+    "fee_share_of_whole": "3/10000",
+    "control": "E_FROM_CASH",
+    "comparison": "R130_J16_BEFORE_FEE_ON_IDENTICAL_TARGETS",
+    "streams": [
+      "jobs",
+      "signals",
+      "accounts",
+      "sessions"
+    ],
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "numerical_threads": 1,
+    "used_optimizer": false,
+    "used_training": false
+  },
+  "seed": null,
+  "started_at": "2026-12-31T11:29:56Z",
+  "ended_at": "2026-12-31T11:32:03Z",
+  "outputs": [
+    "output/holding_dates.csv",
+    "output/section.md",
+    "output/size_dates.csv",
+    "output/stops.csv",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "quantity_comparisons": 1872,
+    "quantity_changes": 43,
+    "positive_common_positions": 1857,
+    "unchanged_units_and_value": 1836,
+    "unchanged_linked": 1248,
+    "structural_stops_on_inputs": 0
+  },
+  "errors": [
+    {
+      "stage": "AUTHOR_TEST_BEFORE_INPUTS",
+      "reason": "SYNTHETIC_NOMINAL_TYPE",
+      "resolution": "В синтетическом пути числовые поля приведены к типу проверяемого контракта R128"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "13 авторских тестов",
+      "41 файл описи проверен",
+      "5 выходов совпали побайтно",
+      "Контроль R130 совпал до трех десятичных знаков",
+      "Баланс подтвержден целыми и дробными проверками"
+    ],
+    "evidence": [
+      "output/summary.json",
+      "output/size_dates.csv",
+      "output/holding_dates.csv",
+      "output/stops.csv"
+    ],
+    "unresolved": [
+      "Фактические сделки и касса UNKNOWN",
+      "Непрерывный счет с лотами STOP"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "attempts": [
+    {
+      "code": "a575ebaabc7531e287919ed73c5ddd9f716668f4",
+      "started_at": "2026-12-31T11:29:56Z",
+      "ended_at": "2026-12-31T11:29:59Z",
+      "status": "OK",
+      "note": "Первое применение закрепленного алгоритма на 137 срезах"
+    },
+    {
+      "code": "24cab138544a4c4115d5cc007f8f721d7e9bf803",
+      "started_at": "2026-12-31T11:32:00Z",
+      "ended_at": "2026-12-31T11:32:03Z",
+      "status": "OK",
+      "note": "Уточнена маркировка отсутствующей новой отметки, численные агрегаты совпали"
+    },
+    {
+      "code": "24cab138544a4c4115d5cc007f8f721d7e9bf803",
+      "started_at": "2026-12-31T11:32:00Z",
+      "ended_at": "2026-12-31T11:32:03Z",
+      "status": "BYTE_MATCH",
+      "note": "Повтор в отдельный каталог"
+    }
+  ],
+  "reproduction_command": "PY -I -B research/hq_reviews/r131/results/sol_4/run.py REPO OUT R131_DATA"
+}
