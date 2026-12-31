@@ -93,6 +93,24 @@ class JointTests(unittest.TestCase):
         ):
             trial = joint.trace(anchor, "T", days, damaged, 25)
             self.assertEqual((trial["complete"], trial["quotes"]), (0, 1))
+        missing = joint.trace(anchor, "T", days, [entry, records[2]], 25)
+        self.assertEqual((missing["rows"], missing["expected"]), (1, 2))
+        invalid = joint.trace(
+            anchor, "T", days, [entry, path, {**records[2], "basis_failure": True}], 25
+        )
+        self.assertEqual(
+            (
+                invalid["unit_quotes"],
+                invalid["quotes"],
+                invalid["valued"],
+                invalid["complete"],
+            ),
+            (2, 1, 1, 0),
+        )
+        orphan = joint.trace(anchor, "T", days, records[1:], None)
+        self.assertEqual(
+            (orphan["rows"], orphan["quotes"], orphan["complete"]), (2, 0, 0)
+        )
         for bad in (records + [entry], records + [{**path, "date": "2020-02-05"}]):
             with self.assertRaises(ValueError):
                 joint.trace(anchor, "T", days, bad, 25)

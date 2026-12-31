@@ -171,20 +171,29 @@ def trace(anchor, issue, days, records, initial):
         (r for r in records if r["anchor"] == anchor and r["kind"] == "entry"), None
     )
     require(initial == (nominal(entry)[0] if entry else None), "Назначение " + anchor)
-    known = valued = blocked = 0
+    known = valued = blocked = unit_quotes = unit_values = unit_cash = 0
     cash = False
     for d in days:
         m, u = marked[d], state[d]
         require(
-            m["price"] == u["price"] and m["trading"] == u["spendable"] == "UNKNOWN",
+            m["trading"] == u["spendable"] == "UNKNOWN"
+            and (m["price"] is None or u["price"] is None or m["price"] == u["price"]),
             "Расхождение " + d,
         )
         known += m["price"] is not None
-        valued += u["valuation"] is not None
+        unit_quotes += u["price"] is not None
+        unit_values += u["valuation"] is not None
+        unit_cash += u["cash_issue"] is True and u["valuation"] is not None
+        shared = m["price"] is not None and u["valuation"] is not None
+        valued += shared
         cash = cash or u["cash_issue"] is not False
-        blocked += u["cash_issue"] is True and u["valuation"] is not None
+        blocked += u["cash_issue"] is True and shared
     return {
-        "rows": len(days),
+        "rows": sum(r["anchor"] == anchor and r["kind"] == "path" for r in records),
+        "expected": len(days),
+        "unit_quotes": unit_quotes,
+        "unit_values": unit_values,
+        "unit_cash": unit_cash,
         "quotes": known,
         "valued": valued,
         "valued_cash_issue": blocked,
@@ -217,9 +226,17 @@ def position(prev, cur, last):
         "Ключ выпуска " + s,
     )
     counts, matched = Counter(), Counter()
-    for key in entries:
-        base = next(x for x in by_key[key] if x["anchor"] == s and x["kind"] == "entry")
-        initial = scheduled[key]["price"] if key in scheduled else nominal(base)[0]
+    for key in {r["security_id"] for r in rows if r["anchor"] == s}:
+        base = next(
+            (x for x in by_key[key] if x["anchor"] == s and x["kind"] == "entry"), None
+        )
+        initial = (
+            scheduled[key]["price"]
+            if key in scheduled
+            else nominal(base)[0]
+            if base
+            else None
+        )
         path = trace(s, key, days, by_key[key], initial)
         counts.update(path)
         if key in scheduled:
@@ -230,12 +247,14 @@ def position(prev, cur, last):
         "last": days[-1],
         "members": len(attached),
         "entries": len(entries),
+        **{k: counts[k] for k in ("unit_quotes", "unit_values", "unit_cash")},
         "matched": len(scheduled),
         "priced": sum(x["price"] is not None for x in scheduled.values()),
         **{
             k: counts[k]
             for k in (
                 "rows",
+                "expected",
                 "quotes",
                 "valued",
                 "valued_cash_issue",
@@ -247,6 +266,7 @@ def position(prev, cur, last):
             "matched_" + k: matched[k]
             for k in (
                 "rows",
+                "expected",
                 "quotes",
                 "valued",
                 "valued_cash_issue",
@@ -277,9 +297,10 @@ def paths(root):
             for a, b in (
                 ("entries", "entry_rows"),
                 ("rows", "path_rows"),
-                ("quotes", "valid_quotes"),
-                ("valued", "valued_sessions"),
-                ("valued_cash_issue", "cash_and_valuation_sessions"),
+                ("expected", "expected_sessions"),
+                ("unit_quotes", "valid_quotes"),
+                ("unit_values", "valued_sessions"),
+                ("unit_cash", "cash_and_valuation_sessions"),
             ):
                 require(q[a] == int(rights[s][b]), s + " " + a)
         else:
