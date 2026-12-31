@@ -1,11 +1,11 @@
 {
   "run_id": "r133-sol_2-history",
-  "status": "PLANNED",
+  "status": "OK_CONDITIONAL",
   "question_id": "R133-SOL2",
   "reason_for_run": "Локальный выпуск четырех сохраненных счетов на одной месячной оси",
   "stage": "development",
   "protocol_id": "7607e28fedf5bba93f24daebe4dc2e2a594d34c4",
-  "code_version_or_hash": null,
+  "code_version_or_hash": "229da856f06976b61360130ce487cdb5d503977a",
   "input_hashes": {
     "sol_2.sha256": "3ac3ea309d6bd6c708692a7f729d1521e318d9b7299d7824493792e4fafe1a9b",
     "PLAN.md": "43abcd36d0f3754aa11e161dce47038638b74b56392e178f027a486080768cbf",
@@ -28,18 +28,88 @@
     "weights_absolute_tol": 1e-10,
     "threads": 1,
     "cpython": "3.13.2",
-    "numpy": "2.3.5"
+    "numpy": "2.3.5",
+    "first_run_revision": "e5a09329a6623fac66df7ec32e8958a2ece531f1",
+    "commands": [
+      "\"$PY\" -I -B -m unittest discover -s \"$r\"",
+      "\"$PY\" -I -B \"$r/run.py\" \"$PWD\" \"$out\" \"$R133_DATA\"",
+      "\"$PY\" -I -B \"$r/history.py\" \"$R133_DATA\" --json",
+      "\"$PY\" -I -B \"$r/history.py\" \"$R133_DATA\" --date 2019-06-28 [--after] [--private]",
+      "diff -qr \"$r/output\" \"$out\""
+    ]
   },
   "seed": null,
-  "started_at": null,
-  "ended_at": null,
-  "outputs": [],
-  "metrics": {},
+  "started_at": "2026-12-31T12:36:07Z",
+  "ended_at": "2026-12-31T12:38:04Z",
+  "outputs": [
+    "output/horizons.csv",
+    "output/section.md",
+    "output/signals.csv",
+    "output/summary.json",
+    "output/years.csv"
+  ],
+  "metrics": {
+    "strict_months": 270,
+    "flat_months": 300,
+    "audit": {
+      "book_year_handoffs": 96,
+      "calendar_signals": 300,
+      "max_money_error_usd": 1.0112444215337746e-10,
+      "reproduced_signals": 300,
+      "year_handoffs": 24
+    },
+    "comparison": {
+      "calendar_matches": 1200,
+      "max_nav_relative_error": {
+        "R131": 0.0,
+        "R132": 3.863576125695545e-14
+      },
+      "r131_horizons_matched": 8,
+      "r132_horizons_matched": 8,
+      "reason": null,
+      "status": "OK",
+      "year_matches": 100
+    },
+    "first_missing": {
+      "B": {
+        "day": "2019-06-28",
+        "end": "2019-07-31",
+        "reason": "MISSING_POSITIVE_RETURN",
+        "status": "UNKNOWN"
+      },
+      "E": {
+        "day": "2019-06-28",
+        "end": "2019-07-31",
+        "reason": "MISSING_POSITIVE_RETURN",
+        "status": "UNKNOWN"
+      },
+      "H": {
+        "day": "2019-06-28",
+        "end": "2019-07-31",
+        "reason": "MISSING_POSITIVE_RETURN",
+        "status": "UNKNOWN"
+      },
+      "M": {
+        "day": "2019-06-28",
+        "end": "2019-07-31",
+        "reason": "MISSING_POSITIVE_RETURN",
+        "status": "UNKNOWN"
+      }
+    },
+    "execution": "STOP",
+    "wide_market_years": 0
+  },
   "errors": [],
   "review": {
     "reviewer": null,
     "checks": [
-      "13 искусственных тестов до расчета"
+      "13 искусственных тестов до расчета",
+      "58 файлов описи и 13 авторских тестов в чистой выборочной копии",
+      "Генератор на первом сигнале и при физическом отсутствии текущего правого блока",
+      "1 200 сигнальных строк и 100 годовых строк совпали с R131 по фазам, датам и общим числам",
+      "Восемь конечных оценок совпали с R131 и R132 в допуске",
+      "Обе команды и две границы проверены на закрепленных данных",
+      "Побайтный повтор пяти выходов"
     ],
     "evidence": [
       "protocol.md",
