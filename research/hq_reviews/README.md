@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R138](r138/HQ_REVIEW_R138.md) | Простой резерв расходов и заявки в целых акциях | [План](r138/PLAN.md), [данные и команды](r138/CONTRACT.md) |
+| [R138](r138/HQ_REVIEW_R138.md) | Простой резерв расходов и заявки в целых акциях | [Результат](r138/acceptance/CHAPTER.md), [проверка](r138/acceptance/REVIEW.md), [сборка](r138/acceptance/README.md) |
 | [R137](r137/HQ_REVIEW_R137.md) | Максимум вложений при недоступности выручки | [Результат](r137/acceptance/CHAPTER.md), [проверка](r137/acceptance/REVIEW.md), [сборка](r137/acceptance/README.md) |
 | [R136](r136/HQ_REVIEW_R136.md) | Выбор доли оборота при расхождении прогнозов | [Результат](r136/acceptance/CHAPTER.md), [проверка](r136/acceptance/REVIEW.md), [данные](r136/acceptance/output/joint.json) |
 | [R135](r135/HQ_REVIEW_R135.md) | Выбор покупки при том же обороте и ранги внутри J16 | [Результат](r135/acceptance/CHAPTER.md), [проверка](r135/acceptance/REVIEW.md), [данные](r135/acceptance/output/joint.json) |
