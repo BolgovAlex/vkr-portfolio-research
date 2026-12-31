@@ -15,6 +15,7 @@ RULE_PRIORITY = ("robust", "full", "half", "history", "floor")
 METHOD_PRIORITY = ("retain", "radial", "matched")
 CASH_FIELDS = ("paid", "pending", "free", "total")
 CAPITAL_USD = 100_000
+MAIN = ("robust", "retain")
 
 
 def assess(s):
@@ -142,9 +143,11 @@ def window(reports, rules, methods, publish_amounts):
         round(fsum(opening) / len(opening), 8) if sum(v > TOL for v in opening) >= 5 else None
     )
     for row in result["funding"]:
-        approved = cash.get((row["name"], row["method"]), {})
+        key = row["name"], row["method"]
+        approved = cash.get(key, {})
         for field in CASH_FIELDS:
-            row[f"mean_{field}_fraction"] = round(approved[field], 8) if field in approved else None
+            shown = field in approved and (key == MAIN or field == "pending")
+            row[f"mean_{field}_fraction"] = round(approved[field], 8) if shown else None
     for row in result["delay_cost"]:
         average = delay.get((row["name"], row["method"]), {}).get("loss")
         row["mean_delay_fraction"] = round(average, 8) if average is not None else None
@@ -183,7 +186,9 @@ def section(result):
     costs = {(row["name"], row["method"]): row for row in strict["delay_cost"]}
     q = {row["name"]: row for row in strict["required"]}
     main = costs["robust", "retain"]
-    cash = next(row for row in strict["funding"] if (row["name"], row["method"]) == ("robust", "retain"))
+    balances = {(row["name"], row["method"]): row for row in strict["funding"]}
+    cash = balances[MAIN]
+    matched = balances["robust", "matched"]
     lines = [
         "# Цена задержки выручки и минимальное зачисление",
         "",
@@ -208,18 +213,20 @@ def section(result):
         f"| Требование к зачислению | {number(cash['mean_pending_fraction'], 100, 4)} |",
         f"| После условного зачисления | {number(cash['mean_total_fraction'], 100, 4)} |",
         "",
-        f"В режиме задержки у robust retain чистая выручка к зачислению была больше, чем у radial, "
-        f"на {cash['pending_higher_vs_radial']} из {n} дат, меньше - на {cash['pending_lower_vs_radial']}. "
-        f"По отношению к matched она была больше на {cash['pending_higher_vs_matched']} датах "
-        f"и меньше на {cash['pending_lower_vs_matched']}. Это различие задает удержание прежних бумаг. "
-        "При одном входе H большее требование означает меньшую стоимость удержанной части, "
-        "поскольку валовые продажи равны стоимости прежних акций за вычетом удержания",
+        f"Число дат, когда при задержке у robust retain требование к зачислению выросло относительно "
+        f"radial, равно {cash['pending_higher_vs_radial']}. Оно снизилось на {cash['pending_lower_vs_radial']} "
+        f"из {n} дат. По отношению к matched требование выросло на {cash['pending_higher_vs_matched']} датах "
+        f"и снизилось на {cash['pending_lower_vs_matched']}. Средняя сумма к зачислению у retain составила "
+        f"{number(cash['mean_pending_fraction'], 100, 4)}% входящего капитала, у matched - "
+        f"{number(matched['mean_pending_fraction'], 100, 4)}%. "
+        "При одном входе H рост требования означает меньшую стоимость удержанной части. "
+        "Валовые продажи равны стоимости прежних акций за вычетом удержания",
         "",
         "При заданном вложении F покупки равны F − R, продажи равны Q − R, где R - удержание "
         "и Q - прежние акции. При доступной доле q чистой выручки каждый дополнительный доллар "
         "удержания повышает доступный остаток на (1 + a) − q(1 − b) доллара. "
         "Поэтому минимальный порог достигается максимальным удержанием при том же F. Даже с "
-        "пересчетом ценового потолка большее удержание невозможно, поскольку его верхний предел "
+        "пересчетом потолка доли после затрат большее удержание невозможно, поскольку его верхний предел "
         "растет медленнее самого удержания. "
         "Берем F доступного retain и делим недостающее до покупки на чистую выручку этого пакета. "
         "Нулевая потребность дает 0, недостаточная чистая выручка оставляет порог неопределенным. "
