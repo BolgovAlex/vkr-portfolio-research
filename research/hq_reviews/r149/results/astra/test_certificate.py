@@ -65,6 +65,13 @@ class TestCash(unittest.TestCase):
         self.assertFalse(rec["lower_cost"])
         self.assertTrue(certificate(row)["saved_sales"])
 
+    def test_earlier_ceiling_same_vector(self):
+        row = sample((".08",), (0,), ".97998")
+        given(row, row["a"], 0, (".02",), (".02",), ".25")
+        rec = inspect(row, 0)
+        self.assertTrue(rec["earlier_ceiling"] and rec["same_vector"])
+        self.assertFalse(rec["tie_different"])
+
     def test_exact_funding_and_all_proceeds(self):
         row = sample((".08",), (0,), ".91992")
         for pct in (0, 50, 100):
