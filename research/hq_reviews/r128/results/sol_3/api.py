@@ -327,13 +327,21 @@ def _entitlement(event, ownership, quantity, order_unknown, horizon):
     )
 
 
-def rights(old, new, security_id, day, rows, actions):
+def rights(old, new, security_id, day, rows, actions, *, expected_days=None):
     """Выводит права отдельно от номинала, перемещения акций и кассы"""
     old, new, day = (_day(value, label) for value, label in ((old, "old"), (new, "new"), (day, "day")))
     if _month(new) != _month(old) + 1 or not (new == day == END or _month(day) == _month(new) + 1):
         raise ValueError("rights: INVALID_MONTH_PAIR")
     if not isinstance(security_id, str) or not security_id or not isinstance(rows, list) or not isinstance(actions, list):
         raise ValueError("rights: EXPECTED_KEY_AND_LISTS")
+    expected = set()
+    if expected_days is not None:
+        if not isinstance(expected_days, (list, tuple)):
+            raise ValueError("expected_days: EXPECTED_SESSION_LIST")
+        calendar = [_day(d, "expected_days") for d in expected_days]
+        expected = set(calendar)
+        if not calendar or calendar[0] <= old or calendar[-1] != day or calendar != sorted(expected):
+            raise ValueError("expected_days: INVALID_SESSION_WINDOW")
     paths, entries = _nominal(old, new, security_id, day, rows)
     tables, owners = _action_index(old, day, actions)
     candidates = _event_candidates(old, new, security_id, day, tables, owners, entries)
@@ -341,8 +349,10 @@ def rights(old, new, security_id, day, rows, actions):
     quantity, previous_factor = None, None
     first_basis_gap = None
     events, basis_linked, basis_repaired, cash_linked, cash_repairs, cash_unresolved = [], [], [], [], [], []
-    for d in sorted(set(paths) | set(candidates) | {day} | ({entry} if entry else set())):
+    for d in sorted(expected | set(paths) | set(candidates) | {day} | ({entry} if entry else set())):
         obs = paths.get(d)
+        if d in expected and obs is None:
+            quantity = None
         current = candidates.get(d, ())
         ownership = ("ENTRY_EXCLUDED" if d == entry else "OLD_HOLDER"
                      if entry is not None and entry < d else "UNKNOWN")
@@ -379,13 +389,15 @@ def rights(old, new, security_id, day, rows, actions):
 
         if entry < d:
             dividends = [e for e in current if e["cash"]]
-            raw_issue = obs is not None and obs.get("cash_failure") is True
+            raw_flag = obs.get("cash_failure") if obs is not None else None
+            raw_issue = raw_flag is True
+            unknown_flag = obs is not None and raw_flag is None and (expected_days is None or d in expected)
             if raw_issue and dividends and dividends[0]["anchored"]:
                 cash_linked.append(d)
             full = bool(dividends) and all(e["rate"] is not None and e["term"] not in (None, OUTSIDE) for e in dividends)
             if raw_issue and full:
                 cash_repairs.append(d)
-            if (raw_issue or dividends) and not full:
+            if (raw_issue or unknown_flag or dividends) and not full:
                 cash_unresolved.append(d)
 
     basis = "OK" if quantity is not None else UNKNOWN

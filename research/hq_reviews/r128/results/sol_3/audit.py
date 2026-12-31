@@ -120,7 +120,7 @@ def _window(frame, next_frame, core, baseline, reasons, stage, digest):
         present = {r["date"] for r in own if r["kind"] == "path"}
         gaps = set(days) - present
         prior = baseline(old, sid, days, rows)
-        result = core(old, new, sid, day, rows, actions)
+        result = core(old, new, sid, day, rows, actions, expected_days=days)
         closes["paths"] += 1
         closes["calendar_gaps"] += bool(gaps)
         closes["sessions"] += len(days)
