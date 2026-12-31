@@ -72,6 +72,19 @@ def _missing_day(frame, following, start, end, common, reason, sessions, index):
     return None
 
 
+def _carried_quantity(unit, quantity, new_rows):
+    if unit.transfer == "UNCHANGED":
+        return quantity
+    if unit.transfer != "ADJUSTED":
+        return None
+    mark, = (row for row in new_rows if row["kind"] == "path")
+    # При подтвержденном переносе старая оценка равна новому количеству по новой отметке
+    restored = unit.old_value / Fraction(str(mark["price"]))
+    if restored.denominator != 1:
+        raise ValueError("PURCHASE_ADJUSTED_QUANTITY")
+    return int(restored)
+
+
 def _transfer(start, end, session, frame, following, signal, active):
     from r130.results.sol_2.study import holding_input
     from r131.results.sol_4.hold import assess_holding
@@ -92,19 +105,17 @@ def _transfer(start, end, session, frame, following, signal, active):
             rows[key] = {
                 "status": "UNKNOWN", "reason": status, "first_reason": status,
                 "first_unsupported_session": fallback_day, "checked_through": session,
-                "old_value_usd": None, "preserved_quantity": None,
+                "old_value_usd": None, "carried_quantity": None,
             }
             continue
         days, older, newer, actions = paths
         sid = signal["members"][key]["cusip"]
-        unit = assess_holding(
-            start, end, sid, quantity, days, older.get(sid, []),
-            newer.get(sid, []), actions, status,
-        )
+        new_rows = newer.get(sid, [])
+        unit = assess_holding(start, end, sid, quantity, days, older.get(sid, []), new_rows, actions, status)
         first_day = unit.first_day
-        if first_day is None and unit.transfer == "UNKNOWN" and status == "NO_FOLLOWING":
-            first_day = common
         first_reason = unit.first_reason
+        if status == "NO_FOLLOWING" and first_day in (None, common):
+            first_day, first_reason = common, status
         if unit.transfer in ("UNKNOWN", "CENSORED") and first_reason is None:
             first_reason = unit.reason
         rows[key] = {
@@ -113,7 +124,7 @@ def _transfer(start, end, session, frame, following, signal, active):
             "first_unsupported_session": first_day,
             "checked_through": common if status == "OK" else end,
             "old_value_usd": _text(unit.old_value),
-            "preserved_quantity": quantity if unit.transfer == "UNCHANGED" else None,
+            "carried_quantity": _carried_quantity(unit, quantity, new_rows),
         }
     return common, rows
 
@@ -151,7 +162,7 @@ def purchase(job, order, signal, size, frame, following):
         transfer = transfers.get(key, {
             "status": "NOT_APPLICABLE", "reason": "NO_KNOWN_POSITIVE_QUANTITY",
             "first_reason": None, "first_unsupported_session": None, "checked_through": first,
-            "old_value_usd": None, "preserved_quantity": None,
+            "old_value_usd": None, "carried_quantity": None,
         })
         positions[key] = {
             "target_weight": _text(weight), "budget_usd": _text(nav * weight),

@@ -69,6 +69,7 @@ class PurchaseTest(unittest.TestCase):
                 self.assertEqual(row["quantity_reason"], "OK" if wanted else "BELOW_ONE_SHARE")
                 self.assertEqual(row["quantity_known_from_session"], inputs[2]["span"][1])
                 self.assertEqual(answer["public"]["transferred"], wanted)
+                self.assertEqual(row["transfer"]["carried_quantity"], wanted or None)
 
     def test_missing_price_and_tiny_positive_target(self):
         inputs = setup()
@@ -193,7 +194,8 @@ class PurchaseTest(unittest.TestCase):
         })
         answer = attempt(inputs)
         self.assertEqual(answer["public"]["transferred"], 1)
-        self.assertEqual(answer["private"]["positions"]["TEST_A"]["transfer"]["status"], "ADJUSTED")
+        transfer = answer["private"]["positions"]["TEST_A"]["transfer"]
+        self.assertEqual((transfer["status"], transfer["carried_quantity"]), ("ADJUSTED", 6))
 
     def test_final_month_is_censored_with_known_old_value(self):
         answer = attempt(setup(CLOSE, feed.END))
@@ -213,6 +215,7 @@ class PurchaseTest(unittest.TestCase):
         self.assertEqual(answer["public"]["censored"], 0)
         transfer = answer["private"]["positions"]["TEST_A"]["transfer"]
         self.assertEqual(transfer["reason"], "NO_FOLLOWING")
+        self.assertEqual(transfer["first_reason"], "NO_FOLLOWING")
         self.assertEqual(transfer["checked_through"], CLOSE)
         self.assertEqual(transfer["first_unsupported_session"], answer["private"]["common_session"])
 
