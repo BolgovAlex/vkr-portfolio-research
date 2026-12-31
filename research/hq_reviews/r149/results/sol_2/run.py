@@ -206,6 +206,27 @@ def section(result):
             text.append(f"| {book} | {label} | {summary['paired']} | {summary['stop']} | "
                         f"{item['wins']} | {item['losses']} | {item['ties']} | "
                         f"{number(item['means']['log_bp'])} | {number(item['means']['downside_bp'])} |")
+    residuals = [result["books"][book]["pairs"]["J-K"]["means"] for book in BOOKS]
+    if all(item[metric] is not None for item in residuals for metric in METRICS):
+        gains = ", ".join(number(item["log_bp"]) for item in residuals)
+        loss = ", ".join(number(item["downside_bp"]) for item in residuals)
+        text.extend([
+            "",
+            f"Относительно K средний лог-рост J изменился у H, B и M на {gains} "
+            f"логарифмического б.п. в месяц соответственно. Изменение средней потери в том "
+            f"же порядке составило {loss} простого б.п.",
+        ])
+        text[-1] = text[-1].removesuffix(".")
+    first = [result["books"][book]["pairs"]["K-W"]["means"]["log_bp"] for book in BOOKS]
+    if all(value is not None for value in first) and all(
+        item["log_bp"] is not None and value > abs(item["log_bp"]) for value, item in zip(first, residuals, strict=True)
+    ):
+        values = ", ".join(number(value) for value in first)
+        text.extend([
+            "",
+            f"Основная часть среднего лог-прироста относительно W получена уже при переходе к K. "
+            f"Этот шаг дает у H, B и M {values} логарифмического б.п. соответственно",
+        ])
     text.extend([
         "",
         "Разности берутся в направлении первого плана минус второй. Потеря равна "
@@ -222,10 +243,25 @@ def section(result):
             text.append(f"| {book} | {block} | {bracket(metrics['log_bp'])} | {bracket(metrics['downside_bp'])} |")
     text.extend([
         "",
-        "Для каждого размера блока выполнены 10 000 круговых выборок со стартами "
-        "из одного генератора для всех книг и пар. Основной размер блока 6 месяцев, "
+        "Для каждого размера блока выполнены 10 000 круговых выборок. Одни и те же "
+        "блоки применяются ко всем книгам и парам. Основной размер блока 6 месяцев, "
         "проверки чувствительности используют 3 и 12. Пределы - линейные процентили "
         "2,5% и 97,5%. Это оценка изменчивости на данных разработки",
+    ])
+    levels = result["bootstrap"]["intervals"]
+    main = levels["6"]
+    if all(main[book][metric] is not None and main[book][metric][0] > 0
+           for book in BOOKS for metric in METRICS):
+        text.extend([
+            "",
+            "При основном блоке все нижние границы выше нуля и для лог-разрыва, "
+            "и для разности потерь. Остаточный прирост на данных разработки "
+            "сопровождается увеличением средней потери во всех трех книгах",
+        ])
+        if all(levels[block][book][metric] is not None and levels[block][book][metric][0] > 0
+               for block in ("3", "12") for book in BOOKS for metric in METRICS):
+            text[-1] += ". Тот же знак сохраняется при блоках 3 и 12 месяцев"
+    text.extend([
         "",
         "UNKNOWN отмечает недостаточную опору для публикации или неполный календарь. "
         "Каждое сравнение относится к одному закрытию на сохраненном исходном счете. "
