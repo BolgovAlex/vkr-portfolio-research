@@ -27,10 +27,6 @@ def _mean(values):
     return sum(values, ZERO) / len(values) if values else None
 
 
-def _cash_text(number):
-    return _text(None if number is None else number * CAPITAL, 2)
-
-
 def _percent(number):
     if number is None or number == MASKED:
         return _text(number)
@@ -173,7 +169,7 @@ def _issue_text(kind, issue):
     return f"{kind} - сигнал {issue['signal']}, первая локализованная сессия {session}, {reasons}"
 
 
-def _chapter(output, s, h, first):
+def _chapter(output, s, h, first, entry_reasons):
     before, after = s["mean_shares_before_cost_rule"], s["mean_shares_E"]
     names = {
         "cash": "Исходные деньги", "unpriced": "Доля без условной цены",
@@ -186,29 +182,37 @@ def _chapter(output, s, h, first):
     )
     entry_gap = _issue_text("Первый пробел при назначении", first["entry"])
     old_gap = _issue_text("Первый барьер старого пути", first["old"])
-    controls = s["r130_reference"]["public_share_check"]
+    controls = (
+        "Средние доли J16 совпали с опубликованными числами R130 до трех десятичных знаков в процентах."
+        if s["r130_reference"]["public_share_check"] == "MATCH_3_DECIMALS"
+        else "Сверка с опубликованными средними J16 имеет статус DIFFERENT_OR_PARTIAL."
+    )
+    hold_reasons = h["transfer_reasons"]
     section = f"""# Что покупают условные равные доли при целых акциях
 
 На 137 отдельных сигналах с июля 2010 по ноябрь 2021 года на каждый расчет выделяется 100 000 USD и ноль старых акций.
 Заданные доли E фиксируются до чтения первой условной цены назначения. Количество равно целой части бюджета позиции, разделенного на цену.
-При отсутствии цены ее бюджет остается обособленным. Комиссия составляет 3 б.п. от стоимости известного целого количества.
+При отсутствии цены ее бюджет остается обособленным.
+Поправка E уменьшает допустимые цели перед округлением. В денежной разбивке 3 б.п. списываются один раз с известной стоимости целого количества.
 Свободный остаток равен исходным деньгам плюс остаток округления минус комиссия
 
 | Статья, доля начального капитала | Доли до комиссии R130 на том же списке | E |
 | --- | ---: | ---: |
 {table}
 
-Контроль R130 на том же списке сверяется с опубликованными средними до трех десятичных знаков в процентах. Статус {controls}.
+{controls}
 Из {s['quantity_comparisons']} сопоставимых назначений количество меняется в {s['changed_quantities']} на {s['changed_months']} датах.
 Среднее снижение номинала целых покупок равно {_text(s['mean_purchase_notional_drop_usd'])} USD на срез.
-Пропущено {s['unpriced']} условных цен. У {s['fully_priced_positive_target_months']} срезов с положительной целью цены известны по всему списку.
+Пропущено {s['unpriced']} условных цен, из них {entry_reasons.get('NO_ENTRY', 0)} без назначения и {entry_reasons.get('QUOTE_UNKNOWN', 0)} с неизвестным статусом отметки.
+У {s['fully_priced_positive_target_months']} срезов с положительной целью цены известны по всему списку.
 На этих срезах средняя сумма модулей отклонений купленных долей от заданных составляет {_text(s['mean_full_pricing_l1_gap_bp'])} б.п. начального капитала
 
 ## Условия переноса старого держателя
 
 Первую общую сессию можно наблюдать в {h['common_session_months']} из 137 срезов. На них {h['positive']} известных положительных количеств.
 Перенос без смены единицы и при согласованных оценках подтвержден арифметически для {h['unchanged']} позиций. Из них {h['unchanged_linked']} имеют прямую связь со следующим выбранным набором и {h['unchanged_unlinked']} не имеют такой связи.
-Подтвержденное преобразование с целым количеством найдено для {h['adjusted']} позиций. Еще {h['path_unknown']} сохраняют UNKNOWN по стыку, для {h['path_stop']} есть структурная остановка.
+Подтвержденное преобразование с целым количеством найдено для {h['adjusted']} позиций. У {h['path_unknown']} стыков результат UNKNOWN. Среди них {hold_reasons.get('PRICE_CONFLICT', 0)} расхождений цены, {hold_reasons.get('PATH_BASIS_UNKNOWN', 0)} случаев с неподтвержденной единицей и {hold_reasons.get('NO_PATH', 0)} без встречной записи.
+Число структурных остановок на общей сессии равно {h['path_stop']}.
 Проверка следующего списка относится к старому держателю. Ее результат не задает покупку или продажу на общей сессии
 
 {entry_gap}. {old_gap}
@@ -245,4 +249,4 @@ def publish(root, output, study):
         json.dumps(summary, default=_json_value, sort_keys=True, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    _chapter(output, size_summary, hold_summary, first)
+    _chapter(output, size_summary, hold_summary, first, study.entry_reasons)

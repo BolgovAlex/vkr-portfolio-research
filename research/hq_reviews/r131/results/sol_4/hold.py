@@ -94,5 +94,10 @@ def assess_holding(start, end, security_id, quantity, days, older, newer, action
         reason in ("PRICE_CONFLICT", "SHARED_SPLIT_NOT_CONFIRMED")
         or evidence.get("old_quantity_reason") == "OK"
     ):
-        first_day, first_reason = days[-1], reason
+        first_day = days[-1]
+        first_reason = (
+            "NO_NEXT_EDGE_PATH"
+            if reason == "NO_PATH" and evidence.get("old_quantity_reason") == "OK"
+            else reason
+        )
     return Holding("UNKNOWN", reason, first_day, first_reason or reason, old_value)

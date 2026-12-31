@@ -45,6 +45,13 @@ class HoldTest(unittest.TestCase):
                 if reason == "PRICE_CONFLICT":
                     self.assertEqual(result.first_day, EDGE)
 
+    def test_missing_counterpart_is_a_stitch_gap_with_known_old_value(self):
+        days, old, _ = paths()
+        result = assess_holding(START, END, KEY, 5, days, old, [], [], "OK")
+        self.assertEqual((result.reason, result.first_day, result.first_reason),
+                         ("NO_PATH", EDGE, "NO_NEXT_EDGE_PATH"))
+        self.assertEqual(result.old_value, 50)
+
     def test_old_missing_session_and_missing_intermediate_mark_are_distinct(self):
         days, old, new = paths()
         hole = old[1]["date"]
