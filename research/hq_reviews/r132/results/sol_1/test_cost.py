@@ -115,6 +115,27 @@ class CostChecks(unittest.TestCase):
         self.assertTrue(all(r["nav"] == run.UNKNOWN for r in report["control"]))
 
 
+    def test_completed_report_renders_switches(self):
+        results = {}
+        for end, (_, months) in api.HORIZONS.items():
+            results[end] = {}
+            for case in api.CASES:
+                navs = {"H": 110000.0, "B": 90000.0, "M": 108000.0, "E": 105000.0}
+                if case.bp >= (50 if months == 270 else 100):
+                    navs["E"] = 113000.0
+                if case.bp >= 100 and months == 270:
+                    navs["M"] = 112000.0
+                for book, nav in navs.items():
+                    results[end][case, book] = api.snapshot(api.Account(nav=nav, months=months))
+        report = run.make_report(results, [], {}, 32)
+        text = run.section(report)
+        self.assertIn("0,25-0,50%", text)
+        self.assertIn("0,50-1,00%", text)
+        self.assertIn("B уступает H", text)
+        self.assertEqual(len(report["pairs"]), 96)
+        self.assertEqual(len(report["accounts"]), 64)
+
+
 class Tape:
     BOOKS = ("H",)
     DAYS = ("2000-12-29", "2001-01-31")

@@ -253,6 +253,19 @@ def section(report):
     sample = next(r for r in rows if (r["end"], r["book"], r["case"]) == (reference_end, "H", sample_case))
     free = next(r for r in rows if (r["end"], r["book"], r["case"]) == (reference_end, "H", api.FREE.key))
     gap = free["nav"] - sample["nav"] if sample["status"] == free["status"] == "OK" else UNKNOWN
+    base_h = next(r for r in rows if (r["end"], r["book"], r["case"]) == (reference_end, "H", api.CONTROL.key))
+    base_e = next(r for r in rows if (r["end"], r["book"], r["case"]) == (reference_end, "E", api.CONTROL.key))
+    intervals_by_pair = {(row["end"], row["pair"]): row["first_interval_bp"] for row in report["switches"]}
+    strict_end = "2019-06-28"
+
+    def as_price_percent(value):
+        if value in ("NONE", UNKNOWN):
+            return value
+        return "-".join(fmt(int(bp), 0.01) for bp in value.split("-")) + "%"
+
+    def average_turnover(row):
+        return fmt(row["turnover_nav"], 100 / row["months"]) if row["status"] == "OK" else UNKNOWN
+
     lines = [
         "# Стоимость исполнения и порядок портфелей",
         "",
@@ -267,8 +280,8 @@ def section(report):
         "Во всех вариантах начальный капитал 100 000 USD, деньги имеют нулевую доходность, "
         "финального закрытия позиций нет",
         "",
-        "D равна 10 000 натуральных логарифмов отношения конечных капиталов первой и второй "
-        "политик в паре. При модуле D до 0,0001 б.п. фиксируется ничья. Пересечение показано по "
+        "D - натуральный логарифм отношения конечных капиталов первой и второй политик в паре, "
+        "умноженный на 10 000. При модуле D до 0,0001 б.п. фиксируется ничья. Пересечение показано по "
         "двум строгим противоположным знакам на испытанных точках. Сетка устанавливает интервалы "
         "между наблюдениями. Точная стоимость смены лидера внутри интервала остается UNKNOWN",
     ]
@@ -310,6 +323,26 @@ def section(report):
             f"Порядок при одной комиссии {' > '.join(fee_rank) if isinstance(fee_rank, list) else fee_rank}. "
             f"Максимальный остаток уравнения для A {proof(horizon['max_a_residual'])}",
         ])
+    if summary["status"] == "OK":
+        early_e = as_price_percent(intervals_by_pair[strict_end, "E/H"])
+        late_e = as_price_percent(intervals_by_pair[reference_end, "E/H"])
+        early_m = as_price_percent(intervals_by_pair[strict_end, "M/H"])
+        late_m = pairs[reference_end, "M/H", sample_case]["d_bp"]
+        b_behind_h = all(row["sign"] == "-" for row in report["pairs"] if row["pair"] == "B/H")
+        if all(value not in ("NONE", UNKNOWN) for value in (early_e, late_e, early_m)):
+            lines.extend([
+                "",
+                f"Равновзвешенный E обходит H при смещении в интервале {early_e} цены на сторону "
+                f"до подстановок и в интервале {late_e} при продолжении FLAT. На 300 месяцах при одной "
+                f"комиссии средний месячный оборот E равен {average_turnover(base_e)}% входящего "
+                f"капитала против {average_turnover(base_h)}% у H, включая денежные месяцы. "
+                "Разный оборот дает разную нагрузку при одном и том же смещении",
+                "",
+                f"Между H и M строгий знак меняется на первом горизонте при смещении в интервале {early_m}. "
+                f"На втором горизонте D для M/H при 1% составляет {fmt(late_m)} б.п",
+            ])
+        if b_behind_h:
+            lines.extend(["", "B уступает H на обеих границах при всех восьми настройках, включая нулевые расходы"])
     lines.extend([
         "",
         "## Почему сумма расходов отличается от потери конечного капитала",
@@ -322,16 +355,15 @@ def section(report):
         "",
         f"У H на 300 месяцах при смещении 1% прямые расходы составили {fmt(sample['cost_usd'])} USD, "
         f"снижение конечного капитала {fmt(gap)} USD. Перенос по месячным множителям дал "
-        f"{fmt(sample['carried_cost_usd'])} USD. Покупки из денег происходили "
-        f"{sample['entries']} раз и стоили {fmt(sample['entry_cost_usd'])} USD. "
-        f"Продажи при недопуске к акциям происходили {sample['cash_exits']} раз и стоили "
-        f"{fmt(sample['cash_exit_cost_usd'])} USD за весь горизонт. Начальный вход проверен "
-        "от пустой книги, при недопуске весь прежний остаток выходит и покупок нет",
+        f"{fmt(sample['carried_cost_usd'])} USD. Входы из денег на {sample['entries']} сигналах "
+        f"стоили в сумме {fmt(sample['entry_cost_usd'])} USD. Продажи при недопуске к акциям "
+        f"на {sample['cash_exits']} сигналах стоили {fmt(sample['cash_exit_cost_usd'])} USD. "
+        "Начальный вход идет от пустой книги, при недопуске весь прежний остаток выходит в деньги",
         "",
         "Темп рассчитан от конечного и начального NAV в степени 12/число месяцев. "
         "Просадка относится к месячным закрытиям с учетом начального капитала. Оборот в USD "
-        "суммирует отметочные покупки и продажи, оборот в долях суммирует месячные обороты "
-        "от своего NAV перед каждой сделкой. Темп, просадка, оборот, составленные издержки и "
+        "суммирует покупки и продажи по отметке, оборот в долях суммирует месячные обороты "
+        "от своего NAV перед каждой сделкой. Темп, просадка, оборот, составляющие издержек и "
         "сдвиги D доступны для каждого варианта в таблицах. [Счета](accounts.csv), [пары](pairs.csv), [интервалы](switches.csv)",
         "",
         "Результат характеризует чувствительность условных траекторий с фиксированными целями. "
