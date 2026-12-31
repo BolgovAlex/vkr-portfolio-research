@@ -1,0 +1,50 @@
+{
+  "run_id": "R134-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "R134-FORECAST-USE",
+  "reason_for_run": "Сопоставить результаты R134 и измерить ошибку на планируемых покупках",
+  "stage": "development",
+  "protocol_id": "f43855dcd1e5ba85a3fbfce45c5ffa9cf60f674a",
+  "code_version_or_hash": "5ab68c7078aca904f399dbda6f2e9d167f94aa8cbe04d8fdab30b47f222b94ce",
+  "input_hashes": {
+    "research/hq_reviews/r132/local.sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3",
+    "research/hq_reviews/r134/feed.py": "da176905f0c0cd96e38c0e47a3930cc0ffd3a0699a40bdc1a0a8b5806c889062",
+    "research/hq_reviews/r134/acceptance/PLAN.md": "58da37aaa4f80a841e56d23b56af2781a9c5df7ae9dcf566446c1f6dc0bd240f",
+    "research/hq_reviews/r134/results/astra/output/summary.json": "956b687e1559eeaa0bb9fc8760db9fbd31b6e43def753a30ebb438f8d8a29ad8",
+    "research/hq_reviews/r134/results/sol_1/output/summary.json": "36c63b1534f6848a80c2978c5c0d5af9351ae2d064de4c23aa8c5caa7bbe10c3",
+    "research/hq_reviews/r134/results/sol_2/output/summary.json": "8ced50ea0b85ef565a13fa406f5ad2baab655b4a9e2bf4d57ae3035be8fd14d8",
+    "research/hq_reviews/r134/results/sol_3/output/summary.json": "81ce34587e2a1d4737f59f7eec4dcf47b608ce61c54ce5d30d70ba968cef5bed",
+    "research/hq_reviews/r134/results/sol_4/output/summary.json": "802ea806c81aef15dea14a3cc33cdc3c87c201f97756b2e81dd39f1e4c53b324"
+  },
+  "data_period": "1996-12-31 / 2021-12-31",
+  "fit_label_cutoff": "training end strictly before current day",
+  "configuration": {
+    "block": 6,
+    "repeats": 10000,
+    "models": "R134 fixed",
+    "weights": [
+      "equal",
+      "H",
+      "B"
+    ],
+    "memo": "PLAN.md"
+  },
+  "seed": 1729,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/joint.json"
+  ],
+  "metrics": {
+    "source": "output/joint.json",
+    "role_trees": "inputs.json"
+  },
+  "errors": [],
+  "review": {
+    "evidence": [
+      "REVIEW.md"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
