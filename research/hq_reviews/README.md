@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R131](r131/HQ_REVIEW_R131.md) | Капитал с одного старта и проверка целых позиций | [Входы](r131/README.md), [метод](r131/PLAN.md), [функции](r131/CONTRACT.md), [допуск](r131/ADMISSION.md) |
 | [R130](r130/HQ_REVIEW_R130.md) | Общая история, входы трех методов и цена одной акции | [Сборка](r130/acceptance/README.md), [глава](r130/acceptance/CHAPTER.md), [покрытие](r130/acceptance/output/summary.json), [приемка](r130/acceptance/REVIEW.md) |
 | [R129](r129/HQ_REVIEW_R129.md) | Условные доли на 300 датах и замена пропусков | [Запрос](r129/acceptance/README.md), [вывод](r129/acceptance/CHAPTER.md), [сводка](r129/acceptance/output/summary.json), [приемка](r129/acceptance/REVIEW.md) |
 | [R128](r128/HQ_REVIEW_R128.md) | Выбытия и перенос старой позиции | [Сборка](r128/acceptance/README.md), [вывод](r128/acceptance/CHAPTER.md), [стыки](r128/acceptance/output/transfer.csv), [приемка](r128/acceptance/REVIEW.md) |
