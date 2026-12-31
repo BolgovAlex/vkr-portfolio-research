@@ -1,6 +1,7 @@
 """Три пары на общей панели и один отчет по четырем ориентирам"""
 
 import csv
+from decimal import Decimal
 import json
 from math import fsum
 from pathlib import Path
@@ -105,14 +106,18 @@ def section(scope, rows):
     def ru(value):
         return "ограничено" if value == "WITHHELD" else value.replace(".", ",")
 
+    def signed(value):
+        prefix = "+" if value != "WITHHELD" and Decimal(value) > 0 else ""
+        return prefix + ru(value)
+
     groups = {pair: [r for r in rows if r["pair"] == pair] for pair in PAIR_ORDER}
     main = groups["B-H"][0]
     lines, notes = [], []
     for pair in PAIR_ORDER:
         pairs_rows = groups[pair]
         for row in pairs_rows:
-            cells = (pair, LABEL[row["anchor"]], *(ru(row[f"{k}_pp"])
-                     for k in ("exposure", "selection", "fees")), ru(row["es_gap_pp"]),
+            cells = (pair, LABEL[row["anchor"]], *(signed(row[f"{k}_pp"])
+                     for k in ("exposure", "selection", "fees")), signed(row["es_gap_pp"]),
                      PARTS[row["largest_abs"]])
             lines.append("| " + " | ".join(cells) + " |")
         leaders = ", ".join(dict.fromkeys(PARTS[r["largest_abs"]] for r in pairs_rows))
@@ -120,28 +125,41 @@ def section(scope, rows):
             "positive": "положительный", "negative": "отрицательный", "zero": "нулевой",
         }
         selection_signs = ", ".join(dict.fromkeys(signs[r["selection_sign"]] for r in pairs_rows))
-        notes.append(f"- {pair} - знак состава {selection_signs}. Наибольший модуль дают {leaders}")
+        notes.append(f"- {pair}. Знак вклада состава - {selection_signs}. Наибольший модуль - {leaders}")
 
     key_result = "Для B-H основной расчет использует ориентир равных весов"
     if main["es_gap_pp"] != "WITHHELD":
-        key_result = f"Разность ES95 для B-H составляет {ru(main['es_gap_pp'])} п.п"
+        key_result = f"Разность ES95 для B-H составляет {signed(main['es_gap_pp'])} п.п"
     if all(main[f"{key}_pp"] != "WITHHELD" for key in ("exposure", "selection", "fees")):
         key_result += (
-            f". При равных весах вклад общей доли акций равен {ru(main['exposure_pp'])} п.п., "
-            f"состава и весов {ru(main['selection_pp'])} п.п., прямой комиссии {ru(main['fees_pp'])} п.п"
+            f". При равновесном ориентире вклад общей доли акций равен {signed(main['exposure_pp'])} п.п., "
+            f"состава и весов {signed(main['selection_pp'])} п.п., прямой комиссии {signed(main['fees_pp'])} п.п"
         )
     stability = (
         "У B-H вклад состава положителен и лидирует по модулю во всех четырех вариантах"
         if main["stable"] else
         "У B-H критерий устойчивого положительного лидерства состава по модулю не выполнен"
     )
+    interpretation = ""
+    if main["stable"] and all(r["selection_pp"] != "WITHHELD" for r in groups["B-H"]):
+        bounds = [Decimal(r["selection_pp"]) for r in groups["B-H"]]
+        interpretation = (
+            f"У B-H вклад состава меняется от {ru(f'{min(bounds):.3f}')} до "
+            f"{ru(f'{max(bounds):.3f}')} п.п. при неизменном лидере"
+        )
+        if all(main[key] != "WITHHELD" for key in ("es_gap_pp", "fees_pp")):
+            fund = Decimal(main["es_gap_pp"]) - Decimal(main["fees_pp"])
+            interpretation += (
+                f". После компенсации вкладом общей доли акций акционная часть увеличивает "
+                f"разность ES95 на {ru(f'{fund:.3f}')} п.п. при каждом ориентире"
+            )
     return f"""# Из чего складывается годовая разность ES95
 
 {key_result}
 
 {stability}
 
-Сравнение охватывает {scope['windows']} перекрывающихся годовых окон из {scope['months']} месячных переходов по 28 июня 2019 года. Включены {scope['months'] - scope['ready']} месяцев с общим отказом от выбора акций. Акционные вклады в этих месяцах равны нулю, комиссия выхода учтена. B - Келли с бустингом, H - исторический Келли, M - календарный Марковиц. Положительное число означает бо́льшую потерю кандидата. Доли и сделки взяты из прежних состояний счетов
+Сравнение охватывает {scope['windows']} перекрывающихся годовых окон из {scope['months']} месячных переходов по 28 июня 2019 года. Включены {scope['months'] - scope['ready']} месяцев с общим отказом от выбора акций. Акционные вклады в этих месяцах равны нулю, комиссия выхода учтена. B - Келли с бустингом, H - исторический Келли, M - календарный Марковиц. Положительное число означает большую потерю кандидата. Доли и сделки взяты из прежних состояний счетов при комиссии 3 б.п. на сторону
 
 ## Проверка четырех ориентиров
 
@@ -150,6 +168,8 @@ def section(scope, rows):
 {chr(10).join(lines)}
 
 {chr(10).join(notes)}
+
+{interpretation}
 
 Веса w связывают разные худшие окна двух счетов. Коэффициент k переносит ежемесячный вклад в годовую разность. Сумма трех вкладов для каждого ориентира сверена с ES кандидата минус ES контроля с допуском 10⁻¹⁰ в долях капитала. 30 поздних переходов исключены
 
@@ -166,7 +186,7 @@ def section(scope, rows):
 
 ## Проверяемый вывод для конструкции
 
-Для решения о том, проверять ли распределение весов внутри акционной части B, критерий можно задать заранее. Положительный вклад состава должен превышать модули вклада доли и комиссии при каждом из четырех ориентиров. Проверка выполняется по этим же сохраненным счетам. {stability}
+Проверяемый вывод для B относительно H касается распределения весов внутри акционной части. Сравнение нормированных долей на прежних счетах показывает, сохраняет ли состав положительный знак и наибольший модуль при смене ориентира. {stability}
 
 Разность ES характеризует целые политики на последовательности собственных состояний. У B и H различаются прежние позиции, свободные деньги и объем сделок. Вклад состава включает эти накопленные эффекты. Отдельный эффект прогноза при одинаковом входящем состоянии требует своего сравнения
 
