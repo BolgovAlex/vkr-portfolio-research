@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R154](r154/HQ_REVIEW_R154.md) | Очередность покупок при ограниченной кассе | [План](r154/PLAN.md), [данные и команды](r154/CONTRACT.md) |
 | [R153](r153/HQ_REVIEW_R153.md) | Минимальная дисперсия и логарифмический рост | [Результат](r153/acceptance/CHAPTER.md), [проверка](r153/acceptance/REVIEW.md), [повтор](r153/acceptance/README.md) |
 | [R152](r152/HQ_REVIEW_R152.md) | Прогноз нелинейной части роста и размер вложения | [Результат](r152/acceptance/CHAPTER.md), [проверка](r152/acceptance/REVIEW.md), [повтор](r152/acceptance/README.md) |
 | [R151](r151/HQ_REVIEW_R151.md) | Управление известной частью счета | [Результат](r151/acceptance/CHAPTER.md), [проверка](r151/acceptance/REVIEW.md), [учебный счет](r151/acceptance/README.md) |
