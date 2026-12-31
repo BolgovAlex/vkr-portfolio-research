@@ -33,7 +33,7 @@ def _atoms(month, scale):
 
 
 def _series(case):
-    years = {
+    monthly = {
         name: [] for name in (*SIGNED, *(g + "_abs" for g in PRESENCE), "total")
     }
     for month, scale in zip(case["months"], case["k"], strict=True):
@@ -41,11 +41,11 @@ def _series(case):
         net = tuple(p + n for p, n in atoms)
         gross = tuple(p - n for p, n in atoms)
         for group, indices in SIGNED.items():
-            years[group].append(sum(net[i] for i in indices))
+            monthly[group].append(sum(net[i] for i in indices))
         for group in PRESENCE:
-            years[group + "_abs"].append(sum(gross[i] for i in SIGNED[group]))
-        years["total"].append(sum(net))
-    return {name: tuple(series) for name, series in years.items()}
+            monthly[group + "_abs"].append(sum(gross[i] for i in SIGNED[group]))
+        monthly["total"].append(sum(net))
+    return {name: tuple(values) for name, values in monthly.items()}
 
 
 def _signed(series):

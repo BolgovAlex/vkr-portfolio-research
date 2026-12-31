@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from r142.results.sol_4.api import _series, _signed, selection
-from r142.results.sol_4.publication import release_totals, supported_span
+from r142.results.sol_4.publication import _cross_pair_safe, release_totals, supported_span
 from r142.results.sol_4.run import verify
 
 
@@ -67,6 +67,20 @@ class SelectionTest(unittest.TestCase):
         disjoint = (Fraction(0),) * 5 + (Fraction(1),) * 5
         self.assertTrue(supported_span([shared, disjoint]))
         self.assertFalse(supported_span([shared, one_change]))
+
+    def test_safe_support_with_overlapping_bases(self):
+        dates = tuple(Fraction(i) for i in range(1, 8))
+        # Ненулевая квадратичная комбинация имеет максимум два нулевых месяца
+        self.assertTrue(supported_span([(Fraction(1),) * 7, dates, tuple(t*t for t in dates)]))
+
+    def test_cross_pair_triangle_can_expose_one_month(self):
+        a = (Fraction(1),) * 10
+        b = tuple(Fraction(i) for i in range(1, 11))
+        both = tuple(x + y for x, y in zip(a, b, strict=True))
+        one_change = (*both[:-1], both[-1] + 1)
+        visible = {("B-H", "common"): a, ("H-M", "common"): b}
+        self.assertTrue(_cross_pair_safe("B-M", "common", both, visible))
+        self.assertFalse(_cross_pair_safe("B-M", "common", one_change, visible))
 
     def test_publication_hides_rare_side_of_signed_gross_pair(self):
         month = {"a": (0.2, 0.0), "b": (0.0, 0.0), "r": (-0.1, 0.1), "m": 0.0}
