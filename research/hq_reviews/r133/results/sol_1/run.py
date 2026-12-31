@@ -341,6 +341,15 @@ def section(data):
     max_open = max((row["opening_nav_error"] for row in known), default=None)
     max_close = max(s["control_endpoint_relative"].values(), default=None)
     max_limit = max((row["limit_excess"] for row in known), default=None)
+    exit_cost_share = (
+        100 * (h["composition_exit_fee_usd"] + h["cash_exit_fee_usd"]) / h["fee_usd"]
+        if h["status"] == "OK" and h["fee_usd"] > 0 else None
+    )
+    cost_share_text = f"{exit_cost_share:.2f}%".replace(".", ",") if exit_cost_share is not None else UNKNOWN
+    first = data["demo"]["steps"][0]
+
+    def exact(value):
+        return f"{Decimal(value):,.4f}".replace(",", " ").replace(".", ",")
 
     def proof(value):
         return f"{value:.2e}" if value is not None else UNKNOWN
@@ -352,7 +361,8 @@ def section(data):
         "по связанной позиции входят в обычные продажи. Первый горизонт заканчивается 28.06.2019 "
         "до подстановок, второй включает условное продолжение FLAT по 31.12.2021",
         "",
-        f"На 300 месяцах у H полный оборот по отметкам составил {usd(h['turnover_usd'])} USD. "
+        f"На 300 месяцах полные выходы без связи и продажи при переходе в деньги дали {cost_share_text} "
+        f"всех комиссий H. Полный оборот H по отметкам составил {usd(h['turnover_usd'])} USD. "
         f"Лимит доли акций активен на {h['stock_cap_signals']} сигналах, "
         f"потолок отдельного выпуска активен у {h['name_cap_positions']} целей. "
         f"Максимальная невязка лимитов {proof(max_limit)}. "
@@ -360,10 +370,12 @@ def section(data):
         f"капитала на двух контрольных границах {proof(max_close)}. "
         "Покупки, продажи, оборот, выходы, комиссии и проверки доступны по книгам. [Сводка](horizons.csv)",
         "",
-        "В искусственном примере после продажи к поступлению причитается 499,8500 USD, но в расходуемой "
-        "кассе 24,9820 USD. Следующая покупка на 55,0165 USD получает STOP. Подтверждение выручки на "
-        "втором шаге переносит ее в кассу при том же NAV. Право прежнего держателя на 6,0000 USD "
-        "сохраняется отдельно и не оплачивает эту покупку. [Два шага с остатками](demo.md)",
+        f"В искусственном примере после продажи числится {exact(first['sale']['pending_usd'])} USD "
+        f"к поступлению. В расходуемой кассе {exact(first['after']['cash_usd'])} USD. "
+        f"Следующая покупка на {exact(first['rejected_extension']['required_usd'])} USD получает STOP. "
+        "Подтверждение выручки на втором шаге переносит ее в кассу при том же NAV. "
+        f"Право прежнего держателя на {exact(first['right']['amount_usd'])} USD остается в требованиях "
+        "до подтверждения отдельного зачисления. [Два шага с остатками](demo.md)",
         "",
         "## Вопрос комиссии",
         "",
