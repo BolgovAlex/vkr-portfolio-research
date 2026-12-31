@@ -62,8 +62,11 @@ def before(s):
 
 def growth(s, actual, m, name="robust"):
     res = outcome(s, actual, name, m)
-    check(res["growth"] is not None, "Неизвестный исход в основном окне")
     return res["growth"]
+
+
+def difference(x, y):
+    return None if x is None or y is None else x - y
 
 
 def compare(root):
@@ -78,17 +81,17 @@ def compare(root):
         x, y, z = (growth(s, r, k) for k in feed.METHODS)
         values.append(
             [
-                x - y,
-                x - z,
-                y - z,
-                x - growth(s, r, "simple", "history"),
-                x - growth(s, r, "simple", "half"),
+                difference(x, y),
+                difference(x, z),
+                difference(y, z),
+                difference(x, growth(s, r, "simple", "history")),
+                difference(x, growth(s, r, "simple", "half")),
             ]
         )
         invested.append([plan[k]["F"] for k in feed.METHODS])
     n = len(values)
     check((n, ready, late) == (270, 205, 30), "Календарь")
-    gx = np.asarray(values) * 10000
+    gx = np.asarray(values, dtype=float) * 10000
     means = np.mean(gx, axis=0)
     names = [
         ("simple/retain", "robust"),
@@ -110,6 +113,11 @@ def compare(root):
         )
         idx = ((start[:, :, None] + np.arange(length)) % n).reshape(10000, -1)[:, :n]
         for j, (contrast, name) in enumerate(names if length == 6 else names[:1]):
+            if np.isnan(means[j]):
+                results[f"{contrast}:{name}:{length}"] = dict(
+                    mean=None, low=None, high=None, decision="UNKNOWN"
+                )
+                continue
             a, b = np.quantile(
                 gx[:, j][idx].mean(axis=1), [0.025, 0.975], method="linear"
             )
@@ -133,11 +141,13 @@ def compare(root):
         comparisons_bp=results,
         threshold_bp=round(LIMIT, 6),
         retained_growth_pct=round(float(100 * means[1] / means[2]), 4)
-        if means[2] > 0
+        if np.isfinite(means[1]) and means[2] > 0
         else None,
         retained_investment_pct=round(100 * (x - z) / (y - z), 4) if y > z else None,
         lag_investment_bp=round((y - x) * 10000, 6),
-        confirmed_ml=all(
+        confirmed_ml=None
+        if np.isnan(means[3:]).any()
+        else all(
             results[f"robust/control:{key}:6"]["decision"] == "BETTER"
             for key in ("half", "history")
         ),
@@ -216,16 +226,39 @@ def amounts(root):
         r["safe"] += int(safe[0])
         r["safe_orders"] += int(safe[2] and u["ready"])
     check([r["frames"] for r in result.values()] == [107, 30], "Окна с ценой")
+    for row in result.values():
+        if not row["safe_orders"]:
+            row["conclusion"] = "UNKNOWN"
     return result
+
+
+def joint(root):
+    sections = {}
+    for name, evaluate in (("fractions", compare), ("lots", amounts)):
+        try:
+            sections[name] = evaluate(root)
+        except (
+            ValueError,
+            KeyError,
+            TypeError,
+            ArithmeticError,
+            OSError,
+            StopIteration,
+        ) as error:
+            sections[name] = dict(status="STOP", error=type(error).__name__)
+    return sections
 
 
 if __name__ == "__main__":
     root = Path(sys.argv[1])
+    report = joint(root)
     print(
         json.dumps(
-            dict(fractions=compare(root), lots=amounts(root)),
+            report,
             allow_nan=False,
             sort_keys=True,
             indent=2,
         )
     )
+    if any(v.get("status") == "STOP" for v in report.values()):
+        sys.exit(1)
