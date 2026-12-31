@@ -15,6 +15,12 @@
 
 ## Исследование акций США
 
+[Прогресс по направлениям к R140](research/hq_reviews/r140/acceptance/PROGRESS.md)
+
+[Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
+
+[От заявки к допуску покупки на вымышленном счете](research/hq_reviews/r140/results/sol_4/README.md)
+
 [Выпуск 1997-2021 и команды запуска](research/hq_reviews/r133/acceptance/README.md)
 
 [Интерактивный отчет для открытия после скачивания](research/hq_reviews/r133/acceptance/output/report.html)
