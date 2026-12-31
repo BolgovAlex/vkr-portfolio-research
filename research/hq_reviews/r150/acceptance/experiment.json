@@ -1,0 +1,64 @@
+{
+  "run_id": "R150-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "R150-WHOLE-ORDERS",
+  "reason_for_run": "Устойчивость целых заявок к недопродаже одной акции",
+  "stage": "development",
+  "protocol_id": "e96f2a00e9dedd0571e3dc873b53676eeb53f40a",
+  "code_version_or_hash": "5d5f63a70173a0ffb861b13409ca1de456b128f2c3fed5237f74c1c70d156944",
+  "input_hashes": {
+    "research/hq_reviews/r132/local.sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3",
+    "research/hq_reviews/r150/feed.py": "b72ffe931d46ff81ee2c6b192630da0b15f0c9c3994fe4ae671ccdfad47ba020",
+    "research/hq_reviews/r150/acceptance/PLAN.md": "37bdc5488478ddebd8e27909281d2dd59edce2b5b6bf8fe9c64c8d8fc2ca3389",
+    "research/hq_reviews/r150/results/astra/output/summary.json": "691ed00951527069afe0855f5ce013a32ea8d1eeb702e02fe9bedb61c2747cc0",
+    "research/hq_reviews/r150/results/sol_1/output/summary.json": "b54b7d0b19be4326fc5aadcdf743c2426c92dc0863470e552c53fcbab416550b",
+    "research/hq_reviews/r150/results/sol_2/output/summary.json": "e3b0ce0fa93e1f26eb9f0f0ec56cef94d2f4723ba26ddf7619673c37d2f36d77",
+    "research/hq_reviews/r150/results/sol_3/output/summary.json": "c87eae2c57e7df85d90dedb1d63a74427a7f1e2e4de4b4efbbf0eff8ca38be1a",
+    "research/hq_reviews/r150/results/sol_4/output/summary.json": "bac3702b96505b50e19d98ac4a7e941c1a276aed07df96186f77352fec5a73da",
+    "research/hq_reviews/r127/local.sha256": "4d6b535ae037392bdff0e5410658f9ad848e393e1d3cda696d0177f6a8f2239f",
+    "research/hq_reviews/r129/local.sha256": "e94b875f331b52447c9ba369637d0c712b101849aa4a795cadfcbd6b48752a93"
+  },
+  "data_period": "2010-08-31 / 2019-05-31",
+  "fit_label_cutoff": "no refit, existing forecasts at signal",
+  "configuration": {
+    "models": "106 conditional snapshots per book, H B M, integer orders K and J",
+    "fee_bp": [
+      10
+    ],
+    "stress_bp": [
+      0,
+      1,
+      10,
+      100
+    ],
+    "sale_shortfall_shares": 1,
+    "k": [
+      1
+    ],
+    "receipts_pct": [
+      0
+    ],
+    "shock": 0.25,
+    "keep": 0.75,
+    "memo": "../PLAN.md",
+    "capital_usd": 100000
+  },
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/joint.json"
+  ],
+  "metrics": {
+    "source": "output/joint.json",
+    "role_trees": "inputs.json"
+  },
+  "errors": [],
+  "review": {
+    "evidence": [
+      "REVIEW.md"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
