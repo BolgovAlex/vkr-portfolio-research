@@ -3,7 +3,7 @@
 from math import fsum, log, log1p
 
 from r144 import feed
-from r144.results.sol_4.api import GRID, _costs, _outcome
+from r144.results.sol_4.api import GRID, _costs, _outcome, _weights
 
 CONTROLS = ("by_H", "H", "B", "M")
 
@@ -30,7 +30,7 @@ def _check_baseline(row, points, outcomes):
 
 
 def _turned(row, arm, A, base):
-    q, c = row["points"][arm]["q"], row["c"]
+    q, c = _weights(row["points"][arm]), row["c"]
     for weight, old in zip(q, c, strict=True):
         before, after = base * weight - old, A * weight - old
         if before > feed.EPS and after < -feed.EPS or before < -feed.EPS and after > feed.EPS:

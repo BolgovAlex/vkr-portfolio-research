@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from r144 import feed
 from r144.results.sol_4.api import _costs, reprice
-from r144.results.sol_4.effects import diagnostic_choice
+from r144.results.sol_4.effects import diagnostic_choice, dispatch
 from r144.results.sol_4.publication import Publication
 from r144.results.sol_4.run import CONTROLS, first_losses
 
@@ -51,6 +51,21 @@ class PriceTest(unittest.TestCase):
             before = log(reprice(observed, "B", 0)["factor"]) - log(reprice(observed, "H", 0)["factor"])
             after = log(reprice(observed, "B", 100)["factor"]) - log(reprice(observed, "H", 100)["factor"])
             self.assertAlmostEqual(after - before, correction, places=14)
+
+    def test_ready_point_shape_uses_input_value_over_capital(self):
+        targets = {"H": (0.05,), "B": (0.10,), "M": (0.08,)}
+        source = setup(targets, (0.06,), 0.1, (0.04,))
+        base = {a: reprice(source, a, 0) for a in targets}
+        row = source | {
+            "points": {a: base[a] | {"x": (base[a]["A"] * q[0],)} for a, q in targets.items()},
+            "g": {a: p["factor"] for a, p in base.items()},
+            "d": log(base["B"]["factor"]) - log(base["H"]["factor"]),
+            "pred": {"mix": 0.001}, "choice": {"mix": "B", "H": "H"},
+        }
+        records = list(dispatch(row))
+        self.assertEqual(len(records), 7)
+        self.assertTrue(all(r["fixed"] == "B" for r in records))
+        self.assertAlmostEqual(reprice(row, "B", 25)["factor"], reprice(source, "B", 25)["factor"], places=14)
 
     def test_exact_contact_is_balanced(self):
         q = 0.10

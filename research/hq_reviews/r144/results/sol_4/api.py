@@ -25,10 +25,19 @@ def _capital(c, e, q, buy_rate, sell_rate):
     return left + (1 - value) / slope
 
 
+def _weights(point):
+    if "q" in point:
+        return point["q"]
+    capital = point["A"]
+    if not 0 < capital <= 1:
+        raise ValueError("REPRICE_STRUCTURE")
+    return tuple(value / capital for value in point["x"])
+
+
 def _costs(row, arm, bp):
     if arm not in ARMS or type(bp) is not int or bp not in GRID:
         raise ValueError("REPRICE_INPUT")
-    q, c, e = row["points"][arm]["q"], row["c"], row["e"]
+    q, c, e = _weights(row["points"][arm]), row["c"], row["e"]
     if (
         len(c) != len(q) or not all(isfinite(x) and x >= 0 for x in (*q, *c, e))
         or fsum((e, *c)) > 1 + EPS
@@ -55,7 +64,7 @@ def _costs(row, arm, bp):
 
 
 def _outcome(row, arm, capital):
-    q = row["points"][arm]["q"]
+    q = _weights(row["points"][arm])
     return gain({"A": capital, "x": tuple(capital * weight for weight in q)}, row["r"])
 
 
