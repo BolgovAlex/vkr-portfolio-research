@@ -2,6 +2,7 @@
 
 from collections import Counter
 import csv
+from itertools import combinations
 from fractions import Fraction as F
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ import sys
 P = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(P.parent))
 from r139 import feed
+from r139.results.sol_1.publication import reduce_row, unit_row
 from r139.results.astra.api import certificate
 from r139.results.sol_1.api import exposure
 from r139.results.sol_2.api import access
@@ -42,6 +44,81 @@ def complete(s, b):
         ("nav", "nav"),
     ):
         check(cost[x] == b[y] * feed.V, "Сопоставимость денег")
+
+
+def publication_row(s, x, b):
+    # Все десять показателей вложения и шесть денежных величин до округления
+    known = sum((s["w"][i] for i in s["known"]), F(0))
+    ceilings = sum((min(s["w"][i], s["A0"] / 10) for i in s["known"]), F(0))
+    room = min(
+        s["C"] / (1 + feed.BUY), s["cost_cap"] if s["cost_cap"] is not None else F(1)
+    )
+    continuous = max(F(0), min(ceilings, s["K"], s["H"] + room))
+    missing = x["requested"] - known
+    return (
+        F(1),
+        F(s["group"] == "old"),
+        x["requested"],
+        x["low"],
+        x["high"],
+        x["low"] / b["nav"],
+        x["high"] / b["nav"],
+        missing,
+        missing - s["X"],
+        x["skipped"],
+        known - continuous,
+        continuous - x["low"],
+        *(
+            b[k]
+            for k in ("opening_low", "paid", "free_low", "free_high", "pending", "nav")
+        ),
+    )
+
+
+def rank(rows):
+    basis = []
+    for row in rows:
+        rem = reduce_row(row, basis)
+        if any(rem):
+            basis.append(unit_row(rem))
+    return len(basis)
+
+
+def published(rows):
+    n = len(rows)
+    means = [sum(col, F(0)) / n for col in zip(*rows, strict=True)]
+    names = "requested low high low_after high_after missing_at_low missing_at_high skipped constraints rounding".split()
+    with (P / "results/sol_1/output/exposure.csv").open() as f:
+        stock = {r["metric"]: r for r in csv.DictReader(f)}
+    check(set(stock) == set(names), "Список средних долей")
+    for name, value in zip(names, means[2:12], strict=True):
+        check(
+            int(stock[name]["n"]) == n
+            and F(stock[name]["mean_pct"]) == round(100 * value, 6),
+            "Печать долей",
+        )
+    with (P / "results/sol_3/output/lock_cash.csv").open() as f:
+        (money,) = csv.DictReader(f)
+    keys = [
+        "mean_" + k + "_usd"
+        for k in ("opening_low", "paid", "free_low", "free_high", "pending", "nav")
+    ]
+    check(
+        int(money["dates"]) == n
+        and set(keys) == {k for k in money if k.startswith("mean_")},
+        "Список денежных средних",
+    )
+    for name, value in zip(keys, means[12:], strict=True):
+        check(F(money[name]) == round(value * feed.V, 2), "Печать денежных средних")
+
+
+def protect(rows, extra):
+    # Любые четыре даты затрагивают не более четырех из восьми частей
+    size = rank(rows)
+    check(size > 0, "Нет наблюдаемых вкладов")
+    for group in combinations(range(8), 4):
+        subset = (r for i, r in enumerate(extra) if i % 8 in group)
+        check(rank(subset) == size, "Средние не прошли совместную проверку малых групп")
 
 
 def inspect(s):
@@ -116,7 +193,12 @@ def inspect(s):
         modes[mode] = order
     if s["group"] == "complete":
         complete(s, b)
-    return modes, proof, exp["only_frozen"]
+    return (
+        modes,
+        proof,
+        exp["only_frozen"],
+        publication_row(s, exp, b) if admitted else None,
+    )
 
 
 def run(root):
@@ -143,9 +225,14 @@ def run(root):
         )
         for key in ("strict", "late")
     }
+    rows, extra = [], []
     for s in feed.walk(root):
         row = stats["strict" if s["end"] <= feed.STRICT_END else "late"]
-        modes, proof, only = inspect(s)
+        modes, proof, only, measures = inspect(s)
+        if measures and s["end"] <= feed.STRICT_END:
+            rows.append(measures)
+            if s["group"] != "complete":
+                extra.append(measures)
         row["frames"] += 1
         for mode, item in modes.items():
             row[mode] += int(item["status"] == "ORDERS")
@@ -161,6 +248,8 @@ def run(root):
             row["only_frozen"] += int(only)
         elif s["group"] == "new":
             row["new_active"] += int(order["status"] == "ORDERS")
+    protect(rows, extra)
+    published(rows)
     x = stats["strict"]
     check(
         (x["frames"], x["old"], stats["late"]["frames"]) == (107, 78, 30), "Календарь"
