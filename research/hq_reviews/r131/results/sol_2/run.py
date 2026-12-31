@@ -81,14 +81,15 @@ def month_counts(rows):
             continue
         plan = row["decision"]
         close = row["after"]
+        flags = [row["missing_leaving"].get(key) for key in row["missing"]] if close is not None else []
+        leaving_count = sum(flags) if close is not None and all(type(flag) is bool for flag in flags) else None
         yield dict(
             day=day, end=end, status=row["status"], strict=row["strict"], reason=row["reason"], ready=row["ready"],
             group=plan["type"] if plan is not None else None,
             target_count=len(plan["targets"]) if plan is not None else None,
             exit_count=len(plan["exits"]) if plan is not None else None,
             missing_positive_count=len(row["missing"]) if close is not None else None,
-            missing_leaving_count=sum(flag is True for flag in row.get("missing_leaving", {}).values())
-            if close is not None and row["missing_leaving"].keys() >= set(row["missing"]) else None,
+            missing_leaving_count=leaving_count,
         )
 
 
@@ -187,17 +188,17 @@ def section(result):
 
 Счет начинает с 100 000 USD на сигнале 31.12.1996. Каждая цель определяется от своих прежних дрейфовавших долей и выходов. При недопуске остаток акций целиком переходит в деньги по условной оценке конца прошлого месяца. Комиссия 3 б.п. списывается однократно с полного оборота. Конечная ликвидация отсутствует
 
-{narrative_break}. С этого перехода FLAT переносит капитал и доли дальше, принимая месячное изменение только неизвестной положительной части за ноль
+{narrative_break}. С этого перехода FLAT переносит капитал и доли дальше, принимая за ноль изменение только неизвестной части портфеля с положительным весом
 
 {chr(10).join(lines)}
 
-Полные годы считаются по правым краям. CAGR получен из отношения конечного NAV к начальному со степенью 12/n при n завершенных месяцах. Просадка измерена от предшествующего максимума месячного NAV с учетом начального капитала
+Полные годы считаются по правым краям. CAGR получен из отношения конечного NAV к начальному со степенью 12/n при n завершенных месяцах. Просадка измерена от предшествующего максимума месячного NAV с учетом начального капитала. У строгого префикса и FLAT разные горизонты. Сценарный прирост после строгого префикса включает известные изменения оставшихся месяцев
 
 {chr(10).join(effects)}
 
-На {cash_rows["exit_months"]} из {cash_rows["months"]} денежных месяцев пришлось продавать прежние позиции. Отдельно учтен первый вход на {_fmt(entry_rows["buy_usd"])} USD и {returned["months"]} возвратов после месяцев в деньгах. Денежная сверка сопоставляет кассу после покупки и продажи, остаток акций и изменение NAV через комиссию и результат оценки. Максимальный модуль невязки по пяти тождествам составляет {balance} USD
+В {cash_rows["exit_months"]} из {cash_rows["months"]} денежных месяцев закрыто {cash_rows["exits"]} прежних позиций. Выручка по условной оценке составила {_fmt(cash_rows["exit_usd"])} USD до комиссии {_fmt(cash_rows["fee_usd"])} USD. Первый вход составил {_fmt(entry_rows["buy_usd"])} USD. Число возвратов после месяцев в деньгах - {returned["months"]}. Денежная сверка сопоставляет кассу после покупки и продажи, остаток акций и изменение NAV через комиссию и результат оценки. Максимальный модуль невязки по пяти тождествам составляет {balance} USD
 
-Замена прежних дрейфовавших долей их целями при неизменных текущих решениях дала среднюю знаковую ошибку оборота {_fmt(all_rows["turnover_error_mean_bps"])} б.п. входящего NAV за месяц и среднюю абсолютную ошибку {_fmt(all_rows["turnover_error_mae_bps"])} б.п. Оборот увеличился в {all_rows["turnover_error_higher_months"]} месяцах и уменьшился в {all_rows["turnover_error_lower_months"]}. Сумма весов подстановок по {all_rows["missing_months"]} месяцам - {_percent(all_rows["substituted_weights_sum"])}, знаменатель каждого слагаемого - капитал в начале его месяца
+Подстановка целей предыдущего сигнала, измеренных от его капитала до затрат, вместо дрейфовавших долей дала среднюю знаковую ошибку оборота {_fmt(all_rows["turnover_error_mean_bps"])} б.п. входящего NAV за месяц и среднюю абсолютную ошибку {_fmt(all_rows["turnover_error_mae_bps"])} б.п. Оборот увеличился в {all_rows["turnover_error_higher_months"]} месяцах и уменьшился в {all_rows["turnover_error_lower_months"]}. Сумма весов подстановок по {all_rows["missing_months"]} месяцам - {_percent(all_rows["substituted_weights_sum"])}, знаменатель каждого слагаемого - капитал в начале его месяца
 
 На искусственном переходе старые доли 10%, 20% и 10%. Первую связывает переименование, две другие выходят, включая старую бумагу с тем же именем. При новой цели 5% и изменении +20% полный выход составляет {_percent(sample["exit_weight"])}, оборот {_percent(sample["turnover"])}, комиссия {_fmt(sample["fee_usd"])} USD, касса {_fmt(sample["end_cash_usd"])} USD и конечный NAV {_fmt(sample["end_nav_usd"])} USD
 

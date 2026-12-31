@@ -219,6 +219,16 @@ class PathTests(unittest.TestCase):
         self.assertIsNone(early["after"])
         self.assertEqual(after["first_unknown"]["count"], 1)
 
+    def test_unknown_leaving_flag_is_not_counted_as_known_non_exit(self):
+        day_end = (driver.feed.FIRST, driver.feed.CALENDAR[1])
+        signal = job(day_end)
+        values = packet(signal, (None,) + (0.0,) * 7)
+        values["rows"][NAMES[0]]["leaving"] = None
+        rows = list(driver.walk([signal], lambda: iter([values]), (day_end,)))
+        month = next(run.month_counts(rows))
+        self.assertEqual(month["missing_positive_count"], 1)
+        self.assertIsNone(month["missing_leaving_count"])
+
     def test_annual_metrics_include_initial_peak_and_exact_year_grid(self):
         ending_dates = [f"1997-{month:02}-28" for month in range(1, 13)]
         rows = [dict(end=ending, ready=True, after={"nav": 90000}) for ending in ending_dates]
