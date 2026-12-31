@@ -52,3 +52,11 @@ class Certificate(unittest.TestCase):
         zero = {name:dict(bound=0., regret=0.) for name in feed.RULES}
         self.assertEqual(certificate(dict(ready=False)), zero)
         self.assertEqual(certificate(dict(ready=True, y=(.025,), z=(.025,))), zero)
+
+    def test_one_float_step(self):
+        step = float(np.spacing(.05))
+        s = feed.make(dict(ready=True, e=0., c=(.05,.05), x=(.05-step,.05+step),
+                           H=np.array([[0.,.1]]), B=np.array([[.1,0.]])), feed.BASE)
+        result = certificate(s)["robust"]
+        self.assertGreater(result["regret"], 0.)
+        self.assertAlmostEqual(result["regret"]/result["bound"], 1., places=13)

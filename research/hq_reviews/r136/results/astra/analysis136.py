@@ -44,6 +44,13 @@ def measure(s):
             abs(predicted - correction - values["robust"]["regret"]) > feed.TOL or
             correction < -feed.TOL):
         raise ValueError("CURVATURE")
+    # Прямое сравнение записанного пакета и эквивалентной формы через концы
+    raw = 0.
+    if s["ready"]:
+        probe = dict(s, z=s["weights"]["robust"])
+        raw = max(max(0., d)-feed.gap(probe, s[k]) for k,d in (("H",h),("B",b)))
+        if abs(raw-values["robust"]["regret"]) > feed.TOL:
+            raise ValueError("DIRECT")
     for v in values.values():
         v["slack"] = v["bound"] - v["regret"]
 
@@ -60,7 +67,9 @@ def measure(s):
                 near_h=0 < abs(h) <= EPS, near_b=0 < abs(b) <= EPS,
                 small_sum=0 < spread <= EPS, sensitive=0 < spread <= 100*EPS,
                 near_conflict=opposed and min(p,n) <= EPS,
-                interior=0 < share < 1, overlap=overlap, values=values)
+                interior=0 < share < 1, raw_negative=raw < 0,
+                sign_changed=sign(raw) != sign(values["robust"]["regret"]),
+                overlap=overlap, values=values)
 
 
 def counts(period, rows):
@@ -71,7 +80,7 @@ def counts(period, rows):
              for h in signs for b in signs}
     diagnostics = {k:sum(int(r[k]) for r in apart)
                    for k in ("near_ends", "opposed", "near_h", "near_b", "small_sum",
-                             "sensitive", "near_conflict")}
+                             "sensitive", "near_conflict", "raw_negative", "sign_changed")}
     return dict(period=period, signals=len(rows), cash=len(rows)-len(active), ready=len(active),
                 coincident=len(active)-len(apart), distinct=len(apart),
                 interior=sum(r["interior"] for r in apart), **diagnostics, **split)
