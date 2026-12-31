@@ -116,6 +116,20 @@ class ClaimsTests(unittest.TestCase):
         self.assertEqual((row["amount_usd"], row["amount_reason"], row["first_planned_session"]),
                          (None, "SHARED_UNIT_OR_ORDER_UNKNOWN", PAY))
 
+    def test_confirmed_shared_correction_and_overlay_set_one_plan(self):
+        j, s, q, f, nxt = _fixture()
+        nxt["actions"] = [
+            _d(SHARED, PAY), _d(SHARED, PAY, anchor=END),
+            _d(SHARED, LATE, rate="0.60", source="correction"),
+            dict(source="overlay", day=SHARED, date=SHARED, security_id=SID,
+                 symbol="TEST", pay_date=LATE, amount_usd="0.60"),
+        ]
+        result = _claims(j, s, q, f, nxt, SESSIONS)
+        row, = result["private"]["shared_rights"]
+        self.assertEqual(result["public"]["shared"], 1)
+        self.assertEqual((row["amount_usd"], row["payable_on"], row["first_planned_session"]),
+                         ("6", LATE, LATE))
+
     def test_missing_nominal_keeps_quantity_unknown(self):
         j, s, q, f, nxt = _fixture()
         q["quantities"]["A"] = None

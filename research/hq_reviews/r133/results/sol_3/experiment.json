@@ -1,16 +1,17 @@
 {
   "run_id": "R133-sol_3-claims",
-  "status": "PRE_REGISTERED",
+  "status": "COMPLETE_CONDITIONAL",
   "question_id": "R133-sol_3",
   "reason_for_run": "Календарь прав старого держателя, три согласованных примера и таблица для защиты",
   "stage": "development",
   "protocol_id": "research/hq_reviews/r133/results/sol_3/README.md",
-  "code_version_or_hash": null,
+  "code_version_or_hash": "c56e9285d2b16e13ab8611eba1364facc74f7114",
   "input_hashes": {
     "assignment_commit": "74fb54e6d988e543b390e061de7fc48b30609eb8",
     "accepted_R132": "591b5ee07cdf38541e6d7013c1f225281926d2a1",
     "public_manifest": "research/hq_reviews/r133/sol_3.sha256",
-    "targets_manifest": "research/hq_reviews/r132/local.sha256"
+    "targets_manifest": "research/hq_reviews/r132/local.sha256",
+    "public_manifest_sha256": "8a090e405a78830e8d999272a5e2471dcc80122d4cc1679a580c719b056f50ef"
   },
   "data_period": {
     "first_signal": "2010-07-30",
@@ -20,27 +21,96 @@
   },
   "fit_label_cutoff": null,
   "configuration": {
-    "books": ["H", "B", "M", "E"],
+    "books": [
+      "H",
+      "B",
+      "M",
+      "E"
+    ],
     "slices": 548,
     "slippage_bp_per_side": 0,
-    "examples": ["M/2017-08-31", "H/2010-07-30", "H/2012-12-31"],
+    "examples": [
+      "M/2017-08-31",
+      "H/2010-07-30",
+      "H/2012-12-31"
+    ],
     "numeric_library_threads": 1,
     "training_calls": 0,
     "optimizer_calls": 0,
-    "trading_runs": 0
+    "trading_runs": 0,
+    "versions": {
+      "python": "3.13.2",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    }
   },
   "seed": null,
-  "started_at": null,
-  "ended_at": null,
-  "outputs": [],
-  "metrics": {},
+  "started_at": "2026-12-31T12:35:03Z",
+  "ended_at": "2026-12-31T12:37:11Z",
+  "outputs": [
+    "output/calendar.csv",
+    "output/examples.csv",
+    "output/positions.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "slices": 548,
+    "baseline_matches": 548,
+    "stopped_slices": 0,
+    "tests": 9,
+    "byte_identical_outputs": 5,
+    "slices_with_rights": 499,
+    "close_records": 1601,
+    "shared_records": 40,
+    "price_complete": 83,
+    "price_complete_incomplete_visible": 10
+  },
   "errors": [],
   "review": {
     "reviewer": null,
-    "checks": [],
-    "evidence": [],
-    "unresolved": ["Фактические выплаты, расходуемость и полнота событий UNKNOWN"]
+    "checks": [
+      "9 авторских тестов",
+      "548 сверок со счетчиками R131",
+      "Три согласованных примера и правый край",
+      "5 файлов побайтного повтора"
+    ],
+    "evidence": [
+      "output/positions.csv",
+      "output/calendar.csv",
+      "output/examples.csv",
+      "output/summary.json"
+    ],
+    "unresolved": [
+      "Фактические выплаты, расходуемость и полнота событий UNKNOWN"
+    ]
   },
   "student_decision": null,
-  "supersedes": null
+  "supersedes": null,
+  "attempts": [
+    {
+      "stage": "SYNTHETIC",
+      "status": "PASS",
+      "tests": 8,
+      "before_private_data": true
+    },
+    {
+      "stage": "APPLICATION",
+      "status": "PASS",
+      "started_at": "2026-12-31T12:35:03Z",
+      "ended_at": "2026-12-31T12:35:07Z",
+      "frozen_method": true,
+      "stopped_slices": 0
+    },
+    {
+      "stage": "REPRODUCIBILITY",
+      "status": "PASS",
+      "started_at": "2026-12-31T12:37:04Z",
+      "ended_at": "2026-12-31T12:37:11Z",
+      "frozen_method": true,
+      "reproduced_files": 5,
+      "case_tables_equal_to_first_run": true
+    }
+  ]
 }

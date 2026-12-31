@@ -125,4 +125,6 @@ def summarize(rows, books):
         strict_and_flat={prior: _stats([r for r in rows if r["prior"] == prior])
                          for prior in ("STRICT", "FLAT")},
         examples=examples, execution="STOP", receipt=UNKNOWN, spendable=UNKNOWN,
+        last_observed_shared=max((r["shared_session"] for r in rows if r["shared_session"] != UNKNOWN),
+                                 default=None),
     )
