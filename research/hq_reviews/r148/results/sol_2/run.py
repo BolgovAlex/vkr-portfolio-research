@@ -227,6 +227,28 @@ def section(result):
             for scope, item in modes[str(pct)].items():
                 amounts = " | ".join(figure(item["means"][metric], signed=True) for metric in FIELDS)
                 text.append(f"| {book} | {pct}% | {scope} | {item['paired']} | {item['stop']} | {amounts} |")
+    main = {book: modes["0"]["ALL"]["means"] for book, modes in result["books"].items()}
+    if all(main[book]["log_gap_bp"] is not None and main[book]["downside_gap_bp"] is not None
+           for book in BOOKS):
+        gains = ", ".join(figure(main[book]["log_gap_bp"], signed=True) for book in BOOKS)
+        losses = ", ".join(figure(main[book]["downside_gap_bp"], signed=True) for book in BOOKS)
+        text.extend([
+            "",
+            f"До зачисления выручки средний лог-разрыв у H, B и M составил {gains} "
+            f"логарифмического б.п. в месяц соответственно. Изменение средней потери "
+            f"составило {losses} простого б.п. в том же порядке",
+        ])
+    b_main = main["B"]
+    if b_main["simple_gap_bp"] is not None:
+        text.extend([
+            "",
+            f"У B относительно собственного контроля разрыв простой доходности составил "
+            f"{figure(b_main['simple_gap_bp'], signed=True)} б.п. Вклад суммы равен "
+            f"{figure(b_main['exposure_bp'], signed=True)} б.п., состава - "
+            f"{figure(b_main['composition_bp'], signed=True)} б.п., текущих расходов - "
+            f"{figure(b_main['costs_bp'], signed=True)} б.п.",
+        ])
+        text[-1] = text[-1].removesuffix(".")
     text.extend([
         "",
         "Знак разности соответствует направлению совместный план минус выбранный контроль. "
@@ -258,14 +280,30 @@ def section(result):
         text.append(f"| {book} | {item['paired']} | {item['stop_either']} | "
                     f"{figure(item['means']['log_gap_bp'], signed=True)} | "
                     f"{figure(item['means']['downside_gap_bp'], signed=True)} |")
+    h_half = result["books"]["H"]["50"]["ALL"]["means"]["log_gap_bp"]
+    b_half = result["books"]["B"]["50"]["ALL"]["means"]["log_gap_bp"]
+    if h_half is not None and b_half is not None:
+        text.extend([
+            "",
+            f"При половинном зачислении лог-разрыв у H составил {figure(h_half, signed=True)}, "
+            f"у B - {figure(b_half, signed=True)} логарифмического б.п. в месяц. Сравнение "
+            "учитывает выбранный контроль каждого режима",
+        ])
+
     b = result["b_same_volume"]
     text.extend([
         "",
         f"У B при нулевой доступности выручки зафиксировано {b['paired']} переходов "
         "с равным номиналом и разным составом. В этом срезе рост выше в "
-        f"{b['positive']} случаях, ниже в {b['negative']}, равен в {b['zero']}. "
-        f"Средний вклад состава составляет {figure(b['means']['composition_bp'], signed=True)} "
-        f"простого б.п., лог-разрыв - {figure(b['means']['log_gap_bp'], signed=True)}",
+        f"{b['positive']} случаях, ниже в {b['negative']}, равен в {b['zero']}",
+    ])
+    if b["means"]["composition_bp"] is None:
+        text[-1] += ". Оценка вклада состава в этом срезе имеет статус UNKNOWN"
+    else:
+        text[-1] += (f". Средний вклад состава равен "
+                     f"{figure(b['means']['composition_bp'], signed=True)} простого б.п.")
+        text[-1] = text[-1].removesuffix(".")
+    text.extend([
         "",
         "Пример для равного номинала. Замена позиции в первой бумаге на равную позицию "
         "во второй при росте первой на 2% и падении второй на 1% дает изменение простой "
