@@ -46,6 +46,20 @@ class TestBridge(unittest.TestCase):
         self.assertEqual(case["w"][:2], (1.0, 0.0))
         self.assertEqual(bridge(case), dict(gap=0, linked=0, midpoint=-0.125, interior=0))
 
+    def test_equal_annual_products_can_have_monthly_effects(self):
+        from r142.results.astra.run import evaluate
+
+        case = inputs((0.0,), (0.0,))
+        gx = (2.0, 0.5) + (1.0,) * 10
+        case["months"] = tuple(dict(gx=g, gy=1.0) for g in gx)
+        case["k"] = tuple(feed.mean(1.0, 1.0) / feed.mean(g, 1.0) for g in gx)
+        result = evaluate(case)
+        self.assertEqual(result["counts"]["monthly_support"], 2)
+        self.assertEqual(result["values"]["linked"], 0)
+        case["k"] = (0.0,) + case["k"][1:]
+        with self.assertRaises(ValueError):
+            evaluate(case)
+
     def test_thin_interval_is_not_a_tie(self):
         peak = math.nextafter(0.25, 1.0)
         x = (0.5, 0.0, peak) + (0.0,) * 17
