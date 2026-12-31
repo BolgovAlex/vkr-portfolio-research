@@ -1,8 +1,13 @@
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from math import fsum, log, log1p
 import unittest
 
-from api import attribution
+from api import CONTROLS, POLICIES, attribution
 from release import Release
+from run import write
 
 
 def row(points, rates, mix="B", by_h="H"):
@@ -102,3 +107,55 @@ class TestRelease(unittest.TestCase):
         self.assertEqual(len(guard.basis), 1)
         self.assertEqual(guard.mean([0.0] * 40, 100, identical=True), 0.0)
         self.assertIsNone(guard.mean([0.0] * 40, 100))
+
+
+    def test_projected_release_covers_all_public_formats(self):
+        concealed = 987654987
+        hidden_comparison = (
+            "cost_log_bp", "exposure_log_bp", "composition_log_bp",
+            "turnover_gap_pp", "equity_gap_pp", "downside_gap_bp",
+        )
+        hidden_levels = ("turnover_pct", "equity_pct", "downside_bp", "loss_months", "loss_frequency_pct")
+        safe_total = {"B": 6.25, "M": 0.125}
+        result = {
+            "status": "OK",
+            "scope": dict(months=20, ready=15, mix_B=4, H_B=0, switches=4, withheld=concealed),
+            "comparisons": {
+                control: {
+                    **dict.fromkeys(hidden_comparison, concealed),
+                    "total_log_bp": safe_total.get(control, concealed),
+                    "point_at_least_delta": True,
+                    "zero_equity_months": dict(mix_only=0, control_only=0, both=5, withheld=concealed),
+                    "withheld": concealed,
+                }
+                for control in CONTROLS
+            },
+            "levels": {policy: dict.fromkeys(hidden_levels, concealed) for policy in POLICIES},
+            "other_release": concealed,
+        }
+        with TemporaryDirectory() as work:
+            out = Path(work)
+            write(out, result)
+            json_out = json.loads((out / "summary.json").read_text())
+            self.assertEqual(json_out["scope"]["switches"], 4)
+            self.assertEqual(json_out["actual_execution"], "UNKNOWN")
+            for control, values in json_out["comparisons"].items():
+                self.assertEqual(values["total_log_bp"], safe_total.get(control))
+                self.assertEqual(values["zero_equity_months"]["both"], 5)
+                for key in hidden_comparison:
+                    self.assertIsNone(values[key])
+                if control not in safe_total:
+                    self.assertIsNone(values["point_at_least_delta"])
+            for metrics in json_out["levels"].values():
+                self.assertEqual(metrics, dict.fromkeys(hidden_levels))
+            with (out / "comparisons.csv").open(newline="") as stream:
+                for values in csv.DictReader(stream):
+                    control = values["control"]
+                    self.assertEqual(values["total_log_bp"], str(safe_total.get(control, "UNKNOWN")))
+                    self.assertTrue(all(values[key] == "UNKNOWN" for key in hidden_comparison))
+            with (out / "levels.csv").open(newline="") as stream:
+                for values in csv.DictReader(stream):
+                    self.assertTrue(all(values[key] == "UNKNOWN" for key in hidden_levels))
+            self.assertIn("+6,250", (out / "section.md").read_text())
+            for file in out.iterdir():
+                self.assertNotIn(str(concealed), file.read_text())
