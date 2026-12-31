@@ -1,0 +1,59 @@
+{
+  "run_id": "R144-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "R144-CHOICE",
+  "reason_for_run": "Точность прогноза преимущества и выбор структуры Келли с позиции M",
+  "stage": "development",
+  "protocol_id": "b44da9ef7d307312d2e0d1e496833a1afc05d48b",
+  "code_version_or_hash": "84a581da04feb30066b2278ac3333ea17be0cff4e3641291d0d547d4d7c5536c",
+  "input_hashes": {
+    "research/hq_reviews/r132/local.sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3",
+    "research/hq_reviews/r144/feed.py": "829439b4a1585d1f94d6ec0bd1a1271a2a44ec36094d0a272b188055a65e87b9",
+    "research/hq_reviews/r144/acceptance/PLAN.md": "9c015aaceec410e05d7cf4371587eaac31ef350e314dd9de8f3981152d8beeb4",
+    "research/hq_reviews/r144/results/astra/output/summary.json": "2d0f2cf0cac7218766e04cc46459d1cb22a1c64f200a78d45d6dd6c64393e41c",
+    "research/hq_reviews/r144/results/sol_1/output/summary.json": "4d95f006ef82cf344c1b4d6b853fdaade3f70f632ee051a2aded09904377afda",
+    "research/hq_reviews/r144/results/sol_2/output/summary.json": "0dbda3a51d6f9c0ce5470dff8aace6cdf9d45cdc273533415d1f12779daca781",
+    "research/hq_reviews/r144/results/sol_3/output/summary.json": "b409163c61981171d6da0754e68075e5a0e397dbb452d85a95315eb64bc68277",
+    "research/hq_reviews/r144/results/sol_4/output/summary.json": "2ce150b64b4a1b790f869ea8b89e524f85a7987d19de82da34e0e6c437d5398c"
+  },
+  "data_period": "1996-12-31 / 2019-06-28",
+  "fit_label_cutoff": "no refit, existing forecasts at signal",
+  "configuration": {
+    "models": "270 one-step decisions on M, forecasts H B mix fee",
+    "fee_bp": 3,
+    "stress_bp": [
+      0,
+      1,
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "block": 6,
+    "draws": 10000,
+    "memo": "../PLAN.md",
+    "capital_usd": 100000
+  },
+  "seed": 1729,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/joint.json"
+  ],
+  "metrics": {
+    "source": "output/joint.json",
+    "role_trees": "inputs.json"
+  },
+  "errors": [
+    "В дополнительной сверке выбора при 100 б.п. вызывалась функция, ожидающая также следующую оценку. Теперь пересчитываются только затраты до исхода. Первоначальный выбор Sol 4 и цифры сводки не изменились",
+    "В первой выдаче двух ролей агрегаты позволяли выделить вклад малой группы при сопоставлении с прежними результатами. Публикация ограничена до включения в main"
+  ],
+  "review": {
+    "evidence": [
+      "REVIEW.md"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
