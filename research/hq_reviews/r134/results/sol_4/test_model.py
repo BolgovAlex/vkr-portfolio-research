@@ -4,6 +4,7 @@ import sys
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -148,10 +149,21 @@ class FeaturesAndLossTest(unittest.TestCase):
             down, _ = model.loss_gradient(theta - adj, design, y, w)
             self.assertAlmostEqual(grad[i], (up - down) / 2e-6, places=8)
 
-    def test_intercept_fit_matches_weighted_one_class_share(self):
+    def test_intercept_fit_matches_weighted_exit_share(self):
         x = np.zeros((2, 4))
         rates = model.logistic(x, np.array([0., 1.]), np.array([1., 3.]), np.ones((1, 4)), 0.75)
         np.testing.assert_allclose(rates, [0.75], atol=1e-10)
+
+    def test_stalled_optimizer_is_polished_with_same_weighted_loss(self):
+        x = np.zeros((2, 4))
+        y, weights = np.array([0., 1.]), np.array([1., 3.])
+        initial = np.array([np.log(3.) + 0.0001, 0., 0., 0., 0.])
+        design, _ = model.standardize(x, x, weights)
+        _, before = model.loss_gradient(initial, design, y, weights)
+        self.assertGreater(np.max(np.abs(before)), 1e-6)
+        with patch.object(model, "minimize", return_value=SimpleNamespace(x=initial)):
+            predictions = model.logistic(x, y, weights, x, 0.75)
+        np.testing.assert_allclose(predictions, [0.75, 0.75], rtol=0, atol=1e-8)
 
 
 if __name__ == "__main__":

@@ -120,6 +120,45 @@ def loss_gradient(theta, design, labels, weights):
     return loss, gradient
 
 
+def finish_fit(theta, design, labels, weights):
+    """Довести минимум той же функции до заданной точности градиента"""
+    if not np.isfinite(theta).all():
+        raise FitError("LOGIT_GRADIENT")
+    loss, gradient = loss_gradient(theta, design, labels, weights)
+    if not np.isfinite(loss) or not np.isfinite(gradient).all():
+        raise FitError("LOGIT_GRADIENT")
+    ridge = np.eye(len(theta))
+    ridge[0, 0] = 0
+    for _ in range(8):
+        norm = np.max(np.abs(gradient))
+        if norm <= 1e-6:
+            return theta
+        scores = design @ theta
+        curvature = weights * expit(scores) * expit(-scores)
+        hessian = design.T @ (design * curvature[:, None]) + ridge
+        try:
+            direction = np.linalg.solve(hessian, gradient)
+        except np.linalg.LinAlgError as error:
+            raise FitError("LOGIT_GRADIENT") from error
+        descent = gradient @ direction
+        for attempt in range(20):
+            step = 2.0 ** (-attempt)
+            candidate = theta - step * direction
+            new_loss, new_gradient = loss_gradient(candidate, design, labels, weights)
+            new_norm = np.max(np.abs(new_gradient))
+            rounding = 8 * np.finfo(float).eps * max(1.0, abs(loss))
+            if new_loss <= loss - 1e-4 * step * descent or (
+                new_loss <= loss + rounding and new_norm <= norm / 2
+            ):
+                if new_norm <= 1e-6:
+                    return candidate
+                theta, loss, gradient = candidate, new_loss, new_gradient
+                break
+        else:
+            raise FitError("LOGIT_GRADIENT")
+    raise FitError("LOGIT_GRADIENT")
+
+
 def logistic(past, labels, weights, now, observed_rate):
     design, current = standardize(past, now, weights)
     initial = np.zeros(design.shape[1])
@@ -128,12 +167,8 @@ def logistic(past, labels, weights, now, observed_rate):
         loss_gradient, initial, (design, labels, weights), jac=True, method="L-BFGS-B",
         options={"maxiter": 300, "gtol": 1e-10, "ftol": 1e-15},
     )
-    if (
-        not np.isfinite(result.x).all() or not np.isfinite(result.fun)
-        or not np.isfinite(result.jac).all() or np.max(np.abs(result.jac)) > 1e-6
-    ):
-        raise FitError("LOGIT_GRADIENT")
-    return expit(current @ result.x)
+    theta = finish_fit(result.x, design, labels, weights)
+    return expit(current @ theta)
 
 
 class Forecaster:
