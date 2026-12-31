@@ -16,7 +16,7 @@ def sample(e, a=("0.09", "0.06", "0.03"), c=("0.08", "0", "0")) -> dict:
                 due=Q("0.75"), remaining=Q("0.75"), plans={})
 
 
-def given(row, pct, best, clip=None, ray=None):
+def given(row, pct, best, clip=None, ray=None) -> dict:
     variants = (best, best if clip is None else clip, best if ray is None else ray)
     group = {k: feed.point(row, tuple(map(Q, q)), pct)
              for k, q in zip(("best", "clip", "ray"), variants, strict=True)}
@@ -79,6 +79,17 @@ class TestCash(unittest.TestCase):
         self.assertEqual(answer["branch"], "BOTH")
         self.assertEqual(answer["binding"], "D1+CASH")
         self.assertFalse(answer["plateau"])
+
+    def test_plateau_after_last_retention_knot(self):
+        row = sample(".95997", (".06", ".05"), (".01", "0"))
+        # Удержание насыщено при 1%, но деньги исчерпаны только при h = 2%
+        given(row, 0, (".02", ".02"))
+        first = inspect(row, 0)
+        self.assertTrue(first["plateau"])
+        self.assertEqual(first["branch"], "BOTH")
+        given(row, 0, (".025", ".015"))
+        with self.assertRaisesRegex(ValueError, "Выбран не первый потолок"):
+            inspect(row, 0)
 
     def test_partial_and_immediate_proceeds(self):
         row = sample("1", (".08", ".08"), ("0", "0"))
