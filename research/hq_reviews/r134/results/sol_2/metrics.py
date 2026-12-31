@@ -1,5 +1,6 @@
 """Сводки без публикации месячного ряда или характеристик отдельных бумаг"""
 
+from collections.abc import Iterator
 from dataclasses import fields
 from math import exp, expm1, fsum, log
 
@@ -41,7 +42,7 @@ def rollup(period, group, rows, pair, expected, other=0):
         (abs(getattr(row.effects[pair], field)) for row in rows
          for field in ("residual_qr", "residual_rq", "residual_mean")), default=0.0,
     )
-    capitals = dict(left_open_usd=None, right_open_usd=None, left_end_usd=None, right_end_usd=None,
+    capitals: dict[str, float | None] = dict(left_open_usd=None, right_open_usd=None, left_end_usd=None, right_end_usd=None,
                     capital_residual_bps=None, relative_annual_bp=None)
     reason = None
     if group == "ALL" and n:
@@ -68,6 +69,8 @@ def rollup(period, group, rows, pair, expected, other=0):
         left_substitutions=sum(book.substituted for book in left),
         right_substitutions=sum(book.substituted for book in right),
         **{name + "_bps": value if public else None for name, value in sum_effects.items()},
+        left_net_change_usd=fsum(item.nav_end - item.nav_open for item in left) if public else None,
+        right_net_change_usd=fsum(item.nav_end - item.nav_open for item in right) if public else None,
         left_factor=exp(direct_left) if n and public else None, right_factor=exp(direct_right) if n and public else None,
         relative_factor=exp(direct_left - direct_right) if n and public else None,
         max_month_residual_bps=max_month_error if public else None,
@@ -88,7 +91,7 @@ def decompositions(periods):
                 yield rollup(period, group, sample, pair, len(months) == COUNTS[period], len(months) - len(sample))
 
 
-def leave_years(period, months, pair):
+def leave_years(period, months, pair) -> Iterator[dict]:
     annual = {}
     for month in months:
         annual.setdefault(month.end[:4], []).append(month)

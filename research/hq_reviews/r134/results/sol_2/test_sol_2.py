@@ -32,10 +32,10 @@ def model(q, r, fee=0.0, nav=100_000.0):
     return Closed(nav, nav * math.exp(net), q, r, fee_log, net, False)
 
 
-def statement(x, *, c=None, e=0.0, nav=100_000.0, prior="STRICT"):
+def statement(x, *, c=None, e=0.0, nav=100_000.0, prior="STRICT") -> dict:
     if c is None:
         c = (0.0,) * len(x)
-    turnover = math.fsum((e, *(abs(a-b) for a,b in zip(x, c, strict=True))))
+    turnover = math.fsum((e, *(abs(a - b) for a, b in zip(x, c, strict=True))))
     return dict(nav=nav, x=x, c=c, e=e, fee=FEE * turnover, turnover=turnover, prior=prior)
 
 
@@ -202,6 +202,7 @@ class MetricTests(unittest.TestCase):
         self.assertAlmostEqual(late["capital_residual_bps"], 0, 11)
         expected = late["left_end_usd"]/late["left_open_usd"] / (late["right_end_usd"]/late["right_open_usd"])
         self.assertAlmostEqual(late["relative_factor"], expected)
+        self.assertAlmostEqual(late["left_net_change_usd"], late["left_end_usd"] - late["left_open_usd"])
 
     def test_remove_full_year_from_sum_and_check_sign(self):
         cal = [(DAY, END), (END, FOLLOW), (FOLLOW, "2021-02-26"), ("2021-02-26", "2021-03-31")]
