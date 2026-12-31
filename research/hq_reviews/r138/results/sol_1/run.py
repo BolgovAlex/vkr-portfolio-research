@@ -2,6 +2,7 @@
 
 from collections import Counter
 import csv
+from decimal import Decimal
 from itertools import combinations
 import json
 from math import fsum
@@ -140,10 +141,11 @@ def tables(strict, ready, bindings):
             comparison_rows.append(row)
         numerator = published[goal, "simple", "radial", "stock"]
         denominator = published[goal, "retain", "radial", "stock"]
-        simple_mean, retain_mean, radial_mean = (
-            fsum(columns[goal, method, "stock"]) / len(strict) for method in feed.METHODS
-        )
         if goal == "robust":
+            simple_mean, retain_mean, radial_mean = (
+                fsum(columns[goal, method, "stock"]) / len(strict)
+                for method in ("simple", "retain", "radial")
+            )
             verify(
                 (numerator is None or near(numerator, simple_mean - radial_mean))
                 and (denominator is None or near(denominator, retain_mean - radial_mean)),
@@ -172,7 +174,12 @@ def section(scope, structures, comparisons, reserves, captured):
             return "ограничено"
         return str(value).replace(".", ",")
 
+    def rounded(value, places):
+        return ru(f"{Decimal(value):.{places}f}")
+
     structure_lines, comparison_lines, reserve_lines = [], [], []
+    robust = {r["method"]: r for r in structures if r["target"] == "robust"}
+    robust_reserve = {r["component"]: r for r in reserves if r["target"] == "robust"}
     for row in structures:
         if row["target"] == "robust":
             columns = (row["method"], *(row[f"{m}_{'bp' if m in EXPENSES else 'pp'}"]
@@ -208,6 +215,32 @@ def section(scope, structures, comparisons, reserves, captured):
     )
     if gains[2]["difference_bp"] != "WITHHELD":
         cap_months += f", средняя прибавка составляет {ru(gains[2]['difference_bp'])} б.п. капитала"
+    trade_story = ""
+    costs = ("turnover_pp", "voluntary_pp", "fee_bp", "shift_bp")
+    simple, radial = robust["simple"], robust["radial"]
+    if all(row[k] != "WITHHELD" for row in (simple, radial) for k in costs):
+        turnover_drop = Decimal(radial["turnover_pp"]) - Decimal(simple["turnover_pp"])
+        expense_drop = sum(Decimal(radial[k]) - Decimal(simple[k]) for k in costs[-2:])
+        trade_story = (
+            f"При переходе от radial к simple на цели robust средний оборот уменьшается "
+            f"на {rounded(turnover_drop, 2)} п.п. капитала, расходы - на {rounded(expense_drop, 2)} б.п. "
+            f"Прочие продажи снижаются с {rounded(radial['voluntary_pp'], 2)} до "
+            f"{rounded(simple['voluntary_pp'], 2)} п.п. Обязательные выходы одинаковы"
+        )
+    reserve_story = ""
+    unused = robust_reserve["unused"]["mean_bp"]
+    sell = robust_reserve["sell_buffer"]["mean_bp"]
+    stock = robust_reserve["stock_cap"]["mean_bp"]
+    joint = robust_reserve["joint"]["mean_bp"]
+    gap = gains[2]["difference_bp"]
+    if "WITHHELD" not in (unused, sell, stock, joint, gap):
+        combined = Decimal(gap) - Decimal(stock) - Decimal(joint)
+        reserve_story = (
+            f"Из {rounded(unused, 3)} б.п. неиспользованного резерва {rounded(sell, 3)} б.п. "
+            f"приходятся на резерв под продажу позиций, оставшихся в пакете. Общий потолок "
+            f"объясняет {rounded(stock, 3)} б.п. потери вложения. Еще {rounded(combined, 3)} б.п. "
+            f"совместно приходятся на кассу и индивидуальные потолки"
+        )
     return f"""# Ограничение покупок при задержке выручки
 
 {finding.rstrip(".")}
@@ -218,13 +251,15 @@ def section(scope, structures, comparisons, reserves, captured):
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(structure_lines)}
 
+{trade_story}
+
 При входящей стоимости акций Q, стоимости после сделок F и удержанном объеме K покупки равны F − K, продажи Q − K. Оборот обеих сторон равен Q + F − 2K. Обязательные выходы входят в Q и в продажи. Доступный остаток после покупок равен 1 − Q − (1 + a)B, где a - дополнительные расходы покупки, B - ее номинал по исходным отметкам. Требование по продаже учитывается в стоимости счета отдельно
 
 На условном счете 100 000 USD прежняя связанная позиция стоит 8 000 USD, обязательный выход 90 000 USD, свободно 2 000 USD. При целях по 8 000 USD на старый и новый выпуск simple оставляет старую позицию и покупает новую на 1 996,01 USD по исходной отметке. Номинал и расходы покупки вместе равны 2 000 USD. Оборот равен 98 000 + 9 996,01 − 2 × 8 000 = 91 996,01 USD
 
 ## Как резерв ограничивает вложение
 
-При расчетном капитале A предельная стоимость акций равна минимуму 0,8A, суммы индивидуальных пределов min(wᵢ, 0,1A) и суммы удерживаемых акций с покупками за прежние деньги. Simple берет этот минимум при A₀ = 1 − a·Bmax − b·Q, где b - расходы на продажу. Неиспользованный запас simple равен a·(Bmax − B) + b·K. Он остается на счете
+При расчетном капитале A предельная стоимость акций равна минимуму 0,8A, суммы индивидуальных пределов min(wᵢ, 0,1A) и суммы удерживаемых акций с покупками за прежние деньги. Simple берет этот минимум при A₀ = 1 − a × Bmax − b × Q, где b - ставка дополнительных расходов на продажу, а Bmax - сумма превышений цели над прежней позицией по выпускам. Неиспользованный запас simple равен a × (Bmax − B) + b × K. Он остается на счете
 
 Потеря вложения относительно retain равна приросту нижней огибающей от A₀ до капитала retain после затрат. Прямые между точками излома пересекаются конечное число раз. На каждом участке учитывается прирост только одной нижней границы, а совпадения попадают в отдельную строку. Если кассовая граница горизонтальна, увеличение A вложения не добавляет. В остальных случаях кассовая граница может расти за счет более высокого потолка уже удерживаемых позиций
 
@@ -233,6 +268,8 @@ def section(scope, structures, comparisons, reserves, captured):
 {chr(10).join(reserve_lines)}
 
 Первые три строки относятся к запасу затрат. Остальные строки относятся к потерянному вложению. На одной дате могут быть активны несколько границ и меняться ограничение внутри отрезка. Счетчики дат поэтому могут пересекаться. Вклад каждого участка в денежное разложение учтен один раз. {cap_months}
+
+{reserve_story}
 
 ## Сравнение пяти целей
 

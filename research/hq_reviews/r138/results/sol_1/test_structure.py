@@ -48,7 +48,7 @@ class StructureTest(unittest.TestCase):
 class PublicationTest(unittest.TestCase):
     def test_known_complement_and_cross_table_difference(self):
         ready = [True] * 10 + [False] * 5
-        private = tuple(i / 100 if i < 4 else 0 for i in range(1, 16))
+        private = tuple(i / 100 if i <= 4 else 0 for i in range(1, 16))
         published = tuple(i / 100 for i in range(1, 16))
         nearby = tuple(a + b for a, b in zip(published, private))
         fixed = tuple(float(r) - delta for r, delta in zip(ready, private))
