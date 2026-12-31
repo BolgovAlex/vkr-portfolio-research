@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 from r127 import feed
 from r127.results.astra.api import examples
 from r127.results.sol_1.api import link
-from r127.results.sol_2.api import daily
+from r127.results.sol_2.api import daily, nominal
 from r127.results.sol_3.api import units
 from r127.results.sol_4.api import changes
 
@@ -167,7 +167,10 @@ def prices(root):
 def trace(anchor, issue, days, records, initial):
     marked = daily(anchor, issue, days, records)
     state = units(anchor, issue, days, records)
-    require(initial == marked[days[0]]["price"], "Назначение " + anchor)
+    entry = next(
+        (r for r in records if r["anchor"] == anchor and r["kind"] == "entry"), None
+    )
+    require(initial == (nominal(entry)[0] if entry else None), "Назначение " + anchor)
     known = valued = blocked = 0
     cash = False
     for d in days:
@@ -216,7 +219,7 @@ def position(prev, cur, last):
     counts, matched = Counter(), Counter()
     for key in entries:
         base = next(x for x in by_key[key] if x["anchor"] == s and x["kind"] == "entry")
-        initial = scheduled[key]["price"] if key in scheduled else base["price"]
+        initial = scheduled[key]["price"] if key in scheduled else nominal(base)[0]
         path = trace(s, key, days, by_key[key], initial)
         counts.update(path)
         if key in scheduled:

@@ -87,6 +87,12 @@ class JointTests(unittest.TestCase):
             (1, 0, 1),
         )
         self.assertEqual(joint.trace(anchor, "T", days, records[:2], 25)["complete"], 0)
+        for damaged in (
+            [entry, records[2]],
+            [entry, {**path, "price": 26}, records[2]],
+        ):
+            trial = joint.trace(anchor, "T", days, damaged, 25)
+            self.assertEqual((trial["complete"], trial["quotes"]), (0, 1))
         for bad in (records + [entry], records + [{**path, "date": "2020-02-05"}]):
             with self.assertRaises(ValueError):
                 joint.trace(anchor, "T", days, bad, 25)
