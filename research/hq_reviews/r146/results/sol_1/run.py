@@ -189,6 +189,8 @@ def section(counts, amounts, shares):
 
     active = {(r["book"], r["k"]): r for r in counts if r["sample"] == "active"}
     full = [active[book, 1]["full_positive"] for book in feed.BOOKS]
+    endpoints = [sum(active[book, k]["full_positive"] for book in feed.BOOKS) for k in LEVELS]
+    no_zero = sum(active[book, 1]["no_at_zero"] for book in feed.BOOKS)
     range_text = ", ".join(f"{book} - {n}" for book, n in zip(feed.BOOKS, full, strict=True))
     n = sum(active[book, 1]["cap_positive"] for book in feed.BOOKS)
     counts_text, size_text, drop_text = [], [], []
@@ -210,6 +212,23 @@ def section(counts, amounts, shares):
                          for metric in ("drop_01", "drop_12", "edge_drop_01", "edge_drop_12")))
         drop_text.append("| " + " | ".join(cells) + " |")
 
+    def public_range(keys):
+        if all(v not in ("WITHHELD", "UNKNOWN") for v in keys):
+            values = list(map(Decimal, keys))
+            return f"от {ru(f'{min(values):.2f}')} до {ru(f'{max(values):.2f}')}"
+        return None
+
+    stocks = public_range([by_amount[book, "active", "stock_1"]["mean"] for book in feed.BOOKS])
+    restored = public_range([by_amount[book, "active", "returned_1"]["mean"] for book in feed.BOOKS])
+    left = public_range([by_share[book, "active", 1] for book in feed.BOOKS])
+    amounts_note = ""
+    if stocks and restored and left:
+        amounts_note = (
+            f"При k = 1 среднее вложение составляет {stocks}% входящего капитала по трем счетам. "
+            f"Относительно полной потери возвращается {restored} п.п. капитала. "
+            f"При этом сохраняется {left}% сокращения, требовавшегося при полной потере"
+        )
+
     return f"""# Защита при обнулении крупнейших позиций
 
 При потере одной крупнейшей позиции и снижении остальных на 25% проходят без сокращения {sum(full)} из {n} положительных исходных планов на 205 датах с выбором акций ({range_text})
@@ -226,6 +245,8 @@ def section(counts, amounts, shares):
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(counts_text)}
 
+Без обнулений при 25% проходят {endpoints[0]} положительных планов, при одном обнулении - {endpoints[1]}, при двух - {endpoints[2]}. При одной потере {no_zero} активных планов нарушают границу даже без снижения остальных акций. Это счетчики планов на общем календаре. Невозможность сохранить исходный пакет и отказ после поиска допустимого сокращения учтены в разных столбцах
+
 При увеличении k стоимость T уменьшается, поэтому обе левые части условий защиты при заданном m могут только уменьшиться. Это сужает набор допустимых масштабов. Денежные планы выделены счетчиками исходных пакетов с положительной акционной частью
 
 ## Сколько можно оставить в акциях
@@ -235,6 +256,8 @@ def section(counts, amounts, shares):
 | Счет | k | Общих состояний | Акции, % капитала | Возвращено к полной потере, п.п. | Сокращение от исходного плана, п.п. | Сохраняется от прежнего сокращения, % |
 |---|---:|---:|---:|---:|---:|---:|
 {chr(10).join(size_text)}
+
+{amounts_note}
 
 | Счет | Снижение вложения 0→1, п.п. | Снижение вложения 1→2, п.п. | Снижение предельного падения 0→1, п.п. | Снижение предельного падения 1→2, п.п. |
 |---|---:|---:|---:|---:|
