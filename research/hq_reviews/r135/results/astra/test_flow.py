@@ -19,7 +19,7 @@ class Flow(unittest.TestCase):
     def simulate(self, close):
         dates = ("2019-05-31","2019-06-28")
         issued = []
-        order = dict(x=(.03, .04, .02, .02), c=(0.,)*4, e=0., turnover=.11, fee=.000033)
+        order: dict = dict(x=(.03, .04, .02, .02), c=(0.,)*4, e=0., turnover=.11, fee=.000033)
 
         def fake(root, predict):
             for day, end in zip(dates, ("2019-06-28", "2021-12-31"), strict=True):

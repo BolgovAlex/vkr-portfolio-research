@@ -14,7 +14,7 @@ import threadpoolctl
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from r135 import feed
-from r135.results.astra import aggregate, api, metrics, report
+from r135.results.astra import aggregate, api, metrics, release, report
 
 TASK = Path(__file__).resolve().parents[2]
 VERSIONS = ("3.13.2", "2.3.5", "1.17.0", "3.6.0")
@@ -84,11 +84,11 @@ def main(repo, out, root):
         phase = "WALK"
         stream(root, rows, counts)
         phase = "AGGREGATE"
-        tables = aggregate.tables(rows)
+        tables = release.public(aggregate.tables(rows))
         summary.update(status="COMPLETE", training=tables["training"],
                        paired=[v for v in tables["paired"] if v["left"]=="trees"],
                        decisions=[v for v in tables["decisions"] if v["left"]=="trees"],
-                       unknowns="UNKNOWN when support is empty")
+                       unknowns="UNKNOWN при пустой поддержке, WITHHELD при защите малого среза")
     except (ValueError, KeyError, TypeError, ArithmeticError, IndexError, OSError, RuntimeError) as err:
         code = str(err)
         if not (code.isupper() and code.isascii() and code.replace("_","").isalnum() and len(code)<40):
