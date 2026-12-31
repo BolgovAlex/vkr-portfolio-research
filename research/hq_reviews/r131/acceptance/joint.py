@@ -161,6 +161,35 @@ def close_month(job, order, state, r):
     return dict(nav=result["nav"], positions=result["positions"], status=status), row
 
 
+DOMAIN_ERRORS = (
+    ValueError,
+    ArithmeticError,
+    KeyError,
+    TypeError,
+    IndexError,
+    StopIteration,
+)
+
+
+def stop(day, stage, error):
+    return {
+        "signal": day,
+        "stage": stage,
+        "reason": getattr(error, "reason", type(error).__name__),
+    }
+
+
+def close_books(job, targets, states, tracks, failures, r):
+    for book, order in targets.items():
+        try:
+            state, row = close_month(job, order, states[book], r)
+        except DOMAIN_ERRORS as err:
+            failures[book] = stop(job["day"], "close", err)
+            continue
+        states[book] = state
+        tracks[book].append(row)
+
+
 def balances(root):
     states = {b: dict(nav=START, positions={}, status="STRICT") for b in BOOKS}
     tracks = {b: [] for b in BOOKS}
@@ -186,14 +215,18 @@ def balances(root):
         h = b = None
         nodes = None
         if job["ready"]:
-            h = feed.scenarios(job, feed.historical(job))
+            try:
+                h = feed.scenarios(job, feed.historical(job))
+            except DOMAIN_ERRORS as err:
+                for k in ("H", "M"):
+                    failures.setdefault(k, stop(d, "history", err))
             stats["eligible"] += 1
             if "B" not in failures:
                 stats["forecasts"] += 1
                 try:
                     nodes = forecast(job, blocks)
                     b = feed.scenarios(job, nodes)
-                except (ArithmeticError, ValueError) as err:
+                except DOMAIN_ERRORS as err:
                     failures["B"] = {
                         "signal": d,
                         "stage": "forecast",
@@ -209,7 +242,7 @@ def balances(root):
                 targets[book] = decision(
                     job, b if book == "B" else h, book, states[book]
                 )
-            except (ArithmeticError, ValueError) as err:
+            except DOMAIN_ERRORS as err:
                 failures[book] = {
                     "signal": d,
                     "stage": "decision",
@@ -223,25 +256,30 @@ def balances(root):
                 nodes=nodes.tolist() if nodes is not None else None,
             )
         )
-        raw = next(outcomes)
-        r = feed.actual(job, raw)
+        try:
+            raw = next(outcomes)
+            r = feed.actual(job, raw)
+            check(
+                sum(v is None for v in r) == int(a["missing"])
+                and len(r) == int(a["predicted"]),
+                d,
+                "outcome",
+            )
+            stats["missing"] += sum(v is None for v in r)
+        except DOMAIN_ERRORS as err:
+            for book in targets:
+                failures[book] = stop(d, "outcome", err)
+            break
+        close_books(job, targets, states, tracks, failures, r)
+    if len(cache) == len(feed.DAYS) and not any(
+        t["stage"] == "outcome" for t in failures.values()
+    ):
         check(
-            sum(v is None for v in r) == int(a["missing"])
-            and len(r) == int(a["predicted"]),
-            d,
-            "outcome",
+            next(outcomes, None) is None
+            and stats["eligible"] == 235
+            and stats["missing"] == 5,
+            "length",
         )
-        stats["missing"] += sum(v is None for v in r)
-        for book, order in targets.items():
-            state, row = close_month(job, order, states[book], r)
-            states[book] = state
-            tracks[book].append(row)
-    check(
-        next(outcomes, None) is None
-        and stats["eligible"] == 235
-        and stats["missing"] == 5,
-        "length",
-    )
     return tracks, cache, failures, stats
 
 
@@ -376,7 +414,7 @@ def practical(job, signal, frame, following, cal, edge, order):
     ), value
 
 
-def positions(root, cache):
+def positions(root, cache, errors):
     cal = SessionCalendar(feed.sessions(feed.END))
     idx = calendar(feed.END)
     frames = iter(feed.accounts(root, first=feed.CALENDAR[feed.DAYS.index(LATE) + 1]))
@@ -384,9 +422,9 @@ def positions(root, cache):
     summary = {k: Counter() for k in BOOKS}
     rows = []
     files = [source("sol_3", "calendar"), source("sol_4", "size_dates")]
-    for job, dec, signal, rights_e, lots_e in zip(
+    decisions = {entry["day"]: entry["orders"] for entry in cache}
+    for job, signal, rights_e, lots_e in zip(
         feed.jobs(root, first=LATE),
-        cache[-137:],
         feed.signals(root, first=LATE),
         *files,
         strict=True,
@@ -394,58 +432,66 @@ def positions(root, cache):
         d, e = job["day"], job["end"]
         frame = following if following is not None else next(frames)
         following = next(frames, None)
-        check(
-            d == dec["day"] == signal["day"] == frame["start"] and e == frame["day"],
-            "nominal",
-        )
-        edge = holding_input(d, e, frame, following, idx)
-        for k, order in dec["orders"].items():
-            row, parts = practical(job, signal, frame, following, cal, edge, order)
-            if following is None:
-                row["shared"] = "UNKNOWN"
-            check(
-                row["positive"] + row["missing"] + row["zero"] == row["targets"]
-                and row["transferred"] + row["censored"] + row["transfer_unknown"]
-                == row["positive"],
-                d,
-                k,
-                "transfer",
-            )
-            if k == "E":
-                # У E в автономных таблицах другой капитал, сравниваются только допуск и цены
+        orders = decisions.get(d, {})
+        if not orders:
+            continue
+        try:
+            check(d == signal["day"] == frame["start"] and e == frame["day"], "nominal")
+            edge = holding_input(d, e, frame, following, idx)
+        except DOMAIN_ERRORS as err:
+            errors.append(dict(book="ALL", **stop(d, "edge", err)))
+            continue
+        for k, order in orders.items():
+            try:
+                row, parts = practical(job, signal, frame, following, cal, edge, order)
+                if following is None:
+                    row["shared"] = "UNKNOWN"
                 check(
-                    lots_e["day"] == rights_e["signal"] == d
-                    and lots_e["end"] == rights_e["end"] == e
-                    and int(lots_e["unpriced"])
-                    == row["missing"]
-                    == int(rights_e["missing"])
-                    and int(lots_e["targets"]) == row["targets"],
+                    row["positive"] + row["missing"] + row["zero"] == row["targets"]
+                    and row["transferred"] + row["censored"] + row["transfer_unknown"]
+                    == row["positive"],
                     d,
-                    "E coverage",
+                    k,
+                    "transfer",
                 )
-                if (
-                    int(lots_e["positive"])
-                    == row["positive"]
-                    == row["targets"] - row["missing"]
-                ):
+                if k == "E":
+                    # У E в автономных таблицах другой капитал, сравниваются только допуск и цены
                     check(
-                        all(
-                            str(row[field]) == rights_e[field]
-                            for field in (
-                                "elapsed",
-                                "pending",
-                                "unknown",
-                                "shared",
-                                "unresolved",
-                                "pending_1",
-                                "pending_5",
-                                "unknown_1",
-                                "unknown_5",
-                            )
-                        ),
+                        lots_e["day"] == rights_e["signal"] == d
+                        and lots_e["end"] == rights_e["end"] == e
+                        and int(lots_e["unpriced"])
+                        == row["missing"]
+                        == int(rights_e["missing"])
+                        and int(lots_e["targets"]) == row["targets"],
                         d,
-                        "E claims",
+                        "E coverage",
                     )
+                    if (
+                        int(lots_e["positive"])
+                        == row["positive"]
+                        == row["targets"] - row["missing"]
+                    ):
+                        check(
+                            all(
+                                str(row[field]) == rights_e[field]
+                                for field in (
+                                    "elapsed",
+                                    "pending",
+                                    "unknown",
+                                    "shared",
+                                    "unresolved",
+                                    "pending_1",
+                                    "pending_5",
+                                    "unknown_1",
+                                    "unknown_5",
+                                )
+                            ),
+                            d,
+                            "E claims",
+                        )
+            except DOMAIN_ERRORS as err:
+                errors.append(dict(book=k, **stop(d, "nominal", err)))
+                continue
             rows.append(dict(book=k, **row))
             out = summary[k]
             out["starts"] += 1
@@ -515,7 +561,14 @@ def run(dest, root, private=None):
     with threadpool_limits(limits=1):
         tracks, cache, failures, stats = balances(root)
     result = report(tracks, failures, stats)
-    rows, summary = positions(root, cache)
+    sparse_errors = []
+    try:
+        rows, summary = positions(root, cache, sparse_errors)
+    except DOMAIN_ERRORS as err:
+        sparse_errors.append(dict(book="ALL", **stop(LATE, "nominal_stream", err)))
+        rows, summary = [], None
+    if sparse_errors:
+        result["nominal_stops"] = sparse_errors
     if rows:
         write_csv(dest / "positions.csv", rows)
     result["nominal"] = summary

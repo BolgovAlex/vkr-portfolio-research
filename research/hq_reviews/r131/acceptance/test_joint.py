@@ -89,3 +89,76 @@ class Assembly(unittest.TestCase):
             {b: [dict(row, nav=88000.0 if b == "B" else 80000.0)] for b in j.BOOKS}, 1
         )
         self.assertAlmostEqual(pair["against_h"]["B"]["log_bp"], 10000 * j.log(1.1))
+
+
+class Failure(unittest.TestCase):
+    def test_isolated_close(self):
+        job = signal()
+        states = {k: initial() for k in j.BOOKS}
+        tracks = {k: [] for k in j.BOOKS}
+        orders = {k: j.decision(job, None, "E", states[k]) for k in j.BOOKS}
+        orders["H"]["x"] = (-0.2,) * 8
+        failures = {}
+        j.close_books(job, orders, states, tracks, failures, (0.0,) * 8)
+        self.assertEqual(list(failures), ["H"])
+        self.assertEqual(failures["H"]["signal"], job["day"])
+        self.assertEqual([len(tracks[k]) for k in j.BOOKS], [0, 1, 1, 1])
+
+    def test_missing_common_observation(self):
+        from unittest.mock import patch
+
+        d = j.feed.FIRST
+        job = dict(
+            day=d, end=j.feed.CALENDAR[1], keys=(), links={}, good=0, ready=False
+        )
+        row = {"day": d, "good": 0, "ready": "NO"}
+        with (
+            patch.object(j.feed, "school", return_value=[(job, ())]),
+            patch.object(j.feed, "outcomes", return_value=[{}]),
+            patch.object(j, "source", return_value=[row]),
+        ):
+            tracks, cache, failures, _ = j.balances(None)
+        self.assertEqual(len(failures), 4)
+        self.assertEqual(len(cache[0]["orders"]), 4)
+        self.assertTrue(
+            all(v["stage"] == "outcome" and v["signal"] == d for v in failures.values())
+        )
+        self.assertEqual(j.report(tracks, failures, {})["strict"]["months"], 0)
+
+    def test_isolated_nominal_size(self):
+        from unittest.mock import patch
+        from contextlib import ExitStack
+
+        d = j.LATE
+        end = j.feed.CALENDAR[j.feed.DAYS.index(d) + 1]
+        job = {"day": d, "end": end}
+        frame = {"start": d, "day": end}
+        orders = {"H": {"nav": 0}, "B": {"nav": 100000}}
+        row = dict(
+            prior="STRICT",
+            positive=0,
+            missing=0,
+            zero=0,
+            targets=0,
+            transferred=0,
+            censored=0,
+            transfer_unknown=0,
+        )
+        parts = dict(unpriced=0, whole=0, rounding=0, cash=1, buy_fee=0, reserve=1)
+        errors = []
+        with ExitStack() as stack:
+            for name in ("jobs", "signals"):
+                stack.enter_context(patch.object(j.feed, name, return_value=[job]))
+            stack.enter_context(patch.object(j.feed, "accounts", return_value=[frame]))
+            stack.enter_context(patch.object(j, "source", return_value=[{}]))
+            stack.enter_context(patch.object(j, "holding_input", return_value=None))
+            stack.enter_context(
+                patch.object(
+                    j, "practical", side_effect=[ValueError("size"), (row, parts)]
+                )
+            )
+            rows, summary = j.positions(None, [dict(day=d, orders=orders)], errors)
+        self.assertEqual(summary["B"]["starts"], 1)
+        self.assertEqual(rows[0]["book"], "B")
+        self.assertEqual(rows[0]["shared"], "UNKNOWN")
+        self.assertEqual((errors[0]["book"], errors[0]["signal"]), ("H", d))
