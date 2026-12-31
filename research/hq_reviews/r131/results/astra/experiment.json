@@ -1,0 +1,108 @@
+{
+  "run_id": "R131_ASTRA_US_B",
+  "status": "complete",
+  "question_id": "R131_H_B_PAIRED_QUANTILES",
+  "reason_for_run": "Проверить эффект замены прогнозных узлов на одинаковых наблюдениях исторического состава индекса США",
+  "stage": "development",
+  "protocol_id": "research/hq_reviews/r131/PLAN.md",
+  "code_version_or_hash": "0e8b1b51d00ee55709c08c821309c7c7e9ddc230",
+  "input_hashes": {
+    "research/hq_reviews/r131/PLAN.md": "40abfc0e021a8f705c4a8ba3ac86518525ecdae225bc3bef41d2d5167b5f05d0",
+    "research/hq_reviews/r131/CONTRACT.md": "4c5384bfcaa4bb571defcbf26aef424cc3c81bae515251b1f72900558de8afab",
+    "research/hq_reviews/r131/ADMISSION.md": "a61b446eb90b37560441bffd43c030512b50d2517816c86e389c4f6e960e61b0",
+    "research/hq_reviews/r131/astra.sha256": "1af4870edcff53208da586a60b03d85d7b9b2d96608330f7bface99fdc1c4f78",
+    "research/hq_reviews/r131/local.sha256": "15735b6dc13bdeac62357a7f2580f15393781739547eeab30a76c15957f51c66",
+    "research/hq_reviews/r131/feed.py": "255c3f4d5d0a62992a3491a5176817adfde8256b5f4be0c5fe21470f0bcc818c"
+  },
+  "data_period": {
+    "signals": [
+      "1996-12-31",
+      "2021-11-30"
+    ],
+    "ends": [
+      "1997-01-31",
+      "2021-12-31"
+    ]
+  },
+  "fit_label_cutoff": "Только предыдущие 60 календарных пар с окончанием строго до сигнала, EARLY, не менее 36 месяцев с минимум 60 строками в каждом",
+  "configuration": {
+    "rev": "$base",
+    "budget_signals": 235,
+    "max_models": 2115,
+    "solver_calls": 0,
+    "variants": 1,
+    "levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "steps": 8,
+    "rate": 0.2,
+    "min_leaf": 60,
+    "split": "weighted_deciles",
+    "weight": "uniform_month_then_row",
+    "features": [
+      "momentum_21",
+      "volatility_21_annualized",
+      "relative_volume_20",
+      "atr_14_pct"
+    ],
+    "evaluation": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "observed": "snapshot to 2021-10, s02 for 2021-11 and 2021-12",
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "threads": 1
+  },
+  "seed": null,
+  "started_at": "2026-12-31T11:26:30Z",
+  "ended_at": "2026-12-31T11:26:46Z",
+  "outputs": [
+    "output/accuracy.csv",
+    "output/section.md",
+    "output/signals.csv",
+    "output/summary.json",
+    "output/years.csv"
+  ],
+  "metrics": {
+    "models": 2115,
+    "known": 3734,
+    "missing": 5,
+    "delta_bp_by_q": {
+      "5": "-3.2686294313",
+      "50": "-2.2984272552",
+      "95": "1.3654801182",
+      "MEAN": "-1.4005255228"
+    },
+    "details": "output/summary.json"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "15 авторских тестов",
+      "Детерминированный повтор",
+      "Сверка охвата и агрегатов"
+    ],
+    "evidence": [
+      "ATTEMPTS.md",
+      "output/summary.json"
+    ],
+    "unresolved": [
+      "UNKNOWN - пять неоцененных исходов и историческое время доступности версий"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

@@ -1,0 +1,90 @@
+{
+  "run_id": "R131-sol_1-H-M-zero-positions",
+  "status": "OK",
+  "question_id": "R131-sol_1",
+  "reason_for_run": "Отделить изменение цели от входящих позиций и сценариев на одном сигнале",
+  "stage": "development",
+  "protocol_id": "R131 PLAN / ADMISSION / sol_1 METHOD",
+  "code_version_or_hash": "87eb06e32437c735e3f07eeac59c38b5d6bff4e5",
+  "input_hashes": {
+    "assignment_revision": "a595a26b4b1df5003d403a112b1b73b924860bb2",
+    "sol_1.sha256": "1af4870edcff53208da586a60b03d85d7b9b2d96608330f7bface99fdc1c4f78",
+    "jobs.gz": "6ad0e927cbfa61221a997fdf0efbfa66adf6afb17615dd43190ded23254b2176"
+  },
+  "data_period": {
+    "first_signal": "1996-12-31",
+    "last_signal": "2021-11-30",
+    "calendar_right_edge": "2021-12-31"
+  },
+  "fit_label_cutoff": "Окончание каждой исторической пары строго раньше своего сигнала",
+  "configuration": {
+    "versions": {
+      "CPython": "3.13.2",
+      "NumPy": "2.3.5",
+      "SciPy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "threads": 1,
+    "criteria": {
+      "H": "LOG",
+      "M": "MV"
+    },
+    "start": "Нулевые позиции независимо на каждом сигнале",
+    "commission_rate": 0.0003,
+    "mv_variance_multiplier": 1.5,
+    "slsqp_iterations": 1000,
+    "slsqp_ftol": 1e-12,
+    "slsqp_internal_scale": 10.0,
+    "highs_feasibility_tolerance": 1e-09,
+    "accepted_feasibility_tolerance": 1e-10,
+    "accepted_gap_tolerance": 1e-07,
+    "historical_solves_budget": 470,
+    "commands": [
+      "shasum -a 256 -c \"$p/sol_1.sha256\"",
+      "\"$PY\" -I -B -m unittest discover -s \"$r\"",
+      "\"$PY\" -I -B \"$r/run.py\" \"$PWD\" \"$out\" \"$R131_DATA\""
+    ]
+  },
+  "seed": null,
+  "started_at": "2026-12-31T11:30:17Z",
+  "ended_at": "2026-12-31T11:30:19Z",
+  "outputs": [
+    "output/months.csv",
+    "output/summary.json",
+    "output/section.md"
+  ],
+  "metrics": {
+    "ready_signals": 235,
+    "unknown_signals": 65,
+    "historical_solves": 470,
+    "accepted_H": 235,
+    "accepted_M": 235,
+    "stop": 0,
+    "max_feasibility": 2.6645352591003757e-15,
+    "max_gap": 6.470032912325478e-09,
+    "synthetic_tests": 15
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Опись закрепленного входа совпала",
+      "До закрепления черновой масштаб цели 100 дал SLSQP 8 в искусственном примере с активным общим лимитом. Протокол закреплен с масштабом 10 до обращения к историческим матрицам",
+      "Авторские тесты прошли до и после опыта",
+      "Сверены 300 строк по календарю, внутренние суммы долей и комиссий, числа вызовов, статусы и полные списки существенных дат",
+      "Таблица и числовая сводка совпали с первым запуском. Текст воспроизведен из сохраненной сводки без новых вызовов решателя"
+    ],
+    "evidence": [
+      "METHOD.md",
+      "test_solve.py",
+      "test_run.py",
+      "output/summary.json",
+      "output/months.csv"
+    ],
+    "unresolved": [
+      "Будущие изменения, исполнение и итог непрерывного счета UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

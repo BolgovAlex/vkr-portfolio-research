@@ -1,0 +1,111 @@
+{
+  "run_id": "R131-sol_3-E-rights",
+  "status": "COMPLETE_CONDITIONAL",
+  "question_id": "R131-sol_3",
+  "reason_for_run": "Плановая задержка прав и эффект удаления прежних выпусков на условных количествах E",
+  "stage": "development",
+  "protocol_id": "research/hq_reviews/r131/results/sol_3/README.md",
+  "code_version_or_hash": "ed5424f858c90a13d0bb40735aea6d21c7a14632",
+  "input_hashes": {
+    "assignment_commit": "a595a26b4b1df5003d403a112b1b73b924860bb2",
+    "public_manifest": "research/hq_reviews/r131/sol_3.sha256",
+    "jobs_manifest": "research/hq_reviews/r131/local.sha256",
+    "public_manifest_sha256": "d60d1dda2ff9971ac20715a1433b0425f3146e2853378e5afc94f5cf8495aa57"
+  },
+  "data_period": {
+    "first_signal": "2010-07-30",
+    "last_signal": "2021-11-30",
+    "last_end": "2021-12-31",
+    "signals": 137
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "capital_per_signal_usd": 100000,
+    "initial_share_positions": 0,
+    "quantity_rule": "R130 budget, R131 equal",
+    "delays_sessions": [
+      0,
+      1,
+      5
+    ],
+    "cash_receipt": "UNKNOWN",
+    "execution": "STOP",
+    "publishing_minimum_distinct_securities": 5,
+    "python": "3.13.2",
+    "numeric_library_threads": 1,
+    "training_calls": 0,
+    "optimizer_calls": 0,
+    "trading_runs": 0,
+    "numpy": "2.3.5"
+  },
+  "seed": null,
+  "started_at": "2026-12-31T11:27:13Z",
+  "ended_at": "2026-12-31T11:28:50Z",
+  "outputs": [
+    "output/calendar.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "signals": 137,
+    "tested": 9,
+    "byte_identical_outputs": 3,
+    "stopped_slices": 0,
+    "delay_1_changed_records": 42,
+    "delay_5_changed_records": 62,
+    "delay_1_mean_known_usd": 10,
+    "delay_5_mean_known_usd": 16,
+    "dropped_prior_pending_base": 98,
+    "dropped_new_at_shared": 7
+  },
+  "errors": [
+    {
+      "stage": "SYNTHETIC_PROTOTYPE",
+      "status": "RESOLVED_BEFORE_DATA",
+      "reason": "В заготовке сигнала использовались четыре поля истории вместо 11 полей для budget"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "9 авторских тестов",
+      "137 строк с проверкой разбиений по сроку и links",
+      "Повтор трех выходных файлов побайтно"
+    ],
+    "evidence": [
+      "output/calendar.csv",
+      "output/summary.json",
+      "output/section.md"
+    ],
+    "unresolved": [
+      "Фактическое поступление, расходуемость и полнота событий UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "attempts": [
+    {
+      "stage": "SYNTHETIC",
+      "status": "PASS",
+      "tests": 9,
+      "before_private_data": true
+    },
+    {
+      "stage": "APPLICATION",
+      "status": "PASS",
+      "started_at": "2026-12-31T11:27:13Z",
+      "ended_at": "2026-12-31T11:27:15Z",
+      "configuration_changed": false,
+      "stopped_slices": 0
+    },
+    {
+      "stage": "REPRODUCIBILITY",
+      "status": "PASS",
+      "started_at": "2026-12-31T11:28:45Z",
+      "ended_at": "2026-12-31T11:28:50Z",
+      "configuration_changed": false,
+      "reproduced_files": 3,
+      "numeric_files_equal_to_first_run": true
+    }
+  ]
+}

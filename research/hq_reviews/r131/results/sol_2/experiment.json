@@ -1,0 +1,102 @@
+{
+  "run_id": "r131-sol_2-e",
+  "status": "OK_CONDITIONAL",
+  "question_id": "R131-SOL2",
+  "reason_for_run": "Условный непрерывный счет E на 300 месячных сигналах",
+  "stage": "development",
+  "protocol_id": "f11ba066fc8538b44a3bda3e37b124fc172fe3fb",
+  "code_version_or_hash": "d7eb4741a94741cee0053e58aa73bc66117bb30d",
+  "input_hashes": {
+    "sol_2.sha256": "1af4870edcff53208da586a60b03d85d7b9b2d96608330f7bface99fdc1c4f78",
+    "local.sha256": "15735b6dc13bdeac62357a7f2580f15393781739547eeab30a76c15957f51c66",
+    "PLAN.md": "40abfc0e021a8f705c4a8ba3ac86518525ecdae225bc3bef41d2d5167b5f05d0",
+    "CONTRACT.md": "4c5384bfcaa4bb571defcbf26aef424cc3c81bae515251b1f72900558de8afab",
+    "ADMISSION.md": "a61b446eb90b37560441bffd43c030512b50d2517816c86e389c4f6e960e61b0"
+  },
+  "data_period": {
+    "first_signal": "1996-12-31",
+    "last_signal": "2021-11-30",
+    "last_end": "2021-12-31"
+  },
+  "fit_label_cutoff": "Обучение отсутствует. Допуск берется из ленты сигналов R131",
+  "configuration": {
+    "policy": "E",
+    "initial_nav_usd": 100000,
+    "fee_bps_per_side": 3,
+    "missing_return": "STRICT_PREFIX_THEN_FLAT",
+    "final_liquidation": false,
+    "solver_calls": 0,
+    "training_calls": 0,
+    "threads": 1,
+    "cpython": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "commands": [
+      "\"$PY\" -I -B -m unittest discover -s \"$r\"",
+      "\"$PY\" -I -B \"$r/run.py\" \"$PWD\" \"$out\" \"$R131_DATA\"",
+      "\"$PY\" -I -B \"$r/query.py\" \"$R131_DATA\" 2019-06-28 [--after]",
+      "\"$PY\" -I -B \"$r/query.py\" \"$R131_DATA\" 2021-11-30 --after",
+      "diff -qr \"$r/output\" \"$out\""
+    ]
+  },
+  "seed": null,
+  "started_at": "2026-12-31T11:26:53Z",
+  "ended_at": "2026-12-31T11:29:11Z",
+  "outputs": [
+    "output/money.csv",
+    "output/months.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "strict_months": 270,
+    "flat_months": 300,
+    "ready_months": 235,
+    "cash_months": 65,
+    "first_unknown": {
+      "count": 1,
+      "day": "2019-06-28",
+      "end": "2019-07-31",
+      "reason": "MISSING_POSITIVE_RETURN"
+    },
+    "historical_availability": "UNKNOWN",
+    "execution": "STOP",
+    "max_balance_error_usd": 1.2369127944111824e-10
+  },
+  "errors": [
+    {
+      "stage": "synthetic_before_data",
+      "type": "NameError",
+      "reason": "Ссылка на переименованную переменную целей",
+      "resolution": "Исправлено, авторские тесты прошли до применения к данным"
+    },
+    {
+      "stage": "strict",
+      "status": "UNKNOWN",
+      "count": 1,
+      "day": "2019-06-28",
+      "end": "2019-07-31",
+      "reason": "MISSING_POSITIVE_RETURN"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Авторские пробы 15/15 перед запуском",
+      "Авторские пробы 16/16 в чистой выборочной копии",
+      "Сверены 31 файл описи и побайтный повтор всех четырех выходов",
+      "Запросы на первом разрыве и последней дате согласуются с общим счетом",
+      "По 65 денежным месяцам сверены три месяца продаж, полный оборот и списание комиссии"
+    ],
+    "evidence": [
+      "protocol.md",
+      "test_sol_2.py"
+    ],
+    "unresolved": [
+      "Общая сборка у штаба"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
