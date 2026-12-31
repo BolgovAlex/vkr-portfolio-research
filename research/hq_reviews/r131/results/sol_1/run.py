@@ -335,20 +335,19 @@ def section(summary):
     for period, group in summary["periods"].items():
         pair = group["paired"]
         rows.append(
-            f"| {period} | {group['ready']} | {pair['ok']} | {display(pair.get('mean_weight_l1'), 100)} | "
+            f"| {period.replace("–", "-")} | {group['ready']} | {pair['ok']} | {display(pair.get('mean_weight_l1'), 100)} | "
             f"{pair['h_more_support']} / {pair['m_more_support']} | "
             f"{pair['h_more_concentrated']} / {pair['m_more_concentrated']} |"
         )
 
-    dates = summary["material_dates"]
-    samples = []
-    for title, field in (("числу выпусков", "material_support"), ("концентрации", "material_hhi")):
-        selected = dates[field]
-        if selected:
-            samples.append(f"По {title} первый существенный разрыв приходится на сигнал {selected[0]}, последний на {selected[-1]}")
-    sample_text = ". ".join(samples)
-    if sample_text:
-        sample_text += ". Полный перечень дат и направление разницы приведены в [months.csv](months.csv)\n\n"
+    dates = summary["material_dates"]["material_hhi"]
+    if len(dates) <= 5:
+        concentration_dates = ", ".join(dates) if dates else "0 дат"
+    else:
+        concentration_dates = f"{len(dates)} дат, от {dates[0]} до {dates[-1]}"
+    support_count = paired["h_more_support"] + paired["m_more_support"]
+    feasibility = f"{proof_number(h['max_feasibility'])} у H и {proof_number(m['max_feasibility'])} у M"
+    gap = f"{proof_number(h['max_gap'])} у H и {proof_number(m['max_gap'])} у M"
 
     return "\n".join([
         "# Изменение целей при смене критерия на одной исторической матрице",
@@ -375,28 +374,33 @@ def section(summary):
         f"на {m['ok']} датах. Улучшение превосходит численный порог 10⁻⁷ на "
         f"{h['positive_gain_beyond_tolerance']} датах H и {m['positive_gain_beyond_tolerance']} датах M. "
         f"Лимит доли акций активен на {h['stock_cap_dates']} датах H и {m['stock_cap_dates']} датах M. "
-        f"Хотя бы один лимит на выпуск активен на {h['name_cap_dates']} и {m['name_cap_dates']} датах соответственно",
+        f"Среднее число выпусков на своем потолке составляет {display(h['mean_name_caps'])} у H и "
+        f"{display(m['mean_name_caps'])} у M",
         "",
         f"На {paired['ok']} общих датах сумма абсолютных расхождений долей H и M в среднем "
         f"равна {display(paired['mean_weight_l1'], 100)} п.п. капитала, медиана "
-        f"{display(paired['median_weight_l1'], 100)} п.п. Концентрация сопоставима на "
-        f"{paired['hhi_defined']} датах. Разница числа выпусков существенна от двух, концентрации от 0,05. "
+        f"{display(paired['median_weight_l1'], 100)} п.п. Средняя разность общей доли акций H минус M "
+        f"составляет {display(paired['mean_stock_h_minus_m'], 100)} п.п. "
+        f"Концентрация сопоставима на {paired['hhi_defined']} датах. "
+        "Разница числа выпусков существенна от двух, концентрации от 0,05. "
         "В таблице счетчики H / M показывают, в чью сторону направлена существенная разница",
         "",
         "| Годы окончания оценки | Допуск | Общие решения | Сумма расхождений, п.п. | Больше выпусков H / M | Выше концентрация H / M |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
         *rows,
         "",
-        sample_text.rstrip(),
-        f"Наибольшая принятая невязка лимитов у H {proof_number(h['max_feasibility'])}, у M "
-        f"{proof_number(m['max_feasibility'])}. Верхняя численная оценка зазора достигает "
-        f"{proof_number(h['max_gap'])} у H и {proof_number(m['max_gap'])} у M. "
-        f"Причины остановок и число по обеим политикам - {failures}",
+        f"Существенная разница числа положительных целей встречается на {support_count} сигналах. "
+        "В этом счетчике учитываются и положительные машинные остатки. "
+        f"Даты существенного расхождения концентрации - {concentration_dates}. "
+        "Полный перечень и направление различий приведены в [months.csv](months.csv)",
         "",
-        "Изменение общей суммы покупок и распределения их по выпускам здесь вызвано сменой критерия "
-        "при одной матрице и одинаковом входящем состоянии. Сравнение улучшений относительно E относится "
-        "к двум разным целям. Доходность следующих месяцев, целые лоты, исполнение и итог непрерывного "
-        "счета в этом опыте остаются UNKNOWN",
+        f"Максимальная принятая невязка лимитов составила {feasibility}. Верхняя оценка зазора - {gap}. "
+        f"Остановки по обеим политикам - {failures}",
+        "",
+        "При одной матрице и одинаковом входящем состоянии смена критерия меняет и общую долю покупок, "
+        "и распределение по выпускам. Среднее расхождение долей и медиана дают разные представления "
+        "о масштабе эффекта. Выигрыш над E выражен в единицах собственной цели каждой политики. "
+        "Доходность следующих месяцев, целые лоты, исполнение и итог непрерывного счета остаются UNKNOWN",
         "",
     ])
 
