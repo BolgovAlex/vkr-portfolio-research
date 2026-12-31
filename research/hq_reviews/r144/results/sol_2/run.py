@@ -9,8 +9,8 @@ import sys
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from api import CONTROLS, FIELDS, POLICIES, TOL, _actions, _average, _effects, _legs
-from release import Release
+from api import CONTROLS, POLICIES, TOL, _actions, _average, _effects, _legs
+from release import MIN_MONTHS, Release
 
 
 EFFECT_COLUMNS = dict(cost="cost_log_bp", exposure="exposure_log_bp",
@@ -151,32 +151,66 @@ def section(result):
     text.extend([
         "",
         "В оборот входят обе стороны сделок. Средняя потеря равна среднему max(0, 1 − G) "
-        "за все месяцы, частота - доле месяцев с G < 1. Для положительных изменений в расчете "
-        "средней потери используется ноль. Разности приведены в таблице сравнений",
+        "за все месяцы, частота - доле месяцев с G < 1",
         "",
+        "| Контроль | Разность оборота, п.п. | Разность доли, п.п. | Разность потери, б.п. входа |",
+        "| --- | ---: | ---: | ---: |",
     ])
+    for control, item in pairs.items():
+        gaps = " | ".join(number(item[key], signed=True) for key in GAP_COLUMNS.values())
+        text.append(f"| {control} | {gaps} |")
+
     main = pairs["by_H"]
+    text.append("")
     if main["total_log_bp"] is not None:
-        text.append(
-            f"Относительно выбора по прогнозу H смесь дала {number(main['total_log_bp'], signed=True)} "
-            f"логарифмического б.п. в месяц. Разность оборота составила "
-            f"{number(main['turnover_gap_pp'], signed=True)} п.п., разность средней потери - "
-            f"{number(main['downside_gap_bp'], signed=True)} простого б.п."
-        )
-        if all(main[key] is not None for key in EFFECT_COLUMNS.values()):
-            text[-1] += (
-                f" Вклад доли равен {number(main['exposure_log_bp'], signed=True)}, состава - "
-                f"{number(main['composition_log_bp'], signed=True)}, издержек - "
-                f"{number(main['cost_log_bp'], signed=True)} логарифмического б.п."
-            )
-        text[-1] = text[-1].removesuffix(".")
+        text.append(f"Относительно выбора по прогнозу H смесь дала "
+                    f"{number(main['total_log_bp'], signed=True)} логарифмического б.п. в месяц")
+    elif scope["switches"] < MIN_MONTHS:
+        text.append(f"В основной паре число смен решения равно {scope['switches']} при минимуме "
+                    f"{MIN_MONTHS} ненулевых месяцев для публикации денежного эффекта. "
+                    "Разрыв и его вклады в открытой таблице имеют статус UNKNOWN")
+        if scope["H_B"] == 0:
+            text[-1] += ". Прогноз H всегда выбрал H, поэтому постоянное действие H дает ту же пару"
     else:
         text.append("Публикуемая величина разрыва против выбора по прогнозу H - UNKNOWN")
-    passed = [item["point_at_least_delta"] for item in pairs.values()]
-    if False in passed[:3]:
+
+    descriptions = {
+        "B": "При сравнении с постоянным B",
+        "M": "При сравнении с собственным решением Марковица",
+    }
+    names = dict(cost_log_bp="издержки", exposure_log_bp="доля акций",
+                 composition_log_bp="состав")
+    for control, description in descriptions.items():
+        item = pairs[control]
+        if all(item[key] is not None for key in ("total_log_bp", *names)):
+            largest = max(names, key=lambda key: abs(item[key]))
+            text.extend([
+                "",
+                f"{description} чистый разрыв составил "
+                f"{number(item['total_log_bp'], signed=True)} логарифмического б.п. в месяц. "
+                f"Наибольший по модулю вклад дал фактор «{names[largest]}» "
+                f"({number(item[largest], signed=True)}). Разность средней потери составила "
+                f"{number(item['downside_gap_bp'], signed=True)} простого б.п. от входящего капитала",
+            ])
+            if control == "B" and item["composition_log_bp"] > item["cost_log_bp"] > 0 > item["exposure_log_bp"]:
+                text[-1] += ". Изменение доли уменьшило преимущество, а экономия комиссии дала меньший вклад, чем состав"
+            if control == "M" and item["exposure_log_bp"] > 0 > max(item["cost_log_bp"], item["composition_log_bp"]):
+                text[-1] += ". Состав и комиссия частично погасили положительный вклад доли акций"
+
+    delta = number(result["delta_log_bp"])
+    if any(pairs[key]["point_at_least_delta"] is False for key in CONTROLS[:3]):
         text.extend(["", f"Точечный критерий пользы переключения не выполнен. Для трех обязательных "
-                     f"сравнений требуется не менее {number(result['delta_log_bp'])} логарифмического "
-                     "б.п. в месяц в каждом и положительная нижняя граница парного интервала"])
+                     f"сравнений требуется не менее {delta} логарифмического б.п. в месяц в каждом "
+                     "и положительная нижняя граница парного интервала"])
+    if pairs["M"]["point_at_least_delta"] is False:
+        text.extend(["", f"Разрыв относительно Марковица ниже порога {delta} логарифмического б.п. "
+                     "в месяц. Положительной точечной оценки для прохождения критерия недостаточно"])
+
+    text.extend([
+        "",
+        "UNKNOWN в таблицах обозначает недостаточную опору для публикации или подавление "
+        "связанных средних, из разности которых можно было бы восстановить малый итог",
+    ])
     text.extend([
         "",
         "Пример учета. При входе 10 000 USD и обороте 100% комиссия 3 б.п. оставляет A = 0,9997. "
