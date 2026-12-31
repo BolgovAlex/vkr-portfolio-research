@@ -20,6 +20,7 @@ MIN_PUBLIC_MONTHS = 3
 ACTIVITY = ("FIRST_ENTRY", "RETURN", "READY_TO_READY", "TO_CASH", "CASH_TO_CASH", "INITIAL_CASH")
 SUMS = ("turnover", "sales", "exit", "minimum", "minimum_net_exit", "excess", "saving_usd",
         "fee_usd", "exit_usd", "exit_fee_usd")
+YEAR_SUMS = ("turnover", "exit", "minimum", "minimum_net_exit", "excess", "saving_usd")
 
 
 def activity(prior, seen_ready, ready):
@@ -140,25 +141,41 @@ def aggregate(rows):
     return {**counts, **sums, "minimum_fraction": sums["minimum"] / turnover if turnover else UNKNOWN, **comparison}
 
 
-def broad_enough(rows):
+def broad_enough(rows, *, annual=False):
     """Публикация аддитивных сумм только при широком ненулевом вкладе"""
     good = [row for row in rows if row["status"] == "OK"]
-    for field in SUMS:
-        values = [abs(row[field]) for row in good]
-        material = 1e-6 if field.endswith("_usd") else 1e-10
-        if any(value > material for value in values) and sum(value > material for value in values) < MIN_PUBLIC_MONTHS:
+
+    def visible(values, material):
+        count = sum(abs(value) > material for value in values)
+        return count == 0 or count >= MIN_PUBLIC_MONTHS
+
+    for key in YEAR_SUMS if annual else SUMS:
+        if not visible((row[key] for row in good), 1e-6 if key.endswith("_usd") else 1e-10):
             return False
-    for field in ("sales", "exit"):
-        values = [abs(row[field]) for row in good if row["kind"] == "READY_TO_READY"]
-        if any(value > 1e-10 for value in values) and sum(value > 1e-10 for value in values) < MIN_PUBLIC_MONTHS:
+    if annual:
+        return True
+
+    for active in (True, False):
+        group = [r for r in good if (r["kind"] == "READY_TO_READY") == active]
+        # Эти компоненты восстанавливаются также разностями публикуемых сумм
+        derived = (
+            [r["sales"] for r in group], [r["exit"] for r in group],
+            [r["sales"] - r["exit"] for r in group], [r["turnover"] - r["sales"] for r in group],
+        )
+        if any(not visible(values, 1e-10) for values in derived):
             return False
     return True
 
 
 def hide_financial(rollup):
     fields = (*SUMS, "minimum_fraction", "ready_sales", "ready_exit", "ready_exit_fraction")
-    return {**rollup, **{key: UNKNOWN if rollup[key] == UNKNOWN else WITHHELD
-                        for key in fields}}
+    return {key: WITHHELD if key in fields and value != UNKNOWN else value for key, value in rollup.items()}
+
+
+def annual_rollup(rows):
+    amounts = aggregate(rows)
+    columns = ("signals", "evaluated", "ready_to_ready", "stop", "unknown", *YEAR_SUMS, "minimum_fraction")
+    return {key: amounts[key] for key in columns}
 
 
 def annual_partition(rows):
@@ -169,11 +186,11 @@ def annual_partition(rows):
     result, pending = [], []
     for group in by_year.values():
         pending.extend(group)
-        if broad_enough(pending):
+        if broad_enough(pending, annual=True):
             result.append(pending)
             pending = []
     if pending:
-        while result and not broad_enough(pending):
+        while result and not broad_enough(pending, annual=True):
             pending = result.pop() + pending
         result.append(pending)
     return result
@@ -195,8 +212,8 @@ def annual_tables(rows, strict_end):
             for part in annual_partition(subset):
                 start, end = part[0]["end"], part[-1]["end"]
                 label = f"{kind}_{start[:4]}_{end[:4]}"
-                group_rollup = aggregate(part)
-                safe = broad_enough(part)
+                group_rollup = annual_rollup(part)
+                safe = broad_enough(part, annual=True)
                 if not safe:
                     group_rollup = hide_financial(group_rollup)
                 groups.append({"book": book, "group": label, "first_end": start, "last_end": end, **group_rollup})
@@ -204,8 +221,8 @@ def annual_tables(rows, strict_end):
                     group_ids[row["end"]] = label
                     yearly_groups[row["end"]] = start[:4] == end[:4] and safe
         for year, part in by_year.items():
-            rollup = aggregate(part)
-            if not all(yearly_groups[r["end"]] for r in part) or not broad_enough(part):
+            rollup = annual_rollup(part)
+            if not all(yearly_groups[r["end"]] for r in part) or not broad_enough(part, annual=True):
                 rollup = hide_financial(rollup)
             labels = sorted({group_ids[r["end"]] for r in part})
             years.append({"book": book, "year": year, "financial_groups": " | ".join(labels), **rollup})
@@ -303,6 +320,10 @@ def section(report):
         "RISK": "При нулевом или неизвестном знаменателе первым проверяется риск",
         UNKNOWN: "Приоритет по пункту 2 остается UNKNOWN из-за разрыва входа",
     }[rule["next_diagnostic"]]
+    strict_h = {row["transition"]: row for row in report["transitions"]
+                if row["horizon"] == "STRICT" and row["book"] == "H"}
+    starts = strict_h["FIRST_OR_RETURN"]
+    cash = strict_h["TO_CASH"]
     h_excess_fraction = (
         h["excess"] / h["turnover"] if h["turnover"] not in (0, UNKNOWN, WITHHELD) else UNKNOWN
     )
@@ -343,9 +364,11 @@ def section(report):
         "экспозиции и приведение к лимитам. Поэтому объемы выхода без связи и обязательный "
         "минимум отвечают на разные вопросы",
         "",
-        "Отдельные классы первого входа, возврата, ухода в деньги и перехода между наборами "
-        "сохранены в таблице счетчиков. Финансовые итоги первого входа и возвратов объединены "
-        "для защиты малой группы. Годовые итоги рассчитаны по окончанию месяца. Разреженные годы "
+        f"У H на строгом участке было {strict_h['FIRST_ENTRY']['signals']} первое вхождение в акции, "
+        f"{strict_h['RETURN']['signals']} возврата и {cash['signals']} перехода в деньги. "
+        f"Первый вход и возвраты вместе дали {display(starts['turnover'])} единицы оборота, "
+        f"а выходы в деньги дали {display(cash['turnover'])}. Финансовые итоги входа и возвратов "
+        "объединены для защиты малой группы. Годовые итоги рассчитаны по окончанию месяца. Разреженные годы "
         "вынесены в соседние агрегированные группы внутри строгого и позднего участков. "
         "[Переходы](transitions.csv), [календарные годы](years.csv), [группы лет](annual_groups.csv)",
         "",

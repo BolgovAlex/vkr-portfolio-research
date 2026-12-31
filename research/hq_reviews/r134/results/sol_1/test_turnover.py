@@ -154,5 +154,18 @@ class StudyTests(unittest.TestCase):
         self.assertTrue(run.broad_enough(parts[0]))
 
 
+    def test_complementary_sales_subtotal_has_a_privacy_guard(self):
+        rows = [
+            {"end": "1997-12-31", "kind": "READY_TO_READY", "status": "OK",
+             **{key: 0.1 for key in run.SUMS}}
+            for _ in range(3)
+        ]
+        rows.append({"end": "1997-12-31", "kind": "TO_CASH", "status": "OK",
+                     **{key: 0.15 for key in run.SUMS}})
+        self.assertFalse(run.broad_enough(rows))
+        self.assertTrue(run.broad_enough(rows, annual=True))
+        self.assertNotIn("ready_exit", run.annual_rollup(rows))
+
+
 if __name__ == "__main__":
     unittest.main()
