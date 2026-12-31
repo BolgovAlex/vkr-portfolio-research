@@ -1,0 +1,75 @@
+{
+  "run_id": "R131-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "US-HBM-INDEX-WEIGHTS",
+  "reason_for_run": "Изменение капитала при замене прогноза и критерия на общем составе",
+  "stage": "development",
+  "protocol_id": "74b35f86014523fa56ebc1ea3aabb073bb3bebe5",
+  "code_version_or_hash": "f874281c6cf1c8b9144db77e7175c4f8713ab77b",
+  "input_hashes": {
+    "research/hq_reviews/r131/local.sha256": "15735b6dc13bdeac62357a7f2580f15393781739547eeab30a76c15957f51c66",
+    "research/hq_reviews/r131/feed.py": "255c3f4d5d0a62992a3491a5176817adfde8256b5f4be0c5fe21470f0bcc818c",
+    "research/hq_reviews/r131/PLAN.md": "40abfc0e021a8f705c4a8ba3ac86518525ecdae225bc3bef41d2d5167b5f05d0",
+    "research/hq_reviews/r131/results/astra/api.py": "fc77a94b2715561282def12aec6104412899db87b40b65142b8ccd819a40a5e7",
+    "research/hq_reviews/r131/results/sol_1/api.py": "871f8a12cf3f06723214ba5a91a1cd861ebe3f2645c7c82189fa5196bcc18a74",
+    "research/hq_reviews/r131/results/sol_2/api.py": "d48cd515ebd7c88fd34d3383f4d4db34395937cc22f4055b6c7abaca67de40b6",
+    "research/hq_reviews/r131/results/sol_3/api.py": "c47bcff58a6cf18baf701ea0e9250bcb380887e6797d66cb3812a74470f078f4",
+    "research/hq_reviews/r131/results/sol_4/api.py": "7142dc61ae190954004cad67952be615ad1e8df6d5ccec42dbda3648dae2ae5f"
+  },
+  "data_period": "1996-12-31 / 2021-12-31",
+  "fit_label_cutoff": "60 интервалов с окончанием строго до сигнала",
+  "configuration": {
+    "policies": [
+      "H",
+      "B",
+      "M",
+      "E"
+    ],
+    "fee": 0.0003,
+    "nominal_start": "2010-07-30",
+    "initial": 100000,
+    "versions": "CPython 3.13.2, NumPy 2.3.5, SciPy 1.17.0, threadpoolctl 3.6.0",
+    "threads": 1,
+    "calculation": "c32b087afb6b2438ec9034b5a85fc1aae8d20e39",
+    "first_end": "2026-12-31T11:39:44Z",
+    "eligible": 235,
+    "forecasts": 235,
+    "missing": 5,
+    "solve_B": 235,
+    "solve_H": 235,
+    "solve_M": 235
+  },
+  "seed": null,
+  "started_at": "2026-12-31T11:39:19Z",
+  "ended_at": "2026-12-31T11:41:35Z",
+  "outputs": [
+    "output/calendar.csv",
+    "output/positions.csv",
+    "output/summary.json",
+    "output/years.csv"
+  ],
+  "metrics": {
+    "strict": 270,
+    "flat": 300,
+    "solves": 705,
+    "markets": 0
+  },
+  "errors": [
+    "В первом выпуске счетчик общей сессии за границей декабря 2021 имел технический ноль. Исправлен на UNKNOWN. Повтор дал те же решения, календарь и капиталы. Отдельно учтены 136 наблюдаемых границ из 137"
+  ],
+  "review": {
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "Сравнение с E",
+      "Численные границы и отдельное продолжение",
+      "Чистая копия и проверка описи"
+    ],
+    "evidence": [
+      "REVIEW.md",
+      "inputs.json"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}
