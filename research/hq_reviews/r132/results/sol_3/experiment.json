@@ -1,0 +1,130 @@
+{
+  "run_id": "R132-sol_3-cash-and-rights",
+  "status": "COMPLETE_CONDITIONAL",
+  "question_id": "R132-sol_3",
+  "reason_for_run": "Денежные месяцы и календарь старых прав при фиксированных целях и семи ставках",
+  "stage": "development",
+  "protocol_id": "research/hq_reviews/r132/results/sol_3/README.md",
+  "code_version_or_hash": "65fb160aac5240829bd7d0bddd21b5c407442c55",
+  "input_hashes": {
+    "assignment_commit": "a04954ea33760c355d9052e21ffa094844bcd534",
+    "accepted_R131": "f2266043dcfbf99beb201f0e2f02cfe438b004a5",
+    "public_manifest": "research/hq_reviews/r132/sol_3.sha256",
+    "targets_manifest": "research/hq_reviews/r132/local.sha256",
+    "public_manifest_sha256": "a461e5f98d2b80f1ca29bc3eb55110c465d9886fbfd58575a621f67f36207e25"
+  },
+  "data_period": {
+    "first_signal": "1996-12-31",
+    "last_signal": "2021-11-30",
+    "last_end": "2021-12-31",
+    "cash_months": 65,
+    "long_cash_block": 63,
+    "size_signals": 137
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "books": [
+      "H",
+      "B",
+      "M",
+      "E"
+    ],
+    "slippage_bp_per_side": [
+      0,
+      1,
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "payment_delay_sessions": [
+      0,
+      1,
+      5
+    ],
+    "initial_share_positions_per_slice": 0,
+    "unknown_cash_scenarios": [
+      "FLAT_UNKNOWN",
+      "LOSS_ONLY_UNKNOWN_EXIT"
+    ],
+    "numeric_library_threads": 1,
+    "training_calls": 0,
+    "optimizer_calls": 0,
+    "trading_runs": 0,
+    "versions": {
+      "python": "3.13.2",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "seed": null,
+  "started_at": "2026-12-31T12:03:50Z",
+  "ended_at": "2026-12-31T12:06:25Z",
+  "outputs": [
+    "output/cash_months.csv",
+    "output/orders.csv",
+    "output/rights.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "cash_months": 65,
+    "cash_block_months": 63,
+    "exact_cash_months": 0,
+    "sizing_cases": 3836,
+    "baseline_matches": 548,
+    "stopped_cases": 0,
+    "tests": 9,
+    "byte_identical_outputs": 5,
+    "changed_cash_signs": 4,
+    "retained_pending_amount_changes_at_100bp": 1127
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "9 авторских тестов",
+      "548 сверок нулевой ставки с приемкой R131",
+      "3 836 ключей orders.csv в порядке контракта",
+      "5 файлов побайтного повтора"
+    ],
+    "evidence": [
+      "output/orders.csv",
+      "output/cash_months.csv",
+      "output/rights.csv",
+      "output/summary.json"
+    ],
+    "unresolved": [
+      "Отсутствующие исходы, выплаты и расходуемость UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "attempts": [
+    {
+      "stage": "SYNTHETIC",
+      "status": "PASS",
+      "tests": 9,
+      "before_private_data": true
+    },
+    {
+      "stage": "APPLICATION",
+      "status": "PASS",
+      "started_at": "2026-12-31T12:03:50Z",
+      "ended_at": "2026-12-31T12:04:09Z",
+      "frozen_method": true,
+      "stopped_cases": 0
+    },
+    {
+      "stage": "REPRODUCIBILITY",
+      "status": "PASS",
+      "started_at": "2026-12-31T12:05:45Z",
+      "ended_at": "2026-12-31T12:06:25Z",
+      "frozen_method": true,
+      "reproduced_files": 5,
+      "case_tables_equal_to_first_run": true
+    }
+  ]
+}

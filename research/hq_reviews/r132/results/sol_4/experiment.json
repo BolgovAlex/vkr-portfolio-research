@@ -1,0 +1,127 @@
+{
+  "run_id": "R132-sol_4-lot-grid",
+  "status": "COMPLETED_DIAGNOSTIC_ACCOUNT_STOP",
+  "question_id": "R132-sol_4",
+  "reason_for_run": "Проверка влияния удорожания условной покупки на целые количества, комиссии и остаток",
+  "stage": "development",
+  "protocol_id": "R132-sol_4@7d93ab2242e6f372053a48e3a66dea9647671e64",
+  "code_version_or_hash": "722bdd8306b0f1bb43285660f25f79306a0a14d4",
+  "input_hashes": {
+    "base_commit": "a04954ea33760c355d9052e21ffa094844bcd534",
+    "accepted_r131": "f2266043dcfbf99beb201f0e2f02cfe438b004a5",
+    "role_manifest_sha256": "84eddf270f6f533727372cff0d87156c0dc43278f70f86319ccfec0e042ccf3c",
+    "private_manifest_sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3"
+  },
+  "data_period": {
+    "first_signal": "2010-07-30",
+    "last_signal": "2021-11-30",
+    "last_end": "2021-12-31"
+  },
+  "fit_label_cutoff": null,
+  "configuration": {
+    "signals": 137,
+    "books": [
+      "H",
+      "B",
+      "M",
+      "E"
+    ],
+    "buy_price_shifts_bp": [
+      0,
+      1,
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "buy_fee_decimal": "0.0003",
+    "inputs": [
+      "records",
+      "signals",
+      "accounts"
+    ],
+    "capital": "SAVED_R131_NAV",
+    "targets": "SAVED_R131_X",
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "numerical_threads": 1,
+    "used_optimizer": false,
+    "used_training": false
+  },
+  "seed": null,
+  "started_at": "2026-12-31T12:05:11Z",
+  "ended_at": "2026-12-31T12:08:19Z",
+  "outputs": [
+    "output/dates.csv",
+    "output/metrics.csv",
+    "output/orders.csv",
+    "output/section.md",
+    "output/stops.csv",
+    "output/summary.json",
+    "output/thresholds.csv"
+  ],
+  "metrics": {
+    "slices": 3836,
+    "control_match": {
+      "expected": 548,
+      "matched": 548
+    },
+    "first_tested_reduction_bp": {
+      "B": 1,
+      "E": 1,
+      "H": 1,
+      "M": 1
+    },
+    "stop_counts": {}
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "13 авторских тестов",
+      "55 файлов описи проверено",
+      "7 выходов совпали побайтно",
+      "548 нулевых срезов совпали с R131",
+      "Пороги, прямое количество, номинал и касса сверены"
+    ],
+    "evidence": [
+      "output/orders.csv",
+      "output/thresholds.csv",
+      "output/summary.json",
+      "output/stops.csv"
+    ],
+    "unresolved": [
+      "Фактическое исполнение, выручка и глубина UNKNOWN",
+      "Непрерывный счет с лотами STOP"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null,
+  "attempts": [
+    {
+      "code": "1db09840496e98d0f88ba33703b3675a7d13dcc4",
+      "started_at": "2026-12-31T12:05:11Z",
+      "ended_at": "2026-12-31T12:05:22Z",
+      "status": "OK",
+      "note": "Первое применение закрепленного алгоритма на всей сетке"
+    },
+    {
+      "code": "722bdd8306b0f1bb43285660f25f79306a0a14d4",
+      "started_at": "2026-12-31T12:08:09Z",
+      "ended_at": "2026-12-31T12:08:19Z",
+      "status": "OK",
+      "note": "Защита календаря при локальном отказе и пояснение охвата, расчетные CSV совпали"
+    },
+    {
+      "code": "722bdd8306b0f1bb43285660f25f79306a0a14d4",
+      "started_at": "2026-12-31T12:08:09Z",
+      "ended_at": "2026-12-31T12:08:19Z",
+      "status": "BYTE_MATCH",
+      "note": "Повтор в отдельный каталог на тех же входах"
+    }
+  ],
+  "reproduction_command": "PY -I -B research/hq_reviews/r132/results/sol_4/run.py REPO OUT R132_DATA"
+}
