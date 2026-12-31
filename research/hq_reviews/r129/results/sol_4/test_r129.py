@@ -128,6 +128,20 @@ class EvaluateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "перечень версий"):
             evaluate(signal, {"A": F(0)}, absent)
 
+    def test_requires_adjacent_calendar_closes_on_both_edges(self):
+        signal, outcome = pair({"A": estimate(snapshot="0.02")})
+        weights = {"A": F(1, 10)}
+        self.assertEqual(evaluate(signal, weights, outcome)["snapshot"]["exact"], F(1, 500))
+        with self.assertRaisesRegex(ValueError, "соседняя"):
+            evaluate(signal, weights, outcome | {"day": "2021-12-01"})
+        for start in ("2021-11-29", END):
+            with self.subTest(start=start):
+                with self.assertRaisesRegex(ValueError, "signal.day"):
+                    evaluate(signal | {"day": start}, weights, outcome | {"start": start})
+        start = "2021-10-29"
+        with self.assertRaisesRegex(ValueError, "соседняя"):
+            evaluate(signal | {"day": start}, weights, outcome | {"start": start})
+
     def test_invalid_weights_and_nonfinite_observation(self):
         signal, outcome = pair({"A": estimate()})
         for weight in (F(-1, 2), F(21, 20), None, True, float("nan")):

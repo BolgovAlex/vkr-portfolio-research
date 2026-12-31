@@ -1,13 +1,14 @@
 """Точный расчет по фиксированным долям и отдельным архивным версиям"""
 
 from collections.abc import Mapping
-from datetime import date
 from decimal import Decimal
 from fractions import Fraction
 
+from r129.feed import CALENDAR
+
 VERSIONS = ("snapshot", "s03", "yahoo_long", "fnspid", "kibot", "yahoo", "s02")
 SERIES = ("snapshot", "s02")
-END = date(2021, 12, 31)
+_NEXT_CLOSE = dict(zip(CALENDAR[:-1], CALENDAR[1:], strict=True))
 ZERO = Fraction(0)
 ONE = Fraction(1)
 
@@ -18,23 +19,12 @@ def _mapping(value, name):
     return value
 
 
-def _date(value, name):
-    try:
-        day = date.fromisoformat(value)
-    except (TypeError, ValueError):
-        raise ValueError(f"{name}: нужна дата ISO") from None
-    if day.isoformat() != value or day > END:
-        raise ValueError(f"{name}: дата вне формата или допуска R129")
-    return day
-
-
 def _validate_pair(signal, outcome):
-    start = _date(signal.get("day"), "signal.day")
-    outcome_start = _date(outcome.get("start"), "outcome.start")
-    end = _date(outcome.get("day"), "outcome.day")
-    month_gap = (end.year - start.year) * 12 + end.month - start.month
-    if outcome_start != start or month_gap != 1:
-        raise ValueError("outcome: нужна соседняя пара с началом на сигнале")
+    start = signal.get("day")
+    if not isinstance(start, str) or start not in _NEXT_CLOSE:
+        raise ValueError("signal.day: нужна дата сигнала из календаря R129")
+    if outcome.get("start") != start or outcome.get("day") != _NEXT_CLOSE[start]:
+        raise ValueError("outcome: нужна соседняя пара закрытий с началом на сигнале")
 
 
 def _number(value, name):
