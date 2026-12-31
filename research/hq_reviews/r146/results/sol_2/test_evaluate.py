@@ -88,7 +88,7 @@ class TestEvaluate(unittest.TestCase):
 
 
 class TestRelease(unittest.TestCase):
-    def test_five_calendar_groups_and_small_reconstructible_difference(self):
+    def test_prior_and_nested_release_cannot_reveal_small_difference(self):
         baseline = [0.002 + i / 10_000 for i in range(60)]
         sparse = [b + (0.001 if i in (0, 6, 11, 16) else 0) for i, b in enumerate(baseline)]
         gate = Release(60, [baseline], range(10, 60))
@@ -99,3 +99,8 @@ class TestRelease(unittest.TestCase):
         nested = [0 if i in (12, 14, 17) else x for i, x in enumerate(effects)]
         self.assertIsNone(gate.mean(nested, 57, 100))
         self.assertIsNotNone(gate.mean(effects, 50, 100))
+
+    def test_support_need_not_reach_every_part_of_the_calendar(self):
+        gate = Release(80, [], range(80))
+        vector = [0.002 if i in (5, 15, 25, 35, 45) else 0.0 for i in range(80)]
+        self.assertAlmostEqual(gate.mean(vector, 80, 100), 0.0125)

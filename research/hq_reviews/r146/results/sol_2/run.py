@@ -45,7 +45,8 @@ def _previous_basis(row, stock, case):
     if raw <= 0:
         raise ValueError("Исходное закрытие")
     previous = dict(raw_log=log(float(raw)), raw_stock=stock.initial, raw_turn=turn,
-                    raw_downside=max(ZERO, 1 - raw), proxy_log=0.0, proxy_downside=ZERO)
+                    raw_downside=max(ZERO, 1 - raw), proxy_log=0.0, proxy_downside=ZERO,
+                    proxy_stock=ZERO)
     if case.wipe is not None:
         # Та же заданная цель wipe при старой ставке только как опора выпуска
         wipe = row["wipe"]
@@ -53,6 +54,7 @@ def _previous_basis(row, stock, case):
         factor = case.wipe.factor + saved
         previous["proxy_log"] = log(float(factor)) - previous["raw_log"]
         previous["proxy_downside"] = max(ZERO, 1 - factor) - previous["raw_downside"]
+        previous["proxy_stock"] = wipe["stock"] - stock.initial
     return previous
 
 
@@ -92,7 +94,8 @@ def measure(row, growth):
 def _prior_vectors(books):
     yield [1] * len(books["H"])
     for rows in books.values():
-        for key in ("raw_log", "raw_stock", "raw_turn", "raw_downside", "proxy_log", "proxy_downside"):
+        for key in ("raw_log", "raw_stock", "raw_turn", "raw_downside",
+                    "proxy_log", "proxy_downside", "proxy_stock"):
             yield [row["prior"][key] if row["prior"] else ZERO for row in rows]
         for year in dict.fromkeys(str(row["end"])[:4] for row in rows):
             yield [row["prior"]["raw_log"] if row["prior"] and str(row["end"])[:4] == year else ZERO
@@ -150,7 +153,7 @@ def publish(books):
              for (book, scope), take in samples.items() for control in BASES}
     numbers = {key: dict.fromkeys(UNITS) for key in cells}
 
-    for metric in ("log_change_bp", "downside_change_bp", "stock_change_pp"):
+    for metric in ("log_change_bp", "downside_change_bp"):
         for cell, (counts, series) in cells.items():
             if not counts["unknown_close"]:
                 numbers[cell][metric] = release.mean(series[metric], counts["paired"], UNITS[metric])
@@ -166,8 +169,10 @@ def publish(books):
             release = trial
 
     comparisons = {}
-    for cell, (counts, _) in cells.items():
+    for cell, (counts, series) in cells.items():
         means = numbers[cell]
+        if not counts["unknown_close"]:
+            means["stock_change_pp"] = release.mean(series["stock_change_pp"], counts["paired"], 100)
         status = "OK" if means["log_change_bp"] is not None else "UNKNOWN"
         comparisons[cell] = dict(**counts, status=status, means=means)
     return {
@@ -225,6 +230,26 @@ def section(result):
             for control, item in window["comparisons"].items():
                 cells = " | ".join(figure(item["means"][metric], signed=True) for metric in UNITS)
                 text.append(f"| {book} | {scope} | {control} | {item['paired']} | {item['refused']} | {cells} |")
+    h = result["books"]["H"]["ALL"]["comparisons"]
+    cap, wipe = h["cap"]["means"], h["wipe"]["means"]
+    key = ("log_change_bp", "downside_change_bp")
+    if all(cap[field] is not None and wipe[field] is not None for field in key):
+        text.extend([
+            "",
+            f"У H относительно обычного пакета средний лог-рост изменился на "
+            f"{figure(cap['log_change_bp'], signed=True)} логарифмического б.п. за месяц, "
+            f"а средняя потеря - на {figure(cap['downside_change_bp'], signed=True)} простого б.п. "
+            f"Относительно полной защиты лог-разрыв составил {figure(wipe['log_change_bp'], signed=True)} "
+            f"логарифмического б.п. при изменении средней потери на "
+            f"{figure(wipe['downside_change_bp'], signed=True)} простого б.п.",
+        ])
+        if cap["simple_change_bp"] is not None:
+            text[-1] += (
+                f" В простой доходности H против обычного пакета вклад акций равен "
+                f"{figure(cap['equity_pnl_bp'], signed=True)}, текущих расходов - "
+                f"{figure(cap['cost_pnl_bp'], signed=True)} простого б.п."
+            )
+        text[-1] = text[-1].removesuffix(".")
     text.extend([
         "",
         "Разности даны в направлении guard минус контроль. Потеря равна max(0, 1 − G). "
@@ -241,6 +266,22 @@ def section(result):
             s = window["scenario"]
             text.append(f"| {book} | {scope} | {s['evaluated']} | {s['stop']} | {s['with_stock']} | "
                         f"{s['outside']} | {s['due']} | {s['liquidation']} | {s['outside_any']} |")
+    totals = [windows["ALL"]["scenario"] for windows in result["books"].values()]
+    if all(not item["outside"] and not item["any"] and not item["unknown_close"] for item in totals):
+        eligible = sum(item["with_stock"] for item in totals)
+        observed = sum(item["evaluated"] for item in totals)
+        text.extend([
+            "",
+            f"В {eligible} наблюдениях с акциями из {observed} оценок по трем книгам выходов "
+            "за границу сценария не было. Недостач по обоим срокам не обнаружено. "
+            "Три книги на одной дате относятся к одному месяцу",
+        ])
+    if all(not item["rounding_near"] and not item["rounding_over_eps"] for item in totals):
+        text.extend([
+            "",
+            "Во всех оценках граница одного округления входа укладывается в порог "
+            "классификации недостачи, и по этой границе ни одно сравнение не меняет сторону порога",
+        ])
     text.extend([
         "",
         "Вне сценария означает, что больше одной удерживаемой бумаги упало строго более чем "
@@ -255,8 +296,8 @@ def section(result):
         "их изменений. Это граница арифметики по выданному входу",
         "",
         "Пример. Если b = 60%, S = 20% и оба требования равны 80%, первое обязательство "
-        "выполнено ровно в срок. Продажа с затратами 10 б.п. оставит 79,98% капитала: "
-        "для следующих сроков не хватит 2 б.п.",
+        "выполнено ровно в срок. После продажи с затратами 10 б.п. останется 79,98% "
+        "капитала, поэтому недостача для следующих сроков составит 2 б.п.",
         "",
         "UNKNOWN отмечает отсутствующую или подавленную оценку. Разовые пробы подтверждают "
         "только результат на следующем закрытии в заданной модели. Годовой VaR остается UNKNOWN",

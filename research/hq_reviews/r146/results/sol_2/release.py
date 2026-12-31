@@ -1,5 +1,6 @@
 """Проверка календарной опоры у агрегатов и восстанавливаемых разностей"""
 
+from itertools import combinations
 from math import fsum
 
 import numpy as np
@@ -27,7 +28,10 @@ class Basis:
 
 class Release:
     def __init__(self, size, prior, eligible_indices):
-        self.groups = tuple(np.array_split(np.asarray(eligible_indices, dtype=int), MIN_MONTHS))
+        # Любые четыре вклада помещаются в четыре из восьми блоков
+        half = MIN_MONTHS - 1
+        blocks = np.array_split(np.asarray(eligible_indices, dtype=int), 2 * half)
+        self.groups = tuple(np.concatenate(kept) for kept in combinations(blocks, half))
         self.whole = Basis(size)
         self.parts = tuple(Basis(len(group)) for group in self.groups)
         self.released = Basis(size)
