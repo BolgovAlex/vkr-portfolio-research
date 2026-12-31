@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R139](r139/HQ_REVIEW_R139.md) | Частичные заявки при пропущенных ценах | [План](r139/PLAN.md), [данные и команды](r139/CONTRACT.md) |
 | [R138](r138/HQ_REVIEW_R138.md) | Простой резерв расходов и заявки в целых акциях | [Результат](r138/acceptance/CHAPTER.md), [проверка](r138/acceptance/REVIEW.md), [сборка](r138/acceptance/README.md) |
 | [R137](r137/HQ_REVIEW_R137.md) | Максимум вложений при недоступности выручки | [Результат](r137/acceptance/CHAPTER.md), [проверка](r137/acceptance/REVIEW.md), [сборка](r137/acceptance/README.md) |
 | [R136](r136/HQ_REVIEW_R136.md) | Выбор доли оборота при расхождении прогнозов | [Результат](r136/acceptance/CHAPTER.md), [проверка](r136/acceptance/REVIEW.md), [данные](r136/acceptance/output/joint.json) |
