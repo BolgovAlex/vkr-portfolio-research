@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R141](r141/HQ_REVIEW_R141.md) | Годовые потери на общей истории и перекрытие окон | [План](r141/PLAN.md), [данные и команды](r141/CONTRACT.md) |
+| [R141](r141/HQ_REVIEW_R141.md) | Годовые потери и выбор худших периодов | [Результат](r141/acceptance/CHAPTER.md), [проверка](r141/acceptance/REVIEW.md), [повтор](r141/acceptance/README.md) |
 | [R140](r140/HQ_REVIEW_R140.md) | Когда выпускать покупки после продаж | [Результат](r140/acceptance/CHAPTER.md), [программа](r140/results/sol_4/README.md), [сводка](r140/acceptance/PROGRESS.md), [приемка](r140/acceptance/REVIEW.md) |
 | [R139](r139/HQ_REVIEW_R139.md) | Частичные заявки при пропущенных ценах | [Результат](r139/acceptance/CHAPTER.md), [проверка](r139/acceptance/REVIEW.md), [программа](r139/results/sol_4/README.md) |
 | [R138](r138/HQ_REVIEW_R138.md) | Простой резерв расходов и заявки в целых акциях | [Результат](r138/acceptance/CHAPTER.md), [проверка](r138/acceptance/REVIEW.md), [сборка](r138/acceptance/README.md) |
