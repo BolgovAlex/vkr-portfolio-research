@@ -29,6 +29,23 @@ def support(columns):
         )
 
 
+def check_gains(hist, full, relative):
+    # Из двух разностей восстанавливается также equal относительно B
+    equal = [a - b for a, b in zip(hist, relative, strict=True)]
+    support((hist, full, relative, equal))
+
+
+def public_ceiling(arm, value, bounds):
+    reference = next(b for b in bounds if b["arm"] == arm)
+    for name in ("endpoint", "upper"):
+        require(
+            reference[name + "_status"] == "OK"
+            and abs(reference[name + "_log_bp"] - value * 10000) <= 1e-7,
+            "Запрет публикации границы",
+        )
+    return round(value * 10000, 6)
+
+
 def funded(rows, fee, slip):
     count = 0
     for row in rows:
@@ -95,6 +112,16 @@ def combine(rows):
             if s["control"] == control and s["price_bps"] == 1
         )
         require(failures == report["limit_any"], "Потолки после списания")
+        report0 = next(
+            s
+            for s in published("sol_4")["scenarios"]
+            if s["control"] == control and s["price_bps"] == 0
+        )
+        require(
+            report0["status"] == "OK"
+            and report0["mean_log_bps"] == round(effect["mean"] * 10000, 6),
+            "Запрет публикации средней",
+        )
         main[control] = dict(
             mean_log_bp=round(effect["mean"] * 10000, 6),
             passes=effect["mean"] >= feed.DELTA and effect["low"] > 0,
@@ -115,10 +142,12 @@ def combine(rows):
             "Нет максимума на правом конце",
         )
         require(result["upper"] + EPS < feed.DELTA, "Порог не исключен")
-        ceiling[arm] = round(result["upper"] * 10000, 6)
+        ceiling[arm] = public_ceiling(
+            arm, result["upper"], published("astra")["bounds"]
+        )
     require(abs(ceiling["hist"] - main["base"]["mean_log_bp"]) < 1e-6, "Вклад против B")
     gains.append([log(r["g"]["hist"] / r["g"]["equal"]) for r in rows])
-    support(gains)
+    check_gains(*gains)
     return dict(
         scope=scope,
         hist_minus=main,

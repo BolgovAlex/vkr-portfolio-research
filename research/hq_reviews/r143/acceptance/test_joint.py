@@ -20,6 +20,24 @@ class Integration(unittest.TestCase):
         with self.assertRaises(ValueError):
             joint.support([[0.01] * 6, [0.01] * 5 + [0.02]])
 
+    def test_recovered_difference(self):
+        # У full и восстановленного equal различается ровно один месяц
+        hist = [0.00015] * 205 + [0.0] * 65
+        relative = [0.00004] * 205 + [0.0] * 65
+        full = [0.00011] * 204 + [0.00013] + [0.0] * 65
+        with self.assertRaises(ValueError):
+            joint.check_gains(hist, full, relative)
+
+    def test_role_suppressed(self):
+        ref = dict(
+            arm="full",
+            endpoint_status="OK",
+            endpoint_log_bp=1.0,
+            upper_status="SUPPRESSED",
+        )
+        with self.assertRaises(ValueError):
+            joint.public_ceiling("full", 0.0001, [ref])
+
     def test_cost_after_trade(self):
         # На потолке 10% даже малая прибавка к расходам меняет допуск
         row = dict(c=(0, 0), fee=joint.feed.FEE * 0.1, g={"hist": 1})
