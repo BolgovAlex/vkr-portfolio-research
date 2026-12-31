@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from r143.results.sol_1.api import block_indices, bounds
 from r144 import feed
 from r144.results.astra.api import _BP, _mean, _panel, _primary
-from r144.results.astra.report import Release, section
+from r144.results.astra.report import Release, protect_oracle, section
 
 
 def outcomes(rows, loss):
@@ -101,7 +101,7 @@ def main():
     if root.resolve() != Path(__file__).resolve().parents[5] or root.resolve() in out.resolve().parents:
         raise ValueError("Нужны корень копии и новый внешний каталог")
     out.mkdir(parents=True, exist_ok=False)
-    result = analyze(tuple(feed.walk(data)))
+    result = protect_oracle(analyze(tuple(feed.walk(data))))
     for table in ("estimates", "intervals"):
         records = result[table]
         with (out / (table + ".csv")).open("w", newline="", encoding="utf-8") as file:

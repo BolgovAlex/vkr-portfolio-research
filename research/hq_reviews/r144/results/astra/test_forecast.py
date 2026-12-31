@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from r144 import feed
 from r144.results.astra.api import _panel, forecast
-from r144.results.astra.report import Release
+from r144.results.astra.report import Release, protect_oracle
 from r144.results.astra.run import outcomes
 
 
@@ -57,6 +57,16 @@ class TestForecast(unittest.TestCase):
             forecast(())
         with self.assertRaises(ValueError):
             forecast((example(0, 0, float("nan")),))
+
+    def test_oracle_complement(self):
+        # Даже при большой опоре общей потери вычитание другой оценки может раскрыть четыре месяца
+        for changes in (4, 5):
+            item: dict = dict(scope=dict(months=270, mix_B=changes),
+                        estimates=[dict(measure=k, mean=2.0, status="OK")
+                                   for k in ("regret", "slack", "wrong_H", "mae_mix")])
+            values = [r["mean"] for r in protect_oracle(item)["estimates"]]
+            self.assertEqual(values[:3], [None] * 3 if changes == 4 else [2.0] * 3)
+            self.assertEqual(values[3], 2.0)
 
     def test_protect_residual_and_weighted_months(self):
         report = Release()
