@@ -141,14 +141,14 @@ def _b_same_volume(rows, release):
     unknown = sum(item["status"] == "UNKNOWN" for item in cases)
     values = dict.fromkeys(keys)
     if not unknown:
-        for key in keys:
-            vector = [item["values"][key] if use else ZERO for item, use in zip(cases, keep, strict=True)]
-            values[key] = release.mean(vector, len(selected))
+        vector = [item["values"]["log_gap_bp"] if use else ZERO
+                  for item, use in zip(cases, keep, strict=True)]
+        values["log_gap_bp"] = release.mean(vector, len(selected))
     return dict(pct=0, book="B", months=len(cases), paired=len(selected), unknown_close=unknown,
                 positive=sum(item["simple"] > 0 for item in selected),
                 negative=sum(item["simple"] < 0 for item in selected),
                 zero=sum(item["simple"] == 0 for item in selected),
-                status="OK" if values["composition_bp"] is not None else "UNKNOWN", means=values)
+                status="OK" if values["log_gap_bp"] is not None else "UNKNOWN", means=values)
 
 
 def publish(books):
@@ -165,14 +165,12 @@ def publish(books):
         outputs[book][str(pct)][scope] = dict(
             **counts, means=means, status="OK" if means["log_gap_bp"] is not None else "UNKNOWN"
         )
-    for (book, pct, scope), (counts, series) in cells.items():
-        if counts["unknown_close"]:
-            continue
-        trial = deepcopy(release)
-        numbers = {key: trial.mean(series[key], counts["paired"]) for key in DECOMPOSITION}
-        if all(value is not None for value in numbers.values()):
-            outputs[book][str(pct)][scope]["means"].update(numbers)
-            release = trial
+    # Ранее выпущенные оценки остаются опорами при проверке оставшихся разностей
+    for counts, series in cells.values():
+        if counts["paired"] and not counts["unknown_close"]:
+            trial = deepcopy(release)
+            if all(trial.allow(series[key]) for key in DECOMPOSITION):
+                release = trial
     sensitivity = {book: _sensitivity(rows, release) for book, rows in books.items()}
     return outputs, sensitivity, _b_same_volume(books["B"], release)
 
@@ -225,7 +223,8 @@ def section(result):
     for pct in MODES:
         for book, modes in result["books"].items():
             for scope, item in modes[str(pct)].items():
-                amounts = " | ".join(figure(item["means"][metric], signed=True) for metric in FIELDS)
+                amounts = " | ".join(figure(item["means"][metric] if metric in CORE else None, signed=True)
+                                     for metric in FIELDS)
                 text.append(f"| {book} | {pct}% | {scope} | {item['paired']} | {item['stop']} | {amounts} |")
     main = {book: modes["0"]["ALL"]["means"] for book, modes in result["books"].items()}
     if all(main[book]["log_gap_bp"] is not None and main[book]["downside_gap_bp"] is not None
@@ -238,17 +237,6 @@ def section(result):
             f"логарифмического б.п. в месяц соответственно. Изменение средней потери "
             f"составило {losses} простого б.п. в том же порядке",
         ])
-    b_main = main["B"]
-    if b_main["simple_gap_bp"] is not None:
-        text.extend([
-            "",
-            f"У B относительно собственного контроля разрыв простой доходности составил "
-            f"{figure(b_main['simple_gap_bp'], signed=True)} б.п. Вклад суммы равен "
-            f"{figure(b_main['exposure_bp'], signed=True)} б.п., состава - "
-            f"{figure(b_main['composition_bp'], signed=True)} б.п., текущих расходов - "
-            f"{figure(b_main['costs_bp'], signed=True)} б.п.",
-        ])
-        text[-1] = text[-1].removesuffix(".")
     text.extend([
         "",
         "Знак разности соответствует направлению совместный план минус выбранный контроль. "
@@ -297,20 +285,10 @@ def section(result):
         "с равным номиналом и разным составом. В этом срезе рост выше в "
         f"{b['positive']} случаях, ниже в {b['negative']}, равен в {b['zero']}",
     ])
-    if b["means"]["composition_bp"] is None:
-        text[-1] += ". Оценка вклада состава в этом срезе имеет статус UNKNOWN"
-    else:
-        text[-1] += (f". Средний вклад состава равен "
-                     f"{figure(b['means']['composition_bp'], signed=True)} простого б.п.")
-        text[-1] = text[-1].removesuffix(".")
     text.extend([
         "",
-        "Пример для равного номинала. Замена позиции в первой бумаге на равную позицию "
-        "во второй при росте первой на 2% и падении второй на 1% дает изменение простой "
-        "доходности −15 б.п. при вложенных 5% капитала и одинаковых расходах. Вклад суммы "
-        "равен нулю, весь эффект относится к составу",
-        "",
-        "UNKNOWN отмечает отсутствующую или подавленную оценку. Разовые пробы отражают "
+        "Изменение простой доходности и вклады суммы, состава и расходов имеют статус UNKNOWN "
+        "в открытой выдаче. Разовые пробы отражают "
         "одно закрытие из сохраненных состояний при комиссии 10 б.п. на сторону, "
         "заданном стрессе первого месяца и возможном последующем выходе. Годовой VaR остается UNKNOWN",
     ])
@@ -328,7 +306,24 @@ def _flat(item, **labels):
     return dict(**labels, **{k: v for k, v in item.items() if k != "means"}, **item["means"])
 
 
+def public_report(result):
+    """Единая проекция для открытых JSON, CSV и текста"""
+    if result["status"] != "OK":
+        return result
+
+    def restrict(item, fields):
+        return dict(item, means={key: item["means"].get(key) if key in CORE else None for key in fields})
+
+    books = {book: {pct: {scope: restrict(item, FIELDS) for scope, item in windows.items()}
+                    for pct, windows in modes.items()} for book, modes in result["books"].items()}
+    sensitivity = {book: restrict(item, CORE) for book, item in result["sensitivity"].items()}
+    subgroup = restrict(result["b_same_volume"], ("log_gap_bp", "composition_bp"))
+    subgroup["status"] = "OK" if subgroup["means"]["log_gap_bp"] is not None else "UNKNOWN"
+    return dict(result, books=books, sensitivity=sensitivity, b_same_volume=subgroup)
+
+
 def write(out, result):
+    result = public_report(result)
     (out / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
                                      encoding="utf-8")
     (out / "section.md").write_text(section(result), encoding="utf-8")

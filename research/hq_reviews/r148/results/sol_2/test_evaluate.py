@@ -1,10 +1,14 @@
+import csv
 from fractions import Fraction as Q
+import json
 from math import fsum, log
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from api import evaluate
 from release import Release
-from run import _measure_mode, _partition, _sensitivity
+from run import _measure_mode, _partition, _sensitivity, write
 
 
 def plan(values, cost):
@@ -94,3 +98,34 @@ class TestRelease(unittest.TestCase):
         self.assertIsNotNone(gate.mean(dense, 80))
         changed = [0 if i in (5, 6, 7) else x for i, x in enumerate(dense)]
         self.assertIsNone(gate.mean(changed, 77))
+
+
+    def test_release_masks_decomposition_in_every_format(self):
+        concealed = 918273645
+        hidden = ("simple_gap_bp", "exposure_bp", "composition_bp", "costs_bp")
+        means = {"log_gap_bp": 1.25, "downside_gap_bp": 0.125, **dict.fromkeys(hidden, concealed)}
+        item = dict(means=means, paired=270, stop=0, positive=6, negative=5, zero=259,
+                    material_volume_up=11, volume_growth_win=6, volume_win_pct=54.545,
+                    same_volume_changed_q=3, zero_control_positive_best=0)
+        books = {book: {pct: {"ALL": item, "READY": item} for pct in ("0", "50")}
+                 for book in ("H", "B", "M")}
+        sensitivity = {book: dict(means=means, paired=270, stop_either=0) for book in books}
+        subgroup = dict(means=dict(composition_bp=concealed, log_gap_bp=None),
+                        paired=3, positive=0, negative=3, zero=0)
+        result = dict(status="OK", books=books, sensitivity=sensitivity, b_same_volume=subgroup)
+        with TemporaryDirectory() as work:
+            output = Path(work)
+            write(output, result)
+            summary = json.loads((output / "summary.json").read_text())
+            for modes in summary["books"].values():
+                for windows in modes.values():
+                    for group in windows.values():
+                        self.assertEqual(group["means"]["log_gap_bp"], 1.25)
+                        self.assertEqual(group["means"]["downside_gap_bp"], 0.125)
+                        self.assertTrue(all(group["means"][key] is None for key in hidden))
+            self.assertIsNone(summary["b_same_volume"]["means"]["composition_bp"])
+            with (output / "comparison.csv").open(newline="") as stream:
+                for group in csv.DictReader(stream):
+                    self.assertTrue(all(group[key] == "UNKNOWN" for key in hidden))
+            for file in output.iterdir():
+                self.assertNotIn(str(concealed), file.read_text())
