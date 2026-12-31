@@ -51,6 +51,22 @@ def mixed_phases(t):
     return len(full["buys"]), flags
 
 
+def public_tables(packages, phases):
+    """Оставить счетчики срезов и число строк на достаточной поддержке"""
+    public_packages = [
+        {k: v for k, v in row.items() if k not in ("buy_only_rows", "mixed_buy_rows")}
+        | {"buy_rows_after_full": row["buy_only_rows"] + row["mixed_buy_rows"]}
+        for row in packages
+    ]
+    public_phases = [
+        row | {"buy_rows": row["buy_rows"] if (
+            row["phase"] in ("NOW", "PARTIAL") and (row["dates"] == 0 or row["dates"] >= 5)
+        ) else None}
+        for row in phases
+    ]
+    return public_packages, public_phases
+
+
 def window_counts(rows, transitions):
     by_kind = {w: Counter() for w in WINDOWS}
     by_phase = {w: {p: Counter() for p in PHASES} for w in WINDOWS}
@@ -86,6 +102,8 @@ def window_counts(rows, transitions):
         {"window": w, "phase": p, "dates": counts["dates"], "buy_rows": counts["buy_rows"]}
         for w in WINDOWS for p, counts in by_phase[w].items()
     ]
+    packages, phases = public_tables(packages, phases)
+    partial = next(r for r in phases if (r["window"], r["phase"]) == ("strict", "PARTIAL"))
     scope = {
         "signals": by_kind["strict"]["signals"] + by_kind["late"]["signals"],
         "strict_signals": by_kind["strict"]["signals"],
@@ -93,7 +111,7 @@ def window_counts(rows, transitions):
     }
     summary = {
         "status": status, "reason": reason, "scope": scope,
-        "strict_partial": {k: by_phase["strict"]["PARTIAL"][k] for k in ("dates", "buy_rows")},
+        "strict_partial": {k: partial[k] for k in ("dates", "buy_rows")},
         "order_submission": "STOP", "execution": "UNKNOWN",
     }
     return summary, packages, phases

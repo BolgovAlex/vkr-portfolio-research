@@ -106,8 +106,8 @@ class ReleaseTest(unittest.TestCase):
         calendar = [("2019-05-31", "2019-06-28")]
         summary, packages, phases = window_counts(iter((t,)), calendar)
         self.assertEqual(summary["scope"], dict(signals=1, strict_signals=1, strict_mixed=1, late_mixed=0))
-        self.assertEqual(summary["strict_partial"], dict(dates=1, buy_rows=2))
-        self.assertEqual(packages[0]["mixed_buy_rows"], 2)
+        self.assertEqual(summary["strict_partial"], dict(dates=1, buy_rows=None))
+        self.assertEqual(packages[0]["buy_rows_after_full"], 2)
         strict = {r["phase"]: r["dates"] for r in phases if r["window"] == "strict"}
         self.assertEqual(strict, dict(NOW=0, PARTIAL=1, FULL=0, FIRST_SHARE_OPENS=0, LAST_SHARE_BLOCKS=1))
 
