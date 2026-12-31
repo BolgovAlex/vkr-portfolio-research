@@ -215,6 +215,28 @@ def section(result):
         for scope, item in windows.items():
             amounts = " | ".join(figure(item["means"][metric], signed=True) for metric in UNITS)
             text.append(f"| {book} | {scope} | {item['paired']} | {item['stop']} | {amounts} |")
+    full = {book: windows["ALL"]["means"] for book, windows in result["books"].items()}
+    if all(full[book]["log_gap_bp"] is not None and full[book]["downside_gap_bp"] is not None
+           for book in BOOKS):
+        growth = ", ".join(figure(full[book]["log_gap_bp"], signed=True) for book in BOOKS)
+        loss = ", ".join(figure(full[book]["downside_gap_bp"], signed=True) for book in BOOKS)
+        text.extend([
+            "",
+            f"За полный календарь лог-разрыв у H, B и M составил {growth} логарифмического "
+            f"б.п. в месяц соответственно. Изменение средней потери составило {loss} "
+            "простого б.п. в том же порядке",
+        ])
+    h = full["H"]
+    if h["simple_gap_bp"] is not None:
+        text.extend([
+            "",
+            f"У H дополнительная сумма вложений дала {figure(h['exposure_bp'], signed=True)} "
+            f"простого б.п. Вклад перераспределения составил "
+            f"{figure(h['composition_bp'], signed=True)}, вклад расходов - "
+            f"{figure(h['costs_bp'], signed=True)}. Итоговый разрыв простой доходности "
+            f"составил {figure(h['simple_gap_bp'], signed=True)} простого б.п.",
+        ])
+        text[-1] = text[-1].removesuffix(".")
     text.extend([
         "",
         "Все разности идут в направлении потолок минус пропорциональное сокращение. Потеря "
@@ -239,6 +261,17 @@ def section(result):
         "Прирост номинала считается при превышении 10⁻¹⁰ входящего капитала. Знак роста "
         "берется до округления. Последний столбец взвешивает случаи увеличения роста "
         "самим добавленным номиналом",
+    ])
+    h_counts = result["books"]["H"]["ALL"]
+    if h_counts["winning_volume_pct"] is not None:
+        text.extend([
+            "",
+            f"У H рост выигрывал в {h_counts['volume_growth_win']} из "
+            f"{h_counts['volume_gains']} месяцев с дополнительными вложениями. "
+            f"На эти месяцы пришлось {figure(h_counts['winning_volume_pct'], 2)}% "
+            "всего дополнительного номинала H",
+        ])
+    text.extend([
         "",
         f"Вымышленный пример. Цели двух бумаг равны 9% и 5% капитала, требование после "
         f"выхода - 91,73425%. Потолок 7% сохраняет {figure(100 * float(static[0]))}% в акциях. "
