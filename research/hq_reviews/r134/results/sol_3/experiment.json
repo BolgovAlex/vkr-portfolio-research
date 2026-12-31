@@ -1,16 +1,17 @@
 {
   "run_id": "R134-sol_3-saved-plan-netting",
-  "status": "PRE_REGISTERED",
+  "status": "COMPLETE_CONDITIONAL",
   "question_id": "R134-sol_3",
   "reason_for_run": "Денежный эффект сокращения встречных планов при сохранении суммарной позиции",
   "stage": "development",
   "protocol_id": "research/hq_reviews/r134/results/sol_3/README.md",
-  "code_version_or_hash": null,
+  "code_version_or_hash": "9997930e57c56604e0e6ccc9e340ecc922eec633",
   "input_hashes": {
     "assignment_commit": "04689b93fe01160e8ccb3f9e99b1a50361aa6ea3",
     "accepted_R133": "10709994328bb6690e2d10bb97cfa8f7e9104963",
     "public_manifest": "research/hq_reviews/r134/sol_3.sha256",
-    "targets_manifest": "research/hq_reviews/r132/local.sha256"
+    "targets_manifest": "research/hq_reviews/r132/local.sha256",
+    "public_manifest_sha256": "67ce305fb8a40256a285e4371f1c39b75b39f10df2311711345925625ffd9d47"
   },
   "data_period": {
     "first_signal": "1996-12-31",
@@ -21,27 +22,94 @@
   "fit_label_cutoff": null,
   "configuration": {
     "capital_per_pair_usd": 100000,
-    "pairs_and_first_share": {"H/B": "1/2", "M/B": "9/10", "H/M": "1/2"},
+    "pairs_and_first_share": {
+      "H/B": "1/2",
+      "M/B": "9/10",
+      "H/M": "1/2"
+    },
     "fee_per_side": "0.0003",
     "reserve_cash_interest": 0,
     "publishing_minimum_months": 5,
     "numeric_library_threads": 1,
     "optimizer_calls": 0,
     "training_calls": 0,
-    "trading_runs": 0
+    "trading_runs": 0,
+    "versions": {
+      "python": "3.13.2",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    }
   },
   "seed": null,
-  "started_at": null,
-  "ended_at": null,
-  "outputs": [],
-  "metrics": {},
+  "started_at": "2026-12-31T13:26:43Z",
+  "ended_at": "2026-12-31T13:28:23Z",
+  "outputs": [
+    "output/periods.csv",
+    "output/section.md",
+    "output/summary.json",
+    "output/years.csv"
+  ],
+  "metrics": {
+    "signals": 300,
+    "strict_evaluated": 270,
+    "calibration_checks": 6,
+    "stopped_plans": 0,
+    "tests": 10,
+    "byte_identical_outputs": 4,
+    "best_strict_saved_usd": "229.87",
+    "elapsed_repeat_seconds": "0.54",
+    "max_rss_bytes": 53903360
+  },
   "errors": [],
   "review": {
     "reviewer": null,
-    "checks": [],
-    "evidence": [],
-    "unresolved": ["Фактические цены, синхронный расчет и зачеты UNKNOWN"]
+    "checks": [
+      "10 авторских тестов",
+      "6 сверок капитала и комиссий с R131",
+      "Годовые знаменатели и тождества оборота и комиссии",
+      "4 файла побайтного повтора"
+    ],
+    "evidence": [
+      "output/periods.csv",
+      "output/years.csv",
+      "output/summary.json"
+    ],
+    "unresolved": [
+      "Фактические цены, синхронный расчет и зачеты UNKNOWN"
+    ]
   },
   "student_decision": null,
-  "supersedes": null
+  "supersedes": null,
+  "attempts": [
+    {
+      "stage": "SYNTHETIC",
+      "status": "PASS",
+      "tests": 10,
+      "before_private_data": true
+    },
+    {
+      "stage": "APPLICATION",
+      "status": "PASS",
+      "started_at": "2026-12-31T13:26:43Z",
+      "ended_at": "2026-12-31T13:26:44Z",
+      "frozen_method": true
+    },
+    {
+      "stage": "REPRODUCIBILITY",
+      "status": "PASS",
+      "started_at": "2026-12-31T13:28:21Z",
+      "ended_at": "2026-12-31T13:28:23Z",
+      "frozen_method": true,
+      "reproduced_files": 4,
+      "numeric_files_equal_to_first_run": true
+    },
+    {
+      "stage": "PROFILE",
+      "status": "PASS",
+      "elapsed_seconds": "0.54",
+      "max_rss_bytes": 53903360,
+      "identical_outputs": true
+    }
+  ]
 }

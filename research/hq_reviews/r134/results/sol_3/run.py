@@ -32,10 +32,14 @@ def _value(value):
     return str(value).replace(".", ",") if value is not None else UNKNOWN
 
 
+def _usd(value):
+    return format(Decimal(value), ",.2f").replace(",", " ").replace(".", ",") if value is not None else UNKNOWN
+
+
 def _row(pair, title, result):
     fields = ("gross_usd", "net_usd", "saving_usd", "crossed_months", "combined_final_usd",
               "difference_from_best_usd", "annual_vs_best_bp")
-    values = [_value(result.get(k)) for k in fields]
+    values = [(_usd if k.endswith("_usd") else _value)(result.get(k)) for k in fields]
     return f"| {pair} | {title} | " + " | ".join(values) + " |"
 
 
@@ -64,9 +68,9 @@ def section(data):
     ]
     for pair in ("H/B", "M/B", "H/M"):
         r = data["pairs"][pair]
-        threshold.append(f"| {pair} | {_value(r['late'].get('saving_usd'))} | "
-                         f"{_value(r['strict'].get('saving_to_tie_best_usd'))} | "
-                         f"{_value(r['flat'].get('saving_to_tie_best_usd'))} |")
+        threshold.append(f"| {pair} | {_usd(r['late'].get('saving_usd'))} | "
+                         f"{_usd(r['strict'].get('saving_to_tie_best_usd'))} | "
+                         f"{_usd(r['flat'].get('saving_to_tie_best_usd'))} |")
     evaluated = data["scope"]["evaluated"]
     leading = []
     for horizon in ("strict", "flat"):
@@ -101,7 +105,8 @@ def section(data):
         "капиталы самостоятельных счетов с одинаковым начальным капиталом, а $S$ - накопленная "
         r"экономия. При $V_1>0$, $V_2\geq0$ и $S\geq0$ отношение $W/V_1\geq\alpha$. "
         "Следовательно, относительная потеря перед первой стратегией не превосходит "
-        r"$1-\alpha$, а нижняя граница годового отношения равна $\alpha^{12/n}$. Для лучшей "
+        r"$1-\alpha$, а нижняя граница годового отношения равна $\alpha^{12/n}$. Граница "
+        r"достигается при $V_2=0$ и $S=0$. Для лучшей "
         "из двух частей общий счет строго выигрывает тогда, когда $S$ больше разрыва "
         "$|V_1-V_2|$, умноженного на начальную долю более слабой части. Например, при 200 000 и "
         "100 000 USD и равных долях экономия 100 USD дает лишь 150 100 USD при лучшей части "
@@ -112,7 +117,8 @@ def section(data):
         f"В основной оценке {evaluated} закрытий до 28.06.2019. Знаменатель включает денежные "
         "месяцы и нулевые совпадения. На следующих 30 закрытиях состояние зависит от FLAT. "
         "В таблице оборот - сумма модулей сделок в USD по месячным входящим капиталам, "
-        "процент на сэкономленные деньги равен нулю",
+        "процент на сэкономленные деньги равен нулю. Последний раздельный капитал берется из "
+        "принятого закрытия R131 на 31.12.2021",
         "",
         *table,
         "",
@@ -135,8 +141,8 @@ def section(data):
         "Право на выплату на промежуточную дату и запрет взаимного зачета требуют отдельного "
         "учета, а совпадение выпуска и суммы их не устраняет",
         "",
-        "Для следующего опыта сравнивать экономию как отдельный контроль исполнения при "
-        "заранее подтвержденных ценах, датах расчета и доступной кассе. Экономический эффект "
+        "В следующем опыте сокращение встречных планов подходит как простой контроль издержек "
+        "при подтвержденных ценах, датах расчета и доступной кассе. Экономический эффект "
         "замены прогноза проверяется на его собственном счете. Рыночное исполнение, права "
         "взаимного зачета и реальное зачисление выручки UNKNOWN, подача STOP",
         "",
