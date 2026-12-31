@@ -1,6 +1,7 @@
 """Вклад месячных решений в разность ES по собственным худшим окнам"""
 
 import json
+from itertools import combinations
 from math import fsum, prod
 from pathlib import Path
 import sys
@@ -9,9 +10,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from r142 import feed
 from r142.results.astra.api import bridge
-from r142.results.sol_1.api import components
+from r142.results.sol_1.api import components, decompose
+from r142.results.sol_1.publication import support, MIN_SUPPORT
 from r142.results.sol_2.api import dependence
-from r142.results.sol_3.api import charges
+from r142.results.sol_3.api import charges, _refund
 from r142.results.sol_4.api import selection
 
 
@@ -32,7 +34,25 @@ def check_refund(case, side, bound):
     same(bound, fsum(gains))
 
 
-def summary(case, known):
+def protect(columns):
+    for row in columns:
+        feed.require(support(row) >= MIN_SUPPORT, "Недостаточно вкладов")
+    for a, b in combinations(columns, 2):
+        for sign in (-1, 1):
+            n = support([x + sign * y for x, y in zip(a, b, strict=True)])
+            feed.require(n == 0 or n >= MIN_SUPPORT, "Выделяется малая сумма")
+
+
+def sources(case):
+    parts, _, _ = decompose(case)
+    refund = _refund(case)
+    months = [parts["equal", "exposure"], parts["equal", "selection"], parts["fees"]]
+    months += [[fsum(v) for v in zip(*months, strict=True)], refund.months]
+    gap = [(x - y) * w for x, y, w in zip(case["x"], case["y"], case["w"], strict=True)]
+    return months, [gap, refund.windows]
+
+
+def summary(case, known, published=None):
     link = bridge(case)
     shares = components(case)
     history = dependence(case)
@@ -56,9 +76,12 @@ def summary(case, known):
         "Пересечение",
     )
     active = sum(w > 0 for w in case["w"])
-    feed.require(
-        active >= 5 and sum(k > 0 for k in case["k"]) >= 5, "Недостаточная опора"
-    )
+    # Считаем вклады, а не количество положительных весов
+    for i, series in enumerate(sources(case)):
+        if published is not None:
+            published[i].extend(series)
+            series = published[i]
+        protect(series)
     return dict(
         gap_pp=round(100 * gap, 6),
         parts_pp={
@@ -84,10 +107,11 @@ def joint(root):
         (HERE.parents[1] / "r141/acceptance/output/joint.json").read_text()
     )
     feed.require(p["scope"] == previous["scope"], "Разный горизонт")
+    published = ([], [])
     return dict(
         scope=p["scope"],
         pairs={
-            key: summary(case, previous["pairs"][key])
+            key: summary(case, previous["pairs"][key], published)
             for key, case in p["cases"].items()
         },
         causal_effect="UNKNOWN",
