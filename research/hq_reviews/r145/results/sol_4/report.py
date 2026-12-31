@@ -14,24 +14,34 @@ def section(result):
     rates = result["rates"]
     zero = ", ".join(f"{r['book']} {r['zero']} из {r['months'] - r['stop10']}" for r in limits)
     end = [r for r in rates if (r["fee_bp"], r["slip_bp"]) == (10, 100)]
-    stop = ", ".join(f"{r['book']} {r['new_stop']}" for r in end)
+    stops = ", ".join(f"{r['book']} {r['new_stop']}" for r in end)
+    stop_text = (
+        "Пересчет сохраняет допуск всех исходно допустимых пакетов"
+        if all(r["new_stop"] == 0 for r in end)
+        else f"Число новых STOP по счетам {stops}"
+    )
     reduced = ", ".join(f"{r['book']} {r['reduced']} из {r['paired']}" for r in end)
+    cut_sizes = ", ".join(f"{r['book']} {number(r['mean_cut_pp'], 6)}" for r in end if r["mean_cut_pp"] is not None)
+    cut_text = f". Среднее сокращение вложений в п.п. по счетам {cut_sizes}" if cut_sizes else ""
     dates = rates[0]["investment_months"]
     headroom = "\n".join(
         f"| {r['book']} | {r['stop10']} | {r['no_turnover']} | {r['zero']} | {r['positive']} "
         f"| {r['cash_binds']} / {r['name_binds']} / {r['stock_binds']} | {r['pass_1bp']} | {r['pass_100bp']} |"
         for r in limits
     )
+    def cut_cell(row):
+        return "база" if (row["fee_bp"], row["slip_bp"]) == (3, 0) else number(row["mean_cut_pp"])
+
     table = "\n".join(
         f"| {r['book']} | {r['fee_bp']} | {r['slip_bp']} | {number(r['price_percent'], 2)} "
         f"| {r['fixed_pass']} из {r['fixed_tested']} | {r['fixed_cash_fail']} / {r['fixed_name_fail']} / {r['fixed_stock_fail']} "
         f"| {r['full']} / {r['cut']} / {r['stop']} | {r['new_stop']} | {r['reduced']} из {r['paired']} "
-        f"| {number(r['mean_cut_pp'])} ({r['cut_support']}) |"
+        f"| {cut_cell(r)} ({r['cut_support']}) |"
         for r in rates
     )
     return f"""{title}
 
-При комиссии 10 б.п. фиксированный защищенный пакет имеет нулевой запас к положительному смещению на следующих допустимых срезах по счетам {zero}. При смещении 100 б.п. (1% цены) пересчет переводит в STOP дополнительные срезы по счетам {stop}. Среди попарно допустимых срезов дополнительное сокращение вложений наблюдается по счетам {reduced}
+При комиссии 10 б.п. фиксированный защищенный пакет имеет нулевой запас к положительному смещению на следующих допустимых срезах по счетам {zero}. При смещении 100 б.п. (1% цены) сокращение вложений наблюдается по счетам {reduced}{cut_text}. {stop_text}
 
 Прошлый вход каждого из H, B и M задан отдельно. Для каждого счета проверены {limits[0]['months']} месячных переходов. Сначала исходный защищенный пакет с комиссией 3 б.п. проверяется при новых расходах с прежними стоимостями позиций. Затем рассчитывается наибольшая допустимая доля предложения при новых расходах
 
