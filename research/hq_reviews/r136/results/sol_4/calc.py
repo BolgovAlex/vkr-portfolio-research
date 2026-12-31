@@ -11,7 +11,7 @@ CHECK_SHIFT = 10 / 10_000
 
 
 def direct_check(s, order, joint):
-    """Независимый денежный счет по фактической цене каждой стороны"""
+    """Независимый денежный счет по ценам после условного сдвига"""
     incoming_cash = fsum((1.0, -s["e"], *(-c for c in s["c"])))
     buy = order.buys * (1 + CHECK_SHIFT)
     sale = order.sales * (1 - CHECK_SHIFT)
