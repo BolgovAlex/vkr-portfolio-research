@@ -1,0 +1,275 @@
+{
+  "base_sha": "0ae60260b9727747c706cb16691db4ab6fca12e6",
+  "role_manifest_sha256": "9218fcd1e49f237a2bec690ef7d84cee8d45aa15fdfaa0562ce96b6bda6f15ba",
+  "local_manifest_sha256": "4d6b535ae037392bdff0e5410658f9ad848e393e1d3cda696d0177f6a8f2239f",
+  "totals": {
+    "UNION": {
+      "months": 361,
+      "rows": 180901,
+      "s02_windows": 64566,
+      "s02_known": 53207,
+      "s02_lost_at_21": 34373,
+      "baseline_rows": 179891,
+      "prior_known": 146267,
+      "prior_gaps": 33624,
+      "s02_common": 52378,
+      "unique_gain": 0,
+      "remaining_gaps": 33624,
+      "gain_lost_at_21": 0,
+      "edge_same_value": 53207,
+      "edge_different_value": 0,
+      "edge_different_source": 0,
+      "edge_no_comparable_edge": 0
+    },
+    "HISTORY": {
+      "months": 359,
+      "rows": 179891,
+      "s02_windows": 63731,
+      "s02_known": 52378,
+      "s02_lost_at_21": 33960,
+      "baseline_rows": 179891,
+      "prior_known": 146267,
+      "prior_gaps": 33624,
+      "s02_common": 52378,
+      "unique_gain": 0,
+      "remaining_gaps": 33624,
+      "gain_lost_at_21": 0,
+      "edge_same_value": 52378,
+      "edge_different_value": 0,
+      "edge_different_source": 0,
+      "edge_no_comparable_edge": 0
+    },
+    "AFTER_SIGNAL": {
+      "months": 300,
+      "rows": 150401,
+      "s02_windows": 64566,
+      "s02_known": 53207,
+      "s02_lost_at_21": 34373,
+      "baseline_rows": 149391,
+      "prior_known": 131615,
+      "prior_gaps": 17776,
+      "s02_common": 52378,
+      "unique_gain": 0,
+      "remaining_gaps": 17776,
+      "gain_lost_at_21": 0,
+      "edge_same_value": 53207,
+      "edge_different_value": 0,
+      "edge_different_source": 0,
+      "edge_no_comparable_edge": 0
+    }
+  },
+  "comparisons": [
+    {
+      "group": "ALL",
+      "prior_version": "snapshot",
+      "common": 52378,
+      "exact_equal": 48830,
+      "same_sign": 52249,
+      "opposite_sign": 129,
+      "one_zero": 0,
+      "mean_absolute_difference_bp": 4.404239
+    },
+    {
+      "group": "ALL",
+      "prior_version": "s03",
+      "common": 18414,
+      "exact_equal": 18265,
+      "same_sign": 18361,
+      "opposite_sign": 53,
+      "one_zero": 0,
+      "mean_absolute_difference_bp": 4.947782
+    },
+    {
+      "group": "ALL",
+      "prior_version": "yahoo_long",
+      "common": 0,
+      "exact_equal": 0,
+      "same_sign": 0,
+      "opposite_sign": 0,
+      "one_zero": 0,
+      "mean_absolute_difference_bp": "UNKNOWN"
+    },
+    {
+      "group": "ALL",
+      "prior_version": "fnspid",
+      "common": 0,
+      "exact_equal": 0,
+      "same_sign": 0,
+      "opposite_sign": 0,
+      "one_zero": 0,
+      "mean_absolute_difference_bp": "UNKNOWN"
+    },
+    {
+      "group": "ALL",
+      "prior_version": "kibot",
+      "common": 0,
+      "exact_equal": 0,
+      "same_sign": 0,
+      "opposite_sign": 0,
+      "one_zero": 0,
+      "mean_absolute_difference_bp": "UNKNOWN"
+    },
+    {
+      "group": "ALL",
+      "prior_version": "yahoo",
+      "common": 0,
+      "exact_equal": 0,
+      "same_sign": 0,
+      "opposite_sign": 0,
+      "one_zero": 0,
+      "mean_absolute_difference_bp": "UNKNOWN"
+    }
+  ],
+  "remaining_by_blocker": [
+    {
+      "reason": "CUSIP_DISAPPEARED",
+      "keys": 12,
+      "months_affected": 10,
+      "distinct_labels": 12,
+      "labels_affected_multiple_months": 0,
+      "max_months_one_label": 1
+    },
+    {
+      "reason": "END_NO_CLOSE",
+      "keys": 9,
+      "months_affected": 8,
+      "distinct_labels": 9,
+      "labels_affected_multiple_months": 0,
+      "max_months_one_label": 1
+    },
+    {
+      "reason": "END_OUTSIDE",
+      "keys": 730,
+      "months_affected": 284,
+      "distinct_labels": 718,
+      "labels_affected_multiple_months": 12,
+      "max_months_one_label": 2
+    },
+    {
+      "reason": "EVENT_CROSSING",
+      "keys": 14,
+      "months_affected": 14,
+      "distinct_labels": 13,
+      "labels_affected_multiple_months": 1,
+      "max_months_one_label": 2
+    },
+    {
+      "reason": "NO_CUSIP_BOTH",
+      "keys": 32882,
+      "months_affected": 274,
+      "distinct_labels": 752,
+      "labels_affected_multiple_months": 742,
+      "max_months_one_label": 205
+    },
+    {
+      "reason": "START_NO_CLOSE",
+      "keys": 9,
+      "months_affected": 8,
+      "distinct_labels": 9,
+      "labels_affected_multiple_months": 0,
+      "max_months_one_label": 1
+    }
+  ],
+  "controls": [
+    {
+      "case": "ALREADY_COVERED",
+      "start": "2001-07-31",
+      "end": "2001-08-31",
+      "sessions_after_start": 23,
+      "ticker": "AAPL",
+      "s02_status": "OK",
+      "snapshot": "OK",
+      "s03": "NOT_21_SESSIONS",
+      "yahoo_long": "OUT_OF_SCOPE",
+      "fnspid": "OUT_OF_SCOPE",
+      "kibot": "NO_END_PERMNO",
+      "yahoo": "NO_END_PERMNO"
+    },
+    {
+      "case": "FIRST_RESIDUAL",
+      "start": "1991-12-31",
+      "end": "1992-01-31",
+      "sessions_after_start": 22,
+      "ticker": "IBM",
+      "s02_status": "NO_CUSIP_BOTH",
+      "snapshot": "PRICE_LEFT_EXCLUDED_RIGHT_EXCLUDED",
+      "s03": "NOT_21_SESSIONS",
+      "yahoo_long": "NO_FILE",
+      "fnspid": "NO_FILE",
+      "kibot": "NO_SOURCE_WINDOW",
+      "yahoo": "NO_SOURCE_WINDOW"
+    }
+  ],
+  "transition_counts": {
+    "END_OUTSIDE": 734,
+    "CUSIP_DISAPPEARED": 653,
+    "CUSIP_CHANGED": 8,
+    "PROVIDER_TICKER_CHANGED": 0,
+    "SOURCE_CHANGED": 0,
+    "EVENT_CROSSING": 14,
+    "SHARED_PROVIDER_TICKER": 0
+  },
+  "sole_window_blockers_on_old_gaps": {
+    "EVENT_CROSSING": 0,
+    "SOURCE_CHANGED": 0,
+    "OUTSIDE_CONDITIONAL_TIME": 0,
+    "UNKNOWN_CONDITIONAL_TIME": 0
+  },
+  "after_history": [
+    {
+      "start": "2021-10-29",
+      "end": "2021-11-30",
+      "era": "FROM_2010",
+      "sessions_after_start": 21,
+      "history": false,
+      "after_signal": true,
+      "rows": 505,
+      "s02_windows": 417,
+      "s02_known": 416,
+      "s02_lost_at_21": 0,
+      "baseline_rows": 0,
+      "prior_known": "UNKNOWN",
+      "prior_gaps": "UNKNOWN",
+      "s02_common": "UNKNOWN",
+      "unique_gain": "UNKNOWN",
+      "remaining_gaps": "UNKNOWN",
+      "gain_lost_at_21": "UNKNOWN",
+      "edge_same_value": 416,
+      "edge_different_value": 0,
+      "edge_different_source": 0,
+      "edge_no_comparable_edge": 0
+    },
+    {
+      "start": "2021-11-30",
+      "end": "2021-12-31",
+      "era": "FROM_2010",
+      "sessions_after_start": 22,
+      "history": false,
+      "after_signal": true,
+      "rows": 505,
+      "s02_windows": 418,
+      "s02_known": 413,
+      "s02_lost_at_21": 413,
+      "baseline_rows": 0,
+      "prior_known": "UNKNOWN",
+      "prior_gaps": "UNKNOWN",
+      "s02_common": "UNKNOWN",
+      "unique_gain": "UNKNOWN",
+      "remaining_gaps": "UNKNOWN",
+      "gain_lost_at_21": "UNKNOWN",
+      "edge_same_value": 413,
+      "edge_different_value": 0,
+      "edge_different_source": 0,
+      "edge_no_comparable_edge": 0
+    }
+  ],
+  "physical_prefix": {
+    "start": "2000-01-31",
+    "end": "2000-02-29",
+    "status": "PASS"
+  },
+  "historical_basis": "UNKNOWN",
+  "strict_availability": "UNKNOWN",
+  "wide_market": "STOP",
+  "market_run": "STOP"
+}
