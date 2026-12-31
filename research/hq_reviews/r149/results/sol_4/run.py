@@ -162,10 +162,11 @@ def analyze(rows, api, feed):
 
 def section(summary):
     books = summary["books"]
-    aggregate = {
-        arm: sum(b["active"]["arms"][arm]["counts"]["x_zero"] for b in books.values())
+    active_counts = {
+        arm: sum((Counter(b["active"]["arms"][arm]["counts"]) for b in books.values()), Counter())
         for arm in ("J", "K")
     }
+    active_pairs = sum((Counter(b["active"]["paired"]) for b in books.values()), Counter())
     false_pass = sum(
         b["active"]["arms"][arm]["counts"]["proportional_looser"]
         for b in books.values() for arm in ("J", "K")
@@ -180,10 +181,12 @@ def section(summary):
     lines = [
         "# Устойчивость к частичному исполнению продаж",
         "",
-        f"На активных сигналах любое положительное недоисполнение могло нарушить "
-        f"хотя бы одно ограничение у {aggregate['J']} планов J и {aggregate['K']} планов K. "
-        f"Проверка с одинаковым недоисполнением всех продаж завысила допуск у "
-        f"{false_pass} планов J и K в сумме",
+        f"Порог независимого недоисполнения 1% или выше получен "
+        f"в {active_counts['J']['ge_1pct']} из {active_counts['J']['admissible']} планов J и "
+        f"в {active_counts['K']['ge_1pct']} из {active_counts['K']['admissible']} планов K. "
+        f"Нулевой запас к недоисполнению получен у {active_counts['J']['x_zero']} планов J и "
+        f"{active_counts['K']['x_zero']} планов K. Проверка с одинаковым недоисполнением "
+        f"всех продаж дала строго больший допуск у {false_pass} планов J и K в сумме",
         "",
         "J выбирает позиции совместно с кассой. K сохраняет продажи полного плана "
         "и пропорционально сокращает покупки под доступные деньги. Оба плана взяты "
@@ -230,12 +233,17 @@ def section(summary):
 
     lines += [
         "",
+        f"В {active_pairs['k_higher']} из {active_pairs['comparable']} сопоставимых активных "
+        f"случаев K выдержал больший пропуск продаж. J имел больший допуск в "
+        f"{active_pairs['j_higher']} случаях. Граница зависит от запаса при полном исполнении "
+        "и от того, как быстро он расходуется при недоисполнении каждой продажи",
+        "",
         "| План | Связал D₁ | Связал D₂ | Связал лимит бумаги | Связал лимит акций |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
     for arm in ("J", "K"):
         bound = sum(
-            (b["active"]["arms"][arm]["binding"]["x_below_one"] for b in books.values()),
+            (Counter(b["active"]["arms"][arm]["binding"]["x_below_one"]) for b in books.values()),
             Counter(),
         )
         lines.append(f"| {arm} | {bound['D1']} | {bound['D2']} | {bound['NAME_LIMIT']} | {bound['STOCK_LIMIT']} |")
@@ -257,7 +265,9 @@ def section(summary):
         "комиссией и может вернуть к сроку лишь стрессовую долю номинала. "
         "Она же увеличивает позицию и уменьшает капитал после комиссии. "
         "Для обоих сроков и общего лимита акций "
-        "худший случай оставляет неисполненной долю x всех продаж",
+        "худший случай оставляет неисполненной долю x всех продаж. При каждом "
+        "сроке остаток по бумаге дает не больше kⱼ на единицу номинала, а "
+        "исполненная продажа приносит 1 − v, что больше kⱼ",
         "",
         "При потере бумаги i запас на сроке j уменьшается относительно полного "
         "исполнения на x[(1 − v − kⱼ)L + kⱼsᵢ]. Здесь k₁ = 0,75 до продажи "
