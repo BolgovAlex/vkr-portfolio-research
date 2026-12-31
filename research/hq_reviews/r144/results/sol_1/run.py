@@ -68,6 +68,7 @@ def summarize_switches(samples, ready, series, routes, visible):
                 correct=correctly, ties=ties, incorrect=len(taken) - correctly - ties,
                 correct_pct=f"{100 * correctly / len(taken):.3f}" if len(taken) >= MIN_SUPPORT else "WITHHELD",
                 nonzero_months=support(tuple(contributions[i] for i in taken)),
+                contribution_sign="positive" if amount > 0 else "negative" if amount < 0 else "zero",
                 contribution_bp=f"{10000 * amount:.6f}" if key in visible else "WITHHELD",
             ))
     return rows
@@ -177,11 +178,12 @@ def section(scope, comparisons, switch_rows, oracle_rows, joint, oracle):
                   row["nonzero_months"], description[row["criterion"]])
         confidence.append("| " + " | ".join(map(str, fields)) + " |")
     switching = []
+    signs = dict(positive="+", negative="−", zero="0")
     for r in switch_rows:
         fields = ("Все" if r["window"] == "calendar" else "С допуском", r["months"],
                   "оба" if r["direction"] == "all" else f"к {r['direction']}",
                   r["changes"], r["correct"], r["ties"], r["incorrect"], ru(r["correct_pct"]),
-                  ru(r["contribution_bp"]))
+                  signs[r["contribution_sign"]], ru(r["contribution_bp"]))
         switching.append("| " + " | ".join(map(str, fields)) + " |")
     ceilings = [
         f"| {CONTROLS_TEXT[r['control']]} | {ru(r['upper_bp'])} | "
@@ -192,7 +194,11 @@ def section(scope, comparisons, switch_rows, oracle_rows, joint, oracle):
     if main["criterion"] == "IDENTITY":
         head = "Смесь и прогноз H приводят к одному действию на всем календаре"
     elif main["mean_bp"] == "WITHHELD":
-        head = "Для разности между смесью и выбором по H численные оценки ограничены"
+        head = (
+            f"Смесь изменила выбор по H в {scope['switches']} из {scope['months']} месяцев. "
+            f"Итог по S01 - {description[main['criterion']]}. "
+            f"Численные среднее и границы ограничены из-за малой поддержки"
+        )
     else:
         head = (
             f"Выбор по смеси относительно выбора по H дает в среднем {ru(main['mean_bp'])} "
@@ -206,19 +212,41 @@ def section(scope, comparisons, switch_rows, oracle_rows, joint, oracle):
     threshold = ru(f"{10000 * feed.DELTA:.3f}")
     best, ceiling, regret = (oracle[k] for k in ("best_constant", "upper_bp", "regret_bp"))
     frontier = f"Лучшая постоянная структура по этому календарю - {best}"
-    if "WITHHELD" not in (ceiling, regret):
-        frontier += (
-            f". При знании исхода верхняя прибавка к ней равна {ru(ceiling)} б.п. за месяц, "
-            f"а разрыв между таким выбором и смесью - {ru(regret)} б.п"
+    if ceiling != "WITHHELD":
+        frontier += f". При знании исхода верхняя прибавка к ней равна {ru(ceiling)} б.п. за месяц"
+    else:
+        frontier += ". Верхняя прибавка при знании исхода достигает порога" if oracle["threshold_reachable"] else (
+            ". Верхняя прибавка при знании исхода ниже порога"
         )
+    if regret != "WITHHELD":
+        frontier += f". Разрыв между таким выбором и смесью равен {ru(regret)} б.п. за месяц"
+    if "WITHHELD" not in (ceiling, regret):
         if Decimal(ceiling) > 0:
             share = 100 * Decimal(regret) / Decimal(ceiling)
             frontier += f". Это {ru(f'{share:.2f}')}% верхней прибавки"
+    elif ceiling == "WITHHELD" and regret != "WITHHELD":
+        frontier += (
+            ". Разность между верхней прибавкой и разрывом раскрыла бы эффект смеси к лучшей "
+            "постоянной структуре. Поэтому верхняя прибавка и доля упущенного выигрыша ограничены"
+        )
+    same_h = ""
+    if scope["H_B"] == 0:
+        same_h = "На этих данных by_H всегда выбирает H. Оба контроля дают одинаковый результат"
+    sensitivity = ""
+    if all(indexes[c, b]["criterion"] == indexes[c, 6]["criterion"] for c in CONTROLS for b in (3, 12)):
+        sensitivity = "На блоках три и двенадцать месяцев итоговые категории всех сравнений сохраняются"
+    m = indexes["M", 6]
+    m_story = ""
+    if m["mean_bp"] != "WITHHELD":
+        m_story = (f"Оценка относительно M составляет {ru(m['mean_bp'])} б.п. за месяц, "
+                   f"95% интервал {interval(m)} б.п").rstrip(".")
     return f"""# Экономический эффект выбора структуры Келли
 
 {head}
 
 {central}. {markowitz}
+
+{m_story}
 
 На каждом из {scope['months']} месячных переходов до июня 2019 года три готовые структуры оцениваются из одного входящего состояния M. Общий календарь включает {scope['months'] - scope['ready']} денежных месяцев. Комиссия на сторону составляет 3 б.п. Имена by_H и by_B обозначают выбор между H и B по соответствующему прогнозу. Постоянные H и B выбирают свою структуру на всех датах. M сохраняет собственное исходное решение
 
@@ -230,14 +258,16 @@ def section(scope, comparisons, switch_rows, oracle_rows, joint, oracle):
 |---|---:|---|---|---|---:|---|
 {chr(10).join(confidence)}
 
-Сравнение с by_H меняет источник прогноза при неизменном выборе из двух готовых предложений. Сравнения с постоянными H и B показывают эффект смены действия, а сравнение с M - эффект относительно другой структуры портфеля
+Сравнение с by_H меняет источник прогноза при неизменном выборе из двух готовых предложений. Сравнения с постоянными H и B показывают эффект смены действия, а сравнение с M - эффект относительно другой структуры портфеля. {same_h}
+
+{sensitivity}
 
 ## Переключения относительно by_H
 
 Смесь выбрала B в {scope['mix_B']} месяцах, прогноз H - в {scope['H_B']}. Правильным считается изменение действия, после которого наблюдаемый лог-рост оказался выше. Равный исход входит в знаменатель доли правильных отдельно. Переключение к B вносит разрыв B − H, переключение к H - разрыв H − B. Для общего вклада знаменатель равен {scope['months']}, для активной группы - {scope['ready']}
 
-| Окно | Месяцев | Переход | Изменений | Правильных | Равных | Ошибок | Правильных, % | Вклад, б.п. |
-|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Окно | Месяцев | Переход | Изменений | Правильных | Равных | Ошибок | Правильных, % | Знак | Вклад, б.п. |
+|---|---:|---|---:|---:|---:|---:|---:|---|---:|
 {chr(10).join(switching)}
 
 В условном примере с двумя месяцами смесь меняет H на B при разрыве B − H +10 б.п. и B на H при разрыве +20 б.п. Вклады в общий среднемесячный результат равны +5 и −10 б.п. Знак вклада зависит от исхода, а название перехода - от решения
