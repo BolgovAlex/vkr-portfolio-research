@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R136](r136/HQ_REVIEW_R136.md) | Выбор доли оборота при расхождении прогнозов | [План](r136/PLAN.md), [данные и команды](r136/CONTRACT.md) |
 | [R135](r135/HQ_REVIEW_R135.md) | Выбор покупки при том же обороте и ранги внутри J16 | [Результат](r135/acceptance/CHAPTER.md), [проверка](r135/acceptance/REVIEW.md), [данные](r135/acceptance/output/joint.json) |
 | [R134](r134/HQ_REVIEW_R134.md) | Выбор бумаг, доля акций и неизбежный оборот | [Результат](r134/acceptance/CHAPTER.md), [проверка](r134/acceptance/REVIEW.md), [данные](r134/acceptance/output/joint.json) |
 | [R133](r133/HQ_REVIEW_R133.md) | Выпуск истории США 1997-2021, серия закрыта | [Команды](r133/acceptance/README.md), [отчет](r133/acceptance/output/report.html), [глава](r133/acceptance/CHAPTER.md), [приемка](r133/acceptance/REVIEW.md) |
