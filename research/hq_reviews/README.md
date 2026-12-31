@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R150](r150/HQ_REVIEW_R150.md) | Целые заявки и недоисполнение продаж | [План](r150/PLAN.md), [данные и команды](r150/CONTRACT.md) |
 | [R149](r149/HQ_REVIEW_R149.md) | Сокращение только покупок | [Результат](r149/acceptance/CHAPTER.md), [проверка](r149/acceptance/REVIEW.md), [повтор](r149/acceptance/README.md) |
 | [R148](r148/HQ_REVIEW_R148.md) | Выбор позиций до зачисления выручки | [Результат](r148/acceptance/CHAPTER.md), [проверка](r148/acceptance/REVIEW.md), [повтор](r148/acceptance/README.md) |
 | [R147](r147/HQ_REVIEW_R147.md) | Способы сокращения позиций | [Результат](r147/acceptance/CHAPTER.md), [проверка](r147/acceptance/REVIEW.md), [повтор](r147/acceptance/README.md) |
