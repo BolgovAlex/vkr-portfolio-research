@@ -77,6 +77,8 @@ def section(result):
     refusal, other, next_eligible = (
         groups["STRICT", main, "lost_value", k] for k in ("COMMON_REFUSAL", "OTHER", "NEXT_READY_SIGN")
     )
+    admitted_growth = groups["STRICT", main, "growth", "NEXT_READY_SIGN"]
+    refusal_mass = groups["STRICT", main, "lost_mass", "COMMON_REFUSAL"]
     verdict = result["decision"]
     mechanism = {
         "SUPPORTED": "Критерий сокращения переноса выполнен",
@@ -113,17 +115,17 @@ def section(result):
 
 {chr(10).join(table)}
 
-У logit и low_vol разные конечные доли на {move["distinct"]} из {move["forecast_months"]} строгих сигналов сравнения. На {move["both_unchanged"]} из этих сигналов обе пробы сохранили исходные цели. Среди изменений простого множителя {strict_simple["positive_months"]} положительных, {strict_simple["negative_months"]} отрицательных и {strict_simple["zero_months"]} нулевых на {strict_simple["pairs"]} пригодных месяцах. Средняя величина отрицательной части с учетом нулей {fmt(strict_simple["mean_negative_part_bps"])} б.п. Худшее ухудшение {fmt(strict_simple["worst_drop_bps"])} б.п.
+У logit и low_vol разные конечные доли на {move["distinct"]} из {move["forecast_months"]} строгих сигналов сравнения. Переводов размером до 1e-10 включительно у logit было {move["left_small"]}, у low_vol {move["right_small"]}. Среди изменений простого множителя {strict_simple["positive_months"]} положительных, {strict_simple["negative_months"]} отрицательных и {strict_simple["zero_months"]} нулевых на {strict_simple["pairs"]} пригодных месяцах. Средняя величина отрицательной части с учетом нулей {fmt(strict_simple["mean_negative_part_bps"])} б.п. Худшее ухудшение {fmt(strict_simple["worst_drop_bps"])} б.п.
 
 Сумма разовых изменений непереносимой массы на капиталах H равна {fmt(strict_mass["sum_usd"], 2)} USD, стоимости в закрытии {fmt(strict_value["sum_usd"], 2)} USD. Сумма входящих капиталов для стоимости {fmt(strict_value["nav_h_sum_usd"], 2)} USD. Сумма изменения конечных денежных оценок месяца равна {fmt(strict_simple["sum_usd"], 2)} USD, наибольшая невязка независимой сверки кассы и оценок акций {usd_check} USD. Эти суммы относятся к сохраненным счетам. Условная экономия следующей комиссии {fmt(savings, 2)} USD остается отдельной строкой
 
-Общие отказы следующего состава дают {refusal["pairs"]} пар по стоимости и знак «{code_sign(refusal["effect_sign"])}», прочие даты дают {other["pairs"]} пар и знак «{code_sign(other["effect_sign"])}». {coverage_note}. При условии допуска следующего состава знак разности стоимости «{code_sign(next_eligible["effect_sign"])}» на {next_eligible["pairs"]} парах. На общем отказе все доли считаются непереносимыми
+По стоимости число пар на общих отказах следующего состава - {refusal["pairs"]}, знак «{code_sign(refusal["effect_sign"])}». На прочих датах {other["pairs"]} пар, знак «{code_sign(other["effect_sign"])}». {coverage_note}. При общем отказе все доли считаются непереносимыми, средняя разность массы {fmt(refusal_mass["mean_bps"])} б.п. При следующем допущенном составе знак разности стоимости «{code_sign(next_eligible["effect_sign"])}» на {next_eligible["pairs"]} парах. Знак чистого лог-роста «{code_sign(admitted_growth["effect_sign"])}» на {admitted_growth["pairs"]} парах
 
 ## Календарь и парные интервалы
 
 {chr(10).join(cov)}
 
-Последняя дата цензурирована по переносу, а ее месячный исход участвует в росте при полном ответе. Поздние месяцы используют в том числе условный входящий капитал H. Нулевое действие участвует при известном результате соответствующей метрики. Общий неизвестный исход положительной позиции оставляет лог-рост неизвестным. Каждый бутстрэп сохраняет календарные места без пары и делит повтор на число пригодных значений
+Последняя дата цензурирована по переносу. Ее месячный исход участвует в росте при полном ответе. По поздним маскам часть сумм low_vol/keep сохраняется только как счетчики и знаки, поскольку разность трех итогов выделяет малую группу. Поздние месяцы используют в том числе условный входящий капитал H. Нулевое действие участвует при известном результате соответствующей метрики. Общий неизвестный исход положительной позиции оставляет лог-рост неизвестным. Каждый бутстрэп сохраняет календарные места без пары и делит повтор на число пригодных значений
 
 95%-е интервалы в б.п. для строгого участка, основной блок 6 месяцев, 10 000 парных выборок
 

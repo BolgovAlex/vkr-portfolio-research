@@ -183,6 +183,25 @@ class MetricTests(unittest.TestCase):
         self.assertEqual((refusal["pairs"], refusal["effect_sign"], refusal["sum_usd"]), (1, "NEGATIVE", None))
         self.assertEqual((rest["pairs"], rest["effect_sign"], rest["sum_usd"]), (1, "POSITIVE", None))
 
+    def test_mask_triangle_checks_overlapping_horizons(self):
+        def sample(i, lv, vlk, lk):
+            names = (("logit", "low_vol"), ("low_vol", "keep"), ("logit", "keep"))
+            effects = {pair: stream.Effect(dict.fromkeys(stream.METRICS, value), 0.001, 0, True, 0, 0)
+                       for pair, value in zip(names, (lv, vlk, lk), strict=True)}
+            return stream.Month(D0, D1, True, True, True, True, 100000 * i, "STRICT", effects)
+
+        strict = [sample(i, 0.01, 0.01, 0.02) for i in range(1, 4)]
+        late = [sample(5, None, None, 0.01), sample(6, None, None, 0.0)]
+        periods = dict(STRICT=strict, LATE=late, FULL=strict + late)
+        self.assertEqual(metrics.restricted_control(periods)["lost_value"], {"LATE", "FULL"})
+        with patch.dict(metrics.COUNTS, {"STRICT": 3, "LATE": 2, "FULL": 5}):
+            views = {(row["period"], row["pair"]): row for row in metrics.summaries(periods)
+                     if row["metric"] == "growth"}
+        self.assertEqual(views["FULL", "low_vol/keep"]["reason"], "MASK_TRIANGLE")
+        self.assertIsNone(views["FULL", "low_vol/keep"]["mean_bps"])
+        self.assertIsNotNone(views["STRICT", "low_vol/keep"]["mean_bps"])
+        self.assertIsNotNone(views["FULL", "logit/low_vol"]["mean_bps"])
+
     def test_masked_denominator_and_empty_replicate(self):
         values = (None, 2.0, 6.0, None)
         indexes = np.array([[0, 1], [1, 2], [0, 3], [2, 3]])

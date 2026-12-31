@@ -63,12 +63,34 @@ def money_stat(pairs, metric):
     return fsum(value * row.nav_h for row, _, value in pairs)
 
 
-def _for_output(periods, pair, metric):
+def restricted_control(periods):
+    """Пересечение масок трех пар может раскрыть одиночное наблюдение"""
+    triangle = (("logit", "low_vol"), ("low_vol", "keep"), ("logit", "keep"))
+    hidden = {}
+    for metric in METRICS:
+        unavailable = set()
+        for period, rows in periods.items():
+            unmatched_nonzero = 0
+            for row in calendar(rows, metric):
+                if not all(pair in row.effects for pair in triangle):
+                    continue
+                values = [row.effects[pair].values[metric] for pair in triangle]
+                if None in values and any(value is not None and value != 0 for value in values):
+                    unmatched_nonzero += 1
+            if 0 < unmatched_nonzero < 3:
+                unavailable.update((period, "FULL"))
+        hidden[metric] = unavailable
+    return hidden
+
+
+def _for_output(periods, pair, metric, hidden=None):
     """Перекрывающиеся итоги не раскрывают малую группу по разности"""
     known = {period: points(calendar(rows, metric), pair, metric) for period, rows in periods.items()}
     protected = {period for period in ("STRICT", "LATE") if thin(known[period])}
     if protected:
         protected.add("FULL")
+    if pair == ("low_vol", "keep") and hidden is not None:
+        protected.update(hidden[metric])
     subgroup_protected = any(
         thin([item for item in known[period] if (item[0].next_ready is False) == refusal])
         for period in ("STRICT", "LATE", "FULL") for refusal in (False, True)
@@ -77,9 +99,10 @@ def _for_output(periods, pair, metric):
 
 
 def summaries(periods):
+    hidden = restricted_control(periods)
     for pair in PAIRS:
         for metric in METRICS:
-            known, protected, _ = _for_output(periods, pair, metric)
+            known, protected, _ = _for_output(periods, pair, metric, hidden)
             for period, rows in periods.items():
                 axis = calendar(rows, metric)
                 eligible = [row for row in axis if pair in row.effects]
@@ -93,6 +116,8 @@ def summaries(periods):
                     period=period, pair="/".join(pair), metric=metric, calendar_months=expected_count(period, metric),
                     observed_calendar_months=len(axis), forecast_months=len(eligible), pairs=len(observed),
                     unavailable_in_forecast=len(eligible) - len(observed), support_observed=bool(observed), status=show,
+                    reason=("MASK_TRIANGLE" if pair == ("low_vol", "keep") and period in hidden[metric]
+                            else "SMALL_GROUP" if period in protected else None),
                     mean_bps=None if not open_values else BP * fsum(values) / len(values),
                     sum_bps=None if not open_values else BP * fsum(values),
                     sum_usd=money_stat(observed, metric) if open_values else None,
@@ -109,9 +134,10 @@ def summaries(periods):
 
 
 def by_next(periods):
+    hidden = restricted_control(periods)
     for pair in PAIRS:
         for metric in METRICS:
-            known, protected, suppressed = _for_output(periods, pair, metric)
+            known, protected, suppressed = _for_output(periods, pair, metric, hidden)
             for period, rows in periods.items():
                 observed = known[period]
                 groups = dict(
