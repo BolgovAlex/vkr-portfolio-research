@@ -55,11 +55,23 @@ class Weights(unittest.TestCase):
         self.assertEqual(metrics.summarize_field(obs[-1:])["group_mae"], "UNKNOWN")
         self.assertEqual(patterns[feed.FIELDS[-1]]["none_filled"], 1)
 
-    def test_no_single_error_in_public_table(self):
-        row = dict(paired=1, group_error=Q(11, 20), overall_error=Q(3, 10))
-        public = metrics.public_field(row)
-        self.assertEqual(public, dict(paired=1, group_mae="POOLED_ONLY", overall_mae="POOLED_ONLY"))
-        self.assertEqual(row["group_error"], Q(11, 20))
+    def test_no_daily_errors_or_complementary_means(self):
+        base: dict = dict.fromkeys(("known", "hidden", "missing", "enough", "allowed",
+                                   "refused_gate", "refused_donors", "filled", "in_ready"), 0)
+
+        def release(x):
+            rows = [dict(base, day=feed.FIRST, gate="SHORT_HISTORY", paired=100,
+                         paired_allowed=0, group_error=10-x, overall_error=20-x),
+                    dict(base, day=feed.DAYS[1], gate="ALLOW", paired=1,
+                         paired_allowed=1, group_error=x, overall_error=x)]
+            public = [metrics.public_field(r) for r in rows]
+            for row in public:
+                self.assertFalse(any("error" in k or "mae" in k for k in row))
+            self.assertEqual(metrics.summarize_field(rows[1:])["group_mae"], "UNKNOWN")
+            return public, metrics.summarize_field(rows)
+
+        # Разные одиночные ошибки при тех же итогах неразличимы по публикации
+        self.assertEqual(release(Q(1, 4)), release(Q(3, 4)))
 
     def test_weighted_mae_by_observation(self):
         base: dict = dict.fromkeys(("known", "hidden", "paired", "paired_allowed", "missing", "enough",
@@ -71,5 +83,5 @@ class Weights(unittest.TestCase):
         r = metrics.summarize_field(rows)
         self.assertEqual(r["group_mae"], "1.2500000000")
         self.assertEqual(r["overall_mae"], "2.0000000000")
-        self.assertEqual(r["group_mae_allowed"], "1.0000000000")
+        self.assertEqual({k for k in r if "mae" in k}, {"group_mae", "overall_mae"})
         self.assertEqual(r["days_allow"], 1)

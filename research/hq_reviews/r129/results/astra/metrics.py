@@ -23,7 +23,7 @@ def fmt(value, places=8):
 
 
 def mae(total, n):
-    return fmt(Q(total, n), 10) if n else "UNKNOWN"
+    return fmt(Q(total, n), 10) if n > 1 else "UNKNOWN"
 
 
 def unit(n):
@@ -113,13 +113,8 @@ def count_day(signal, result, stats, history, patterns):
 
 
 def public_field(row):
-    # Не выводить ошибку одной маски, в том числе как разность накопленных сумм
-    result = dict(row)
-    for name in ("group", "overall"):
-        total = result.pop(name + "_error")
-        n = result["paired"]
-        result[name + "_mae"] = "POOLED_ONLY" if n == 1 else mae(total, n)
-    return result
+    # Дневные ошибки остальных дат вместе с общей MAE раскрывают одиночную ошибку
+    return {k: v for k, v in row.items() if k not in ("group_error", "overall_error")}
 
 
 def summarize_field(rows):
@@ -129,8 +124,6 @@ def summarize_field(rows):
     for name in ("group", "overall"):
         error = name + "_error"
         sums[name + "_mae"] = mae(sum(r[error] for r in rows), sums["paired"])
-        sums[name + "_mae_allowed"] = mae(sum(r[error] for r in rows if r["gate"] == "ALLOW"),
-                                           sums["paired_allowed"])
     sums["few_donors"] = sums["missing"] - sums["enough"]
     for status in ("ALLOW", "SHORT_HISTORY", "HIGH_ERROR"):
         sums["days_" + status.lower()] = sum(r["gate"] == status for r in rows)
