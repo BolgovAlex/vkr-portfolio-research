@@ -134,6 +134,23 @@ def section(result):
     else:
         next_step = "Основание для выбора следующего опыта остается UNKNOWN"
     late, full, cash = field(result, "LATE", "B/H"), field(result, "FLAT", "B/H"), field(result, "STRICT", "B/H", "CASH")
+    hm = field(result, "STRICT", "H/M")
+    late_hm = field(result, "LATE", "H/M")
+    late_changes = next(row["reversal_years"] for row in result["years_overview"]
+                        if (row["period"], row["pair"]) == ("LATE", "B/H"))
+    late_no_years = ", ".join(str(year) for year in late_changes)
+    year_note = (
+        f'Знак B/H на позднем участке меняется при исключении {late_no_years} года. '
+        if late_no_years else ""
+    )
+    hm_bounds = [row for row in result["intervals"] if row["pair"] == "H/M"]
+    strict_rules = {row["growth_rule"] for row in hm_bounds if row["period"] == "STRICT"}
+    flat_rules = {row["growth_rule"] for row in hm_bounds if row["period"] == "FLAT"}
+    interval_note = (
+        "Для H/M все три интервала строгого участка укладываются в полосу практического равенства. "
+        "На условном полном горизонте все три касаются области выше порога, а их нижние границы ниже нуля"
+        if strict_rules == {"PRACTICALLY_EQUAL"} and flat_rules == {"INCONCLUSIVE"} else ""
+    )
     stock_only = pair_sum(main["equity_share_bps"], main["selection_bps"])
     rule_count = sum(row["growth_rule"] == "INCONCLUSIVE" for row in result["intervals"])
     residuals = [main[key] for key in ("residual_qr_bps", "residual_rq_bps", "residual_mean_bps")]
@@ -148,15 +165,15 @@ def section(result):
 
 {chr(10).join(atlas)}
 
-B завершил строгий участок с {_fmt(main["left_end_usd"])} USD, H с {_fmt(main["right_end_usd"])} USD. Остаток акционной части B/H при одинаковом комиссионном вкладе составляет {_fmt(stock_only)} б.п. Модуль акционной части сопоставляется с модулем вклада комиссии. Максимальная абсолютная невязка суммы трех вкладов для B/H за строгий горизонт - {maximum} логарифмического б.п.
+B завершил строгий участок с {fmt(main["left_end_usd"])} USD, H с {fmt(main["right_end_usd"])} USD. Сумма акционных вкладов B/H составляет {fmt(stock_only)} б.п. при комиссионном вкладе {fmt(main["fee_bps"])} б.п. У H/M на строгом участке вклад доли акций {fmt(hm["equity_share_bps"])} б.п., вклад выбора {fmt(hm["selection_bps"])} б.п. Максимальная абсолютная невязка суммы трех вкладов для B/H за строгий горизонт - {maximum} логарифмического б.п.
 
-{priority_note}. {next_step}. Вклад выбора совместно отражает состав и внутренние веса. Следующая проверка нужна на одинаковом предшествующем состоянии и затем на собственном счете
+{priority_note}. {next_step}. Вклад выбора совместно отражает состав и внутренние веса. Для проверки механизма доля акций и правила затрат фиксируются, сначала на одинаковом предшествующем состоянии, затем на собственном счете
 
 ## Поздние месяцы и годы
 
-B/H за поздние 30 месяцев - {_fmt(late["total_bps"])} б.п., за весь условный путь - {_fmt(full["total_bps"])} б.п. Поздний прирост измерен от разных капиталов, накопленных к строгой границе. Комиссионный вклад B/H в {cash["months"]} строгих денежных месяцах - {_fmt(cash["fee_bps"])} б.п. Акционный вклад этих месяцев равен {_fmt(cash["equity_share_bps"] + cash["selection_bps"])} б.п. Общие суммы и раздельные вклады допущенных и денежных месяцев даны в decomposition.csv
+B/H за поздние 30 месяцев - {fmt(late["total_bps"])} б.п., за весь условный путь - {fmt(full["total_bps"])} б.п. Поздний прирост измерен от разных капиталов, накопленных к строгой границе. Вклад выбора H/M на позднем участке {fmt(late_hm["selection_bps"])} б.п. при вкладе доли {fmt(late_hm["equity_share_bps"])} б.п. Комиссионный вклад B/H в {cash["months"]} строгих денежных месяцах - {fmt(cash["fee_bps"])} б.п. Акционный вклад этих месяцев равен {fmt(pair_sum(cash["equity_share_bps"], cash["selection_bps"]))} б.п. Общие суммы и раздельные вклады допущенных и денежных месяцев даны в decomposition.csv
 
-При исключении года вычитается его вклад по датам закрытия. Оба счета сохраняют прежнюю историю. На строгом участке получены следующие крайние годовые вклады
+При исключении года вычитается его вклад по датам закрытия. Оба счета сохраняют прежнюю историю. {year_note}На строгом участке получены следующие крайние годовые вклады
 
 {chr(10).join(years) or "- UNKNOWN"}
 
@@ -165,6 +182,8 @@ B/H за поздние 30 месяцев - {_fmt(late["total_bps"])} б.п., з
 Средние и границы приведены в логарифмических б.п. за месяц. Порог ln(1,005)/12 равен {fmt(MONTHLY_THRESHOLD * BP, 4)} б.п. В основной таблице 95%-е интервалы для круговых блоков 6 месяцев, 10 000 общих парных выборок. В intervals.csv также блоки 3 и 12 месяцев. Неопределенный по правилу роста результат получен в {rule_count} из {len(result["intervals"])} сочетаний пары, горизонта и длины блока
 
 {chr(10).join(table)}
+
+{interval_note}
 
 Статистическое правило относится к разработке. FLAT заменяет отсутствующее положительное изменение нулем в условном счете. Исторический исход и доступность версий остаются UNKNOWN. Рыночное исполнение имеет статус STOP
 """

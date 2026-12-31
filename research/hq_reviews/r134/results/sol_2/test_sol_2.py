@@ -13,7 +13,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from r134 import feed
-from r134.results.sol_2 import metrics, stream
+from r134.results.sol_2 import metrics, run, stream
 from r134.results.sol_2.api import (
     MONTHLY_THRESHOLD, Closed, Refusal, close, conclusion, decision, decompose, log_factor,
 )
@@ -244,6 +244,16 @@ class MetricTests(unittest.TestCase):
         all_intervals = list(metrics.intervals({"STRICT": [], "FLAT": []}))
         self.assertEqual(len(all_intervals), 18)
         self.assertTrue(all(row["mean_bps"] is None and row["growth_rule"] == "UNKNOWN" for row in all_intervals))
+
+    def test_section_renders_structural_absence_as_unknown(self):
+        periods = {name: [] for name in metrics.COUNTS}
+        effects = list(metrics.decompositions(periods))
+        fields = dict(signals=0, ready=0, strict_signals=0, strict_ready=0, evaluated=0)
+        data = dict(scope=fields, priority=metrics.priority(effects), effects=effects,
+                    intervals=list(metrics.intervals(periods)), years_overview=metrics.year_overview([]))
+        text = run.section(data)
+        self.assertIn("Приоритет остается UNKNOWN", text)
+        self.assertIn("Максимальная абсолютная невязка суммы трех вкладов", text)
 
     def test_growth_classification_thresholds(self):
         d = MONTHLY_THRESHOLD
