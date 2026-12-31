@@ -1,0 +1,97 @@
+{
+  "run_id": "R135-sol_1-rank-ridge-and-transfer",
+  "status": "OK",
+  "question_id": "R135-rank-ridge",
+  "reason_for_run": "Проверить ранжирование J16 и величину разрешенного перевода при прежнем состоянии H",
+  "stage": "development",
+  "protocol_id": "R135 PLAN / CONTRACT / sol_1 METHOD",
+  "code_version_or_hash": "3654b1835b4d7589c49937bb8f74859d56907a7c",
+  "input_hashes": {
+    "assignment_revision": "83f1a38d6a2699c9b5ccf9ce848569110f6f32f2",
+    "accepted_R134_revision": "9735995e20e0768fb6256a6a3c4cc88d6c8d3a82",
+    "targets.gz": "34baa12b66599c4d8aeda8fd84bca9510605d9f12aced000e238c5b614068e26",
+    "role_manifest.sol_1.sha256": "32b9b4a70dea90a28fad752a9307410a94f97d61f6fa54b88a3df9a9b37904f6"
+  },
+  "data_period": {
+    "first_signal": "1996-12-31",
+    "last_signal": "2021-11-30",
+    "last_end": "2021-12-31",
+    "strict_end": "2019-06-28"
+  },
+  "fit_label_cutoff": "Полное обучающее сечение, окончание строго раньше текущего сигнала",
+  "configuration": {
+    "versions": {
+      "CPython": "3.13.2",
+      "NumPy": "2.3.5",
+      "SciPy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "threads": 1,
+    "weight_per_month": 1,
+    "ridge_penalty": 1.0,
+    "intercept_penalty": 0,
+    "features": [
+      "momentum_21",
+      "volatility_21_annualized",
+      "relative_volume_20",
+      "atr_14_pct",
+      "age",
+      "historical_mean"
+    ],
+    "max_fits": 235,
+    "warmup_mature_months": 24,
+    "transfer_limit_of_incoming_nav": 0.01,
+    "verification_tolerance": 1e-10,
+    "commands": [
+      "shasum -a 256 -c \"$p/sol_1.sha256\"",
+      "\"$PY\" -I -B -m unittest discover -s \"$r\"",
+      "/usr/bin/time -l \"$PY\" -I -B \"$r/run.py\" \"$PWD\" \"$out\" \"$R135_DATA\""
+    ]
+  },
+  "seed": null,
+  "started_at": "2026-12-31T13:58:43Z",
+  "ended_at": "2026-12-31T13:58:45Z",
+  "outputs": [
+    "output/coefficients.csv",
+    "output/comparisons.csv",
+    "output/section.md",
+    "output/summary.json",
+    "output/transfers.csv",
+    "output/years.csv"
+  ],
+  "metrics": {
+    "signals": 300,
+    "fits": 210,
+    "historical_passes": 1,
+    "strict_common_ranks": 180,
+    "late_common_ranks": 25,
+    "strict_positive_transfers": 179,
+    "strict_transfers_at_most_weight_tolerance": 100,
+    "tests": 12,
+    "wall_seconds": 1.75,
+    "peak_rss_bytes": 133693440
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Метод, код и искусственные тесты опубликованы до запуска на истории",
+      "Центрированный Ridge сверяется с дополняющей задачей наименьших квадратов и сохраняет вес месяца",
+      "Сверены 18 парных итогов на двух масках, 153 календарные строки и 21 сводка коэффициентов",
+      "Положительные переводы в пределах допуска сохранены. Сверены инварианты долей и оборота",
+      "Таблицы и численная сводка совпадают с первым запуском, текст пересобран из агрегатов без новых обучений"
+    ],
+    "evidence": [
+      "METHOD.md",
+      "test_ridge.py",
+      "output/summary.json",
+      "output/comparisons.csv",
+      "output/transfers.csv"
+    ],
+    "unresolved": [
+      "Экономический эффект новой политики, независимая доходность и рыночное исполнение UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

@@ -1,0 +1,63 @@
+{
+  "run_id": "r135-sol_3",
+  "status": "completed_development",
+  "question_id": "R135/sol_3",
+  "reason_for_run": "Отдельные границы кассы, экспозиции и экономии будущей продажи при разовом переносе покупки H",
+  "stage": "development",
+  "protocol_id": "R135/PLAN.md+CONTRACT.md",
+  "code_version_or_hash": "85fde8e1134889ca180c33272020fd5ae400b550",
+  "input_hashes": {
+    "assignment_git": "83f1a38d6a2699c9b5ccf9ce848569110f6f32f2",
+    "role_manifest": "32b9b4a70dea90a28fad752a9307410a94f97d61f6fa54b88a3df9a9b37904f6",
+    "private_manifest": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3"
+  },
+  "data_period": "1997-2021; strict end <= 2019-06-28",
+  "fit_label_cutoff": "Предыдущие исходы, завершенные строго раньше сигнала, по общему feed",
+  "configuration": {
+    "scenarios": [
+      "logit",
+      "low_vol",
+      "tenure"
+    ],
+    "fee": 0.0003,
+    "issuer_cap": 0.1,
+    "equity_cap": 0.8,
+    "maximum_stress": 0.01,
+    "stress_probes": [
+      0.001,
+      0.005
+    ],
+    "weight_tolerance": 1e-10,
+    "threads": 1
+  },
+  "seed": null,
+  "started_at": "2026-12-31T13:59:22Z",
+  "ended_at": "2026-12-31T13:59:24Z",
+  "outputs": [
+    "output/economics.csv",
+    "output/section.md",
+    "output/stress.csv",
+    "output/summary.json",
+    "output/support.csv"
+  ],
+  "metrics": {
+    "first_elapsed_seconds": 1.52,
+    "replay_elapsed_seconds": 1.53
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "84 checksums by role manifest",
+      "13 synthetic unit tests, including no next outcome, zero limit and shared USD support",
+      "5 byte-identical role outputs after replay",
+      "Scope, aggregates, CSV structure and monotone stress support checked"
+    ],
+    "evidence": [],
+    "unresolved": [
+      "Расходуемость, фактическое исполнение и перенос на полный счет UNKNOWN"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}

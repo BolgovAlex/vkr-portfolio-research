@@ -1,0 +1,156 @@
+{
+  "run_id": "R135-sol_4-frozen-link-controls",
+  "status": "completed_role_checks",
+  "question_id": "R135-sol_4",
+  "reason_for_run": "Сопоставить добавочную пользу полного прогноза с контролями волатильности и стажа",
+  "stage": "development",
+  "protocol_id": "f56ede9cfdb46f9671c1ea08e67c5852a185f37b",
+  "code_version_or_hash": "8021fe5c24fbb909c8fd2aa417125ab856696941",
+  "input_hashes": {
+    "base_git_commit": "83f1a38d6a2699c9b5ccf9ce848569110f6f32f2",
+    "r135_sol_4_public_manifest_sha256": "32b9b4a70dea90a28fad752a9307410a94f97d61f6fa54b88a3df9a9b37904f6",
+    "r132_targets_archive_expected_sha256": "34baa12b66599c4d8aeda8fd84bca9510605d9f12aced000e238c5b614068e26",
+    "r134_accepted_git_commit": "9735995e20e0768fb6256a6a3c4cc88d6c8d3a82"
+  },
+  "data_period": {
+    "region": "US",
+    "first_signal": "1996-12-31",
+    "last_signal": "2021-11-30",
+    "strict_end": "2019-06-28",
+    "last_allowed_close": "2021-12-31"
+  },
+  "fit_label_cutoff": "Учебный переход заканчивается строго раньше текущего сигнала",
+  "configuration": {
+    "data": "R135_DATA через r135.feed.walk",
+    "python": "CPython 3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "threads": 1,
+    "columns_zero_indexed": {
+      "vol_only": [
+        1
+      ],
+      "age_vol": [
+        0,
+        1
+      ]
+    },
+    "fit_as_r134": true,
+    "warmup_dates": 24,
+    "l2_slopes": 1,
+    "bootstrap_blocks": [
+      6,
+      3,
+      12
+    ],
+    "bootstrap_repeats": 10000,
+    "commands": [
+      "shasum -a 256 -c research/hq_reviews/r135/sol_4.sha256",
+      "\"$PY\" -W error -I -B -m unittest discover -s \"$r\"",
+      "/usr/bin/time -lp \"$PY\" -W error -I -B \"$r/run.py\" \"$PWD\" \"$out\" \"$R135_DATA\"",
+      "diff -qr \"$r/output\" \"$out\""
+    ]
+  },
+  "seed": 1729,
+  "started_at": "2026-12-31T13:59:04Z",
+  "ended_at": "2026-12-31T14:01:02Z",
+  "attempts": [
+    {
+      "stage": "full_local_calculation_and_prefix_check",
+      "code": "d5a71780de9d601728f2c56ebb4423295991ef91",
+      "status": "OK",
+      "started_at": "2026-12-31T13:59:04Z",
+      "ended_at": "2026-12-31T13:59:07Z",
+      "wall_seconds": 3.27,
+      "max_rss_bytes": 392331264,
+      "full_stream_seconds": 1.0225,
+      "two_local_models_seconds": 0.329,
+      "prefix_replay_seconds": 0.8372,
+      "metrics_seconds": 0.5718,
+      "fit_dates_per_added_model": 210,
+      "fit_dates_per_model_in_prefix": 181
+    },
+    {
+      "stage": "byte_identical_repeat",
+      "code": "8021fe5c24fbb909c8fd2aa417125ab856696941",
+      "status": "OK",
+      "started_at": "2026-12-31T14:00:59Z",
+      "ended_at": "2026-12-31T14:01:02Z",
+      "output_files_match_byte_for_byte": true
+    }
+  ],
+  "outputs": [
+    "output/auc.csv",
+    "output/brier.csv",
+    "output/brier_decomposition.csv",
+    "output/brier_intervals.csv",
+    "output/calibration.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "output_hashes": {
+    "output/auc.csv": "d8d36bcd8496f4c50f5e6eb37d75a0b1431f7aed174722bac7fba519e636ba21",
+    "output/brier.csv": "3662f0dd69f7d4d8e60939dd08bad50f14aa76498f39edc19eb7244231335fb6",
+    "output/brier_decomposition.csv": "59d45a2cb103b64fd7568f86817935bf5475c42e5fd0dc591d7cb686c9f0d68f",
+    "output/brier_intervals.csv": "1ab63501d97bc6aab1601ab31a561e1c90a9f5fe30879ab279a2c7b149ccedb5",
+    "output/calibration.csv": "6224db04b291601e1ce07ab836d49c773793df26f1b3d2dc387a0cdbfc0bf3ff",
+    "output/section.md": "57c099740978df87da6921ef87cb306db544081bd534e2e900a5cdc0b8b46e48",
+    "output/summary.json": "f83c14bb33e63785d7c10cc5df214fd39a5d3f18898d8e80dd1e3fd6c308a86e"
+  },
+  "metrics": {
+    "signals": 300,
+    "ready": 235,
+    "strict_signals": 270,
+    "strict_ready": 205,
+    "strict_rank_ok": 180,
+    "strict_link_ok": 180,
+    "author_tests_passed": 15,
+    "manifest_matches": 84,
+    "prefix_identical_forecast_dates": 181,
+    "prefix_identical_probability_values": 11500,
+    "full_evaluated_link_dates": 209,
+    "strict_logit_minus_age_vol_block6": {
+      "equal": {
+        "days": 180,
+        "rows": 2859,
+        "delta": -0.0029491030450586424,
+        "ci_low": -0.00468724009482281,
+        "ci_high": -0.0012562446948612706
+      },
+      "h_buys": {
+        "days": 180,
+        "rows": 1568,
+        "delta": -0.0005262163338419073,
+        "ci_low": -0.0041080651886641955,
+        "ci_high": 0.003115950898867998
+      }
+    },
+    "independent_window": "UNKNOWN",
+    "actual_execution": "UNKNOWN",
+    "new_orders": "STOP"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Авторские тесты",
+      "Физическое отсечение префикса",
+      "Сверка Брайера с R134",
+      "Тождество компонентов Брайера",
+      "Побайтный повтор"
+    ],
+    "evidence": [
+      "output/summary.json",
+      "output/brier_intervals.csv",
+      "output/brier_decomposition.csv"
+    ],
+    "unresolved": [
+      "Экономия обязательных выходов новым правилом",
+      "Цены исполнения",
+      "Независимое окно"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
