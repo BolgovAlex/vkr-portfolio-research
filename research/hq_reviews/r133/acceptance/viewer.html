@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Четыре портфеля США, 1997-2021</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1120px;padding:24px;color:#182b36;background:#f6f7f4;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,44px);line-height:1.16;letter-spacing:-.03em}h2{font-size:23px;line-height:1.3}
+small,.small{font-size:14px;color:#476174}header{padding:10px 0 5px}header b{display:block;color:#126557;font-size:13px;letter-spacing:1.6px;margin-bottom:8px}
+section{padding:22px;margin-top:16px;background:white;border:1px solid #d5deda;border-radius:14px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+button,select{background:white;color:inherit;font:inherit;font-size:15px;border:1px solid #acbfb9;border-radius:8px;padding:9px 13px;cursor:pointer}button[aria-pressed=true]{color:white;background:#0b554c;border-color:#0b554c}.switch{display:flex;gap:5px}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{border-bottom:1px solid #e0e7e5;text-align:right;padding:10px 7px}td:first-child,th:first-child{text-align:left}th{font-weight:550;color:#436073}td:first-child{font-weight:600}tr:last-child td{border-bottom:0}.legend{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}.note{border-left:4px solid #b46a18;background:#fff6e6;color:#633f12;padding:11px 15px;margin-top:12px;border-radius:3px}
+svg{display:block;width:100%;overflow:visible}svg text{font:14px system-ui;fill:#3e5867}label{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap}input{width:19px;height:19px;accent-color:#0b554c}
+.controls{display:flex;flex-wrap:wrap;gap:12px 25px;margin-bottom:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.stats div{padding:12px 14px;border:1px solid #d8e6e2;border-radius:9px;background:#f3f8f6}.stats strong{font-size:24px;display:block}.stats span{color:#3a575b;font-size:14px}
+#reply{border-top:1px solid #dce5e2;padding-top:14px;margin-top:12px}footer{margin:20px auto;color:#476174}summary{cursor:pointer;font-weight:600}details{margin-top:12px}details p{margin:8px 0}#period{font-size:14px;margin-top:10px;color:#476174}
+@media(max-width:930px){.split{display:block}svg{max-width:620px;margin:auto}}@media(max-width:620px){body{padding:12px}section{padding:14px}.stats{grid-template-columns:1fr 1fr}.switch{flex-wrap:wrap}button,select{font-size:14px;padding:8px}th,td{padding:9px 5px}label{font-size:14px}h2{font-size:20px}.small{font-size:13px}.scroll table{font-size:13px}svg text{font-size:17px}}
+</style>
+<header><b>ВКР / США / 1997-2021</b>
+<h1>Четыре портфеля с одного старта</h1>
+<p>По 100 000 USD на каждую стратегию, меняющийся состав индекса, комиссия 0,03% на сторону</p></header>
+<section><div class="row"><h2>Капитал при дробных позициях</h2><div class="switch"><button id="strict" aria-pressed="true">Без подстановок</button><button id="flat" aria-pressed="false">Сценарий до 2021</button></div></div>
+<p id="period" aria-live="polite"></p>
+<div class="split"><div><svg id="chart" role="img" aria-label="Капитал на конец каждого года и на 28 июня 2019, тысячи долларов США" viewBox="0 0 510 242"></svg>
+<small>Тыс. USD на конец года и на 28.06.2019. Просадки рассчитаны по месяцам</small></div>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>USD</th><th>Темп за год</th><th>Просадка</th></tr></thead><tbody id="metrics"></tbody></table></div></div>
+<div class="note" id="caveat"></div>
+<details><summary>Что может изменить результат</summary><p>До июня 2019 исторический Келли опережает Марковица на 11 277 USD. При ограничении уровней ранга от 5% до 95% вперед выходит Марковиц. В отдельном опыте при смещении цены на 0,50% на сторону лидируют равные доли</p><p>В продолжении до декабря 2021 при заданных долях Келли с историческим прогнозом лидирует в 242 из 243 сценариев пяти пропусков. Число сценариев не задает вероятности</p></details></section>
+<section><h2>Решение на дату</h2><div class="controls">
+<label>Сигнал <select id="date"></select></label><label>Метод <select id="book"><option value="H">Келли, история</option><option value="B">Келли, бустинг</option><option selected value="M">Марковиц</option><option value="E">Равные доли</option></select></label><label><input id="after" type="checkbox"> Показать последующую оценку</label></div>
+<div id="query" aria-live="polite"></div><div id="reply" hidden></div></section>
+<section><h2>Как деньги переходят между состояниями</h2>
+<p>Искусственный пример в целых акциях. Все суммы в USD. Выручка от продажи становится доступна после подтверждения</p>
+<div class="scroll"><table><thead><tr><th>Состояние</th><th>Акции</th><th>Касса</th><th>К получению за продажу</th><th>Дивиденд</th><th>Капитал</th></tr></thead><tbody id="money"></tbody></table></div>
+<p class="note">В первый день для дополнительной покупки нужно 55,0165 USD, доступно только 24,9820 USD. На следующий день поступление 499,8500 USD переносит выручку в кассу при неизменном капитале. Дивидендное право остается отдельным требованием</p></section>
+<footer class="small">Данные разработки. Цены для целых покупок доступны только частично на последних 137 датах. Непрерывный счет с целыми акциями на широком рынке США подтвержден за 0 из 25 лет. Исполнение, зачисление и независимая доходность не установлены</footer>
+<script>
+const data=/*DATA*/null, el=id=>document.getElementById(id)
+const num=(v,d=0)=>Number(v).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d})
+const dt=v=>v.split('-').reverse().join('.')
+const label={H:'Келли, история',M:'Марковиц',B:'Келли, бустинг',E:'Равные доли'},color={H:'#006b62',M:'#385fd2',B:'#a24723',E:'#724392'}
+function display(mode){
+ const st=data.stats, long=mode==='flat', u=st[mode]
+ for(const id of ['flat','strict'])el(id).setAttribute('aria-pressed',mode===id)
+ el('period').textContent='31.12.1996 - '+dt(u.end)+' / '+u.months+' месяцев / '+u.books.H.active_months+' с допуском к акциям'
+ let grid='',marks='',table=''
+ const x=y=>47+(y-1996)*446/(long?25:22.5), high=long?600:400, y=v=>207-v/high*187
+ for(let v=0;v<=high;v+=100)grid+='<path stroke="#d7e3df" d="M47 '+y(v)+' H493"/><text x="39" text-anchor="end" y="'+(y(v)+5)+'">'+v+'</text>'
+ for(const yr of [1996,2002,2008,2014,long?2021:2019])grid+='<text x="'+Math.min(484,x(yr))+'" y="233" text-anchor="middle">'+yr+'</text>'
+ for(const k of Object.keys(label).sort((a,b)=>u.books[b].nav_usd-u.books[a].nav_usd)){
+  const r=u.books[k],point=(yr,nav)=>x(yr)+','+y(nav/1000)
+  const list=st.years.filter(z=>z.book===k)
+  const tail=point(2018.5,st.strict.books[k].nav_usd)
+  const prefix=[point(1996,100000),...list.filter(z=>z.year<=2018).map(z=>point(z.year,z.nav_usd)),tail]
+  const rest=[tail,...list.filter(z=>z.year>=2019).map(z=>point(z.year,z.nav_usd))]
+  const line=(points,dash)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+color[k]+'" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'
+  marks+=line(prefix,'none')+(long?line(rest,'5 4'):'')
+  table+='<tr><td><span class="legend" style="background:'+color[k]+'"></span>'+label[k]+'</td><td>'+num(r.nav_usd)+'</td><td>'+num(100*r.cagr,2)+'%</td><td>'+num(100*r.max_drawdown,2)+'%</td></tr>'
+ }
+ el('metrics').innerHTML=table
+ el('chart').innerHTML='<rect fill="#e1ece6" x="'+x(2000.08)+'" width="'+(x(2005.33)-x(2000.08))+'" y="14" height="193"/>'+grid+marks
+ el('caveat').textContent='Зеленая полоса отмечает 63 месяца без допуска к акциям с февраля 2000 по апрель 2005. Всего таких месяцев 65. '+(long?'Пунктир с июля 2019 показывает условное продолжение. При отсутствии изменения у положительной позиции принято 0%':'По июнь 2019 включительно все положительные позиции оценены без подстановок')
+}
+function answer(){
+ const r=data.rows.find(v=>v[0]===el('date').value&&v[1]===el('book').value)
+ const stats=(cells)=>'<div class="stats">'+cells.map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>'
+ el('query').innerHTML=stats([['В корзине',r[3]],['Положительных целей',r[4]],['Покупок в долях',r[5]],['Продаж в долях',r[6]]])+'<div class="small">'+r[7]+(r[2]==='FLAT'?'. Состояние зависит от прошлых подстановок':'')+'</div>'
+ const box=el('reply')
+ box.hidden=!el('after').checked
+ if(box.hidden){box.textContent='';return}
+ let text='<p>Закрытие '+dt(r[8])+' / '+(r[9]==='STRICT'?'без подстановок':r[10]?'применена нулевая замена':'есть прежние подстановки')+'</p>'
+ const a=r[11]
+ if(!a)text+='<p>На эту дату нет номинальных цен для проверки целых покупок</p>'
+ else text+='<p>Отдельный пример входа из денег по условной цене '+dt(a[0])+'</p>'+stats([['Условных покупок',a[1]],['Меньше одной акции',a[2]],['Цена неизвестна',a[3]],['Ожидают выплаты',a[5]]])+'<div class="small">Наступил плановый срок у '+a[4]+' прав, срок неизвестен у '+a[6]+'. Фактическое исполнение и зачисление не подтверждены</div>'
+ box.innerHTML=text
+}
+for(const row of data.rows.filter(z=>z[1]==='H'))el('date').add(new Option(dt(row[0]),row[0]))
+el('date').value='2017-08-31'
+for(const k of ['strict','flat'])el(k).onclick=()=>display(k)
+for(const k of ['date','book','after'])el(k).onchange=answer
+el('money').innerHTML=data.sample.map((row,i)=>'<tr><td>'+['Начало первого дня','Начислено право','Сделки первого дня','Второй день, новые цены','Выручка зачислена','Покупка второго дня'][i]+'</td>'+row.map(v=>'<td>'+num(v,4)+'</td>').join('')+'</tr>').join('')
+display('strict')
+answer()
+</script></html>
