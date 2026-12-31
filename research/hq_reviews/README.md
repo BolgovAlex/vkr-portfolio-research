@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R127](r127/HQ_REVIEW_R127.md) | Дневные ряды и пропуски на 359 интервалах | [Входы](r127/README.md), [стыки](r127/CONTRACT.md), [допуск](r127/ADMISSION.md) |
+| [R127](r127/HQ_REVIEW_R127.md) | Дневные цены и приоритеты восстановления | [Сборка](r127/acceptance/README.md), [вывод](r127/acceptance/CHAPTER.md), [92 старта](r127/acceptance/output/priority.csv), [приемка](r127/acceptance/REVIEW.md) |
 | [R126](r126/HQ_REVIEW_R126.md) | Датированные выпуски и первое окно | [Запрос](r126/acceptance/README.md), [вывод](r126/acceptance/CHAPTER.md), [приемка](r126/acceptance/REVIEW.md) |
 | [R125](r125/HQ_REVIEW_R125.md) | Изменения к дате решения | [Программа](r125/acceptance/README.md), [дневные ряды](r125/january/README.md), [вывод](r125/acceptance/CHAPTER.md), [приемка](r125/acceptance/REVIEW.md) |
 | [R124](r124/HQ_REVIEW_R124.md) | Состав, признаки и предыстория на 300 датах | [Программа](r124/acceptance/README.md), [вывод](r124/acceptance/CHAPTER.md), [приемка](r124/acceptance/REVIEW.md) |
