@@ -153,8 +153,8 @@ def section(result):
         "",
         f"При 10 б.п. на сторону и недоступной выручке от текущих продаж кассы хватало на robust "
         f"в {count - robust['deficit_no_proceeds']} из {count} строгих месяцев. "
-        f"Дефицит возник в {robust['deficit_no_proceeds']} месяцах у robust и в "
-        f"{full['deficit_no_proceeds']} у полного перехода. Средняя нехватка на условные "
+        f"Число месяцев с дефицитом составило {robust['deficit_no_proceeds']} у robust и "
+        f"{full['deficit_no_proceeds']} у full. Средняя нехватка на условные "
         f"100 000 USD составила {number(robust['mean_gap_usd_per_100k'])} USD у robust и "
         f"{number(full['mean_gap_usd_per_100k'])} USD у full. Среднее включает месяцы без дефицита. "
         f"В строгом окне {result['scope']['strict_ready']} дат с допуском, "
@@ -180,23 +180,21 @@ def section(result):
         "Дефицит 9 034 USD покрывает 30,14% чистой выручки в 29 970 USD. "
         "В таблице средняя доля рассчитана среди известных порогов",
         "",
-        f"Без выручки robust финансировался при дефиците full на "
-        f"{versus['full']['robust_only_funded_no_proceeds']} датах и при дефиците half на "
-        f"{versus['half']['robust_only_funded_no_proceeds']} датах. В обратную сторону произошло "
-        f"{versus['full']['control_only_funded_no_proceeds']} и "
-        f"{versus['half']['control_only_funded_no_proceeds']} смен соответственно. "
+        f"При переходе на robust дефицит исчез на {versus['full']['robust_only_funded_no_proceeds']} "
+        f"из {count} дат относительно full. Относительно half число исчезновений составило "
+        f"{versus['half']['robust_only_funded_no_proceeds']} из {count}. Новый дефицит при переходе на robust "
+        f"отмечен на {versus['full']['control_only_funded_no_proceeds']} датах относительно full "
+        f"и на {versus['half']['control_only_funded_no_proceeds']} относительно half. "
         f"У robust на {robust['deficit_with_mandatory_exit']} дефицитных датах есть обязательный выход, "
-        f"а на {robust['deficit_removable_at_common_cap']} его дефицит устранял пакет floor. "
-        f"У robust было {robust['no_sale_funded']} финансируемых пакетов без продаж и "
-        f"{robust['no_sale_impossible']} невозможных в этом случае. "
-        f"Малый положительный расчетный дефицит до 1e-10 капитала у robust встречался "
-        f"на {robust['near_zero_gap']} датах",
+        f"а на {robust['deficit_removable_at_common_cap']} датах его устранял пакет floor. "
+        f"Среди пакетов robust без продаж финансируемых было {robust['no_sale_funded']}, "
+        f"невозможных - {robust['no_sale_impossible']}. Число положительных дефицитов "
+        f"robust в пределах 1e-10 входящего капитала равно {robust['near_zero_gap']}",
         "",
         "Исходная касса равна 1 − C − e, где C - стоимость прежних связанных позиций, e - прежних "
         "обязательных выходов. Обязательные продажи входят в S и при задержке оставляют A прежней. "
         "При заданном вложении F чистая покупка B − S = F − C − e одинакова. Поэтому разница в сумме "
-        "покупки с комиссией до зачисления равна (1 + t)ΔT/2, где T - сумма покупок и продаж. "
-        "После учета начальной кассы эта разница упирается в нулевую нижнюю границу дефицита",
+        "покупки с комиссией до зачисления равна (1 + t)ΔT/2, где T - сумма покупок и продаж",
         "",
         "Для любого допустимого пакета T ≥ e + |F − C|. Отсюда верхняя граница на позицию "
         "u* = 0,1 × (1 − t(e + |F − C|)) и нижняя граница покупок "
