@@ -18,13 +18,9 @@
 
 ## Ближайший цикл
 
-**США, R142. Чем объясняется разность риска при разных худших окнах**
+**Принят R142, США** - [вклады в риск](research/hq_reviews/r142/acceptance/CHAPTER.md), [расчет](research/hq_reviews/r142/acceptance/output/joint.json), [проверка](research/hq_reviews/r142/acceptance/REVIEW.md)
 
-[План и критерий](research/hq_reviews/r142/PLAN.md)
-
-[Задания Astra и Sol 1-4](research/hq_reviews/r142/HQ_REVIEW_R142.md)
-
-На исходных решениях разложить разность средних потерь B и H в худших 5% годовых окон на долю акций, состав и веса, прямые издержки. Проверить роль одного отрезка истории. Сохранить исходные позиции, даты и ставки R131
+У B относительно H при равновесном ориентире состав и веса дают +2,815 п.п. к ES, доля акций −2,021 п.п., комиссии +0,041 п.п. Состав лидирует при всех четырех ориентирах. Знак общего разрыва меняется в 27 из 259 исключений годового блока
 
 **Принят R141, США** - [годовые потери](research/hq_reviews/r141/acceptance/CHAPTER.md), [расчет](research/hq_reviews/r141/acceptance/output/joint.json), [проверка](research/hq_reviews/r141/acceptance/REVIEW.md)
 
