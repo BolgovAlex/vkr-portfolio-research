@@ -167,14 +167,22 @@ def segment(frame, later):
     return days, grouped, acts
 
 
+def holder(units, claims, complete):
+    """Проверка старого количества не требует новой позиции"""
+    if not complete:
+        return "calendar_gap"
+    old = units["old_holder_multiplier"]
+    right = claims["old_quantity"] if claims["basis"] == "OK" else None
+    if old is None:
+        return "rights_only" if right is not None else "unknown"
+    if right is None:
+        return "carry_only"
+    return "same" if old == right else "conflict"
+
+
 def joint_status(units, claims, complete):
     """Пробел календаря ограничивает перенос, пропуск цены не аннулирует само начисление"""
-    count = (
-        complete
-        and units["quantity_ok"] is True
-        and claims["basis"] == "OK"
-        and units["old_holder_multiplier"] == claims["old_quantity"] is not None
-    )
+    count = units["quantity_ok"] is True and holder(units, claims, complete) == "same"
     value = count and units["value_ok"] is True and units["old_full_price_path"] is True
     events = [e for e in claims["events"] if e["ownership"] == "OLD_HOLDER"]
     conditions = claims["cash_terms_unresolved"] == [] and all(
@@ -213,6 +221,15 @@ def account(prev, frame, later):
         "quantity_ok",
         "valuation_equal",
         "valuation_different",
+        "holder_same",
+        "holder_unknown",
+        "holder_calendar_gap",
+        "holder_conflict",
+        "holder_rights_only",
+        "holder_carry_only",
+        "one_sided",
+        "one_sided_same",
+        "one_sided_price",
         "r128_basis_paths",
         "r128_cash_terms_paths",
         "shared_cash_rights",
@@ -251,6 +268,12 @@ def account(prev, frame, later):
             == "UNKNOWN",
             old,
         )
+        previous_state = holder(units, claims, complete)
+        out["holder_" + previous_state] += 1
+        if not shared:
+            out["one_sided"] += 1
+            out["one_sided_same"] += previous_state == "same"
+            out["one_sided_price"] += units["old_price"] is not None
         out["quantity_ok"] += complete and units["quantity_ok"] is True
         out["valuation_equal"] += complete and units["value_ok"] is True
         out["valuation_different"] += complete and units["value_ok"] is False
@@ -363,6 +386,15 @@ def summary(past, windows, links):
         "quantity_ok",
         "valuation_equal",
         "valuation_different",
+        "holder_same",
+        "holder_unknown",
+        "holder_calendar_gap",
+        "holder_conflict",
+        "holder_rights_only",
+        "holder_carry_only",
+        "one_sided",
+        "one_sided_same",
+        "one_sided_price",
         "r128_basis_paths",
         "r128_cash_terms_paths",
         "shared_cash_rights",

@@ -78,6 +78,19 @@ class Cross(unittest.TestCase):
         self.claims["old_quantity"] = 2
         self.assertEqual(status(), (False, False, False))
 
+    def test_old_position_without_new_anchor(self):
+        self.units.update(quantity_ok=None, value_ok=None)
+        self.claims["cash_terms_unresolved"] = [self.t]
+        self.assertEqual(j.holder(self.units, self.claims, True), "same")
+        self.assertEqual(
+            j.joint_status(self.units, self.claims, True), (False, False, False)
+        )
+        self.assertEqual(j.holder(self.units, self.claims, False), "calendar_gap")
+        self.claims["old_quantity"] = 3
+        self.assertEqual(j.holder(self.units, self.claims, True), "conflict")
+        self.units["old_holder_multiplier"] = None
+        self.assertEqual(j.holder(self.units, self.claims, True), "rights_only")
+
     def test_constant_members(self):
         ages, n = j.advance({}, set(range(8)))
         self.assertEqual(n, 1)
