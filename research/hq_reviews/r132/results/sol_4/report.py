@@ -47,7 +47,7 @@ def _group(totals, book, prior, bp):
     if prior != "ALL":
         return totals.get((book, prior, bp), Counter())
     combined = Counter()
-    for part in PRIORS:
+    for part in (*PRIORS, UNKNOWN):
         combined.update(totals.get((book, part, bp), {}))
     return combined
 
@@ -69,8 +69,8 @@ def availability(study, book):
                 row[basis_count[family]] == 1 or row["stopped"] or row["compared"] != row["ok"]
                 for row in scopes
             )
-            flags[family] = blocked
-            if not blocked:
+            flags[family] = blocked or bool(study.totals.get((book, UNKNOWN, bp), {}).get("stopped"))
+            if not flags[family]:
                 for prior in PRIORS:
                     pending[prior, family].clear()
         flags["missing_budget"] = any(row["missing"] == 1 for row in scopes)
@@ -178,9 +178,14 @@ def _chapter(output, all_rows, checks, first, touches, all_slices):
         for r in all_rows if r["bp"] == 100 and r["prior"] != "ALL"
     )
     e = books["E"][100]
+    lost_at_max = sum(rows[100]["lost_all"] for rows in books.values())
+    any_at_max = sum(rows[100]["any_purchase"] for rows in books.values())
+    all_at_max = sum(rows[100]["all_buy"] for rows in books.values())
+    max_cases = sum(rows[100]["ok"] for rows in books.values())
+    total = f"{all_slices:,}".replace(",", " ")
     section = f"""# Когда удорожание цены меняет целое количество
 
-На четырех сохраненных наборах целей за 137 сигналов рассчитано {all_slices} независимых срезов. Для каждой политики оставлены собственный входящий капитал R131 и ее исходная цель.
+На четырех сохраненных наборах целей за 137 сигналов отведено {total} независимых срезов. Для каждой политики оставлены собственный входящий капитал R131 и ее исходная цель.
 Заданное удорожание - 0, 1, 5, 10, 25, 50 или 100 б.п. от цены покупки. Это от 0 до 1% от условной цены первой сессии. Начальные акции и выручка от продажи равны нулю для каждого среза.
 Нулевая ставка совпала с опубликованным контролем количества, пропусков и статуса входа R131 в {checks['matched']} из {checks['expected']} случаев
 
@@ -198,7 +203,8 @@ def _chapter(output, all_rows, checks, first, touches, all_slices):
 | --- | ---: | ---: | ---: | ---: | ---: |
 {affordability}
 
-«Все цели куплены» означает хотя бы одну акцию для каждой положительной цели условного среза. Дата без цели в этот числитель не входит.
+При 100 б.п. переход к нулю затронул {lost_at_max} из исходно положительных покупок. Хотя бы одна покупка есть в {any_at_max} из {max_cases} расчетов на этой ставке.
+Все положительные цели дают хотя бы одну акцию в {all_at_max} из {max_cases} расчетов. Дата без цели в этот числитель не входит.
 Нулевое количество по известной цене означает, что выделенный бюджет ниже стоимости одной акции. Пропущенная цена требует отдельной проверки
 
 | При 100 б.п. | Бюджет без цены, % целей | Округление, % целей | Номинал, % целей | Средняя комиссия, USD | Средний свободный остаток, USD |
@@ -207,7 +213,9 @@ def _chapter(output, all_rows, checks, first, touches, all_slices):
 
 Комиссия в 3 б.п. считается с удорожавшего номинала целых покупок. Свободный остаток складывается из исходной кассы и округления за вычетом комиссии.
 У E при 100 б.п. средняя уступка на действительно рассчитанных количествах равна {_text(e['mean_slippage_on_current_lots_usd'])} USD, а снятый номинал по исходной цене равен {_text(e['mean_removed_at_base_price_usd'])} USD.
-Прямое удорожание и уменьшение числа единиц совместно меняют платеж. Бюджет без цены в оплату не поступает
+Их разность дает изменение номинального платежа E на {_text(e['mean_net_nominal_delta_usd'])} USD. Для H изменение платежа равно {_text(books['H'][100]['mean_net_nominal_delta_usd'])} USD.
+При 100 б.п. у B количество равно нулю по {books['B'][100]['zero']} известным ценам. На эти цели приходится {_text(books['B'][100]['pct_zero_of_all_target_budget'], 4)}% назначенного бюджета.
+Доля B без цены составляет {_text(books['B'][100]['pct_missing_of_all_target_budget'])}%. Бюджет без цены в оплату не поступает
 
 | Политика | Вход | Срезов | Сокращенных целей при 100 б.п. | % всего назначенного бюджета | Все цели куплены |
 | --- | --- | ---: | ---: | ---: | ---: |

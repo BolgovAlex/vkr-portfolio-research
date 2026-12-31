@@ -59,8 +59,7 @@ def _stop(study, day, book, bp, prior, reason):
         "first_threshold_touch": None, "any_integer_touch": None,
     })
     study.stops.append({**key, "reason": reason})
-    if prior in PRIORS:
-        study.totals[book, prior, bp].update(attempted=1, stopped=1)
+    study.totals[book, prior, bp].update(attempted=1, stopped=1)
 
 
 def _threshold_checks(day, book, prior, initial, current, active, hints, bp):
@@ -203,17 +202,50 @@ def _book(study, job, signal, frame, book, order, w, problem, reference):
             study.thresholds[book, prior, label] += 1
 
 
+def _ordered_records(data, days):
+    """После локального отказа снова запросить следующий независимый сигнал"""
+    stream = None
+    blocked = False
+    last = days[-1]
+    for day in days:
+        if blocked:
+            yield day, None
+            continue
+        try:
+            if stream is None:
+                stream = iter(feed.records(data, first=day, through=last))
+            job, orders, _nodes = next(stream)
+        except OSError:
+            blocked = True
+            yield day, None
+            continue
+        except (KeyError, StopIteration, ValueError):
+            stream = None
+            yield day, None
+            continue
+        if (job.get("day"), job.get("end")) != (day, NEXT_CLOSE[day]) or set(orders) != set(feed.BOOKS):
+            stream = None
+            yield day, None
+            continue
+        yield day, (job, orders)
+
+
 def analyze(data, first=feed.LATE, through=feed.LAST, *, references=None):
     study = Study()
     days = feed.DAYS[feed.DAYS.index(first):feed.DAYS.index(through) + 1]
-    records = feed.records(data, first=first, through=through)
-    for day, (job, orders, _nodes) in zip(days, records, strict=True):
-        if (job["day"], job["end"]) != (day, NEXT_CLOSE[day]) or set(orders) != set(feed.BOOKS):
-            raise ValueError(f"{day}: структура сохраненного сигнала")
+    if not days:
+        raise ValueError("Нужен непустой календарь сигналов")
+    for day, record in _ordered_records(data, days):
+        if record is None:
+            for book in feed.BOOKS:
+                for bp in feed.BPS:
+                    _stop(study, day, book, bp, "UNKNOWN", "STOP_RECORDS")
+            continue
+        job, orders = record
         try:
             signal = _one(feed.signals, data, day)
             signal_problem = "MISSING_SIGNAL" if signal is None else None
-        except ValueError:
+        except (KeyError, OSError, ValueError):
             signal, signal_problem = None, "STOP_SIGNAL"
         weights, problems = {}, {}
         for book in feed.BOOKS:
@@ -234,7 +266,7 @@ def analyze(data, first=feed.LATE, through=feed.LAST, *, references=None):
                     problem = "STOP_FRAME_DATES"
                 else:
                     problem = None
-            except ValueError:
+            except (KeyError, OSError, ValueError):
                 problem = "STOP_FRAME"
             if problem is not None:
                 for book in weights:

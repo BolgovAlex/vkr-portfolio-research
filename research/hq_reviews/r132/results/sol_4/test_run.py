@@ -60,6 +60,49 @@ class RunTest(unittest.TestCase):
         self.assertTrue(all(r["reason"] == "MISSING_FRAME" for r in study.stops))
 
 
+    def test_bad_record_preserves_grid_and_later_book_slices(self):
+        old, signal, frame = frames()
+        first, final = old["day"], old["end"]
+        job = old | {"day": final, "end": feed.END}
+        signal = signal | {"day": final}
+        sessions = feed.sessions(feed.END)
+        span = sessions[sessions.index(final):]
+        entry = frame["nominal"][0] | {"anchor": final, "date": span[1]}
+        frame = {"start": final, "day": feed.END, "span": span, "nominal": [entry], "actions": []}
+        orders = dict.fromkeys(feed.BOOKS, {"x": (0.1, 0.05), "nav": 100.05, "prior": "FLAT"})
+
+        def records(root, *, first, through):
+            if first == old["day"]:
+                raise ValueError("Повреждено искусственное задание")
+            yield job, orders, None
+
+        with (
+            patch.object(feed, "records", side_effect=records),
+            patch.object(feed, "signals", return_value=iter((signal,))),
+            patch.object(feed, "accounts", return_value=iter((frame,))),
+        ):
+            study = run.analyze(Path(), first, final)
+        self.assertEqual(len(study.orders), 56)
+        self.assertTrue(all(r["positive"] is None for r in study.orders[:28]))
+        self.assertEqual(study.orders[28]["positive"], 1)
+        self.assertEqual(report._group(study.totals, "H", "ALL", 0)["attempted"], 2)
+
+    def test_control_mismatch_stops_before_altered_rates(self):
+        job, signal, frame = frames()
+        orders = {"x": (0.1, 0.05), "nav": 100.05, "prior": "STRICT"}
+        weights = run.target_weights(job, signal, orders["x"])
+        bad = {
+            "positive": "2", "missing": "0", "targets": "2", "zero": "0",
+            "prior": "STRICT", "calendar_prior": "STRICT", "priced_all": "True", "all_whole": "True",
+        }
+        study = run.Study()
+        with patch.object(feed, "size_at", wraps=feed.size_at) as sized:
+            run._book(study, job, signal, frame, "H", orders, weights, None, bad)
+        self.assertEqual(sized.call_count, 1)
+        self.assertEqual(len(study.orders), 7)
+        self.assertTrue(all(row["reason"] == "STOP_R131_CONTROL" for row in study.stops))
+
+
 class PublicationTest(unittest.TestCase):
     def test_singleton_interval_withheld_in_all_groups_until_new_support(self):
         study = run.Study()
