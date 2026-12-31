@@ -1,0 +1,98 @@
+{
+  "run_id": "R132_ASTRA_LIMIT_01",
+  "status": "COMPLETE",
+  "question_id": "R132.4",
+  "reason_for_run": "Проверить чувствительность порядка политик к фиксированному ограничению рангов",
+  "stage": "development",
+  "protocol_id": "R132 PLAN 4",
+  "code_version_or_hash": "c2ccd4008ad755f708009cbe41a9a7fafb900673",
+  "input_hashes": {
+    "astra.sha256": "a71a40ff3d9faba577a5712203ad6e10ad1c187c2a1e8021e836f818729a86d9",
+    "PLAN.md": "555d2b654e5578fd47ce77d0492340b92e04a216b29945b7ff4942db32d49ea4",
+    "CONTRACT.md": "0b6ba51f9905fff20d4b787c87a0626df408f2c47405ed2c2fce3ee3d5fda04f",
+    "ADMISSION.md": "704595a66a21e7e5a5d3d26d01cdcc737a3abea18e78bfe15026c14fd907838d",
+    "targets.gz": "34baa12b66599c4d8aeda8fd84bca9510605d9f12aced000e238c5b614068e26",
+    "jobs.gz": "6ad0e927cbfa61221a997fdf0efbfa66adf6afb17615dd43190ded23254b2176"
+  },
+  "data_period": "1996-12-31 / 2021-12-31",
+  "fit_label_cutoff": "Обучения нет, узлы R131",
+  "configuration": {
+    "rev": "a04954ea33760c355d9052e21ffa094844bcd534",
+    "accepted": "f2266043dcfbf99beb201f0e2f02cfe438b004a5",
+    "versions": {
+      "python": "3.13.2",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "threads": 1,
+    "clip": [
+      0.05,
+      0.95
+    ],
+    "floor": -1,
+    "fee": 0.0003,
+    "start_usd": 100000,
+    "gap_limit": 1e-07,
+    "x_tol": 1e-10,
+    "nav_relative_tol": 1e-09,
+    "tie_bp": 0.0001,
+    "budget": 705,
+    "training": 0,
+    "control": "R131",
+    "missing": "FLAT",
+    "text_sha256": "8d9fa86dbf1546d7f91b8b7f1764fdc16f021df5ee84974c5fd04284b04c29c5"
+  },
+  "seed": null,
+  "started_at": "2026-12-31T12:02:34Z",
+  "ended_at": "2026-12-31T12:02:38Z",
+  "outputs": [
+    "output/books.csv",
+    "output/calendar.csv",
+    "output/control.csv",
+    "output/gaps.csv",
+    "output/pairs.csv",
+    "output/scenarios.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "control_check": {
+      "checked": 1200,
+      "max_balance_error": 2.220446049250313e-16,
+      "max_relative_end": 0.0,
+      "max_relative_open": 0.0,
+      "max_share_error": 5.5402731014009277e-17
+    },
+    "eligible": 235,
+    "missing": 5,
+    "calls": 705,
+    "control_calls": 0,
+    "solve_calls": {
+      "B": 235,
+      "H": 235,
+      "M": 235
+    },
+    "gap_max": 9.93602841348711e-09,
+    "strict_after_gap": "STOP",
+    "original_missing_returns": "UNKNOWN",
+    "first_reversal": "1997-01-31"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "13 искусственных проверок",
+      "4 сверки публичной выдачи"
+    ],
+    "evidence": [
+      "ATTEMPTS.md",
+      "output/summary.json"
+    ],
+    "unresolved": [
+      "Общая приемка штаба"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
