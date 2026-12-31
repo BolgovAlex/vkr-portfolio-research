@@ -232,6 +232,7 @@ def display(value, scale=1, digits=2):
 def section(data):
     scope = data["scope"]
     g, late = data["geometry"]
+    robust = next(row for row in data["rules"] if row["period"] == STRICT and row["rule"] == "robust")
     lines = [
         "# Неизбежный оборот и экономия при той же стоимости акций",
         "",
@@ -244,23 +245,28 @@ def section(data):
         f"входящего капитала, сокращение старых долей до фиксированного потолка "
         f"{display(g['mean_clip_to_cap'], 100)}%, изменение общего вложения после этого "
         f"{display(g['mean_stock_balance'], 100)}%. Оставшиеся {display(g['optional_share'], 100)}% "
-        "полного оборота приходится на встречное изменение состава внутри отрезка",
+        "полного оборота приходятся на встречное изменение состава внутри отрезка",
         "",
         f"Пересчет потолка после меньшей комиссии дополнительно уменьшает минимум в среднем на "
-        f"{display(g['mean_conservative_gap'], 10000, 4)} б.п. оборота от входящего капитала. "
-        f"Разница превышает допуск на {g['gap_above_tolerance']} строгих сигналах. "
+        f"{display(g['mean_conservative_gap'], 10000, 4)} б.п. оборота от входящего капитала, "
+        f"или {display(g['mean_conservative_gap'], feed.BASE * NOMINAL, 4)} USD комиссии на условные 100 000 USD "
+        f"за месяц. Разница превышает допуск на {g['gap_above_tolerance']} строгих сигналах, "
+        f"еще на {g['gap_near_nonzero']} она ненулевая в пределах допуска. "
         f"Максимальная средняя экономия комиссии относительно полного перехода составляет "
-        f"{display(g['max_mean_fee_saving_usd_100k'], digits=2)} USD за месяц на условные 100 000 USD. "
+        f"{display(g['max_mean_fee_saving_usd_100k'])} USD за месяц на ту же условную сумму. "
+        f"Готовое правило robust дает {display(robust['mean_fee_saving_usd_100k'])} USD средней экономии. "
         "Граница относится к любой допустимой перестановке при той же стоимости акций F до комиссии",
         "",
-        "| Правило | Оборот, % входящего капитала | Сокращение, % | Акции после комиссии, % | Снижение доли акций, б.п. | Связывание 80% / 10% |",
+        "| Правило | Оборот, % входящего капитала | Сокращение, п.п. | Акции после комиссии, % | Снижение доли акций, б.п. | Связывание 80% / 10% |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in data["rules"]:
         if row["period"] == STRICT:
             lines.append(
-                f"| {row['rule']} | {display(row['mean_turn'], 100)} | {display(row['mean_reduction'], 100)} | "
-                f"{display(row['mean_post_fee_stock'], 100)} | {display(row['mean_post_fee_stock_reduction'], 10000, 4)} | "
+                f"| {row['rule']} | {display(row['mean_turn'], 100)} | "
+                f"{'База' if row['rule'] == 'full' else display(row['mean_reduction'], 100)} | "
+                f"{display(row['mean_post_fee_stock'], 100)} | "
+                f"{'База' if row['rule'] == 'full' else display(row['mean_post_fee_stock_reduction'], 10000, 4)} | "
                 f"{row['stock_binding']} / {row['name_binding']} |"
             )
     lines.extend([
@@ -273,7 +279,7 @@ def section(data):
         "при одной и той же стоимости акций F. [Формула и доказательство](../README.md)",
         "",
         f"В поздней части {late['signals']} сигналов, из них {late['ready']} с допуском. "
-        f"Положительный консервативный зазор есть на {late['gap_positive']} сигналах. "
+        f"Консервативный зазор превышает допуск на {late['gap_above_tolerance']} сигналах. "
         "Счетчики правил и численного края приведены отдельно. [Агрегаты](rules.csv)",
         "",
         "Это геометрическая граница на прежних состояниях H. Экономия относится к комиссии "
