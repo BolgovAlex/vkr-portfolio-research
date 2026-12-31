@@ -40,9 +40,9 @@ def inspect(row):
             and 0 <= wipe["scale"] <= guard["scale"] <= cap["scale"] <= 1, "Масштабы")
     # При полной потере обе границы должны свестись к одной проверке денег
     wipe_full = wipe["scale"] == cap["scale"]
-    zero_loss_margin = min(feed.slacks(row, wipe, 1, feed.ONE, Z)[:2])
-    require(zero_loss_margin * v == wipe["cash"] * v - worst >= 0
-            and (wipe_full or zero_loss_margin == 0), "Предел полной потери")
+    wipe_margin = min(feed.slacks(row, wipe, 1, feed.ONE, Z)[:2])
+    require(wipe_margin * v == wipe["cash"] * v - worst >= 0
+            and (wipe_full or wipe_margin == 0), "Предел полной потери")
 
     slacks = feed.slacks(row, guard, 1, feed.SHOCK, Z)
     d, r = cert["due_slack"], cert["remaining_slack"]
