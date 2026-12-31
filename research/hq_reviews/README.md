@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R140](r140/HQ_REVIEW_R140.md) | Условия выпуска покупок и бюджет S01 | [План](r140/PLAN.md), [данные и команды](r140/CONTRACT.md) |
+| [R140](r140/HQ_REVIEW_R140.md) | Когда выпускать покупки после продаж | [Результат](r140/acceptance/CHAPTER.md), [программа](r140/results/sol_4/README.md), [сводка](r140/acceptance/PROGRESS.md), [приемка](r140/acceptance/REVIEW.md) |
 | [R139](r139/HQ_REVIEW_R139.md) | Частичные заявки при пропущенных ценах | [Результат](r139/acceptance/CHAPTER.md), [проверка](r139/acceptance/REVIEW.md), [программа](r139/results/sol_4/README.md) |
 | [R138](r138/HQ_REVIEW_R138.md) | Простой резерв расходов и заявки в целых акциях | [Результат](r138/acceptance/CHAPTER.md), [проверка](r138/acceptance/REVIEW.md), [сборка](r138/acceptance/README.md) |
 | [R137](r137/HQ_REVIEW_R137.md) | Максимум вложений при недоступности выручки | [Результат](r137/acceptance/CHAPTER.md), [проверка](r137/acceptance/REVIEW.md), [сборка](r137/acceptance/README.md) |
