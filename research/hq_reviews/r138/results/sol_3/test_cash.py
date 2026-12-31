@@ -4,6 +4,7 @@ from fractions import Fraction as F
 import unittest
 
 from api import BUY, SELL, V, _settlement, cash
+from run import _block_safe, _usd_mean
 
 
 class CashTests(unittest.TestCase):
@@ -44,6 +45,17 @@ class CashTests(unittest.TestCase):
             self.assertEqual(z.balance["paid"], F(0))
             self.assertEqual(z.balance["pending"], F(V, 2) * (1 - SELL))
             self.assertEqual(z.balance["pending"], z.forced_pending)
+
+
+class DisclosureTests(unittest.TestCase):
+    def test_constant_offset_and_sparse_paired_difference(self):
+        full = [F(V)] * 6 + [F(V) - F(1, 100)]
+        self.assertIsNone(_usd_mean(full))
+        self.assertFalse(_block_safe({"nav": full}))
+        dense = [F(V) - F(i, 100) for i in range(1, 8)]
+        alternative = dense[:-1] + [dense[-1] - F(1, 100)]
+        self.assertEqual(_usd_mean(dense), "99999.96")
+        self.assertFalse(_block_safe({"safe": dense, "naive": alternative}))
 
 
 if __name__ == "__main__":
