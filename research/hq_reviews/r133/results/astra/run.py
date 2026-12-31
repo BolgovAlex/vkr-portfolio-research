@@ -53,7 +53,9 @@ def summarize(rows, observed):
             and 36*facts["ready"] <= facts["common_used"] <= 60*facts["ready"],
             "READY_HISTORY")
     require((facts["j16_pass"], facts["b_pass"]) == (237, 264), "SEPARATE_CONDITIONS")
+    recovery = next(r for r in rows if r["day"] > longest["last"] and r["ready"])
     return dict(counts=facts, longest=longest, cash_runs=runs, parts=parts,
+                phases=coverage.phases(rows, longest), recovery=recovery,
                 years=annual, horizon=horizon, distinct_common=len(observed),
                 full_years=sum(r["full_ready"] for r in annual),
                 no_active_years=[r["year"] for r in annual if not r["ready"]],
@@ -100,7 +102,7 @@ def main(repo, out, root):
     if rows:
         save_table(out, "admission", rows)
     if summary["status"] == "COMPLETE":
-        for name in ("years", "horizon", "cash_runs", "parts"):
+        for name in ("years", "horizon", "cash_runs", "parts", "phases"):
             save_table(out, name, summary[name])
         for name in ("capital", "loss_bp"):
             save_table(out, name, summary["prior_evidence"][name])

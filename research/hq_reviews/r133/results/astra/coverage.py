@@ -99,6 +99,21 @@ def runs(rows, by_reason=False) -> Iterator[dict]:
                    reason=label_value, **stats(group))
 
 
+def phases(rows, block):
+    """Показать, как менялась одна и та же причина при появлении первых кандидатов"""
+    group = [r for r in rows if block["start"] <= r["day"] <= block["last"]]
+    result = []
+    for (reason, empty), dates in groupby(group, lambda r: (r["reason"], r["empty"])):
+        dates = list(dates)
+        part: dict = dict(first=dates[0]["day"], last=dates[-1]["day"], months=len(dates),
+                          reason=reason, empty=empty)
+        for key in ("size", "common", "good"):
+            part[key + "_min"] = min(d[key] for d in dates)
+            part[key + "_max"] = max(d[key] for d in dates)
+        result.append(part)
+    return result
+
+
 def calendar_counts(rows, observed):
     """Календарные месяцы считаются однократно даже при пересечении окон"""
     t = [month(r["day"]) for r in rows]
