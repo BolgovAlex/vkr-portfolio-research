@@ -1,0 +1,75 @@
+{
+  "run_id": "R133-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "US-HBM-HISTORY-RELEASE",
+  "reason_for_run": "Финальный выпуск истории на сохраненных решениях и отдельных срезах",
+  "stage": "development",
+  "protocol_id": "d0bb5d0b8029cedcc18b96422c40917f8dc6f055",
+  "code_version_or_hash": "20dbdbd27262e51c6f4405b8debf3e6b150b44a3",
+  "input_hashes": {
+    "research/hq_reviews/r132/local.sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3",
+    "research/hq_reviews/r133/feed.py": "d04361f581c40aa5016535119ee5eb98b6eb0b40d982dad4bba4403183d74d03",
+    "research/hq_reviews/r133/PLAN.md": "43abcd36d0f3754aa11e161dce47038638b74b56392e178f027a486080768cbf",
+    "research/hq_reviews/r133/acceptance/PLAN.md": "093a4980fb0ae80caf85dc8dbdbfd5d0170ca4cb37281bfe6c7136ce1b94d5e1",
+    "research/hq_reviews/r133/results/astra/output/summary.json": "48ac5f538915fb6ae031105836b5a0aa64fb43388ee839c0f46d2c579b29adec",
+    "research/hq_reviews/r133/results/sol_1/output/summary.json": "e3e9da8162508cc794ac09ff80d22b181a70f0d0b1896585c23ea24a3c903313",
+    "research/hq_reviews/r133/results/sol_2/output/summary.json": "f89bece9d026d518eb6e20a5df98d759766a0161d77821a017fda7a80971528d",
+    "research/hq_reviews/r133/results/sol_3/output/summary.json": "8c34e7e82df7613598e8434b881e9789f638a75389e4aac2076b41b12e0f9862",
+    "research/hq_reviews/r133/results/sol_4/output/summary.json": "f6cc895699b47c3bf36c1336c19da668e992875fe344d5bda64b16fb69fb5c7e"
+  },
+  "data_period": "1996-12-31 / 2021-12-31",
+  "fit_label_cutoff": "60 интервалов с окончанием строго до сигнала",
+  "configuration": {
+    "policies": [
+      "H",
+      "B",
+      "M",
+      "E"
+    ],
+    "fee": 0.0003,
+    "nominal_start": "2010-07-30",
+    "initial": 100000,
+    "versions": "CPython 3.13.2, NumPy 2.3.5, SciPy 1.17.0, threadpoolctl 3.6.0",
+    "threads": 1,
+    "solves": 0,
+    "training": 0,
+    "assignment": "74fb54e6d988e543b390e061de7fc48b30609eb8",
+    "aggregate_plan": "d0bb5d0b8029cedcc18b96422c40917f8dc6f055"
+  },
+  "seed": null,
+  "started_at": "2026-12-31T12:49:21Z",
+  "ended_at": "2026-12-31T12:56:17Z",
+  "outputs": [
+    "output/after.jsonl",
+    "output/coverage.json",
+    "output/history.json",
+    "output/report.html",
+    "output/signals.jsonl"
+  ],
+  "metrics": {
+    "common_months": 270,
+    "conditional_months": 300,
+    "eligible": 235,
+    "cash": 65,
+    "nominal_rows": 548,
+    "wide_market_years": 0
+  },
+  "errors": [
+    "На первой сверке обнаружены две записи отсутствующей общей сессии, пустое поле у Sol 4 и UNKNOWN у Sol 3. Сверяем каждую с календарем и сохраняем неизвестный статус на последней дате"
+  ],
+  "review": {
+    "reviewer": "independent_reviewer",
+    "checks": [
+      "Календарь, учет и порядок времени",
+      "Сопоставление трех таблиц сигналов и двух таблиц количеств",
+      "Команды, примеры и чистая копия"
+    ],
+    "evidence": [
+      "REVIEW.md",
+      "inputs.json"
+    ],
+    "unresolved": []
+  },
+  "student_decision": null,
+  "supersedes": null
+}

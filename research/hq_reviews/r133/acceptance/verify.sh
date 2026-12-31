@@ -22,6 +22,6 @@ do
     diff -qr "$r/output" "$out/$role"
 done
 R133_DATA="$data" "$py" -I -B -m unittest discover -s "$a"
-"$py" -I -B "$a/joint.py" "$out/joint"
+"$py" -I -B "$a/joint.py" "$data" "$out/joint"
 "$py" -I -B "$a/render.py" "$out/joint"
 diff -qr "$a/output" "$out/joint"
