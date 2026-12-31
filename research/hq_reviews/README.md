@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R147](r147/HQ_REVIEW_R147.md) | Способы сокращения позиций и граница вложений | [План](r147/PLAN.md), [данные и команды](r147/CONTRACT.md) |
 | [R146](r146/HQ_REVIEW_R146.md) | Предел падения и размер позиции | [Результат](r146/acceptance/CHAPTER.md), [проверка](r146/acceptance/REVIEW.md), [повтор](r146/acceptance/README.md) |
 | [R145](r145/HQ_REVIEW_R145.md) | Защита капитала на год | [Результат](r145/acceptance/CHAPTER.md), [проверка](r145/acceptance/REVIEW.md), [прогресс](r145/acceptance/PROGRESS.md) |
 | [R144](r144/HQ_REVIEW_R144.md) | Выбор структуры по прогнозу преимущества | [Результат](r144/acceptance/CHAPTER.md), [проверка](r144/acceptance/REVIEW.md), [повтор](r144/acceptance/README.md) |
