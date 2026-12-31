@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R152](r152/HQ_REVIEW_R152.md) | Прогноз нелинейной части роста и размер вложения | [План](r152/PLAN.md), [данные и команды](r152/CONTRACT.md) |
+| [R152](r152/HQ_REVIEW_R152.md) | Прогноз нелинейной части роста и размер вложения | [Результат](r152/acceptance/CHAPTER.md), [проверка](r152/acceptance/REVIEW.md), [повтор](r152/acceptance/README.md) |
 | [R151](r151/HQ_REVIEW_R151.md) | Управление известной частью счета | [Результат](r151/acceptance/CHAPTER.md), [проверка](r151/acceptance/REVIEW.md), [учебный счет](r151/acceptance/README.md) |
 | [R150](r150/HQ_REVIEW_R150.md) | Целые заявки и недоисполнение продаж | [Результат](r150/acceptance/CHAPTER.md), [проверка](r150/acceptance/REVIEW.md), [прогресс](r150/acceptance/PROGRESS.md), [учебный пример](r150/acceptance/README.md) |
 | [R149](r149/HQ_REVIEW_R149.md) | Сокращение только покупок | [Результат](r149/acceptance/CHAPTER.md), [проверка](r149/acceptance/REVIEW.md), [повтор](r149/acceptance/README.md) |
