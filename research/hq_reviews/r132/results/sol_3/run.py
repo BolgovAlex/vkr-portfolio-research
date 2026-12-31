@@ -75,6 +75,18 @@ def _fmt(value):
     return str(value).replace(".", ",") if value is not None else UNKNOWN
 
 
+def _rates(rights, bps):
+    fields = (
+        "compared", "positive", "missing", "positive_to_zero", "reduced_positive",
+        "pending", "unresolved", "shared", "common_evaluated", "retained_pending_amount_changed",
+        "slices_with_retained_disagreement",
+    )
+    return {
+        str(bp): {k: sum(books["all"][str(bp)][k] for books in rights.values()) for k in fields}
+        for bp in bps
+    }
+
+
 def section(data):
     cash, rights = data["cash"], data["rights"]
     table = [
@@ -109,6 +121,17 @@ def section(data):
                       f"{zero['shared']} / {top['shared']} |")
     flat = sum(rights[book]["FLAT"]["0"]["slices"] for book in rights)
     strict = sum(rights[book]["STRICT"]["0"]["slices"] for book in rights)
+    rates = [
+        "| Ставка, б.п. | Меньше, но положительные | Переходы к нулю | В ожидании | Изменился известный размер ожидаемого права |",
+        "| ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for bp in sorted(data["rates"], key=int):
+        r = data["rates"][bp]
+        rates.append(f"| {bp} | {r['reduced_positive']} | {r['positive_to_zero']} | {r['pending']} | "
+                     f"{r['retained_pending_amount_changed']} |")
+    top = data["rates"]["100"]
+    top_strict = sum(rights[book]["STRICT"]["100"]["retained_pending_amount_changed"] for book in rights)
+    top_flat = sum(rights[book]["FLAT"]["100"]["retained_pending_amount_changed"] for book in rights)
     return "\n".join([
         "## Денежные месяцы и календарь старых прав",
         "",
@@ -122,7 +145,7 @@ def section(data):
         f"долей во всей группе и {_fmt(long['coverage_pct'])}% в непрерывном блоке. "
         f"Полных месяцев {all_cash['statuses'].get('FULL', 0)}, частичных "
         f"{all_cash['statuses'].get('PARTIAL', 0)}, без результата {all_cash['statuses'].get('NO_OUTCOME', 0)}. "
-        "Таблица показывает доли всего исходного капитала в среднем на месяц. "
+        "Таблица показывает доли всего исходного капитала в среднем на месяц. Столбцы округлены отдельно. "
         "Изменение состава определяется по метке. Оно не подтверждает прекращение торгов выпуском",
         "",
         *membership,
@@ -133,8 +156,8 @@ def section(data):
         f"{_fmt(all_cash['scenario_difference_bp'])} б.п. и меняет знак в "
         f"{all_cash['scenario_sign_changed']} месяцах во всей группе. "
         f"В непрерывном блоке сдвиг {_fmt(long['scenario_difference_bp'])} б.п., смен знака "
-        f"{long['scenario_sign_changed']}. Это чувствительность к заданной подстановке. "
-        "Частоты относятся к числу месяцев в каждой строке таблицы",
+        f"{long['scenario_sign_changed']}. Строгое сравнение с деньгами на всех этих датах остается "
+        "UNKNOWN из-за неполных исходов. Частоты относятся к числу месяцев в каждой строке таблицы",
         "",
         f"На {data['late_signals']} поздних датах отдельно рассчитаны целые количества "
         "из сохраненных целей и входящего капитала четырех политик. Ставки 0, 1, 5, 10, 25, 50 и "
@@ -145,11 +168,17 @@ def section(data):
         "",
         *sizing,
         "",
-        f"На всей сетке исчезновение положительного количества объясняет "
-        f"{data['grid']['lost_accrued']} выпадений уже возникших прав при сравнении с нулевой ставкой. "
-        f"У сохранившихся позиций выявлено {data['grid']['retained_status_changed']} изменений "
-        "статуса срока выплаты. Изменение известной суммы на сохранившемся количестве может "
-        "возникать без изменения срока. Записи по разным ставкам составляют отдельные проверки. "
+        f"На каждой ставке проверяется {data['rates']['0']['compared']} срезов четырех политик. "
+        f"У общей сессии знаменатель {top['common_evaluated']} среза. "
+        "В следующей таблице число сокращенных положительных количеств сопоставляется с "
+        f"{data['rates']['0']['positive']} положительными позициями при нулевой ставке. "
+        f"У сохранившихся позиций смен статуса срока {data['grid']['retained_status_changed']} по всей сетке",
+        "",
+        *rates,
+        "",
+        f"При 100 б.п. изменился известный размер {top['retained_pending_amount_changed']} "
+        f"из {top['pending']} ожидаемых прав. Изменения относятся к {top_strict} записям STRICT и "
+        f"{top_flat} записям FLAT. "
         "Фактические выплаты, расходуемость и рыночное исполнение UNKNOWN. Подача STOP",
         "",
     ])
@@ -173,9 +202,10 @@ def main(argv=None):
     sessions = SessionCalendar(feed.sessions(feed.END))
     control = _control(hq / "r131/acceptance/output/positions.csv")
     rights, errors = _rights(feed, args.data, audit, sessions, control)
+    summarized_rights = audit.rights_summary(rights, feed.BOOKS, feed.BPS)
     summary = dict(
         revision=REVISION, accepted_R131=R131, late_signals=len(feed.DAYS) - feed.DAYS.index(feed.LATE),
-        cash=audit.cash_summary(cash, values), rights=audit.rights_summary(rights, feed.BOOKS, feed.BPS),
+        cash=audit.cash_summary(cash, values), rights=summarized_rights, rates=_rates(summarized_rights, feed.BPS),
         grid=dict(
             rows=len(rights),
             zero_control_matches=sum(r["control"] == "MATCH" for r in rights),
