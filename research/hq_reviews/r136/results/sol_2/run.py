@@ -26,6 +26,7 @@ def build(rows, issue):
                  strict_signals=len(strict), strict_ready=sum(r.ready for r in strict))
     rules = list(study.rule_totals(common))
     contrasts = list(study.contrasts(strict, common))
+    study.repeat_known_totals(contrasts)
     public = {(r["control"], r["metric"]) for r in contrasts if r["group"] == "ALL" and r["status"] == "OK"}
     cis = list(study.intervals(strict, public))
     complete = not issue and len(common) == study.COUNTS["STRICT"]
@@ -80,8 +81,9 @@ def section(report):
     rules = []
     for r in report["rules"]:
         largest = None if r["largest_bps"] is None else r["largest_bps"] / 100
+        tail = fmt(r["tail_bps"]) if r["tail_bps"] is not None else "WITHHELD" if r["comparable"] else "UNKNOWN"
         rules.append(
-            f'| {r["rule"]} | {fmt(r["growth_bps"])} | {fmt(r["tail_bps"])} | '
+            f'| {r["rule"]} | {fmt(r["growth_bps"])} | {tail} | '
             f'{r["nonpositive"]} / {r["comparable"]} | {fmt(largest)} |'
         )
     sensitivity = ", ".join(f'{size} мес. {ci_text(ci["full", size, "growth"])}' for size in study.BLOCKS)
@@ -108,7 +110,7 @@ def section(report):
 | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(rules)}
 
-Нижний хвост - среднее худших ровно 5% месячных наблюдений. Граничное наблюдение включено дробно. Неположительные месяцы включают нулевой лог-рост
+Нижний хвост - среднее худших ровно 5% месячных наблюдений. Граничное наблюдение включено дробно. Неположительные месяцы включают нулевой лог-рост. WITHHELD обозначает итог, по которому одна оценка или разность оценок выделяет малую группу
 
 Активных сигналов с положительным необязательным оборотом {coverage["active"]}. На {coverage["disagreement"]} из них исторический прогноз и бустинг дают разные рекомендации по знаку прироста от полного перехода. Нулевой прирост означает выбор удержания. Близость к границе зарегистрирована на {coverage["near_boundary"]} активных сигналах, исходное правило применено без округления
 
@@ -116,11 +118,11 @@ def section(report):
 | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(secondaries)}
 
-Вклад разногласий делится на общий строгий знаменатель. Поздние наблюдения описаны счетчиками и знаками, часть капитала H в этом окне условна. Для раскрытия эффекта подгруппы проверены ее дополнения и пересечения
+Вклад разногласий делится на общий строгий знаменатель. Если все ненулевые вклады лежат в одной подгруппе, ее числитель совпадает с общим итогом. Поздние наблюдения описаны счетчиками и знаками, часть капитала H в этом окне условна
 
 ## Критерии
 
-Основной порог допустимой потери равен минус {delta} б.п. Нижняя граница интервала robust против full должна быть строго выше порога, а средний оборот ниже. Результат - {verdicts[gate["advance"]]}
+Основной порог допустимой потери равен минус {delta} б.п. Нижняя граница интервала robust против full должна быть строго выше порога, а средний оборот ниже. Результат - {verdicts[gate["advance"]]}. Допуск проверяет размер возможной потери и сам по себе допускает снижение месячного роста
 
 Добавочный вклад бустинга требует среднего преимущества не меньше {delta} б.п. и строго положительной нижней границы по обеим парам. Против history результат - {verdicts[gate["ml_vs_history"]]}, против half - {verdicts[gate["ml_vs_half"]]}. Совместный результат - {verdicts[gate["ml"]]}
 
@@ -135,16 +137,20 @@ def write_csv(path, rows):
         writer.writerows({k: "UNKNOWN" if v is None else v for k, v in row.items()} for row in rows)
 
 
-def main(repo, output, root):
-    rows, issue = study.read(root)
-    report = build(rows, issue)
-    report["input_manifest_sha256"] = sha256((repo / TASK / "sol_2.sha256").read_bytes()).hexdigest()
+def write_report(output, report):
     output.mkdir(parents=True, exist_ok=False)
     for key in TABLES:
         write_csv(output / f"{key}.csv", report[key])
     (output / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
                                         encoding="utf-8")
     (output / "section.md").write_text(section(report), encoding="utf-8")
+
+
+def main(repo, output, root):
+    rows, issue = study.read(root)
+    report = build(rows, issue)
+    report["input_manifest_sha256"] = sha256((repo / TASK / "sol_2.sha256").read_bytes()).hexdigest()
+    write_report(output, report)
     print(report["status"], f'{report["scope"]["signals"]}/{sum(study.COUNTS.values())}')
 
 

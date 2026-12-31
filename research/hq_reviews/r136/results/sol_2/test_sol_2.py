@@ -58,6 +58,12 @@ class StudyTests(unittest.TestCase):
     def test_disclosure_rejects_small_differences_of_broad_totals(self):
         vectors = dict(full=[0.0001] * 8, half=[0.0001] * 7 + [0.0002], floor=[0.0] * 8)
         self.assertEqual(study.safe_names(vectors), {"full"})
+        main = dict(control="full", metric="growth", group="ALL", nonzero=8, common_pairs=20, mean_bps=1, status="OK")
+        active = dict(main, group="ACTIVE", common_pairs=10, mean_bps=None, status="WITHHELD")
+        minority = dict(active, group="DISAGREE", nonzero=7)
+        study.repeat_known_totals([main, active, minority])
+        self.assertEqual(active["mean_bps"], 2)
+        self.assertIsNone(minority["mean_bps"])
 
     def test_threshold_uses_strict_lower_bound_and_both_controls(self):
         row = SimpleNamespace(contrasts={

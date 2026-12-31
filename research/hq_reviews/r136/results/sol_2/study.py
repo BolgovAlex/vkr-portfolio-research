@@ -211,6 +211,20 @@ def late_counts(rows):
                        sign="WITHHELD" if tiny(values) else band(fsum(values) if values else None))
 
 
+def repeat_known_totals(rows):
+    """Если дополнение нулевое, среднее подгруппы повторяет уже открытый итог"""
+    totals = {(r["control"], r["metric"]): r for r in rows if r["group"] == "ALL"}
+    for row in rows:
+        if row["group"] == "ALL" or row["status"] != "WITHHELD":
+            continue
+        total = totals[row["control"], row["metric"]]
+        if total["status"] == "OK" and total["nonzero"] == row["nonzero"] and row["common_pairs"] >= 5:
+            row["mean_bps"] = total["mean_bps"] * total["common_pairs"] / row["common_pairs"]
+            if row["group"] == "DISAGREE":
+                row["contribution_bps"] = total["mean_bps"]
+            row["status"] = "OK"
+
+
 def circular(n, length):
     starts = np.random.default_rng(SEED).integers(0, n, size=(REPEATS, (n + length - 1) // length))
     return ((starts[:, :, None] + np.arange(length)) % n).reshape(REPEATS, -1)[:, :n]
