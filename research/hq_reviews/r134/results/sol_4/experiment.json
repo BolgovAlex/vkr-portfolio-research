@@ -1,0 +1,153 @@
+{
+  "run_id": "R134-sol_4-temporal-link-exit",
+  "status": "completed_role_checks",
+  "question_id": "R134-sol_4",
+  "reason_for_run": "Парное сравнение прогноза потери связи с контролем по стажу",
+  "stage": "development",
+  "protocol_id": "77c41363ff6986c6f5d206c9e938b0889e5b7e15",
+  "code_version_or_hash": "00e798b357c75bab24b59b1b70adaec0f6dc5e99",
+  "input_hashes": {
+    "base_git_commit": "04689b93fe01160e8ccb3f9e99b1a50361aa6ea3",
+    "r134_sol_4_public_manifest_sha256": "67ce305fb8a40256a285e4371f1c39b75b39f10df2311711345925625ffd9d47",
+    "r132_targets_archive_expected_sha256": "34baa12b66599c4d8aeda8fd84bca9510605d9f12aced000e238c5b614068e26"
+  },
+  "data_period": {
+    "region": "US",
+    "first_signal": "1996-12-31",
+    "last_signal": "2021-11-30",
+    "strict_end": "2019-06-28",
+    "last_allowed_close": "2021-12-31"
+  },
+  "fit_label_cutoff": "Для каждого t обучающий переход завершен строго раньше t",
+  "configuration": {
+    "data": "R134_DATA, допущенный поток feed.signals",
+    "python": "CPython 3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "threads": 1,
+    "warmup_dates": 24,
+    "l2_slopes": 1,
+    "gradient_infinity_tolerance": 1e-06,
+    "commands": [
+      "shasum -a 256 -c research/hq_reviews/r134/sol_4.sha256",
+      "\"$PY\" -W error -I -B -m unittest discover -s \"$r\"",
+      "/usr/bin/time -lp \"$PY\" -W error -I -B \"$r/run.py\" \"$PWD\" \"$out\" \"$R134_DATA\"",
+      "diff -qr \"$r/output\" \"$out\""
+    ]
+  },
+  "seed": null,
+  "started_at": "2026-12-31T13:27:34Z",
+  "ended_at": "2026-12-31T13:31:36Z",
+  "attempts": [
+    {
+      "stage": "first_historical_calculation",
+      "code": "3822b9662ca7a435dc078050b353ef6fe7abba9c",
+      "status": "STOP",
+      "fit_attempts": 210,
+      "completed_models": 208,
+      "stops": [
+        {
+          "day": "2014-06-30",
+          "reason": "LOGIT_GRADIENT"
+        },
+        {
+          "day": "2017-11-30",
+          "reason": "LOGIT_GRADIENT"
+        }
+      ],
+      "remedy": "Доводка той же задачи до фиксированного порога по градиенту"
+    },
+    {
+      "stage": "successful_local_calculation",
+      "code": "0104ab2f90ed67913ad152b2a0678d3e8697eb2d",
+      "status": "OK",
+      "started_at": "2026-12-31T13:29:36Z",
+      "ended_at": "2026-12-31T13:29:37Z",
+      "fit_attempts": 210,
+      "completed_models": 210,
+      "wall_seconds": 1.44,
+      "max_rss_bytes": 131121152
+    },
+    {
+      "stage": "deterministic_final_repeat",
+      "code": "00e798b357c75bab24b59b1b70adaec0f6dc5e99",
+      "status": "OK",
+      "started_at": "2026-12-31T13:31:34Z",
+      "ended_at": "2026-12-31T13:31:36Z",
+      "public_files_match_byte_for_byte": true
+    },
+    {
+      "stage": "strict_prefix_boundary",
+      "code": "00e798b357c75bab24b59b1b70adaec0f6dc5e99",
+      "status": "OK",
+      "through": "2019-06-28",
+      "strict_brier_calibration_scope_and_outcomes_match": true
+    }
+  ],
+  "outputs": [
+    "output/brier.csv",
+    "output/calibration.csv",
+    "output/outcomes.csv",
+    "output/purchases.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "output_hashes": {
+    "output/brier.csv": "00c9bde19748948f8a107c0cad53906cf7485b062b381b01d8fac40fbca41bce",
+    "output/calibration.csv": "36904ebbfe48f83b356b515e192d576d987e3fc5e692883626a6ec8e36dc22a2",
+    "output/outcomes.csv": "93e14632f28f74b2673fb6c9c0c9b4b9bde2dba3b674d68cc51ce0acd19ce599",
+    "output/purchases.csv": "595ac94aab5fd74caa3e992038fceadba9ce6965f21696ef0846002e4a4cb5e5",
+    "output/section.md": "5a768dd53f7cab7d8bdc2da62955e3112ae110c714671dc0837a7795684d4dba",
+    "output/summary.json": "802ea806c81aef15dea14a3cc33cdc3c87c201f97756b2e81dd39f1e4c53b324"
+  },
+  "metrics": {
+    "signals": 300,
+    "ready": 235,
+    "strict_signals": 270,
+    "strict_ready": 205,
+    "evaluated": 180,
+    "full_evaluated": 209,
+    "author_tests_passed": 19,
+    "role_manifest_matches": 65,
+    "strict_brier_tenure": 0.2151654996739317,
+    "strict_brier_logit": 0.1961723785352438,
+    "strict_logit_minus_tenure": -0.018993121138687993,
+    "new_portfolio_decisions": "STOP",
+    "actual_execution": "UNKNOWN"
+  },
+  "errors": [
+    {
+      "scope": "FIRST_RUN",
+      "status": "STOP",
+      "reason": "Недостигнутая норма градиента на двух сигналах",
+      "resolution": "Подтверждена сходимость на всех 210 датах при той же функции потерь"
+    },
+    {
+      "scope": "FIRST_RUN_WRAPPER",
+      "status": "FIXED",
+      "reason": "Зарезервированная переменная zsh дала код 1 после записи результата Python",
+      "resolution": "В повторе код завершения сохранен в отдельной переменной"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "Авторские тесты",
+      "Подмена будущего на синтетике",
+      "Побайтный повтор",
+      "Строгий префикс"
+    ],
+    "evidence": [
+      "output/summary.json",
+      "output/brier.csv"
+    ],
+    "unresolved": [
+      "Экономия оборота",
+      "Реальное исполнение",
+      "Независимое окно"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
