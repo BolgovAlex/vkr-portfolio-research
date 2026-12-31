@@ -26,10 +26,15 @@ class Slice:
     results: dict
 
 
-def collect(rows, strict_end):
-    scope = dict.fromkeys((
+def counters():
+    return dict.fromkeys((
         "signals", "ready", "strict_signals", "strict_ready", "strict_rank_ok", "strict_link_ok",
     ), 0)
+
+
+def collect(rows, strict_end, scope=None):
+    if scope is None:
+        scope = counters()
     windows = {"strict": [], "later": []}
     for row in rows:
         strict = row["end"] <= strict_end
@@ -170,8 +175,8 @@ def economics(window, name, common, withheld=False):
     )
 
 
-def summarize(rows, strict_end):
-    scope, windows = collect(rows, strict_end)
+def summarize(rows, strict_end, *, scope=None):
+    scope, windows = collect(rows, strict_end, scope)
     common = {key: matched(slices) for key, slices in windows.items()}
     supports, stresses, monetary = [], [], []
     for name in METHODS:
@@ -198,13 +203,13 @@ def section(result):
     scope = result["scope"]
     support_rows = {r["method"]: r for r in result["support"] if r["window"] == "strict"}
     stress_rows = {(r["method"], r["stress_bp"]): r for r in result["stress"] if r["window"] == "strict"}
-    econ = {r["method"]: r for r in result["economics"] if r["window"] == "strict"}
-    later = {r["method"]: r for r in result["economics"] if r["window"] == "later"}
-    full = {r["method"]: r for r in result["economics"] if r["window"] == "all"}
+    economy = {(r["window"], r["method"]): r for r in result["economics"]}
     first = support_rows["logit"]
-    logit = econ["logit"]
+    logit = economy["strict", "logit"]
     logit_10 = stress_rows["logit", 10]
     logit_50 = stress_rows["logit", 50]
+    joint_10 = logit_10["joint_ok"] - logit_10["exposure_pass_in_zero_band"]
+    joint_50 = logit_50["joint_ok"] - logit_50["exposure_pass_in_zero_band"]
     full_logit = next(r for r in result["support"] if r["window"] == "all" and r["method"] == "logit")
     lines = [
         "# Допустимая доплата при переносе части покупки",
@@ -213,33 +218,40 @@ def section(result):
         f"из них {scope['strict_ready']} допущены и {scope['strict_link_ok']} допущены после прогрева прогноза связи. "
         f"Логистика дала {first['moved']} переводов. При ухудшении цены перемещенной части на 10 б.п. "
         f"касса выдержала {logit_10['cash_ok']} из {logit_10['cash_known']} проверяемых переводов, "
-        f"а касса и весовые лимиты вместе - {logit_10['joint_ok']} из {logit_10['joint_known']}. "
-        f"При 50 б.п. оба условия выполнены в {logit_50['joint_ok']} из {logit_50['joint_known']} случаев. "
-        f"В {logit_10['cash_ok_exposure_fail']} случаях на 10 б.п. положительный модельный остаток "
-        "сочетался с выходом за весовой лимит",
+        f"а по машинному запасу касса и весовые лимиты вместе выдержали {logit_10['joint_ok']} "
+        f"из {logit_10['joint_known']}. В {logit_10['cash_ok_exposure_fail']} случаях на 10 б.п. "
+        "положительный модельный остаток сочетался с выходом за весовой лимит. При обнулении "
+        f"запаса в пределах численного допуска оба условия выдержали {joint_10} из {logit_10['joint_known']} "
+        f"переводов при 10 б.п. и {joint_50} из {logit_50['joint_known']} при 50 б.п.",
         "",
         "После исходных продаж, включая выходы из прежнего состава, покупок и комиссии остаток сверяется "
         "с разностью между капиталом после комиссии и стоимостью акций. Доплата за перенос доли d "
         "при смещении s равна d × s × (1 + 0,0003) входящего капитала. Она уменьшает свободный остаток "
-        "и капитал, используемый в знаменателе весов. При фиксированных отметках выше всего риск нарушения "
-        "у позиции или всей акционной доли, уже подошедшей к потолку. Равенство граничному весу допустимо",
+        "и капитал, используемый в знаменателе весов. На исходных отметках равенство граничному весу допустимо",
         "",
         "Из исходных лимитов следует общий запас по модельной кассе. Продажи составляют не более 100% "
         "входящего капитала, покупки - не более 80%, поэтому начальная комиссия не превышает 0,054%. "
         "Модельный остаток составляет не менее 20% капитала после комиссии. Ухудшение 100 б.п. "
         "на максимальном переводе в 1% капитала расходует не более 0,010003% входящего капитала, "
-        "включая добавочную комиссию. Этот вывод справедлив для формального остатка модели",
+        "включая добавочную комиссию. "
+        f"На строгих датах минимальный расчетный остаток составил {_ru(first['cash_min_pct'], 4)}% "
+        "входящего капитала. В примере со счетом 100 000 USD перевод 1% стоимости счета при 10 б.п. "
+        "требует доплаты 1,0003 USD. Если новый выпуск уже занимает ровно 10% капитала после комиссии, "
+        "любой положительный расход понижает знаменатель и выводит его вес за лимит",
         "",
-        "| Правило | Переводы | Запас по весам 0 б.п. | Касса и лимиты при 10 б.п. | При 50 б.п. | Общие даты для USD | Экономия, USD | Безразличие, б.п. |",
+        "| Правило | Переводы | Запас по весам 0 б.п. | Касса и лимиты при 10 б.п. по машинному запасу | При 50 б.п. | Общие даты для USD | Экономия, USD | Безразличие, б.п. |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for name in METHODS:
-        s, a, b, e = support_rows[name], stress_rows[name, 10], stress_rows[name, 50], econ[name]
+        s, a, b = support_rows[name], stress_rows[name, 10], stress_rows[name, 50]
+        e = economy["strict", name]
         lines.append(
             f"| {name} | {s['moved']} | {s['exposure_limit_zero']}/{s['exposure_limit_known']} | "
             f"{a['joint_ok']}/{a['joint_known']} | {b['joint_ok']}/{b['joint_known']} | "
             f"{e['common']} | {_ru(e['saving_usd'])} | {_ru(e['break_even_bp'])} |"
         )
+    later = economy["later", "logit"]
+    full = economy["all", "logit"]
     lines += [
         "",
         "Экономия относительно keep относится к одной условной продаже на следующем сигнале. "
@@ -247,30 +259,30 @@ def section(result):
         "Для агрегатного порога делим сумму экономии в USD на сумму доплат в USD на единицу смещения цены. "
         f"У логистики на {logit['common']} общих датах числитель равен {_ru(logit['saving_usd'])} USD, "
         f"а доплата уже при 10 б.п. равна {_ru(logit['stress_10bp_usd'])} USD. "
+        f"На этой ставке экономия покрывает доплату у {logit_10['saving_covers']} из "
+        f"{logit_10['break_even_known']} переводов с известным исходом. "
         f"Положительная индивидуальная ставка безразличия есть у {first['break_even_positive']} из "
         f"{first['break_even_known']} переводов с известным исходом. "
-        f"Положительная доплата одновременно покрывается будущей экономией и укладывается в оба лимита "
-        f"у {first['positive_joint_premium']} переводов. "
+        f"По машинным остаткам положительная доплата одновременно покрывается будущей экономией "
+        f"и укладывается в оба лимита у {first['positive_joint_premium']} переводов. "
         "Будущая экономия в текущем месяце остается вне кассы",
         "",
-        f"На позднем участке условная экономия логистики на {later['logit']['common']} общих датах "
-        f"соответствует порогу {_ru(later['logit']['break_even_bp'])} б.п., по всем датам порог "
-        f"равен {_ru(full['logit']['break_even_bp'])} б.п. "
-        f"На строгом участке у logit цензурировано по следующему составу {first['next_unknown']} дат, "
-        f"общий отказ следующего состава есть на {first['next_rejected']} датах. "
+        f"На позднем участке условная экономия логистики на {later['common']} общих датах "
+        f"соответствует порогу {_ru(later['break_even_bp'])} б.п., по всем датам порог "
+        f"равен {_ru(full['break_even_bp'])} б.п. "
+        f"Общий отказ следующего состава отмечен на {first['next_rejected']} строгих датах. "
         f"На всем горизонте для logit экономия неизвестна на "
         f"{full_logit['future_unknown']} допущенных датах, в том числе на "
         f"{full_logit['future_unknown_with_next']} датах с известным следующим составом. "
         "При нулевом действии и известном следующем составе вклад равен нулю. "
         "Пропуск цены при ненулевом коэффициенте и пропуск следующего состава сохраняют UNKNOWN",
         "",
-        "На машинной границе считаем отдельно знак необрезанного остатка. "
-        f"У logit {first['exposure_zero_band']} допустимых переводов попали в полосу 1e-10 "
-        "входящего капитала около нулевого запаса по экспозиции. "
-        f"При обнулении положительных запасов внутри полосы на 10 б.п. изменится "
-        f"{logit_10['exposure_pass_in_zero_band']} решений по лимитам, на 50 б.п. - "
-        f"{logit_50['exposure_pass_in_zero_band']}. "
-        "В таблицах ставки округлены до сотых б.п. Сравнение на границе выполнялось до округления",
+        f"У logit {first['exposure_zero_band']} переводов попали в полосу 1e-10 входящего капитала "
+        "около нулевого запаса по экспозиции. "
+        f"До обрезания {first['exposure_negative_machine']} остатков были отрицательными внутри допуска. "
+        f"Размер перевода не превышал 1e-10 входящего капитала у {first['tiny_move']} переводов. "
+        "Деление малого остатка на малый перевод может завысить практическую оценку допустимой ставки. "
+        "Допуск используется для сверки входных долей. В таблицах ставки округлены до сотых б.п.",
         "",
         "Это разовые контрасты на одних и тех же входящих состояниях H, с исходными отметками "
         "и выбором по информации до конца оцениваемого месяца. Доступность денег к подаче, фактическое "
@@ -304,13 +316,15 @@ def main():
     from threadpoolctl import threadpool_limits
 
     out.mkdir()
+    scope = counters()
     with threadpool_limits(limits=1):
         try:
             if feed.FEE != FEE:
                 raise ValueError("FEE_CONTRACT")
-            result = summarize(feed.walk(data, no_predictions), feed.STRICT_END)
+            result = summarize(feed.walk(data, no_predictions), feed.STRICT_END, scope=scope)
         except (ArithmeticError, KeyError, OSError, TypeError, ValueError) as error:
-            stop = dict(status="STOP", reason=type(error).__name__, actual_settlement="UNKNOWN")
+            stop = dict(status="STOP", reason=type(error).__name__, actual_settlement="UNKNOWN",
+                        scope_status="PREFIX_ONLY", scope=scope)
             (out / "summary.json").write_text(json.dumps(stop, indent=2) + "\n", encoding="utf-8")
             (out / "section.md").write_text(
                 "# STOP\n\nРасчет остановлен при проверке входа. Итоговые ставки UNKNOWN\n", encoding="utf-8",

@@ -2,7 +2,7 @@ from copy import deepcopy
 from math import fsum
 import unittest
 
-from run import METHODS, collect, economics, matched, stress, summarize
+from run import METHODS, collect, counters, economics, matched, stress, summarize
 from test_buffers import example
 
 
@@ -70,6 +70,17 @@ class AggregationTests(unittest.TestCase):
         self.assertEqual(row, raw)
         self.assertEqual(matched(windows["strict"]), [])
         self.assertEqual(windows["strict"][0].results["tenure"][0]["future_saving"], 0.0)
+
+    def test_stop_preserves_observed_scope_without_zeroing_the_error(self):
+        def damaged_stream():
+            yield observation("2019-06-28", 100_000)
+            raise ValueError("SYNTHETIC_GAP")
+
+        scope = counters()
+        with self.assertRaisesRegex(ValueError, "SYNTHETIC_GAP"):
+            summarize(damaged_stream(), "2019-06-28", scope=scope)
+        self.assertEqual(scope["signals"], 1)
+        self.assertEqual(scope["strict_link_ok"], 1)
 
     def test_small_group_cannot_be_recovered_by_subtracting_windows(self):
         regular = [observation("2019-06-28", 100_000)] * 5
