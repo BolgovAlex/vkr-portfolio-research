@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R133](r133/HQ_REVIEW_R133.md) | Финал истории 1997-2021, запрос на дату и практический пример | [Входы](r133/README.md), [план](r133/PLAN.md), [функции](r133/CONTRACT.md) |
 | [R132](r132/HQ_REVIEW_R132.md) | Хвосты и затраты меняют лидера, H впереди при 242 из 243 вариантов пяти пропусков | [Сборка](r132/acceptance/README.md), [глава](r132/acceptance/CHAPTER.md), [порядок](r132/acceptance/output/leaders.csv), [приемка](r132/acceptance/REVIEW.md) |
 | [R131](r131/HQ_REVIEW_R131.md) | Капитал с одного старта, 270 месяцев без подстановок и 300 с FLAT | [Сборка](r131/acceptance/README.md), [глава](r131/acceptance/CHAPTER.md), [сводка](r131/acceptance/output/summary.json), [приемка](r131/acceptance/REVIEW.md) |
 | [R130](r130/HQ_REVIEW_R130.md) | Общая история, входы трех методов и цена одной акции | [Сборка](r130/acceptance/README.md), [глава](r130/acceptance/CHAPTER.md), [покрытие](r130/acceptance/output/summary.json), [приемка](r130/acceptance/REVIEW.md) |
