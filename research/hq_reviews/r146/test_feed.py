@@ -32,6 +32,9 @@ class Boundary(unittest.TestCase):
 
     def test_exact_touch(self):
         row = sample()
+        self.assertEqual(feed.size(row)["status"], "FULL")
+        # Предыдущий пик повышает требование и вынуждает сократить вложения
+        row["remaining"] = Q(76, 100)
         result = feed.size(row)
         self.assertEqual(result["status"], "CUT")
         p = result["plan"]
