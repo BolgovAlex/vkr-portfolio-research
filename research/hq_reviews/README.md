@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R137](r137/HQ_REVIEW_R137.md) | Максимум вложений при недоступности выручки | [План](r137/PLAN.md), [данные и команды](r137/CONTRACT.md) |
 | [R136](r136/HQ_REVIEW_R136.md) | Выбор доли оборота при расхождении прогнозов | [Результат](r136/acceptance/CHAPTER.md), [проверка](r136/acceptance/REVIEW.md), [данные](r136/acceptance/output/joint.json) |
 | [R135](r135/HQ_REVIEW_R135.md) | Выбор покупки при том же обороте и ранги внутри J16 | [Результат](r135/acceptance/CHAPTER.md), [проверка](r135/acceptance/REVIEW.md), [данные](r135/acceptance/output/joint.json) |
 | [R134](r134/HQ_REVIEW_R134.md) | Выбор бумаг, доля акций и неизбежный оборот | [Результат](r134/acceptance/CHAPTER.md), [проверка](r134/acceptance/REVIEW.md), [данные](r134/acceptance/output/joint.json) |
