@@ -177,14 +177,20 @@ def section(result):
     tail = next(r for r in rows if (r["candidate"], r["control"], r["sample"]) == (*MAIN, "control_tail"))
     groups = {r["cash_month"]: r for r in result["cash_windows"] if (r["candidate"], r["control"]) == MAIN}
     exits = next(r for r in result["cash_months"] if (r["candidate"], r["control"]) == MAIN)
+    net, gross, drag = (full[f"mean_{key}_log_bp"] for key in FIELDS)
+    attribution = ""
+    if net is not None and net < 0 and gross < 0 and drag > 0:
+        share = _number(100 * drag / abs(net))
+        attribution = f" Комиссионная разница составляет около {share}% величины чистого отставания."
     lines = [
         "# Прямые комиссии и разность годового лог-роста",
         "",
         f"На {scope['windows']} перекрывающихся двенадцатимесячных окнах разность чистого "
         f"лог-роста B и H составила в среднем {_number(full['mean_net_log_bp'])} логарифмического б.п. "
         f"До прямой комиссии разность равна {_number(full['mean_gross_log_bp'])}, "
-        f"вклад дополнительных лог-издержек B равен {_number(full['mean_drag_log_bp'])} логарифмического б.п. "
-        f"В 5% худших окон H по весам контрольного хвоста чистая разность равна "
+        f"вклад дополнительных лог-издержек B равен {_number(full['mean_drag_log_bp'])} логарифмического б.п."
+        f"{attribution} "
+        f"В хвосте худших 5% потерь H по общим весам чистая разность равна "
         f"{_number(tail['mean_net_log_bp'])}, разность издержек {_number(tail['mean_drag_log_bp'])} логарифмического б.п.",
         "",
         "| Пара | Окна | Окон с весом | После комиссии | До комиссии | Разность лог-издержек | Строгих смен знака |",
@@ -225,9 +231,11 @@ def section(result):
         f"На {groups['without']['windows']} окнах с допуском в каждом месяце он "
         f"{_direction(groups['without']['mean_net_sign'])} H. В {exits['months_without_choice']} месяцах "
         f"без допуска комиссия у B была положительна в {exits['candidate_fee_positive']}, "
-        f"у H - в {exits['control_fee_positive']}. Лог-издержки этих месяцев дают "
-        f"ненулевой вклад в разность на {groups['with']['cash_month_drag_nonzero']} окнах с выходом. "
-        "Эти комиссии относятся к прежним позициям при переходе в деньги",
+        f"у H - в {exits['control_fee_positive']}. Число месяцев без допуска с ненулевой "
+        f"разностью до комиссии равно {exits['gross_difference_nonzero']}. "
+        f"Лог-издержки этих месяцев дают ненулевой вклад в разность на "
+        f"{groups['with']['cash_month_drag_nonzero']} окнах. Эти комиссии относятся к прежним "
+        "позициям при переходе в деньги",
         "",
         "Вычисление использует прежние позиции и оборот при тарифе 3 б.п. на сторону. "
         "Вклад до прямой комиссии включает все различия составов и состояний счетов. "
