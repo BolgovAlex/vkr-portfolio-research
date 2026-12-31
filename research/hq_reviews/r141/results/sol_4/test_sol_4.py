@@ -35,8 +35,8 @@ class ClustersTest(unittest.TestCase):
         })
 
     def test_chain_can_contain_two_disjoint_windows(self):
-        self.assertEqual(clusters(losses(0, 11, 22)), {
-            "above": 3, "groups": 1, "disjoint": 2, "union_months": 34, "peak": 2, "longest": 3,
+        self.assertEqual(clusters(losses(0, 11, 22, 33)), {
+            "above": 4, "groups": 1, "disjoint": 2, "union_months": 45, "peak": 2, "longest": 4,
         })
 
     def test_pair_shared_months_without_shared_window_start(self):
