@@ -129,8 +129,48 @@ def grid():
         and len(pairs) == 6,
         "Сетка пяти пропусков",
     )
+    report = json.loads((RESULTS / "sol_2/output/summary.json").read_text())
+    summary = report["grid"]["order"]
+    baseline = summary["baseline"]
+    require(
+        len(index(orders, "order")) == len(orders)
+        and summary["complete"] == 243
+        and summary["stop"] == 0
+        and summary["tied"] == 0,
+        "Порядки с пропусками",
+    )
+    for group in orders:
+        labels = group["order"].split(" > ")
+        require(
+            sorted(labels) == sorted(BOOKS)
+            and group["leaders"] == labels[0]
+            and 0 <= int(group["min_nonzero"]) <= 5,
+            "Состав порядка",
+        )
+    switches = [r for r in orders if r["leaders"] != baseline[0]]
+    minimum = min((int(r["min_nonzero"]) for r in switches), default=None)
+    require(
+        minimum == summary["min_nonzero_for_leader_switch"]
+        and sum(int(r["vectors"]) for r in switches) == summary["leader_switches"],
+        "Смена лидера",
+    )
+    minima = {r["pair"]: r["min_nonzero_for_switch"] for r in report["pairs"]}
     for row in pairs:
         i, j = row["pair"].split("/")
+        diff = [
+            r
+            for r in orders
+            if (r["order"].index(i) < r["order"].index(j))
+            != (baseline.index(i) < baseline.index(j))
+        ]
+        low = min((int(r["min_nonzero"]) for r in diff), default=None)
+        require(
+            low == minima[row["pair"]]
+            and row["min_nonzero_for_switch"] == ("NONE" if low is None else str(low)),
+            "Минимум",
+            i,
+            j,
+        )
         pos = sum(
             int(r["vectors"])
             for r in orders
@@ -241,7 +281,9 @@ def lots():
             bp,
         )
         require(
-            r["status"] == "OK" and t["status"] in ("OK", "PARTIAL"),
+            r["status"] == "OK"
+            and r["comparison"] == "OK"
+            and t["status"] in ("OK", "PARTIAL"),
             "Статус",
             d,
             k,
@@ -256,6 +298,14 @@ def lots():
             int(t["reduced"]) == int(r["reduced_positive"]) + int(r["positive_to_zero"])
             and r["positive_to_zero"] == t["lost_all"],
             "Сокращения",
+        )
+        require(
+            (r["shared"] == "UNKNOWN") == (r["end"] == "2021-12-31")
+            and r["end"] == base[d, k]["end"],
+            "Общая сессия",
+            d,
+            k,
+            bp,
         )
         if bp == 0:
             for field in (

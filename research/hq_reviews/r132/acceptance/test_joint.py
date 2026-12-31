@@ -40,6 +40,37 @@ class Check(unittest.TestCase):
         with patch.object(j, "rows", read), self.assertRaises(ValueError):
             j.lots()
 
+    def test_minimum(self):
+        def read(role, name):
+            data = j.read(j.RESULTS / role / "output" / (name + ".csv"))
+            for r in data:
+                if name == "order_counts" and r["leaders"] == "E":
+                    r["min_nonzero"] = "1"
+                if name == "pairs" and r["pair"] == "E/H":
+                    r["min_nonzero_for_switch"] = "1"
+            return data
+
+        with patch.object(j, "rows", read), self.assertRaises(ValueError):
+            j.grid()
+
+    def test_boundary_and_stop(self):
+        for field, value in (("shared", "0"), ("comparison", "STOP")):
+
+            def read(role, name):
+                data = j.read(j.RESULTS / role / "output" / (name + ".csv"))
+                if name == "rights":
+                    for r in data:
+                        if r["bp"] == "10" and r["end"] == "2021-12-31":
+                            r[field] = value
+                return data
+
+            with (
+                self.subTest(field=field),
+                patch.object(j, "rows", read),
+                self.assertRaises(ValueError),
+            ):
+                j.lots()
+
     def test_wrong_sign(self):
         def read(role, name):
             data = j.read(j.RESULTS / role / "output" / (name + ".csv"))
