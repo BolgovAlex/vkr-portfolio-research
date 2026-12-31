@@ -83,10 +83,19 @@ def conclusions(summary):
         f"с одной волатильностью {decimal(difference(strict['logit'], strict['vol_only']))}. "
         f"На покупках H разность с age_vol {decimal(difference(buys['logit'], buys['age_vol']))}"
     )
+    age_gain = difference(strict["vol_only"], strict["age_vol"])
+    full_gain = difference(strict["vol_only"], strict["logit"])
+    if age_gain is not None and full_gain is not None and 0 < age_gain < full_gain:
+        first += f". Добавление стажа уже дает {decimal(age_gain)} из {decimal(full_gain)} снижения ошибки по всей корзине"
     pair = next(
         r for r in summary["intervals"]
         if (r["period"], r["sample"], r["weight"], r["left"], r["right"], r["block"])
         == ("strict", "all", "equal", "logit", "age_vol", 6)
+    )
+    buy_pair = next(
+        r for r in summary["intervals"]
+        if (r["period"], r["sample"], r["weight"], r["left"], r["right"], r["block"])
+        == ("strict", "all", "h_buys", "logit", "age_vol", 6)
     )
     if pair["ci_high"] is None:
         result = "Добавочное качество полной модели на строгом участке остается UNKNOWN"
@@ -98,11 +107,33 @@ def conclusions(summary):
         result = "Описательный интервал разности с age_vol включает ноль. Добавочная польза полной спецификации остается неустановленной"
     ranking = difference(auc["logit"], auc["age_vol"])
     result += f". Разность AUC внутри корзины равна {decimal(ranking, 4)}"
+    if buy_pair["ci_low"] is not None and buy_pair["ci_low"] <= 0 <= buy_pair["ci_high"]:
+        result += f". На покупках H интервал {bound(buy_pair['ci_low'], buy_pair['ci_high'])} включает ноль"
     return first, result
+
+
+def component_reading(rows):
+    entry = next((
+        row for row in rows
+        if (row["period"], row["weight"], row["model"], row["status"])
+        == ("strict", "equal", "logit_minus_age_vol", "OK")
+    ), None)
+    if entry is None:
+        return "Объяснение разности на строгом участке остается UNKNOWN"
+    terms = {"reliability": "калибровка", "resolution": "разрешение групп", "within_bin": "остаток внутри интервалов"}
+    largest = terms[max(terms, key=lambda key: abs(entry[key]))]
+    effect = "ухудшилась" if entry["reliability"] > 0 else "улучшилась" if entry["reliability"] < 0 else "совпала"
+    return (
+        f"У полного logit изменение ошибки калибровки равно {decimal(entry['reliability'])}, "
+        f"изменение разрешения групп {decimal(entry['resolution'])}, остатка внутри интервалов "
+        f"{decimal(entry['within_bin'])}. Главная составляющая по модулю - {largest}. "
+        f"Калибровка по этим интервалам {effect}"
+    )
 
 
 def section(summary):
     scope, coverage, prefix = summary["scope"], summary["coverage"], summary["prefix_check"]
+    refusals = next(r["next_refused_days"] for r in summary["auc"] if r["period"] == "strict")
     first, conclusion = conclusions(summary)
     prefix_text = (
         f"Физическое отсечение потока на 28.06.2019 сохранило прогнозы в {prefix['forecast_dates_identical']} датах"
@@ -129,7 +160,7 @@ def section(summary):
 
 {diagnostic(summary['intervals'])}
 
-Здесь сохранены исходные вероятности, изменилось только множество оцениваемых переходов. Для редкого исключения разность опубликована с шагом 0,001, границы 95% интервала округлены наружу. Такая точность защищает малую группу при вычитании из результата на полном знаменателе
+Здесь сохранены исходные вероятности. Число исключенных месяцев общего отказа на строгом участке равно {refusals}. Для редкого исключения разность опубликована с шагом 0,001, границы 95% интервала округлены наружу. Такая точность защищает малую группу при вычитании из результата на полном знаменателе
 
 ## Различение и калибровка
 
@@ -140,6 +171,8 @@ def section(summary):
 {components(summary['decomposition'])}
 
 Разложение сравнивает logit с age_vol на строгом участке. Вклад калибровки равен разности взвешенных квадратов разрыва между средним прогнозом и частотой выхода в каждой пятой доле шкалы вероятности. Из него вычитается разность разрешения групп, то есть разброса их частот относительно общей. Общая неопределенность одинакова. Остаток внутри интервалов доводит сумму до исходной разности Брайера. Качество различения парами проверяется отдельно через AUC. [Калибровка](calibration.csv), [компоненты Брайера](brier_decomposition.csv)
+
+{component_reading(summary['decomposition'])}
 
 ## Предел вывода
 
