@@ -15,7 +15,9 @@
 
 ## Исследование акций США
 
-[Прогресс по направлениям к R140](research/hq_reviews/r140/acceptance/PROGRESS.md)
+[Прогресс по направлениям к R150](research/hq_reviews/r150/acceptance/PROGRESS.md)
+
+[Как получить целые заявки или отказ на учебном счете](research/hq_reviews/r150/acceptance/README.md)
 
 [Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
 
