@@ -24,16 +24,11 @@ def table(headers, rows):
 def result_table(rows):
     return table(
         ("Выручка", "Метод", "Допущенные со сделками", "Касса связывает", "80% связывает", "10% связывает",
-         "Равные пределы", "Запас при 10 б.п.", "Средний порог кассы, б.п.", "Средний общий порог, б.п."),
+         "Равные пределы", "Запас при 10 б.п."),
         ([MODES[r["mode"]], r["method"], r["ready_traded_signals"], r["active_cash_binding"],
           r["active_total_weight_binding"], r["active_issue_weight_binding"], r["active_binding_ties"],
-          r["active_headroom_above_design_tolerance"], published_mean(r["mean_cash_limit_bp_of_price"]),
-          published_mean(r["mean_joint_limit_bp_of_price"])] for r in rows),
+          r["active_headroom_above_design_tolerance"]] for r in rows),
     )
-
-
-def published_mean(value):
-    return "скрыто" if value is None else decimal(value)
 
 
 def order_table(rows):
@@ -90,7 +85,7 @@ def section(summary):
 
 {result_table(main)}
 
-Связывающие условия и запас посчитаны на допущенных датах со сделками. Ограничения, равные с денежной точностью 1e-10, выделены в отдельный столбец. Средние пороги выражены в б.п. цены с верхней границей 10 000 б.п. и тем же знаменателем. Среднее скрыто при малой открытой поддержке. Для retain наиболее частый результат при задержке - {dominant} на {n} датах. При доступной выручке наиболее частый результат - {second} на {m} датах
+Связывающие условия и запас посчитаны на допущенных датах со сделками. Ограничения, равные с денежной точностью 1e-10, выделены в отдельный столбец. Для retain наиболее частый результат при задержке - {dominant} на {n} датах. При доступной выручке наиболее частый результат - {second} на {m} датах
 
 При задержанной выручке и той же стоимости акций $F$ у radial касса связывает порог в {radial['active_cash_binding']} месяцах, а у matched лимит выпуска связывает в {matched['active_issue_weight_binding']}. Запас сверх 10 б.п. есть в {radial['active_headroom_above_design_tolerance']} месяцах у radial и в {matched['active_headroom_above_design_tolerance']} у matched. При переходе от radial к retain средняя связанная продажа сокращается с {decimal(radial['mean_linked_sales_pct_of_capital'])}% до {decimal(delayed['mean_linked_sales_pct_of_capital'])}% входящего капитала. Знаменатель этого среднего - все {scope['strict_signals']} строгих сигналов
 

@@ -83,7 +83,7 @@ def counts(combo, dates):
 
 
 def summarize(strict, late, stops):
-    marked, thresholds = Means(), Means()
+    marked = Means()
     strict_rows, late_rows = [], []
     for key in GROUPS:
         row = counts(key, strict)
@@ -91,10 +91,6 @@ def summarize(strict, late, stops):
             values = [point[key][field] for _, point in strict]
             out = "mean_" + field + "_pct_of_capital"
             row[out], row[out + "_nonzero_dates"] = marked.add(values, 100)
-        for field in ("cash_limit", "total_limit", "issue_limit", "joint_limit"):
-            values = [data[key][field] if ready and data[key]["traded"] else None for ready, data in strict]
-            out = "mean_" + field + "_bp_of_price"
-            row[out], row[out + "_nonzero_dates"] = thresholds.add(values, 10_000)
         strict_rows.append(row)
         late_rows.append(counts(key, late))
     return {
