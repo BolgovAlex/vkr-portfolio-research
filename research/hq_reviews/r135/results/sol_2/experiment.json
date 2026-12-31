@@ -1,0 +1,136 @@
+{
+  "run_id": "r135-sol_2-local-contrast-publication-fix",
+  "status": "OK_CONDITIONAL",
+  "question_id": "R135-SOL2",
+  "reason_for_run": "Разовые денежные контрасты переноса с общих состояний H",
+  "stage": "development",
+  "protocol_id": "b0b5ff26eec927778f189ee69772bd43a263ee54",
+  "code_version_or_hash": "sha256:a38904d764f623e993bf6560f09e6ac42535e2568242810854a6164153c635fc",
+  "input_hashes": {
+    "sol_2.sha256": "32b9b4a70dea90a28fad752a9307410a94f97d61f6fa54b88a3df9a9b37904f6",
+    "PLAN.md": "bcd5bf8e5ab2867fc0b1e47fd11ba0b3bce75f39e181cb97bffa64fc165828a2",
+    "CONTRACT.md": "8fbccc95e198056c14137f2be8d857bd569d22f33854b321cea197797f4b1d05"
+  },
+  "data_period": {
+    "first_signal": "1996-12-31",
+    "strict_end": "2019-06-28",
+    "last_end": "2021-12-31"
+  },
+  "fit_label_cutoff": "Только штатная подготовка feed по прошлым завершенным месяцам. Свой прогноз отсутствует",
+  "configuration": {
+    "archive": "9735995e20e0768fb6256a6a3c4cc88d6c8d3a82",
+    "pairs": [
+      "logit/low_vol",
+      "logit/tenure",
+      "logit/keep",
+      "low_vol/keep"
+    ],
+    "bootstrap_occurrences": 10000,
+    "block_months": [
+      6,
+      3,
+      12
+    ],
+    "bootstrap_ends": [
+      0.025,
+      0.975
+    ],
+    "fee_bps_per_side": 3,
+    "new_orders": 0,
+    "new_solves": 0,
+    "own_training_calls": 0,
+    "weight_absolute_tol": 1e-10,
+    "threads": 1,
+    "cpython": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "first_historical_revision": "150d8b78cafba2df1857c3782a43fd7497d99cb8",
+    "release_code_files": [
+      "api.py",
+      "metrics.py",
+      "run.py",
+      "stream.py"
+    ],
+    "release_hash_order": "Имя файла, нулевой байт, содержимое, нулевой байт",
+    "publication_fix_base": "2c3329f9926d6efc5ad5ea3a1e4110148689998a"
+  },
+  "seed": 1729,
+  "started_at": "2026-12-31T14:24:38Z",
+  "ended_at": "2026-12-31T14:24:43Z",
+  "outputs": [
+    "output/contrasts.csv",
+    "output/intervals.csv",
+    "output/moves.csv",
+    "output/next_state.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "scope": {
+      "ready": 235,
+      "signals": 300,
+      "strict_link_ok": 180,
+      "strict_rank_ok": 180,
+      "strict_ready": 205,
+      "strict_signals": 270
+    },
+    "audit": {
+      "dollar_identities": 824,
+      "right_censored": 1
+    },
+    "decision": {
+      "economics": "REJECT",
+      "growth_bps": {
+        "keep": -0.11927082843911582,
+        "low_vol": 0.07531593457946827
+      },
+      "mass_bps": -7.087290495661374,
+      "mechanism": "SUPPORTED",
+      "upper_value_bps": -1.3163165852930736
+    },
+    "execution": "STOP",
+    "historical_availability": "UNKNOWN",
+    "runtime_seconds": 2.03,
+    "maximum_rss_bytes": 322289664,
+    "publication": {
+      "strict_usd_aggregates": 16,
+      "late_full_usd_withheld": 32,
+      "worst_drop_band_width_bps": 1
+    }
+  },
+  "errors": [
+    {
+      "scope": "Проверка раскрытия до публикации",
+      "finding": "Вычитание трех связанных итогов при разных масках выделяло единичный вклад",
+      "resolution": "В шести строках поздних и полных агрегатов low_vol/keep оставлены знаки и счетчики"
+    },
+    {
+      "scope": "Замечание общего ревью P1 к выпуску",
+      "finding": "Вложенные маски поздних метрик позволяли выделять индивидуальные входящие оценки по разности точных знаменателей",
+      "resolution": "Знаменатели удалены. USD остаются только в общих строгих итогах с единой маской. Разбиения раскрывают счетчики и знаки, максимум ухудшения представлен полосой"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "84 файла описи прошли проверку хешей",
+      "22 авторских искусственных теста, включая вложенные маски 30, 29 и 27",
+      "81 интервал и таблица переводов побайтно совпали с предыдущим выпуском",
+      "Строгие USD совпали на одной маске, линейный контроль на трех непересекающихся группах прошел",
+      "В CSV, JSON и тексте проверены знаменатели, зависимые суммы и индивидуальные экстремумы",
+      "6 выходов побайтно совпали при повторе из чистой копии"
+    ],
+    "evidence": [
+      "protocol.md",
+      "test_sol_2.py",
+      "output/summary.json",
+      "output/intervals.csv"
+    ],
+    "unresolved": [
+      "Общая сборка у штаба"
+    ]
+  },
+  "student_decision": "Выполнен критерий сокращения непереносимой стоимости. Экономическая рекомендация отклонена из-за отрицательной средней разности лог-роста logit/keep",
+  "supersedes": "2c3329f9926d6efc5ad5ea3a1e4110148689998a"
+}
