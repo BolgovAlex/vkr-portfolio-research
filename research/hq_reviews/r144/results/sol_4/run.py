@@ -16,13 +16,13 @@ from r144.results.sol_4.publication import Publication, delta
 from r144.results.sol_4.report import section
 
 CONTRASTS = (
-    "bp", "price_percent", "control", "different_actions", "mean_log_bps", "support_months", "status", "sign",
+    "bp", "price_percent", "control", "different_actions", "support_months", "status", "sign",
 )
 DIAGNOSTICS = (
     "bp", "price_percent", "to_B", "to_H", "changed", "improved", "worsened", "equal",
 )
 PRICING = (
-    "bp", "price_percent", "field", "arm", "side_flip_months", "mean_bps_capital", "support_months", "status",
+    "bp", "price_percent", "field", "arm", "side_flip_months", "support_months", "status",
 )
 REASONS = {
     "Сигнал": "CALENDAR_MISMATCH", "Закрытие": "CLOSE_MISMATCH",
@@ -73,8 +73,10 @@ def economic(by_bp):
         for control in CONTROLS:
             values = tuple(t["contrasts"][control] for t in batch)
             different = sum(t["active"][control] for t in batch)
-            release = public.mean(values, centered=delta(values, anchors[control]), structural_zero=different == 0)
-            release["mean_log_bps"] = release.pop("mean_bps")
+            release = public.assess(
+                values, centered=delta(values, anchors[control]),
+                structural_zero=different == 0, show_sign=control in ("B", "M"),
+            )
             result.append({
                 "bp": bp, "price_percent": bp / 100, "control": control, "different_actions": different,
                 **release,
@@ -102,18 +104,18 @@ def pricing(by_bp):
     for bp, batch in by_bp.items():
         for field in initial:
             values = tuple(t["cost"][field] for t in batch)
-            release = public.mean(
+            release = public.assess(
                 values, centered=delta(values, initial[field]), structural_zero=(bp == 0 and field == "slippage"),
             )
             result.append({
                 "bp": bp, "price_percent": bp / 100, "field": field, "arm": "mix",
-                "side_flip_months": None, "mean_bps_capital": release["mean_bps"],
+                "side_flip_months": None,
                 "support_months": release["support_months"], "status": release["status"],
             })
         for arm in feed.ARMS:
             result.append({
                 "bp": bp, "price_percent": bp / 100, "field": "side_flip", "arm": arm,
-                "side_flip_months": sum(arm in t["flips"] for t in batch), "mean_bps_capital": None,
+                "side_flip_months": sum(arm in t["flips"] for t in batch),
                 "support_months": None, "status": "COUNT",
             })
     return result

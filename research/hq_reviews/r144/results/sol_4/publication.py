@@ -1,4 +1,4 @@
-"""Открытие средних при достаточной опоре оценок и остатков"""
+"""Статусы поддержки и допущенные знаки публичных сравнений"""
 
 from itertools import combinations_with_replacement
 from math import fsum
@@ -34,31 +34,29 @@ def _compatible(values, references):
 
 
 class Publication:
-    """Разрешенные суммы и изменения относительно известных нулевых ставок"""
+    """Проверка опоры сравнений и изменений относительно нулевой ставки"""
 
     def __init__(self, anchors=()):
         self.levels = dict.fromkeys(anchors)
         self.changes = {}
 
-    def mean(self, values, *, centered=None, structural_zero=False):
+    def assess(self, values, *, centered=None, structural_zero=False, show_sign=False):
         support = sum(abs(v) > EPS for v in values)
         if structural_zero:
             if any(values):
                 raise ValueError("STRUCTURAL_ZERO")
-            return {"mean_bps": 0.0, "support_months": 0, "status": "STRUCTURAL_ZERO", "sign": 0}
+            return {"support_months": 0, "status": "STRUCTURAL_ZERO", "sign": 0 if show_sign else None}
         if support < MIN_SUPPORT:
-            return {"mean_bps": None, "support_months": support, "status": "LOW_SUPPORT", "sign": None}
+            return {"support_months": support, "status": "LOW_SUPPORT", "sign": None}
         if not _compatible(values, tuple(self.levels)) or (
             centered is not None
             and (_rare(centered) or not _compatible(centered, tuple(self.changes)))
         ):
-            return {"mean_bps": None, "support_months": support, "status": "DIFFERENCE_WITHHELD", "sign": None}
+            return {"support_months": support, "status": "DIFFERENCE_WITHHELD", "sign": None}
 
-        mean = fsum(values) / len(values)
         self.levels[values] = None
         if centered is not None and any(centered):
             self.changes[centered] = None
-        return {
-            "mean_bps": round(10_000 * mean, 6) or 0.0, "support_months": support,
-            "status": "OK", "sign": (mean > 0) - (mean < 0),
-        }
+        total = fsum(values) if show_sign else None
+        sign = (total > 0) - (total < 0) if total is not None else None
+        return {"support_months": support, "status": "OK", "sign": sign}

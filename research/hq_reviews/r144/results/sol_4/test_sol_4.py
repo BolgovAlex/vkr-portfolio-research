@@ -9,7 +9,7 @@ from r144 import feed
 from r144.results.sol_4.api import _costs, reprice
 from r144.results.sol_4.effects import diagnostic_choice, dispatch
 from r144.results.sol_4.publication import Publication
-from r144.results.sol_4.run import CONTROLS, first_losses
+from r144.results.sol_4.run import CONTROLS, economic, first_losses, pricing
 
 
 def setup(q, c, e=0.0, r=()):
@@ -83,12 +83,28 @@ class PriceTest(unittest.TestCase):
         a = (0.001,) * 6
         b = tuple(0.003 + t * 0.0002 for t in range(6))
         total = tuple(x + y + (0.00002 if t == 5 else 0) for t, (x, y) in enumerate(zip(a, b, strict=True)))
-        self.assertEqual(Publication((a, b)).mean(total)["status"], "DIFFERENCE_WITHHELD")
+        self.assertEqual(Publication((a, b)).assess(total)["status"], "DIFFERENCE_WITHHELD")
         public = Publication()
-        self.assertEqual(public.mean(a, centered=a)["status"], "OK")
+        self.assertEqual(public.assess(a, centered=a)["status"], "OK")
         other = tuple(x + y for x, y in zip(a, b, strict=True))
         near = (*a[:-1], a[-1] + 0.0001)
-        self.assertEqual(public.mean(other, centered=near)["status"], "DIFFERENCE_WITHHELD")
+        self.assertEqual(public.assess(other, centered=near)["status"], "DIFFERENCE_WITHHELD")
+
+    def test_open_rows_keep_only_signs_and_counts_even_with_full_support(self):
+        row = {
+            "fixed": "B",
+            "contrasts": {"by_H": 0.009, "H": 0.01, "B": 0.02, "M": 0.03},
+            "active": dict.fromkeys(CONTROLS, True),
+            "cost": {"commission": 0.0007, "slippage": 0.0},
+            "flips": (),
+        }
+        records = {r["control"]: r for r in economic({0: [row] * 6})}
+        for c, r in records.items():
+            self.assertEqual(set(r), {"bp", "price_percent", "control", "different_actions", "support_months", "status", "sign"})
+            self.assertEqual((r["support_months"], r["status"]), (6, "OK"))
+            self.assertEqual(r["sign"], 1 if c in ("B", "M") else None)
+        for r in pricing({0: [row] * 6}):
+            self.assertEqual(set(r), {"bp", "price_percent", "field", "arm", "side_flip_months", "support_months", "status"})
 
     def test_first_loss_uses_only_opened_signs(self):
         signs = {"by_H": (1, 1, 0), "H": (0, 1, -1), "B": (1, None, -1), "M": (1, 1, 1)}
