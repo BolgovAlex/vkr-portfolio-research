@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R151](r151/HQ_REVIEW_R151.md) | Управление известной частью счета | [План](r151/PLAN.md), [данные и команды](r151/CONTRACT.md) |
+| [R151](r151/HQ_REVIEW_R151.md) | Управление известной частью счета | [Результат](r151/acceptance/CHAPTER.md), [проверка](r151/acceptance/REVIEW.md), [учебный счет](r151/acceptance/README.md) |
 | [R150](r150/HQ_REVIEW_R150.md) | Целые заявки и недоисполнение продаж | [Результат](r150/acceptance/CHAPTER.md), [проверка](r150/acceptance/REVIEW.md), [прогресс](r150/acceptance/PROGRESS.md), [учебный пример](r150/acceptance/README.md) |
 | [R149](r149/HQ_REVIEW_R149.md) | Сокращение только покупок | [Результат](r149/acceptance/CHAPTER.md), [проверка](r149/acceptance/REVIEW.md), [повтор](r149/acceptance/README.md) |
 | [R148](r148/HQ_REVIEW_R148.md) | Выбор позиций до зачисления выручки | [Результат](r148/acceptance/CHAPTER.md), [проверка](r148/acceptance/REVIEW.md), [повтор](r148/acceptance/README.md) |
