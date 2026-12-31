@@ -1,0 +1,308 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "currency": "USD",
+  "rules": {
+    "fee_rate": "0.0003",
+    "money_arithmetic": "EXACT_DECIMAL_WITHOUT_CENT_ROUNDING",
+    "whole_shares": "FLOOR_TARGET_NAV_DIVIDED_BY_PRICE",
+    "sale_credit": "SEPARATE_CONFIRMATION_AT_OR_AFTER_ARTIFICIAL_DATE",
+    "right_credit": "SEPARATE_CONFIRMATION_AT_OR_AFTER_ARTIFICIAL_DATE",
+    "sale_scheduled": "2001-02-02",
+    "right_scheduled": "2001-02-05"
+  },
+  "steps": [
+    {
+      "day": "2001-02-01",
+      "before": {
+        "shares": {
+          "DEMO_OLD": 5,
+          "DEMO_KEEP": 5
+        },
+        "prices_usd": {
+          "DEMO_OLD": "100.00",
+          "DEMO_KEEP": "12.00"
+        },
+        "stock_usd": "560.00",
+        "cash_usd": "85.00",
+        "pending_sales_usd": "0",
+        "rights_usd": "0",
+        "nav_usd": "645.00",
+        "claims": []
+      },
+      "after_entitlement": {
+        "shares": {
+          "DEMO_OLD": 5,
+          "DEMO_KEEP": 5
+        },
+        "prices_usd": {
+          "DEMO_OLD": "100.00",
+          "DEMO_KEEP": "12.00"
+        },
+        "stock_usd": "560.00",
+        "cash_usd": "85.00",
+        "pending_sales_usd": "0",
+        "rights_usd": "6.00",
+        "nav_usd": "651.00",
+        "claims": [
+          {
+            "id": "RIGHT_1",
+            "kind": "RIGHT",
+            "amount_usd": "6.00",
+            "scheduled": "2001-02-05",
+            "credited": null,
+            "credit_status": "UNKNOWN"
+          }
+        ]
+      },
+      "right": {
+        "id": "RIGHT_1",
+        "issue": "DEMO_OLD",
+        "old_quantity": 5,
+        "rate_usd": "1.20",
+        "amount_usd": "6.00",
+        "scheduled": "2001-02-05",
+        "credit_status": "UNKNOWN"
+      },
+      "targets": [
+        {
+          "issue": "DEMO_OLD",
+          "price_usd": "100.00",
+          "weight": "0",
+          "budget_usd": "0.00",
+          "held": 5,
+          "desired": 0,
+          "change": -5
+        },
+        {
+          "issue": "DEMO_KEEP",
+          "price_usd": "12.00",
+          "weight": "0.10",
+          "budget_usd": "65.1000",
+          "held": 5,
+          "desired": 5,
+          "change": 0
+        },
+        {
+          "issue": "DEMO_NEW",
+          "price_usd": "60.00",
+          "weight": "0.10",
+          "budget_usd": "65.1000",
+          "held": 0,
+          "desired": 1,
+          "change": 1
+        }
+      ],
+      "sale": {
+        "issue": "DEMO_OLD",
+        "quantity": 5,
+        "gross_usd": "500.00",
+        "fee_usd": "0.150000",
+        "pending_usd": "499.850000",
+        "scheduled": "2001-02-02",
+        "cash_added_usd": "0",
+        "status": "DEFERRED"
+      },
+      "purchase": {
+        "issue": "DEMO_NEW",
+        "quantity": 1,
+        "gross_usd": "60.00",
+        "fee_usd": "0.018000",
+        "required_usd": "60.018000",
+        "cash_before_usd": "85.00",
+        "shortage_usd": "0",
+        "status": "OK",
+        "cash_after_usd": "24.982000"
+      },
+      "rejected_extension": {
+        "target": {
+          "issue": "DEMO_NEXT",
+          "price_usd": "55.00",
+          "weight": "0.09",
+          "budget_usd": "58.5900",
+          "held": 0,
+          "desired": 1,
+          "change": 1
+        },
+        "issue": "DEMO_NEXT",
+        "quantity": 1,
+        "gross_usd": "55.00",
+        "fee_usd": "0.016500",
+        "required_usd": "55.016500",
+        "cash_before_usd": "24.982000",
+        "shortage_usd": "30.034500",
+        "status": "STOP",
+        "reason": "SPENDABLE_CASH",
+        "cash_after_usd": "24.982000"
+      },
+      "after": {
+        "shares": {
+          "DEMO_KEEP": 5,
+          "DEMO_NEW": 1
+        },
+        "prices_usd": {
+          "DEMO_KEEP": "12.00",
+          "DEMO_NEW": "60.00"
+        },
+        "stock_usd": "120.00",
+        "cash_usd": "24.982000",
+        "pending_sales_usd": "499.850000",
+        "rights_usd": "6.00",
+        "nav_usd": "650.832000",
+        "claims": [
+          {
+            "id": "RIGHT_1",
+            "kind": "RIGHT",
+            "amount_usd": "6.00",
+            "scheduled": "2001-02-05",
+            "credited": null,
+            "credit_status": "UNKNOWN"
+          },
+          {
+            "id": "SALE_1",
+            "kind": "SALE",
+            "amount_usd": "499.850000",
+            "scheduled": "2001-02-02",
+            "credited": null,
+            "credit_status": "UNKNOWN"
+          }
+        ]
+      }
+    },
+    {
+      "day": "2001-02-02",
+      "before": {
+        "shares": {
+          "DEMO_KEEP": 5,
+          "DEMO_NEW": 1
+        },
+        "prices_usd": {
+          "DEMO_KEEP": "12.50",
+          "DEMO_NEW": "61.00"
+        },
+        "stock_usd": "123.50",
+        "cash_usd": "24.982000",
+        "pending_sales_usd": "499.850000",
+        "rights_usd": "6.00",
+        "nav_usd": "654.332000",
+        "claims": [
+          {
+            "id": "RIGHT_1",
+            "kind": "RIGHT",
+            "amount_usd": "6.00",
+            "scheduled": "2001-02-05",
+            "credited": null,
+            "credit_status": "UNKNOWN"
+          },
+          {
+            "id": "SALE_1",
+            "kind": "SALE",
+            "amount_usd": "499.850000",
+            "scheduled": "2001-02-02",
+            "credited": null,
+            "credit_status": "UNKNOWN"
+          }
+        ]
+      },
+      "credited": [
+        {
+          "id": "SALE_1",
+          "kind": "SALE",
+          "amount_usd": "499.850000",
+          "day": "2001-02-02"
+        }
+      ],
+      "after_credit": {
+        "shares": {
+          "DEMO_KEEP": 5,
+          "DEMO_NEW": 1
+        },
+        "prices_usd": {
+          "DEMO_KEEP": "12.50",
+          "DEMO_NEW": "61.00"
+        },
+        "stock_usd": "123.50",
+        "cash_usd": "524.832000",
+        "pending_sales_usd": "0",
+        "rights_usd": "6.00",
+        "nav_usd": "654.332000",
+        "claims": [
+          {
+            "id": "RIGHT_1",
+            "kind": "RIGHT",
+            "amount_usd": "6.00",
+            "scheduled": "2001-02-05",
+            "credited": null,
+            "credit_status": "UNKNOWN"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "issue": "DEMO_KEEP",
+          "price_usd": "12.50",
+          "weight": "0.10",
+          "budget_usd": "65.43320000",
+          "held": 5,
+          "desired": 5,
+          "change": 0
+        },
+        {
+          "issue": "DEMO_NEW",
+          "price_usd": "61.00",
+          "weight": "0.10",
+          "budget_usd": "65.43320000",
+          "held": 1,
+          "desired": 1,
+          "change": 0
+        },
+        {
+          "issue": "DEMO_NEXT",
+          "price_usd": "55.00",
+          "weight": "0.09",
+          "budget_usd": "58.88988000",
+          "held": 0,
+          "desired": 1,
+          "change": 1
+        }
+      ],
+      "purchase": {
+        "issue": "DEMO_NEXT",
+        "quantity": 1,
+        "gross_usd": "55.00",
+        "fee_usd": "0.016500",
+        "required_usd": "55.016500",
+        "cash_before_usd": "524.832000",
+        "shortage_usd": "0",
+        "status": "OK",
+        "cash_after_usd": "469.815500"
+      },
+      "after": {
+        "shares": {
+          "DEMO_KEEP": 5,
+          "DEMO_NEW": 1,
+          "DEMO_NEXT": 1
+        },
+        "prices_usd": {
+          "DEMO_KEEP": "12.50",
+          "DEMO_NEW": "61.00",
+          "DEMO_NEXT": "55.00"
+        },
+        "stock_usd": "178.50",
+        "cash_usd": "469.815500",
+        "pending_sales_usd": "0",
+        "rights_usd": "6.00",
+        "nav_usd": "654.315500",
+        "claims": [
+          {
+            "id": "RIGHT_1",
+            "kind": "RIGHT",
+            "amount_usd": "6.00",
+            "scheduled": "2001-02-05",
+            "credited": null,
+            "credit_status": "UNKNOWN"
+          }
+        ]
+      }
+    }
+  ]
+}

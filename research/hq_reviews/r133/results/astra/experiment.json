@@ -1,0 +1,105 @@
+{
+  "run_id": "R133_ASTRA_DESCRIBE_01",
+  "status": "COMPLETE",
+  "question_id": "R133.Astra",
+  "reason_for_run": "Разделить условия допуска, связать принятый прогноз с сохраненными долями и объяснить итог",
+  "stage": "development",
+  "protocol_id": "R133 PLAN 1",
+  "code_version_or_hash": "abf1bfea4503e1dd1048d133d94716d5eccdcaa9",
+  "input_hashes": {
+    "research/hq_reviews/r133/astra.sha256": "b0b2af433f94ac6299f066461f8fb837f051024b2a3090227d62d37a5dd790df",
+    "research/hq_reviews/r133/PLAN.md": "43abcd36d0f3754aa11e161dce47038638b74b56392e178f027a486080768cbf",
+    "research/hq_reviews/r133/CONTRACT.md": "55be38c394f100f428d9b04259a3d5af5066522ccffefc28e60f391c2eac24e2",
+    "research/hq_reviews/r131/results/astra/output/section.md": "00f8f0ae1d5115528bb3120a71bc755b7431de0cc2d3aa1d5adb5e306945911c",
+    "research/hq_reviews/r131/acceptance/output/calendar.csv": "99f26e525b95fc9dd3775210e2d9f9ff5798760515c182357dcfe561bb3c00fd",
+    "research/hq_reviews/r131/acceptance/output/summary.json": "589056f8f0a852688297e73d2c579a3d7d9722fba467d11f3a310d3699d96a42",
+    "research/hq_reviews/r132/acceptance/output/leaders.csv": "8d9d22dc0426a57bbf4ed865f3136ede93fa0d9950e0a54a0ba74c91500eba7c",
+    "research/hq_reviews/r132/acceptance/output/summary.json": "fce8c81bdf57ce725a41f986e4ce696650d2151df862358c796ffdf165a94acc",
+    "targets.gz": "34baa12b66599c4d8aeda8fd84bca9510605d9f12aced000e238c5b614068e26",
+    "jobs.gz": "6ad0e927cbfa61221a997fdf0efbfa66adf6afb17615dd43190ded23254b2176"
+  },
+  "data_period": "1996-12-31 / 2021-12-31",
+  "fit_label_cutoff": "Обучения нет, окончания прошлых пар строго до текущей даты",
+  "configuration": {
+    "rev": "74fb54e6d988e543b390e061de7fc48b30609eb8",
+    "pre_data": "4285a95ceaf26e11006f1bd695be10f9ab22ef5d",
+    "python": "3.13.2",
+    "numpy": "2.3.5",
+    "threads": 1,
+    "stream": "r133.feed.records",
+    "books": "HBME",
+    "past_months": 60,
+    "min_common": 36,
+    "min_size": 8,
+    "min_months_B": 36,
+    "min_rows_B": 60,
+    "positive": "x > 0"
+  },
+  "seed": null,
+  "started_at": "2026-12-31T12:34:37Z",
+  "ended_at": "2026-12-31T12:36:33Z",
+  "outputs": [
+    "output/admission.csv",
+    "output/capital.csv",
+    "output/cash_runs.csv",
+    "output/horizon.csv",
+    "output/loss_bp.csv",
+    "output/parts.csv",
+    "output/phases.csv",
+    "output/section.md",
+    "output/signals.csv",
+    "output/summary.json",
+    "output/years.csv"
+  ],
+  "metrics": {
+    "checked_signals": 300,
+    "checked_descriptions": 1200,
+    "training_calls": 0,
+    "solve_calls": 0,
+    "outcomes_read": 0,
+    "counts": {
+      "all_stock": 235,
+      "any_stock": 235,
+      "b_only": 2,
+      "b_pass": 264,
+      "both": 34,
+      "cash": 65,
+      "common_all": 9643,
+      "common_max": 52,
+      "common_min": 36,
+      "common_used": 9129,
+      "empty": 51,
+      "feature_rows": 3739,
+      "good_all": 16028,
+      "good_used": 13421,
+      "j16_only": 29,
+      "j16_pass": 237,
+      "months": 300,
+      "raw_common_below36": 51,
+      "ready": 235,
+      "short_nonempty": 0,
+      "small": 63
+    },
+    "full_years": 18,
+    "strict_after_missing": "STOP",
+    "execution": "UNKNOWN"
+  },
+  "errors": [],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "8 искусственных проверок",
+      "4 сверки публичной выдачи",
+      "Побайтный повтор 11 файлов"
+    ],
+    "evidence": [
+      "ATTEMPTS.md",
+      "output/summary.json"
+    ],
+    "unresolved": [
+      "Общая приемка штаба"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
