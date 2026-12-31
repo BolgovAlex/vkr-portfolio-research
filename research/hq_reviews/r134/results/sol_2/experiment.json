@@ -1,0 +1,128 @@
+{
+  "run_id": "r134-sol_2-log-growth",
+  "status": "OK_CONDITIONAL",
+  "question_id": "R134-SOL2",
+  "reason_for_run": "Разложение роста трех пар и статистический порог для следующего опыта",
+  "stage": "development",
+  "protocol_id": "b71903c4d1519d9b51b70198e4861569b24210c0",
+  "code_version_or_hash": "5fc6ad66463977b3c14f0bf6032c3c7418d6a994",
+  "input_hashes": {
+    "sol_2.sha256": "67ce305fb8a40256a285e4371f1c39b75b39f10df2311711345925625ffd9d47",
+    "PLAN.md": "b9d9f84d0cda833836adf744f3f2bf11f286c88b15394a212471fbf8d2c9113d",
+    "CONTRACT.md": "173bc0384271967013204bea30c415b439e44b113b37cd8f257cff93b1d5ed3b",
+    "baseline.csv": "de914a11e26060a81ce5d84e0f80a198e6a86662bfbdfbe2c9c0cae4898aea3c"
+  },
+  "data_period": {
+    "first_signal": "1996-12-31",
+    "strict_end": "2019-06-28",
+    "last_end": "2021-12-31"
+  },
+  "fit_label_cutoff": "Обучение отсутствует. Веса и прогнозы из сохраненных решений R131",
+  "configuration": {
+    "archive": "10709994328bb6690e2d10bb97cfa8f7e9104963",
+    "pairs": [
+      "B/H",
+      "H/M",
+      "H/E"
+    ],
+    "bootstrap_occurrences": 10000,
+    "block_months": [
+      6,
+      3,
+      12
+    ],
+    "bootstrap_ends": [
+      0.025,
+      0.975
+    ],
+    "fee_bps_per_side": 3,
+    "new_orders": 0,
+    "new_solves": 0,
+    "new_training_calls": 0,
+    "capital_relative_tol": 1e-09,
+    "arith_absolute_tol": 1e-10,
+    "threads": 1,
+    "cpython": "3.13.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "first_run_revision": "1d2dc24f17b36c40054ecb82d5c4739f46e8dad6",
+    "commands": [
+      "\"$PY\" -I -B -m unittest discover -s \"$r\"",
+      "\"$PY\" -I -B \"$r/run.py\" \"$PWD\" \"$out\" \"$R134_DATA\"",
+      "diff -qr \"$r/output\" \"$out\""
+    ]
+  },
+  "seed": 1729,
+  "started_at": "2026-12-31T13:26:44Z",
+  "ended_at": "2026-12-31T13:31:19Z",
+  "outputs": [
+    "output/decomposition.csv",
+    "output/intervals.csv",
+    "output/section.md",
+    "output/summary.json",
+    "output/years.csv"
+  ],
+  "metrics": {
+    "scope": {
+      "evaluated": 270,
+      "ready": 235,
+      "signals": 300,
+      "strict_ready": 205,
+      "strict_signals": 270
+    },
+    "comparison": {
+      "expected": 6,
+      "matched": 6,
+      "reason": null,
+      "status": "OK"
+    },
+    "priority": {
+      "average": "SELECTION",
+      "q_then_r": "SELECTION",
+      "r_then_q": "SELECTION",
+      "stable": true
+    },
+    "intervals": 18,
+    "execution": "STOP",
+    "historical_availability": "UNKNOWN",
+    "profile_final": {
+      "wall_seconds": 0.47,
+      "max_rss_bytes": 258572288
+    }
+  },
+  "errors": [
+    {
+      "stage": "SECTION",
+      "exception": "NameError",
+      "reason": "Устаревшее имя форматирования в тексте раздела",
+      "resolution": "Исправлено, числовые артефакты воспроизвелись, добавлен тест вывода"
+    },
+    {
+      "stage": "SYNTHETIC",
+      "exception": "SyntaxError",
+      "reason": "Перенос строки в сообщении об отказе",
+      "resolution": "Исправлено до расчета обновленной сводки, авторские тесты прошли"
+    }
+  ],
+  "review": {
+    "reviewer": null,
+    "checks": [
+      "16 искусственных тестов до расчета",
+      "65 файлов описи и 17 авторских тестов в чистой выборочной копии",
+      "Сверены шесть итогов с округленными итогами baseline.csv",
+      "18 парных интервалов повторно проверены через суммы круговых блоков",
+      "Разбиение по допуску, годовое исключение и денежное тождество на трех горизонтах",
+      "Побайтный повтор пяти выходных файлов"
+    ],
+    "evidence": [
+      "protocol.md",
+      "test_sol_2.py"
+    ],
+    "unresolved": [
+      "Общая сборка у штаба"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
