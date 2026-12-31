@@ -17,7 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R148](r148/HQ_REVIEW_R148.md) | Выбор позиций до зачисления выручки | [План](r148/PLAN.md), [данные и команды](r148/CONTRACT.md) |
+| [R148](r148/HQ_REVIEW_R148.md) | Выбор позиций до зачисления выручки | [Результат](r148/acceptance/CHAPTER.md), [проверка](r148/acceptance/REVIEW.md), [повтор](r148/acceptance/README.md) |
 | [R147](r147/HQ_REVIEW_R147.md) | Способы сокращения позиций | [Результат](r147/acceptance/CHAPTER.md), [проверка](r147/acceptance/REVIEW.md), [повтор](r147/acceptance/README.md) |
 | [R146](r146/HQ_REVIEW_R146.md) | Предел падения и размер позиции | [Результат](r146/acceptance/CHAPTER.md), [проверка](r146/acceptance/REVIEW.md), [повтор](r146/acceptance/README.md) |
 | [R145](r145/HQ_REVIEW_R145.md) | Защита капитала на год | [Результат](r145/acceptance/CHAPTER.md), [проверка](r145/acceptance/REVIEW.md), [прогресс](r145/acceptance/PROGRESS.md) |
