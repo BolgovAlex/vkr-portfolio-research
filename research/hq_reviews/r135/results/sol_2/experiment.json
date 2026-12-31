@@ -1,11 +1,11 @@
 {
   "run_id": "r135-sol_2-local-contrast",
-  "status": "PLANNED",
+  "status": "OK_CONDITIONAL",
   "question_id": "R135-SOL2",
   "reason_for_run": "Разовые денежные контрасты переноса с общих состояний H",
   "stage": "development",
   "protocol_id": "b0b5ff26eec927778f189ee69772bd43a263ee54",
-  "code_version_or_hash": null,
+  "code_version_or_hash": "bd96ad22316fff3cb40a4f38047275373524da7f",
   "input_hashes": {
     "sol_2.sha256": "32b9b4a70dea90a28fad752a9307410a94f97d61f6fa54b88a3df9a9b37904f6",
     "PLAN.md": "bcd5bf8e5ab2867fc0b1e47fd11ba0b3bce75f39e181cb97bffa64fc165828a2",
@@ -44,27 +44,76 @@
     "cpython": "3.13.2",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
-    "threadpoolctl": "3.6.0"
+    "threadpoolctl": "3.6.0",
+    "first_historical_revision": "150d8b78cafba2df1857c3782a43fd7497d99cb8"
   },
   "seed": 1729,
-  "started_at": null,
-  "ended_at": null,
-  "outputs": [],
-  "metrics": {},
-  "errors": [],
+  "started_at": "2026-12-31T14:00:08Z",
+  "ended_at": "2026-12-31T14:04:59Z",
+  "outputs": [
+    "output/contrasts.csv",
+    "output/intervals.csv",
+    "output/moves.csv",
+    "output/next_state.csv",
+    "output/section.md",
+    "output/summary.json"
+  ],
+  "metrics": {
+    "scope": {
+      "ready": 235,
+      "signals": 300,
+      "strict_link_ok": 180,
+      "strict_rank_ok": 180,
+      "strict_ready": 205,
+      "strict_signals": 270
+    },
+    "audit": {
+      "dollar_identities": 824,
+      "max_log_error": 1.7597264214233754e-15,
+      "max_usd_error": 6.202327540449915e-11,
+      "right_censored": 1
+    },
+    "decision": {
+      "economics": "REJECT",
+      "growth_bps": {
+        "keep": -0.11927082843911582,
+        "low_vol": 0.07531593457946827
+      },
+      "mass_bps": -7.087290495661374,
+      "mechanism": "SUPPORTED",
+      "upper_value_bps": -1.3163165852930736
+    },
+    "execution": "STOP",
+    "historical_availability": "UNKNOWN",
+    "runtime_seconds": 1.85,
+    "maximum_rss_bytes": 321732608
+  },
+  "errors": [
+    {
+      "scope": "Проверка раскрытия до публикации",
+      "finding": "Вычитание трех связанных итогов при разных масках выделяло единичный вклад",
+      "resolution": "В шести строках поздних и полных агрегатов low_vol/keep оставлены знаки и счетчики"
+    }
+  ],
   "review": {
     "reviewer": null,
     "checks": [
-      "18 искусственных тестов до расчета"
+      "84 файла описи прошли проверку хешей",
+      "19 авторских искусственных тестов",
+      "81 интервал сверен отдельно по суммам и числу пригодных значений в блоках",
+      "6 выходов побайтно совпали при повторе из чистой копии",
+      "Сверены денежные суммы на H, поддержка каждой метрики и закрытие малых разностей"
     ],
     "evidence": [
       "protocol.md",
-      "test_sol_2.py"
+      "test_sol_2.py",
+      "output/summary.json",
+      "output/intervals.csv"
     ],
     "unresolved": [
       "Общая сборка у штаба"
     ]
   },
-  "student_decision": null,
+  "student_decision": "Выполнен критерий сокращения непереносимой стоимости. Экономическая рекомендация отклонена из-за отрицательной средней разности лог-роста logit/keep",
   "supersedes": null
 }
