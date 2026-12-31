@@ -383,10 +383,12 @@ def positions(root, cache):
     following = None
     summary = {k: Counter() for k in BOOKS}
     rows = []
-    for job, dec, signal in zip(
+    files = [source("sol_3", "calendar"), source("sol_4", "size_dates")]
+    for job, dec, signal, rights_e, lots_e in zip(
         feed.jobs(root, first=LATE),
         cache[-137:],
         feed.signals(root, first=LATE),
+        *files,
         strict=True,
     ):
         d, e = job["day"], job["end"]
@@ -399,12 +401,58 @@ def positions(root, cache):
         edge = holding_input(d, e, frame, following, idx)
         for k, order in dec["orders"].items():
             row, parts = practical(job, signal, frame, following, cal, edge, order)
+            if following is None:
+                row["shared"] = "UNKNOWN"
+            check(
+                row["positive"] + row["missing"] + row["zero"] == row["targets"]
+                and row["transferred"] + row["censored"] + row["transfer_unknown"]
+                == row["positive"],
+                d,
+                k,
+                "transfer",
+            )
+            if k == "E":
+                # У E в автономных таблицах другой капитал, сравниваются только допуск и цены
+                check(
+                    lots_e["day"] == rights_e["signal"] == d
+                    and lots_e["end"] == rights_e["end"] == e
+                    and int(lots_e["unpriced"])
+                    == row["missing"]
+                    == int(rights_e["missing"])
+                    and int(lots_e["targets"]) == row["targets"],
+                    d,
+                    "E coverage",
+                )
+                if (
+                    int(lots_e["positive"])
+                    == row["positive"]
+                    == row["targets"] - row["missing"]
+                ):
+                    check(
+                        all(
+                            str(row[field]) == rights_e[field]
+                            for field in (
+                                "elapsed",
+                                "pending",
+                                "unknown",
+                                "shared",
+                                "unresolved",
+                                "pending_1",
+                                "pending_5",
+                                "unknown_1",
+                                "unknown_5",
+                            )
+                        ),
+                        d,
+                        "E claims",
+                    )
             rows.append(dict(book=k, **row))
             out = summary[k]
             out["starts"] += 1
+            out["shared_observed_edges"] += following is not None
             out["conditional_starts"] += row["prior"] == "FLAT"
             for field, v in row.items():
-                if field not in ("day", "end", "prior"):
+                if field not in ("day", "end", "prior") and v != "UNKNOWN":
                     out[field] += v
             for field in (
                 "unpriced",
