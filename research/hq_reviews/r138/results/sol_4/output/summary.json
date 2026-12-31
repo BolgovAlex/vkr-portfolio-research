@@ -1,0 +1,197 @@
+{
+  "status": "OK",
+  "base_sha": "244ba3a83c19811927866882d5c24900c715de32",
+  "scope": {
+    "signals": 137,
+    "ready": 137,
+    "strict_signals": 107,
+    "strict_ready": 107
+  },
+  "strict": {
+    "signals": 107,
+    "ready": 107,
+    "not_ready": 0,
+    "price_complete": 7,
+    "price_unknown": 100,
+    "ready_price_complete": 7,
+    "ready_price_unknown": 100,
+    "missing_old_only_cases": 1,
+    "missing_old_only_lines": 2,
+    "missing_target_only_cases": 22,
+    "missing_target_only_lines": 96,
+    "missing_both_cases": 77,
+    "missing_both_lines": 126,
+    "naive_pass": 7,
+    "naive_funding_fail": 0,
+    "naive_total_cap_fail": 0,
+    "naive_issue_cap_fail": 0,
+    "naive_linked_order_dates": 7,
+    "naive_without_linked_orders": 0,
+    "naive_forced_aggregate_only_dates": 0,
+    "safe_pass": 7,
+    "safe_funding_fail": 0,
+    "safe_total_cap_fail": 0,
+    "safe_issue_cap_fail": 0,
+    "safe_linked_order_dates": 7,
+    "safe_without_linked_orders": 0,
+    "safe_forced_aggregate_only_dates": 0,
+    "both_pass": 7,
+    "safe_only_pass": 0,
+    "naive_only_pass": 0,
+    "either_linked_order_dates": 7,
+    "different_targets": 6
+  },
+  "late_counts": {
+    "signals": 30,
+    "ready": 30,
+    "not_ready": 0,
+    "price_complete": 11,
+    "price_unknown": 19,
+    "ready_price_complete": 11,
+    "ready_price_unknown": 19,
+    "missing_old_only_cases": 0,
+    "missing_old_only_lines": 0,
+    "missing_target_only_cases": 8,
+    "missing_target_only_lines": 19,
+    "missing_both_cases": 11,
+    "missing_both_lines": 19,
+    "naive_pass": 11,
+    "naive_funding_fail": 0,
+    "naive_total_cap_fail": 0,
+    "naive_issue_cap_fail": 0,
+    "naive_linked_order_dates": 11,
+    "naive_without_linked_orders": 0,
+    "naive_forced_aggregate_only_dates": 0,
+    "safe_pass": 11,
+    "safe_funding_fail": 0,
+    "safe_total_cap_fail": 0,
+    "safe_issue_cap_fail": 0,
+    "safe_linked_order_dates": 11,
+    "safe_without_linked_orders": 0,
+    "safe_forced_aggregate_only_dates": 0,
+    "both_pass": 11,
+    "safe_only_pass": 0,
+    "naive_only_pass": 0,
+    "either_linked_order_dates": 11,
+    "different_targets": 10
+  },
+  "strict_differences": {
+    "stock_pp": {
+      "nonzero_dates": 6,
+      "positive_dates": 5,
+      "negative_dates": 1,
+      "zero_dates": 1,
+      "mean": "0.116544"
+    },
+    "turnover_pp": {
+      "nonzero_dates": 6,
+      "positive_dates": 5,
+      "negative_dates": 1,
+      "zero_dates": 1,
+      "mean": "0.116544"
+    },
+    "cost_bp": {
+      "nonzero_dates": 6,
+      "positive_dates": 5,
+      "negative_dates": 1,
+      "zero_dates": 1,
+      "mean": "0.023321"
+    }
+  },
+  "late_differences": {
+    "stock_pp": {
+      "nonzero_dates": 10,
+      "positive_dates": 10,
+      "negative_dates": 0,
+      "zero_dates": 1,
+      "sign": "POSITIVE"
+    },
+    "turnover_pp": {
+      "nonzero_dates": 10,
+      "positive_dates": 10,
+      "negative_dates": 0,
+      "zero_dates": 1,
+      "sign": "POSITIVE"
+    },
+    "cost_bp": {
+      "nonzero_dates": 10,
+      "positive_dates": 10,
+      "negative_dates": 0,
+      "zero_dates": 1,
+      "sign": "POSITIVE"
+    }
+  },
+  "example": {
+    "source": "SYNTHETIC_ONLY",
+    "capital_usd": 100000,
+    "orders": [
+      {
+        "variant": "naive",
+        "line": "Учебная A",
+        "price_usd": "10.00",
+        "before": 100,
+        "target": 150,
+        "signed_order": 50
+      },
+      {
+        "variant": "naive",
+        "line": "Учебная B",
+        "price_usd": "20.00",
+        "before": 100,
+        "target": 0,
+        "signed_order": -100
+      },
+      {
+        "variant": "safe",
+        "line": "Учебная A",
+        "price_usd": "10.00",
+        "before": 100,
+        "target": 149,
+        "signed_order": 49
+      },
+      {
+        "variant": "safe",
+        "line": "Учебная B",
+        "price_usd": "20.00",
+        "before": 100,
+        "target": 0,
+        "signed_order": -100
+      }
+    ],
+    "ledger": {
+      "naive": {
+        "opening_usd": "500.990495",
+        "paid_usd": "501.000500",
+        "free_usd": "-0.010005",
+        "pending_usd": "98302.109985",
+        "stock_usd": "1500.000000",
+        "costs_usd": "197.900020",
+        "nav_usd": "99802.099980",
+        "forced_sale_mark_usd": "96499.009505",
+        "funded": false,
+        "capped": true
+      },
+      "safe": {
+        "opening_usd": "500.990495",
+        "paid_usd": "490.980490",
+        "free_usd": "10.010005",
+        "pending_usd": "98302.109985",
+        "stock_usd": "1490.000000",
+        "costs_usd": "197.880010",
+        "nav_usd": "99802.119990",
+        "forced_sale_mark_usd": "96499.009505",
+        "funded": true,
+        "capped": true
+      }
+    }
+  },
+  "checks": {
+    "strict_exact_ledger_identities": 14
+  },
+  "stops": [],
+  "restrictions": {
+    "trading": "STOP",
+    "price_before_signal": "UNKNOWN",
+    "market_execution": "UNKNOWN"
+  }
+}
