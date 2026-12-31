@@ -110,6 +110,25 @@ class SnapshotTests(unittest.TestCase):
 
 
 class LotTests(unittest.TestCase):
+    def test_calendar_requires_exact_start_end_and_first_session(self):
+        def direct_lots(start, end, first):
+            incoming = {
+                "start": start, "day": end, "span": [start, first, end],
+                "nominal": [nominal(start, first, kind="entry")],
+            }
+            return lots(signal(start), {TICKER: Fraction(1, 10)}, incoming)[TICKER]
+
+        valid = direct_lots("2021-11-30", "2021-12-31", "2021-12-01")
+        self.assertEqual((valid["quantity"], valid["residual"]), (100, 0))
+
+        for start, end, first, reason in (
+            ("2021-11-30", "2021-12-31", "2021-12-23", "первая сессия XNYS 2021-12-01"),
+            ("2021-11-30", "2021-12-30", "2021-12-01", "месячное закрытие 2021-12-31"),
+            ("2021-11-29", "2021-12-31", "2021-11-30", "вне календаря месячных закрытий"),
+        ):
+            with self.subTest(start=start, end=end, first=first), self.assertRaisesRegex(ValueError, reason):
+                direct_lots(start, end, first)
+
     def test_decimal_price_exact_floor_and_cash_residual(self):
         incoming = frame()
         incoming["nominal"][0]["price"] = "30.1"

@@ -1,9 +1,12 @@
 """Состав на сигнале и арифметический предел количества R129"""
 
+import csv
 from collections import Counter
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
+from functools import cache
+from pathlib import Path
 
 
 FIELDS = (
@@ -85,6 +88,17 @@ def unique_cusips(view):
     return Counter(member["cusip"] for member in view["members"].values() if member["cusip"] is not None)
 
 
+@cache
+def _entry_dates():
+    reviews = Path(__file__).resolve().parents[3]
+    with (reviews / "r124/shared/dates.csv").open(encoding="utf-8", newline="") as stream:
+        months = [row["day"] for row in csv.DictReader(stream)]
+    with (reviews / "r126/shared/sessions.csv").open(encoding="utf-8", newline="") as stream:
+        sessions = [row["day"] for row in csv.DictReader(stream)]
+    next_session = dict(zip(sessions, sessions[1:]))
+    return {start: (end, next_session[start]) for start, end in zip(months, months[1:])}
+
+
 def _entry_session(day, frame):
     if not isinstance(frame, dict) or frame.get("start") != day or not isinstance(frame.get("nominal"), list):
         raise ValueError("Нужен первый кадр учета с началом на сигнале")
@@ -95,11 +109,15 @@ def _entry_session(day, frame):
         or list(span) != sorted(set(_day(current) for current in span))
     ):
         raise ValueError(f"Неверный календарь первого кадра {day}")
-    start_month = int(day[:4]) * 12 + int(day[5:7])
-    end_month = int(end[:4]) * 12 + int(end[5:7])
-    if end_month != start_month + 1:
-        raise ValueError(f"Кадр должен заканчиваться на следующем месячном закрытии {day}")
-    return span[1]
+    dates = _entry_dates().get(day)
+    if dates is None:
+        raise ValueError(f"Сигнал вне календаря месячных закрытий {day}")
+    expected_end, first = dates
+    if end != expected_end:
+        raise ValueError(f"Ожидалось следующее месячное закрытие {expected_end}")
+    if span[1] != first:
+        raise ValueError(f"Ожидалась первая сессия XNYS {first}")
+    return first
 
 
 def lots_from_snapshot(view, weights, frame):
