@@ -1,0 +1,74 @@
+{
+  "run_id": "R152-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "R152-KELLY-CORRECTION",
+  "reason_for_run": "Прогноз потери логарифмического роста и выбор доли акций",
+  "stage": "development",
+  "protocol_id": "c28a85fecf7cd9caadc8c381338e1e28dff0ef3c",
+  "code_version_or_hash": "d94593786286dea461ac92c58deaaa64863f6dff0d6ab65a6cbcea220538beb2",
+  "input_hashes": {
+    "research/hq_reviews/r132/local.sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3",
+    "research/hq_reviews/r152/feed.py": "f0f816018b591a5f34d41ac1bcce09bb09e61571128fd0666f4193f5fa6e8ebe",
+    "research/hq_reviews/r152/acceptance/PLAN.md": "aa467f303aaf18daa0bd0970ba7cf799919de4efcbe5e10ed90573e53a3c60dd",
+    "research/hq_reviews/r152/results/astra/output/summary.json": "e4f84734ca9eafe1f37b280a5862783f9f1adac675bb0304afe0ff3406c4d6ab",
+    "research/hq_reviews/r152/results/sol_1/output/summary.json": "360bef0539489afc25e06fba2f4f6f262c9b6d1a5f11437ad33c70092bd99850",
+    "research/hq_reviews/r152/results/sol_2/output/summary.json": "a5cb9abbd66b2fe12c1384f7437d1a62928a9533acaf661f3a34006a0422c029",
+    "research/hq_reviews/r152/results/sol_3/output/summary.json": "8015c1a28bef979dfffa11c8b78cb2daccd2e167595e251e24ce388e002d0c37",
+    "research/hq_reviews/r152/results/sol_4/output/summary.json": "2d2b9172dfbba58ff6154d870eadb16f2a19caf4fa2d13c0cd87d775246d6d64",
+    "research/hq_reviews/r127/local.sha256": "4d6b535ae037392bdff0e5410658f9ad848e393e1d3cda696d0177f6a8f2239f",
+    "research/hq_reviews/r129/local.sha256": "e94b875f331b52447c9ba369637d0c712b101849aa4a795cadfcbd6b48752a93",
+    "research/hq_reviews/r143/results/sol_1/api.py": "ed3e5b3aedb225319b7b88478e03b07f221052677e508b2e1f3a11917fb465b5"
+  },
+  "data_period": "1996-12-31 / 2019-06-28",
+  "fit_label_cutoff": "no refit, existing forecasts at signal",
+  "configuration": {
+    "models": "H and B nonlinear correction only, common H mean, equal stocks from M",
+    "fee_bp": 10,
+    "other_fees_bp": [
+      0,
+      3,
+      5,
+      25,
+      50
+    ],
+    "slippage_bp": [
+      0,
+      1,
+      10,
+      100
+    ],
+    "equity_share": [
+      0.4,
+      0.8
+    ],
+    "states": 270,
+    "active": 205,
+    "primary_block": 6,
+    "other_blocks": [
+      3,
+      12
+    ],
+    "repeats": 10000,
+    "source_fee_bp": 3,
+    "memo": "../PLAN.md",
+    "capital_usd": 100000
+  },
+  "seed": 1729,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/joint.json"
+  ],
+  "metrics": {
+    "source": "output/joint.json",
+    "role_trees": "inputs.json"
+  },
+  "errors": [],
+  "review": {
+    "evidence": [
+      "REVIEW.md"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
