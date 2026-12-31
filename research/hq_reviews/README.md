@@ -13,10 +13,11 @@
 
 ## Задания и приемка
 
-[План R126-R131 на 25 лет истории США, запуск вручную](US_HISTORY_25.md)
+[История США за 1997-2021 годы, выпуск в R133](US_HISTORY_25.md)
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R128](r128/HQ_REVIEW_R128.md) | Выбытия и перенос старой позиции | [Входы](r128/README.md), [стыки](r128/CONTRACT.md), [допуск](r128/ADMISSION.md) |
 | [R127](r127/HQ_REVIEW_R127.md) | Дневные цены и приоритеты восстановления | [Сборка](r127/acceptance/README.md), [вывод](r127/acceptance/CHAPTER.md), [92 старта](r127/acceptance/output/priority.csv), [приемка](r127/acceptance/REVIEW.md) |
 | [R126](r126/HQ_REVIEW_R126.md) | Датированные выпуски и первое окно | [Запрос](r126/acceptance/README.md), [вывод](r126/acceptance/CHAPTER.md), [приемка](r126/acceptance/REVIEW.md) |
 | [R125](r125/HQ_REVIEW_R125.md) | Изменения к дате решения | [Программа](r125/acceptance/README.md), [дневные ряды](r125/january/README.md), [вывод](r125/acceptance/CHAPTER.md), [приемка](r125/acceptance/REVIEW.md) |
