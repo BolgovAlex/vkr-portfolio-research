@@ -78,3 +78,13 @@ class TestRelease(unittest.TestCase):
         self.assertIsNotNone(guard.mean(value, 40, 100))
         self.assertIsNone(guard.mean([0 if i in (1, 2, 3, 4) else x for i, x in enumerate(value)], 36, 100))
         self.assertIsNotNone(guard.mean([3 * x for x in value], 40, 100))
+
+    def test_calendar_groups_can_certify_a_widely_supported_novel_effect(self):
+        prior = [[float(i == j) for i in range(50)] for j in range(50) if j % 10 < 6]
+        vector = [0.002 if i % 10 == 7 else 0.0 for i in range(50)]
+        guard = Release(len(vector), prior)
+        self.assertAlmostEqual(guard.mean(vector, 50, 100), 0.02)
+
+        shifted_prior = [[0.0] * 30 + row for row in prior]
+        shifted = Release(80, shifted_prior, eligible_indices=range(30, 80))
+        self.assertAlmostEqual(shifted.mean([0.0] * 30 + vector, 80, 100), 0.0125)

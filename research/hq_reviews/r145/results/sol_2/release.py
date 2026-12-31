@@ -26,10 +26,11 @@ class Basis:
 
 
 class Release:
-    def __init__(self, size, prior):
-        self.groups = tuple(slice(k, None, MIN_MONTHS) for k in range(MIN_MONTHS))
+    def __init__(self, size, prior, *, eligible_indices=None):
+        indices = range(size) if eligible_indices is None else eligible_indices
+        self.groups = tuple(np.array_split(np.asarray(indices, dtype=int), MIN_MONTHS))
         self.whole = Basis(size)
-        self.parts = tuple(Basis(len(range(size)[group])) for group in self.groups)
+        self.parts = tuple(Basis(len(group)) for group in self.groups)
         self.released = Basis(size)
         for vector in prior:
             data = np.asarray(vector, dtype=float)

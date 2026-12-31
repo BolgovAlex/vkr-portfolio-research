@@ -135,7 +135,10 @@ def partition(rows, group):
 
 
 def publish(books):
-    release = Release(len(books[BOOKS[0]]), prior_vectors(books))
+    size = len(books[BOOKS[0]])
+    # Свидетельство опоры строится на месяцах, где решение могло измениться
+    eligible = [i for i in range(size) if any(rows[i]["status"] == "CUT" for rows in books.values())]
+    release = Release(size, prior_vectors(books), eligible_indices=eligible)
     partitions = {(book, group): partition(books[book], group) for book in BOOKS for group in GROUPS}
     results = {book: {} for book in BOOKS}
     for (book, group), (counts, vectors) in partitions.items():
@@ -204,14 +207,15 @@ def section(result):
         "защищенным планом и известным закрытием. STOP означает, что даже полный выход "
         "в деньги при заданных условиях не обеспечивает требуемую защиту",
         "",
-        "| Книга | Срез | Сигналы | Полных | Сокращений | STOP | Пар в среднем | Сокращений, % сигналов | Дороже при сокращении | Продаж больше при сокращении |",
+        "| Книга | Срез | Сигналы | Полных | Сокращений | STOP | Пар в среднем | Сокращений, % сигналов | Дороже при сокращении, число (% допустимых) | Продаж больше при сокращении |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for book, parts in result["books"].items():
         for group, row in parts.items():
             text.append(f"| {book} | {group} | {row['months']} | {row['full']} | {row['cut']} | {row['stop']} | "
                         f"{row['measured']} | {number(row['cut_pct_of_months'], digits=2)} | "
-                        f"{row['cut_cost_up']} | {row['cut_sales_up']} |")
+                        f"{row['cut_cost_up']} ({number(row['cut_cost_up_pct_of_admitted'], digits=2)}%) | "
+                        f"{row['cut_sales_up']} |")
     text.extend([
         "",
         "| Книга | Срез | Чистый лог-разрыв, б.п. | Вклад позиций, лог. б.п. | Вклад затрат, лог. б.п. | Сокращение акций, п.п. | Изменение оборота, п.п. | Изменение затрат, б.п. | Потеря после защиты, б.п. | Изменение потери, б.п. |",
@@ -226,6 +230,32 @@ def section(result):
             cells = " | ".join(number(row["means"][key], signed=key not in (
                 "stock_reduction_pp", "guard_downside_bp")) for key in ordered)
             text.append(f"| {book} | {group} | {cells} |")
+    main = result["books"]["H"]["ALL"]["means"]
+    active = result["books"]["H"]["READY"]["means"]
+    if all(main[key] is not None for key in ("log_change_bp", "stock_reduction_pp", "downside_change_bp")):
+        text.extend([
+            "",
+            f"У H доля акций сократилась в среднем на {number(main['stock_reduction_pp'])} п.п. "
+            f"Лог-рост следующего месяца изменился на {number(main['log_change_bp'], signed=True)} "
+            f"логарифмического б.п., средняя потеря - на {number(main['downside_change_bp'], signed=True)} "
+            "простого б.п. от входящего капитала",
+        ])
+        if main["equity_term_log_bp"] is not None and main["cost_term_log_bp"] is not None:
+            text[-1] += (f". Вклад позиций в лог-разрыв составил {number(main['equity_term_log_bp'], signed=True)} "
+                         f"логарифмического б.п., вклад затрат "
+                         f"{number(main['cost_term_log_bp'], signed=True)} логарифмического б.п.")
+        if active["log_change_bp"] is not None:
+            text[-1] += (f". В месяцах с допуском выбора акций разрыв составляет "
+                         f"{number(active['log_change_bp'], signed=True)} логарифмического б.п.")
+            text[-1] = text[-1].removesuffix(".")
+    if all(group["ALL"]["means"]["log_change_bp"] is not None and
+           group["ALL"]["means"]["log_change_bp"] < 0 for group in result["books"].values()):
+        text.extend([
+            "",
+            "По всем трем книгам защита уменьшила средний лог-рост на следующем закрытии. "
+            "Правило выбирает наибольшую долю исходного пакета, при которой хватает денег "
+            "для покрытия годовой границы даже при полной потере акций в заданной модели",
+        ])
     text.extend([
         "",
         "Все разности идут в направлении защищенный план минус исходный, а сокращение акций "
@@ -249,9 +279,7 @@ def section(result):
         "",
         "UNKNOWN в открытых средних означает недостаточную опору или риск раскрытия через "
         "разности. Счетчики сохраняются. Результат относится к разовым пробам на исходных "
-        "состояниях. Условие защиты при полной потере акций ограничивает допустимые решения "
-        "и не использует ожидаемый лог-рост в качестве цели. Годовой VaR адаптивной политики "
-        "в этом опыте остается UNKNOWN",
+        "состояниях. Годовой VaR адаптивной политики в этом опыте остается UNKNOWN",
     ])
     return "\n".join(text) + "\n"
 
