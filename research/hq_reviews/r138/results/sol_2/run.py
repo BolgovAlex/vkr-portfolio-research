@@ -47,6 +47,11 @@ def section(data):
     reference = data["preserved_effect"]
     preserved = fmt(reference["percent"]) + "%" if reference["percent"] is not None else reference["status"]
     blocks = [f"| {b} | {ci(intervals[*report.PRIMARY, b])} |" for b in report.BLOCKS]
+    sign_note = ""
+    if gates["equivalence"] == "PASS" and all(
+        (upper := intervals[*report.PRIMARY, b]["upper_bps"]) is not None and upper < 0 for b in report.BLOCKS
+    ):
+        sign_note = ". Все три интервала лежат ниже нуля. Величина различия укладывается в полосу эквивалентности"
     controls = []
     for name in study.TARGETS:
         first = values["simple/retain", name, "growth"]
@@ -63,7 +68,8 @@ def section(data):
         drivers.append(f'| {lhs} минус {rhs} | {cells} | {values[p, "robust", "price"]["pairs"]} |')
     tail = [
         f'| {r["method"]} | {metric(r, "mean_tail_loss_bps")} | {r["contributors"]} | '
-        f'{r["nonzero_contributors"]} | {fmt(r["tail_mass_months"], 1)} |' for r in data["tails"]
+        f'{r["nonzero_contributors"]} | {r["losing_contributors"]} | {fmt(r["tail_mass_months"], 1)} |'
+        for r in data["tails"]
     ]
     sources = []
     for key in report.MODELS:
@@ -75,7 +81,7 @@ def section(data):
 
 {stop}На {data["scope"]["strict_signals"]} строгих переходах США simple и retain сравниваются из одного входящего состояния H при задержке всей выручки. У главной цели robust разность месячного лог-роста simple минус retain равна {metric(headline)} б.п. на {headline["pairs"]} общих переходах. В выборку входят {data["strict"]["common_refusals"]} дат общего отказа. Модельная допустимость проверена для {data["strict"]["validated_packages"]} пакетов, численная граница упущенного вложения для {data["strict"]["validated_exposure_bounds"]} целей
 
-Для эквивалентности весь 95%-й интервал с блоком 6 месяцев должен быть строго внутри ±{fmt(data["threshold_bps"])} б.п. Результат - {labels[gates["equivalence"]]}. Критерий направленного превосходства отдельно требует среднего эффекта величиной не меньше порога и границы интервала по одну сторону нуля. Для главной пары {labels[gates["growth_superiority"]]}
+Для эквивалентности весь 95%-й интервал с блоком 6 месяцев должен быть строго внутри ±{fmt(data["threshold_bps"])} б.п. Результат - {labels[gates["equivalence"]]}. Критерий направленного превосходства отдельно требует среднего эффекта величиной не меньше порога и границы интервала по одну сторону нуля. Для главной пары {labels[gates["growth_superiority"]]}{sign_note}
 
 | Блок, мес. | 95%-й парный интервал лог-роста, б.п. |
 | ---: | ---: |
@@ -85,7 +91,7 @@ def section(data):
 
 ## Какую часть преимущества сохраняет simple
 
-Рост simple и retain относительно radial составил соответственно {metric(values[report.SIMPLE])} и {metric(values[report.BASELINE])} б.п. на месяц. Отношение этих двух средних равно {preserved} на {reference["pairs"]} переходах. По simple против radial {labels[gates["simple_vs_radial"]]}. Доля описывает сохраненный эффект внутри этого разового опыта. Значение выше 100% допустимо
+Рост simple и retain относительно radial составил соответственно {metric(values[report.SIMPLE])} и {metric(values[report.BASELINE])} б.п. на месяц. Отношение этих двух средних равно {preserved} на {reference["pairs"]} переходах. По simple против radial {labels[gates["simple_vs_radial"]]}, по retain против radial {labels[gates["retain_vs_radial"]]}. Доля описывает сохраненный эффект внутри этого разового опыта. Значение выше 100% допустимо
 
 | Исходная цель | simple минус retain, лог-рост | simple минус radial, лог-рост | simple минус retain, F | simple минус retain, оборот | Пар роста |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -101,8 +107,8 @@ def section(data):
 
 В нижнем хвосте множителей берется средняя потеря 1 минус множитель на ровно 5% общих месяцев. Граничный месяц учитывается пропорционально недостающей массе
 
-| Метод robust | Средняя потеря, б.п. | Месячных вкладов | Ненулевых | Масса в месяцах |
-| --- | ---: | ---: | ---: | ---: |
+| Метод robust | Средняя потеря, б.п. | Месячных вкладов | Ненулевых | Положительных потерь | Масса в месяцах |
+| --- | ---: | ---: | ---: | ---: | ---: |
 {chr(10).join(tail)}
 
 | Цель контроля с методом simple | Лог-рост robust минус контроль, б.п. | 95% ДИ, 6 мес. | Оборот, б.п. | Пар |
