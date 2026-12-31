@@ -17,6 +17,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R135](r135/HQ_REVIEW_R135.md) | Выбор покупки при том же обороте и ранги внутри J16 | [Постановка](r135/PLAN.md), [данные и команды](r135/CONTRACT.md) |
 | [R134](r134/HQ_REVIEW_R134.md) | Выбор бумаг, доля акций и неизбежный оборот | [Результат](r134/acceptance/CHAPTER.md), [проверка](r134/acceptance/REVIEW.md), [данные](r134/acceptance/output/joint.json) |
 | [R133](r133/HQ_REVIEW_R133.md) | Выпуск истории США 1997-2021, серия закрыта | [Команды](r133/acceptance/README.md), [отчет](r133/acceptance/output/report.html), [глава](r133/acceptance/CHAPTER.md), [приемка](r133/acceptance/REVIEW.md) |
 | [R132](r132/HQ_REVIEW_R132.md) | Хвосты и затраты меняют лидера, H впереди при 242 из 243 вариантов пяти пропусков | [Сборка](r132/acceptance/README.md), [глава](r132/acceptance/CHAPTER.md), [порядок](r132/acceptance/output/leaders.csv), [приемка](r132/acceptance/REVIEW.md) |
