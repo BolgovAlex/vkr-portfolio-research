@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R177](r177/HQ_REVIEW_R177.md) | Выбор состава из одного снимка | [План](r177/PLAN.md), [интерфейс](r177/CONTRACT.md) |
 | [R176](r176/HQ_REVIEW_R176.md) | Из сохраненного счета в допустимую заявку | [Программа](r176/acceptance/README.md), [порог покупки](r176/acceptance/CHAPTER.md), [приемка](r176/acceptance/REVIEW.md), [расчеты США](r176/US_SCOPE.md) |
 | [R175](r175/HQ_REVIEW_R175.md) | Единый учебный счет через три месяца | [Программа](r175/acceptance/README.md), [вывод](r175/acceptance/CHAPTER.md), [приемка](r175/acceptance/REVIEW.md) |
 | [R174](r174/HQ_REVIEW_R174.md) | Конфигурации и правила сделок в бюджете S01 | [Решение](r174/acceptance/CHAPTER.md), [попарные отличия](r174/acceptance/output/pairs.csv), [проверка](r174/acceptance/REVIEW.md) |
