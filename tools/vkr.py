@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["budget"]:
+        try:
+            from r205.acceptance.app import main as budget
+        except ModuleNotFoundError:
+            print("Для расчета цен нужен комплект R205", file=sys.stderr)
+            return 2
+        return budget(args[1:])
     if args[:1] == ["audit"]:
         try:
             from r204.acceptance.app import main as audit
@@ -26,6 +33,8 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 Анализ исполнения
+  vkr.py budget B 2020-06-30 --bp 100      Допустимые цены и риск пакета
+  vkr.py budget B 2020-06-30 --nav25       Предел заявки для бюджета счета
   vkr.py audit my-demo/first               Закрытый шаг TEST и недобор до цели
   vkr.py audit --example B/guard_half      Пример с известной очередью
   vkr.py execution B 2020-04-30            Решение на сигнале
