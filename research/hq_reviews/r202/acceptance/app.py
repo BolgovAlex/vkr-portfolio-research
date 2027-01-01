@@ -73,6 +73,8 @@ def evaluate(c, limits, m1):
             "q0",
             "lo",
             "visible_hi",
+            "amount_lo_micros",
+            "amount_hi_micros",
             "hi",
         )
     }
@@ -143,6 +145,16 @@ def movement(c, cents):
     return f"{display(Q(cents) * 200 / c['mid2'])}% ({display(cents)} цента на акцию)"
 
 
+def settlement(c):
+    def usd(x):
+        return f"{x // 1000000:,}".replace(",", " ") + f",{x % 1000000:06d}"
+
+    lo, hi = c["amount_lo_micros"], c["amount_hi_micros"]
+    label = "Списание" if c["d"] == 1 else "Требование к расчету"
+    value = usd(lo) if lo == hi else f"{usd(lo)} .. {usd(hi)}"
+    return f"{label} с учетом комиссии, USD    {value}"
+
+
 def inspect(key, later):
     c = next((x for x in feed.cases() if x["id"] == key), None)
     require(c is not None, "неизвестный срез")
@@ -153,6 +165,7 @@ def inspect(key, later):
         f"Лимит {c['safe'] / 100:.2f} USD, возможно от {c['lo']} до {c['hi']} акций из {c['shares']}".replace(
             ".", ","
         ),
+        settlement(c),
         f"После прихода | неблагоприятное движение - {sign} середины от момента сигнала",
         f"Порог для всех исходов    {movement(c, limits['sure_through'])}",
         f"Порог хотя бы для одного    {movement(c, limits['possible_through'])}",

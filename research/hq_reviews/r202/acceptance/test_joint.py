@@ -17,6 +17,22 @@ class Joint(unittest.TestCase):
             self.assertNotIn("Через полчаса", text)
         self.assertIn("NO_MARK", app.inspect("AMZN-55800-BUY-100-0", True))
 
+    def test_no_mark_cash(self):
+        for key, text in [
+            ("AMZN-55800-BUY-100-0", "22 127,636300"),
+            ("AMZN-55800-SELL-500-0", "72 932,213770 .. 110 489,243280"),
+        ]:
+            c = next(x for x in feed.cases() if x["id"] == key)
+            before = app.inspect(key, False)
+            after = app.inspect(key, True)
+            self.assertIn(text, before)
+            self.assertTrue(after.startswith(before + "\nNO_MARK"))
+            row, entries = app.evaluate(c, app.on_arrival(c), None)
+            self.assertNotIn("lo_bp", row)
+            self.assertFalse(entries)
+            for k in ("amount_lo_micros", "amount_hi_micros"):
+                self.assertEqual(row[k], c[k])
+
     def test_boundary(self):
         c = next(row for row in feed.cases() if row["id"] == "AMZN-37800-BUY-2000-1000")
         limits = app.on_arrival(c)
