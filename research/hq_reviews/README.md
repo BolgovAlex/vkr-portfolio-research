@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R186](r186/HQ_REVIEW_R186.md) | Стоимость заявки от решения и прихода | [Версия](r186/README.md), [план](r186/PLAN.md), [команды](r186/CONTRACT.md) |
+| [R186](r186/HQ_REVIEW_R186.md) | Стоимость заявки от решения и при приходе | [Поиск](r186/acceptance/README.md), [глава](r186/acceptance/CHAPTER.md), [приемка](r186/acceptance/REVIEW.md) |
 | [R185](r185/HQ_REVIEW_R185.md) | Свой счет и разрыв с целью | [Программа](r185/acceptance/README.md), [денежный пример](r185/acceptance/CHAPTER.md), [прогресс](r185/acceptance/PROGRESS.md), [приемка](r185/acceptance/REVIEW.md) |
 | [R184](r184/HQ_REVIEW_R184.md) | Свой учебный счет с продолжением | [Программа](r184/acceptance/README.md), [денежный пример](r184/acceptance/CHAPTER.md), [приемка](r184/acceptance/REVIEW.md) |
 | [R183](r183/HQ_REVIEW_R183.md) | Фиксация истории США и риск отбора | [Поиск и повтор](r183/acceptance/README.md), [данные](r183/acceptance/CHAPTER.md), [приемка](r183/acceptance/REVIEW.md) |

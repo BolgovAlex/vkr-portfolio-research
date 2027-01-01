@@ -22,3 +22,7 @@ python3 -ISB research/hq_reviews/r186/test_feed.py
 ~~~
 
 [Условия допуска США](../r180/ADMISSION.md)
+
+[Поиск по поручению и сводные таблицы](acceptance/README.md)
+
+[Результат для главы](acceptance/CHAPTER.md)
