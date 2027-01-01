@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R189](r189/HQ_REVIEW_R189.md) | Убыток на конец срока и падение внутри года | [Версия](r189/README.md), [план](r189/PLAN.md), [команды](r189/CONTRACT.md) |
 | [R188](r188/HQ_REVIEW_R188.md) | Капитал, просадки и источники разницы | [Три графика](r188/acceptance/CHAPTER.md), [программа](r188/acceptance/README.md), [приемка](r188/acceptance/REVIEW.md) |
 | [R187](r187/HQ_REVIEW_R187.md) | Полное исполнение с единым лимитом | [Программа](r187/acceptance/README.md), [глава](r187/acceptance/CHAPTER.md), [приемка](r187/acceptance/REVIEW.md) |
 | [R186](r186/HQ_REVIEW_R186.md) | Стоимость заявки от решения и при приходе | [Поиск](r186/acceptance/README.md), [глава](r186/acceptance/CHAPTER.md), [приемка](r186/acceptance/REVIEW.md) |
