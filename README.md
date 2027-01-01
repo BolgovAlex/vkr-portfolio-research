@@ -9,8 +9,6 @@
 | Запустить демонстрацию и увидеть границы вывода при 10 б.п. | [Программа и инструкция R180](research/hq_reviews/r180/acceptance/README.md) |
 | Проследить целую заявку до следующего счета | [Разбор сигналов и исходов R179](research/hq_reviews/r179/acceptance/README.md) |
 | Посмотреть вклад лет в результат на истории США | [Годовой отчет R178](research/hq_reviews/r178/acceptance/README.md) |
-| Выбрать портфель, получить заявки и провести их по счету | [Программа управления учебным счетом R177](research/hq_reviews/r177/acceptance/README.md) |
-| Проверить риск первого платежа до зачисления продаж | [Программа двух платежей R170](research/hq_reviews/r170/acceptance/README.md) |
 | Задать свои цены, веса и кассу, получить две целые заявки | [Программа расчета R165](research/hq_reviews/r165/acceptance/README.md) |
 | Сравнить два прогноза и Марковица, получить заявки и перенести учебный счет | [Программа двух решений R160](research/hq_reviews/r160/acceptance/README.md) |
 | Задать капитал и позиции в предыдущей модели | [Программа на учебных данных R113](research/hq_reviews/r113/acceptance/README.md) |
@@ -23,19 +21,17 @@
 
 ## Исследование акций США
 
-[Прогресс по направлениям к R175](research/hq_reviews/r175/acceptance/PROGRESS.md)
+[Прогресс к R180 и следующий срок](research/hq_reviews/r180/acceptance/PROGRESS.md)
 
-[Когда помогает другой состав, а когда нужен меньший оборот](research/hq_reviews/r177/acceptance/CHAPTER.md)
+[Решение по допуску и ограничения экспериментов](research/hq_reviews/r180/ADMISSION.md)
 
-[Как ограничить покупку по риску с учетом расходов](research/hq_reviews/r176/acceptance/CHAPTER.md)
+[При каком штрафе за риск исторический Келли и Марковиц практически равны](research/hq_reviews/r180/acceptance/CHAPTER.md)
 
-[Почему пропуск одной покупки может вывести риск за лимит](research/hq_reviews/r170/acceptance/CHAPTER.md)
-
-Учебный пример R170 показывает, что купить до зачисления продаж и когда остановиться из-за риска. Для расчета целых акций по своим ценам используйте пример R165. Оба запускаются из корня на CPython 3.13 со стандартной библиотекой
+Первый пример сохраняет учебный портфель, показывает результат частичного исполнения и отдельно разбирает две архивные задачи. Во втором можно задать свои цены для двух бумаг. Для запуска из корня достаточно CPython 3.13 со стандартной библиотекой
 
 ~~~sh
-python3 -I -S -B research/hq_reviews/r170/results/sol_2/app.py
-python3 -I -S -B research/hq_reviews/r165/results/sol_2/app.py
+python3 -ISB research/hq_reviews/r180/acceptance/app.py
+python3 -ISB research/hq_reviews/r165/results/sol_2/app.py
 ~~~
 
 [Как получить целые заявки или отказ на учебном счете](research/hq_reviews/r150/acceptance/README.md)

@@ -13,9 +13,9 @@
 
 ## Задания и приемка
 
-[Два платежа на учебном счете R170](r170/acceptance/README.md)
+[Программа и критерий S01](r180/acceptance/README.md)
 
-[Прогресс и ограничения на R170](r170/acceptance/PROGRESS.md)
+[Прогресс и ограничения на R180](r180/acceptance/PROGRESS.md)
 
 [История США за 1997-2021 годы, выпуск в R133](US_HISTORY_25.md)
 
