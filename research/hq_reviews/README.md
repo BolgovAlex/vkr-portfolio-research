@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R203](r203/HQ_REVIEW_R203.md) | Цена отклонения от целевого портфеля | [Пример](r203/README.md), [план](r203/PLAN.md), [команды](r203/CONTRACT.md) |
 | [R202](r202/HQ_REVIEW_R202.md) | Цена неполученного остатка заявки | [Глава](r202/acceptance/CHAPTER.md), [команды](r202/acceptance/README.md), [приемка](r202/acceptance/REVIEW.md) |
 | [R201](r201/HQ_REVIEW_R201.md) | Объем между двумя известными лимитами | [Глава](r201/acceptance/CHAPTER.md), [команды](r201/acceptance/README.md), [приемка](r201/acceptance/REVIEW.md) |
 | [R200](r200/HQ_REVIEW_R200.md) | Единая учебная программа и разбор счета | [Запуск](r200/acceptance/README.md), [глава](r200/acceptance/CHAPTER.md), [сводка](r200/acceptance/PROGRESS.md), [приемка](r200/acceptance/REVIEW.md) |
