@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R164](r164/HQ_REVIEW_R164.md) | Покупка в два этапа без кредита и цена ожидания | [План](r164/PLAN.md), [данные и команды](r164/CONTRACT.md) |
 | [R163](r163/HQ_REVIEW_R163.md) | Деньги до поступления продаж, асимметрия цен и дополнительная задержка | [Результат](r163/acceptance/CHAPTER.md), [проверка](r163/acceptance/REVIEW.md), [пример](r163/acceptance/README.md) |
 | [R162](r162/HQ_REVIEW_R162.md) | Общий календарь дорогих месяцев, границы роста, просадки и оплаты | [Результат](r162/acceptance/CHAPTER.md), [проверка](r162/acceptance/REVIEW.md), [повтор](r162/acceptance/README.md) |
 | [R161](r161/HQ_REVIEW_R161.md) | Общий пакет найден на 196 из 200 дат с выбором. Преимущество по росту не подтверждено | [Результат](r161/acceptance/CHAPTER.md), [проверка](r161/acceptance/REVIEW.md), [повтор](r161/acceptance/README.md) |
