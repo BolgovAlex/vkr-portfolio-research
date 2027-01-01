@@ -31,6 +31,7 @@
 ~~~sh
 example="$(mktemp -d)/example"
 python3 -ISB tools/manage_portfolio.py demo "$example" --model H --sales full
+python3 -ISB research/hq_reviews/r198/acceptance/app.py "$example/first"
 python3 -ISB tools/manage_portfolio.py repair --book "$example/first/closed/next.json"
 python3 -ISB research/hq_reviews/r196/acceptance/app.py --book "$example/first/closed/next.json" --radius-bp 100
 ~~~
