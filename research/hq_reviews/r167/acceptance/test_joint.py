@@ -2,6 +2,10 @@
 
 import copy
 import unittest
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from joint import feed, turnover
 from r167.results.sol_2.app import quote, EXAMPLE
 
