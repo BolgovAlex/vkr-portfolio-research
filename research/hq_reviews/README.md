@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R172](r172/HQ_REVIEW_R172.md) | Выбор бумаг при одинаковой сумме покупки | [План](r172/PLAN.md), [данные и команды](r172/CONTRACT.md) |
+| [R172](r172/HQ_REVIEW_R172.md) | Выбор бумаг при одинаковой сумме покупки | [Результат](r172/acceptance/CHAPTER.md), [программа](r172/acceptance/README.md), [проверка](r172/acceptance/REVIEW.md) |
 | [R171](r171/HQ_REVIEW_R171.md) | Порядок и совместная отправка покупок | [Результат](r171/acceptance/CHAPTER.md), [программа](r171/acceptance/README.md), [проверка](r171/acceptance/REVIEW.md) |
 | [R170](r170/HQ_REVIEW_R170.md) | Риск и оплата до зачисления продаж | [Результат](r170/acceptance/CHAPTER.md), [программа](r170/acceptance/README.md), [проверка](r170/acceptance/REVIEW.md), [сводка](r170/acceptance/PROGRESS.md) |
 | [R169](r169/HQ_REVIEW_R169.md) | Размер портфеля при двух прогнозах среднего убытка в хвосте | [Результат](r169/acceptance/CHAPTER.md), [программа](r169/acceptance/README.md), [проверка](r169/acceptance/REVIEW.md) |
