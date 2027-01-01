@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["allocate"]:
+        try:
+            from r206.acceptance.app import main as allocate
+        except ModuleNotFoundError:
+            print("Для сравнения лимитов нужен комплект R206", file=sys.stderr)
+            return 2
+        return allocate(args[1:])
     if args[:1] == ["budget"]:
         try:
             from r205.acceptance.app import main as budget
@@ -33,6 +40,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 Анализ исполнения
+  vkr.py allocate H 2020-11-30             Равные суммы и общий процент
   vkr.py budget B 2020-06-30 --bp 100      Допустимые цены и риск пакета
   vkr.py budget B 2020-06-30 --nav25       Предел заявки для бюджета счета
   vkr.py audit my-demo/first               Закрытый шаг TEST и недобор до цели
