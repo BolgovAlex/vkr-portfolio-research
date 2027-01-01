@@ -36,6 +36,8 @@ python3 -ISB tools/manage_portfolio.py repair --book "$example/first/closed/next
 python3 -ISB research/hq_reviews/r196/acceptance/app.py --book "$example/first/closed/next.json" --radius-bp 100
 ~~~
 
+[Как ограничить покупки при движении цен и подтвердить их на учебном счете](research/hq_reviews/r199/acceptance/README.md)
+
 [Как сравнить две модели на заданную сумму и цель по истории США](research/hq_reviews/r197/acceptance/README.md)
 
 [Защита при движении цен и неполном исполнении](research/hq_reviews/r196/acceptance/README.md)

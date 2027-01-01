@@ -23,7 +23,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R199](r199/HQ_REVIEW_R199.md) | Защита при подаче покупок | [Версия](r199/README.md), [план](r199/PLAN.md), [команды](r199/CONTRACT.md) |
+| [R199](r199/HQ_REVIEW_R199.md) | Защита при подаче покупок | [Команды](r199/acceptance/README.md), [глава](r199/acceptance/CHAPTER.md), [приемка](r199/acceptance/REVIEW.md) |
 | [R198](r198/HQ_REVIEW_R198.md) | Сделки и удержание исходных позиций | [Команды](r198/acceptance/README.md), [глава](r198/acceptance/CHAPTER.md), [приемка](r198/acceptance/REVIEW.md) |
 | [R197](r197/HQ_REVIEW_R197.md) | Выбор портфеля при разном отношении к убытку | [Сравнить на свою сумму](r197/acceptance/README.md), [вывод и доказательство](r197/acceptance/CHAPTER.md), [приемка](r197/acceptance/REVIEW.md) |
 | [R196](r196/HQ_REVIEW_R196.md) | Продажи с заданной защитой от переоценки | [Команды](r196/acceptance/README.md), [глава](r196/acceptance/CHAPTER.md), [приемка](r196/acceptance/REVIEW.md) |
