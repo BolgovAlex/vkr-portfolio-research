@@ -1,0 +1,1563 @@
+{
+  "result": {
+    "cases": [
+      {
+        "model": "H",
+        "mode": "full",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 999844036,
+            "equity": 90000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": 99844036,
+            "margin80_x10": 7098752288,
+            "breach10": [],
+            "breach80": false,
+            "cash_to_limits": 0,
+            "rounded_margin10": 9980000,
+            "rounded_margin80": 709880000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 99844036,
+                "margin80_x10": 7098752288
+              },
+              "previous": null
+            },
+            "fees": 35964,
+            "slippage": 120000
+          },
+          "buys": {
+            "nav": 999250881,
+            "equity": 733450000,
+            "largest": [
+              "TEST_H"
+            ],
+            "margin10_x10": 1750881,
+            "margin80_x10": 659507048,
+            "breach10": [],
+            "breach80": false,
+            "cash_to_limits": 0,
+            "rounded_margin10": 180000,
+            "rounded_margin80": 65950000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 1750881,
+                "margin80_x10": 659507048
+              },
+              "previous": null
+            },
+            "fees": 193155,
+            "slippage": 400000
+          },
+          "close": {
+            "nav": 995155881,
+            "equity": 729080000,
+            "largest": [
+              "TEST_C"
+            ],
+            "margin10_x10": -11344119,
+            "margin80_x10": 670447048,
+            "breach10": [
+              "TEST_C"
+            ],
+            "breach80": false,
+            "cash_to_limits": 11350000,
+            "rounded_margin10": -1130000,
+            "rounded_margin80": 67040000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 5881,
+                "margin80_x10": 761247048
+              },
+              "previous": {
+                "margin10_x10": -4119,
+                "margin80_x10": 761167048
+              }
+            },
+            "earned": 275000,
+            "repricing": -4370000,
+            "before_repricing": {
+              "nav": 999525881,
+              "equity": 733450000,
+              "largest": [
+                "TEST_H"
+              ],
+              "margin10_x10": 2025881,
+              "margin80_x10": 661707048,
+              "breach10": [],
+              "breach80": false,
+              "cash_to_limits": 0,
+              "rounded_margin10": 200000,
+              "rounded_margin80": 66170000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 2025881,
+                  "margin80_x10": 661707048
+                },
+                "previous": null
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [
+            "sales"
+          ],
+          "recurring": [
+            "close"
+          ],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "sales",
+              "new10": [],
+              "resolved10": [
+                "TEST_A"
+              ],
+              "breach80": false
+            },
+            {
+              "stage": "close",
+              "new10": [
+                "TEST_C"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "H",
+        "mode": "half",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 999987003,
+            "equity": 200000000,
+            "largest": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "margin10_x10": -12997,
+            "margin80_x10": 5999896024,
+            "breach10": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "breach80": false,
+            "cash_to_limits": 20000,
+            "rounded_margin10": 0,
+            "rounded_margin80": 599990000,
+            "rounding_masks": [
+              "10"
+            ],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 7003,
+                "margin80_x10": 6000056024
+              },
+              "previous": {
+                "margin10_x10": -2997,
+                "margin80_x10": 5999976024
+              }
+            },
+            "fees": 2997,
+            "slippage": 10000
+          },
+          "buys": {
+            "nav": 999987003,
+            "equity": 200000000,
+            "largest": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "margin10_x10": -12997,
+            "margin80_x10": 5999896024,
+            "breach10": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "breach80": false,
+            "cash_to_limits": 20000,
+            "rounded_margin10": 0,
+            "rounded_margin80": 599990000,
+            "rounding_masks": [
+              "10"
+            ],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 7003,
+                "margin80_x10": 6000056024
+              },
+              "previous": {
+                "margin10_x10": -2997,
+                "margin80_x10": 5999976024
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "close": {
+            "nav": 1000862003,
+            "equity": 200600000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -9137997,
+            "margin80_x10": 6000896024,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 9140000,
+            "rounded_margin10": -910000,
+            "rounded_margin80": 600090000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 2003,
+                "margin80_x10": 6074016024
+              },
+              "previous": {
+                "margin10_x10": -7997,
+                "margin80_x10": 6073936024
+              }
+            },
+            "earned": 275000,
+            "repricing": 600000,
+            "before_repricing": {
+              "nav": 1000262003,
+              "equity": 200000000,
+              "largest": [
+                "TEST_A",
+                "TEST_B"
+              ],
+              "margin10_x10": 262003,
+              "margin80_x10": 6002096024,
+              "breach10": [],
+              "breach80": false,
+              "cash_to_limits": 0,
+              "rounded_margin10": 30000,
+              "rounded_margin80": 600210000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 262003,
+                  "margin80_x10": 6002096024
+                },
+                "previous": null
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [
+            "before_repricing"
+          ],
+          "recurring": [
+            "close"
+          ],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "sales",
+              "new10": [
+                "TEST_B"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "before_repricing",
+              "new10": [],
+              "resolved10": [
+                "TEST_A",
+                "TEST_B"
+              ],
+              "breach80": false
+            },
+            {
+              "stage": "close",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "H",
+        "mode": "none",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "buys": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "close": {
+            "nav": 1000975000,
+            "equity": 210700000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -110025000,
+            "margin80_x10": 5900800000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 110030000,
+            "rounded_margin10": -11000000,
+            "rounded_margin80": 590080000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 5000,
+                "margin80_x10": 6781040000
+              },
+              "previous": {
+                "margin10_x10": -5000,
+                "margin80_x10": 6780960000
+              }
+            },
+            "earned": 275000,
+            "repricing": 700000,
+            "before_repricing": {
+              "nav": 1000275000,
+              "equity": 210000000,
+              "largest": [
+                "TEST_A"
+              ],
+              "margin10_x10": -99725000,
+              "margin80_x10": 5902200000,
+              "breach10": [
+                "TEST_A"
+              ],
+              "breach80": false,
+              "cash_to_limits": 99730000,
+              "rounded_margin10": -9970000,
+              "rounded_margin80": 590220000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 5000,
+                  "margin80_x10": 6700040000
+                },
+                "previous": {
+                  "margin10_x10": -5000,
+                  "margin80_x10": 6699960000
+                }
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [],
+          "recurring": [],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "B",
+        "mode": "full",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 999844036,
+            "equity": 90000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": 99844036,
+            "margin80_x10": 7098752288,
+            "breach10": [],
+            "breach80": false,
+            "cash_to_limits": 0,
+            "rounded_margin10": 9980000,
+            "rounded_margin80": 709880000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 99844036,
+                "margin80_x10": 7098752288
+              },
+              "previous": null
+            },
+            "fees": 35964,
+            "slippage": 120000
+          },
+          "buys": {
+            "nav": 999258544,
+            "equity": 741250000,
+            "largest": [
+              "TEST_H"
+            ],
+            "margin10_x10": 1758544,
+            "margin80_x10": 581568352,
+            "breach10": [],
+            "breach80": false,
+            "cash_to_limits": 0,
+            "rounded_margin10": 180000,
+            "rounded_margin80": 58160000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 1758544,
+                "margin80_x10": 581568352
+              },
+              "previous": null
+            },
+            "fees": 195492,
+            "slippage": 390000
+          },
+          "close": {
+            "nav": 999693544,
+            "equity": 741410000,
+            "largest": [
+              "TEST_C"
+            ],
+            "margin10_x10": -6806456,
+            "margin80_x10": 583448352,
+            "breach10": [
+              "TEST_C"
+            ],
+            "breach80": false,
+            "cash_to_limits": 6810000,
+            "rounded_margin10": -680000,
+            "rounded_margin80": 58340000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 3544,
+                "margin80_x10": 637928352
+              },
+              "previous": {
+                "margin10_x10": -6456,
+                "margin80_x10": 637848352
+              }
+            },
+            "earned": 275000,
+            "repricing": 160000,
+            "before_repricing": {
+              "nav": 999533544,
+              "equity": 741250000,
+              "largest": [
+                "TEST_H"
+              ],
+              "margin10_x10": 2033544,
+              "margin80_x10": 583768352,
+              "breach10": [],
+              "breach80": false,
+              "cash_to_limits": 0,
+              "rounded_margin10": 200000,
+              "rounded_margin80": 58380000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 2033544,
+                  "margin80_x10": 583768352
+                },
+                "previous": null
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [
+            "sales"
+          ],
+          "recurring": [
+            "close"
+          ],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "sales",
+              "new10": [],
+              "resolved10": [
+                "TEST_A"
+              ],
+              "breach80": false
+            },
+            {
+              "stage": "close",
+              "new10": [
+                "TEST_C"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "B",
+        "mode": "half",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 999987003,
+            "equity": 200000000,
+            "largest": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "margin10_x10": -12997,
+            "margin80_x10": 5999896024,
+            "breach10": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "breach80": false,
+            "cash_to_limits": 20000,
+            "rounded_margin10": 0,
+            "rounded_margin80": 599990000,
+            "rounding_masks": [
+              "10"
+            ],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 7003,
+                "margin80_x10": 6000056024
+              },
+              "previous": {
+                "margin10_x10": -2997,
+                "margin80_x10": 5999976024
+              }
+            },
+            "fees": 2997,
+            "slippage": 10000
+          },
+          "buys": {
+            "nav": 999987003,
+            "equity": 200000000,
+            "largest": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "margin10_x10": -12997,
+            "margin80_x10": 5999896024,
+            "breach10": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "breach80": false,
+            "cash_to_limits": 20000,
+            "rounded_margin10": 0,
+            "rounded_margin80": 599990000,
+            "rounding_masks": [
+              "10"
+            ],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 7003,
+                "margin80_x10": 6000056024
+              },
+              "previous": {
+                "margin10_x10": -2997,
+                "margin80_x10": 5999976024
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "close": {
+            "nav": 1000862003,
+            "equity": 200600000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -9137997,
+            "margin80_x10": 6000896024,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 9140000,
+            "rounded_margin10": -910000,
+            "rounded_margin80": 600090000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 2003,
+                "margin80_x10": 6074016024
+              },
+              "previous": {
+                "margin10_x10": -7997,
+                "margin80_x10": 6073936024
+              }
+            },
+            "earned": 275000,
+            "repricing": 600000,
+            "before_repricing": {
+              "nav": 1000262003,
+              "equity": 200000000,
+              "largest": [
+                "TEST_A",
+                "TEST_B"
+              ],
+              "margin10_x10": 262003,
+              "margin80_x10": 6002096024,
+              "breach10": [],
+              "breach80": false,
+              "cash_to_limits": 0,
+              "rounded_margin10": 30000,
+              "rounded_margin80": 600210000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 262003,
+                  "margin80_x10": 6002096024
+                },
+                "previous": null
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [
+            "before_repricing"
+          ],
+          "recurring": [
+            "close"
+          ],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "sales",
+              "new10": [
+                "TEST_B"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "before_repricing",
+              "new10": [],
+              "resolved10": [
+                "TEST_A",
+                "TEST_B"
+              ],
+              "breach80": false
+            },
+            {
+              "stage": "close",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "B",
+        "mode": "none",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "buys": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "close": {
+            "nav": 1000975000,
+            "equity": 210700000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -110025000,
+            "margin80_x10": 5900800000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 110030000,
+            "rounded_margin10": -11000000,
+            "rounded_margin80": 590080000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 5000,
+                "margin80_x10": 6781040000
+              },
+              "previous": {
+                "margin10_x10": -5000,
+                "margin80_x10": 6780960000
+              }
+            },
+            "earned": 275000,
+            "repricing": 700000,
+            "before_repricing": {
+              "nav": 1000275000,
+              "equity": 210000000,
+              "largest": [
+                "TEST_A"
+              ],
+              "margin10_x10": -99725000,
+              "margin80_x10": 5902200000,
+              "breach10": [
+                "TEST_A"
+              ],
+              "breach80": false,
+              "cash_to_limits": 99730000,
+              "rounded_margin10": -9970000,
+              "rounded_margin80": 590220000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 5000,
+                  "margin80_x10": 6700040000
+                },
+                "previous": {
+                  "margin10_x10": -5000,
+                  "margin80_x10": 6699960000
+                }
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [],
+          "recurring": [],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "M",
+        "mode": "full",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 999844036,
+            "equity": 90000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": 99844036,
+            "margin80_x10": 7098752288,
+            "breach10": [],
+            "breach80": false,
+            "cash_to_limits": 0,
+            "rounded_margin10": 9980000,
+            "rounded_margin80": 709880000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 99844036,
+                "margin80_x10": 7098752288
+              },
+              "previous": null
+            },
+            "fees": 35964,
+            "slippage": 120000
+          },
+          "buys": {
+            "nav": 999380838,
+            "equity": 600350000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": 99380838,
+            "margin80_x10": 1991546704,
+            "breach10": [],
+            "breach80": false,
+            "cash_to_limits": 0,
+            "rounded_margin10": 9940000,
+            "rounded_margin80": 199150000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 99380838,
+                "margin80_x10": 1991546704
+              },
+              "previous": null
+            },
+            "fees": 153198,
+            "slippage": 310000
+          },
+          "close": {
+            "nav": 996415838,
+            "equity": 597110000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": 87415838,
+            "margin80_x10": 2000226704,
+            "breach10": [],
+            "breach80": false,
+            "cash_to_limits": 0,
+            "rounded_margin10": 8740000,
+            "rounded_margin80": 200020000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 87415838,
+                "margin80_x10": 2000226704
+              },
+              "previous": null
+            },
+            "earned": 275000,
+            "repricing": -3240000,
+            "before_repricing": {
+              "nav": 999655838,
+              "equity": 600350000,
+              "largest": [
+                "TEST_A"
+              ],
+              "margin10_x10": 99655838,
+              "margin80_x10": 1993746704,
+              "breach10": [],
+              "breach80": false,
+              "cash_to_limits": 0,
+              "rounded_margin10": 9970000,
+              "rounded_margin80": 199370000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 99655838,
+                  "margin80_x10": 1993746704
+                },
+                "previous": null
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [
+            "sales"
+          ],
+          "recurring": [],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "sales",
+              "new10": [],
+              "resolved10": [
+                "TEST_A"
+              ],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "M",
+        "mode": "half",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 999987003,
+            "equity": 200000000,
+            "largest": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "margin10_x10": -12997,
+            "margin80_x10": 5999896024,
+            "breach10": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "breach80": false,
+            "cash_to_limits": 20000,
+            "rounded_margin10": 0,
+            "rounded_margin80": 599990000,
+            "rounding_masks": [
+              "10"
+            ],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 7003,
+                "margin80_x10": 6000056024
+              },
+              "previous": {
+                "margin10_x10": -2997,
+                "margin80_x10": 5999976024
+              }
+            },
+            "fees": 2997,
+            "slippage": 10000
+          },
+          "buys": {
+            "nav": 999987003,
+            "equity": 200000000,
+            "largest": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "margin10_x10": -12997,
+            "margin80_x10": 5999896024,
+            "breach10": [
+              "TEST_A",
+              "TEST_B"
+            ],
+            "breach80": false,
+            "cash_to_limits": 20000,
+            "rounded_margin10": 0,
+            "rounded_margin80": 599990000,
+            "rounding_masks": [
+              "10"
+            ],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 7003,
+                "margin80_x10": 6000056024
+              },
+              "previous": {
+                "margin10_x10": -2997,
+                "margin80_x10": 5999976024
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "close": {
+            "nav": 1000862003,
+            "equity": 200600000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -9137997,
+            "margin80_x10": 6000896024,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 9140000,
+            "rounded_margin10": -910000,
+            "rounded_margin80": 600090000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 2003,
+                "margin80_x10": 6074016024
+              },
+              "previous": {
+                "margin10_x10": -7997,
+                "margin80_x10": 6073936024
+              }
+            },
+            "earned": 275000,
+            "repricing": 600000,
+            "before_repricing": {
+              "nav": 1000262003,
+              "equity": 200000000,
+              "largest": [
+                "TEST_A",
+                "TEST_B"
+              ],
+              "margin10_x10": 262003,
+              "margin80_x10": 6002096024,
+              "breach10": [],
+              "breach80": false,
+              "cash_to_limits": 0,
+              "rounded_margin10": 30000,
+              "rounded_margin80": 600210000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 262003,
+                  "margin80_x10": 6002096024
+                },
+                "previous": null
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [
+            "before_repricing"
+          ],
+          "recurring": [
+            "close"
+          ],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "sales",
+              "new10": [
+                "TEST_B"
+              ],
+              "resolved10": [],
+              "breach80": false
+            },
+            {
+              "stage": "before_repricing",
+              "new10": [],
+              "resolved10": [
+                "TEST_A",
+                "TEST_B"
+              ],
+              "breach80": false
+            },
+            {
+              "stage": "close",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      },
+      {
+        "model": "M",
+        "mode": "none",
+        "limits": {
+          "signal": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            }
+          },
+          "sales": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "buys": {
+            "nav": 1000000000,
+            "equity": 210000000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -100000000,
+            "margin80_x10": 5900000000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 100000000,
+            "rounded_margin10": -10000000,
+            "rounded_margin80": 590000000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 0,
+                "margin80_x10": 6700000000
+              },
+              "previous": {
+                "margin10_x10": -10000,
+                "margin80_x10": 6699920000
+              }
+            },
+            "fees": 0,
+            "slippage": 0
+          },
+          "close": {
+            "nav": 1000975000,
+            "equity": 210700000,
+            "largest": [
+              "TEST_A"
+            ],
+            "margin10_x10": -110025000,
+            "margin80_x10": 5900800000,
+            "breach10": [
+              "TEST_A"
+            ],
+            "breach80": false,
+            "cash_to_limits": 110030000,
+            "rounded_margin10": -11000000,
+            "rounded_margin80": 590080000,
+            "rounding_masks": [],
+            "cash_check": {
+              "at": {
+                "margin10_x10": 5000,
+                "margin80_x10": 6781040000
+              },
+              "previous": {
+                "margin10_x10": -5000,
+                "margin80_x10": 6780960000
+              }
+            },
+            "earned": 275000,
+            "repricing": 700000,
+            "before_repricing": {
+              "nav": 1000275000,
+              "equity": 210000000,
+              "largest": [
+                "TEST_A"
+              ],
+              "margin10_x10": -99725000,
+              "margin80_x10": 5902200000,
+              "breach10": [
+                "TEST_A"
+              ],
+              "breach80": false,
+              "cash_to_limits": 99730000,
+              "rounded_margin10": -9970000,
+              "rounded_margin80": 590220000,
+              "rounding_masks": [],
+              "cash_check": {
+                "at": {
+                  "margin10_x10": 5000,
+                  "margin80_x10": 6700040000
+                },
+                "previous": {
+                  "margin10_x10": -5000,
+                  "margin80_x10": 6699960000
+                }
+              }
+            }
+          }
+        },
+        "timeline": {
+          "first_breach": "signal",
+          "cleared": [],
+          "recurring": [],
+          "changes": [
+            {
+              "stage": "signal",
+              "new10": [
+                "TEST_A"
+              ],
+              "resolved10": [],
+              "breach80": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
