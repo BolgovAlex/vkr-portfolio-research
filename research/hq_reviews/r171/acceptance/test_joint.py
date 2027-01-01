@@ -1,5 +1,7 @@
 from pathlib import Path
 import sys
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -16,6 +18,25 @@ class Check(unittest.TestCase):
             self.assertEqual(steps[-1][1].next_action, final)
             self.assertIn("WAIT_REMAINDER", [state.next_action for _, state in steps])
             self.assertEqual(steps[-1][1].due, 0)
+
+    def test_missing_private_input(self):
+        root = Path(__file__).resolve().parents[4]
+        cli = joint.HERE.parent / "results/astra/run.py"
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            out = folder / "out"
+            test = subprocess.run(
+                [sys.executable, "-IB", cli, root, out, folder / "absent"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertNotEqual(test.returncode, 0)
+            self.assertEqual(test.stdout, "")
+            self.assertEqual(
+                test.stderr.strip(), "STOP - не удалось подтвердить порядок покупок"
+            )
+            self.assertFalse(out.exists())
 
     def test_disagree(self):
         parts = {r: joint.saved(r) for r in joint.ROLES}

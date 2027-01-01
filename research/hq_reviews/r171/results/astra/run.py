@@ -58,4 +58,7 @@ def main(root, out, data):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:]))
+    try:
+        main(*map(Path, sys.argv[1:]))
+    except Exception:
+        raise SystemExit("STOP - не удалось подтвердить порядок покупок") from None
