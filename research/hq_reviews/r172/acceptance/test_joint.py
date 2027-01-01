@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import joint
@@ -31,6 +32,25 @@ class Check(unittest.TestCase):
         for report in joint.mixture(rows).values():
             for field in ("half_first", "half_second", "jensen"):
                 self.assertIsNone(report[field])
+
+    def test_conflict(self):
+        parts = {role: joint.saved(role) for role in joint.ROLES}
+        parts["sol_1"]["BH"]["blocks"]["6"] = None
+        with self.assertRaisesRegex(ValueError, "подавление"):
+            joint.report(parts)
+
+    def test_unknown(self):
+        with (
+            patch.object(sys, "argv", ["joint.py", "."]),
+            patch.object(
+                joint, "calculate", side_effect=ValueError("UNKNOWN - fixture")
+            ),
+        ):
+            with self.assertRaises(SystemExit) as caught:
+                joint.cli()
+            self.assertEqual(
+                str(caught.exception), "UNKNOWN - нет обязательного исхода"
+            )
 
     def test_limit(self):
         d = joint.feed.DELTA

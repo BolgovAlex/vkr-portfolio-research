@@ -54,7 +54,18 @@ def audit(parts, key):
         "Календарь и касса",
     )
     main = d["blocks"]["6"]
-    if main is not None and c["total"] is not None:
+    if main is None or c["total"] is None:
+        # При конфликте закрываем всю сборку до исправления связанной публикации
+        require(
+            all(x is None for x in d["blocks"].values())
+            and d["active_mean"] is None
+            and all(
+                c[x] is None for x in ("total", "left_only", "right_only", "common")
+            )
+            and all(a[x] is None for x in ("half_first", "half_second", "jensen")),
+            "Локальное подавление не согласовано",
+        )
+    else:
         require(abs(main["mean"] - c["total"]) <= 1.1e-6, "Вклад состава")
     if (
         main is not None
@@ -125,8 +136,14 @@ def calculate(root):
     return result
 
 
-if __name__ == "__main__":
+def cli():
     try:
         print(json.dumps(calculate(Path(sys.argv[1])), sort_keys=True, indent=2))
-    except Exception:
+    except Exception as exc:
+        if str(exc).startswith("UNKNOWN"):
+            raise SystemExit("UNKNOWN - нет обязательного исхода") from None
         raise SystemExit("STOP - совместный расчет не подтвержден") from None
+
+
+if __name__ == "__main__":
+    cli()
