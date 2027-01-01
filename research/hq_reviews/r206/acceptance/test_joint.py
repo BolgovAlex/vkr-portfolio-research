@@ -26,6 +26,22 @@ class Limits(unittest.TestCase):
         )
         self.assertEqual(r["with_known_prices"]["compatible"], 25303940000)
 
+    def test_filtered_counts(self):
+        import io, json
+        from contextlib import redirect_stdout
+
+        args = ["H", "2020-11-30", "--report", "--issue", "CUSIP.375558103"]
+        tmp = io.StringIO()
+        with redirect_stdout(tmp):
+            self.assertEqual(app.main(args + ["--json"]), 0)
+        row = json.loads(tmp.getvalue())
+        self.assertEqual(len(row["orders"]), 1)
+        self.assertEqual(
+            row["counts"], dict(equal_count=8, common_count=9, maximum_count=9)
+        )
+        self.assertEqual(row["compatible"], 13715970000)
+        self.assertIn("равные суммы - 8 на 13 715,97 USD", app.text(row, args[-1]))
+
     def test_full_risk(self):
         o = dict(sent=10, q=5, m=10000, limit=10500, price=10096, fee=151440)
         self.assertEqual(feed.item(o), dict(u=9902880, v=500000000))

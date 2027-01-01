@@ -46,6 +46,11 @@ def close(p, r, plan):
     z["with_known_prices"] = {
         k: best[k] for k in ("weight", "compatible", "share", "used")
     }
+    z["counts"] = dict(
+        common_count=sum(o["common_compatible"] is True for o in z["orders"].values()),
+        equal_count=sum(o["compatible"] is True for o in z["orders"].values()),
+        maximum_count=len(best["selected"]),
+    )
     return z
 
 
@@ -70,9 +75,14 @@ def text(row, issue=None):
         .replace("потеряно", "исключены")
     ]
     if row["stage"] == "EXECUTION":
+        n = row["counts"]
         a = row["with_known_prices"]
+        lines.append(f"Совместимые строки из {row['fills']} исполнений всего пакета")
         lines.append(
-            f"Для всего пакета при известных ценах совместимы максимум {usd(a['compatible'])} из {usd(a['weight'])} USD"
+            f"Общий процент - {n['common_count']} на {usd(row['common_compatible'])} USD, равные суммы - {n['equal_count']} на {usd(row['compatible'])} USD"
+        )
+        lines.append(
+            f"При известных ценах {n['maximum_count']} строк дают максимальный оборот {usd(a['compatible'])} из {usd(a['weight'])} USD"
         )
         lines.append(
             "Это верхняя граница по архиву. Объем исполнения при других лимитах неизвестен"
