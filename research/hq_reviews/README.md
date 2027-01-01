@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R184](r184/HQ_REVIEW_R184.md) | Управление своим учебным счетом | [Версия](r184/README.md), [план](r184/PLAN.md), [команды](r184/CONTRACT.md) |
+| [R184](r184/HQ_REVIEW_R184.md) | Свой учебный счет с продолжением | [Программа](r184/acceptance/README.md), [денежный пример](r184/acceptance/CHAPTER.md), [приемка](r184/acceptance/REVIEW.md) |
 | [R183](r183/HQ_REVIEW_R183.md) | Фиксация истории США и риск отбора | [Поиск и повтор](r183/acceptance/README.md), [данные](r183/acceptance/CHAPTER.md), [приемка](r183/acceptance/REVIEW.md) |
 | [R182](r182/HQ_REVIEW_R182.md) | Денежный вес неполных покупок | [Масштаб и программа](r182/acceptance/README.md), [вывод](r182/acceptance/CHAPTER.md), [приемка](r182/acceptance/REVIEW.md) |
 | [R181](r181/HQ_REVIEW_R181.md) | Общие даты и разрывы истории | [Календарь](r181/acceptance/README.md), [вывод](r181/acceptance/CHAPTER.md), [приемка](r181/acceptance/REVIEW.md) |
