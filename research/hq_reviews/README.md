@@ -13,11 +13,13 @@
 
 ## Задания и приемка
 
-[Программа и критерий S01](r180/acceptance/README.md)
+[Программа и ввод учебного счета](r200/acceptance/README.md)
+
+[Область допуска по S01](r180/ADMISSION.md)
 
 [Итог 25-летней истории](r190/acceptance/CHAPTER.md)
 
-[Прогресс и ограничения на R190](r190/acceptance/PROGRESS.md)
+[Прогресс и ограничения на R200](r200/acceptance/PROGRESS.md)
 
 [История США за 1997-2021 годы, выпуск в R133](US_HISTORY_25.md)
 

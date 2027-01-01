@@ -40,16 +40,16 @@ python3 -ISB tools/vkr.py history --pair B-H --years 5
 
 [Почему 69,07 USD в кассе дали 1,72 USD разницы по капиталу](research/hq_reviews/r200/acceptance/CHAPTER.md)
 
+[Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
+
+<details>
+<summary>Предыдущие версии программы и отдельные расчеты</summary>
+
 [Как сравнить две модели на заданную сумму и цель по истории США](research/hq_reviews/r197/acceptance/README.md)
 
 [Защита при движении цен и неполном исполнении](research/hq_reviews/r196/acceptance/README.md)
 
 [Условия применения и демонстрация частичного исполнения R180](research/hq_reviews/r180/acceptance/README.md)
-
-[Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
-
-<details>
-<summary>Предыдущие версии программы и отдельные расчеты</summary>
 
 | Задача | Материал |
 |---|---|
