@@ -32,7 +32,10 @@
 example="$(mktemp -d)/example"
 python3 -ISB tools/manage_portfolio.py demo "$example" --model H --sales full
 python3 -ISB tools/manage_portfolio.py repair --book "$example/first/closed/next.json"
+python3 -ISB research/hq_reviews/r196/acceptance/app.py --book "$example/first/closed/next.json" --radius-bp 100
 ~~~
+
+[Защита при движении цен и неполном исполнении](research/hq_reviews/r196/acceptance/README.md)
 
 [Условия применения и демонстрация частичного исполнения R180](research/hq_reviews/r180/acceptance/README.md)
 

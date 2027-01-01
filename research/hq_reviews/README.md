@@ -23,7 +23,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R196](r196/HQ_REVIEW_R196.md) | Продажи с заданной защитой от переоценки | [Версия](r196/README.md), [план](r196/PLAN.md), [команды](r196/CONTRACT.md) |
+| [R196](r196/HQ_REVIEW_R196.md) | Продажи с заданной защитой от переоценки | [Команды](r196/acceptance/README.md), [глава](r196/acceptance/CHAPTER.md), [приемка](r196/acceptance/REVIEW.md) |
 | [R195](r195/HQ_REVIEW_R195.md) | Возврат учебного портфеля в пределы риска | [Команды](r195/acceptance/README.md), [глава](r195/acceptance/CHAPTER.md), [прогресс](r195/acceptance/PROGRESS.md), [приемка](r195/acceptance/REVIEW.md) |
 | [R194](r194/HQ_REVIEW_R194.md) | Срок вложения и цена выбора портфеля | [Глава](r194/acceptance/CHAPTER.md), [рисунок](r194/acceptance/output/comparison.svg), [приемка](r194/acceptance/REVIEW.md) |
 | [R193](r193/HQ_REVIEW_R193.md) | Почему сблизились Келли и Марковиц | [Глава](r193/acceptance/CHAPTER.md), [рисунок](r193/acceptance/output/comparison.svg), [приемка](r193/acceptance/REVIEW.md) |
