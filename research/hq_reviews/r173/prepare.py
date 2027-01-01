@@ -108,8 +108,14 @@ def main(root, file):
     print(sha256(data).hexdigest() + "  predictions.json")
 
 
-if __name__ == "__main__":
+def cli():
     try:
         main(Path(sys.argv[1]), Path(sys.argv[2]))
-    except Exception:
+    except Exception as exc:
+        if str(exc).startswith("UNKNOWN"):
+            raise SystemExit("UNKNOWN - нет обязательного исхода") from None
         raise SystemExit("STOP - подготовка прогнозов") from None
+
+
+if __name__ == "__main__":
+    cli()
