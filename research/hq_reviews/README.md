@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R181](r181/HQ_REVIEW_R181.md) | Общие даты и разрывы истории | [План](r181/PLAN.md), [команды](r181/CONTRACT.md) |
 | [R180](r180/HQ_REVIEW_R180.md) | Единая демонстрация и вывод по основному тарифу | [Запуск](r180/acceptance/README.md), [вывод](r180/acceptance/CHAPTER.md), [приемка](r180/acceptance/REVIEW.md) |
 | [R179](r179/HQ_REVIEW_R179.md) | Год в целых акциях от сигнала до следующего счета | [Отчет по дате](r179/acceptance/README.md), [вывод](r179/acceptance/CHAPTER.md), [приемка](r179/acceptance/REVIEW.md) |
 | [R178](r178/HQ_REVIEW_R178.md) | Устойчивость разности на истории США | [Годовой отчет](r178/acceptance/README.md), [вывод](r178/acceptance/CHAPTER.md), [приемка](r178/acceptance/REVIEW.md) |
