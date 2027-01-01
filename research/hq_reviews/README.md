@@ -15,13 +15,13 @@
 
 [Целые заявки на учебном счете и повтор R150](r150/acceptance/README.md)
 
-[Прогресс и ограничения на R150](r150/acceptance/PROGRESS.md)
+[Прогресс и ограничения на R155](r155/acceptance/PROGRESS.md)
 
 [История США за 1997-2021 годы, выпуск в R133](US_HISTORY_25.md)
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R155](r155/HQ_REVIEW_R155.md) | Годовой риск при неизвестной зависимости полугодий | [План](r155/PLAN.md), [данные и команды](r155/CONTRACT.md) |
+| [R155](r155/HQ_REVIEW_R155.md) | Годовой риск при неизвестной зависимости полугодий | [Результат](r155/acceptance/CHAPTER.md), [проверка](r155/acceptance/REVIEW.md), [повтор](r155/acceptance/README.md) |
 | [R154](r154/HQ_REVIEW_R154.md) | Очередность покупок при ограниченной кассе | [Результат](r154/acceptance/CHAPTER.md), [проверка](r154/acceptance/REVIEW.md), [повтор](r154/acceptance/README.md) |
 | [R153](r153/HQ_REVIEW_R153.md) | Минимальная дисперсия и логарифмический рост | [Результат](r153/acceptance/CHAPTER.md), [проверка](r153/acceptance/REVIEW.md), [повтор](r153/acceptance/README.md) |
 | [R152](r152/HQ_REVIEW_R152.md) | Прогноз нелинейной части роста и размер вложения | [Результат](r152/acceptance/CHAPTER.md), [проверка](r152/acceptance/REVIEW.md), [повтор](r152/acceptance/README.md) |
