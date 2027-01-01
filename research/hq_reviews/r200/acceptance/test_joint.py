@@ -74,6 +74,43 @@ class Owner(unittest.TestCase):
             self.assertIn("STOP", run("close", d, "--sample", ok=False))
             self.assertFalse((d / "closed").exists())
 
+    def test_unavailable_next(self):
+        for size in (7, 8):
+            with self.subTest(active=size), TemporaryDirectory() as tmp:
+                root = Path(tmp) / "account"
+                run("plan", root, "--model", "B")
+                run("sales", root, "--simulate", "full")
+                run("buys", root, "--simulate", "full")
+                doc = Path(tmp) / "close.json"
+                run("template", root, "--out", doc)
+                packet = json.loads(doc.read_bytes())
+                sample = json.loads(
+                    (HERE.parents[1] / "r184/shared/close.json").read_bytes()
+                )
+                sample["next"]["active"] = sample["next"]["active"][:size]
+                packet["data"] = sample
+                doc.write_text(json.dumps(packet))
+                run("close", root, "--reply", doc)
+                view = screen(root)
+                self.assertEqual(view["account"]["nav"], 1001414259)
+                self.assertEqual(view["action"], "hold" if size == 7 else "plan")
+                self.assertEqual(
+                    view["panels"]["sol_2"]["status"],
+                    "UNKNOWN" if size == 7 else "PASS",
+                )
+                response = run(
+                    "plan",
+                    Path(tmp) / "next",
+                    "--book",
+                    root / "closed/next.json",
+                    "--model",
+                    "B",
+                    ok=size == 8,
+                )
+                if size == 7:
+                    self.assertIn("UNKNOWN", response)
+                    self.assertNotIn("plan ", view["command"])
+
     def test_block(self):
         with TemporaryDirectory() as tmp:
             work = Path(tmp) / "blocked"

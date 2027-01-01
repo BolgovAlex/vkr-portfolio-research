@@ -79,7 +79,19 @@ def screen(s, v=None):
         "buys": "close",
         "close": "plan",
     }[phase]
+    if phase == "close":
+        active = len(s["close"]["result"]["book"]["history"][-1]["active"])
+        if active < 8:
+            action = "hold"
+            current["next_action"] = None
+            current["active_count"] = active
+            panels["sol_2"].update(
+                status="UNKNOWN",
+                summary=f"Шаг закрыт. В списке {active} активных выпусков, для нового плана требуется не менее 8",
+                note="Деньги и позиции сохранены. Продолжение по этому списку недоступно",
+            )
     prompt = {
+        "hold": "Недостаточно активных бумаг для нового плана",
         "sales": "Сначала подтвердите продажи",
         "buys": "Проверьте покупки с защитой ±1%",
         "skip": "Новые покупки заблокированы",
@@ -87,6 +99,7 @@ def screen(s, v=None):
         "plan": "Можно открыть следующий шаг",
     }[action]
     command = {
+        "hold": "show КАТАЛОГ",
         "plan": "plan НОВЫЙ --book КАТАЛОГ/closed/next.json --model " + s["model"],
         "skip": "skip КАТАЛОГ",
     }.get(action, "template КАТАЛОГ --out ОТВЕТ.json")
@@ -177,6 +190,8 @@ def render(d):
             else f"Заполните бланк и передайте его через {d['action']} КАТАЛОГ --reply ОТВЕТ.json."
         )
     )
+    if d["action"] == "hold":
+        hint = "Доступен просмотр итогов закрытого шага."
     style = (HERE / "style.css").read_text(encoding="utf-8")
     return f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
