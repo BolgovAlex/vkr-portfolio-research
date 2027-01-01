@@ -1,6 +1,7 @@
 """Постоянная смесь готовых составов и ошибки прогноза их лог-разности"""
 
 import sys
+from itertools import combinations
 from fractions import Fraction
 from math import fsum, isclose, log1p
 from pathlib import Path
@@ -63,6 +64,21 @@ def _publish(columns, scale, prior):
     }
 
 
+def _hidden_pairs(spreads):
+    """Две полусмеси вместе восстанавливают разность концов каждой пары"""
+    hidden = {k for k, values in spreads.items() if feed.support(values) < 5}
+    eligible = [k for k in feed.PAIRS if k not in hidden]
+    for a, b in combinations(eligible, 2):
+        delta = [x - y for x, y in zip(spreads[a], spreads[b], strict=True)]
+        if feed.support(delta) < 5:
+            hidden.update((a, b))
+    if len(eligible) == 3:
+        triple = zip(spreads["BH"], spreads["BM"], spreads["HM"], strict=True)
+        if feed.support([x - y + z for x, y, z in triple]) < 5:
+            hidden.update(eligible)
+    return hidden
+
+
 def mixture(rows):
     """Один фиксированный вес для всей истории, прогноз проверяется отдельно"""
     feed.require(
@@ -72,6 +88,7 @@ def mixture(rows):
     )
     # Разности концов доступны и через сводки других ролей
     spreads = {k: [r["pairs"][k]["d"] for r in rows] for k in feed.PAIRS}
+    hidden = _hidden_pairs(spreads)
     logs = list(spreads.values())
     squares = []
     result = {}
@@ -80,7 +97,7 @@ def mixture(rows):
         active = [row["pairs"][key] for row in rows if row["ready"]]
         answer = _interior(p["g"] for p in plans)
         half = _half(plans)
-        if feed.support(spreads[key]) < 5:
+        if key in hidden:
             answer = "UNKNOWN"
             mid = dict.fromkeys(half)
         else:

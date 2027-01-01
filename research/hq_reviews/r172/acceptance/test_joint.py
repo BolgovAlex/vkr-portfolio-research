@@ -15,6 +15,23 @@ class Check(unittest.TestCase):
         with self.assertRaises(app.MissingOutcome):
             app.mark(prices, names, p, {})
 
+    def test_sparse_triangle(self):
+        rows = []
+        for i in range(270):
+            pairs = {key: joint.feed.empty() for key in joint.feed.PAIRS}
+            if i < 205:
+                rates = dict(B=app.Q("0.4"), H=app.Q("0.1"), M=app.Q("-0.3"))
+                for key in joint.feed.PAIRS:
+                    size = app.Q(".04") if "M" in key and i == 0 else app.Q(".08")
+                    factors = tuple(1 + size * (rates[k] - joint.feed.F) for k in key)
+                    pairs[key].update(
+                        g=factors, amount=size, d=joint.feed.spread(*factors)
+                    )
+            rows.append(dict(day=i, ready=i < 205, pairs=pairs))
+        for report in joint.mixture(rows).values():
+            for field in ("half_first", "half_second", "jensen"):
+                self.assertIsNone(report[field])
+
     def test_limit(self):
         d = joint.feed.DELTA
         self.assertEqual(joint.decision(0, -d, d), "UNCERTAIN")
