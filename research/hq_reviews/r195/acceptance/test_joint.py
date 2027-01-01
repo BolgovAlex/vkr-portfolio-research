@@ -91,6 +91,14 @@ class Joint(unittest.TestCase):
         r = app.diagnose(large, "caps", 10)
         self.assertEqual((r["status"], r["frontier_status"]), ("ISSUE_ONLY", "UNKNOWN"))
         self.assertFalse(r["full"]["admissible"])
+        self.assertIn("взнос 2,500000", app.render(r))
+        single = {**s, "old": {"TEST_A": 1}, "cash": 0, "nav": 2000000}
+        fixed = app.diagnose(single, "caps", 10)
+        self.assertEqual(
+            (fixed["status"], fixed["frontier_status"]), ("PASS", "UNKNOWN")
+        )
+        self.assertIn("100,000000%", app.render(fixed))
+        self.assertIn("взнос 18,000000", app.render(fixed))
 
 
 if __name__ == "__main__":
