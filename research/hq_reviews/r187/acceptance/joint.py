@@ -105,6 +105,7 @@ def combine(t, choice):
                     available_usd=c["available_usd"],
                     pending_usd=c["pending_usd"],
                     paid_usd=c["paid_usd"],
+                    gap=g["by_delay"][str(ms)],
                 )
             )
         checks[b] = dict(
@@ -258,8 +259,15 @@ def lookup(signal=None, task=None):
                 if x["scope"] == "VISIBLE_ONLY"
                 else "по счету"
             )
-            lines.append(
-                f"{x['delay_ms']:4} мс  {x['status']}  {interval(x['q_lo'], x['q_hi'])} акц.  T {fmt(x['t_bp'], 4)} б.п.  {prefix} в USD: списано {fmt(x['paid_usd'], 6)}, доступно {fmt(x['available_usd'], 6)}, к расчету {fmt(x['pending_usd'], 6)}"
+            gap = x["gap"]
+            qty = interval(gap["lo"], gap["hi"])
+            amount = interval(fmt(gap["lo_usd"], 4), fmt(gap["hi_usd"], 4))
+            lines.extend(
+                [
+                    f"{x['delay_ms']:4} мс  {x['status']}  исполнено {interval(x['q_lo'], x['q_hi'])} акц.  T {fmt(x['t_bp'], 4)} б.п.",
+                    f"     Остаток заказа {qty} акц. или {amount} USD по цене сигнала",
+                    f"     Суммы в USD {prefix} - списано {fmt(x['paid_usd'], 6)}, доступно {fmt(x['available_usd'], 6)}, к расчету {fmt(x['pending_usd'], 6)}",
+                ]
             )
     return "\n".join(lines)
 

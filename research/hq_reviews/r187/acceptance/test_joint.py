@@ -30,6 +30,19 @@ class TestReport(unittest.TestCase):
         )
         self.assertEqual(Q(offsets[10]["rows"][0]["paid_usd"]), Q("309105.603870"))
 
+    def test_by_delay(self):
+        lines = joint.lookup(task="MSFT-36000-BUY-10000").splitlines()
+        gaps = [line.strip() for line in lines if "Остаток заказа" in line]
+        self.assertEqual(len(gaps), 9)
+        self.assertEqual(
+            gaps[:3],
+            ["Остаток заказа 8145 акц. или 251558,3250 USD по цене сигнала"] * 2
+            + ["Остаток заказа 0 акц. или 0,0000 USD по цене сигнала"],
+        )
+        self.assertIn(
+            "Остаток заказа [0, 393] акц.", joint.lookup(task="AMZN-39600-SELL-2000")
+        )
+
     def test_incomplete_sale(self):
         key = "AMZN-39600-SELL"
         p = joint.protect()[key][1]
