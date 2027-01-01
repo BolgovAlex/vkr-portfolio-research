@@ -99,9 +99,66 @@ def combine(parts):
     }
 
 
+def broad(parts, report):
+    """Отдельная чувствительность по определению полной политики в R140"""
+    b = json.loads(report["joint.json"])
+    subset = {key: b["identified"][key] for key in b["policies"]["witness"]}
+    require(
+        all(i["spec"].get("shares") == "whole" for i in subset.values()),
+        "Единица позиции",
+    )
+    add = {}
+    tail = {"r132_limit_" + i for i in "hbm"}
+    base = {"r131_" + i for i in "hbme"}
+    for row in parts["sol_4"]:
+        key = row["unit"]
+        if key not in base | tail or row["status"] == "REPEAT":
+            continue
+        require(
+            key not in add
+            and row["scope"] == "MAYBE"
+            and row["status"] == "RUN"
+            and row["spec"].get("shares") == "fractional",
+            "Ветвь на долях",
+        )
+        add[key] = dict(
+            event=row["event"],
+            spec=dict(
+                row["spec"], rank_law="bounded_05_95" if key in tail else "original"
+            ),
+        )
+    require(set(add) == base | tail, "Охват ветвей")
+    records = subset | {"sol_4/" + k: v for k, v in add.items()}
+    text = StringIO()
+    table = csv.writer(text, lineterminator="\n")
+    table.writerow(["first", "second", "axis", "left", "right"])
+    pairs = 0
+    for line in separation(sorted(records), records, (*feed.AXES, "rank_law")):
+        pairs += 1
+        if line[0] not in subset or line[1] not in subset:
+            table.writerow(line)
+    without_equal = sum(i["spec"].get("method") != "equal" for i in records.values())
+    result = dict(
+        scope="R140_WIDE_CONDITIONAL",
+        extra=add,
+        lower=len(records),
+        pairs=pairs,
+        without_equal=without_equal,
+        above_limit=max(0, len(records) - feed.LIMIT["policies"]),
+        admitted=False,
+    )
+    return {
+        "wide.json": json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True)
+        + "\n",
+        "extra_pairs.csv": text.getvalue(),
+    }
+
+
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) == 2 else HERE.parents[3]
-    files = combine(read_parts(root))
+    parts = read_parts(root)
+    files = combine(parts)
+    files.update(broad(parts, files))
     for name, value in files.items():
         require(value.encode() == (HERE / "output" / name).read_bytes(), "Результат")
     print("MATCH - сводка и попарные свидетельства")
