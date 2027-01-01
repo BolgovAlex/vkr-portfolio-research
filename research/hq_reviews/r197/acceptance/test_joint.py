@@ -36,6 +36,15 @@ class Comparison(unittest.TestCase):
         with self.assertRaises(ValueError):
             app.target(g, "B", "H", 100000, Q(100000), Q("0.99"))
 
+    def test_discrete_goal(self):
+        group = feed.outcomes()[5]
+        r = app.analyze(group, "E", "B")
+        mode, threshold, z = app.cent_limit(group, r, 1)
+        self.assertEqual((mode, z), ("ABOVE", Q("1.07")))
+        self.assertTrue(r["ratio"] < Q("1.669") < threshold)
+        self.assertEqual(app.decimal(threshold, 6), "1,670448")
+        self.assertEqual(app.target(group, "E", "B", 1, z, threshold)[2], 0)
+
     def test_cli(self):
         r = subprocess.run(
             [

@@ -108,9 +108,29 @@ def target(group, a, b, capital, goal, weight):
     return losses, delta, mean + (weight - 1) * delta
 
 
+def cent_limit(group, report, capital):
+    """На каждом линейном участке оптимум на ближайшем к узлу центе"""
+    a, b = report["a"], report["b"]
+    scale = Q(capital, feed.CAPITAL)
+    candidates = {0}
+    for g in group:
+        for name in (a, b):
+            c = g.value[name] * scale * 100
+            candidates.update((c // 1, -(-c // 1)))
+
+    def diff(z):
+        return sum(deficit_change(g, a, b, z) for g in group) / len(group)
+
+    peak, neg_z = max((diff(z), -z) for z in (Q(c, 100) / scale for c in candidates))
+    require(peak <= report["peak"], "сетка целей")
+    mode, threshold = limit(report["mean"], peak)
+    return mode, threshold, -neg_z * scale
+
+
 def render(group, report, capital, goal, weight):
     a, b = report["a"], report["b"]
     losses, delta, score = target(group, a, b, capital, goal, weight)
+    mode, threshold, z = cent_limit(group, report, capital)
     winner = lambda x: a if x > 0 else b if x < 0 else "равенство"
     text = [
         "История США  /  1997-2018  /  Дробные позиции  /  Расходы 0,03% на сторону",
@@ -124,19 +144,19 @@ def render(group, report, capital, goal, weight):
     text += [
         f"По меньшей нехватке - {winner(delta)}",
         f"При весе доллара до цели {weight} и после цели 1 - {winner(score)}",
-        f"Разность средних полезностей {a} минус {b} в условных единицах   {decimal(score)}",
+        f"Разность средних полезностей {a} минус {b} в условных единицах   {decimal(score, 8 if 0 < abs(score) < Q(1, 100) else 2)}",
         "",
     ]
-    if report["mode"] == "ABOVE":
+    if mode == "ABOVE":
         text.extend(
             [
-                f"Чтобы {a} опередил {b} хотя бы для одной цели, нужен вес выше порога",
-                f"Порог около {decimal(report['ratio'], 6)}. Пример цели на границе около {decimal(report['z'] * capital / feed.CAPITAL)} USD",
+                f"Чтобы {a} опередил {b} хотя бы для одной цели в целых центах, нужен вес выше порога",
+                f"Порог около {decimal(threshold, 6)}. Пример цели на границе {decimal(z)} USD",
             ]
         )
-    elif report["mode"] == "NEVER":
+    elif mode == "NEVER":
         text.append(
-            f"Ни при одной цели и конечном весе от 1 у {a} нет строгого преимущества над {b}"
+            f"Ни при одной цели в целых центах и конечном весе от 1 у {a} нет строгого преимущества над {b}"
         )
     else:
         text.append(f"По средней сумме при весе 1 уже выше {a}")
