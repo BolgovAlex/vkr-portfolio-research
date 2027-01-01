@@ -23,6 +23,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R191](r191/HQ_REVIEW_R191.md) | Выигрыш прогноза и решение об участии | [Версия](r191/README.md), [план](r191/PLAN.md), [команды](r191/CONTRACT.md) |
 | [R190](r190/HQ_REVIEW_R190.md) | Граница вывода на 25 годах | [Глава](r190/acceptance/CHAPTER.md), [программа](r190/acceptance/README.md), [приемка](r190/acceptance/REVIEW.md) |
 | [R189](r189/HQ_REVIEW_R189.md) | Годовая потеря и риск на пути | [Глава](r189/acceptance/CHAPTER.md), [программа](r189/acceptance/README.md), [приемка](r189/acceptance/REVIEW.md) |
 | [R188](r188/HQ_REVIEW_R188.md) | Капитал, просадки и источники разницы | [Три графика](r188/acceptance/CHAPTER.md), [программа](r188/acceptance/README.md), [приемка](r188/acceptance/REVIEW.md) |
