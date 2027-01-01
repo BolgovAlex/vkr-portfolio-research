@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфели США | Капитал и просадки</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f4;color:#17364a;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1050px,97%);margin:30px auto 60px}
+header,.heading,.slider,.legendrow,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.heading{justify-content:space-between}
+header{margin:0 10px 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;letter-spacing:-.7px}
+h2{font-size:23px}
+h3{font-size:18px;margin:26px 0 10px}
+p{font-size:15px;color:#496174}
+header span,.period{color:#24665c;font-weight:600;font-size:14px}
+button,input{cursor:pointer;font:inherit}
+button{color:inherit;border:0;border-radius:9px;padding:8px 14px;background:#e4e9ec}
+button:focus-visible,input:focus-visible{outline:2px solid #006c89;outline-offset:3px}
+nav{margin:0 10px 14px}
+nav button[aria-pressed=true]{background:#11394d;color:white}
+section{padding:26px 32px 32px;background:white;border:1px solid #dce5e7;border-radius:16px}
+.legendrow{margin:16px 0 4px;gap:8px}
+.legend{color:var(--ink);background:#f6f7fa;border:1px solid #e8eded;padding:6px 10px;font-size:14px}
+.legend b{border-bottom:3px solid var(--ink);margin-right:4px}
+.legend[aria-pressed=false]{text-decoration:line-through;color:#687580}
+.plot svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.compact{display:none}
+.slider output{font-weight:650}
+input{flex:1;accent-color:#147065}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:7px;margin:12px 0}
+.readout div{padding:8px 12px;border-radius:6px;background:#f5f8fa;font-size:15px}
+.readout small{display:block;color:#4a6072;font-size:13px}
+.note{padding:10px 14px;background:#fff6e5;border-left:3px solid #c38830;color:#65491c}
+.scroll{overflow:auto;margin-bottom:12px}
+table{width:100%;text-align:right;font-size:15px;border-collapse:collapse;white-space:nowrap}
+th,td{border-bottom:1px solid #e3eaed;padding:8px}
+th{background:#f5f8fa;font-size:14px}
+td:first-child,th:first-child{text-align:left;font-weight:bold}
+.part{display:grid;grid-template-columns:32% auto 112px;align-items:center;gap:12px;font-size:15px;padding:3px 0}
+.part strong{text-align:right}
+.track{background:linear-gradient(to right,#f3f6f7 49.8%,#b4c3cd 49.8% 50.2%,#f3f6f7 50.2%);height:16px;position:relative}
+.track b{height:100%;position:absolute}
+.plus{left:50%;background:#167567}
+.minus{right:50%;background:#c05624}
+.bars{margin-bottom:12px}
+@media screen and (max-width:700px){
+ main{margin:14px auto}h1{font-size:24px}header,.heading{gap:4px}header{margin-bottom:16px}nav{gap:6px}nav button{padding:7px 10px;font-size:14px}
+ section{padding:16px 10px}h2{font-size:20px}h3{font-size:16px}.wide{display:none}.compact{display:block}
+ .legend{font-size:12px;padding:6px}.legendrow{gap:5px}.readout{grid-template-columns:repeat(2,1fr)}.readout div{font-size:13px;padding:6px}.readout small{font-size:12px}
+ .part{font-size:13px;grid-template-columns:1fr 90px;gap:3px}.track{grid-row:2;grid-column:span 2;height:8px}
+ p,table,th{font-size:13px}
+}
+@media print{
+ @page{size:A4;margin:11mm}
+ body{background:white;print-color-adjust:exact}main{width:100%;margin:0}header,nav,.slider,.readout,.cursor{display:none}
+ section,section[hidden]{display:block;border:none;padding:0;break-after:page}
+ section:last-child{break-after:auto}.legendrow,h3{margin:8px 0}th,td{padding:3px}
+ table,th,p,.part,.legend{font-size:12px}.scroll{overflow:visible}.plot{max-width:650px;margin:auto}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Портфели США</h1><p>Три отдельных опыта со стартом 100 000 USD</p></div><span>Данные разработки / R188</span></header>
+<nav aria-label="Выбрать опыт">$nav</nav>
+$pages
+</main>
+<script>
+const data=$data
+const tabs=document.querySelectorAll('nav button')
+function select(key){
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.panel===key)))
+  document.querySelectorAll('section').forEach(p=>p.hidden=p.id!==key)
+}
+tabs.forEach(b=>b.onclick=()=>select(b.dataset.panel))
+const display=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})
+for(const panel of document.querySelectorAll('section')){
+  const d=data[panel.id], slider=panel.querySelector('input'), buttons=[...panel.querySelectorAll('.legend')]
+  if(panel.id==='R133') slider.value=23
+  function draw(){
+    const i=+slider.value
+    panel.querySelector('output').textContent=d.dates[i].split('-').reverse().join('.')
+    for(const mode of ['wide','compact']){
+      const cursor=panel.querySelector('.'+mode+' .cursor')
+      cursor.setAttribute('x1',d['x'+mode][i])
+      cursor.setAttribute('x2',d['x'+mode][i])
+    }
+    const box=panel.querySelector('.readout')
+    box.replaceChildren()
+    for(const b of buttons){
+      const k=b.dataset.key, show=b.getAttribute('aria-pressed')==='true'
+      panel.querySelectorAll('[data-book="'+k+'"]').forEach(g=>g.style.display=show?'':'none')
+      if(!show) continue
+      const [v,dd]=d.series[k][i], row=document.createElement('div'), label=document.createElement('b'), detail=document.createElement('small')
+      label.style.color=b.style.getPropertyValue('--ink')
+      label.textContent=k+'  '+display(v)
+      detail.textContent='Просадка '+display(dd)+' %'
+      row.append(label,' USD',detail)
+      box.append(row)
+    }
+  }
+  for(const b of buttons) b.onclick=()=>{
+    const active=b.getAttribute('aria-pressed')==='true'
+    if(active && buttons.filter(z=>z.getAttribute('aria-pressed')==='true').length===1) return
+    b.setAttribute('aria-pressed',String(!active))
+    draw()
+  }
+  panel.querySelectorAll('svg').forEach(svg=>{
+    function pick(e){
+      const rect=svg.getBoundingClientRect(), x=(e.clientX-rect.left)*svg.viewBox.baseVal.width/rect.width
+      const points=d['x'+svg.parentNode.className]
+      const i=points.reduce((best,p,j)=>Math.abs(p-x)<Math.abs(points[best]-x)?j:best,0)
+      if(i!==+slider.value){slider.value=i;draw()}
+    }
+    svg.onpointerdown=pick
+    svg.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons) pick(e)}
+  })
+  slider.oninput=draw
+  draw()
+}
+select('R67')
+</script>
+</body>
+</html>
