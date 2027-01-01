@@ -23,6 +23,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R198](r198/HQ_REVIEW_R198.md) | Сделки и удержание исходных позиций | [Версия](r198/README.md), [план](r198/PLAN.md), [команды](r198/CONTRACT.md) |
 | [R197](r197/HQ_REVIEW_R197.md) | Выбор портфеля при разном отношении к убытку | [Сравнить на свою сумму](r197/acceptance/README.md), [вывод и доказательство](r197/acceptance/CHAPTER.md), [приемка](r197/acceptance/REVIEW.md) |
 | [R196](r196/HQ_REVIEW_R196.md) | Продажи с заданной защитой от переоценки | [Команды](r196/acceptance/README.md), [глава](r196/acceptance/CHAPTER.md), [приемка](r196/acceptance/REVIEW.md) |
 | [R195](r195/HQ_REVIEW_R195.md) | Возврат учебного портфеля в пределы риска | [Команды](r195/acceptance/README.md), [глава](r195/acceptance/CHAPTER.md), [прогресс](r195/acceptance/PROGRESS.md), [приемка](r195/acceptance/REVIEW.md) |
