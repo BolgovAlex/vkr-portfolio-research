@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R170](r170/HQ_REVIEW_R170.md) | Риск и оплата до зачисления продаж | [План](r170/PLAN.md), [данные и команды](r170/CONTRACT.md) |
 | [R169](r169/HQ_REVIEW_R169.md) | Размер портфеля при двух прогнозах среднего убытка в хвосте | [Результат](r169/acceptance/CHAPTER.md), [программа](r169/acceptance/README.md), [проверка](r169/acceptance/REVIEW.md) |
 | [R168](r168/HQ_REVIEW_R168.md) | Месячное распределение риска одного портфеля при двух прогнозах | [Результат](r168/acceptance/CHAPTER.md), [программа](r168/acceptance/README.md), [проверка](r168/acceptance/REVIEW.md) |
 | [R167](r167/HQ_REVIEW_R167.md) | Совместное исполнение двух прогнозов при общей кассе | [Результат](r167/acceptance/CHAPTER.md), [программа](r167/acceptance/README.md), [проверка](r167/acceptance/REVIEW.md) |
