@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R168](r168/HQ_REVIEW_R168.md) | Месячное распределение риска одного портфеля при двух прогнозах | [План](r168/PLAN.md), [данные и команды](r168/CONTRACT.md) |
 | [R167](r167/HQ_REVIEW_R167.md) | Совместное исполнение двух прогнозов при общей кассе | [Результат](r167/acceptance/CHAPTER.md), [программа](r167/acceptance/README.md), [проверка](r167/acceptance/REVIEW.md) |
 | [R166](r166/HQ_REVIEW_R166.md) | Сделки при неизвестной цене старой позиции и запас к переоценке | [Результат](r166/acceptance/CHAPTER.md), [программа](r166/acceptance/README.md), [проверка](r166/acceptance/REVIEW.md) |
 | [R165](r165/HQ_REVIEW_R165.md) | Целые заявки и оплата в два этапа | [Результат](r165/acceptance/CHAPTER.md), [программа](r165/acceptance/README.md), [прогресс](r165/acceptance/PROGRESS.md), [проверка](r165/acceptance/REVIEW.md) |
