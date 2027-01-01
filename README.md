@@ -38,6 +38,8 @@ python3 -ISB tools/vkr.py history --pair B-H --years 5
 
 [Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
 
+[Сколько акций можно получить в пределах 10 б.п. с комиссией](research/hq_reviews/r201/acceptance/CHAPTER.md)
+
 [Почему 69,07 USD в кассе дали 1,72 USD разницы по капиталу](research/hq_reviews/r200/acceptance/CHAPTER.md)
 
 [Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
