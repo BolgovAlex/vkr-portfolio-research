@@ -23,7 +23,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R193](r193/HQ_REVIEW_R193.md) | Почему сблизились Келли и Марковиц | [Версия](r193/README.md), [план](r193/PLAN.md), [команды](r193/CONTRACT.md) |
+| [R193](r193/HQ_REVIEW_R193.md) | Почему сблизились Келли и Марковиц | [Глава](r193/acceptance/CHAPTER.md), [рисунок](r193/acceptance/output/comparison.svg), [приемка](r193/acceptance/REVIEW.md) |
 | [R192](r192/HQ_REVIEW_R192.md) | Выигрыш прогноза при зависимых отказах | [Глава](r192/acceptance/CHAPTER.md), [границы](r192/acceptance/output/summary.csv), [приемка](r192/acceptance/REVIEW.md) |
 | [R191](r191/HQ_REVIEW_R191.md) | Когда прогноз меняет решение об участии | [Глава](r191/acceptance/CHAPTER.md), [пороги](r191/acceptance/output/frontiers.csv), [приемка](r191/acceptance/REVIEW.md) |
 | [R190](r190/HQ_REVIEW_R190.md) | Граница вывода на 25 годах | [Глава](r190/acceptance/CHAPTER.md), [программа](r190/acceptance/README.md), [приемка](r190/acceptance/REVIEW.md) |
