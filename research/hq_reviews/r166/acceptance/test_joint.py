@@ -47,6 +47,12 @@ class JointTest(unittest.TestCase):
         alt = self.run_app(0, "--mode", "LIMIT")
         self.assertTrue(alt["target_departure"])
         self.assertTrue(alt["action"])
+        self.assertEqual(alt["second_before_full_credit"], "NO_ORDER")
+
+    def test_partial_cash(self):
+        self.data["cash"] = "25"
+        alt = self.run_app(0, "--mode", "LIMIT")
+        self.assertTrue(alt["target_departure"])
         self.assertEqual(alt["second_before_full_credit"], "STOP")
         self.assertEqual(alt["second_after_full_credit_at_limit"], "READY")
 
