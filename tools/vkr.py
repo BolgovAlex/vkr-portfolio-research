@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["audit"]:
+        try:
+            from r204.acceptance.app import main as audit
+        except ModuleNotFoundError:
+            print("Для разбора TEST нужен комплект R204", file=sys.stderr)
+            return 2
+        return audit(args[1:])
     if args[:1] == ["execution"]:
         try:
             from r203.acceptance.app import main as execution
@@ -19,6 +26,8 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 Анализ исполнения
+  vkr.py audit my-demo/first               Закрытый шаг TEST и недобор до цели
+  vkr.py audit --example B/guard_half      Пример с известной очередью
   vkr.py execution B 2020-04-30            Решение на сигнале
   vkr.py execution B 2020-04-30 --report   Деньги и отклонение от цели
   vkr.py history --pair B-H --years 5      Сохраненное сравнение на долях
