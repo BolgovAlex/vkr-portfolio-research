@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R165](r165/HQ_REVIEW_R165.md) | Целые заявки и оплата в два этапа | [План](r165/PLAN.md), [данные и команды](r165/CONTRACT.md) |
 | [R164](r164/HQ_REVIEW_R164.md) | Покупка в два этапа без кредита и цена ожидания | [Результат](r164/acceptance/CHAPTER.md), [проверка](r164/acceptance/REVIEW.md), [пример](r164/acceptance/README.md) |
 | [R163](r163/HQ_REVIEW_R163.md) | Деньги до поступления продаж, асимметрия цен и дополнительная задержка | [Результат](r163/acceptance/CHAPTER.md), [проверка](r163/acceptance/REVIEW.md), [пример](r163/acceptance/README.md) |
 | [R162](r162/HQ_REVIEW_R162.md) | Общий календарь дорогих месяцев, границы роста, просадки и оплаты | [Результат](r162/acceptance/CHAPTER.md), [проверка](r162/acceptance/REVIEW.md), [повтор](r162/acceptance/README.md) |
