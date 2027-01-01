@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R156](r156/HQ_REVIEW_R156.md) | Доля капитала под управлением и годовой риск | [План](r156/PLAN.md), [данные и команды](r156/CONTRACT.md) |
 | [R155](r155/HQ_REVIEW_R155.md) | Годовой риск при неизвестной зависимости полугодий | [Результат](r155/acceptance/CHAPTER.md), [проверка](r155/acceptance/REVIEW.md), [повтор](r155/acceptance/README.md) |
 | [R154](r154/HQ_REVIEW_R154.md) | Очередность покупок при ограниченной кассе | [Результат](r154/acceptance/CHAPTER.md), [проверка](r154/acceptance/REVIEW.md), [повтор](r154/acceptance/README.md) |
 | [R153](r153/HQ_REVIEW_R153.md) | Минимальная дисперсия и логарифмический рост | [Результат](r153/acceptance/CHAPTER.md), [проверка](r153/acceptance/REVIEW.md), [повтор](r153/acceptance/README.md) |
