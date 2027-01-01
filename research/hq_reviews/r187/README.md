@@ -20,3 +20,7 @@ python3 -ISB research/hq_reviews/r187/test_feed.py
 ~~~
 
 [Условия допуска США](../r180/ADMISSION.md)
+
+[Лимит, исполнение и остатки в USD](acceptance/README.md)
+
+[Результат для главы](acceptance/CHAPTER.md)

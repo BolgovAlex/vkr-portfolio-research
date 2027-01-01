@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R187](r187/HQ_REVIEW_R187.md) | Полное исполнение с единым лимитом | [Версия](r187/README.md), [план](r187/PLAN.md), [команды](r187/CONTRACT.md) |
+| [R187](r187/HQ_REVIEW_R187.md) | Полное исполнение с единым лимитом | [Программа](r187/acceptance/README.md), [глава](r187/acceptance/CHAPTER.md), [приемка](r187/acceptance/REVIEW.md) |
 | [R186](r186/HQ_REVIEW_R186.md) | Стоимость заявки от решения и при приходе | [Поиск](r186/acceptance/README.md), [глава](r186/acceptance/CHAPTER.md), [приемка](r186/acceptance/REVIEW.md) |
 | [R185](r185/HQ_REVIEW_R185.md) | Свой счет и разрыв с целью | [Программа](r185/acceptance/README.md), [денежный пример](r185/acceptance/CHAPTER.md), [прогресс](r185/acceptance/PROGRESS.md), [приемка](r185/acceptance/REVIEW.md) |
 | [R184](r184/HQ_REVIEW_R184.md) | Свой учебный счет с продолжением | [Программа](r184/acceptance/README.md), [денежный пример](r184/acceptance/CHAPTER.md), [приемка](r184/acceptance/REVIEW.md) |
