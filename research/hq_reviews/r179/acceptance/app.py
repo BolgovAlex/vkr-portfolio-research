@@ -25,6 +25,7 @@ def signal(book, day):
 def balance(x):
     return {
         "date": x.date,
+        "phase": feed.phase(x.date),
         **{
             k + "_usd": feed.fmt(getattr(x, k))
             for k in ("cash", "pending", "rights", "equity", "nav")
@@ -148,13 +149,13 @@ def show_pair(p):
         )
 
 
-def show_plan(p, trades=None):
+def show_plan(p, trades=None, after=None):
     print(
         f"Резерв покупок {amount(p['reserve_usd'])}   запас {amount(p['slack_usd'])}   подач {p['submitted']}"
     )
     print(
         "Выпуск             Было    Цель   Подано    Отметка      Лимит"
-        + ("    Исполнено      Цена    Комиссия" if trades is not None else "")
+        + ("    Исполнено      Цена    Комиссия  Остаток" if trades is not None else "")
     )
     for r in p["rows"]:
         if not (r["held"] or r["target"] or r["sent"]):
@@ -163,6 +164,8 @@ def show_plan(p, trades=None):
         if trades is not None and r["sent"]:
             f = trades[r["security"]]
             line += f"{f['fill']:13}{amount(f['price_usd']):>10}{amount(f['fee_usd'], 6):>12}"
+        if after is not None:
+            line = f"{line:<97}{after.get(r['security'], 0):8}"
         print(line)
 
 
@@ -190,7 +193,11 @@ def render(args, r):
         f = r["execution"]["all"]
         print(f"{r['book']}   От решения к следующему остатку")
         show_balance(r["account"]["opening"])
-        show_plan(r["plan"], {x["security"]: x for x in r["execution"]["rows"]})
+        show_plan(
+            r["plan"],
+            {x["security"]: x for x in r["execution"]["rows"]},
+            r["positions_after_fills"],
+        )
         print(
             f"Исполнено строк {f['filled']}   отказов {f['rejected']}   комиссия {amount(f['fee_usd'], 6)}"
         )

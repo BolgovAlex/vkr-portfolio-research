@@ -1,4 +1,6 @@
 import sys
+from io import StringIO
+from contextlib import redirect_stdout
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -30,6 +32,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(r["positions_after_fills"][key], 4)
         nxt = app.feed.period("B", r["end"])
         transition(r, nxt)
+        out = StringIO()
+        with redirect_stdout(out):
+            app.show_plan(
+                r["plan"],
+                {t["security"]: t for t in r["execution"]["rows"]},
+                r["positions_after_fills"],
+            )
+        line = next(row for row in out.getvalue().splitlines() if row.startswith(key))
+        self.assertEqual(line.split()[-1], "4")
         del r["positions_after_fills"][key]
         with self.assertRaises(ValueError):
             transition(r, nxt)
@@ -41,6 +52,9 @@ class Tests(unittest.TestCase):
             app.report(replace(p, days=(bad, *p.days[1:])))
 
     def test_cash(self):
+        for day in ("2020-06-12", "2020-06-29", "2020-06-30"):
+            self.assertEqual(app.close("B", day)["phase"], "PLAN_CLOSE_3")
+        self.assertEqual(app.close("B", "2020-06-11")["phase"], "MODEL")
         row = app.close("B", "2020-12-03")
         self.assertEqual(Q(row["cash_usd"]), Q("1613.137807"))
         self.assertEqual(
