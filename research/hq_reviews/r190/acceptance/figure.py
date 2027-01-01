@@ -40,9 +40,17 @@ def chart(months, periods):
         w = round(800 * count / n)
         box(165, y, 800, 33, light)
         box(165, y, w, 33, teal)
-        box(165 + w, y, 800 - w, 33, amber)
+        box(165 + w, y, 800 - w, 33, "#66518a")
         text(180, y + 23, str(count) + " до первой подстановки", 16, "white", bold=True)
-        text(165 + (800 + w) / 2, y + 23, str(n - count), 16, "white", "middle", True)
+        text(
+            165 + (800 + w) / 2,
+            y + 23,
+            str(n - count) + " FLAT",
+            14,
+            "white",
+            "middle",
+            True,
+        )
     text(24, 211, "Последние 30 месяцев крупным планом", 21, bold=True)
     text(
         24,
