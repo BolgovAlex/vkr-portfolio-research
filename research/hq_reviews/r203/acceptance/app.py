@@ -25,6 +25,10 @@ def signal(p):
         id=p["id"],
         start=p["start"],
         cash=terms["cash"],
+        target_reserve_lo=terms["known_target_reserve"],
+        target_reserve=None
+        if terms["unpriced_buy_limits"]
+        else terms["known_target_reserve"],
         reserve=p["reserve"],
         slack=p["slack"],
         cut_count=terms["cut_count"],
@@ -159,9 +163,11 @@ def describe(r):
         if r["shortfall"] is not None
         else "от " + usd(r["shortfall_lo"])
     )
+    target = ("от " if r["missing_limits"] else "") + usd(r["target_reserve_lo"])
     out = [
         f"США   {r['id']}   |   условный счет в USD",
         f"Капитал {usd(r['start'])}   Касса {usd(r['cash'])}",
+        f"Исходные покупки по лимитам с комиссией {target}   Без лимита строк {r['missing_limits']}",
         f"Резерв покупок {usd(r['reserve'])}   Свободно {usd(r['slack'])}",
         f"Сокращено до подачи акций {r['cut_count']}   Нехватка для исходных покупок {gap}",
     ]
@@ -197,7 +203,10 @@ def describe(r):
         )
         if "q" in p:
             out.append(
-                f"Исполнено {p['q']:+d}   Цена и комиссия {usd(p['execution'])}   Сокращение {usd(p['cut'])}   Отказ {usd(p['rejected'])}"
+                f"Исполнено {p['q']:+d}   Цена {usd(p['price']) if p['q'] else 'нет сделки'}   Комиссия {usd(p['fee'])}"
+            )
+            out.append(
+                f"Отклонение цены с комиссией {usd(p['execution'])}   Сокращение {usd(p['cut'])}   Отказ {usd(p['rejected'])}"
             )
     return "\n".join(out)
 

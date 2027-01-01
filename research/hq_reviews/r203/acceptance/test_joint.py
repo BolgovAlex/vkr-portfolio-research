@@ -34,6 +34,16 @@ class Joint(unittest.TestCase):
         self.assertEqual(len(r["formula"]["total"]["coeff"]), 4)
         self.assertIsNotNone(r["execution"])
 
+    def test_known_cost(self):
+        plan = app.inspect("B/2020-01-31")
+        self.assertIsNone(plan["target_reserve"])
+        self.assertIn("от 54 074,507487", app.describe(plan))
+        first = app.inspect("B/2019-12-31")
+        self.assertEqual(first["target_reserve"], first["reserve"])
+        report = app.inspect("B/2020-11-30", True, "CUSIP.025537101")
+        self.assertIsNone(report["position"]["cut"])
+        self.assertIn("Цена 85,210000   Комиссия 2,760804", app.describe(report))
+
     def test_sign(self):
         r = app.inspect("H/2020-01-31", True)
         self.assertEqual(
