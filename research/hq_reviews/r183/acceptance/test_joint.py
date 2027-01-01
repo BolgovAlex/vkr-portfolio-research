@@ -1,5 +1,6 @@
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from decimal import Decimal
@@ -24,6 +25,27 @@ class Boundaries(unittest.TestCase):
         self.assertEqual((m["exits"], m["missing_exit"]), (5, 5))
         self.assertEqual(Decimal(m["exit_unknown_usd"]), 800)
         self.assertEqual(Decimal(m["stay_unknown_usd"]), 41920)
+
+    def test_version(self):
+        raw = feed.HERE / "shared"
+        with TemporaryDirectory() as work, patch.object(feed, "HERE", Path(work)):
+            shared = Path(work) / "shared"
+            shared.mkdir()
+            s = shared / "signals.csv"
+            s.write_bytes((raw / s.name).read_bytes())
+            self.assertEqual(lookup("signal", "1996-12-31")["members"], 500)
+            o = shared / "outcomes.csv"
+            o.write_bytes(
+                (raw / o.name).read_bytes().replace(b",267,5,", b",267,0,", 1)
+            )
+            with self.assertRaisesRegex(ValueError, "Версия календаря"):
+                lookup("summary", None)
+            for path in (s, o):
+                path.write_bytes(
+                    (raw / path.name).read_bytes().replace(b"1997-01-31", b"1997-01-01")
+                )
+            with self.assertRaisesRegex(ValueError, "Версия календаря"):
+                lookup("signal", "1997-01-01")
 
     def test_calendar(self):
         y = lookup("year", "2019")

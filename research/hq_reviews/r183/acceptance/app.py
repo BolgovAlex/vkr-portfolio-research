@@ -1,6 +1,7 @@
 """Поиск по историческому сигналу, закрытию и году"""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -10,7 +11,23 @@ import joint
 from joint import feed
 
 
+def check_version(mode):
+    checks = Path(__file__).with_name("checks.sha256").read_text(encoding="utf-8")
+    pins = {
+        path: digest
+        for digest, path in (line.split("  ", 1) for line in checks.splitlines())
+    }
+    files = ["signals.csv"] if mode == "signal" else ["signals.csv", "outcomes.csv"]
+    for name in files:
+        file = feed.HERE / "shared" / name
+        expected = pins["research/hq_reviews/r183/shared/" + name]
+        feed.require(
+            sha256(file.read_bytes()).hexdigest() == expected, "Версия календаря"
+        )
+
+
 def lookup(mode, key):
+    check_version(mode)
     if mode == "signal":
         return joint.signal(next(s for s in feed.signals() if s["day"] == key))
     rows = feed.cases()
