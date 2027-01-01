@@ -33,11 +33,14 @@
 ~~~sh
 python3 -ISB tools/vkr.py demo my-demo --model B
 python3 -ISB tools/vkr.py show my-demo/second
+python3 -ISB tools/vkr.py audit my-demo/first
 python3 -ISB tools/vkr.py execution B 2020-04-30 --report
 python3 -ISB tools/vkr.py history --pair B-H --years 5
 ~~~
 
 [Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
+
+[Разбор закрытого шага TEST с бланком и без него](research/hq_reviews/r204/acceptance/README.md)
 
 [Анализ исполнения по книге, дате и выпуску](research/hq_reviews/r203/acceptance/README.md)
 
