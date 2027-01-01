@@ -1,0 +1,1564 @@
+{
+  "result": {
+    "events": [
+      {
+        "event": "r131_h",
+        "unit": "r131_h",
+        "scope": "MAYBE",
+        "status": "RUN",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json",
+          "research/hq_reviews/r131/acceptance/CHAPTER.md",
+          "research/hq_reviews/r131/PLAN.md"
+        ],
+        "why": "configuration.policies и metrics.strict/flat подтверждают отдельный путь H на собственных состояниях, 270 исходов до пропуска и 300 с условным FLAT. Охват, дробный счет и тариф 3 б.п. оставляют принадлежность к общей сетке S01 возможной"
+      },
+      {
+        "event": "r131_h_correction_repeat",
+        "unit": "r131_h",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует повтор с теми же решениями, календарем и капиталами. На правой границе ноль общей сессии заменен на UNKNOWN"
+      },
+      {
+        "event": "r131_b",
+        "unit": "r131_b",
+        "scope": "MAYBE",
+        "status": "RUN",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "boosting"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json",
+          "research/hq_reviews/r131/acceptance/CHAPTER.md",
+          "research/hq_reviews/r131/PLAN.md"
+        ],
+        "why": "configuration.policies и metrics.strict/flat подтверждают отдельный путь B на собственных состояниях, 270 исходов до пропуска и 300 с условным FLAT. Охват, дробный счет и тариф 3 б.п. оставляют принадлежность к общей сетке S01 возможной"
+      },
+      {
+        "event": "r131_b_correction_repeat",
+        "unit": "r131_b",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "boosting"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует повтор с теми же решениями, календарем и капиталами. На правой границе ноль общей сессии заменен на UNKNOWN"
+      },
+      {
+        "event": "r131_m",
+        "unit": "r131_m",
+        "scope": "MAYBE",
+        "status": "RUN",
+        "spec": {
+          "method": "markowitz",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json",
+          "research/hq_reviews/r131/acceptance/CHAPTER.md",
+          "research/hq_reviews/r131/PLAN.md"
+        ],
+        "why": "configuration.policies и metrics.strict/flat подтверждают отдельный путь M на собственных состояниях, 270 исходов до пропуска и 300 с условным FLAT. Охват, дробный счет и тариф 3 б.п. оставляют принадлежность к общей сетке S01 возможной"
+      },
+      {
+        "event": "r131_m_correction_repeat",
+        "unit": "r131_m",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "markowitz",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует повтор с теми же решениями, календарем и капиталами. На правой границе ноль общей сессии заменен на UNKNOWN"
+      },
+      {
+        "event": "r131_e",
+        "unit": "r131_e",
+        "scope": "MAYBE",
+        "status": "RUN",
+        "spec": {
+          "method": "equal",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json",
+          "research/hq_reviews/r131/acceptance/CHAPTER.md",
+          "research/hq_reviews/r131/PLAN.md",
+          "research/hq_reviews/r131/results/sol_2/experiment.json"
+        ],
+        "why": "configuration.policies и metrics.strict/flat подтверждают отдельный путь E на собственных состояниях, 270 исходов до пропуска и 300 с условным FLAT. Охват, дробный счет и тариф 3 б.п. оставляют принадлежность к общей сетке S01 возможной"
+      },
+      {
+        "event": "r131_e_correction_repeat",
+        "unit": "r131_e",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "equal",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует повтор с теми же решениями, календарем и капиталами. На правой границе ноль общей сессии заменен на UNKNOWN"
+      },
+      {
+        "event": "r132_limit_h",
+        "unit": "r132_limit_h",
+        "scope": "MAYBE",
+        "status": "RUN",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/astra/experiment.json",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md",
+          "research/hq_reviews/r132/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 20, metrics.solve_calls и таблица приема подтверждают новый проход H от начала с ограничением рангов, 235 вызовов. Меняется вход решения, прежний календарь сохраняется. Краткий spec не кодирует ограничение хвостов, поэтому выделена отдельная единица"
+      },
+      {
+        "event": "r132_limit_b",
+        "unit": "r132_limit_b",
+        "scope": "MAYBE",
+        "status": "RUN",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "boosting"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/astra/experiment.json",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md",
+          "research/hq_reviews/r132/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 20, metrics.solve_calls и таблица приема подтверждают новый проход B от начала с ограничением рангов, 235 вызовов. Меняется вход решения, прежний календарь сохраняется. Краткий spec не кодирует ограничение хвостов, поэтому выделена отдельная единица"
+      },
+      {
+        "event": "r132_limit_m",
+        "unit": "r132_limit_m",
+        "scope": "MAYBE",
+        "status": "RUN",
+        "spec": {
+          "method": "markowitz",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/astra/experiment.json",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md",
+          "research/hq_reviews/r132/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 20, metrics.solve_calls и таблица приема подтверждают новый проход M от начала с ограничением рангов, 235 вызовов. Меняется вход решения, прежний календарь сохраняется. Краткий spec не кодирует ограничение хвостов, поэтому выделена отдельная единица"
+      },
+      {
+        "event": "r132_limit_equal_control",
+        "unit": "r132_limit_equal_control",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/astra/experiment.json",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md о хвостах и metrics.solve_calls относят новое построение к H, B и M. E в сравнении служит прежним контролем равных долей"
+      },
+      {
+        "event": "r132_feedback_loss_h",
+        "unit": "r131_h",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей H на 29 следующих сигналах. Полная потеря в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_loss_b",
+        "unit": "r131_b",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "boosting"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей B на 29 следующих сигналах. Полная потеря в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_loss_m",
+        "unit": "r131_m",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "markowitz",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей M на 29 следующих сигналах. Полная потеря в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_loss_e",
+        "unit": "r131_e",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "equal",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей E на 29 следующих сигналах. Полная потеря в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_flat_h",
+        "unit": "r131_h",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей H на 29 следующих сигналах. Нулевой вариант сверяется с R131 и воспроизводит базовый результат. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_flat_b",
+        "unit": "r131_b",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "boosting"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей B на 29 следующих сигналах. Нулевой вариант сверяется с R131 и воспроизводит базовый результат. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_flat_m",
+        "unit": "r131_m",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "markowitz",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей M на 29 следующих сигналах. Нулевой вариант сверяется с R131 и воспроизводит базовый результат. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_flat_e",
+        "unit": "r131_e",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "equal",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей E на 29 следующих сигналах. Нулевой вариант сверяется с R131 и воспроизводит базовый результат. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_double_h",
+        "unit": "r131_h",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей H на 29 следующих сигналах. Удвоение в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_double_b",
+        "unit": "r131_b",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "boosting"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей B на 29 следующих сигналах. Удвоение в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_double_m",
+        "unit": "r131_m",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "markowitz",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "forecast": "historical"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей M на 29 следующих сигналах. Удвоение в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_feedback_double_e",
+        "unit": "r131_e",
+        "scope": "MAYBE",
+        "status": "REPEAT",
+        "spec": {
+          "method": "equal",
+          "universe": "low_volatility",
+          "shares": "fractional",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/results/sol_2/README.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 18, feedback_values, feedback_solve_calls и feedback.csv подтверждают пересчет целей E на 29 следующих сигналах. Удвоение в пропущенных исходах меняет вход в последующие решения. Исходный алгоритм и прогнозы сохранены, поэтому условное продолжение относится к прежней единице"
+      },
+      {
+        "event": "r132_fixed_missing",
+        "unit": "r132_fixed_missing",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_2/experiment.json",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "metrics.grid_vectors и book_results подтверждают 243 подстановок по четырем книгам. Состояние и капитал дрейфуют, целевые доли берутся из архива"
+      },
+      {
+        "event": "r132_fixed_tariffs",
+        "unit": "r132_fixed_tariffs",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/results/sol_1/experiment.json",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "PLAN.md, строка 19, configuration.slip_bp_per_side и optimizer_calls подтверждают 8 точек расходов с общим нулевым контролем подстановок. Иным ценам соответствуют другие суммы сделок, доли целей сохраняются"
+      },
+      {
+        "event": "r132_cash_window_control",
+        "unit": "r132_cash_window_control",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/PLAN.md",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "План о месяцах без допуска и глава о неполном покрытии описывают отдельные равные вложения по датам без общего перехода состояния"
+      },
+      {
+        "event": "r132_acceptance",
+        "unit": "r132_acceptance",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/acceptance/experiment.json",
+          "research/hq_reviews/r132/acceptance/CHAPTER.md"
+        ],
+        "why": "Журнал приемки и глава сводят результаты ролей. Исправление сверки статуса прав и минимума смены лидера не изменило расчетные выгрузки"
+      },
+      {
+        "event": "r133_saved_replay",
+        "unit": "r133_saved_replay",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/PLAN.md",
+          "research/hq_reviews/r133/acceptance/experiment.json",
+          "research/hq_reviews/r133/acceptance/CHAPTER.md",
+          "research/hq_reviews/r133/results/sol_2/experiment.json"
+        ],
+        "why": "configuration.new_orders, new_solves и metrics.comparison подтверждают повтор сохраненного счета R131 и сверку R132 при исходных решениях"
+      },
+      {
+        "event": "r133_whole_account_boundary",
+        "unit": "r133_whole_account_boundary",
+        "scope": "OUT",
+        "status": "UNKNOWN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/acceptance/CHAPTER.md",
+          "research/hq_reviews/r133/results/sol_4/experiment.json",
+          "research/hq_reviews/r133/acceptance/experiment.json"
+        ],
+        "why": "metrics.nominal_rows дает 548 отдельных номинальных срезов. errors[1] фиксирует отсутствие номинального входа на первом шаге непрерывного счета. Перенос лотов между отдельными срезами сам по себе не подтверждает связанный счет"
+      },
+      {
+        "event": "r131_results_astra_1",
+        "unit": "r131_results_astra_1",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/astra/experiment.json"
+        ],
+        "why": "started_at и outputs описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r131_results_sol_1_1",
+        "unit": "r131_results_sol_1_1",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_1/experiment.json"
+        ],
+        "why": "started_at и outputs описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r131_results_sol_3_1",
+        "unit": "r131_results_sol_3_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[1] описывает искусственную техническую пробу без новой непрерывной политики"
+      },
+      {
+        "event": "r131_results_sol_3_2",
+        "unit": "r131_results_sol_3_2",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[2] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r131_results_sol_3_3",
+        "unit": "r131_results_sol_3_3",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[3] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r131_results_sol_4_1",
+        "unit": "r131_results_sol_4_1",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_4/experiment.json"
+        ],
+        "why": "attempts[1] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r131_results_sol_4_2",
+        "unit": "r131_results_sol_4_2",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_4/experiment.json"
+        ],
+        "why": "attempts[2] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r131_results_sol_4_3",
+        "unit": "r131_results_sol_4_3",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_4/experiment.json"
+        ],
+        "why": "attempts[3] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r132_results_sol_3_1",
+        "unit": "r132_results_sol_3_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[1] описывает искусственную техническую пробу без новой непрерывной политики"
+      },
+      {
+        "event": "r132_results_sol_3_2",
+        "unit": "r132_results_sol_3_2",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[2] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r132_results_sol_3_3",
+        "unit": "r132_results_sol_3_3",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[3] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r132_results_sol_4_1",
+        "unit": "r132_results_sol_4_1",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_4/experiment.json"
+        ],
+        "why": "attempts[1] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r132_results_sol_4_2",
+        "unit": "r132_results_sol_4_2",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_4/experiment.json"
+        ],
+        "why": "attempts[2] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r132_results_sol_4_3",
+        "unit": "r132_results_sol_4_3",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_4/experiment.json"
+        ],
+        "why": "attempts[3] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r133_results_astra_1",
+        "unit": "r133_results_astra_1",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/results/astra/experiment.json"
+        ],
+        "why": "started_at и outputs описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r133_results_sol_1_1",
+        "unit": "r133_results_sol_1_1",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/results/sol_1/experiment.json"
+        ],
+        "why": "started_at и outputs описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r133_results_sol_3_1",
+        "unit": "r133_results_sol_3_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[1] описывает искусственную техническую пробу без новой непрерывной политики"
+      },
+      {
+        "event": "r133_results_sol_3_2",
+        "unit": "r133_results_sol_3_2",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[2] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r133_results_sol_3_3",
+        "unit": "r133_results_sol_3_3",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/results/sol_3/experiment.json"
+        ],
+        "why": "attempts[3] описывает отдельную проверку роли без новой непрерывной политики"
+      },
+      {
+        "event": "r134_protocol",
+        "unit": "r134_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r134/PLAN.md",
+          "research/hq_reviews/r134/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 36, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска. Собственный счет упомянут в очереди дальнейших опытов"
+      },
+      {
+        "event": "r135_protocol",
+        "unit": "r135_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r135/PLAN.md",
+          "research/hq_reviews/r135/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 11, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r136_protocol",
+        "unit": "r136_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r136/PLAN.md",
+          "research/hq_reviews/r136/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 47, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r137_protocol",
+        "unit": "r137_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r137/PLAN.md",
+          "research/hq_reviews/r137/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 37, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r138_protocol",
+        "unit": "r138_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r138/PLAN.md",
+          "research/hq_reviews/r138/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 11, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r139_protocol",
+        "unit": "r139_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r139/PLAN.md",
+          "research/hq_reviews/r139/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 49, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r140_protocol",
+        "unit": "r140_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r140/PLAN.md",
+          "research/hq_reviews/r140/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 41, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r141_protocol",
+        "unit": "r141_protocol",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r141/PLAN.md",
+          "research/hq_reviews/r141/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 15, и status/outputs паспорта подтверждают расчет на прежних целевых позициях. Риск измерен по прежним долям и остаткам"
+      },
+      {
+        "event": "r142_protocol",
+        "unit": "r142_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r142/PLAN.md",
+          "research/hq_reviews/r142/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 43, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r143_protocol",
+        "unit": "r143_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r143/PLAN.md",
+          "research/hq_reviews/r143/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 32, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r144_protocol",
+        "unit": "r144_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r144/PLAN.md",
+          "research/hq_reviews/r144/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 29, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r145_protocol",
+        "unit": "r145_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r145/PLAN.md",
+          "research/hq_reviews/r145/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 25, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r146_protocol",
+        "unit": "r146_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r146/PLAN.md",
+          "research/hq_reviews/r146/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 31, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r147_protocol",
+        "unit": "r147_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r147/PLAN.md",
+          "research/hq_reviews/r147/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 30, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r148_protocol",
+        "unit": "r148_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r148/PLAN.md",
+          "research/hq_reviews/r148/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 11, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r149_protocol",
+        "unit": "r149_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r149/PLAN.md",
+          "research/hq_reviews/r149/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 33, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r150_protocol",
+        "unit": "r150_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r150/PLAN.md",
+          "research/hq_reviews/r150/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 13, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r151_protocol",
+        "unit": "r151_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r151/PLAN.md",
+          "research/hq_reviews/r151/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 24, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска. Проверены прежние планы при диапазоне цен"
+      },
+      {
+        "event": "r152_protocol",
+        "unit": "r152_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r152/PLAN.md",
+          "research/hq_reviews/r152/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 51, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r153_protocol",
+        "unit": "r153_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r153/PLAN.md",
+          "research/hq_reviews/r153/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 35, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r154_protocol",
+        "unit": "r154_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r154/PLAN.md",
+          "research/hq_reviews/r154/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 15, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r155_protocol",
+        "unit": "r155_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r155/PLAN.md",
+          "research/hq_reviews/r155/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 44, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r156_protocol",
+        "unit": "r156_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r156/PLAN.md",
+          "research/hq_reviews/r156/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 17, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска. Внешнее вложение на окно не меняет следующий вход"
+      },
+      {
+        "event": "r157_protocol",
+        "unit": "r157_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r157/PLAN.md",
+          "research/hq_reviews/r157/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 42, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r158_protocol",
+        "unit": "r158_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r158/PLAN.md",
+          "research/hq_reviews/r158/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 15, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r159_protocol",
+        "unit": "r159_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r159/PLAN.md",
+          "research/hq_reviews/r159/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 43, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r160_protocol",
+        "unit": "r160_protocol",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r160/PLAN.md",
+          "research/hq_reviews/r160/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 11, и status/outputs паспорта подтверждают технический опыт на искусственном счете"
+      },
+      {
+        "event": "r161_protocol",
+        "unit": "r161_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r161/PLAN.md",
+          "research/hq_reviews/r161/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 18, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r162_protocol",
+        "unit": "r162_protocol",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r162/PLAN.md",
+          "research/hq_reviews/r162/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 19, и status/outputs паспорта подтверждают расчет на прежних целевых позициях. Ставка меняет оборот и кассу при сохраненных целях"
+      },
+      {
+        "event": "r163_protocol",
+        "unit": "r163_protocol",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r163/PLAN.md",
+          "research/hq_reviews/r163/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 17, и status/outputs паспорта подтверждают расчет на прежних целевых позициях. Задержка выручки меняет финансирование при сохраненных долях"
+      },
+      {
+        "event": "r164_protocol",
+        "unit": "r164_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r164/PLAN.md",
+          "research/hq_reviews/r164/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 15, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r165_protocol",
+        "unit": "r165_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r165/PLAN.md",
+          "research/hq_reviews/r165/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 19, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r166_protocol",
+        "unit": "r166_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r166/PLAN.md",
+          "research/hq_reviews/r166/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 52, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска. Допуск проверяется на прежних остановках"
+      },
+      {
+        "event": "r167_protocol",
+        "unit": "r167_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r167/PLAN.md",
+          "research/hq_reviews/r167/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 11, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска. Накопленная экономия меняет кассу, цели обеих моделей закреплены"
+      },
+      {
+        "event": "r168_protocol",
+        "unit": "r168_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r168/PLAN.md",
+          "research/hq_reviews/r168/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 35, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r169_protocol",
+        "unit": "r169_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r169/PLAN.md",
+          "research/hq_reviews/r169/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 19, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r170_protocol",
+        "unit": "r170_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r170/PLAN.md",
+          "research/hq_reviews/r170/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 43, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r171_protocol",
+        "unit": "r171_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r171/PLAN.md",
+          "research/hq_reviews/r171/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 47, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска. Порядок покупок меняется внутри одного сигнала"
+      },
+      {
+        "event": "r172_protocol",
+        "unit": "r172_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r172/PLAN.md",
+          "research/hq_reviews/r172/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 40, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r173_protocol",
+        "unit": "r173_protocol",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r173/PLAN.md",
+          "research/hq_reviews/r173/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 21, и status/outputs паспорта подтверждают локальную проверку с фиксированной областью допуска"
+      },
+      {
+        "event": "r134_proposed_own_account",
+        "unit": "r134_proposed_own_account",
+        "scope": "OUT",
+        "status": "PLAN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r134/PLAN.md",
+          "research/hq_reviews/r134/acceptance/experiment.json"
+        ],
+        "why": "PLAN.md, строка 31, ставит проверку на собственном счете в дальнейшую программу. Паспорт принятого опыта относится к диагностике сохраненных решений"
+      },
+      {
+        "event": "r131_acceptance_issue_1",
+        "unit": "r131_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - граница доступности входа или оценки. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r131_results_sol_2_issue_1",
+        "unit": "r131_results_sol_2_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_2/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - проверка кода или импорта. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r131_results_sol_2_issue_2",
+        "unit": "r131_results_sol_2_issue_2",
+        "scope": "OUT",
+        "status": "UNKNOWN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_2/experiment.json"
+        ],
+        "why": "errors[2] фиксирует замечание по проверке. Область - граница доступности входа или оценки. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r131_results_sol_3_issue_1",
+        "unit": "r131_results_sol_3_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_3/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r131_results_sol_4_issue_1",
+        "unit": "r131_results_sol_4_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r131/results/sol_4/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - граница доступности входа или оценки. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r132_acceptance_issue_1",
+        "unit": "r132_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r132_results_sol_1_issue_1",
+        "unit": "r132_results_sol_1_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_1/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - проверка кода или импорта. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r132_results_sol_2_issue_1",
+        "unit": "r132_results_sol_2_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r132/results/sol_2/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - проверка кода или импорта. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r133_acceptance_issue_1",
+        "unit": "r133_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - граница доступности входа или оценки. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r133_acceptance_issue_2",
+        "unit": "r133_acceptance_issue_2",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/acceptance/experiment.json"
+        ],
+        "why": "errors[2] фиксирует замечание по проверке. Область - граница доступности входа или оценки. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r133_results_sol_4_issue_1",
+        "unit": "r133_results_sol_4_issue_1",
+        "scope": "OUT",
+        "status": "UNKNOWN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r133/results/sol_4/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - граница доступности входа или оценки. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r135_acceptance_issue_1",
+        "unit": "r135_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r135/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r137_acceptance_issue_1",
+        "unit": "r137_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r137/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - публикация агрегатов. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r138_acceptance_issue_1",
+        "unit": "r138_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r138/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r138_acceptance_issue_2",
+        "unit": "r138_acceptance_issue_2",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r138/acceptance/experiment.json"
+        ],
+        "why": "errors[2] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r139_acceptance_issue_1",
+        "unit": "r139_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r139/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r142_acceptance_issue_1",
+        "unit": "r142_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r142/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - публикация агрегатов. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r143_acceptance_issue_1",
+        "unit": "r143_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r143/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r144_acceptance_issue_1",
+        "unit": "r144_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r144/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r144_acceptance_issue_2",
+        "unit": "r144_acceptance_issue_2",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r144/acceptance/experiment.json"
+        ],
+        "why": "errors[2] фиксирует замечание по проверке. Область - публикация агрегатов. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r166_acceptance_issue_1",
+        "unit": "r166_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r166/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - сверка и приемка результата. Отдельный запуск полной спецификации этим полем не подтвержден"
+      },
+      {
+        "event": "r167_acceptance_issue_1",
+        "unit": "r167_acceptance_issue_1",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r167/acceptance/experiment.json"
+        ],
+        "why": "errors[1] фиксирует замечание по проверке. Область - проверка кода или импорта. Отдельный запуск полной спецификации этим полем не подтвержден"
+      }
+    ],
+    "gaps": [
+      "Нужны полные паспорта запусков для связи условных дробных путей с сеткой S01, включая разные параметры хвостов, состав и алгоритм Марковица",
+      "Нужна полная опись запусков и отказов по проекту, чтобы ограничить общий расход сверху",
+      "Для непрерывного счета в целых акциях нужны наблюдаемые цены входа и выхода, перенос количества, подтверждение прав и денег от первой сессии",
+      "В поздних паспортах без времени старта нет отдельного журнала полной политики. Предложения собственного счета в R134 относятся к дальнейшей программе"
+    ],
+    "finding": {
+      "base_paths": 4,
+      "strict_months": 270,
+      "conditional_months": 300,
+      "rank_limit_new_paths": 3,
+      "rank_limit_solve_calls": 705,
+      "managed_continuations": 3,
+      "managed_book_continuations": 12,
+      "managed_new_signals_each": 29,
+      "managed_solve_calls": 261,
+      "managed_zero_matches_base": 1,
+      "managed_h_leads": 3,
+      "fixed_missing_vectors": 243,
+      "fixed_cost_settings": 8,
+      "fixed_joint_settings": 250,
+      "fixed_changes_from_control": 249,
+      "nominal_slices": 548,
+      "continuous_whole_market_years": 0,
+      "late_protocols": 40,
+      "late_needing_clarification": 0,
+      "late_without_start_or_end": 40,
+      "late_local": 36,
+      "late_fixed": 3,
+      "late_test": 1,
+      "documented_issues": 22
+    },
+    "budget": {
+      "events": 112,
+      "status": {
+        "FIXED": 8,
+        "LOCAL": 53,
+        "PLAN": 1,
+        "REPEAT": 16,
+        "RUN": 7,
+        "TEST": 24,
+        "UNKNOWN": 3
+      },
+      "certain_units": 0,
+      "possible_units": 7,
+      "policies": {
+        "lower": 0,
+        "listed_upper": 7,
+        "global_upper": null,
+        "witness": [],
+        "at_most_free": 24,
+        "status": "UNKNOWN"
+      },
+      "rules": {
+        "lower": 0,
+        "listed_upper": 1,
+        "global_upper": null,
+        "witness": [],
+        "at_most_free": 6,
+        "status": "UNKNOWN"
+      }
+    }
+  }
+}
