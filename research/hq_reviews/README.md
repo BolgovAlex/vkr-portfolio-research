@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R190](r190/HQ_REVIEW_R190.md) | Выводы на 25 годах и граница применимости | [Версия](r190/README.md), [план](r190/PLAN.md), [команды](r190/CONTRACT.md) |
+| [R190](r190/HQ_REVIEW_R190.md) | Граница вывода на 25 годах | [Глава](r190/acceptance/CHAPTER.md), [программа](r190/acceptance/README.md), [приемка](r190/acceptance/REVIEW.md) |
 | [R189](r189/HQ_REVIEW_R189.md) | Годовая потеря и риск на пути | [Глава](r189/acceptance/CHAPTER.md), [программа](r189/acceptance/README.md), [приемка](r189/acceptance/REVIEW.md) |
 | [R188](r188/HQ_REVIEW_R188.md) | Капитал, просадки и источники разницы | [Три графика](r188/acceptance/CHAPTER.md), [программа](r188/acceptance/README.md), [приемка](r188/acceptance/REVIEW.md) |
 | [R187](r187/HQ_REVIEW_R187.md) | Полное исполнение с единым лимитом | [Программа](r187/acceptance/README.md), [глава](r187/acceptance/CHAPTER.md), [приемка](r187/acceptance/REVIEW.md) |
