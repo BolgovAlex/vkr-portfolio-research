@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R180](r180/HQ_REVIEW_R180.md) | Программа и применение условий S01 | [Допуск](r180/ADMISSION.md), [план](r180/PLAN.md), [команды](r180/CONTRACT.md) |
 | [R179](r179/HQ_REVIEW_R179.md) | Год в целых акциях от сигнала до следующего счета | [Отчет по дате](r179/acceptance/README.md), [вывод](r179/acceptance/CHAPTER.md), [приемка](r179/acceptance/REVIEW.md) |
 | [R178](r178/HQ_REVIEW_R178.md) | Устойчивость разности на истории США | [Годовой отчет](r178/acceptance/README.md), [вывод](r178/acceptance/CHAPTER.md), [приемка](r178/acceptance/REVIEW.md) |
 | [R177](r177/HQ_REVIEW_R177.md) | Выбор состава из одного снимка | [Программа](r177/acceptance/README.md), [вывод](r177/acceptance/CHAPTER.md), [приемка](r177/acceptance/REVIEW.md) |
