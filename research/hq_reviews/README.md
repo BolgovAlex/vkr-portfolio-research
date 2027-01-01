@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R166](r166/HQ_REVIEW_R166.md) | Сделки при неизвестной цене старой позиции и запас к переоценке | [План](r166/PLAN.md), [данные и команды](r166/CONTRACT.md) |
 | [R165](r165/HQ_REVIEW_R165.md) | Целые заявки и оплата в два этапа | [Результат](r165/acceptance/CHAPTER.md), [программа](r165/acceptance/README.md), [прогресс](r165/acceptance/PROGRESS.md), [проверка](r165/acceptance/REVIEW.md) |
 | [R164](r164/HQ_REVIEW_R164.md) | Покупка в два этапа без кредита и цена ожидания | [Результат](r164/acceptance/CHAPTER.md), [проверка](r164/acceptance/REVIEW.md), [пример](r164/acceptance/README.md) |
 | [R163](r163/HQ_REVIEW_R163.md) | Деньги до поступления продаж, асимметрия цен и дополнительная задержка | [Результат](r163/acceptance/CHAPTER.md), [проверка](r163/acceptance/REVIEW.md), [пример](r163/acceptance/README.md) |
