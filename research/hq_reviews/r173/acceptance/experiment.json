@@ -1,0 +1,83 @@
+{
+  "run_id": "R173-HQ",
+  "status": "DEVELOPMENT_CONDITIONAL",
+  "question_id": "R173-CALIBRATION",
+  "reason_for_run": "Калибровка разности двух готовых составов и выбор между ними",
+  "stage": "development",
+  "protocol_id": "7403757169a2e9a4f7f3204a5f177fef6a124811",
+  "code_version_or_hash": "4b14da2dc4225c4b06a3201693cc93b6b0a97c5c6ceedfd45e47d9b3990b67e2",
+  "input_hashes": {
+    "research/hq_reviews/r132/local.sha256": "1616c640c625f9fcda081fa085fef86d17f89054da0671ea27ccdd94328900d3",
+    "research/hq_reviews/r173/feed.py": "193b221fbd65ab0205b87a1071acde2581afca8be119dd5cac525a70a417e186",
+    "research/hq_reviews/r173/acceptance/PLAN.md": "e0b005e7e12f5fbfbd667304fad549a79293431139e75f3f0921f755886392cf",
+    "research/hq_reviews/r173/results/astra/output/summary.json": "60a0d315b51483741b96a3a5884f129f2102587fedb6c0817515affd1e9cf046",
+    "research/hq_reviews/r173/results/sol_1/output/summary.json": "14a3d3dd0a36647a33ef6075e3b29f25c543dcd5345fd0c1df016c8f07053641",
+    "research/hq_reviews/r173/results/sol_2/output/summary.json": "b096e3e8613c142e2a9ddc3666f3db4c740c97c5082c1a92013093cc191613b8",
+    "research/hq_reviews/r173/results/sol_3/output/summary.json": "8fb817cef5a51321ad5a79e73b16c994ad8bfc6fd27315ab23c09640d72cb7b4",
+    "research/hq_reviews/r173/results/sol_4/output/summary.json": "d542967fc45e0ef5d00dc2b1d16051385cbb8f4ce4fc61e1856121bb9dce005f",
+    "research/hq_reviews/r173/PLAN.md": "526525be73937886ddd523437e6df4ccfe353004f0a3671051756dab30d92d0c",
+    "research/hq_reviews/r173/astra.sha256": "034d3cee386e84f197a3bcdea8cc9ce74b41e3493a5acb0fa28fd8995003d575",
+    "research/hq_reviews/r169/feed.py": "73c9973ad8088573dacfd7646afa1acde909e6b1ee558a6fe0b2c01e09ab7cd8",
+    "research/hq_reviews/r143/results/sol_1/api.py": "ed3e5b3aedb225319b7b88478e03b07f221052677e508b2e1f3a11917fb465b5",
+    "research/hq_reviews/r152/feed.py": "f0f816018b591a5f34d41ac1bcce09bb09e61571128fd0666f4193f5fa6e8ebe",
+    "research/hq_reviews/r127/local.sha256": "4d6b535ae037392bdff0e5410658f9ad848e393e1d3cda696d0177f6a8f2239f",
+    "research/hq_reviews/r134/feed.py": "da176905f0c0cd96e38c0e47a3930cc0ffd3a0699a40bdc1a0a8b5806c889062",
+    "research/hq_reviews/r132/feed.py": "55623d95f6b45bae7717b3f4f29e8f0144b1c9e67e53e47c39ea3759f6390960",
+    "research/hq_reviews/r172/feed.py": "e8954bd26c8abdd1cdf3cef183eea30e75d0d5d68f78a384ac1f97a619fa950b",
+    "research/hq_reviews/r173/prepare.py": "2f17e7b60974f92b12b831d670664697aa13706a3d41c0d1dfcbc300d3960470",
+    "research/hq_reviews/r173/local.sha256": "b344a40bb71ae0bb29ec2468e9341fed46d174d80f53f7ad960eb08b06dd9e5a"
+  },
+  "data_period": "1996-12-31 / 2019-06-28",
+  "fit_label_cutoff": "active and label_end < signal",
+  "configuration": {
+    "pairs": [
+      "BH"
+    ],
+    "signals": 270,
+    "active": 205,
+    "evaluated": 180,
+    "warmup": 24,
+    "ridge": 1,
+    "fee_bp": 10,
+    "tail_pct": 5,
+    "budget_pct": 5,
+    "blocks": [
+      6,
+      12,
+      24
+    ],
+    "repeats": 10000,
+    "main": {
+      "pair": "BH",
+      "block": 12,
+      "delta": "ln(1.005)/12",
+      "accuracy": [
+        "CAL_H",
+        "MEAN"
+      ],
+      "actions": [
+        "CAL_H",
+        "H"
+      ]
+    },
+    "memo": "../PLAN.md"
+  },
+  "seed": 1729,
+  "started_at": null,
+  "ended_at": null,
+  "outputs": [
+    "output/joint.json"
+  ],
+  "metrics": {
+    "source": "output/joint.json",
+    "role_trees": "inputs.json"
+  },
+  "errors": [],
+  "review": {
+    "evidence": [
+      "REVIEW.md"
+    ]
+  },
+  "student_decision": null,
+  "supersedes": null
+}
