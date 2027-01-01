@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R183](r183/HQ_REVIEW_R183.md) | Фиксация истории США и риск отбора | [Версия](r183/README.md), [план](r183/PLAN.md), [команды](r183/CONTRACT.md) |
 | [R182](r182/HQ_REVIEW_R182.md) | Денежный вес неполных покупок | [Масштаб и программа](r182/acceptance/README.md), [вывод](r182/acceptance/CHAPTER.md), [приемка](r182/acceptance/REVIEW.md) |
 | [R181](r181/HQ_REVIEW_R181.md) | Общие даты и разрывы истории | [Календарь](r181/acceptance/README.md), [вывод](r181/acceptance/CHAPTER.md), [приемка](r181/acceptance/REVIEW.md) |
 | [R180](r180/HQ_REVIEW_R180.md) | Единая демонстрация и вывод по основному тарифу | [Запуск](r180/acceptance/README.md), [вывод](r180/acceptance/CHAPTER.md), [приемка](r180/acceptance/REVIEW.md) |
