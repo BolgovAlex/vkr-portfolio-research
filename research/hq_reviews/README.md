@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R182](r182/HQ_REVIEW_R182.md) | Денежный вес неполных покупок | [План](r182/PLAN.md), [команды](r182/CONTRACT.md) |
+| [R182](r182/HQ_REVIEW_R182.md) | Денежный вес неполных покупок | [Масштаб и программа](r182/acceptance/README.md), [вывод](r182/acceptance/CHAPTER.md), [приемка](r182/acceptance/REVIEW.md) |
 | [R181](r181/HQ_REVIEW_R181.md) | Общие даты и разрывы истории | [Календарь](r181/acceptance/README.md), [вывод](r181/acceptance/CHAPTER.md), [приемка](r181/acceptance/REVIEW.md) |
 | [R180](r180/HQ_REVIEW_R180.md) | Единая демонстрация и вывод по основному тарифу | [Запуск](r180/acceptance/README.md), [вывод](r180/acceptance/CHAPTER.md), [приемка](r180/acceptance/REVIEW.md) |
 | [R179](r179/HQ_REVIEW_R179.md) | Год в целых акциях от сигнала до следующего счета | [Отчет по дате](r179/acceptance/README.md), [вывод](r179/acceptance/CHAPTER.md), [приемка](r179/acceptance/REVIEW.md) |
