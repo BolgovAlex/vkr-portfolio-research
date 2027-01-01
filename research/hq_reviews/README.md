@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R207](r207/HQ_REVIEW_R207.md) | Единый размер в долларах на снимках Nasdaq | [Пример](r207/README.md), [план](r207/PLAN.md), [команды](r207/CONTRACT.md) |
 | [R206](r206/HQ_REVIEW_R206.md) | Разные допуски цены внутри одного портфеля | [Глава](r206/acceptance/CHAPTER.md), [программа](r206/acceptance/README.md), [приемка](r206/acceptance/REVIEW.md) |
 | [R205](r205/HQ_REVIEW_R205.md) | Цена, комиссия и оборот при ограничении в 1% | [Глава](r205/acceptance/CHAPTER.md), [программа](r205/acceptance/README.md), [прогресс](r205/acceptance/PROGRESS.md), [приемка](r205/acceptance/REVIEW.md) |
 | [R204](r204/HQ_REVIEW_R204.md) | Как объяснить результат закрытого шага TEST | [Глава](r204/acceptance/CHAPTER.md), [программа](r204/acceptance/README.md), [приемка](r204/acceptance/REVIEW.md) |
