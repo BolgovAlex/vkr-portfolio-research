@@ -6,6 +6,7 @@
 | --- | --- |
 | Увидеть сроки программы, исследования, текста и защиты | [Блоки до R300](ROADMAP.md#us-r300) |
 | Узнать, что сделано и что разрешено дальше | [Ближайший цикл](ROADMAP.md#ближайший-цикл) |
+| Сравнить капитал и просадки в трех опытах США | [Графики и результаты](research/hq_reviews/r188/acceptance/CHAPTER.md), [интерактивный отчет](research/hq_reviews/r188/acceptance/README.md) |
 | Ввести свой учебный счет, получить заявки, сохранить отчет и продолжить из файла | [Программа и команды](research/hq_reviews/r185/acceptance/README.md) |
 | Ограничить расходы и проверить количество акций Nasdaq | [Лимит и остаток](research/hq_reviews/r187/acceptance/README.md), [расходы](research/hq_reviews/r186/acceptance/README.md) |
 | Запустить демонстрацию и увидеть границы вывода при 10 б.п. | [Программа и инструкция R180](research/hq_reviews/r180/acceptance/README.md) |

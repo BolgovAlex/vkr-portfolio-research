@@ -26,3 +26,11 @@ python3 -ISB research/hq_reviews/r188/test_feed.py
 ~~~
 
 [Условия допуска](../r180/ADMISSION.md)
+
+## Принятый результат
+
+[Главный вывод и графики](acceptance/CHAPTER.md)
+
+[Интерактивный отчет и команды](acceptance/README.md)
+
+[Итоговое ревью](acceptance/REVIEW.md)
