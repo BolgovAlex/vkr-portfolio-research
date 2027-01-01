@@ -1,13 +1,16 @@
+import json
 from itertools import product
 from math import fsum
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from r163 import feed
 from r163.results.sol_4.api import _analysis, asymmetry
-from r163.results.sol_4.run import TOY_C, TOY_EXIT, TOY_V, TOY_W, _difference_safe, _toy_points
+from r163.results.sol_4.run import TOY_C, TOY_EXIT, TOY_V, TOY_W, _toy_points, main
 
 
 def entry(value, base, hot, buy):
@@ -95,11 +98,20 @@ class AsymmetryTests(unittest.TestCase):
         ))
         self.assertFalse(feed.funded(TOY_V * (points[feed.BUY]["payment"] - cash), 50))
 
-    def test_rare_recoverable_difference_is_suppressed(self):
-        left = (0.01,) * 8
-        right = (0.01,) * 7 + (0.02,)
-        self.assertFalse(_difference_safe(left, right, feed.EPS))
-        self.assertTrue(_difference_safe(left, left, feed.EPS))
+    def test_public_outputs_keep_only_counts_and_grid_statuses(self):
+        rows = artificial_rows(entry(2, 0.50, 0.49, 0.51))
+        with TemporaryDirectory() as work:
+            output = Path(work) / "output"
+            argv = ["run.py", str(Path(__file__).resolve().parents[5]), str(output), "artificial"]
+            with patch.object(feed, "panel", return_value=rows) as panel, patch.object(sys, "argv", argv):
+                self.assertEqual(main(), 0)
+                panel.assert_called_once_with(Path("artificial"))
+            public = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(set(public), {"status", "result", "half_guarantee", "guarantee_losses"})
+            self.assertEqual(public["result"], asymmetry(rows))
+            draft = (output / "section.md").read_text(encoding="utf-8")
+            self.assertNotIn("Суммы поправок BUY минус HOT", draft)
+            self.assertIn("На этой вымышленной корзине", draft)
 
 
 if __name__ == "__main__":

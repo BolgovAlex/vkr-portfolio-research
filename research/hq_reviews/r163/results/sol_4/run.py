@@ -1,7 +1,6 @@
 """Сводка Sol 4 по асимметрии продаж и покупок R163"""
 
 import argparse
-from itertools import combinations
 import json
 from math import fsum
 from pathlib import Path
@@ -13,75 +12,6 @@ TOY_W = (0.10, 0.10)
 TOY_V = 20.02
 
 
-def _enough(values, eps, *, identity=False):
-    support = 0
-    nonzero = False
-    for value in values:
-        nonzero |= value != 0
-        if abs(value) > eps:
-            support += 1
-            if support >= 5:
-                return True
-    return identity and not nonzero
-
-
-def _difference_safe(left, right, eps):
-    return _enough((a - b for a, b in zip(left, right, strict=True)), eps, identity=True)
-
-
-def _r162_comparisons(rows, feed):
-    # Ранее опубликованные средние дефициты приводятся к тем же помесячным долям
-    reference = []
-    for fee in feed.FEES:
-        hot_dates = set(feed.hm_dates(rows, fee))
-        for rho in feed.GRID:
-            for stressed in (False, True):
-                vectors = tuple(
-                    tuple(
-                        max(0.0, feed.demand(
-                            row["books"][book], fee,
-                            feed.HOT if stressed and i in hot_dates else feed.BASE, rho,
-                        ))
-                        for i, row in enumerate(rows)
-                    )
-                    for book in feed.BOOKS
-                )
-                reference.extend(vectors)
-                reference.append(tuple(map(max, zip(*vectors, strict=True))))
-    return tuple(reference)
-
-
-def _corrections(rows, feed):
-    result = {}
-    admitted = [_r162_comparisons(rows, feed)]
-    for fee in feed.FEES:
-        result[str(fee)] = {}
-        for book in feed.BOOKS:
-            points = tuple(row["books"][book]["points"] for row in rows)
-            payment = tuple(p[fee, feed.BUY]["payment"] - p[fee, feed.HOT]["payment"] for p in points)
-            proceeds = tuple(p[fee, feed.BUY]["proceeds"] - p[fee, feed.HOT]["proceeds"] for p in points)
-            net = tuple(
-                tuple(q - rho / 100 * cash for q, cash in zip(payment, proceeds, strict=True))
-                for rho in feed.GRID
-            )
-            views = (payment, proceeds, *net)
-            safe = (
-                all(_enough(vector, feed.EPS) for vector in views)
-                and all(_difference_safe(a, b, feed.EPS) for a, b in combinations(views, 2))
-                and all(
-                    _difference_safe(a, b, feed.EPS)
-                    for a in views for prior in admitted for b in prior
-                )
-            )
-            result[str(fee)][book] = {
-                "payment": fsum(payment) if safe else None,
-                "proceeds": fsum(proceeds) if safe else None,
-            }
-            if safe:
-                admitted.append(views)
-    return result
-
-
 def _toy_points(feed):
     return {
         price: feed.buy_only(TOY_C, TOY_EXIT, TOY_W, 10)
@@ -90,10 +20,10 @@ def _toy_points(feed):
     }
 
 
-def _toy_table(feed):
+def _toy_table(feed, points):
     cash = 1 - fsum(TOY_C) - TOY_EXIT
     lines = []
-    for price, point in _toy_points(feed).items():
+    for price, point in points.items():
         name = {feed.BASE: "BASE", feed.HOT: "HOT", feed.BUY: "BUY"}[price]
         direction = "покупка" if point["A"] * TOY_W[0] > TOY_C[0] else "продажа"
         need = TOY_V * max(0, point["payment"] - cash)
@@ -101,10 +31,6 @@ def _toy_table(feed):
         status = "проходит" if feed.funded(need, 50) else "отказ"
         lines.append(f"| {name} | {direction} | {pct} | {status} |")
     return "\n".join(lines)
-
-
-def _format(value):
-    return "скрыто" if value is None else f"{value:+.6f}".replace(".", ",")
 
 
 def section(summary):
@@ -134,7 +60,7 @@ def section(summary):
         if losses == 0 else f"BOX снимает гарантию SYM в {losses} сочетаниях книги, комиссии, u и ρ"
     )
 
-    counts, financing, corrections = [], [], []
+    counts, financing = [], []
     for fee, books in result.items():
         for book, cases in books.items():
             hs = " | ".join(str(cases[str(rho)]["higher"]) for rho in feed.GRID)
@@ -144,14 +70,13 @@ def section(summary):
             sym, box = (funding_words[passes[name]] for name in ("SYM", "BOX"))
             changes = summary["guarantee_losses"][fee][book]
             financing.append(f"| {fee} | {book} | {sym} | {box} | {changes} |")
-            change = summary["corrections"][fee][book]
-            corrections.append(
-                f"| {fee} | {book} | {_format(change['payment'])} | {_format(change['proceeds'])} |"
-            )
     higher_table = "\n".join(counts)
     financing_table = "\n".join(financing)
-    correction_table = "\n".join(corrections)
-    toy = _toy_table(feed)
+    toy_points = _toy_points(feed)
+    toy = _toy_table(feed, toy_points)
+    hot, buy = toy_points[feed.HOT], toy_points[feed.BUY]
+    toy_payment = f"{100 * (buy['payment'] - hot['payment']):+.4f}".replace(".", ",")
+    toy_proceeds = f"{100 * (buy['proceeds'] - hot['proceeds']):+.4f}".replace(".", ",")
     return f"""# Асимметрия цен и оплата до расчетов
 
 При комиссии 10 б.п. (0,10%) и нулевом зачете выручки асимметричная цена BUY повышает локальную потребность сверх обеих цен SYM на {higher_h} из 270 дат у H и на {higher_m} у M. {half_statement}. {grid_statement}
@@ -178,14 +103,6 @@ def section(summary):
 
 Критерий оплаты uV[d]₊ ≤ 1 - u проверяется с допуском в долях начального капитала владельца. Худшая потребность на одной дате достигается при исходных предшествующих ценах, которые сохраняют наибольшее V. При гарантии SYM любой дополнительный локальный отказ дает контрпример для BOX на календаре с одной дорогой датой. Локальные счетчики используют обычный вход отдельно для каждой даты. На одном календаре допускается до 27 дорогих месяцев, ранние сдвиги меняют V следующих пакетов. При последовательной проверке на одном пути возможен максимум один фактический отказ, поскольку счет останавливается до неоплаченной сделки
 
-## Суммы поправок BUY минус HOT
-
-| Комиссия, б.п. | Книга | Поправка к дебету | Поправка к чистой выручке |
-| ---: | --- | ---: | ---: |
-{correction_table}
-
-Каждая строка суммирует месячные разности в долях входящего капитала соответствующей книги. Для знаковой потребности из поправки к дебету вычитается ρ, умноженная на поправку к выручке. Обе цены покупок здесь одинаково неблагоприятны, меняется только цена продажи. Локальные счетчики используют более строгий контроль, максимум положительных частей BASE и HOT. При недостаточной опоре оценок или восстанавливаемых разностей сохраняются счетчики
-
 ## Вымышленная корзина
 
 Две целевые доли по 10%, до сделки первая бумага занимает 9,9865% входящей книги, вторая отсутствует, обязательный выход составляет 85%. Искусственный входящий масштаб V равен 20,02. Комиссия 0,10%, максимальное ухудшение цены 0,10%, u=50%, ρ=0%
@@ -193,6 +110,8 @@ def section(summary):
 | Цена | Сторона сделки по первой бумаге | Нужно, % начального капитала владельца | Оплата |
 | --- | --- | ---: | --- |
 {toy}
+
+На этой вымышленной корзине при переходе от HOT к BUY поправка к дебету составляет {toy_payment} п.п., к чистой выручке - {toy_proceeds} п.п. входящего капитала книги. Для поправки к знаковой потребности из изменения дебета вычитается ρ, умноженная на изменение выручки
 
 Независимая сверка перебирает 243 сочетания цен для покупок, продаж и обязательного выхода. На этой сетке при всех пяти долях зачета максимум положительной потребности совпадает с максимумом трех вершин. Ценовой сдвиг считается от отметки, комиссия - от фактического номинала сделки, а требование к остаточным деньгам в таблице - от начального капитала владельца
 
@@ -222,7 +141,6 @@ def main():
             "result": result,
             "half_guarantee": half,
             "guarantee_losses": changes,
-            "corrections": _corrections(rows, feed),
         }
     except (FileNotFoundError, PermissionError):
         pass
