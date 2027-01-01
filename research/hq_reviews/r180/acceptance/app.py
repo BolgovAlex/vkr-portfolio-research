@@ -17,7 +17,7 @@ from r180 import feed
 from r180.results.astra.api import effect
 from r180.results.sol_1.api import limits, risk
 from r180.results.sol_2.api import path, point
-from r180.results.sol_3.api import region
+from r180.results.sol_3.api import region, _terminal_shares
 from r180.results.sol_4.api import holding, threshold
 
 
@@ -27,13 +27,14 @@ def classify(p):
     d = path(p)
     daily = d.pop("rows")
     area = region(p)
-    price = threshold(p)
+    if area["status"] == "UNKNOWN":
+        price = dict(kind="UNKNOWN", reason=area["reason"], book=area["book"])
+    else:
+        price = threshold(p)
+        feed.require(Q(price["full_usd"]) == Q(area["full_usd"]), "полный итог ISRG")
     terminal = d["terminal"]
     feed.require(
-        Q(area["full_usd"])
-        == Q(price["full_usd"])
-        == Q(terminal["nav_usd"])
-        == p.h.end.nav - p.m.end.nav,
+        Q(area["full_usd"]) == Q(terminal["nav_usd"]) == p.h.end.nav - p.m.end.nav,
         "полный итог",
     )
     feed.require(
@@ -83,9 +84,11 @@ def research():
         b = feed.book(key)
         facts = risk(b)
         facts.pop("rows", None)
-        books[key] = dict(
-            risk=facts, position=holding(b), nav_usd=feed.fmt(b.end.nav, 6)
+        _, reason = _terminal_shares(b)
+        position = (
+            holding(b) if reason is None else dict(status="UNKNOWN", reason=reason)
         )
+        books[key] = dict(risk=facts, position=position, nav_usd=feed.fmt(b.end.nav, 6))
     return dict(
         scope="M03_R2_DEVELOPMENT",
         fee_bp=10,

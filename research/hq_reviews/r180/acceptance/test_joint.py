@@ -1,4 +1,6 @@
 import sys
+from dataclasses import replace
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,7 +10,7 @@ from fractions import Fraction as Q
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from app import feed, classify, account, example
+from app import feed, classify, account, example, research
 
 
 class Results(unittest.TestCase):
@@ -26,6 +28,30 @@ class Results(unittest.TestCase):
         self.assertTrue(0 < q < 1)
         self.assertEqual(Q(c["full_usd"]) + (1 - q) * 24 * Q("575.54"), 0)
         self.assertFalse(full["limits"]["observed_ok"])
+
+    def test_unknown_positions(self):
+        real = feed.book
+        m = real("M10")
+        key = max(m.decisions)
+        last = m.decisions[key]
+        for pos, why in (
+            (None, "TERMINAL_POSITIONS_UNVERIFIED"),
+            ({"OTHER": 1}, "OTHER_TERMINAL_POSITIONS"),
+        ):
+            after = dict(last["after_trade"], positions=pos)
+            bad = replace(
+                m, decisions={**m.decisions, key: dict(last, after_trade=after)}
+            )
+            with patch.object(feed, "book", lambda k: bad if k == "M10" else real(k)):
+                study, rows = research()
+            self.assertEqual(len(rows), 503 * 3)
+            self.assertEqual(study["books"]["M10"]["position"]["reason"], why)
+            pair = study["pairs"][-1]
+            self.assertEqual(pair["isrg"]["kind"], "UNKNOWN")
+            self.assertEqual(pair["isrg"]["reason"], why)
+            self.assertEqual(pair["terminal_values"]["full_usd"], "-3461.047240")
+            self.assertEqual(pair["monthly"]["monthly_bp"], "-12.06420147")
+            self.assertEqual(study["pairs"][0]["terminal_values"]["status"], "OK")
 
     def test_modes(self):
         a = account()
