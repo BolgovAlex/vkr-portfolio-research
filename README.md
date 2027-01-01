@@ -6,7 +6,7 @@
 | --- | --- |
 | Увидеть сроки программы, исследования, текста и защиты | [Блоки до R300](ROADMAP.md#us-r300) |
 | Узнать, что сделано и что разрешено дальше | [Ближайший цикл](ROADMAP.md#ближайший-цикл) |
-| Проследить заявки, платежи и риск за три месяца | [Программа одного счета R175](research/hq_reviews/r175/acceptance/README.md) |
+| Сохранить учебный счет и получить допустимые заявки | [Программа трех месяцев R176](research/hq_reviews/r176/acceptance/README.md) |
 | Проверить риск первого платежа до зачисления продаж | [Программа двух платежей R170](research/hq_reviews/r170/acceptance/README.md) |
 | Задать свои цены, веса и кассу, получить две целые заявки | [Программа расчета R165](research/hq_reviews/r165/acceptance/README.md) |
 | Сравнить два прогноза и Марковица, получить заявки и перенести учебный счет | [Программа двух решений R160](research/hq_reviews/r160/acceptance/README.md) |
@@ -22,7 +22,7 @@
 
 [Прогресс по направлениям к R175](research/hq_reviews/r175/acceptance/PROGRESS.md)
 
-[Как поступление выручки влияет на риск всего портфеля](research/hq_reviews/r175/acceptance/CHAPTER.md)
+[Как ограничить покупку по риску с учетом расходов](research/hq_reviews/r176/acceptance/CHAPTER.md)
 
 [Почему пропуск одной покупки может вывести риск за лимит](research/hq_reviews/r170/acceptance/CHAPTER.md)
 
