@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R174](r174/HQ_REVIEW_R174.md) | Конфигурации и правила сделок в бюджете S01 | [План](r174/PLAN.md), [источники и команды](r174/CONTRACT.md) |
 | [R173](r173/HQ_REVIEW_R173.md) | Добавочная информация бустинга после калибровки | [Результат](r173/acceptance/CHAPTER.md), [программа](r173/acceptance/README.md), [проверка](r173/acceptance/REVIEW.md) |
 | [R172](r172/HQ_REVIEW_R172.md) | Выбор бумаг при одинаковой сумме покупки | [Результат](r172/acceptance/CHAPTER.md), [программа](r172/acceptance/README.md), [проверка](r172/acceptance/REVIEW.md) |
 | [R171](r171/HQ_REVIEW_R171.md) | Порядок и совместная отправка покупок | [Результат](r171/acceptance/CHAPTER.md), [программа](r171/acceptance/README.md), [проверка](r171/acceptance/REVIEW.md) |
