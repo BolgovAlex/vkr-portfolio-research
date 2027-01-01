@@ -23,7 +23,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R200](r200/HQ_REVIEW_R200.md) | Единая учебная программа и разбор счета | [Пример](r200/README.md), [план](r200/PLAN.md), [команды](r200/CONTRACT.md) |
+| [R200](r200/HQ_REVIEW_R200.md) | Единая учебная программа и разбор счета | [Запуск](r200/acceptance/README.md), [глава](r200/acceptance/CHAPTER.md), [сводка](r200/acceptance/PROGRESS.md), [приемка](r200/acceptance/REVIEW.md) |
 | [R199](r199/HQ_REVIEW_R199.md) | Защита при подаче покупок | [Команды](r199/acceptance/README.md), [глава](r199/acceptance/CHAPTER.md), [приемка](r199/acceptance/REVIEW.md) |
 | [R198](r198/HQ_REVIEW_R198.md) | Сделки и удержание исходных позиций | [Команды](r198/acceptance/README.md), [глава](r198/acceptance/CHAPTER.md), [приемка](r198/acceptance/REVIEW.md) |
 | [R197](r197/HQ_REVIEW_R197.md) | Выбор портфеля при разном отношении к убытку | [Сравнить на свою сумму](r197/acceptance/README.md), [вывод и доказательство](r197/acceptance/CHAPTER.md), [приемка](r197/acceptance/REVIEW.md) |

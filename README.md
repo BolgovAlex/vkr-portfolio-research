@@ -9,7 +9,7 @@
 | Увидеть границы 25-летней истории США | [Итог по 289 окнам](research/hq_reviews/r190/acceptance/CHAPTER.md) |
 | Разобрать прибыльный год с просадкой | [Четыре счета и 52 окна](research/hq_reviews/r189/acceptance/CHAPTER.md) |
 | Сравнить капитал и просадки в трех опытах США | [Графики и результаты](research/hq_reviews/r188/acceptance/CHAPTER.md), [интерактивный отчет](research/hq_reviews/r188/acceptance/README.md) |
-| Ввести свой учебный счет, получить заявки, сохранить отчет и продолжить из файла | [Программа, лимиты и команды](research/hq_reviews/r195/acceptance/README.md) |
+| Ввести свой учебный счет, получить заявки, сохранить отчет и продолжить из файла | [Единая программа и команды](research/hq_reviews/r200/acceptance/README.md) |
 | Ограничить расходы и проверить количество акций Nasdaq | [Лимит и остаток](research/hq_reviews/r187/acceptance/README.md), [расходы](research/hq_reviews/r186/acceptance/README.md) |
 | Читать текст ВКР или готовить защиту | [Рукопись и главы](thesis/README.md) |
 | Найти метод, данные и расчеты | [Исследование по темам](research/README.md) |
@@ -20,23 +20,25 @@
 
 ## Исследование акций США
 
-[Прогресс к R195 и следующие сроки](research/hq_reviews/r195/acceptance/PROGRESS.md)
+[Прогресс к R200 и следующие сроки](research/hq_reviews/r200/acceptance/PROGRESS.md)
 
 [Решение по допуску и ограничения экспериментов](research/hq_reviews/r180/ADMISSION.md)
 
 [При каком штрафе за риск исторический Келли и Марковиц практически равны](research/hq_reviews/r180/acceptance/CHAPTER.md)
 
-Как создать учебный портфель, сохранить отчет report.html и увидеть, какие продажи вернут счет в пределы риска. Команды для CPython 3.13 со стандартной библиотекой из корня репозитория
+### Запустить программу
+
+Вымышленный пример TEST из корня проекта на CPython 3.13 со стандартной библиотекой. Укажите новую папку. Откройте в ней orders.html до покупок и report.html после закрытия. Сохраненный план следующего шага можно открыть в другом процессе
 
 ~~~sh
-example="$(mktemp -d)/example"
-python3 -ISB tools/manage_portfolio.py demo "$example" --model H --sales full
-python3 -ISB research/hq_reviews/r198/acceptance/app.py "$example/first"
-python3 -ISB tools/manage_portfolio.py repair --book "$example/first/closed/next.json"
-python3 -ISB research/hq_reviews/r196/acceptance/app.py --book "$example/first/closed/next.json" --radius-bp 100
+python3 -ISB tools/vkr.py demo my-demo --model B
+python3 -ISB tools/vkr.py show my-demo/second
+python3 -ISB tools/vkr.py history --pair B-H --years 5
 ~~~
 
-[Как ограничить покупки при движении цен и подтвердить их на учебном счете](research/hq_reviews/r199/acceptance/README.md)
+[Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
+
+[Почему 69,07 USD в кассе дали 1,72 USD разницы по капиталу](research/hq_reviews/r200/acceptance/CHAPTER.md)
 
 [Как сравнить две модели на заданную сумму и цель по истории США](research/hq_reviews/r197/acceptance/README.md)
 
