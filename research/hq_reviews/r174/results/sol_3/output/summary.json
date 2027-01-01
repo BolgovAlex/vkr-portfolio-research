@@ -1,0 +1,1289 @@
+{
+  "result": {
+    "budget": {
+      "certain_units": 6,
+      "events": 66,
+      "policies": {
+        "at_most_free": 18,
+        "global_upper": null,
+        "listed_upper": 29,
+        "lower": 6,
+        "status": "UNKNOWN",
+        "witness": [
+          "sol_3/guard.kelly.calendar",
+          "sol_3/guard.kelly.daily",
+          "sol_3/guard.kelly.weekly",
+          "sol_3/guard.markowitz.calendar",
+          "sol_3/guard.markowitz.daily",
+          "sol_3/guard.markowitz.weekly"
+        ]
+      },
+      "possible_units": 23,
+      "rules": {
+        "at_most_free": 3,
+        "global_upper": null,
+        "listed_upper": 27,
+        "lower": 3,
+        "status": "UNKNOWN",
+        "witness": [
+          "sol_3/guard.kelly.calendar",
+          "sol_3/guard.kelly.daily",
+          "sol_3/guard.kelly.weekly"
+        ]
+      },
+      "status": {
+        "ERROR": 6,
+        "FIXED": 3,
+        "LOCAL": 1,
+        "PLAN": 1,
+        "REPEAT": 24,
+        "RUN": 23,
+        "TEST": 8
+      }
+    },
+    "events": [
+      {
+        "event": "guard.base.1.markowitz.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "ERROR",
+        "unit": "guard.markowitz.calendar",
+        "why": "status журнала указывает общий отказ сверки после начала расчета. Отказ относится к пакету, отдельных итогов по режимам журнал не дает"
+      },
+      {
+        "event": "guard.base.1.markowitz.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "ERROR",
+        "unit": "guard.markowitz.weekly",
+        "why": "status журнала указывает общий отказ сверки после начала расчета. Отказ относится к пакету, отдельных итогов по режимам журнал не дает"
+      },
+      {
+        "event": "guard.base.1.markowitz.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "ERROR",
+        "unit": "guard.markowitz.daily",
+        "why": "status журнала указывает общий отказ сверки после начала расчета. Отказ относится к пакету, отдельных итогов по режимам журнал не дает"
+      },
+      {
+        "event": "guard.base.1.kelly.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "ERROR",
+        "unit": "guard.kelly.calendar",
+        "why": "status журнала указывает общий отказ сверки после начала расчета. Отказ относится к пакету, отдельных итогов по режимам журнал не дает"
+      },
+      {
+        "event": "guard.base.1.kelly.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "ERROR",
+        "unit": "guard.kelly.weekly",
+        "why": "status журнала указывает общий отказ сверки после начала расчета. Отказ относится к пакету, отдельных итогов по режимам журнал не дает"
+      },
+      {
+        "event": "guard.base.1.kelly.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "ERROR",
+        "unit": "guard.kelly.daily",
+        "why": "status журнала указывает общий отказ сверки после начала расчета. Отказ относится к пакету, отдельных итогов по режимам журнал не дает"
+      },
+      {
+        "event": "guard.base.2.markowitz.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.calendar",
+        "why": "change в журнале меняет допуск численной сверки. Пороги, варианты, окна, календарь и требование точного совпадения состояния сохранены"
+      },
+      {
+        "event": "guard.base.2.markowitz.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.weekly",
+        "why": "change в журнале меняет допуск численной сверки. Пороги, варианты, окна, календарь и требование точного совпадения состояния сохранены"
+      },
+      {
+        "event": "guard.base.2.markowitz.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.daily",
+        "why": "change в журнале меняет допуск численной сверки. Пороги, варианты, окна, календарь и требование точного совпадения состояния сохранены"
+      },
+      {
+        "event": "guard.base.2.kelly.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.calendar",
+        "why": "change в журнале меняет допуск численной сверки. Пороги, варианты, окна, календарь и требование точного совпадения состояния сохранены"
+      },
+      {
+        "event": "guard.base.2.kelly.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.weekly",
+        "why": "change в журнале меняет допуск численной сверки. Пороги, варианты, окна, календарь и требование точного совпадения состояния сохранены"
+      },
+      {
+        "event": "guard.base.2.kelly.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/summary.csv",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.daily",
+        "why": "change в журнале меняет допуск численной сверки. Пороги, варианты, окна, календарь и требование точного совпадения состояния сохранены"
+      },
+      {
+        "event": "guard.base.3.check",
+        "refs": [
+          "research/stages/s09/intramonth_guard/attempts.jsonl",
+          "research/stages/s09/intramonth_guard/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "guard.base.check",
+        "why": "mode=check подтверждает сверку той же серии"
+      },
+      {
+        "event": "guard.finra.1.markowitz.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.calendar",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.1.markowitz.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.weekly",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.1.markowitz.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.daily",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.1.kelly.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.calendar",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.1.kelly.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.weekly",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.1.kelly.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.daily",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.2.markowitz.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.calendar",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.2.markowitz.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.weekly",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.2.markowitz.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.daily",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.2.kelly.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.calendar",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.2.kelly.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.weekly",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.2.kelly.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/protocol.json",
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/summary.csv",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.daily",
+        "why": "status журнала различает первоначальное и расширенное покрытие. Подтверждения объема и остановок дополнены, прежние пороги, цены и правило сделки сохранены"
+      },
+      {
+        "event": "guard.finra.3.check",
+        "refs": [
+          "research/stages/s09/intramonth_guard_finra/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_finra/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "guard.finra.check",
+        "why": "mode=check подтверждает сверку той же серии"
+      },
+      {
+        "event": "guard.gis.1.markowitz.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_gis/summary.csv",
+          "research/stages/s09/intramonth_guard_gis/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.calendar",
+        "why": "original_prefix_exact и applied_event_records подтверждают прежний префикс и одно добавленное денежное событие. Нового сигнала или порога нет"
+      },
+      {
+        "event": "guard.gis.1.markowitz.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_gis/summary.csv",
+          "research/stages/s09/intramonth_guard_gis/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.weekly",
+        "why": "original_prefix_exact и applied_event_records подтверждают прежний префикс и одно добавленное денежное событие. Нового сигнала или порога нет"
+      },
+      {
+        "event": "guard.gis.1.markowitz.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_gis/summary.csv",
+          "research/stages/s09/intramonth_guard_gis/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "markowitz",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.markowitz.daily",
+        "why": "original_prefix_exact и applied_event_records подтверждают прежний префикс и одно добавленное денежное событие. Нового сигнала или порога нет"
+      },
+      {
+        "event": "guard.gis.1.kelly.calendar",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_gis/summary.csv",
+          "research/stages/s09/intramonth_guard_gis/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "monthly",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.calendar",
+        "why": "original_prefix_exact и applied_event_records подтверждают прежний префикс и одно добавленное денежное событие. Нового сигнала или порога нет"
+      },
+      {
+        "event": "guard.gis.1.kelly.weekly",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_gis/summary.csv",
+          "research/stages/s09/intramonth_guard_gis/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "weekly_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.weekly",
+        "why": "original_prefix_exact и applied_event_records подтверждают прежний префикс и одно добавленное денежное событие. Нового сигнала или порога нет"
+      },
+      {
+        "event": "guard.gis.1.kelly.daily",
+        "refs": [
+          "research/stages/s09/intramonth_guard/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/protocol.json",
+          "research/stages/s09/intramonth_guard_gis/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_gis/summary.csv",
+          "research/stages/s09/intramonth_guard_gis/README.md"
+        ],
+        "scope": "IN",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly",
+          "rule": "daily_guard",
+          "shares": "whole",
+          "universe": "low_volatility"
+        },
+        "status": "REPEAT",
+        "unit": "guard.kelly.daily",
+        "why": "original_prefix_exact и applied_event_records подтверждают прежний префикс и одно добавленное денежное событие. Нового сигнала или порога нет"
+      },
+      {
+        "event": "guard.gis.2.check",
+        "refs": [
+          "research/stages/s09/intramonth_guard_gis/attempts.jsonl",
+          "research/stages/s09/intramonth_guard_gis/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "guard.gis.check",
+        "why": "mode=check подтверждает сверку той же серии"
+      },
+      {
+        "event": "r70-legacy.1.h",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.1.h",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.1.b",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "boosting",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.1.b",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.1.m",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "method": "markowitz"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.1.m",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.2.h",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.2.h",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.2.b",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "boosting",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.2.b",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.2.m",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "method": "markowitz"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.2.m",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.3.h",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.3.h",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.3.b",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "boosting",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.3.b",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "r70-legacy.3.m",
+        "refs": [
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md",
+          "research/hq_reviews/r70/ARCHIVE_ADMISSION.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "method": "markowitz"
+        },
+        "status": "RUN",
+        "unit": "r70-legacy.3.m",
+        "why": "Годовые сравнения подтверждают три начальных состояния каждой книги. Допуск R70 относится к описи, отсутствие различий правил между окнами не доказано"
+      },
+      {
+        "event": "m04.1.h",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "m04.1.h",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.1.b",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "boosting",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "m04.1.b",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.1.m",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "method": "markowitz"
+        },
+        "status": "RUN",
+        "unit": "m04.1.m",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.2.h",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "m04.2.h",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.2.b",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "boosting",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "m04.2.b",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.2.m",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "method": "markowitz"
+        },
+        "status": "RUN",
+        "unit": "m04.2.m",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.3.h",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "historical",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "m04.3.h",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.3.b",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "forecast": "boosting",
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "m04.3.b",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "m04.3.m",
+        "refs": [
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r95/acceptance/CHAPTER.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 3,
+          "method": "markowitz"
+        },
+        "status": "RUN",
+        "unit": "m04.3.m",
+        "why": "Раздел сравнения R78 подтверждает сохраненный путь по каждой политике в трех режимах закрытого опыта. Триггер и связь режимов с одной конфигурацией не подтверждены"
+      },
+      {
+        "event": "s09.narrow.kelly",
+        "refs": [
+          "research/stages/s09/base/case_protocol.json",
+          "research/stages/s09/base/README.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 10,
+          "method": "kelly"
+        },
+        "status": "RUN",
+        "unit": "s09.narrow.kelly",
+        "why": "methods и cost_bps подтверждают условный счет на двух торгуемых бумагах. Применимость этого контроля к широкой сетке S01 не подтверждена"
+      },
+      {
+        "event": "s09.narrow.markowitz",
+        "refs": [
+          "research/stages/s09/base/case_protocol.json",
+          "research/stages/s09/base/README.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 10,
+          "method": "markowitz"
+        },
+        "status": "RUN",
+        "unit": "s09.narrow.markowitz",
+        "why": "methods и cost_bps подтверждают условный счет на двух торгуемых бумагах. Применимость этого контроля к широкой сетке S01 не подтверждена"
+      },
+      {
+        "event": "s09.narrow.equal",
+        "refs": [
+          "research/stages/s09/base/case_protocol.json",
+          "research/stages/s09/base/README.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "fee_bp": 10,
+          "method": "equal"
+        },
+        "status": "RUN",
+        "unit": "s09.narrow.equal",
+        "why": "methods и cost_bps подтверждают условный счет на двух торгуемых бумагах. Применимость этого контроля к широкой сетке S01 не подтверждена"
+      },
+      {
+        "event": "s09.narrow.cash",
+        "refs": [
+          "research/stages/s09/base/case_protocol.json",
+          "research/stages/s09/base/README.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "method": "cash"
+        },
+        "status": "RUN",
+        "unit": "s09.narrow.cash",
+        "why": "methods и cost_bps подтверждают условный счет на двух торгуемых бумагах. Применимость этого контроля к широкой сетке S01 не подтверждена"
+      },
+      {
+        "event": "s09.wide.equal",
+        "refs": [
+          "research/stages/s09/wide_1990/README.md"
+        ],
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "rule": "monthly"
+        },
+        "status": "RUN",
+        "unit": "s09.wide.equal",
+        "why": "Отчет фиксирует длинный условный контроль. Самостоятельная постановка в пределах разработки S01 и сопоставимость исполнения не установлены"
+      },
+      {
+        "event": "s09.holding_prefix",
+        "refs": [
+          "research/stages/s09/holding_prefix/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "s09.holding_prefix",
+        "why": "Вводный раздел подтверждает назначение. Сверка прежнего учета М03"
+      },
+      {
+        "event": "s09.input_prefixes",
+        "refs": [
+          "research/stages/s09/input_prefixes/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "s09.input_prefixes",
+        "why": "Вводный раздел подтверждает назначение. Три проверки доступности входов на сигнале"
+      },
+      {
+        "event": "s09.market_regimes",
+        "refs": [
+          "research/stages/s09/market_regimes/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "FIXED",
+        "unit": "s09.market_regimes",
+        "why": "Вводный раздел подтверждает назначение. Разрезы сохраненного денежного результата"
+      },
+      {
+        "event": "s09.multiinput_ledger_prefix",
+        "refs": [
+          "research/stages/s09/multiinput_ledger_prefix/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "s09.multiinput_ledger_prefix",
+        "why": "Вводный раздел подтверждает назначение. Повтор и подмена будущих входов"
+      },
+      {
+        "event": "s09.orders_causality",
+        "refs": [
+          "research/stages/s09/orders_causality/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "FIXED",
+        "unit": "s09.orders_causality",
+        "why": "Вводный раздел подтверждает назначение. Проверка записанных заявок при зафиксированных состояниях"
+      },
+      {
+        "event": "s09.session_causality_local",
+        "refs": [
+          "research/stages/s09/session_causality_local/README.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "s09.session_causality_local",
+        "why": "Вводный раздел подтверждает назначение. Локальная подмена будущего входа"
+      },
+      {
+        "event": "screen.fixed",
+        "refs": [
+          "research/hq_reviews/r71/PLAN.md",
+          "research/hq_reviews/r78/PLAN.md",
+          "research/hq_reviews/r79/PLAN.md",
+          "research/hq_reviews/r90/acceptance/CHAPTER.md",
+          "research/hq_reviews/r91/PLAN.md",
+          "research/hq_reviews/r94/acceptance/CHAPTER.md",
+          "research/hq_reviews/r95/PLAN.md",
+          "research/hq_reviews/r98/PLAN.md",
+          "research/hq_reviews/r99/ADMISSION.md",
+          "research/hq_reviews/r117/acceptance/CHAPTER.md",
+          "research/hq_reviews/r118/acceptance/CHAPTER.md",
+          "research/hq_reviews/r121/acceptance/CHAPTER.md",
+          "research/hq_reviews/r122/acceptance/CHAPTER.md",
+          "research/hq_reviews/r123/acceptance/CHAPTER.md",
+          "research/hq_reviews/r126/acceptance/CHAPTER.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "FIXED",
+        "unit": "screen.fixed",
+        "why": "Признаки прошлых подач, исполнений и сохраненных решений. Здесь также чтение девяти частей М04 в R78 и трех прежних стартов в R94. R121-R123 ведут учет по готовым записям. Раундов в этой группе 15"
+      },
+      {
+        "event": "screen.local",
+        "refs": [
+          "research/hq_reviews/r72/PRICE_ADMISSION.md",
+          "research/hq_reviews/r80/TRANSFER_ADMISSION.md",
+          "research/hq_reviews/r85/SCOPE.md",
+          "research/hq_reviews/r86/ADMISSION.md",
+          "research/hq_reviews/r87/ADMISSION.md",
+          "research/hq_reviews/r88/ADMISSION.md",
+          "research/hq_reviews/r89/PLAN.md",
+          "research/hq_reviews/r96/ADMISSION.md",
+          "research/hq_reviews/r100/ADMISSION.md",
+          "research/hq_reviews/r101/ADMISSION.md",
+          "research/hq_reviews/r102/ADMISSION.md",
+          "research/hq_reviews/r103/ADMISSION.md",
+          "research/hq_reviews/r106/PLAN.md",
+          "research/hq_reviews/r107/ADMISSION.md",
+          "research/hq_reviews/r110/ADMISSION.md",
+          "research/hq_reviews/r111/ADMISSION.md",
+          "research/hq_reviews/r112/ADMISSION.md",
+          "research/hq_reviews/r114/PLAN.md",
+          "research/hq_reviews/r116/PLAN.md",
+          "research/hq_reviews/r119/ADMISSION.md",
+          "research/hq_reviews/r120/ADMISSION.md",
+          "research/hq_reviews/r124/ADMISSION.md",
+          "research/hq_reviews/r125/ADMISSION.md",
+          "research/hq_reviews/r127/ADMISSION.md",
+          "research/hq_reviews/r128/ADMISSION.md",
+          "research/hq_reviews/r130/ADMISSION.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "LOCAL",
+        "unit": "screen.local",
+        "why": "Признаки статического допуска, локальной проверки или явного запрета нового прогона. Раундов в этой группе 26"
+      },
+      {
+        "event": "screen.test",
+        "refs": [
+          "research/hq_reviews/r68/PLAN.md",
+          "research/hq_reviews/r69/SCOPE.md",
+          "research/hq_reviews/r70/PLAN.md",
+          "research/hq_reviews/r73/FEES_ADMISSION.md",
+          "research/hq_reviews/r74/PLAN.md",
+          "research/hq_reviews/r75/PLAN.md",
+          "research/hq_reviews/r76/PLAN.md",
+          "research/hq_reviews/r77/PLAN.md",
+          "research/hq_reviews/r81/ADAPTER_ADMISSION.md",
+          "research/hq_reviews/r82/TRANSFER_ADMISSION.md",
+          "research/hq_reviews/r83/BUILD_ADMISSION.md",
+          "research/hq_reviews/r84/BUILD_ADMISSION.md",
+          "research/hq_reviews/r92/ADMISSION.md",
+          "research/hq_reviews/r93/ADMISSION.md",
+          "research/hq_reviews/r97/ADMISSION.md",
+          "research/hq_reviews/r104/ADMISSION.md",
+          "research/hq_reviews/r105/ADMISSION.md",
+          "research/hq_reviews/r108/ADMISSION.md",
+          "research/hq_reviews/r109/ADMISSION.md",
+          "research/hq_reviews/r113/ADMISSION.md",
+          "research/hq_reviews/r115/PLAN.md",
+          "research/hq_reviews/r129/ADMISSION.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "TEST",
+        "unit": "screen.test",
+        "why": "Явный учебный материал или отдельный тест. Допуски R73 и R74 разделяют проверку 3 и 10 б.п. на вымышленных точках и запуск полной политики. Раундов в этой группе 22"
+      },
+      {
+        "event": "r69.ec.plan",
+        "refs": [
+          "research/hq_reviews/r68/PLAN.md",
+          "research/hq_reviews/r70/PLAN.md"
+        ],
+        "scope": "OUT",
+        "spec": {},
+        "status": "PLAN",
+        "unit": "r69.ec.plan",
+        "why": "Потребность в контролях E и C сформулирована, план R70 прямо фиксирует отсутствие допуска в R69"
+      }
+    ],
+    "finding": {
+      "ambiguous_series": 4,
+      "fixed_rounds": 15,
+      "guard_attempts": 8,
+      "guard_complete_rows": 18,
+      "guard_method_modes": 6,
+      "guard_rows": 30,
+      "guard_updated_attempt_variants": 18,
+      "guard_updated_rows": 12,
+      "local_rounds": 26,
+      "possible_listed_units": 23,
+      "screened_rounds": 63,
+      "test_rounds": 22,
+      "unclear_rounds": 0
+    },
+    "gaps": [
+      "Для М04 нет первичного журнала из R77 и спецификаций трех режимов. Нужна связь девяти путей с конфигурациями и исходами отдельных стартов",
+      "Для трех прежних окон R70 нужны журналы решений, версии вычислителей и признаки равенства правил H, B и M между годами и с другими опытами",
+      "Узкий условный счет S09 на двух бумагах требует явной связи с лимитом S01. Нужен также допуск части длинного контрольного счета равных весов как самостоятельного опыта разработки",
+      "Продление раннего префикса GIS заканчивается на другом неподтвержденном платеже. Оно не подтверждает полный запланированный горизонт",
+      "Нет отдельного подтверждения нового полного сравнения при 10 б.п. в R73-R74. Учебные копии не закрывают вопрос расхода",
+      "Публичная опись покрывает все номера раундов, но заголовки и допуски не исчерпывают число запусков. Нужны привязки полных попыток, включая ошибки, по всем версиям"
+    ]
+  }
+}
