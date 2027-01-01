@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R159](r159/HQ_REVIEW_R159.md) | Выбор доли сделки и одинаковый оборот | [План](r159/PLAN.md), [данные и команды](r159/CONTRACT.md) |
+| [R159](r159/HQ_REVIEW_R159.md) | Выбор доли сделки при одном обороте | [Результат](r159/acceptance/CHAPTER.md), [проверка](r159/acceptance/REVIEW.md), [повтор](r159/acceptance/README.md) |
 | [R158](r158/HQ_REVIEW_R158.md) | Минимальный оборот при двух требованиях к прогнозному росту | [Результат](r158/acceptance/CHAPTER.md), [проверка](r158/acceptance/REVIEW.md), [повтор](r158/acceptance/README.md) |
 | [R157](r157/HQ_REVIEW_R157.md) | Просадка внутри года и сумма в управлении | [Результат](r157/acceptance/CHAPTER.md), [проверка](r157/acceptance/REVIEW.md), [повтор](r157/acceptance/README.md) |
 | [R156](r156/HQ_REVIEW_R156.md) | Доля капитала под управлением и годовой риск | [Результат](r156/acceptance/CHAPTER.md), [проверка](r156/acceptance/REVIEW.md), [повтор](r156/acceptance/README.md) |
