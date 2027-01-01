@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 
 from api import CALENDAR, METRICS, MODES, drawdown, feed, paths, worst
-from release import Support
+from release import Support, public_result
 from run import _hm, calculate, section
 
 
@@ -99,6 +99,42 @@ class TestPaths(unittest.TestCase):
 
 
 class TestRelease(unittest.TestCase):
+    def test_linked_capitals_are_hidden_only_in_10_10_public_result(self):
+        raw = {
+            f"{f}/{s}": {
+                b: {"nav_base": 100000 + 1000 * i, "nav_low": 10000 * f + 999 * i,
+                    "dd_base": 0.2, "dd_low": 0.21, "dd_worst": 0.25}
+                for i, b in enumerate(feed.BOOKS)
+            }
+            for f, s in MODES
+        }
+        traces = {
+            mode: {b: {m: (0.01,) * 6 for m in METRICS} for b in feed.BOOKS}
+            for mode in raw
+        }
+        blocked = (0.02,) * 6
+        traces["10/10"]["E"]["nav_base"] = blocked
+        with patch("release._r132"), patch("release.Support") as support:
+            support.return_value.admit.side_effect = lambda vector: vector != blocked
+            result = public_result(range(6), raw, traces)
+
+        self.assertEqual(result["3/10"], raw["3/10"])
+        self.assertGreater(raw["10/10"]["E"]["nav_base"], 0)
+        self.assertIsNone(result["10/10"]["E"]["nav_base"])
+        for book in feed.BOOKS:
+            self.assertGreater(raw["10/10"][book]["nav_low"], 0)
+            self.assertIsNone(result["10/10"][book]["nav_low"])
+            self.assertEqual(result["10/10"][book]["dd_low"], 0.21)
+        hm = _hm(result, raw, 6)
+        self.assertIsNotNone(hm["3/10"]["low"]["relative_year_pct"])
+        self.assertIsNone(hm["10/10"]["low"]["relative_year_pct"])
+        self.assertEqual(hm["10/10"]["low"]["nav_order"], "UNKNOWN")
+        self.assertEqual(hm["10/10"]["low"]["limit_5pp"], "PASS")
+        report = section({"status": "UNKNOWN", "result": result, "hm": hm})
+        published = [line.split("|")[4].strip() for line in report.splitlines()
+                     if line.startswith("| 10 | ") and line.split("|")[2].strip() in feed.BOOKS]
+        self.assertEqual(published, ["UNKNOWN"] * 4)
+
     def test_rare_combination_and_suppressed_differences(self):
         a = np.repeat(0.02, 16)
         b = np.linspace(-0.04, 0.06, len(a))

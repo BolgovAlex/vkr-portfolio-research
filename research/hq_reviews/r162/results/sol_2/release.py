@@ -72,6 +72,14 @@ def _r132(rows, guard):
             guard.anchor(interval(logs, start, end))
 
 
+def mask_linked_nav(result):
+    """Закрыть денежные уровни, связанные опубликованными поправками и отношениями"""
+    books = result["10/10"]
+    if any(values["nav_base"] is None for values in books.values()):
+        for values in books.values():
+            values["nav_low"] = None
+
+
 def public_result(rows, raw, traces):
     guard = Support(len(rows))
     _r132(rows, guard)
@@ -90,4 +98,5 @@ def public_result(rows, raw, traces):
             for book in ("H", "M", "B", "E"):
                 if guard.admit(traces[mode][book][metric]):
                     books[book][metric] = raw[mode][book][metric]
+    mask_linked_nav(result)
     return result
