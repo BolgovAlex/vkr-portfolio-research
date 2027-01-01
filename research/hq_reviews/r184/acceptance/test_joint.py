@@ -52,6 +52,20 @@ class Account(unittest.TestCase):
             )
             self.assertEqual(sum(-v[0] for v in app.requested(nxt).values()), 13)
 
+    def test_separate_decisions(self):
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            first = app.open_step(folder / "a", feed.initial(), "B")
+            second = app.open_step(folder / "b", feed.initial(), "B")
+            doc = reply(first, "half")
+            with self.assertRaisesRegex(ValueError, "STOP"):
+                app.commit_reply(folder / "b", second, doc)
+            with self.assertRaisesRegex(ValueError, "STOP"):
+                app.commit_reply(folder / "b", first, doc)
+            self.assertEqual(app.stage(app.resume(folder / "b")), "sales")
+            app.commit_reply(folder / "a", app.resume(folder / "a"), doc)
+            self.assertEqual(app.stage(app.resume(folder / "a")), "buys")
+
     def test_bound(self):
         a = app.analyze(feed.initial())
         s = app.begin(a, "H")

@@ -1,6 +1,7 @@
 """Учебный портфель TEST. Каждый ответ относится к одному заранее сохраненному запросу"""
 
 import argparse
+from uuid import uuid4
 from fractions import Fraction
 from hashlib import sha256
 import json
@@ -157,6 +158,7 @@ def _read(path):
 
 def open_step(folder, book, model):
     state = begin(analyze(book), model)
+    state["decision_id"] = uuid4().hex
     folder.mkdir(exist_ok=True)
     feed.require(not any(folder.iterdir()), "нужен пустой каталог")
     _write(folder / "plan.json", state)
@@ -186,6 +188,10 @@ def resume(folder):
 
 def commit_reply(folder, state, reply):
     k = stage(state)
+    feed.require(
+        _read(folder / "plan.json")["decision_id"] == state["decision_id"],
+        "каталог другого решения",
+    )
     new = advance(state, reply)
     if k == "close":
         with TemporaryDirectory(dir=folder) as temp:
