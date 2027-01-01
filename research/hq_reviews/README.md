@@ -21,6 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R185](r185/HQ_REVIEW_R185.md) | Свой счет и отклонение от цели | [Версия](r185/README.md), [план](r185/PLAN.md), [команды](r185/CONTRACT.md) |
 | [R184](r184/HQ_REVIEW_R184.md) | Свой учебный счет с продолжением | [Программа](r184/acceptance/README.md), [денежный пример](r184/acceptance/CHAPTER.md), [приемка](r184/acceptance/REVIEW.md) |
 | [R183](r183/HQ_REVIEW_R183.md) | Фиксация истории США и риск отбора | [Поиск и повтор](r183/acceptance/README.md), [данные](r183/acceptance/CHAPTER.md), [приемка](r183/acceptance/REVIEW.md) |
 | [R182](r182/HQ_REVIEW_R182.md) | Денежный вес неполных покупок | [Масштаб и программа](r182/acceptance/README.md), [вывод](r182/acceptance/CHAPTER.md), [приемка](r182/acceptance/REVIEW.md) |
