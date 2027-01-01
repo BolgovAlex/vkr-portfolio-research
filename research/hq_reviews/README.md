@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R178](r178/HQ_REVIEW_R178.md) | Устойчивость разности на истории США | [План](r178/PLAN.md), [данные и команды](r178/CONTRACT.md) |
+| [R178](r178/HQ_REVIEW_R178.md) | Устойчивость разности на истории США | [Годовой отчет](r178/acceptance/README.md), [вывод](r178/acceptance/CHAPTER.md), [приемка](r178/acceptance/REVIEW.md) |
 | [R177](r177/HQ_REVIEW_R177.md) | Выбор состава из одного снимка | [Программа](r177/acceptance/README.md), [вывод](r177/acceptance/CHAPTER.md), [приемка](r177/acceptance/REVIEW.md) |
 | [R176](r176/HQ_REVIEW_R176.md) | Из сохраненного счета в допустимую заявку | [Программа](r176/acceptance/README.md), [порог покупки](r176/acceptance/CHAPTER.md), [приемка](r176/acceptance/REVIEW.md), [расчеты США](r176/US_SCOPE.md) |
 | [R175](r175/HQ_REVIEW_R175.md) | Единый учебный счет через три месяца | [Программа](r175/acceptance/README.md), [вывод](r175/acceptance/CHAPTER.md), [приемка](r175/acceptance/REVIEW.md) |
