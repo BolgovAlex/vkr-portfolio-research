@@ -15,6 +15,7 @@ class TestScope(unittest.TestCase):
     def test_calendar(self):
         w = self.t["windows"]
         self.assertEqual(len(w), 289)
+        self.assertEqual(sum(r["substitutions"] for r in self.t["summary"]), 17)
         self.assertEqual((w[258]["end"], w[259]["end"]), ("2019-06-28", "2019-07-31"))
         self.assertEqual(sum(r["strict_start"] and not r["strict"] for r in w), 12)
         self.assertEqual(
