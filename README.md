@@ -34,12 +34,15 @@
 python3 -ISB tools/vkr.py demo my-demo --model B
 python3 -ISB tools/vkr.py show my-demo/second
 python3 -ISB tools/vkr.py audit my-demo/first
+python3 -ISB tools/vkr.py allocate H 2020-11-30
 python3 -ISB tools/vkr.py budget B 2020-06-30 --nav25
 python3 -ISB tools/vkr.py execution B 2020-04-30 --report
 python3 -ISB tools/vkr.py history --pair B-H --years 5
 ~~~
 
 [Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
+
+[Как разделить бюджет расходов между заявками](research/hq_reviews/r206/acceptance/README.md)
 
 [Лимит цены одной акции и расходы всего пакета](research/hq_reviews/r205/acceptance/README.md)
 

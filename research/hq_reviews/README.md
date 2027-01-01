@@ -25,7 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R206](r206/HQ_REVIEW_R206.md) | Разные допуски цены внутри одного портфеля | [Пример](r206/README.md), [план](r206/PLAN.md), [команды](r206/CONTRACT.md) |
+| [R206](r206/HQ_REVIEW_R206.md) | Разные допуски цены внутри одного портфеля | [Глава](r206/acceptance/CHAPTER.md), [программа](r206/acceptance/README.md), [приемка](r206/acceptance/REVIEW.md) |
 | [R205](r205/HQ_REVIEW_R205.md) | Цена, комиссия и оборот при ограничении в 1% | [Глава](r205/acceptance/CHAPTER.md), [программа](r205/acceptance/README.md), [прогресс](r205/acceptance/PROGRESS.md), [приемка](r205/acceptance/REVIEW.md) |
 | [R204](r204/HQ_REVIEW_R204.md) | Как объяснить результат закрытого шага TEST | [Глава](r204/acceptance/CHAPTER.md), [программа](r204/acceptance/README.md), [приемка](r204/acceptance/REVIEW.md) |
 | [R203](r203/HQ_REVIEW_R203.md) | Цена отклонения от целевого портфеля | [Глава](r203/acceptance/CHAPTER.md), [команда](r203/acceptance/README.md), [приемка](r203/acceptance/REVIEW.md) |
