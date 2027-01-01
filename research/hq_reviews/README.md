@@ -15,7 +15,9 @@
 
 [Программа и критерий S01](r180/acceptance/README.md)
 
-[Прогресс и ограничения на R180](r180/acceptance/PROGRESS.md)
+[Итог 25-летней истории](r190/acceptance/CHAPTER.md)
+
+[Прогресс и ограничения на R190](r190/acceptance/PROGRESS.md)
 
 [История США за 1997-2021 годы, выпуск в R133](US_HISTORY_25.md)
 

@@ -6,15 +6,11 @@
 | --- | --- |
 | Увидеть сроки программы, исследования, текста и защиты | [Блоки до R300](ROADMAP.md#us-r300) |
 | Узнать, что сделано и что разрешено дальше | [Ближайший цикл](ROADMAP.md#ближайший-цикл) |
+| Увидеть границы 25-летней истории США | [Итог по 289 окнам](research/hq_reviews/r190/acceptance/CHAPTER.md) |
+| Разобрать прибыльный год с просадкой | [Четыре счета и 52 окна](research/hq_reviews/r189/acceptance/CHAPTER.md) |
 | Сравнить капитал и просадки в трех опытах США | [Графики и результаты](research/hq_reviews/r188/acceptance/CHAPTER.md), [интерактивный отчет](research/hq_reviews/r188/acceptance/README.md) |
 | Ввести свой учебный счет, получить заявки, сохранить отчет и продолжить из файла | [Программа и команды](research/hq_reviews/r185/acceptance/README.md) |
 | Ограничить расходы и проверить количество акций Nasdaq | [Лимит и остаток](research/hq_reviews/r187/acceptance/README.md), [расходы](research/hq_reviews/r186/acceptance/README.md) |
-| Запустить демонстрацию и увидеть границы вывода при 10 б.п. | [Программа и инструкция R180](research/hq_reviews/r180/acceptance/README.md) |
-| Проследить целую заявку до следующего счета | [Разбор сигналов и исходов R179](research/hq_reviews/r179/acceptance/README.md) |
-| Посмотреть вклад лет в результат на истории США | [Годовой отчет R178](research/hq_reviews/r178/acceptance/README.md) |
-| Задать свои цены, веса и кассу, получить две целые заявки | [Программа расчета R165](research/hq_reviews/r165/acceptance/README.md) |
-| Сравнить два прогноза и Марковица, получить заявки и перенести учебный счет | [Программа двух решений R160](research/hq_reviews/r160/acceptance/README.md) |
-| Задать капитал и позиции в предыдущей модели | [Программа на учебных данных R113](research/hq_reviews/r113/acceptance/README.md) |
 | Читать текст ВКР или готовить защиту | [Рукопись и главы](thesis/README.md) |
 | Найти метод, данные и расчеты | [Исследование по темам](research/README.md) |
 | Найти результат по номеру R | [Циклы США](research/hq_reviews/README.md#задания-и-приемка) |
@@ -24,7 +20,7 @@
 
 ## Исследование акций США
 
-[Прогресс к R185 и следующий срок](research/hq_reviews/r185/acceptance/PROGRESS.md)
+[Прогресс к R190 и следующие сроки](research/hq_reviews/r190/acceptance/PROGRESS.md)
 
 [Решение по допуску и ограничения экспериментов](research/hq_reviews/r180/ADMISSION.md)
 
@@ -37,11 +33,25 @@ python3 -ISB tools/portfolio.py demo "$(mktemp -d)/example" --model B --sales fu
 python3 -ISB research/hq_reviews/r180/acceptance/app.py
 ~~~
 
-[Как получить целые заявки или отказ на учебном счете](research/hq_reviews/r150/acceptance/README.md)
-
 [Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
 
+<details>
+<summary>Предыдущие версии программы и отдельные расчеты</summary>
+
+| Задача | Материал |
+|---|---|
+| Запустить демонстрацию и увидеть границы вывода при 10 б.п. | [Программа и инструкция R180](research/hq_reviews/r180/acceptance/README.md) |
+| Проследить целую заявку до следующего счета | [Разбор сигналов и исходов R179](research/hq_reviews/r179/acceptance/README.md) |
+| Посмотреть вклад лет в результат на истории США | [Годовой отчет R178](research/hq_reviews/r178/acceptance/README.md) |
+| Задать свои цены, веса и кассу, получить две целые заявки | [Программа расчета R165](research/hq_reviews/r165/acceptance/README.md) |
+| Сравнить два прогноза и Марковица, получить заявки и перенести учебный счет | [Программа двух решений R160](research/hq_reviews/r160/acceptance/README.md) |
+| Задать капитал и позиции в предыдущей модели | [Программа на учебных данных R113](research/hq_reviews/r113/acceptance/README.md) |
+
+[Как получить целые заявки или отказ на учебном счете](research/hq_reviews/r150/acceptance/README.md)
+
 [От заявки к допуску покупки на вымышленном счете](research/hq_reviews/r140/results/sol_4/README.md)
+
+</details>
 
 [Выпуск 1997-2021 и команды запуска](research/hq_reviews/r133/acceptance/README.md)
 
