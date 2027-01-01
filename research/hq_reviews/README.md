@@ -21,7 +21,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R158](r158/HQ_REVIEW_R158.md) | Минимальный оборот при двух требованиях к прогнозному росту | [План](r158/PLAN.md), [данные и команды](r158/CONTRACT.md) |
+| [R158](r158/HQ_REVIEW_R158.md) | Минимальный оборот при двух требованиях к прогнозному росту | [Результат](r158/acceptance/CHAPTER.md), [проверка](r158/acceptance/REVIEW.md), [повтор](r158/acceptance/README.md) |
 | [R157](r157/HQ_REVIEW_R157.md) | Просадка внутри года и сумма в управлении | [Результат](r157/acceptance/CHAPTER.md), [проверка](r157/acceptance/REVIEW.md), [повтор](r157/acceptance/README.md) |
 | [R156](r156/HQ_REVIEW_R156.md) | Доля капитала под управлением и годовой риск | [Результат](r156/acceptance/CHAPTER.md), [проверка](r156/acceptance/REVIEW.md), [повтор](r156/acceptance/README.md) |
 | [R155](r155/HQ_REVIEW_R155.md) | Годовой риск при неизвестной зависимости полугодий | [Результат](r155/acceptance/CHAPTER.md), [проверка](r155/acceptance/REVIEW.md), [повтор](r155/acceptance/README.md) |
