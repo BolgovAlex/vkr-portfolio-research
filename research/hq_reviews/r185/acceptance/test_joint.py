@@ -80,6 +80,14 @@ class TestReport(unittest.TestCase):
         self.assertIn("0,02 USD", page)
         self.assertNotIn("1000,862003", page)
 
+    def test_denominators(self):
+        full = report.costs(report.collect(feed.closed("B", "full"))["cost"])
+        self.assertIn("<td>Проскальзывание</td><td>0,510000</td><td>5,1000</td>", full)
+        self.assertIn("обороту - 6,6126 б.п.", full)
+        none = report.costs(report.collect(feed.closed("H", "none"))["cost"])
+        self.assertIn("<td>Проскальзывание</td><td>0,000000</td><td>0,0000</td>", none)
+        self.assertIn("не определено при нулевом обороте", none)
+
     def test_cost(self):
         full = report.collect(feed.closed("B", "full"))
         self.assertEqual(full["selection"]["methods"]["B"]["negative_value"], 173500000)

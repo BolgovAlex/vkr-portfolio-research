@@ -258,7 +258,14 @@ def costs(c):
         ("Неполное исполнение", "fill_effect"),
         ("Итого", "gap"),
     ]
-    rows = [[name, usd(c[k], True), num(c[k + "_bp"], 4)] for name, k in fields]
+    rows = [
+        [
+            name,
+            usd(c[k], True),
+            num(c["slippage_nav_bp"] if k == "slippage" else c[k + "_bp"], 4),
+        ]
+        for name, k in fields
+    ]
     slip = (
         num(c["slippage_bp"], 4) + " б.п."
         if c["slippage_bp"] is not None
@@ -270,7 +277,7 @@ def costs(c):
     ]
     return (
         f"<p><strong>{title}</strong></p><p>Ориентир {usd(c['benchmark_nav'], True)} USD предполагает получение всех целевых акций по ценам сигнала без расходов</p>"
-        + table(["Причина", "Разрыв, USD", "Б.п. капитала"], rows)
+        + table(["Причина", "Разрыв, USD", "Б.п. начального капитала"], rows)
         + f'<p class="note">Положительный вклад уменьшает итог относительно ориентира. Проскальзывание к исполненному обороту - {slip}</p>'
         + details(
             "Разрыв по бумагам",
