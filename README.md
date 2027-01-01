@@ -9,7 +9,7 @@
 | Увидеть границы 25-летней истории США | [Итог по 289 окнам](research/hq_reviews/r190/acceptance/CHAPTER.md) |
 | Разобрать прибыльный год с просадкой | [Четыре счета и 52 окна](research/hq_reviews/r189/acceptance/CHAPTER.md) |
 | Сравнить капитал и просадки в трех опытах США | [Графики и результаты](research/hq_reviews/r188/acceptance/CHAPTER.md), [интерактивный отчет](research/hq_reviews/r188/acceptance/README.md) |
-| Ввести свой учебный счет, получить заявки, сохранить отчет и продолжить из файла | [Программа и команды](research/hq_reviews/r185/acceptance/README.md) |
+| Ввести свой учебный счет, получить заявки, сохранить отчет и продолжить из файла | [Программа, лимиты и команды](research/hq_reviews/r195/acceptance/README.md) |
 | Ограничить расходы и проверить количество акций Nasdaq | [Лимит и остаток](research/hq_reviews/r187/acceptance/README.md), [расходы](research/hq_reviews/r186/acceptance/README.md) |
 | Читать текст ВКР или готовить защиту | [Рукопись и главы](thesis/README.md) |
 | Найти метод, данные и расчеты | [Исследование по темам](research/README.md) |
@@ -20,18 +20,21 @@
 
 ## Исследование акций США
 
-[Прогресс к R190 и следующие сроки](research/hq_reviews/r190/acceptance/PROGRESS.md)
+[Прогресс к R195 и следующие сроки](research/hq_reviews/r195/acceptance/PROGRESS.md)
 
 [Решение по допуску и ограничения экспериментов](research/hq_reviews/r180/ADMISSION.md)
 
 [При каком штрафе за риск исторический Келли и Марковиц практически равны](research/hq_reviews/r180/acceptance/CHAPTER.md)
 
-Первая команда создает учебный портфель и отчет report.html в новой папке. Вторая разбирает две архивные задачи и демонстрирует частичное исполнение на примере R180. Запуск из корня на CPython 3.13 со стандартной библиотекой
+Как создать учебный портфель, сохранить отчет report.html и увидеть, какие продажи вернут счет в пределы риска. Команды для CPython 3.13 со стандартной библиотекой из корня репозитория
 
 ~~~sh
-python3 -ISB tools/portfolio.py demo "$(mktemp -d)/example" --model B --sales full
-python3 -ISB research/hq_reviews/r180/acceptance/app.py
+example="$(mktemp -d)/example"
+python3 -ISB tools/manage_portfolio.py demo "$example" --model H --sales full
+python3 -ISB tools/manage_portfolio.py repair --book "$example/first/closed/next.json"
 ~~~
+
+[Условия применения и демонстрация частичного исполнения R180](research/hq_reviews/r180/acceptance/README.md)
 
 [Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
 

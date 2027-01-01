@@ -23,7 +23,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R195](r195/HQ_REVIEW_R195.md) | Возврат учебного портфеля в пределы риска | [Версия](r195/README.md), [план](r195/PLAN.md), [команды](r195/CONTRACT.md) |
+| [R195](r195/HQ_REVIEW_R195.md) | Возврат учебного портфеля в пределы риска | [Команды](r195/acceptance/README.md), [глава](r195/acceptance/CHAPTER.md), [прогресс](r195/acceptance/PROGRESS.md), [приемка](r195/acceptance/REVIEW.md) |
 | [R194](r194/HQ_REVIEW_R194.md) | Срок вложения и цена выбора портфеля | [Глава](r194/acceptance/CHAPTER.md), [рисунок](r194/acceptance/output/comparison.svg), [приемка](r194/acceptance/REVIEW.md) |
 | [R193](r193/HQ_REVIEW_R193.md) | Почему сблизились Келли и Марковиц | [Глава](r193/acceptance/CHAPTER.md), [рисунок](r193/acceptance/output/comparison.svg), [приемка](r193/acceptance/REVIEW.md) |
 | [R192](r192/HQ_REVIEW_R192.md) | Выигрыш прогноза при зависимых отказах | [Глава](r192/acceptance/CHAPTER.md), [границы](r192/acceptance/output/summary.csv), [приемка](r192/acceptance/REVIEW.md) |
