@@ -1,0 +1,851 @@
+{
+  "result": {
+    "events": [
+      {
+        "event": "s09-m2-identity",
+        "unit": "s09-m2-identity",
+        "scope": "MAYBE",
+        "status": "ERROR",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "archive/s09/S09_M2/steps.jsonl",
+          "archive/s09/S09_M2/PROTOCOL.md",
+          "archive/s09/S09_M2/README.md",
+          "archive/s09/S09_M2/approval.json",
+          "archive/s09/S09_M2/gate.json"
+        ],
+        "why": "В steps есть 12 завершенных вызовов одной книги M с 253 оценками. После сверки 0 из 4 хешей сработал STOP. Вся масса M осталась без принятой оценки. Первый пакет совпал, после следующей сделки состояние разошлось. MAYBE отражает полный собственный счет в отдельном опыте М04 с другими условиями S01"
+      },
+      {
+        "event": "s09-m2-after-gate",
+        "unit": "s09-m2-after-gate",
+        "scope": "OUT",
+        "status": "PLAN",
+        "spec": {},
+        "refs": [
+          "archive/s09/S09_M2/steps.jsonl",
+          "archive/s09/S09_M2/PROTOCOL.md",
+          "archive/s09/S09_M2/README.md"
+        ],
+        "why": "Следующие три короткие и три взвешенные книги были обусловлены совпадением хешей. Журнал содержит только первый identity, взвешенный расчет остается UNKNOWN"
+      },
+      {
+        "event": "r22-first-prefix",
+        "unit": "r22-first-prefix",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/first_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале prefix получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r22-first-full",
+        "unit": "r22-first-full",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/first_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале full получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r22-second-prefix",
+        "unit": "r22-second-prefix",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/second_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале prefix получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r22-second-full",
+        "unit": "r22-second-full",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/second_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале full получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r22-third-prefix",
+        "unit": "r22-third-prefix",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/third_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале prefix получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r22-third-full",
+        "unit": "r22-third-full",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/third_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале full получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r22-fourth-prefix",
+        "unit": "r22-fourth-prefix",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/fourth_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале prefix получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r22-fourth-full",
+        "unit": "r22-fourth-full",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r22/results/terra_b/fourth_attempt/attempt.json",
+          "research/hq_reviews/r22/PROTOCOL.md"
+        ],
+        "why": "В журнале full получен код 0. Префикс ограничен 31.01.2020, полный срез заканчивается 03.02.2020. Общий вход задан архивными подачами"
+      },
+      {
+        "event": "r23-fixed-grid",
+        "unit": "r23-fixed-grid",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r23/results/terra_b/first_attempt/attempt.json"
+        ],
+        "why": "Первичный локальный расчет в журнале сетки исполнений"
+      },
+      {
+        "event": "r23-fixed-grid-repeat",
+        "unit": "r23-fixed-grid",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r23/results/terra_b/first_attempt/attempt.json",
+          "research/hq_reviews/r23/results/terra_b/second_attempt/attempt.json"
+        ],
+        "why": "Совпали число примеров и таблицы исполнений и затрат после исправления проверки"
+      },
+      {
+        "event": "r24-fixed-grid",
+        "unit": "r24-fixed-grid",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r24/results/terra_b/first_attempt/attempt.json"
+        ],
+        "why": "Первичный расчет сетки. Ревью зафиксировало перестановку пар в независимой таблице"
+      },
+      {
+        "event": "r24-fixed-grid-repeat",
+        "unit": "r24-fixed-grid",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r24/results/terra_b/first_attempt/attempt.json",
+          "research/hq_reviews/r24/results/terra_b/second_attempt/attempt.json"
+        ],
+        "why": "Те же проверки и расходы после исправления порядка пар и изоляции счетов"
+      },
+      {
+        "event": "r25-short-nominal",
+        "unit": "r25-short-control",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r25/PLAN.md",
+          "research/hq_reviews/r25/review/ADMISSION.md",
+          "research/hq_reviews/r31/README.md"
+        ],
+        "why": "Короткий допуск на два сигнала с 31.12.2019 по 03.02.2020. Второе решение использует собственные остатки после первого. Три книги и шесть решений ограничены горизонтом допуска"
+      },
+      {
+        "event": "r25-short-zero",
+        "unit": "r25-short-zero",
+        "scope": "OUT",
+        "status": "UNKNOWN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r25/review/ADMISSION.md",
+          "research/hq_reviews/r31/README.md",
+          "research/hq_reviews/r30/README.md"
+        ],
+        "why": "Короткий допуск предусматривал нулевую замену. В R30 zero проведен по закрепленным пакетам. Для отдельного старта с собственными решениями zero нужен первичный журнал"
+      },
+      {
+        "event": "r27-snapshot",
+        "unit": "r25-short-control",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r27/README.md",
+          "research/hq_reviews/r25/PLAN.md"
+        ],
+        "why": "Снимок на 31.01.2020 восстановил учет до 03.02.2020. В обоих вариантах расчетов по продажам совпали 69 оценок с тремя начальными"
+      },
+      {
+        "event": "r28-short-check",
+        "unit": "r25-short-control",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r28/README.md",
+          "research/hq_reviews/r25/PLAN.md"
+        ],
+        "why": "Два режима срока выручки дали те же шесть пакетов. Единица здесь одна сверка"
+      },
+      {
+        "event": "r30-short-check",
+        "unit": "r25-short-control",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r30/README.md",
+          "research/hq_reviews/r25/PLAN.md"
+        ],
+        "why": "Номинал и нулевая поправка проведены на заданных пакетах R25"
+      },
+      {
+        "event": "r31-short-check",
+        "unit": "r25-short-control",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r31/README.md",
+          "research/hq_reviews/r25/PLAN.md"
+        ],
+        "why": "Модули восстановили свой счет по двум решениям R25 и использовали его на втором сигнале"
+      },
+      {
+        "event": "r32-short-check",
+        "unit": "r25-short-control",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r32/README.md",
+          "research/hq_reviews/r25/PLAN.md"
+        ],
+        "why": "Хеши учета на закрепленных пакетах совпали. Прямая передача в тесте остановилась во всех шести случаях"
+      },
+      {
+        "event": "r33-short-check",
+        "unit": "r25-short-control",
+        "scope": "OUT",
+        "status": "REPEAT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r33/README.md",
+          "research/hq_reviews/r25/PLAN.md"
+        ],
+        "why": "Исправлена передача свидетельств из памяти. Тот же учет подтвержден на сохраненных пакетах"
+      },
+      {
+        "event": "r34-r51-hold",
+        "unit": "r34-r51-hold",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r34/README.md",
+          "research/hq_reviews/r51/README.md"
+        ],
+        "why": "Остатки с общего закрытия 03.02 оценены до 28.02.2020. Всего 40 переходов на книгу от исходного старта. Третья подача еще не входит в этот участок"
+      },
+      {
+        "event": "r35-prior-view",
+        "unit": "r35-prior-view",
+        "scope": "OUT",
+        "status": "ERROR",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r35/README.md"
+        ],
+        "why": "Условные цены открылись до фиксации лимитов. Осталась арифметическая сверка. Статус третьей цели в этом контроле UNKNOWN"
+      },
+      {
+        "event": "r36-decision-plan",
+        "unit": "r36-decision-plan",
+        "scope": "OUT",
+        "status": "PLAN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r36/inputs/attempt.json",
+          "research/hq_reviews/r36/README.md",
+          "research/hq_reviews/r39/ADMISSION.md"
+        ],
+        "why": "Статус STOP в поле submission относится к подготовке, доступный поиск равен нулю. Поздний допуск к одному сигналу рассматривается как отдельный эпизод"
+      },
+      {
+        "event": "r39-decision-h",
+        "unit": "r39-decision-h",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r39/PROTOCOL.md",
+          "research/hq_reviews/r40/README.md",
+          "research/hq_reviews/r40/PLAN.md"
+        ],
+        "why": "По принятому пакету исчерпан допуск к решению одного сигнала 28.02.2020. Февральские цели стали входом следующей отдельной проверки"
+      },
+      {
+        "event": "r39-decision-b",
+        "unit": "r39-decision-b",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r39/PROTOCOL.md",
+          "research/hq_reviews/r40/README.md",
+          "research/hq_reviews/r40/PLAN.md"
+        ],
+        "why": "По принятому пакету исчерпан допуск к решению одного сигнала 28.02.2020. Февральские цели стали входом следующей отдельной проверки"
+      },
+      {
+        "event": "r39-decision-m",
+        "unit": "r39-decision-m",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r39/PROTOCOL.md",
+          "research/hq_reviews/r40/README.md",
+          "research/hq_reviews/r40/PLAN.md"
+        ],
+        "why": "По принятому пакету исчерпан допуск к решению одного сигнала 28.02.2020. Февральские цели стали входом следующей отдельной проверки"
+      },
+      {
+        "event": "r46-fe-strict",
+        "unit": "r46-fe-strict",
+        "scope": "OUT",
+        "status": "ERROR",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r46/README.md",
+          "research/hq_reviews/r35/README.md",
+          "research/hq_reviews/r59/README.md"
+        ],
+        "why": "Строгий учет остановлен перед 02.03.2020 по подтверждению расчета и полноте событий. Его требуется отличать от отказа доказательства решения на пятом сигнале годового счета"
+      },
+      {
+        "event": "r56-r57-fixed-fee",
+        "unit": "r56-r57-fixed-fee",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r56/README.md",
+          "research/hq_reviews/r57/README.md"
+        ],
+        "why": "На прежних количествах и ценах отдельно оценены 3 и 10 б.п. и расход на выход. При новом резервировании и новом выборе количества тариф стал бы параметром политики"
+      },
+      {
+        "event": "r58-r59-fixed-march",
+        "unit": "r58-r59-fixed-march",
+        "scope": "OUT",
+        "status": "FIXED",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r58/PROTOCOL.md",
+          "research/hq_reviews/r58/ADMISSION.md",
+          "research/hq_reviews/r59/README.md",
+          "research/hq_reviews/r45/README.md"
+        ],
+        "why": "Условное продолжение с остатка на 28.02 и третьим заверенным пакетом. Сверено 66 мартовских закрытий трех книг до 31.03.2020. Дата выплаты в PLAN_CLOSE является условием этого пути. На 31.03 подготовлен вход, годовые команды потребовали отдельного начала"
+      },
+      {
+        "event": "r61-artificial-commands",
+        "unit": "r61-artificial-commands",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r61/README.md"
+        ],
+        "why": "Три искусственные задачи, 49 сочетаний задачи и выпуска. Сверялись подача, доказательство и резерв"
+      },
+      {
+        "event": "r26-r29-preparation",
+        "unit": "r26-r29-preparation",
+        "scope": "OUT",
+        "status": "PLAN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r26/README.md",
+          "research/hq_reviews/r29/README.md"
+        ],
+        "why": "Подготовка годовых входов и передачи состояния до получения цели"
+      },
+      {
+        "event": "r37-r38-diagnostics",
+        "unit": "r37-r38-diagnostics",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r37/README.md",
+          "research/hq_reviews/r38/README.md"
+        ],
+        "why": "Условные цены выхода, права и касса у сохраненных портфелей"
+      },
+      {
+        "event": "r41-r45-execution",
+        "unit": "r41-r45-execution",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r41/README.md",
+          "research/hq_reviews/r42/README.md",
+          "research/hq_reviews/r43/README.md",
+          "research/hq_reviews/r44/README.md"
+        ],
+        "why": "Локальные сопоставления продаж, глубины и оценок на готовых составах"
+      },
+      {
+        "event": "r47-r50-cash",
+        "unit": "r47-r50-cash",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r47/README.md",
+          "research/hq_reviews/r48/README.md",
+          "research/hq_reviews/r49/README.md",
+          "research/hq_reviews/r50/README.md"
+        ],
+        "why": "Внутридневное финансирование и сценарии исполнения заданного спроса"
+      },
+      {
+        "event": "r52-r54-marks",
+        "unit": "r52-r54-marks",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r52/README.md",
+          "research/hq_reviews/r53/README.md",
+          "research/hq_reviews/r54/README.md"
+        ],
+        "why": "Вклад прежнего пакета и границы оценки уже сформированного портфеля"
+      },
+      {
+        "event": "r55-price-versions",
+        "unit": "r55-price-versions",
+        "scope": "OUT",
+        "status": "TEST",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r55/README.md"
+        ],
+        "why": "Искусственная смена версий цены в копиях счета"
+      },
+      {
+        "event": "r60-annual-preparation",
+        "unit": "r60-annual-preparation",
+        "scope": "OUT",
+        "status": "PLAN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r60/README.md"
+        ],
+        "why": "Контроль доступности входов и подготовка годовых модулей до запуска"
+      },
+      {
+        "event": "r62-nominal-h",
+        "unit": "r62-nominal-h",
+        "scope": "IN",
+        "status": "ERROR",
+        "spec": {
+          "method": "kelly",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r62/ANNUAL_START.json",
+          "research/hq_reviews/r62/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r62/annual_record/record/attempt.json",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r62/ANNUAL_RESULT.md",
+          "research/hq_reviews/r66/README.md"
+        ],
+        "why": "Допуск, START и журнал фиксируют полный запуск с пустых позиций на 31.12.2019. Общая граница 2020-04-30, 83 из 252 переходов. На команде 13 у H не получилось доказательство при покупке и снижении позиции до потолка"
+      },
+      {
+        "event": "r62-nominal-b",
+        "unit": "r62-nominal-b",
+        "scope": "IN",
+        "status": "RUN",
+        "spec": {
+          "method": "kelly",
+          "forecast": "boosting",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r62/ANNUAL_START.json",
+          "research/hq_reviews/r62/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r62/annual_record/record/attempt.json",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r62/ANNUAL_RESULT.md",
+          "research/hq_reviews/r66/README.md"
+        ],
+        "why": "Допуск, START и журнал фиксируют полный запуск с пустых позиций на 31.12.2019. Общая граница 2020-04-30, 83 из 252 переходов. Четыре подтвержденных пакета до отказа общего прогона"
+      },
+      {
+        "event": "r62-nominal-m",
+        "unit": "r62-nominal-m",
+        "scope": "IN",
+        "status": "RUN",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r62/ANNUAL_START.json",
+          "research/hq_reviews/r62/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r62/annual_record/record/attempt.json",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r62/ANNUAL_RESULT.md",
+          "research/hq_reviews/r66/README.md"
+        ],
+        "why": "Допуск, START и журнал фиксируют полный запуск с пустых позиций на 31.12.2019. Общая граница 2020-04-30, 83 из 252 переходов. Четыре подтвержденных пакета до отказа общего прогона"
+      },
+      {
+        "event": "r64-nominal-h",
+        "unit": "r62-nominal-h",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r64/year2/ANNUAL_START.json",
+          "research/hq_reviews/r64/year2/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r64/year2/record/record/attempt.json",
+          "research/hq_reviews/r64/ANNUAL_V2.md",
+          "research/hq_reviews/r64/year2/ANNUAL_RESULT.md",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r66/README.md",
+          "research/hq_reviews/r62/annual_record/record/attempt.json"
+        ],
+        "why": "Отдельный START с нуля и прежнее правило. Заменено доказательство при смешанном обороте. Общая граница 2020-04-30, 83 из 252 переходов. Пятое решение H подтверждено и осталось вне общего пятого пакета"
+      },
+      {
+        "event": "r64-nominal-b",
+        "unit": "r62-nominal-b",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "forecast": "boosting",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r64/year2/ANNUAL_START.json",
+          "research/hq_reviews/r64/year2/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r64/year2/record/record/attempt.json",
+          "research/hq_reviews/r64/ANNUAL_V2.md",
+          "research/hq_reviews/r64/year2/ANNUAL_RESULT.md",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r66/README.md",
+          "research/hq_reviews/r62/annual_record/record/attempt.json"
+        ],
+        "why": "Отдельный START с нуля и прежнее правило. Заменено доказательство при смешанном обороте. Общая граница 2020-04-30, 83 из 252 переходов. На команде 14 у B частичная продажа потребовала более общего доказательства"
+      },
+      {
+        "event": "r64-nominal-m",
+        "unit": "r62-nominal-m",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r64/year2/ANNUAL_START.json",
+          "research/hq_reviews/r64/year2/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r64/year2/record/record/attempt.json",
+          "research/hq_reviews/r64/ANNUAL_V2.md",
+          "research/hq_reviews/r64/year2/ANNUAL_RESULT.md",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r66/README.md",
+          "research/hq_reviews/r62/annual_record/record/attempt.json"
+        ],
+        "why": "Отдельный START с нуля и прежнее правило. Заменено доказательство при смешанном обороте. Общая граница 2020-04-30, 83 из 252 переходов. Четыре подтвержденных пакета до отказа общего прогона"
+      },
+      {
+        "event": "r67-nominal-h",
+        "unit": "r62-nominal-h",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r67/year3/ANNUAL_START.json",
+          "research/hq_reviews/r67/year3/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r67/year3/record/record/attempt.json",
+          "research/hq_reviews/r67/ANNUAL_V3.md",
+          "research/hq_reviews/r67/year3/ANNUAL_RESULT.md",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r66/README.md",
+          "research/hq_reviews/r62/annual_record/record/attempt.json",
+          "research/hq_reviews/r64/year2/ANNUAL_RESULT.md",
+          "research/hq_reviews/r67/year3/ANNUAL_REVIEW.md"
+        ],
+        "why": "Отдельный START с нуля и прежнее правило. Универсальное доказательство прошло контроль префикса. До 2020-12-30 приняты 12 решений и 252 перехода на своем счете"
+      },
+      {
+        "event": "r67-nominal-b",
+        "unit": "r62-nominal-b",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "forecast": "boosting",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r67/year3/ANNUAL_START.json",
+          "research/hq_reviews/r67/year3/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r67/year3/record/record/attempt.json",
+          "research/hq_reviews/r67/ANNUAL_V3.md",
+          "research/hq_reviews/r67/year3/ANNUAL_RESULT.md",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r66/README.md",
+          "research/hq_reviews/r62/annual_record/record/attempt.json",
+          "research/hq_reviews/r64/year2/ANNUAL_RESULT.md",
+          "research/hq_reviews/r67/year3/ANNUAL_REVIEW.md"
+        ],
+        "why": "Отдельный START с нуля и прежнее правило. Универсальное доказательство прошло контроль префикса. До 2020-12-30 приняты 12 решений и 252 перехода на своем счете"
+      },
+      {
+        "event": "r67-nominal-m",
+        "unit": "r62-nominal-m",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r67/year3/ANNUAL_START.json",
+          "research/hq_reviews/r67/year3/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r67/year3/record/record/attempt.json",
+          "research/hq_reviews/r67/ANNUAL_V3.md",
+          "research/hq_reviews/r67/year3/ANNUAL_RESULT.md",
+          "research/hq_reviews/r62/ANNUAL_PROTOCOL.md",
+          "research/hq_reviews/r66/README.md",
+          "research/hq_reviews/r62/annual_record/record/attempt.json",
+          "research/hq_reviews/r64/year2/ANNUAL_RESULT.md",
+          "research/hq_reviews/r67/year3/ANNUAL_REVIEW.md"
+        ],
+        "why": "Отдельный START с нуля и прежнее правило. Универсальное доказательство прошло контроль префикса. До 2020-12-30 приняты 12 решений и 252 перехода на своем счете"
+      },
+      {
+        "event": "r67-zero-h",
+        "unit": "r62-nominal-h",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r67/year3/ANNUAL_START.json",
+          "research/hq_reviews/r67/year3/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r67/year3/record/record/attempt.json",
+          "research/hq_reviews/r67/ANNUAL_V3.md",
+          "research/hq_reviews/r67/year3/ANNUAL_RESULT.md"
+        ],
+        "why": "Повтор из пустого счета к 2020-12-30. Общая сверка обеих лент дала 12 совпавших таблиц, совпадение пакетов, прав, расчетов и дневных состояний"
+      },
+      {
+        "event": "r67-zero-b",
+        "unit": "r62-nominal-b",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "kelly",
+          "forecast": "boosting",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r67/year3/ANNUAL_START.json",
+          "research/hq_reviews/r67/year3/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r67/year3/record/record/attempt.json",
+          "research/hq_reviews/r67/ANNUAL_V3.md",
+          "research/hq_reviews/r67/year3/ANNUAL_RESULT.md"
+        ],
+        "why": "Повтор из пустого счета к 2020-12-30. Общая сверка обеих лент дала 12 совпавших таблиц, совпадение пакетов, прав, расчетов и дневных состояний"
+      },
+      {
+        "event": "r67-zero-m",
+        "unit": "r62-nominal-m",
+        "scope": "IN",
+        "status": "REPEAT",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "shares": "whole",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/hq_reviews/r67/year3/ANNUAL_START.json",
+          "research/hq_reviews/r67/year3/annual_runtime/ANNUAL_ADMISSION.json",
+          "research/hq_reviews/r67/year3/record/record/attempt.json",
+          "research/hq_reviews/r67/ANNUAL_V3.md",
+          "research/hq_reviews/r67/year3/ANNUAL_RESULT.md"
+        ],
+        "why": "Повтор из пустого счета к 2020-12-30. Общая сверка обеих лент дала 12 совпавших таблиц, совпадение пакетов, прав, расчетов и дневных состояний"
+      },
+      {
+        "event": "r62-r64-zero-unstarted",
+        "unit": "r62-r64-zero-unstarted",
+        "scope": "OUT",
+        "status": "PLAN",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r62/annual_record/record/attempt.json",
+          "research/hq_reviews/r64/year2/ANNUAL_RESULT.md",
+          "research/hq_reviews/r64/year2/record/record/attempt.json"
+        ],
+        "why": "На обоих остановленных допусках расчет zero следовал за полным nominal. Поля last_common содержат только nominal"
+      },
+      {
+        "event": "r63-r65-r66-after-stop",
+        "unit": "r63-r65-r66-after-stop",
+        "scope": "OUT",
+        "status": "LOCAL",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r63/README.md",
+          "research/hq_reviews/r65/README.md",
+          "research/hq_reviews/r66/README.md"
+        ],
+        "why": "Сверка записанных сертификатов и разложение оценок по достигнутому общему отрезку после остановок. Результат ограничен 83 общими переходами"
+      }
+    ],
+    "gaps": [
+      "По S09-M2 нужен принятый контроль четырех таблиц и привязка настроек M к спецификации S01. Первый пакет совпал, расхождение месяца изменило следующее состояние",
+      "Для отдельной оптимизации zero короткого R25 нужен первичный журнал. У R30 сохранена проверка тех же пакетов, а для R67 подтвержден отдельный повтор полного года",
+      "Строгому переходу через 02.03.2020 нужны подтверждение момента зачисления FE и полный учет событий. Для PLAN_CLOSE_3 нужны свидетельства по условным цене, праву и дате платежа",
+      "Для совместимости с новым контролем S01 нужны доказанные настройки прогноза, γ, риска, правил исполнения и расчета новой политики с тарифом 10 б.п.",
+      "Для точного остатка нужна полная опись самостоятельных запусков проекта с журналами START и основаниями для объединения единиц между сериями"
+    ],
+    "finding": {
+      "m2_identity_starts": 1,
+      "prefix_rounds": 40,
+      "prefix_replays_or_continuations": 10,
+      "annual_starts": 3,
+      "annual_stops": 2,
+      "annual_completed_studies": 1,
+      "completed_strategies": 3,
+      "annual_confirmed_path_replays": 3
+    },
+    "budget": {
+      "events": 53,
+      "status": {
+        "ERROR": 4,
+        "FIXED": 11,
+        "LOCAL": 9,
+        "PLAN": 5,
+        "REPEAT": 17,
+        "RUN": 2,
+        "TEST": 4,
+        "UNKNOWN": 1
+      },
+      "certain_units": 3,
+      "possible_units": 1,
+      "policies": {
+        "lower": 3,
+        "listed_upper": 4,
+        "global_upper": null,
+        "witness": [
+          "sol_2/r62-nominal-b",
+          "sol_2/r62-nominal-h",
+          "sol_2/r62-nominal-m"
+        ],
+        "at_most_free": 21,
+        "status": "UNKNOWN"
+      },
+      "rules": {
+        "lower": 1,
+        "listed_upper": 1,
+        "global_upper": null,
+        "witness": [
+          "sol_2/r62-nominal-b"
+        ],
+        "at_most_free": 5,
+        "status": "UNKNOWN"
+      }
+    }
+  }
+}

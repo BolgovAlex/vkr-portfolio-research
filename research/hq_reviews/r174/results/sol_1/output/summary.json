@@ -1,0 +1,1111 @@
+{
+  "result": {
+    "events": [
+      {
+        "event": "m01_cash_targets",
+        "unit": "m01_cash_targets",
+        "status": "LOCAL",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m01_s01_control_bridge/protocol.json",
+          "research/completion/m01_s01_control_bridge/summary.json"
+        ],
+        "why": "target_snapshots подтверждает 200 отдельных расчетов из денег, на каждом сигнале состояние задается заново"
+      },
+      {
+        "event": "m01_held_targets",
+        "unit": "m01_held_targets",
+        "status": "LOCAL",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m01_s01_control_bridge/transition_protocol.json",
+          "research/completion/m01_s01_control_bridge/README.md"
+        ],
+        "why": "initial_states и отчет подтверждают 16 целей от прежних количеств без передачи исполнения в следующее решение"
+      },
+      {
+        "event": "m03_2017_equal",
+        "unit": "m03_2017_equal",
+        "status": "ERROR",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "universe": "broad",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/README.md",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "Раздел о входе в длинный календарь подтверждает начатый счет равных весов и первую остановку на выплате"
+      },
+      {
+        "event": "m03_2017_equal_early_repair",
+        "unit": "m03_2017_equal",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "universe": "broad",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/README.md",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "После сверки выплат тот же вход равных весов прошел 31 отметку и снова остановился на сроке выплаты"
+      },
+      {
+        "event": "m03_2017_cash",
+        "unit": "m03_2017_cash",
+        "status": "RUN",
+        "scope": "OUT",
+        "spec": {
+          "method": "cash"
+        },
+        "refs": [
+          "research/completion/m03_long_common/protocol.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "Таблица «Итог» подтверждает отдельный счет на общем длинном окне и исполнение M03."
+      },
+      {
+        "event": "m03_2017_equal_repaired",
+        "unit": "m03_2017_equal",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "universe": "broad",
+          "fee_bp": 3,
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_long_common/protocol.json",
+          "research/completion/m03_long_common/README.md",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "Таблица «Итог» подтверждает отдельный счет на общем длинном окне и исполнение M03."
+      },
+      {
+        "event": "m03_2017_markowitz",
+        "unit": "m03_2017_markowitz",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_long_common/protocol.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "Таблица «Итог» подтверждает отдельный счет на общем длинном окне и исполнение M03."
+      },
+      {
+        "event": "m03_2017_kelly",
+        "unit": "m03_2017_kelly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_long_common/protocol.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "Таблица «Итог» подтверждает отдельный счет на общем длинном окне и исполнение M03."
+      },
+      {
+        "event": "m03_2017_markowitz_quarterly",
+        "unit": "m03_2017_markowitz_quarterly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3,
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_long_common/protocol.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "Таблица «Итог» подтверждает отдельный счет на общем длинном окне и исполнение M03. Квартальное расписание включает риск-триггер между кварталами"
+      },
+      {
+        "event": "m03_long_record_1",
+        "unit": "m03_long_editions",
+        "status": "ERROR",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_long_common/README.md",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "Общая таблица выпусков, 1 завершенных интервалов. Первый общий выпуск остановился на сроке выплаты. Разбивки запусков по методам для этой редакции нет"
+      },
+      {
+        "event": "m03_long_record_2",
+        "unit": "m03_long_editions",
+        "status": "REPEAT",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_long_common/README.md",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "Общая таблица выпусков, 4 завершенных интервалов. Вторая редакция дошла до нового события по удерживаемому выпуску и праву. Разбивки запусков по методам для этой редакции нет"
+      },
+      {
+        "event": "m03_long_record_3",
+        "unit": "m03_long_editions",
+        "status": "REPEAT",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_long_common/README.md",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "Общая таблица выпусков, 7 завершенных интервалов. Третья редакция остановилась на недостающей оценке остатка. Разбивки запусков по методам для этой редакции нет"
+      },
+      {
+        "event": "m03_long_record_4",
+        "unit": "m03_long_editions",
+        "status": "REPEAT",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_long_common/README.md",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "Общая таблица выпусков, 24 завершенных интервалов. Последняя редакция закрывает расчет после восстановления отметки и связи выпуска. Разбивки запусков по методам для этой редакции нет"
+      },
+      {
+        "event": "m03_2020_cash_pvh1",
+        "unit": "m03_2020_cash",
+        "status": "RUN",
+        "scope": "OUT",
+        "spec": {
+          "method": "cash"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods подтверждает начатый счет на общем префиксе"
+      },
+      {
+        "event": "m03_2020_equal_pvh1",
+        "unit": "m03_2020_equal",
+        "status": "ERROR",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "universe": "broad",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods.stop сохраняет остановку на неподтвержденных денежных условиях"
+      },
+      {
+        "event": "m03_2020_markowitz_pvh1",
+        "unit": "m03_2020_markowitz",
+        "status": "ERROR",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods.stop сохраняет остановку на неподтвержденных денежных условиях"
+      },
+      {
+        "event": "m03_2020_kelly_pvh1",
+        "unit": "m03_2020_kelly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods подтверждает начатый счет на общем префиксе"
+      },
+      {
+        "event": "m03_2020_markowitz_quarterly_pvh1",
+        "unit": "m03_2020_markowitz_quarterly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods подтверждает начатый счет на общем префиксе. Квартальный график дополнен отдельным риск-триггером"
+      },
+      {
+        "event": "m03_2020_cash_pvh2",
+        "unit": "m03_2020_cash",
+        "status": "REPEAT",
+        "scope": "OUT",
+        "spec": {
+          "method": "cash"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods подтверждает начатый счет на общем префиксе. Альтернативная датировка события сохраняет правила"
+      },
+      {
+        "event": "m03_2020_equal_pvh2",
+        "unit": "m03_2020_equal",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "universe": "broad",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods.stop сохраняет остановку на неподтвержденных денежных условиях. Альтернативная датировка события сохраняет правила"
+      },
+      {
+        "event": "m03_2020_markowitz_pvh2",
+        "unit": "m03_2020_markowitz",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods.stop сохраняет остановку на неподтвержденных денежных условиях. Альтернативная датировка события сохраняет правила"
+      },
+      {
+        "event": "m03_2020_kelly_pvh2",
+        "unit": "m03_2020_kelly",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods подтверждает начатый счет на общем префиксе. Альтернативная датировка события сохраняет правила"
+      },
+      {
+        "event": "m03_2020_markowitz_quarterly_pvh2",
+        "unit": "m03_2020_markowitz_quarterly",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3
+        },
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods подтверждает начатый счет на общем префиксе. Квартальный график дополнен отдельным риск-триггером. Альтернативная датировка события сохраняет правила"
+      },
+      {
+        "event": "m03_2020_first_stop",
+        "unit": "m03_2020_first_stop",
+        "status": "ERROR",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_wide_development/protocol.json",
+          "research/completion/m03_wide_development/summary.json"
+        ],
+        "why": "action_budget сохраняет остановку первого технического выпуска на неустановленной выплате. Отдельного паспорта сочетаний, успевших начаться именно в этой партии, в описи нет"
+      },
+      {
+        "event": "m03_2020_intermediate",
+        "unit": "m03_2020_intermediate",
+        "status": "ERROR",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_wide_development/README.md",
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json"
+        ],
+        "why": "Промежуточный общий префикс двух трактовок достиг 223 отметки и уперся в учет нового права. Сводка по отдельным старым остановкам этой редакции отсутствует, отдельные комбинации не выделены"
+      },
+      {
+        "event": "m03_2020_cash_pvh1_repair",
+        "unit": "m03_2020_cash",
+        "status": "REPEAT",
+        "scope": "OUT",
+        "spec": {
+          "method": "cash"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_equal_pvh1_repair",
+        "unit": "m03_2020_equal",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "universe": "broad",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_markowitz_pvh1_repair",
+        "unit": "m03_2020_markowitz",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_kelly_pvh1_repair",
+        "unit": "m03_2020_kelly",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_markowitz_quarterly_pvh1_repair",
+        "unit": "m03_2020_markowitz_quarterly",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_cash_pvh2_repair",
+        "unit": "m03_2020_cash",
+        "status": "REPEAT",
+        "scope": "OUT",
+        "spec": {
+          "method": "cash"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_equal_pvh2_repair",
+        "unit": "m03_2020_equal",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "equal",
+          "universe": "broad",
+          "fee_bp": 3,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_markowitz_pvh2_repair",
+        "unit": "m03_2020_markowitz",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_kelly_pvh2_repair",
+        "unit": "m03_2020_kelly",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 3,
+          "forecast": "historical",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_2020_markowitz_quarterly_pvh2_repair",
+        "unit": "m03_2020_markowitz_quarterly",
+        "status": "REPEAT",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 3
+        },
+        "refs": [
+          "research/completion/m03_wide_development/summary.json",
+          "research/completion/m03_wide_development/year_end_summary.json",
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "pvh_cases.methods и отчет подтверждают повтор до 254 общих отметок после дополнения прав с сохранением префикса в 223 отметки"
+      },
+      {
+        "event": "m03_fee_10_markowitz",
+        "unit": "m03_fee_10_markowitz",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 10,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_sensitivity/protocol.json",
+          "research/completion/m03_fee_sensitivity/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_10_kelly",
+        "unit": "m03_fee_10_kelly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 10,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_sensitivity/protocol.json",
+          "research/completion/m03_fee_sensitivity/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_0_markowitz",
+        "unit": "m03_fee_0_markowitz",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 0,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_0_kelly",
+        "unit": "m03_fee_0_kelly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 0,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_5_markowitz",
+        "unit": "m03_fee_5_markowitz",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 5,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_5_kelly",
+        "unit": "m03_fee_5_kelly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 5,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_25_markowitz",
+        "unit": "m03_fee_25_markowitz",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 25,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_25_kelly",
+        "unit": "m03_fee_25_kelly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 25,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_50_markowitz",
+        "unit": "m03_fee_50_markowitz",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "markowitz",
+          "universe": "broad",
+          "fee_bp": 50,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "m03_fee_50_kelly",
+        "unit": "m03_fee_50_kelly",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "universe": "broad",
+          "fee_bp": 50,
+          "forecast": "historical",
+          "rule": "monthly",
+          "shares": "whole"
+        },
+        "refs": [
+          "research/completion/m03_fee_grid/protocol.json",
+          "research/completion/m03_fee_grid/summary.json",
+          "research/completion/m03_long_common/protocol.json"
+        ],
+        "why": "optimizer_fee_bps_per_side и execution_fee_bps_per_side равны, rerun подтверждает собственный счет. Это отдельная чувствительность на прежней постановке M03, принадлежность к основному протоколу S01 не подтверждена"
+      },
+      {
+        "event": "r73_fixed_orders",
+        "unit": "r73_fixed_orders",
+        "status": "FIXED",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/hq_reviews/r73/FEES_SCOPE.md"
+        ],
+        "why": "В разделе о смене комиссии приведена одна проверка доступных денег при сохраненных заявках. Этот документ цитирует итог отдельного расчета, полного журнала в описи нет"
+      },
+      {
+        "event": "s01_m_1_r1",
+        "unit": "s01_m_1",
+        "status": "RUN",
+        "scope": "IN",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly",
+          "gamma": 1
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/protocol.json",
+          "research/completion/m03_s01_monthly_replay/gamma_1_summary.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "methods.fills подтверждает собственную траекторию до границы окна"
+      },
+      {
+        "event": "s01_m_3_r1",
+        "unit": "s01_m_3",
+        "status": "ERROR",
+        "scope": "IN",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly",
+          "gamma": 3
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/protocol.json",
+          "research/completion/m03_s01_monthly_replay/gamma_3_summary.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "methods.stop подтверждает старт и остановку из-за пропуска оценки удерживаемой позиции"
+      },
+      {
+        "event": "s01_kelly_r1",
+        "unit": "s01_kelly",
+        "status": "RUN",
+        "scope": "IN",
+        "spec": {
+          "method": "kelly",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/protocol.json",
+          "research/completion/m03_s01_monthly_replay/gamma_3_summary.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "methods.fills подтверждает собственную траекторию до границы окна"
+      },
+      {
+        "event": "s01_m_10_r1",
+        "unit": "s01_m_10",
+        "status": "ERROR",
+        "scope": "IN",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly",
+          "gamma": 10
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/protocol.json",
+          "research/completion/m03_s01_monthly_replay/gamma_10_summary.json",
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "methods.stop подтверждает старт и остановку из-за пропуска оценки удерживаемой позиции"
+      },
+      {
+        "event": "s01_m_1_r2",
+        "unit": "s01_m_1",
+        "status": "REPEAT",
+        "scope": "IN",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly",
+          "gamma": 1
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/gamma_1_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/gamma_1_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/protocol.json",
+          "research/completion/m03_s01_monthly_replay_r2/comparison.json"
+        ],
+        "why": "original_prefix_verified подтверждает сохранение решений и сделок, новый слой идет только в оценку, в сравнении 24 завершенных общих интервалов"
+      },
+      {
+        "event": "s01_m_3_r2",
+        "unit": "s01_m_3",
+        "status": "REPEAT",
+        "scope": "IN",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly",
+          "gamma": 3
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/gamma_3_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/gamma_3_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/protocol.json",
+          "research/completion/m03_s01_monthly_replay_r2/comparison.json"
+        ],
+        "why": "original_prefix_verified подтверждает сохранение решений и сделок, новый слой идет только в оценку, в сравнении 24 завершенных общих интервалов"
+      },
+      {
+        "event": "s01_kelly_r2",
+        "unit": "s01_kelly",
+        "status": "REPEAT",
+        "scope": "IN",
+        "spec": {
+          "method": "kelly",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/gamma_3_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/gamma_3_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/protocol.json",
+          "research/completion/m03_s01_monthly_replay_r2/comparison.json"
+        ],
+        "why": "original_prefix_verified подтверждает сохранение решений и сделок, новый слой идет только в оценку, в сравнении 24 завершенных общих интервалов"
+      },
+      {
+        "event": "s01_m_10_r2",
+        "unit": "s01_m_10",
+        "status": "REPEAT",
+        "scope": "IN",
+        "spec": {
+          "method": "markowitz",
+          "forecast": "historical",
+          "lookback_months": 24,
+          "universe": "broad",
+          "shares": "whole",
+          "fee_bp": 10,
+          "rule": "monthly",
+          "gamma": 10
+        },
+        "refs": [
+          "research/completion/m03_s01_monthly_replay/gamma_10_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/gamma_10_summary.json",
+          "research/completion/m03_s01_monthly_replay_r2/protocol.json",
+          "research/completion/m03_s01_monthly_replay_r2/comparison.json"
+        ],
+        "why": "original_prefix_verified подтверждает сохранение решений и сделок, новый слой идет только в оценку, в сравнении 24 завершенных общих интервалов"
+      },
+      {
+        "event": "m04_forecast_metrics",
+        "unit": "m04_forecast_metrics",
+        "status": "LOCAL",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m04_forecast_pair/protocol.json",
+          "research/completion/m04_forecast_pair/summary.json"
+        ],
+        "why": "months подтверждает прогнозный отчет на 12 сигналах, счет в этой сводке отсутствует"
+      },
+      {
+        "event": "m04_history_metrics",
+        "unit": "m04_history_metrics",
+        "status": "LOCAL",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m04_historical_forecast_pair/protocol.json",
+          "research/completion/m04_historical_forecast_pair/summary.json"
+        ],
+        "why": "evaluation_months и no_portfolio_execution подтверждают оценку исторического прогноза против ml_joint без портфельного запуска"
+      },
+      {
+        "event": "m04_relative_fixed_blend",
+        "unit": "m04_relative_fixed_blend",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m04_kelly_pair/protocol.json",
+          "research/completion/m04_kelly_pair/summary.json",
+          "research/completion/m04_kelly_pair/README.md"
+        ],
+        "why": "outcomes подтверждает исполнение и собственный счет на 254 общих отметках. Ветка relative_fixed_blend меняет только центрированный прогноз. Это чувствительность S09, допуска основного ML по S05 нет"
+      },
+      {
+        "event": "m04_relative_ml_joint",
+        "unit": "m04_relative_ml_joint",
+        "status": "RUN",
+        "scope": "MAYBE",
+        "spec": {
+          "method": "kelly",
+          "rule": "monthly"
+        },
+        "refs": [
+          "research/completion/m04_kelly_pair/protocol.json",
+          "research/completion/m04_kelly_pair/summary.json",
+          "research/completion/m04_kelly_pair/README.md"
+        ],
+        "why": "outcomes подтверждает исполнение и собственный счет на 254 общих отметках. Ветка relative_ml_joint меняет только центрированный прогноз. Это чувствительность S09, допуска основного ML по S05 нет"
+      },
+      {
+        "event": "m03_price_causality",
+        "unit": "m03_price_causality",
+        "status": "TEST",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_long_common/README.md"
+        ],
+        "why": "Проверка причинности меняет будущее закрытие и условное исполнение при уже заданной заявке"
+      },
+      {
+        "event": "m03_wide_price_causality",
+        "unit": "m03_wide_price_causality",
+        "status": "TEST",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m03_wide_development/README.md"
+        ],
+        "why": "В широком опыте контроль будущей цены сохраняет уже сформированные заявки"
+      },
+      {
+        "event": "m04_causality",
+        "unit": "m04_causality",
+        "status": "TEST",
+        "scope": "OUT",
+        "spec": {},
+        "refs": [
+          "research/completion/m04_kelly_pair/summary.json"
+        ],
+        "why": "future_close_test и identical_forecast_test контролируют сохранение заявок до входа и равенство при одном прогнозе"
+      }
+    ],
+    "gaps": [
+      "По M02 в описи только ссылки из общих документов. Нужен журнал, связывающий допуск и собственные старты",
+      "У тарифных ветвей старого M03 нет подтвержденного гамма в итоговых записях и нет связки со входами и допуском основного S01",
+      "Нужны паспорта тождества конфигураций на окнах M03 2017 и 2020 и полные журналы по методам для промежуточных редакций",
+      "У трех исправленных контролей S01 доступен короткий условный счет. Нужны общий будущий протокол, проверка цен и исполнения, полный адаптивный годовой риск и сверка границ окна",
+      "Для M04 нужна связь эксперимента чувствительности S09 со списанием S01 и подтвержденный допуск S05 для основной роли ML"
+    ],
+    "finding": {
+      "gamma_values": 3,
+      "fee_changed_starts": 10,
+      "fixed_order_revaluations": 1,
+      "data_correction_repeats": 16,
+      "s01_original_starts": 4,
+      "s01_original_stops": 2,
+      "s01_10bps_completed_controls": 3,
+      "m04_own_trajectories": 2,
+      "m04_forecast_reports": 2
+    },
+    "budget": {
+      "events": 61,
+      "status": {
+        "ERROR": 8,
+        "FIXED": 1,
+        "LOCAL": 4,
+        "REPEAT": 24,
+        "RUN": 21,
+        "TEST": 3
+      },
+      "certain_units": 4,
+      "possible_units": 20,
+      "policies": {
+        "lower": 4,
+        "listed_upper": 24,
+        "global_upper": null,
+        "witness": [
+          "sol_1/s01_kelly",
+          "sol_1/s01_m_1",
+          "sol_1/s01_m_10",
+          "sol_1/s01_m_3"
+        ],
+        "at_most_free": 20,
+        "status": "UNKNOWN"
+      },
+      "rules": {
+        "lower": 1,
+        "listed_upper": 3,
+        "global_upper": null,
+        "witness": [
+          "sol_1/s01_kelly"
+        ],
+        "at_most_free": 5,
+        "status": "UNKNOWN"
+      }
+    }
+  }
+}
