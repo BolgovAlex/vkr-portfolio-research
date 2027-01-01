@@ -20,7 +20,7 @@
 
 ## Исследование акций США
 
-[Прогресс к R200 и следующие сроки](research/hq_reviews/r200/acceptance/PROGRESS.md)
+[Прогресс к R205 и следующие сроки](research/hq_reviews/r205/acceptance/PROGRESS.md)
 
 [Решение по допуску и ограничения экспериментов](research/hq_reviews/r180/ADMISSION.md)
 
@@ -34,11 +34,14 @@
 python3 -ISB tools/vkr.py demo my-demo --model B
 python3 -ISB tools/vkr.py show my-demo/second
 python3 -ISB tools/vkr.py audit my-demo/first
+python3 -ISB tools/vkr.py budget B 2020-06-30 --nav25
 python3 -ISB tools/vkr.py execution B 2020-04-30 --report
 python3 -ISB tools/vkr.py history --pair B-H --years 5
 ~~~
 
 [Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
+
+[Лимит цены одной акции и расходы всего пакета](research/hq_reviews/r205/acceptance/README.md)
 
 [Разбор закрытого шага TEST с бланком и без него](research/hq_reviews/r204/acceptance/README.md)
 
