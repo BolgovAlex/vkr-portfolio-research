@@ -25,7 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R215](r215/HQ_REVIEW_R215.md) | Четыре портфеля США, шесть пар и общая оценка | [Входы](r215/README.md), [план](r215/PLAN.md), [команды](r215/CONTRACT.md) |
+| [R215](r215/HQ_REVIEW_R215.md) | Четыре портфеля США, их капитал и риск | [Глава](r215/acceptance/CHAPTER.md), [программа](r215/acceptance/README.md), [приемка](r215/acceptance/REVIEW.md), [прогресс](r215/acceptance/PROGRESS.md) |
 | [R214](r214/HQ_REVIEW_R214.md) | Границы качества смеси прогнозов | [Глава](r214/acceptance/CHAPTER.md), [программа](r214/acceptance/README.md), [приемка](r214/acceptance/REVIEW.md) |
 | [R213](r213/HQ_REVIEW_R213.md) | Выход из портфеля и доступность выручки | [Глава](r213/acceptance/CHAPTER.md), [программа](r213/acceptance/README.md), [приемка](r213/acceptance/REVIEW.md) |
 | [R212](r212/HQ_REVIEW_R212.md) | Границы влияния комиссии 0,10% на долях | [Глава](r212/acceptance/CHAPTER.md), [программа](r212/acceptance/README.md), [приемка](r212/acceptance/REVIEW.md) |
