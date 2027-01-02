@@ -19,13 +19,13 @@
 
 [Итог 25-летней истории](r190/acceptance/CHAPTER.md)
 
-[Прогресс и ограничения на R200](r200/acceptance/PROGRESS.md)
+[Прогресс и ограничения на R210](r210/acceptance/PROGRESS.md)
 
 [История США за 1997-2021 годы, выпуск в R133](US_HISTORY_25.md)
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R210](r210/HQ_REVIEW_R210.md) | Цена исполнения и возможность подать следующую заявку | [Глава](r210/acceptance/CHAPTER.md), [ведомость](r210/acceptance/README.md), [приемка](r210/acceptance/REVIEW.md) |
+| [R210](r210/HQ_REVIEW_R210.md) | Цена исполнения и возможность подать следующую заявку | [Глава](r210/acceptance/CHAPTER.md), [ведомость](r210/acceptance/README.md), [прогресс](r210/acceptance/PROGRESS.md), [приемка](r210/acceptance/REVIEW.md) |
 | [R209](r209/HQ_REVIEW_R209.md) | Когда проскальзывание лишает запаса денег и преимущества | [Глава](r209/acceptance/CHAPTER.md), [программа](r209/acceptance/README.md), [приемка](r209/acceptance/REVIEW.md) |
 | [R208](r208/HQ_REVIEW_R208.md) | Чем объясняется выигрыш на счете в целых акциях | [Глава](r208/acceptance/CHAPTER.md), [программа](r208/acceptance/README.md), [приемка](r208/acceptance/REVIEW.md) |
 | [R207](r207/HQ_REVIEW_R207.md) | Недобор при заданной сумме и заданном количестве акций | [Глава](r207/acceptance/CHAPTER.md), [команды](r207/acceptance/README.md), [приемка](r207/acceptance/REVIEW.md) |

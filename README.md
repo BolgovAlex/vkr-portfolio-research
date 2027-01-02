@@ -20,7 +20,7 @@
 
 ## Исследование акций США
 
-[Прогресс к R205 и следующие сроки](research/hq_reviews/r205/acceptance/PROGRESS.md)
+[Прогресс к R210 и следующие сроки](research/hq_reviews/r210/acceptance/PROGRESS.md)
 
 [Решение по допуску и ограничения экспериментов](research/hq_reviews/r180/ADMISSION.md)
 
@@ -35,18 +35,26 @@ python3 -ISB tools/vkr.py demo my-demo --model B
 python3 -ISB tools/vkr.py show my-demo/second
 python3 -ISB tools/vkr.py audit my-demo/first
 python3 -ISB tools/vkr.py statement report.html --book B --bp 10
-python3 -ISB tools/vkr.py slippage B-H --bp 10
-python3 -ISB tools/vkr.py explain B-H --issue CUSIP.713448108
-python3 -ISB tools/vkr.py depth AMZN-36000-BUY USD10000 --arrival
-python3 -ISB tools/vkr.py allocate H 2020-11-30
-python3 -ISB tools/vkr.py budget B 2020-06-30 --nav25
-python3 -ISB tools/vkr.py execution B 2020-04-30 --report
 python3 -ISB tools/vkr.py history --pair B-H --years 5
 ~~~
 
 [Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
 
 [Как проверить стоимость исполнения и деньги на следующую покупку](research/hq_reviews/r210/acceptance/README.md)
+
+[Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
+
+<details>
+<summary>Предыдущие версии программы и отдельные расчеты</summary>
+
+~~~sh
+python3 -ISB tools/vkr.py slippage B-H --bp 10
+python3 -ISB tools/vkr.py explain B-H --issue CUSIP.713448108
+python3 -ISB tools/vkr.py depth AMZN-36000-BUY USD10000 --arrival
+python3 -ISB tools/vkr.py allocate H 2020-11-30
+python3 -ISB tools/vkr.py budget B 2020-06-30 --nav25
+python3 -ISB tools/vkr.py execution B 2020-04-30 --report
+~~~
 
 [Какое проскальзывание выдерживают капитал и остаток денег](research/hq_reviews/r209/acceptance/README.md)
 
@@ -67,11 +75,6 @@ python3 -ISB tools/vkr.py history --pair B-H --years 5
 [Сколько акций можно получить в пределах 10 б.п. с комиссией](research/hq_reviews/r201/acceptance/CHAPTER.md)
 
 [Почему 69,07 USD в кассе дали 1,72 USD разницы по капиталу](research/hq_reviews/r200/acceptance/CHAPTER.md)
-
-[Выпуски после каждой десятки циклов](https://github.com/BolgovAlex/vkr-portfolio-research/releases)
-
-<details>
-<summary>Предыдущие версии программы и отдельные расчеты</summary>
 
 [Как сравнить две модели на заданную сумму и цель по истории США](research/hq_reviews/r197/acceptance/README.md)
 
