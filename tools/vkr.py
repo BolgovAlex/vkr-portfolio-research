@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["balanced"]:
+        try:
+            from r218.acceptance.app import main as balanced
+        except ModuleNotFoundError:
+            print("Для оценки риска по всем окнам нужен комплект R218", file=sys.stderr)
+            return 2
+        return balanced(args[1:])
     if args[:1] == ["years"]:
         try:
             from r217.acceptance.app import main as years
@@ -117,6 +124,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 История США и анализ исполнения
+  vkr.py balanced --pair B-M              Риск при равном весе годовых окон
   vkr.py years --pair H-M                 Рост и риск по непересекающимся годам
   vkr.py closing --stress 5               Как цены меняют порядок трех счетов
   vkr.py us --pair B-M [--flat]           Четыре портфеля США, разность и риск
