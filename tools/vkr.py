@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["recovery"]:
+        try:
+            from r219.acceptance.app import main as recovery
+        except ModuleNotFoundError:
+            print("Для сравнения сроков восстановления нужен комплект R219", file=sys.stderr)
+            return 2
+        return recovery(args[1:])
     if args[:1] == ["balanced"]:
         try:
             from r218.acceptance.app import main as balanced
@@ -124,6 +131,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 История США и анализ исполнения
+  vkr.py recovery --pair H-M --months 12   Время восстановления после падения
   vkr.py balanced --pair B-M              Риск при равном весе годовых окон
   vkr.py years --pair H-M                 Рост и риск по непересекающимся годам
   vkr.py closing --stress 5               Как цены меняют порядок трех счетов
