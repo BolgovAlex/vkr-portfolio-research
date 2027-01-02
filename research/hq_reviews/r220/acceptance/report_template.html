@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>США | Четыре портфеля после расходов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#162f3d;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:30px 28px 56px}
+header{background:#123542;color:white;padding:34px 38px;border-radius:20px 20px 0 0}
+h1,h2,h3,p{margin:0 0 13px}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;line-height:1.13}
+h2{font-size:25px;line-height:1.23;letter-spacing:-.02em}h3{font-size:19px;margin-top:24px}
+header p:last-child{color:#d2e7e7;margin:0;max-width:860px}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:700;color:#9be0ca;margin-bottom:15px}
+section,.controls{background:#fff;margin-bottom:16px;padding:27px 34px;border-radius:14px}.controls{border-radius:0 0 14px 14px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+label,.label{font-size:13px;font-weight:650;color:#48616b}select{width:100%;margin-top:5px;font:inherit;font-size:15px;color:#153646;border:1px solid #9faeb1;border-radius:7px;padding:10px;background:white}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}
+.metric{background:#f0f5f4;border-radius:10px;padding:15px 16px}.metric b{display:block;font-size:clamp(18px,2.1vw,26px);white-space:nowrap;letter-spacing:-.03em}.metric small{font-size:13px}.no{color:#9e3920}.yes{color:#006656}
+.note,footer{font-size:14px;color:#465f69}.notice{border-left:4px solid #b65b2b;background:#fff3e7;padding:12px 16px}.tag{font-weight:700;color:#006756}
+.scroll{overflow-x:auto;max-width:100%;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #dae2e3;white-space:nowrap}th{font-size:13px;color:#425b67;background:#f1f5f5}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}
+details{border-top:1px solid #cedbdd;padding:13px 0}summary{cursor:pointer;font-weight:650;color:#174768}details p{margin:10px 0}details th{white-space:normal;min-width:110px}
+svg{display:block;width:100%;min-width:785px;height:auto}a{color:#164d78}footer a{display:block;margin:4px 0}
+[hidden]{display:none!important}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}.grid>div{min-width:0}
+@media(max-width:850px){.metrics{grid-template-columns:1fr 1fr}.grid{display:block}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:span 2}}
+@media(max-width:620px){main{padding:9px}section,.controls,header{padding:19px 15px}h2{font-size:21px}select{font-size:15px;padding:9px 5px}.controls{grid-template-columns:1fr}.controls label:first-child{grid-column:span 1}body{font-size:15px}table{font-size:14px}.metric{padding:10px}.metric b{font-size:18px}.metrics{gap:7px}.controls{gap:9px}.note{font-size:13px}}
+@media print{body{background:white}main{padding:0}section,header,.controls{padding:10px 0}header,header p:last-child,.eyebrow{background:white;color:#193441}svg{min-width:0}.scroll{overflow:visible}table{font-size:11px}th,td{font-size:11px;padding:4px 3px}h2{break-after:avoid}.metric,table,svg{break-inside:avoid}.controls select{appearance:none}}
+</style>
+<main>
+<header><p class="eyebrow">ВКР / США / История разработки / R220</p>
+<h1>Четыре портфеля после расходов</h1>
+<p>Из 12 направлений сравнения три условия на обоих сроках выполнили только Марковиц и исторический Келли относительно бустинга. Статистическое превосходство для этих двух сравнений не установлено</p></header>
+<noscript>Для выбора пары включите JavaScript в локальном браузере. Ниже доступны таблицы и основной график</noscript>
+<div class="controls">
+<label>Срок опыта в долях<select id="period"><option value="STRICT">270 месяцев, основной</option><option value="FLAT">300 месяцев, условный</option></select></label>
+<label>Выбранный портфель<select id="left"></select></label>
+<label>С чем сравнить<select id="right"></select></label></div>
+<section aria-live="polite">
+<p id="time" class="tag"></p><h2 id="decision"></h2>
+<p id="limit" class="notice"></p>
+<div class="metrics" id="metrics"></div>
+<p id="evidence"></p><p id="cost" class="note"></p>
+</section>
+<section>
+<h2>Капитал и риск на одном сроке</h2>
+<p class="note">На старте каждого счета 100 000 USD. Положительные значения просадки означают глубину падения. Суммы в USD округлены до целых</p>
+<div class="scroll"><table><thead><tr><th>Счет</th><th>Итог, USD</th><th>Рост за год</th><th>Просадка</th><th>Оборот за год</th><th>Сборы, USD</th><th>Возврат, мес.</th></tr></thead><tbody id="accounts"></tbody></table></div>
+<p class="note">Возврат - самый долгий завершенный срок от вершины до ее восстановления по месяцам. Для условного продолжения он не рассчитан</p>
+<div class="scroll" id="charts"><div id="strict">@@STRICT@@</div><div id="flat" hidden>@@FLAT@@</div></div>
+</section>
+<section>
+<h2 id="attribution">Что изменило итог</h2>
+<div class="grid"><div>
+<table><thead><tr><th>Вклад</th><th>USD</th></tr></thead><tbody id="components"></tbody></table>
+<p class="note">Вклады приведены к общему масштабу пары. Влияние затрат на конечный капитал отличается от разницы оплаченных комиссий</p>
+</div><div><h3>Ошибка прогноза и доход</h3><p id="forecast"></p>
+<p class="note">Для смеси прогнозов отдельный портфель не рассчитывали. На последних 30 месяцах нет гарантии уменьшения ошибки</p></div></div>
+</section>
+<section>
+<h2>Что изменил 2020 год</h2><p id="year"></p>
+<div class="scroll"><table><thead><tr><th>Пара</th><th>Рост к контролю на долях</th><th>На целых акциях</th><th>При сдвиге цен до 0,10%</th></tr></thead><tbody id="annual"></tbody></table></div>
+<p class="note">На долях сравниваем рост от собственных сумм на 31.12.2019 до 31.12.2020 внутри условного продолжения. Целые акции имеют отдельный старт 100 000 USD на 31.12.2019 и финиш 30.12.2020. С 12.06.2020 используется сценарий платежей. Это отдельные опыты</p>
+<h3>Заявки и условные исполнения на целых акциях</h3>
+<div class="scroll"><table><thead><tr><th>Счет</th><th>Итог, USD</th><th>Подано</th><th>Исполнено</th><th>Отказы</th><th>Сборы, USD</th></tr></thead><tbody id="lots"></tbody></table></div>
+<p id="funding"></p><p class="note">Сдвиг цен в пределах лимитов при сохранении количеств. Проверка средств учитывает резерв следующей заявки. Фактическое исполнение на бирже и зачисление выплат не установлены</p>
+</section>
+<section><h2>Подробные расчеты</h2><p class="note">Таблицы ниже приводят оба срока и направления, указанные в каждой строке. Выбор портфеля сверху их не меняет</p>@@PANELS@@</section>
+<footer>Данные разработки. Годовой допуск по риску адаптивной политики и независимое подтверждение преимущества остаются открытыми
+<a href="https://github.com/BolgovAlex/vkr-portfolio-research/blob/r220/research/hq_reviews/r220/acceptance/CHAPTER.md">Выводы и границы исследования</a>
+<a href="https://github.com/BolgovAlex/vkr-portfolio-research/blob/r220/research/hq_reviews/r220/acceptance/README.md">Воспроизведение и источники</a></footer>
+</main>
+<script>
+const data=@@DATA@@;
+const names={H:'Исторический Келли',M:'Марковиц',B:'Келли с бустингом',E:'Равные веса'};
+const el=id=>document.getElementById(id);
+const set=(id,t)=>{el(id).textContent=t};
+const n=(x,d=2)=>Number(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=2)=>n(x,d)+'%';
+const date=t=>t.split('-').reverse().join('.');
+function rows(id,rr){
+ const root=el(id);root.replaceChildren();
+ for(const r of rr){
+  const tr=document.createElement('tr');
+  for(const z of r){const td=document.createElement('td');td.textContent=z;tr.appendChild(td)}
+  root.appendChild(tr)
+ }
+}
+function metric(label,value,rule,ok){
+ let box=document.createElement('div');box.className='metric';
+ for(const [tag,text] of [['div',label],['b',value],['small',rule]]){
+  const z=document.createElement(tag); z.textContent=text;
+  if(tag==='div')z.className='label';if(tag==='small'&&ok!==null)z.className=ok?'yes':'no';box.append(z)
+ }
+ el('metrics').append(box)
+}
+function render(){
+ const k=el('period').value,c=data.cases[k],l=el('left').value,r=el('right').value;
+ const p=l+'-'+r,d=c.directions[p],dir=c.pairs[p]?1:-1,base=dir===1?p:r+'-'+l,m=c.pairs[base];
+ const flat=k==='FLAT';
+ el('strict').hidden=flat;el('flat').hidden=!flat;
+ set('time',date(c.start)+' - '+date(c.end)+'   /   '+p+'   /   Дробные доли R131');
+ set('decision',names[l]+' / '+names[r]+'  |  '+(d.joint?'Три условия выполнены':'Пройдено условий '+[d.growth_ok,d.turn_ok,d.dd_ok].filter(Boolean).length+' из 3'));
+ set('limit',(flat?'Условное продолжение. В последние 30 месяцев пропуски цен открытых позиций заменены нулевым изменением. ':'До первой подстановки цены в открытой позиции. ')+c.ready+' мес. с выбором акций, '+c.cash+' по правилу денег. Комиссия 0,03% на сторону');
+ el('metrics').replaceChildren();
+ metric('Разница капиталов',n(dir*m.delta_usd,0)+' USD','На финише',null);
+ metric('Рост отношения за год',pct(d.year_pct,4),'От 0,5% в год',d.growth_ok);
+ metric('Разница оборотов',n(d.turn_pp)+' п.п.','Не выше +25 п.п.',d.turn_ok);
+ metric('Разница просадок',n(d.dd_pp)+' п.п.','Не выше +5 п.п.',d.dd_ok);
+ const inter=d.direct.interval_bp;
+ set('evidence',inter?'Прямой 95%-й интервал среднемесячной разницы логарифмов роста от '+n(inter.low,3)+' до '+n(inter.high,3)+' б.п. при блоке 6 месяцев. '+(d.direct.growth_rule==='PRACTICALLY_EQUAL'?'Интервал целиком в пределах практической эквивалентности':'Определенного статистического вывода нет'):'Прямого парного 95%-го интервала нет. Из двух отдельных интервалов его восстановить нельзя');
+ const bound=dir===1?m.fee10_year_pct:m.fee10_reverse_year_pct;
+ set('cost','При паспортной комиссии 0,10% на прежних долях рост отношения ограничен диапазоном от '+pct(bound.low,4)+' до '+pct(bound.high,4)+' за год. Это расчетные границы затрат');
+ rows('accounts',Object.keys(names).map(b=>{const v=c.books[b];return [b+' / '+names[b],n(v.nav_usd,0),pct(v.cagr_pct),pct(v.dd_pct),pct(v.turn_pct),n(v.fees_usd,0),v.max_recovery==='UNKNOWN'?'Нет оценки':v.max_recovery]}));
+ set('attribution','Что изменило итог '+p+' при 0,03% на сторону');
+ rows('components',[['Состав акций',n(dir*m.selection_usd)],['Доля акций',n(dir*m.equity_usd)],['Прямые затраты',n(dir*m.fee_usd)],['Итоговая разница',n(dir*m.delta_usd)]]);
+ set('forecast','При доле бустинга 40-60% ошибка прогноза девяти квантилей ниже минимум на '+n(c.forecast.min_margin_bp,4)+' б.п. против лучшего одиночного прогноза по трем схемам весов. При этом относительный рост B к H за год составляет '+pct(c.directions['B-H'].year_pct,4));
+ const y=data.calendar.pairs[base],convert=(rate)=>dir===1?+rate:100*(1/(1+rate/100)-1);
+ const actual=convert(y.fraction_2020_pct);
+ const required=100*Math.expm1(25*Math.log(1.005)-dir*(Number(y.total_log_bp)-Number(y.log_2020_bp))/10000);
+ set('year','Для '+p+' в опыте на долях 2020 год дал '+pct(actual,3)+' относительного роста. Для достижения 0,5% за год на всем 25-летнем пути при сохранении прочих вкладов требовалось не менее '+pct(required,3)+' за 2020 год');
+}
+for(const id of ['left','right']){
+ const s=el(id);
+ for(const [code,label] of Object.entries(names)) s.add(new Option(code+' / '+label,code));
+ s.value=id==='left'?'B':'M';
+ s.onchange=()=>{const other=el(id==='left'?'right':'left');if(s.value===other.value)other.value=s.dataset.prior;render();for(const t of [s,other])t.dataset.prior=t.value};
+ s.dataset.prior=s.value
+}
+el('period').onchange=render;
+const z=data.whole;
+rows('annual',['B-M','H-M','B-H'].map(k=>{const v=z.pairs[k],t=v.stress_10;return [k,pct(v.fraction_2020_pct,4),pct(v.whole_2020_pct,4),t.sign_preserved?(t.funded_without_buffer?'Знак и касса сохранены':'Знак сохранен, касса под риском'):'Знак не гарантирован']}));
+rows('lots',['H','B','M'].map(k=>{const b=z.books[k];return [k,n(b.whole_close_usd,2),b.submitted,b.filled,b.rejected,n(b.fee_usd)]}));
+set('funding','В B при дополнительном сдвиге цен до 0,10% может не хватить денег на '+z.books.B.budget_10.short_signals+' из 12 сигналов. Максимальная потребность в запасе '+n(z.books.B.budget_10.required_usd,2)+' USD');
+render()
+</script></html>

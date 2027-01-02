@@ -36,6 +36,13 @@ def main(argv=None):
             print("Для переоценки акций нужен комплект R216", file=sys.stderr)
             return 2
         return closing(args[1:])
+    if args[:1] == ["us"] and any(arg.split("=")[0] == "--report" for arg in args[1:]):
+        try:
+            from r220.acceptance.app import main as report_us
+        except ModuleNotFoundError:
+            print("Для сводного отчета нужен комплект R220", file=sys.stderr)
+            return 2
+        return report_us(args[1:])
     if args[:1] == ["us"]:
         try:
             from r215.acceptance.app import main as us
@@ -131,6 +138,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 История США и анализ исполнения
+  vkr.py us --report usa.html             Итоговый отчет США с выбором пары и срока
   vkr.py recovery --pair H-M --months 12   Время восстановления после падения
   vkr.py balanced --pair B-M              Риск при равном весе годовых окон
   vkr.py years --pair H-M                 Рост и риск по непересекающимся годам
