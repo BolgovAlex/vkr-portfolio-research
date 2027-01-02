@@ -1,0 +1,216 @@
+{
+  "result": {
+    "cases": {
+      "STRICT": {
+        "books": {
+          "B": {
+            "at_least_12": 1,
+            "below": 214,
+            "closed": 18,
+            "closed_below": 214,
+            "completed_longest": 177,
+            "episodes": 18,
+            "longest": 177,
+            "longest_recovery": 178,
+            "open": 0,
+            "open_length": 0
+          },
+          "E": {
+            "at_least_12": 1,
+            "below": 213,
+            "closed": 23,
+            "closed_below": 213,
+            "completed_longest": 164,
+            "episodes": 23,
+            "longest": 164,
+            "longest_recovery": 165,
+            "open": 0,
+            "open_length": 0
+          },
+          "H": {
+            "at_least_12": 3,
+            "below": 198,
+            "closed": 25,
+            "closed_below": 198,
+            "completed_longest": 90,
+            "episodes": 25,
+            "longest": 90,
+            "longest_recovery": 91,
+            "open": 0,
+            "open_length": 0
+          },
+          "M": {
+            "at_least_12": 3,
+            "below": 198,
+            "closed": 26,
+            "closed_below": 198,
+            "completed_longest": 89,
+            "episodes": 26,
+            "longest": 89,
+            "longest_recovery": 90,
+            "open": 0,
+            "open_length": 0
+          }
+        },
+        "n": 270,
+        "orders": {
+          "below": [
+            [
+              "H",
+              "M"
+            ],
+            [
+              "E"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "longest": [
+            [
+              "M"
+            ],
+            [
+              "H"
+            ],
+            [
+              "E"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "r215_depth": [
+            [
+              "M"
+            ],
+            [
+              "H"
+            ],
+            [
+              "E"
+            ],
+            [
+              "B"
+            ]
+          ]
+        },
+        "pairs": {
+          "B-E": {
+            "below_sign": 1,
+            "both": 206,
+            "left_only": 8,
+            "longest_sign": 1,
+            "neither": 49,
+            "r215_depth_sign": 1,
+            "right_only": 7
+          },
+          "B-H": {
+            "below_sign": 1,
+            "both": 190,
+            "left_only": 24,
+            "longest_sign": 1,
+            "neither": 48,
+            "r215_depth_sign": 1,
+            "right_only": 8
+          },
+          "B-M": {
+            "below_sign": 1,
+            "both": 189,
+            "left_only": 25,
+            "longest_sign": 1,
+            "neither": 47,
+            "r215_depth_sign": 1,
+            "right_only": 9
+          },
+          "H-E": {
+            "below_sign": -1,
+            "both": 195,
+            "left_only": 3,
+            "longest_sign": -1,
+            "neither": 54,
+            "r215_depth_sign": -1,
+            "right_only": 18
+          },
+          "H-M": {
+            "below_sign": 0,
+            "both": 195,
+            "left_only": 3,
+            "longest_sign": 1,
+            "neither": 69,
+            "r215_depth_sign": 1,
+            "right_only": 3
+          },
+          "M-E": {
+            "below_sign": -1,
+            "both": 195,
+            "left_only": 3,
+            "longest_sign": -1,
+            "neither": 54,
+            "r215_depth_sign": -1,
+            "right_only": 18
+          }
+        },
+        "status": "OK"
+      }
+    },
+    "panel": {
+      "answer": "У H ниже прежнего максимума 198 из 270 закрытий, у M - 198 закрытий",
+      "columns": [
+        "Счет",
+        "Закрытия ниже пика, мес.",
+        "Завершенные участки",
+        "Открытый участок, мес.",
+        "Дольше всего ниже пика, мес.",
+        "Максимальный срок возврата, мес."
+      ],
+      "note": "Знаменатель для доли закрытий равен 270. Наблюдаемая длина открытого участка задает нижнюю границу срока ожидания. Срок завершенного возврата включает месяц восстановления",
+      "rows": [
+        [
+          "H",
+          "198",
+          "25",
+          "0",
+          "90",
+          "91"
+        ],
+        [
+          "B",
+          "214",
+          "18",
+          "0",
+          "177",
+          "178"
+        ],
+        [
+          "M",
+          "198",
+          "26",
+          "0",
+          "89",
+          "90"
+        ],
+        [
+          "E",
+          "213",
+          "23",
+          "0",
+          "164",
+          "165"
+        ]
+      ],
+      "title": "Сколько месяцев капитал оставался ниже прежнего максимума"
+    },
+    "summary": {
+      "below": {
+        "H": 198,
+        "M": 198
+      },
+      "below_vs_depth_opposite": [],
+      "longest_vs_depth_opposite": [],
+      "n": 270,
+      "note": "Длительность измерена на закрытиях месяцев, открытый конец цензурирован справа",
+      "status": "OK"
+    }
+  }
+}
