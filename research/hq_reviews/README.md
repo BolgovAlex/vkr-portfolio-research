@@ -25,7 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R216](r216/HQ_REVIEW_R216.md) | Устойчивость сравнения на последнюю дату | [Входы](r216/README.md), [план](r216/PLAN.md), [команды](r216/CONTRACT.md) |
+| [R216](r216/HQ_REVIEW_R216.md) | Общие цены и первое место среди трех счетов | [Глава](r216/acceptance/CHAPTER.md), [программа](r216/acceptance/README.md), [приемка](r216/acceptance/REVIEW.md) |
 | [R215](r215/HQ_REVIEW_R215.md) | Четыре портфеля США, их капитал и риск | [Глава](r215/acceptance/CHAPTER.md), [программа](r215/acceptance/README.md), [приемка](r215/acceptance/REVIEW.md), [прогресс](r215/acceptance/PROGRESS.md) |
 | [R214](r214/HQ_REVIEW_R214.md) | Границы качества смеси прогнозов | [Глава](r214/acceptance/CHAPTER.md), [программа](r214/acceptance/README.md), [приемка](r214/acceptance/REVIEW.md) |
 | [R213](r213/HQ_REVIEW_R213.md) | Выход из портфеля и доступность выручки | [Глава](r213/acceptance/CHAPTER.md), [программа](r213/acceptance/README.md), [приемка](r213/acceptance/REVIEW.md) |
