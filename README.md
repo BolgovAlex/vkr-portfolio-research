@@ -35,11 +35,14 @@ python3 -ISB tools/vkr.py demo my-demo --model B
 python3 -ISB tools/vkr.py show my-demo/second
 python3 -ISB tools/vkr.py audit my-demo/first
 python3 -ISB tools/vkr.py statement report.html --book B --bp 10
+python3 -ISB tools/vkr.py fees H-M --bp 10
 python3 -ISB tools/vkr.py attribution B-H --html history.html
 python3 -ISB tools/vkr.py history --pair B-H --years 5
 ~~~
 
 [Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
+
+[Как комиссия меняет сравнение стратегий](research/hq_reviews/r212/acceptance/README.md)
 
 [Как сравнить итоговые суммы на длинной истории США](research/hq_reviews/r211/acceptance/README.md)
 
