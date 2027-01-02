@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["depth"]:
+        try:
+            from r207.acceptance.app import main as depth
+        except ModuleNotFoundError:
+            print("Для оценки глубины нужен комплект R207", file=sys.stderr)
+            return 2
+        return depth(args[1:])
     if args[:1] == ["allocate"]:
         try:
             from r206.acceptance.app import main as allocate
@@ -40,6 +47,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 Анализ исполнения
+  vkr.py depth AMZN-36000-BUY USD10000 --arrival   Сумма, касса и стакан
   vkr.py allocate H 2020-11-30             Равные суммы и общий процент
   vkr.py budget B 2020-06-30 --bp 100      Допустимые цены и риск пакета
   vkr.py budget B 2020-06-30 --nav25       Предел заявки для бюджета счета
