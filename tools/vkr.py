@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["us"]:
+        try:
+            from r215.acceptance.app import main as us
+        except ModuleNotFoundError:
+            print("Для сравнения портфелей США нужен комплект R215", file=sys.stderr)
+            return 2
+        return us(args[1:])
     if args[:1] == ["forecast"]:
         try:
             from r214.acceptance.app import main as forecast
@@ -96,6 +103,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 История США и анализ исполнения
+  vkr.py us --pair B-M [--flat]           Четыре портфеля США, разность и риск
   vkr.py forecast --boost 40              Доля бустинга и границы ошибки прогноза
   vkr.py exit H-M --bp 10 --slip 0        Касса и выручка при полной продаже портфеля
   vkr.py fees H-M --bp 10                 Рост, капитал и лимиты при комиссии на сторону
