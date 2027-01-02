@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["attribution"]:
+        try:
+            from r211.acceptance.app import main as attribution
+        except ModuleNotFoundError:
+            print("Для разложения капитала нужен комплект R211", file=sys.stderr)
+            return 2
+        return attribution(args[1:])
     if args[:1] == ["statement"]:
         try:
             from r210.acceptance.app import main as statement
@@ -67,7 +74,8 @@ def main(argv=None):
     if not args or args in (["-h"], ["--help"]):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
-Анализ исполнения
+История США и анализ исполнения
+  vkr.py attribution B-H --year 2013      Вклад бумаг, доли акций и комиссии
   vkr.py statement report.html            Ведомость исполнения и запаса денежных средств
   vkr.py slippage B-H --bp 10             Цена сделки, разница капитала и касса
   vkr.py explain B-H                      Вклад бумаг, сделок и прав в результат
