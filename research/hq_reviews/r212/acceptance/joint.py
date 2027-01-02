@@ -50,6 +50,10 @@ def point(lo, hi):
         return "ABOVE"
     if hi < 0:
         return "NEGATIVE"
+    if lo == feed.DELTA:
+        return "AT_LEAST"
+    if hi == 0:
+        return "NONPOSITIVE"
     if lo > 0 and hi < feed.DELTA:
         return "BELOW"
     return "UNKNOWN"

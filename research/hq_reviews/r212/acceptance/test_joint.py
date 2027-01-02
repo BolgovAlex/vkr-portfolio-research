@@ -38,6 +38,8 @@ class Joint(unittest.TestCase):
             j.combine(self.c, 10, [dict(a, left_nav=dict(low="1", high="1")), b, *tail])
 
     def test_threshold(self):
+        self.assertEqual(j.point(D("-1"), D(0)), "NONPOSITIVE")
+        self.assertEqual(j.point(j.feed.DELTA, j.feed.DELTA + 1), "AT_LEAST")
         self.assertEqual(j.point(D("1"), j.feed.DELTA), "UNKNOWN")
         self.assertEqual(j.point(D("0"), D("0.1")), "UNKNOWN")
         with self.assertRaises(ValueError):
