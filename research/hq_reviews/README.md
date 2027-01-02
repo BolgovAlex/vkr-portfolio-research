@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R213](r213/HQ_REVIEW_R213.md) | Полная продажа на финише длинного опыта | [Входы](r213/README.md), [план](r213/PLAN.md), [команды](r213/CONTRACT.md) |
 | [R212](r212/HQ_REVIEW_R212.md) | Границы влияния комиссии 0,10% на долях | [Глава](r212/acceptance/CHAPTER.md), [программа](r212/acceptance/README.md), [приемка](r212/acceptance/REVIEW.md) |
 | [R211](r211/HQ_REVIEW_R211.md) | Выбор бумаг и разница капиталов на длинной истории | [Результат](r211/acceptance/CHAPTER.md), [программа](r211/acceptance/README.md), [приемка](r211/acceptance/REVIEW.md) |
 | [R210](r210/HQ_REVIEW_R210.md) | Цена исполнения и возможность подать следующую заявку | [Глава](r210/acceptance/CHAPTER.md), [ведомость](r210/acceptance/README.md), [прогресс](r210/acceptance/PROGRESS.md), [приемка](r210/acceptance/REVIEW.md) |
