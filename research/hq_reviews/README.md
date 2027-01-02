@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R219](r219/HQ_REVIEW_R219.md) | Срок восстановления капитала | [Входы](r219/README.md), [план](r219/PLAN.md), [команды](r219/CONTRACT.md) |
 | [R218](r218/HQ_REVIEW_R218.md) | Равный вес всех 259 годовых окон | [Глава](r218/acceptance/CHAPTER.md), [программа](r218/acceptance/README.md), [приемка](r218/acceptance/REVIEW.md) |
 | [R217](r217/HQ_REVIEW_R217.md) | Границы непересекающихся лет | [Глава](r217/acceptance/CHAPTER.md), [программа](r217/acceptance/README.md), [приемка](r217/acceptance/REVIEW.md) |
 | [R216](r216/HQ_REVIEW_R216.md) | Общие цены и первое место среди трех счетов | [Глава](r216/acceptance/CHAPTER.md), [программа](r216/acceptance/README.md), [приемка](r216/acceptance/REVIEW.md) |
