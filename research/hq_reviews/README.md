@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R214](r214/HQ_REVIEW_R214.md) | Границы качества смеси прогнозов | [Входы](r214/README.md), [план](r214/PLAN.md), [команды](r214/CONTRACT.md) |
 | [R213](r213/HQ_REVIEW_R213.md) | Выход из портфеля и доступность выручки | [Глава](r213/acceptance/CHAPTER.md), [программа](r213/acceptance/README.md), [приемка](r213/acceptance/REVIEW.md) |
 | [R212](r212/HQ_REVIEW_R212.md) | Границы влияния комиссии 0,10% на долях | [Глава](r212/acceptance/CHAPTER.md), [программа](r212/acceptance/README.md), [приемка](r212/acceptance/REVIEW.md) |
 | [R211](r211/HQ_REVIEW_R211.md) | Выбор бумаг и разница капиталов на длинной истории | [Результат](r211/acceptance/CHAPTER.md), [программа](r211/acceptance/README.md), [приемка](r211/acceptance/REVIEW.md) |
