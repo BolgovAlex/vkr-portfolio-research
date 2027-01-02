@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["statement"]:
+        try:
+            from r210.acceptance.app import main as statement
+        except ModuleNotFoundError:
+            print("Для ведомости исполнения нужен комплект R210", file=sys.stderr)
+            return 2
+        return statement(args[1:])
     if args[:1] == ["slippage"]:
         try:
             from r209.acceptance.app import main as slippage
@@ -61,6 +68,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 Анализ исполнения
+  vkr.py statement report.html            Ведомость исполнения и запаса денежных средств
   vkr.py slippage B-H --bp 10             Цена сделки, разница капитала и касса
   vkr.py explain B-H                      Вклад бумаг, сделок и прав в результат
   vkr.py explain B --date 2020-05-01      Ведомость на закрытие сессии
