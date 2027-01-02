@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R209](r209/HQ_REVIEW_R209.md) | Проскальзывание и устойчивость разницы капиталов | [Пример](r209/README.md), [план](r209/PLAN.md), [команды](r209/CONTRACT.md) |
 | [R208](r208/HQ_REVIEW_R208.md) | Чем объясняется выигрыш на счете в целых акциях | [Глава](r208/acceptance/CHAPTER.md), [программа](r208/acceptance/README.md), [приемка](r208/acceptance/REVIEW.md) |
 | [R207](r207/HQ_REVIEW_R207.md) | Недобор при заданной сумме и заданном количестве акций | [Глава](r207/acceptance/CHAPTER.md), [команды](r207/acceptance/README.md), [приемка](r207/acceptance/REVIEW.md) |
 | [R206](r206/HQ_REVIEW_R206.md) | Разные допуски цены внутри одного портфеля | [Глава](r206/acceptance/CHAPTER.md), [программа](r206/acceptance/README.md), [приемка](r206/acceptance/REVIEW.md) |
