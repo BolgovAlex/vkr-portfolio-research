@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R220](r220/HQ_REVIEW_R220.md) | Сравнение портфелей на истории США | [Входы](r220/README.md), [план](r220/PLAN.md), [команды](r220/CONTRACT.md) |
 | [R219](r219/HQ_REVIEW_R219.md) | Срок восстановления капитала | [Глава](r219/acceptance/CHAPTER.md), [программа](r219/acceptance/README.md), [приемка](r219/acceptance/REVIEW.md) |
 | [R218](r218/HQ_REVIEW_R218.md) | Равный вес всех 259 годовых окон | [Глава](r218/acceptance/CHAPTER.md), [программа](r218/acceptance/README.md), [приемка](r218/acceptance/REVIEW.md) |
 | [R217](r217/HQ_REVIEW_R217.md) | Границы непересекающихся лет | [Глава](r217/acceptance/CHAPTER.md), [программа](r217/acceptance/README.md), [приемка](r217/acceptance/REVIEW.md) |
