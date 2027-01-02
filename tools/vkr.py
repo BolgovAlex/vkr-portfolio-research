@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["slippage"]:
+        try:
+            from r209.acceptance.app import main as slippage
+        except ModuleNotFoundError:
+            print("Для расчета проскальзывания нужен комплект R209", file=sys.stderr)
+            return 2
+        return slippage(args[1:])
     if args[:1] == ["explain"]:
         try:
             from r208.acceptance.app import main as explain
@@ -54,6 +61,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 Анализ исполнения
+  vkr.py slippage B-H --bp 10             Цена сделки, разница капитала и касса
   vkr.py explain B-H                      Вклад бумаг, сделок и прав в результат
   vkr.py explain B --date 2020-05-01      Ведомость на закрытие сессии
   vkr.py depth AMZN-36000-BUY USD10000 --arrival   Сумма, касса и стакан
