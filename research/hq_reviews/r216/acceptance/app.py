@@ -10,8 +10,12 @@ def fmt(x, n=2):
 
 
 def percent(t):
-    if not re.fullmatch(r"[0-9]{1,3}([.,][0-9]{1,10})?", t):
-        raise argparse.ArgumentTypeError("укажите проценты числом от 0 до 100")
+    if not re.fullmatch(
+        r"[0-9]{1,3}([.,][0-9]{1,10})?|[0-9]{1,80}/[1-9][0-9]{0,79}", t
+    ):
+        raise argparse.ArgumentTypeError(
+            "укажите проценты числом или дробью от 0 до 100"
+        )
     x = Q(t.replace(",", "."))
     if x > 100:
         raise argparse.ArgumentTypeError("сдвиг больше 100%")
@@ -103,7 +107,7 @@ def main(args=None):
         "--stress",
         default=Q(5),
         type=percent,
-        help="максимальный сдвиг одной цены в процентах",
+        help="максимальный сдвиг одной цены в процентах, в том числе дробью",
     )
     p.add_argument("--json", action="store_true", help="точные значения в виде дробей")
     a = p.parse_args(args)

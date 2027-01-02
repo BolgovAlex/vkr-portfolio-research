@@ -29,7 +29,10 @@ class Closing(unittest.TestCase):
         self.assertEqual(self.data["pairs"]["B-M"]["reverse"]["500"], 8)
 
     def test_boundary(self):
-        t = Q(40642891226, 79959997) / 100
+        t = j.app.percent("40642891226/7995999700")
+        self.assertEqual(t, Q(40642891226, 79959997) / 100)
+        with self.assertRaises(j.app.argparse.ArgumentTypeError):
+            j.app.percent("1/0")
         for direction, result in ((0, "TIE"), (-1, "IMPOSSIBLE"), (1, "STRICT")):
             v = j.app.evaluate(self.data, t + Q(direction, 10**11))
             self.assertTrue(
