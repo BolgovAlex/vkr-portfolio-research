@@ -1,0 +1,827 @@
+{
+  "result": {
+    "cases": {
+      "delays": {
+        "0": {
+          "status": "PASS",
+          "variants": 864,
+          "counts": {
+            "FULL": 682,
+            "PARTIAL": 101,
+            "REJECT": 0,
+            "UNKNOWN": 81
+          },
+          "exact_positive": 783,
+          "executed_shares": 1801619,
+          "nominal_usd": "12998888231/200",
+          "cost_usd": {
+            "movement": "0",
+            "spread": "2539477/200",
+            "depth": "26748/5",
+            "fee": "19497807117/1000000",
+            "total": "37544792117/1000000"
+          },
+          "cost_bp": {
+            "movement": "0",
+            "spread": "25394770000/12998888231",
+            "depth": "10699200000/12998888231",
+            "fee": "38995614234/12998888231",
+            "total": "10727083462/1856984033"
+          },
+          "threshold": {
+            "arrival_over": 0,
+            "full_over": 15,
+            "missed": 15,
+            "missed_before_fee": 0,
+            "missed_only_with_fee": 15,
+            "missed_fraction_of_exact": "5/261",
+            "missed_fraction_of_full_over": "1"
+          }
+        },
+        "100": {
+          "status": "PASS",
+          "variants": 864,
+          "counts": {
+            "FULL": 677,
+            "PARTIAL": 103,
+            "REJECT": 0,
+            "UNKNOWN": 84
+          },
+          "exact_positive": 780,
+          "executed_shares": 1790558,
+          "nominal_usd": "6317093621/100",
+          "cost_usd": {
+            "movement": "111/100",
+            "spread": "245809/20",
+            "depth": "466901/100",
+            "fee": "9475346613/500000",
+            "total": "17955631613/500000"
+          },
+          "cost_bp": {
+            "movement": "1110000/6317093621",
+            "spread": "12290450000/6317093621",
+            "depth": "4669010000/6317093621",
+            "fee": "18950693226/6317093621",
+            "total": "35911263226/6317093621"
+          },
+          "threshold": {
+            "arrival_over": 0,
+            "full_over": 14,
+            "missed": 14,
+            "missed_before_fee": 0,
+            "missed_only_with_fee": 14,
+            "missed_fraction_of_exact": "7/390",
+            "missed_fraction_of_full_over": "1"
+          }
+        },
+        "1000": {
+          "status": "PASS",
+          "variants": 864,
+          "counts": {
+            "FULL": 666,
+            "PARTIAL": 84,
+            "REJECT": 28,
+            "UNKNOWN": 86
+          },
+          "exact_positive": 750,
+          "executed_shares": 1759990,
+          "nominal_usd": "12328886997/200",
+          "cost_usd": {
+            "movement": "-219377/100",
+            "spread": "479129/40",
+            "depth": "375967/100",
+            "fee": "2311418307/125000",
+            "total": "1001108483/31250"
+          },
+          "cost_bp": {
+            "movement": "-4387540000/12328886997",
+            "spread": "3422350000/1761269571",
+            "depth": "7519340000/12328886997",
+            "fee": "12327564304/4109628999",
+            "total": "64070942912/12328886997"
+          },
+          "threshold": {
+            "arrival_over": 1,
+            "full_over": 28,
+            "missed": 27,
+            "missed_before_fee": 19,
+            "missed_only_with_fee": 8,
+            "missed_fraction_of_exact": "9/250",
+            "missed_fraction_of_full_over": "27/28"
+          }
+        }
+      },
+      "examples": {
+        "BUY": {
+          "case_id": "AMZN-45000-BUY-10000-10-1000",
+          "symbol": "AMZN",
+          "side": "BUY",
+          "delay_ms": 1000,
+          "offset_bp": 10,
+          "status": "PARTIAL",
+          "requested_shares": 10000,
+          "filled_shares": 1196,
+          "signal_mid_usd": "22201/100",
+          "arrival_mid_usd": "44417/200",
+          "vwap_usd": "3322801/14950",
+          "a_bp": "105210000/13280683",
+          "p_bp": "75030000/6638099",
+          "t_bp": "94966806/6638099",
+          "nominal_usd": "6638099/25",
+          "cost_usd": {
+            "movement": "897/10",
+            "spread": "6279/50",
+            "depth": "2121/25",
+            "fee": "9968403/125000",
+            "total": "47483403/125000"
+          },
+          "cost_bp": {
+            "movement": "75000/22201",
+            "spread": "105000/22201",
+            "depth": "21210000/6638099",
+            "fee": "19936806/6638099",
+            "total": "94966806/6638099"
+          }
+        },
+        "SELL": {
+          "case_id": "INTC-36000-SELL-10000-100-1000",
+          "symbol": "INTC",
+          "side": "SELL",
+          "delay_ms": 1000,
+          "offset_bp": 100,
+          "status": "FULL",
+          "requested_shares": 10000,
+          "filled_shares": 10000,
+          "signal_mid_usd": "5469/200",
+          "arrival_mid_usd": "5461/200",
+          "vwap_usd": "6822357/250000",
+          "a_bp": "31144/5461",
+          "p_bp": "37048/1823",
+          "t_bp": "53132357/2278750",
+          "nominal_usd": "273450",
+          "cost_usd": {
+            "movement": "400",
+            "spread": "50",
+            "depth": "2643/25",
+            "fee": "20467071/250000",
+            "total": "159397071/250000"
+          },
+          "cost_bp": {
+            "movement": "80000/5469",
+            "spread": "10000/5469",
+            "depth": "7048/1823",
+            "fee": "6822357/2278750",
+            "total": "53132357/2278750"
+          }
+        }
+      },
+      "sizes": {
+        "Q2000": {
+          "original": {
+            "tasks": 72,
+            "status": "PASS",
+            "counts": {
+              "PASS": 46,
+              "FAIL": 22,
+              "UNKNOWN": 4
+            },
+            "nominal2": 2692136000,
+            "shares": 144000,
+            "available_shares": {
+              "lo": 102135,
+              "hi": 117241
+            },
+            "short_lo2": 1037978756,
+            "short_hi2": 1711029756,
+            "short_fraction_lo": "259494689/673034000",
+            "short_fraction_hi": "427757439/673034000"
+          },
+          "cash": {
+            "affordable": 144000,
+            "cash_cut": 0,
+            "funded_lo": 102135,
+            "funded_hi": 117241,
+            "cut_orders": 0,
+            "cut_reasons": {
+              "PRICE": 0,
+              "FEE": 0
+            },
+            "original_target_counts": {
+              "PASS": 46,
+              "FAIL": 22,
+              "UNKNOWN": 4
+            },
+            "clipped_target_counts": {
+              "PASS": 46,
+              "FAIL": 22,
+              "UNKNOWN": 4,
+              "NO_ORDER": 0
+            }
+          },
+          "loss": {
+            "counts": {
+              "PASS": 57,
+              "FAIL": 8,
+              "UNKNOWN": 1,
+              "NO_NEXT": 6
+            },
+            "with_next_mark": 66,
+            "breach_fraction_lo": "4/33",
+            "breach_fraction_hi": "3/22"
+          },
+          "by_symbol": {
+            "AMZN": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 0,
+                "FAIL": 20,
+                "UNKNOWN": 4
+              },
+              "nominal2": 2139248000,
+              "shares": 48000,
+              "available_shares": {
+                "lo": 10135,
+                "hi": 25241
+              },
+              "short_lo2": 1014686756,
+              "short_hi2": 1687737756,
+              "short_fraction_lo": "253671689/534812000",
+              "short_fraction_hi": "421934439/534812000"
+            },
+            "INTC": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 259608000,
+              "shares": 48000,
+              "available_shares": {
+                "lo": 46000,
+                "hi": 46000
+              },
+              "short_lo2": 10938000,
+              "short_hi2": 10938000,
+              "short_fraction_lo": "1823/43268",
+              "short_fraction_hi": "1823/43268"
+            },
+            "MSFT": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 293280000,
+              "shares": 48000,
+              "available_shares": {
+                "lo": 46000,
+                "hi": 46000
+              },
+              "short_lo2": 12354000,
+              "short_hi2": 12354000,
+              "short_fraction_lo": "2059/48880",
+              "short_fraction_hi": "2059/48880"
+            }
+          }
+        },
+        "USD10000": {
+          "original": {
+            "tasks": 72,
+            "status": "PASS",
+            "counts": {
+              "PASS": 68,
+              "FAIL": 3,
+              "UNKNOWN": 1
+            },
+            "nominal2": 143345176,
+            "shares": 17770,
+            "available_shares": {
+              "lo": 16993,
+              "hi": 17038
+            },
+            "short_lo2": 5964844,
+            "short_hi2": 7962934,
+            "short_fraction_lo": "1491211/35836294",
+            "short_fraction_hi": "3981467/71672588"
+          },
+          "cash": {
+            "affordable": 17763,
+            "cash_cut": 7,
+            "funded_lo": 16987,
+            "funded_hi": 17031,
+            "cut_orders": 7,
+            "cut_reasons": {
+              "PRICE": 2,
+              "FEE": 5
+            },
+            "original_target_counts": {
+              "PASS": 62,
+              "FAIL": 10,
+              "UNKNOWN": 0
+            },
+            "clipped_target_counts": {
+              "PASS": 68,
+              "FAIL": 3,
+              "UNKNOWN": 1,
+              "NO_ORDER": 0
+            }
+          },
+          "loss": {
+            "counts": {
+              "PASS": 63,
+              "FAIL": 2,
+              "UNKNOWN": 1,
+              "NO_NEXT": 6
+            },
+            "with_next_mark": 66,
+            "breach_fraction_lo": "1/33",
+            "breach_fraction_hi": "1/22"
+          },
+          "by_symbol": {
+            "AMZN": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 22,
+                "FAIL": 1,
+                "UNKNOWN": 1
+              },
+              "nominal2": 47506588,
+              "shares": 1066,
+              "available_shares": {
+                "lo": 977,
+                "hi": 1022
+              },
+              "short_lo2": 1973488,
+              "short_hi2": 3971578,
+              "short_fraction_lo": "493372/11876647",
+              "short_fraction_hi": "1985789/23753294"
+            },
+            "INTC": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 47926786,
+              "shares": 8862,
+              "available_shares": {
+                "lo": 8497,
+                "hi": 8497
+              },
+              "short_lo2": 1996185,
+              "short_hi2": 1996185,
+              "short_fraction_lo": "1996185/47926786",
+              "short_fraction_hi": "1996185/47926786"
+            },
+            "MSFT": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 47911802,
+              "shares": 7842,
+              "available_shares": {
+                "lo": 7519,
+                "hi": 7519
+              },
+              "short_lo2": 1995171,
+              "short_hi2": 1995171,
+              "short_fraction_lo": "1995171/47911802",
+              "short_fraction_hi": "1995171/47911802"
+            }
+          }
+        },
+        "USD50000": {
+          "original": {
+            "tasks": 72,
+            "status": "PASS",
+            "counts": {
+              "PASS": 62,
+              "FAIL": 4,
+              "UNKNOWN": 6
+            },
+            "nominal2": 719326646,
+            "shares": 89004,
+            "available_shares": {
+              "lo": 84492,
+              "hi": 85161
+            },
+            "short_lo2": 37719212,
+            "short_hi2": 67609684,
+            "short_fraction_lo": "18859606/359663323",
+            "short_fraction_hi": "33804842/359663323"
+          },
+          "cash": {
+            "affordable": 88968,
+            "cash_cut": 36,
+            "funded_lo": 84458,
+            "funded_hi": 85126,
+            "cut_orders": 27,
+            "cut_reasons": {
+              "PRICE": 19,
+              "FEE": 8
+            },
+            "original_target_counts": {
+              "PASS": 37,
+              "FAIL": 30,
+              "UNKNOWN": 5
+            },
+            "clipped_target_counts": {
+              "PASS": 62,
+              "FAIL": 4,
+              "UNKNOWN": 6,
+              "NO_ORDER": 0
+            }
+          },
+          "loss": {
+            "counts": {
+              "PASS": 63,
+              "FAIL": 3,
+              "UNKNOWN": 0,
+              "NO_NEXT": 6
+            },
+            "with_next_mark": 66,
+            "breach_fraction_lo": "1/22",
+            "breach_fraction_hi": "1/22"
+          },
+          "by_symbol": {
+            "AMZN": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 16,
+                "FAIL": 2,
+                "UNKNOWN": 6
+              },
+              "nominal2": 239499184,
+              "shares": 5374,
+              "available_shares": {
+                "lo": 4308,
+                "hi": 4977
+              },
+              "short_lo2": 17727494,
+              "short_hi2": 47617966,
+              "short_fraction_lo": "8863747/119749592",
+              "short_fraction_hi": "23808983/119749592"
+            },
+            "INTC": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 239926196,
+              "shares": 44364,
+              "available_shares": {
+                "lo": 42536,
+                "hi": 42536
+              },
+              "short_lo2": 9997332,
+              "short_hi2": 9997332,
+              "short_fraction_lo": "2499333/59981549",
+              "short_fraction_hi": "2499333/59981549"
+            },
+            "MSFT": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 239901266,
+              "shares": 39266,
+              "available_shares": {
+                "lo": 37648,
+                "hi": 37648
+              },
+              "short_lo2": 9994386,
+              "short_hi2": 9994386,
+              "short_fraction_lo": "4997193/119950633",
+              "short_fraction_hi": "4997193/119950633"
+            }
+          }
+        },
+        "USD100000": {
+          "original": {
+            "tasks": 72,
+            "status": "PASS",
+            "counts": {
+              "PASS": 54,
+              "FAIL": 8,
+              "UNKNOWN": 10
+            },
+            "nominal2": 1439260656,
+            "shares": 178046,
+            "available_shares": {
+              "lo": 167183,
+              "hi": 169991
+            },
+            "short_lo2": 91908740,
+            "short_hi2": 217055731,
+            "short_fraction_lo": "22977185/359815164",
+            "short_fraction_hi": "217055731/1439260656"
+          },
+          "cash": {
+            "affordable": 177977,
+            "cash_cut": 69,
+            "funded_lo": 167118,
+            "funded_hi": 169923,
+            "cut_orders": 29,
+            "cut_reasons": {
+              "PRICE": 27,
+              "FEE": 2
+            },
+            "original_target_counts": {
+              "PASS": 29,
+              "FAIL": 36,
+              "UNKNOWN": 7
+            },
+            "clipped_target_counts": {
+              "PASS": 54,
+              "FAIL": 8,
+              "UNKNOWN": 10,
+              "NO_ORDER": 0
+            }
+          },
+          "loss": {
+            "counts": {
+              "PASS": 62,
+              "FAIL": 3,
+              "UNKNOWN": 1,
+              "NO_NEXT": 6
+            },
+            "with_next_mark": 66,
+            "breach_fraction_lo": "1/22",
+            "breach_fraction_hi": "2/33"
+          },
+          "by_symbol": {
+            "AMZN": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 8,
+                "FAIL": 6,
+                "UNKNOWN": 10
+              },
+              "nominal2": 479443276,
+              "shares": 10758,
+              "available_shares": {
+                "lo": 6788,
+                "hi": 9596
+              },
+              "short_lo2": 51919127,
+              "short_hi2": 177066118,
+              "short_fraction_lo": "3993779/36880252",
+              "short_fraction_hi": "88533059/239721638"
+            },
+            "INTC": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 479917252,
+              "shares": 88740,
+              "available_shares": {
+                "lo": 85084,
+                "hi": 85084
+              },
+              "short_lo2": 19994664,
+              "short_hi2": 19994664,
+              "short_fraction_lo": "4998666/119979313",
+              "short_fraction_hi": "4998666/119979313"
+            },
+            "MSFT": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 23,
+                "FAIL": 1,
+                "UNKNOWN": 0
+              },
+              "nominal2": 479900128,
+              "shares": 78548,
+              "available_shares": {
+                "lo": 75311,
+                "hi": 75311
+              },
+              "short_lo2": 19994949,
+              "short_hi2": 19994949,
+              "short_fraction_lo": "19994949/479900128",
+              "short_fraction_hi": "19994949/479900128"
+            }
+          }
+        },
+        "USD250000": {
+          "original": {
+            "tasks": 72,
+            "status": "PASS",
+            "counts": {
+              "PASS": 45,
+              "FAIL": 16,
+              "UNKNOWN": 11
+            },
+            "nominal2": 3599234820,
+            "shares": 445188,
+            "available_shares": {
+              "lo": 409004,
+              "hi": 420404
+            },
+            "short_lo2": 411876133,
+            "short_hi2": 872201845,
+            "short_fraction_lo": "411876133/3599234820",
+            "short_fraction_hi": "174440369/719846964"
+          },
+          "cash": {
+            "affordable": 445000,
+            "cash_cut": 188,
+            "funded_lo": 408843,
+            "funded_hi": 420232,
+            "cut_orders": 36,
+            "cut_reasons": {
+              "PRICE": 31,
+              "FEE": 5
+            },
+            "original_target_counts": {
+              "PASS": 23,
+              "FAIL": 44,
+              "UNKNOWN": 5
+            },
+            "clipped_target_counts": {
+              "PASS": 45,
+              "FAIL": 16,
+              "UNKNOWN": 11,
+              "NO_ORDER": 0
+            }
+          },
+          "loss": {
+            "counts": {
+              "PASS": 57,
+              "FAIL": 3,
+              "UNKNOWN": 6,
+              "NO_NEXT": 6
+            },
+            "with_next_mark": 66,
+            "breach_fraction_lo": "1/22",
+            "breach_fraction_hi": "3/22"
+          },
+          "by_symbol": {
+            "AMZN": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 1,
+                "FAIL": 13,
+                "UNKNOWN": 10
+              },
+              "nominal2": 1199366028,
+              "shares": 26912,
+              "available_shares": {
+                "lo": 9838,
+                "hi": 19999
+              },
+              "short_lo2": 308409082,
+              "short_hi2": 761081491,
+              "short_fraction_lo": "154204541/599683014",
+              "short_fraction_hi": "761081491/1199366028"
+            },
+            "INTC": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 22,
+                "FAIL": 2,
+                "UNKNOWN": 0
+              },
+              "nominal2": 1199923210,
+              "shares": 221874,
+              "available_shares": {
+                "lo": 212097,
+                "hi": 212097
+              },
+              "short_lo2": 53470413,
+              "short_hi2": 53470413,
+              "short_fraction_lo": "53470413/1199923210",
+              "short_fraction_hi": "53470413/1199923210"
+            },
+            "MSFT": {
+              "tasks": 24,
+              "status": "PASS",
+              "counts": {
+                "PASS": 22,
+                "FAIL": 1,
+                "UNKNOWN": 1
+              },
+              "nominal2": 1199945582,
+              "shares": 196402,
+              "available_shares": {
+                "lo": 187069,
+                "hi": 188308
+              },
+              "short_lo2": 49996638,
+              "short_hi2": 57649941,
+              "short_fraction_lo": "352089/8450321",
+              "short_fraction_hi": "811971/16900642"
+            }
+          }
+        }
+      },
+      "inputs": {
+        "R186": {
+          "status": "PASS"
+        },
+        "R207": {
+          "status": "PASS"
+        }
+      }
+    },
+    "summary": {
+      "status": "PASS",
+      "session": "21.06.2012",
+      "R186": {
+        "variants": 2592,
+        "counts": {
+          "FULL": 2025,
+          "PARTIAL": 288,
+          "REJECT": 28,
+          "UNKNOWN": 251
+        },
+        "exact_positive": 2313,
+        "threshold": {
+          "arrival_over": 1,
+          "full_over": 57,
+          "missed": 56,
+          "missed_before_fee": 19,
+          "missed_only_with_fee": 37,
+          "missed_fraction_of_exact": "56/2313",
+          "missed_fraction_of_full_over": "56/57"
+        }
+      },
+      "R207": {
+        "tasks": 360,
+        "cash_cut_orders": 99,
+        "loss_counts": {
+          "PASS": 302,
+          "FAIL": 19,
+          "UNKNOWN": 9,
+          "NO_NEXT": 30
+        }
+      }
+    },
+    "panel": {
+      "title": "Из чего складывается расход исполнения при трех задержках",
+      "answer": "21.06.2012 ставка от прихода пропустила 56 из 57 превышений 10 б.п. на 2 313 точных вариантах",
+      "columns": [
+        "Задержка, мс",
+        "Движение цены, б.п.",
+        "Половина спреда, б.п.",
+        "Глубина, б.п.",
+        "Комиссия, б.п.",
+        "Итого, б.п."
+      ],
+      "rows": [
+        [
+          "0",
+          "0,00",
+          "1,95",
+          "0,82",
+          "3,00",
+          "5,78"
+        ],
+        [
+          "100",
+          "0,00",
+          "1,95",
+          "0,74",
+          "3,00",
+          "5,68"
+        ],
+        [
+          "1000",
+          "-0,36",
+          "1,94",
+          "0,61",
+          "3,00",
+          "5,20"
+        ]
+      ],
+      "note": "В каждой строке база - исполненный номинал по середине сигнала, итог рассчитан до округления. Три бумаги одной сессии Nasdaq, реакция рынка на свои приказы вне расчета"
+    }
+  }
+}
