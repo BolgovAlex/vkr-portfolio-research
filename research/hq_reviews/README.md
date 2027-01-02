@@ -25,6 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
+| [R208](r208/HQ_REVIEW_R208.md) | Вклад бумаг и исполнения в разницу капитала | [Пример](r208/README.md), [план](r208/PLAN.md), [команды](r208/CONTRACT.md) |
 | [R207](r207/HQ_REVIEW_R207.md) | Недобор при заданной сумме и заданном количестве акций | [Глава](r207/acceptance/CHAPTER.md), [команды](r207/acceptance/README.md), [приемка](r207/acceptance/REVIEW.md) |
 | [R206](r206/HQ_REVIEW_R206.md) | Разные допуски цены внутри одного портфеля | [Глава](r206/acceptance/CHAPTER.md), [программа](r206/acceptance/README.md), [приемка](r206/acceptance/REVIEW.md) |
 | [R205](r205/HQ_REVIEW_R205.md) | Цена, комиссия и оборот при ограничении в 1% | [Глава](r205/acceptance/CHAPTER.md), [программа](r205/acceptance/README.md), [прогресс](r205/acceptance/PROGRESS.md), [приемка](r205/acceptance/REVIEW.md) |
