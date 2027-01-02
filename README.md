@@ -34,6 +34,7 @@
 python3 -ISB tools/vkr.py demo my-demo --model B
 python3 -ISB tools/vkr.py show my-demo/second
 python3 -ISB tools/vkr.py audit my-demo/first
+python3 -ISB tools/vkr.py statement report.html --book B --bp 10
 python3 -ISB tools/vkr.py slippage B-H --bp 10
 python3 -ISB tools/vkr.py explain B-H --issue CUSIP.713448108
 python3 -ISB tools/vkr.py depth AMZN-36000-BUY USD10000 --arrival
@@ -44,6 +45,8 @@ python3 -ISB tools/vkr.py history --pair B-H --years 5
 ~~~
 
 [Установка без полного архива, ввод своих остатков и управление по шагам](research/hq_reviews/r200/acceptance/README.md)
+
+[Как проверить стоимость исполнения и деньги на следующую покупку](research/hq_reviews/r210/acceptance/README.md)
 
 [Какое проскальзывание выдерживают капитал и остаток денег](research/hq_reviews/r209/acceptance/README.md)
 
