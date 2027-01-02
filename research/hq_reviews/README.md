@@ -25,7 +25,7 @@
 
 | Цикл | Вопрос | Проверка |
 | --- | --- | --- |
-| [R211](r211/HQ_REVIEW_R211.md) | Чем объясняется отставание бустинга на длинной истории США | [Источники](r211/README.md), [план](r211/PLAN.md), [команды](r211/CONTRACT.md) |
+| [R211](r211/HQ_REVIEW_R211.md) | Выбор бумаг и разница капиталов на длинной истории | [Результат](r211/acceptance/CHAPTER.md), [программа](r211/acceptance/README.md), [приемка](r211/acceptance/REVIEW.md) |
 | [R210](r210/HQ_REVIEW_R210.md) | Цена исполнения и возможность подать следующую заявку | [Глава](r210/acceptance/CHAPTER.md), [ведомость](r210/acceptance/README.md), [прогресс](r210/acceptance/PROGRESS.md), [приемка](r210/acceptance/REVIEW.md) |
 | [R209](r209/HQ_REVIEW_R209.md) | Когда проскальзывание лишает запаса денег и преимущества | [Глава](r209/acceptance/CHAPTER.md), [программа](r209/acceptance/README.md), [приемка](r209/acceptance/REVIEW.md) |
 | [R208](r208/HQ_REVIEW_R208.md) | Чем объясняется выигрыш на счете в целых акциях | [Глава](r208/acceptance/CHAPTER.md), [программа](r208/acceptance/README.md), [приемка](r208/acceptance/REVIEW.md) |
