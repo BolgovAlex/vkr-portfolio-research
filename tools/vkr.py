@@ -8,6 +8,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "hq_re
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["fees"]:
+        try:
+            from r212.acceptance.app import main as fees
+        except ModuleNotFoundError:
+            print("Для сравнения комиссий нужен комплект R212", file=sys.stderr)
+            return 2
+        return fees(args[1:])
     if args[:1] == ["attribution"]:
         try:
             from r211.acceptance.app import main as attribution
@@ -75,6 +82,7 @@ def main(argv=None):
         print("""Управление учебным портфелем и разбор сохраненных решений США
 
 История США и анализ исполнения
+  vkr.py fees H-M --bp 10                 Рост, капитал и лимиты при комиссии на сторону
   vkr.py attribution B-H --year 2013      Вклад бумаг, доли акций и комиссии
   vkr.py statement report.html            Ведомость исполнения и запаса денежных средств
   vkr.py slippage B-H --bp 10             Цена сделки, разница капитала и касса
