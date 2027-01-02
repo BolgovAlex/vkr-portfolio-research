@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import argparse, sys, json
+from hashlib import sha256
 
 PAIRS = ("B-M", "H-M", "B-H", "H-E", "B-E", "M-E")
 
@@ -58,6 +59,20 @@ def describe(row):
     )
 
 
+def read_summary():
+    folder = Path(__file__).parent
+    blob = (folder / "output/data.json").read_bytes()
+    item = "research/hq_reviews/r217/acceptance/output/data.json"
+    values = [
+        line.partition("  ")[0]
+        for line in (folder / "checks.sha256").read_text(encoding="utf-8").splitlines()
+        if line.partition("  ")[2] == item
+    ]
+    if values != [sha256(blob).hexdigest()]:
+        raise ValueError("изменена сводка")
+    return json.loads(blob)
+
+
 def main(args=None):
     p = argparse.ArgumentParser(prog="vkr.py years", description=__doc__)
     p.add_argument(
@@ -67,7 +82,7 @@ def main(args=None):
     a = p.parse_args(args)
     try:
         v = select(
-            json.loads((Path(__file__).parent / "output/data.json").read_bytes()),
+            read_summary(),
             a.pair,
         )
         print(json.dumps(v, ensure_ascii=False, indent=2) if a.json else describe(v))

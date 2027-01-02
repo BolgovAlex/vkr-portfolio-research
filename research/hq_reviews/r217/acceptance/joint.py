@@ -114,6 +114,36 @@ def combine(parts):
         require(
             flips["either"] == flips["on_left"] + flips["on_right"] <= n, "инверсии"
         )
+        # При переходе от левой границы к правой знак меняется только вверх
+        for low, high, count in (
+            (z["on_right"], z["own"], flips["on_right"]),
+            (z["own"], z["on_left"], flips["on_left"]),
+        ):
+            require(
+                type(count) is int
+                and max(0, low["negative"] + high["positive"] - n)
+                <= count
+                <= min(
+                    low["negative"] - high["negative"],
+                    high["positive"] - low["positive"],
+                ),
+                "недостижимая инверсия",
+            )
+        before, after = y["net"], y["gross"]
+        least = max(
+            0,
+            before["negative"] + after["positive"] - n,
+            before["positive"] + after["negative"] - n,
+        )
+        most = min(before["negative"], after["positive"]) + min(
+            before["positive"], after["negative"]
+        )
+        require(
+            type(y["strict_flips"]) is int
+            and least <= y["strict_flips"] <= most
+            and 0 <= y["threshold_flips"] <= n,
+            "смена знака комиссии",
+        )
         pairs[pair] = dict(
             net=x["net"],
             growth=x["growth"],

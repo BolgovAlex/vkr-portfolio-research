@@ -20,6 +20,29 @@ class Results(unittest.TestCase):
             self.assertEqual(len(set(chain.from_iterable(schedules))), c["used"])
         self.assertEqual(j.calendar()["excluded"], 105)
 
+    def test_changed_summary(self):
+        from unittest.mock import patch
+
+        with patch.object(
+            Path,
+            "read_bytes",
+            return_value=b'{"calendar":{"n":2,"used":300,"windows":259}}',
+        ):
+            with self.assertRaisesRegex(ValueError, "изменена сводка"):
+                j.app.read_summary()
+
+    def test_inversions(self):
+        self.parts[0]["pairs"]["B-M"]["strict_inversions"].update(
+            on_left=0, on_right=j.feed.N, either=j.feed.N
+        )
+        with self.assertRaisesRegex(ValueError, "инверсия"):
+            j.combine(self.parts)
+
+    def test_commission(self):
+        self.parts[3]["pairs"]["B-M"]["strict_flips"] = j.feed.N + 1
+        with self.assertRaisesRegex(ValueError, "комиссии"):
+            j.combine(self.parts)
+
     def test_primary(self):
         d = j.combine(self.parts)
         self.assertEqual(d["pairs"]["H-M"]["net"]["negative"], 27)
